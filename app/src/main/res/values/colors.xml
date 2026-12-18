@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="launcher_background">#FF1A2F5A</color>
+    <color name="primary">@color/md_light_blue_600</color>
+    <color name="primaryDark">@color/md_light_blue_700</color>
+    <color name="accent">@color/md_pink_800</color>
+
+    <color name="disabled">@color/md_light_disabled</color>
+
+    <color name="divider">#66666666</color>
+
+    <color name="background">@color/md_grey_50</color>
+    <color name="background_card">@color/md_grey_100</color>
+    <color name="background_menu">@color/md_grey_200</color>
+
+    <color name="transparent">#00000000</color>
+
+    <color name="transparent10">#10000000</color>
+    <color name="transparent30">#30000000</color>
+    <color name="transparent50">#50000000</color>
+
+    <color name="btn_bg_press">#63ACACAC</color>
+    <color name="btn_bg_press_2">#63858585</color>
+
+    <color name="primaryText">#de000000</color>
+    <color name="secondaryText">#8a000000</color>
+    <color name="menu_color_default">#383838</color>
+
+    <!-- 分格线背景色 -->
+    <color name="bg_divider_line">#8fe0e0e0</color>
+    <!--statusBarBackground-->
+    <color name="status_bar_bag">#19000000</color>
+
+    <!--base-color-->
+    <color name="black">#000000</color>
+    <color name="white">#ffffff</color>
+
+    <!--"control" means checkbox / radio button-->
+
+    <!--LIGHT-->
+    <!--12%-->
+    <color name="ate_switch_track_disabled_light">#1F000000</color>
+    <color name="ate_button_disabled_light">#1F000000</color>
+    <!-- 26% -->
+    <color name="ate_control_disabled_light">#43000000</color>
+    <color name="ate_switch_track_normal_light">#43000000</color>
+    <color name="ate_button_text_disabled_light">#43000000</color>
+    <!-- 38% -->
+    <color name="ate_text_disabled_light">#61000000</color>
+    <!-- 54% -->
+    <color name="ate_control_normal_light">#8A000000</color>
+    <!-- 87% -->
+    <color name="ate_primary_text_light">#DE000000</color>
+    <!--Grey 50, #FAFAFA, Opacity  100%-->
+    <color name="ate_switch_thumb_normal_light">#FFFAFAFA</color>
+    <!--Grey 400, #BDBDBD, Opacity  100%-->
+    <color name="ate_switch_thumb_disabled_light">#FFBDBDBD</color>
+
+    <!--DARK-->
+    <!--10%-->
+    <color name="ate_switch_track_disabled_dark">#1AFFFFFF</color>
+    <!--12%-->
+    <color name="ate_button_disabled_dark">#1F000000</color>
+    <!-- 30% -->
+    <color name="ate_control_disabled_dark">#4DFFFFFF</color>
+    <color name="ate_switch_track_normal_dark">#4DFFFFFF</color>
+    <color name="ate_button_text_disabled_dark">#4DFFFFFF</color>
+    <color name="ate_text_disabled_dark">#4DFFFFFF</color>
+    <!-- 70% -->
+    <color name="ate_control_normal_dark">#B3FFFFFF</color>
+    <!-- 100% -->
+    <color name="ate_primary_text_dark">#FFFFFFFF</color>
+    <!--Grey 400, #BDBDBD, Opacity  100%-->
+    <color name="ate_switch_thumb_normal_dark">#FFBDBDBD</color>
+    <!--Grey 800, #424242, Opacity 100%-->
+    <color name="ate_switch_thumb_disabled_dark">#FF424242</color>
+
+    <color name="book_ant_10">#141414</color>
+
+    <!-- 管理界面半透明层级色（日间用黑叠加，夜间用白叠加，随背景自然融合） -->
+    <color name="border_card_surface">#1A000000</color>
+
+    <!-- 视频播放器控制栏文案配色（R2/R3/R4/R8） -->
+    <color name="video_ctrl_text_primary">#FFFFFF</color>
+    <color name="video_ctrl_text_secondary">#B3FFFFFF</color>
+
+    <!-- 启动图标底色（与原图标设计稿的背景色一致） -->
+    <color name="ic_launcher_background">#FF2C2F43</color>
+
+    <!-- 备选启动图标底色 -->
+    <color name="launcher_folio_bg">#FF1C2B39</color>
+    <color name="launcher_shelf_bg">#FFF3EEE3</color>
+    <color name="launcher_ink_bg">#FFF4EFE4</color>
+    <color name="launcher_seal_bg">#FFB23A2E</color>
+</resources>

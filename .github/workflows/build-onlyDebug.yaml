@@ -1,0 +1,61 @@
+name: Build Debug APK
+
+on:
+  # Sandbox 分叉：main 是集成分支，compose/** 是迁移工作分支。
+  # 上游原本只认 test 分支（历史包袱，本仓库没有 test 分支），改为两者都触发。
+  push:
+    branches:
+      - main
+      - 'compose/**'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+# 同一个分支连续 push 时，取消旧任务，节省资源
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-debug:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: 17
+
+      - name: Cache Gradle Dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Debug APK
+        run: |
+          chmod +x gradlew
+          # 在 Linux 环境下执行，精准打包 AppSandboxDebug 变体（本仓库唯一的变体）
+          # 注：原先的 -x processAppSDebugGoogleServices 已随 appS 变体一并移除
+          ./gradlew assembleAppSandboxDebug --parallel --daemon
+
+      - name: Upload Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-apk
+          # 指定打包后的 APK 路径，如果你的输出路径不同请自行修改
+          path: app/build/outputs/apk/appSandbox/debug/*.apk
+          retention-days: 7 # 保留 7 天，过期自动清理

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 简繁转化（第三方依赖）
+    url: https://github.com/liuyueyi/quick-chinese-transfer/issues/new
+    about: quick-chinese-transfer 是第三方依赖库，不是本仓库维护范围，其问题请优先反馈到上游
+  - name: 已有反馈 / Issues
+    url: https://github.com/NONONO1V/Legado_Sandbox/issues
+    about: 提交前先搜索是否已有同类反馈

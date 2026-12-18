@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <item name="tag" type="id" />
+    <item name="tag1" type="id" />
+    <item name="tag2" type="id" />
+    <item name="tag3" type="id" />
+    <item name="tag_cover_loader_job" type="id" />
+
+    <item name="menu_group_1" type="id" />
+    <item name="menu_group_2" type="id" />
+
+    <item name="menu_1" type="id" />
+
+    <item name="bettermovementmethod_highlight_background_span" type="id" />
+    <item name="small_id" type="id" />
+    <item name="full_id" type="id" />
+    <item name="text_watcher" type="id" />
+    <item name="inline_content_generation" type="id" />
+    <item name="inline_content_lock_parent_scroll" type="id" />
+    <item name="inline_content_refit_callback" type="id" />
+    <item name="inline_content_fit_bridge" type="id" />
+    <item name="explore_source_url" type="id" />
+    <item name="explore_content_signature" type="id" />
+    <item name="ui_title_typeface_role" type="id" />
+    <item name="bubble_preview_key" type="id" />
+
+    <!-- TitleBarConfig 按 id 识别顶栏内嵌控件；原定义在 view_search.xml / view_tab_layout_min.xml -->
+    <item name="search_view" type="id" />
+    <item name="tab_layout" type="id" />
+
+    <!-- 阅读菜单与主界面底栏的 id：原由 menu/book_read*.xml 与 menu/main_bnv.xml 定义，
+         那几个文件已不再 inflate，只剩 id 注册表作用，2026-12-11 一并移到此处 -->
+    <item name="menu_add_bookmark" type="id" />
+    <item name="menu_book_change_source" type="id" />
+    <item name="menu_bookshelf" type="id" />
+    <item name="menu_change_source" type="id" />
+    <item name="menu_chapter_change_source" type="id" />
+    <item name="menu_chapter_pay" type="id" />
+    <item name="menu_cover_progress" type="id" />
+    <item name="menu_del_h_tag" type="id" />
+    <item name="menu_del_ruby_tag" type="id" />
+    <item name="menu_disable_source" type="id" />
+    <item name="menu_discovery" type="id" />
+    <item name="menu_download" type="id" />
+    <item name="menu_edit_content" type="id" />
+    <item name="menu_edit_source" type="id" />
+    <item name="menu_effective_replaces" type="id" />
+    <item name="menu_enable_replace" type="id" />
+    <item name="menu_enable_review" type="id" />
+    <item name="menu_get_progress" type="id" />
+    <item name="menu_group_epub" type="id" />
+    <item name="menu_group_local" type="id" />
+    <item name="menu_group_on_line" type="id" />
+    <item name="menu_group_text" type="id" />
+    <item name="menu_help" type="id" />
+    <item name="menu_highlight_rule_config" type="id" />
+    <item name="menu_homepage" type="id" />
+    <item name="menu_image_style" type="id" />
+    <item name="menu_log" type="id" />
+    <item name="menu_login" type="id" />
+    <item name="menu_my_config" type="id" />
+    <item name="menu_page_anim" type="id" />
+    <item name="menu_re_segment" type="id" />
+    <item name="menu_refresh" type="id" />
+    <item name="menu_refresh_after" type="id" />
+    <item name="menu_refresh_all" type="id" />
+    <item name="menu_refresh_dur" type="id" />
+    <item name="menu_reverse_content" type="id" />
+    <item name="menu_rss" type="id" />
+    <item name="menu_same_title_removed" type="id" />
+    <item name="menu_set_charset" type="id" />
+    <item name="menu_simulated_reading" type="id" />
+    <item name="menu_toc_regex" type="id" />
+    <item name="menu_update_toc" type="id" />
+
+</resources>

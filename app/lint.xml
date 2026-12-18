@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    lint 配置（AGP 会在模块目录自动读取 lint.xml）。
+
+    local.properties 是本机生成、不入库的文件，Windows 上 sdk.dir 必然带盘符，
+    会命中 PropertyEscape（「properties 文件里的冒号要转义」）。这条告警针对的正是
+    这个不入库的本机文件：抑制它既能免掉每次 lint 的固定噪音，也能避免 lint 在
+    生成 lint-baseline.xml 时把本机 SDK 路径抄进 errorLine1、随提交泄漏用户名与目录结构。
+
+    只忽略这一个文件，不禁用整条规则——其它 properties 文件仍受检查。
+    两条 ignore 分别对应「模块目录相对」与「仓库根相对」两种解析结果，避免不同
+    AGP 版本对 path 基准的处理差异导致失效。
+-->
+<lint>
+    <issue id="PropertyEscape">
+        <ignore path="local.properties"/>
+        <ignore path="../local.properties"/>
+    </issue>
+</lint>

@@ -1,0 +1,92 @@
+package io.legado.app.ui.widget.components
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import io.legado.app.ui.theme.AppSpacing
+
+/**
+ * 底部面板：基于 M3 原生 [ModalBottomSheet]，取代旧版自绘 Drawer。
+ *
+ * 对外签名保持不变，调用点零改动；内部改用 M3 的模态底部面板：自带进出动画、
+ * 下拉关闭、点遮罩/返回键关闭，符合 Material You 交互。
+ *
+ * - 标题行（[title] + [startAction] + [endAction]）由本组件在内容顶部拼装，
+ *   [title] 为 null 时整行不渲染；
+ * - [scrimColor] 透传给原生遮罩；[maxHeightFraction] 用内容最大高度约束实现；
+ * - [inWindow] 为旧自绘实现遗留参数，原生 ModalBottomSheet 始终在独立窗口，
+ *   该参数保留仅为兼容调用点签名，不再产生影响。
+ *
+ * @param show 是否展示；false 时什么都不渲染
+ * @param onDismissRequest 关闭回调，调用方在此把 `show` 置 false
+ * @param title 面板标题；null 时不渲染标题行
+ * @param startAction 标题行左侧槽（如关闭按钮）
+ * @param endAction 标题行右侧槽（如确定按钮）
+ * @param scrimColor 遮罩色；null 表示不压暗背景
+ * @param maxHeightFraction 内容最大高度占屏比，默认 1f
+ * @param content 面板内容
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun M3Sheet(
+    show: Boolean,
+    onDismissRequest: () -> Unit,
+    title: String? = null,
+    modifier: Modifier = Modifier,
+    startAction: (@Composable () -> Unit)? = null,
+    endAction: (@Composable () -> Unit)? = null,
+    scrimColor: Color? = Color.Black.copy(alpha = 0.4f),
+    inWindow: Boolean = false,
+    maxHeightFraction: Float = 1f,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    if (!show) return
+    ModalBottomSheet(
+        onDismissRequest = onDismissRequest,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        scrimColor = scrimColor ?: Color.Transparent,
+    ) {
+        Column(
+            modifier = modifier
+                .fillMaxWidth()
+                .then(if (maxHeightFraction < 1f) Modifier.fillMaxHeight(maxHeightFraction) else Modifier),
+        ) {
+            if (title != null) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.sm),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (startAction != null) startAction()
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.titleLarge.copy(
+                            color = MaterialTheme.colorScheme.primary,
+                            fontWeight = FontWeight.SemiBold,
+                        ),
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(horizontal = AppSpacing.sm),
+                    )
+                    if (endAction != null) endAction()
+                }
+            }
+            content()
+        }
+    }
+}

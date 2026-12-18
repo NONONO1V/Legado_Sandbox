@@ -1,0 +1,26 @@
+<resources>
+    <!-- 圆角档位：取 Reeden / shadcn 的 4dp 档位。
+         面板（卡片）12dp、小控件（按钮、标签）8dp——shadcn 只有这两档在用。
+         View 侧 UiCorner 与 Compose 侧 composePanelRadius() / composeActionRadius()
+         都读这两个值，改这里两边同时生效。 -->
+    <dimen name="ui_panel_radius">12dp</dimen>
+    <dimen name="ui_action_radius">8dp</dimen>
+
+    <!-- 视频播放器控制栏尺寸令牌（R2/R5/R6/R7/R8） -->
+    <!-- 竖屏底栏高度：比横屏略高（竖屏要给手指留更宽的横向触控带） -->
+    <dimen name="video_ctrl_bar_portrait_height">44dp</dimen>
+    <!-- 横屏底栏操作行：所有功能键同高，图标视觉 24dp（36dp 画布 - 6dp×2 内缩）。
+         行高收在 36dp，底栏整体下沉，纵向空间还给画面 -->
+    <dimen name="video_ctrl_btn_size">36dp</dimen>
+    <dimen name="video_ctrl_btn_gap">8dp</dimen>
+    <dimen name="video_ctrl_icon_padding">6dp</dimen>
+    <dimen name="video_ctrl_paddings_h">12dp</dimen>
+    <dimen name="video_ctrl_padding_top">2dp</dimen>
+    <dimen name="video_ctrl_padding_bottom">4dp</dimen>
+    <dimen name="video_ctrl_text_size">13sp</dimen>
+    <dimen name="video_play_center_size">60dp</dimen>
+    <!-- R7：横屏底栏小窗按钮（比 36dp 常规功能键小一档，与 24dp 图标视觉协调） -->
+    <dimen name="video_float_window_size">32dp</dimen>
+    <dimen name="video_float_window_padding">6dp</dimen>
+    <dimen name="video_float_window_margin_start">6dp</dimen>
+</resources>

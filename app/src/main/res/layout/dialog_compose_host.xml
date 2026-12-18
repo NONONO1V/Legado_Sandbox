@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  纯 Compose 弹窗的空壳。
+
+  [io.legado.app.base.BaseComposeDialogFragment] 覆写了 onCreateView 直接返回 ComposeView，
+  这个 layout 只是给 BaseDialogFragment 的构造函数一个合法资源 id，不参与实际显示。
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent" />
