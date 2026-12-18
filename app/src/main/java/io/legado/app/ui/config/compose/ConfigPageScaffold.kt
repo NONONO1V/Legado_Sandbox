@@ -18,6 +18,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import io.legado.app.R
@@ -31,6 +32,9 @@ import androidx.compose.material.icons.outlined.Search
  *
  * 宿主统一是 `BaseComposeActivity` + edge-to-edge。TopAppBar 自己消费状态栏 inset，
  * 内容区统一补导航栏 inset；各子页的列表不要再重复补，否则底部会叠双份留白。
+ *
+ * 根容器保持透明：壁纸由宿主的 decorView 层承载，这里铺实底会把壁纸盖掉，
+ * 与「我的」等主界面的观感不一致。顶栏仍用 surfaceContainer 分层色，只占顶部一条。
  *
  * @param title 顶栏标题（调用方用 `stringResource` 解析后传入）
  * @param onBack 返回键：finish 宿主 Activity
@@ -51,7 +55,7 @@ fun ConfigPageScaffold(
 ) {
     Scaffold(
         modifier = modifier.fillMaxSize(),
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
                 title = { Text(title) },

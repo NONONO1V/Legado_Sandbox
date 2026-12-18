@@ -71,7 +71,7 @@ import androidx.compose.material3.Tab
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Reorder
+import androidx.compose.material.icons.outlined.DragIndicator
 
 /**
  * 书源模块浏览详情页，两 Tab 结构
@@ -492,7 +492,7 @@ private fun ModuleItem(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // 拖拽手柄图标（仅此区域可触发长按拖拽）
-            Icon(imageVector = Icons.Outlined.Reorder, contentDescription = stringResource(R.string.homepage_drag_sort), modifier = Modifier.then(dragModifier).size(24.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(imageVector = Icons.Outlined.DragIndicator, contentDescription = stringResource(R.string.homepage_drag_sort), modifier = Modifier.then(dragModifier).size(24.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(modifier = Modifier.size(8.dp))
             // 模块标题和类型标签
             Column(modifier = Modifier.weight(1f)) {

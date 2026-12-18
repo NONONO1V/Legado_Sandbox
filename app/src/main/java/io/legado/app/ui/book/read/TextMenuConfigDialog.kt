@@ -57,7 +57,7 @@ import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.Remove
-import androidx.compose.material.icons.outlined.Reorder
+import androidx.compose.material.icons.outlined.DragIndicator
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.material3.Surface
@@ -562,7 +562,7 @@ fun MenuItemRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         // 拖拽手柄图标
-        Icon(imageVector = Icons.Outlined.Reorder, contentDescription = stringResource(R.string.text_menu_drag_sort), modifier = Modifier.size(AppIcons.lg), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        Icon(imageVector = Icons.Outlined.DragIndicator, contentDescription = stringResource(R.string.text_menu_drag_sort), modifier = Modifier.size(AppIcons.lg), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(modifier = Modifier.width(AppSpacing.lg))
         Column(
             modifier = Modifier

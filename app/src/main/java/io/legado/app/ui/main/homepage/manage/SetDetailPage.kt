@@ -49,7 +49,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Reorder
+import androidx.compose.material.icons.outlined.DragIndicator
 
 /**
  * 集详情页面。
@@ -255,7 +255,7 @@ private fun ModuleItem(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // 拖拽手柄图标
-            Icon(imageVector = Icons.Outlined.Reorder, contentDescription = stringResource(R.string.homepage_drag_sort), modifier = Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(imageVector = Icons.Outlined.DragIndicator, contentDescription = stringResource(R.string.homepage_drag_sort), modifier = Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(modifier = Modifier.size(8.dp))
             // 模块标题和类型标签
             Column(modifier = Modifier.weight(1f)) {

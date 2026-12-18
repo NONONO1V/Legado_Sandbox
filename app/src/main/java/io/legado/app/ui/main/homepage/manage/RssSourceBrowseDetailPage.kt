@@ -74,7 +74,7 @@ import androidx.compose.material3.Tab
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Reorder
+import androidx.compose.material.icons.outlined.DragIndicator
 
 /**
  * 订阅源模块浏览详情页，两 Tab 结构
@@ -466,7 +466,7 @@ private fun RssModuleItem(
                 .padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(imageVector = Icons.Outlined.Reorder, contentDescription = stringResource(R.string.homepage_drag_sort), modifier = Modifier.then(dragModifier).size(24.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(imageVector = Icons.Outlined.DragIndicator, contentDescription = stringResource(R.string.homepage_drag_sort), modifier = Modifier.then(dragModifier).size(24.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(modifier = Modifier.size(8.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(

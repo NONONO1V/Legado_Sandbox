@@ -36,6 +36,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import io.legado.app.ui.theme.pageTopBarColors
 
 /** 旧版订阅顶栏菜单：同一时刻只展开一个，分组是二级页 */
 private enum class LegacyRssMenu { None, More, Group }
@@ -43,8 +44,8 @@ private enum class LegacyRssMenu { None, More, Group }
 /**
  * 旧版订阅：订阅源网格整页。
  *
- * 与书架 / 我的 / 首页 / 旧版发现同一套结构——顶栏走原生顶栏（配色由 `pageTopBarColors`
- * 决定、状态栏 inset 由组件内部补），顶栏只放标题与三点菜单，搜索框单独占下面一行
+ * 与书架 / 我的 / 首页 / 旧版发现同一套结构——顶栏走原生顶栏（调用方传入 `pageTopBarColors`，
+ * 壁纸/沉浸下透明；状态栏 inset 由组件内部补），顶栏只放标题与三点菜单，搜索框单独占下面一行
  * （[AppSearchBar]）。
  *
  * 原 View 顶栏（`TitleBar` + 搜索框 + `menu/main_rss.xml`）里的入口全部收进三点菜单：
@@ -81,9 +82,14 @@ internal fun LegacyRssContent(
         modifier = modifier,
         topBar = {
             Column {
+                val topBarColors = pageTopBarColors(transparentWhenWallpaper = true, elevated = true)
                 TopAppBar(
                         colors = TopAppBarDefaults.topAppBarColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                            containerColor = topBarColors.containerColor,
+                            scrolledContainerColor = topBarColors.containerColor,
+                            navigationIconContentColor = topBarColors.contentColor,
+                            titleContentColor = topBarColors.contentColor,
+                            actionIconContentColor = topBarColors.contentColor,
                         ),
                         title = { Text(text = stringResource(R.string.rss), style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), maxLines = 1) },
                         navigationIcon = mainTopBarNavIcon(),

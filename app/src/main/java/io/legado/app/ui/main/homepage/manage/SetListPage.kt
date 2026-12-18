@@ -49,7 +49,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Reorder
+import androidx.compose.material.icons.outlined.DragIndicator
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -196,7 +196,7 @@ private fun SetItem(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         // 拖拽手柄图标（整卡长按即可拖，这里只是给个可见的提示）
-                        Icon(imageVector = Icons.Outlined.Reorder, contentDescription = stringResource(R.string.homepage_drag_sort), modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Icon(imageVector = Icons.Outlined.DragIndicator, contentDescription = stringResource(R.string.homepage_drag_sort), modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(modifier = Modifier.width(AppSpacing.sm))
                         // 集名称和模块数量
                         Column(modifier = Modifier.weight(1f)) {

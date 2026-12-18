@@ -47,7 +47,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Reorder
+import androidx.compose.material.icons.outlined.DragIndicator
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.draw.clip
@@ -346,7 +346,7 @@ private fun GroupRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (showDragHandle) {
-            Icon(imageVector = Icons.Outlined.Reorder, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = dragModifier.size(AppIcons.sm))
+            Icon(imageVector = Icons.Outlined.DragIndicator, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = dragModifier.size(AppIcons.sm))
             Spacer(modifier = Modifier.width(AppSpacing.sm))
         }
         Text(

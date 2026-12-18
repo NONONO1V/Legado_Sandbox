@@ -94,7 +94,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Reorder
+import androidx.compose.material.icons.outlined.DragIndicator
 
 /**
  * 网页搜索面板：阅读界面长按选中文字后，用搜索引擎搜这一段。
@@ -485,7 +485,7 @@ class ReadWebSearchPanel @JvmOverloads constructor(
                     )
                     Spacer(modifier = Modifier.width(AppSpacing.xs))
                 }
-                Icon(imageVector = Icons.Outlined.Reorder, contentDescription = null, modifier = Modifier.size(AppIcons.sm))
+                Icon(imageVector = Icons.Outlined.DragIndicator, contentDescription = null, modifier = Modifier.size(AppIcons.sm))
             }
             Text(
                 text = engine.url,

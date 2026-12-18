@@ -60,6 +60,7 @@ import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import io.legado.app.ui.theme.pageTopBarColors
 
 /** 标签条里的一个分类项（参考分支 DiscoverTagItem 的精简版） */
 private data class ModernTagItem(
@@ -375,9 +376,9 @@ fun ModernExploreContent(
  * 头部行：走原生顶栏——标题是当前源名，点整块（文字 + 下拉箭头）切换源，
  * 右侧依次是搜索、「发现页管理」与三点功能菜单。
  *
- * 和书架 / 我的 / 首页 用同一个组件：顶栏配色由 `pageTopBarColors` 统一决定
- * （原生顶栏内部走 `pageTopBarColors()`），状态栏 inset 也由它自己补，
- * 调用方只负责外层布局 modifier。
+ * 和书架 / 我的 / 首页用同一套配色口径：顶栏由调用方传入
+ * `pageTopBarColors(transparentWhenWallpaper = true, elevated = true)`，壁纸/沉浸下透明；
+ * 状态栏 inset 由顶栏组件自己补，调用方只负责外层布局 modifier。
  */
 @Composable
 private fun ModernExploreHeader(
@@ -402,11 +403,15 @@ private fun ModernExploreHeader(
     // 对齐旧版书源条目的长按菜单：没有登录地址的书源不显示「登录」
     val hasLoginUrl = currentSource?.hasLoginUrl == true
     var showMoreMenu by remember { mutableStateOf(false) }
-    // 与书架 / 我的 / 首页同一套原生顶栏：配色走统一口径、
-    // 状态栏 inset 由组件内部补，页面不再自绘标题行
+    // 与书架 / 我的 / 首页同一套原生顶栏：壁纸/沉浸下透明，状态栏 inset 由组件内部补
+    val topBarColors = pageTopBarColors(transparentWhenWallpaper = true, elevated = true)
     TopAppBar(
             colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                containerColor = topBarColors.containerColor,
+                scrolledContainerColor = topBarColors.containerColor,
+                navigationIconContentColor = topBarColors.contentColor,
+                titleContentColor = topBarColors.contentColor,
+                actionIconContentColor = topBarColors.contentColor,
             ),
             title = { Text(text = currentName, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
             modifier = modifier,

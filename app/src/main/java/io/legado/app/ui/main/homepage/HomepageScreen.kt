@@ -122,6 +122,7 @@ import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.SpaceDashboard
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import io.legado.app.ui.theme.pageTopBarColors
 
 /**
  * 首页主屏幕 Composable
@@ -208,11 +209,15 @@ fun HomepageScreen(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         modifier = Modifier,
         topBar = {
-            // 与书架 / 我的页的顶栏同一套 M3 原生组件，
-            // 不再用自绘的 m3 Text + IconButton + Icons.Default.*
+            // 与书架 / 我的页同一口径：壁纸/沉浸下顶栏透明，不挡壁纸
+    val topBarColors = pageTopBarColors(transparentWhenWallpaper = true, elevated = true)
             TopAppBar(
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                        containerColor = topBarColors.containerColor,
+                        scrolledContainerColor = topBarColors.containerColor,
+                        navigationIconContentColor = topBarColors.contentColor,
+                        titleContentColor = topBarColors.contentColor,
+                        actionIconContentColor = topBarColors.contentColor,
                     ),
                     title = { Text(text = stringResource(R.string.homepage_title), style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), maxLines = 1) },
                     navigationIcon = mainTopBarNavIcon(),
