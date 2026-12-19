@@ -24,6 +24,10 @@
 - [Github分支GEd520](https://github.com/GEd520/legados)
 - [Github分支Suml-1](https://github.com/Suml-1/Legado_Max)
 
+**2026/12/18**
+
+- fix(备份恢复): 修复 WebDAV 恢复列表把备份清单文件（.zip.manifest.json）也当作可恢复文件展示、误点后恢复失败的问题——现在恢复列表与最新备份判断只认 .zip 备份包本身
+
 **2026/12/15**
 
 - fix(主界面): 修复首次启动时隐私协议弹窗可能触发崩溃的问题
