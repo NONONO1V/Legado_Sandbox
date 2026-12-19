@@ -63,7 +63,9 @@ import io.legado.app.model.analyzeRule.AnalyzeUrl
 import io.legado.app.ui.book.read.ReadBookActivity
 import io.legado.app.ui.file.HandleFileContract
 import io.legado.app.ui.widget.components.M3RadioGroup
+import io.legado.app.ui.widget.components.M3Sheet
 import io.legado.app.ui.widget.components.ScrollArea
+import io.legado.app.ui.widget.components.setupSheetWindow
 import io.legado.app.ui.shwidget.DetailSlider
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
@@ -188,8 +190,9 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
 
     override fun onStart() {
         super.onStart()
-        // 不压暗正文，改配色要能当场看到阅读页重绘
-        setupReadConfigWindow(heightFraction = 0.6f, dimBehind = false)
+        // M3 原生抽屉：窗口退成全屏透明壳，遮罩/圆角/下拉手势由 ModalBottomSheet 独占。
+        // 遮罩走透明色，保持"不压暗正文"，改配色时可当场看到阅读页重绘。
+        setupSheetWindow()
     }
 
     override fun onCreateView(
@@ -229,19 +232,15 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
         }
 
         val activePanel = panel
-        val isSubPanel = activePanel != null
 
-        ReadConfigDialogSurface(
+        M3Sheet(
+            show = true,
+            onDismissRequest = { dismissAllowingStateLoss() },
             title = stringResource(R.string.text_bg_style),
-            onDismiss = {
-                // 子面板优先返回主设置页，主设置页才真正关闭弹窗
-                if (isSubPanel) {
-                    panel = null
-                } else {
-                    dismissAllowingStateLoss()
-                }
-            },
-            actions = {
+            // 透明遮罩：不压暗正文，改配色时能当场看到阅读页重绘
+            scrimColor = Color.Transparent,
+            maxHeightFraction = 0.6f,
+            endAction = {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = {
                         selectImportDoc.launch {

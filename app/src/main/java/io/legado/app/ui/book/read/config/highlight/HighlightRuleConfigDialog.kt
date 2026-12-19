@@ -40,10 +40,10 @@ import io.legado.app.base.BaseComposeDialogFragment
 import io.legado.app.constant.EventBus
 import io.legado.app.help.book.isLocal
 import io.legado.app.model.ReadBook
-import io.legado.app.ui.book.read.config.ReadConfigDialogSurface
-import io.legado.app.ui.book.read.config.setupReadConfigWindow
 import io.legado.app.ui.file.HandleFileContract
 import io.legado.app.ui.widget.components.M3ChoiceDialog
+import io.legado.app.ui.widget.components.M3Sheet
+import io.legado.app.ui.widget.components.setupSheetWindow
 import io.legado.app.ui.shwidget.MultiChoiceDialog
 import io.legado.app.ui.theme.AppSpacing
 import androidx.compose.material3.ripple
@@ -78,14 +78,15 @@ import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ElevatedCard
 
 /**
  * 阅读高亮规则的配置弹窗。
  *
- * 外壳走 [ReadConfigDialogSurface]：Fragment 窗口本身即弹窗，内容层只放规则列表、
- * 分组筛选、菜单入口与导入导出调度，规则状态与保存由 [HighlightRuleConfigViewModel] 承担。
+ * 外壳走 M3 原生 ModalBottomSheet（[M3Sheet]）：Fragment 窗口退成全屏透明壳，
+ * 遮罩/圆角/下拉手势由 sheet 独占；内容层只放规则列表、分组筛选、菜单入口与导入导出
+ * 调度，规则状态与保存由 [HighlightRuleConfigViewModel] 承担。
  * 列表顺序由每行的上移 / 下移入口改动并写回规则表；编辑、预设、分组管理与条目菜单
  * 这几个弹窗由 childFragmentManager 启动。
  */
@@ -152,7 +153,8 @@ class HighlightRuleConfigDialog :
 
     override fun onStart() {
         super.onStart()
-        setupReadConfigWindow(heightFraction = 0.6f)
+        // M3 原生抽屉：窗口退成全屏透明壳，遮罩/圆角/下拉手势由 ModalBottomSheet 独占
+        setupSheetWindow()
     }
 
     /** 全局配置变更时重取配色并重组列表 */
@@ -169,10 +171,12 @@ class HighlightRuleConfigDialog :
         LaunchedEffect(Unit) { loadRules() }
 
         key(refreshVersion) {
-            ReadConfigDialogSurface(
+            M3Sheet(
+                show = true,
+                onDismissRequest = { dismissAllowingStateLoss() },
                 title = stringResource(R.string.highlight_rule_dialog_title),
-                onDismiss = { dismissAllowingStateLoss() },
-                actions = {
+                maxHeightFraction = 0.8f,
+                endAction = {
                     Box {
                         IconButton(onClick = { showMenu() }) {
                             Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.action_menu))
@@ -752,14 +756,15 @@ private fun HighlightRuleCard(
     val fonts = LocalAppFonts.current
     val unnamedLabel = stringResource(R.string.highlight_rule_unnamed)
 
-    Card(
+    ElevatedCard(
         modifier = Modifier.fillMaxWidth()
         .combinedClickable(
             enabled = true,
             onClick = { (onEdit)?.invoke() },
             onLongClick = onMore,
         ),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        // Sheet 背景是 surfaceContainerLow，卡片提高一档到 surfaceContainer 才能拉开层级
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
 

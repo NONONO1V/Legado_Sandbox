@@ -1,7 +1,6 @@
 package io.legado.app.ui.book.read.config
 
 import android.content.DialogInterface
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -21,8 +20,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import io.legado.app.R
 import io.legado.app.base.BaseComposeDialogFragment
-import io.legado.app.ui.shwidget.FragmentDialogSurface
-import io.legado.app.ui.shwidget.setupFragmentDialogWindow
+import io.legado.app.ui.widget.components.M3Dialog
+import io.legado.app.ui.widget.components.setupSheetWindow
 import io.legado.app.constant.EventBus
 import io.legado.app.help.config.ReadBookConfig
 import io.legado.app.ui.theme.AppSpacing
@@ -32,8 +31,9 @@ import io.legado.app.utils.postEvent
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 
-/** 弹窗高度上限：12 行滑块必然超出一屏，超过这个比例就让内容区自己滚 */
-private const val MaxHeightRatio = 0.85f
+/** 对话框宽高占屏比：居中但收紧，四周留出正文供拖滑块时实时对照 */
+private const val WidthRatio = 0.72f
+private const val MaxHeightRatio = 0.68f
 
 /**
  * 边距配置弹窗。
@@ -58,7 +58,8 @@ class PaddingConfigDialog : BaseComposeDialogFragment() {
 
     override fun onStart() {
         super.onStart()
-        setupFragmentDialogWindow()
+        // M3 原生对话框：窗口退成全屏透明壳，自身不画遮罩，正文透出可见
+        setupSheetWindow()
     }
 
     @Composable
@@ -130,12 +131,11 @@ private val footerRows = listOf(
 )
 
 /**
- * 边距配置的内容：居中弹窗 + 三组滑块。
+ * 边距配置的内容：居中对话框 + 三组滑块。
  *
- * 外壳自己做而不是套通用大面板：
- * 后者是 `fillMaxHeight(ratio)` 的定高面板，而这里的内容要按屏高 85% 封顶后内部滚动
- * （与旧版 `NestedScrollView` + `setLayout(0.9f, WRAP_CONTENT)` 一致）。
- * 取色、形状、墨水屏灰阶与通用 M3 面板同源，在用户眼里是同一个弹窗。
+ * 用 [M3Dialog] 但把宽高收紧到 [WidthRatio] / [MaxHeightRatio]，四周留出正文——
+ * 拖滑块时要能当场看到阅读页重排。对话框自身不画遮罩，正文不会被压暗。
+ * 内容超出封顶高度时由内容区的 `verticalScroll` 自己滚（旧版 `NestedScrollView` 的行为）。
  */
 @Composable
 internal fun PaddingConfigDialogContent(
@@ -148,17 +148,20 @@ internal fun PaddingConfigDialogContent(
     onFooterLineChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    FragmentDialogSurface(
-        onDismiss = onDismiss,
-        modifier = modifier,
-        widthFraction = 0.9f,
+    M3Dialog(
+        show = true,
+        onDismissRequest = onDismiss,
+        title = stringResource(R.string.padding),
+        // 收紧尺寸、四周留正文：拖滑块时能当场看到阅读页重排
+        widthFraction = WidthRatio,
         maxHeightFraction = MaxHeightRatio,
-        contentPadding = PaddingValues(AppSpacing.md),
     ) {
         Column(
-            // 内容区自己滚：外壳已按 maxHeightFraction 封顶，这里给无限高度 + verticalScroll
+            // 内容区自己滚：对话框已按 maxHeightFraction 封顶，这里给无限高度 + verticalScroll
             // 不会崩（无限高度 + LazyColumn 才会崩在测量阶段）
-            modifier = Modifier.verticalScroll(rememberScrollState()),
+            modifier = modifier
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = AppSpacing.md, vertical = AppSpacing.sm),
         ) {
             PaddingGroup(
                 title = stringResource(R.string.header),

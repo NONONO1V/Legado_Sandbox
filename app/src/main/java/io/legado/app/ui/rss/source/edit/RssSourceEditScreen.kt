@@ -8,10 +8,11 @@ import androidx.compose.ui.text.font.FontWeight
 import io.legado.app.ui.theme.appRadius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -67,8 +68,6 @@ import kotlinx.coroutines.launch
 import kotlin.math.abs
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Checkbox
@@ -352,98 +351,79 @@ fun RssSourceEditScreen(
             }
         } else {
             Column(modifier = Modifier.fillMaxSize().padding(paddingValues)) {
-                // 顶部属性卡：开关 + 两个下拉收进同一张卡，左右边距与下方 Tabs 对齐。
-                // 旧版是两行各自横滚、下拉固定 140dp 带悬浮标签，窄屏上挤且留白孤悬。
-                Card(
+                // 顶部属性区：固定 60dp 单行横向滚动，不套卡片。
+                // 60dp 容得下 M3 原生 Checkbox(48dp) 与下拉输入框(56dp)，无需自绘触发器；
+                // 选项不换行，超出屏宽横向滚动。
+                Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.sm),
-                    // M3 Filled Card：surfaceContainer 填充、无描边，靠色阶与页面分层
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    ),
-                    shape = MaterialTheme.shapes.medium,
+                        .height(60.dp)
+                        .padding(horizontal = AppSpacing.lg)
+                        .horizontalScroll(rememberScrollState()),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(AppSpacing.md),
                 ) {
-                    // M3 1.4 Card 无 contentPadding，内边距由本 Column 自控
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(AppSpacing.md),
-                        verticalArrangement = Arrangement.spacedBy(AppSpacing.sm),
+                    CheckRow(
+                        text = stringResource(R.string.is_enable),
+                        checked = state.enabled,
+                        onCheckedChange = { actions.onFlagChange(RssEditFlag.Enabled, it) },
+                    )
+                    CheckRow(
+                        text = stringResource(R.string.single_url),
+                        checked = state.singleUrl,
+                        onCheckedChange = { actions.onFlagChange(RssEditFlag.SingleUrl, it) },
+                    )
+                    CheckRow(
+                        text = stringResource(R.string.auto_save_cookie),
+                        checked = state.enabledCookieJar,
+                        onCheckedChange = { actions.onFlagChange(RssEditFlag.CookieJar, it) },
+                    )
+                    CheckRow(
+                        text = stringResource(R.string.enable_preload),
+                        checked = state.preload,
+                        onCheckedChange = { actions.onFlagChange(RssEditFlag.Preload, it) },
+                    )
+                    // 两个下拉沿用旧布局的 @array 条目。横向滚动容器内宽度无上限，
+                    // M3Select 内部 TextField 用 fillMaxWidth，故给固定宽度保证可测量。
+                    Row(
+                        modifier = Modifier.width(200.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
                     ) {
-                        // FlowRow 按可用宽度自动换行，4 个开关自然对齐
-                        FlowRow(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(AppSpacing.lg),
-                            verticalArrangement = Arrangement.spacedBy(AppSpacing.xs),
+                        Text(
+                            text = stringResource(R.string.book_type),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        M3Select(
+                            value = rssTypes.getOrElse(state.typeIndex) { rssTypes[0] },
+                            expanded = typeExpanded,
+                            onExpandedChange = { typeExpanded = it },
+                            modifier = Modifier.weight(1f),
                         ) {
-                            CheckRow(
-                                text = stringResource(R.string.is_enable),
-                                checked = state.enabled,
-                                onCheckedChange = {
-                                    actions.onFlagChange(RssEditFlag.Enabled, it)
-                                },
-                            )
-                            CheckRow(
-                                text = stringResource(R.string.single_url),
-                                checked = state.singleUrl,
-                                onCheckedChange = {
-                                    actions.onFlagChange(RssEditFlag.SingleUrl, it)
-                                },
-                            )
-                            CheckRow(
-                                text = stringResource(R.string.auto_save_cookie),
-                                checked = state.enabledCookieJar,
-                                onCheckedChange = {
-                                    actions.onFlagChange(RssEditFlag.CookieJar, it)
-                                },
-                            )
-                            CheckRow(
-                                text = stringResource(R.string.enable_preload),
-                                checked = state.preload,
-                                onCheckedChange = {
-                                    actions.onFlagChange(RssEditFlag.Preload, it)
-                                },
-                            )
-                        }
-
-                        // 两个下拉各占一半，行内标签取代悬浮小字，沿用旧布局的 @array 条目
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(AppSpacing.md),
-                        ) {
-                            Text(
-                                text = stringResource(R.string.book_type),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            M3Select(
-                                value = rssTypes.getOrElse(state.typeIndex) { rssTypes[0] },
-                                expanded = typeExpanded,
-                                onExpandedChange = { typeExpanded = it },
-                                modifier = Modifier.weight(1f),
-                            ) {
-                                // 用普通 for 而不是 forEachIndexed：后者的 inline lambda
-                                // 不是 composable，里面调 @Composable 组件会编译不过
-                                for (index in rssTypes.indices) {
-                                    DropdownMenuItem(text = { Text(rssTypes[index]) }, leadingIcon = { RadioButton(selected = index == state.typeIndex, onClick = {}) }, onClick = { actions.onTypeIndexChange(index) })
-                                }
+                            for (index in rssTypes.indices) {
+                                DropdownMenuItem(text = { Text(rssTypes[index]) }, leadingIcon = { RadioButton(selected = index == state.typeIndex, onClick = {}) }, onClick = { actions.onTypeIndexChange(index) })
                             }
-                            Text(
-                                text = stringResource(R.string.layout_type),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            M3Select(
-                                value = layoutTypes.getOrElse(state.articleStyleIndex) { layoutTypes[0] },
-                                expanded = styleExpanded,
-                                onExpandedChange = { styleExpanded = it },
-                                modifier = Modifier.weight(1f),
-                            ) {
-                                for (index in layoutTypes.indices) {
-                                    DropdownMenuItem(text = { Text(layoutTypes[index]) }, leadingIcon = { RadioButton(selected = index == state.articleStyleIndex, onClick = {}) }, onClick = { actions.onArticleStyleIndexChange(index) })
-                                }
+                        }
+                    }
+                    Row(
+                        modifier = Modifier.width(200.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.layout_type),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        M3Select(
+                            value = layoutTypes.getOrElse(state.articleStyleIndex) { layoutTypes[0] },
+                            expanded = styleExpanded,
+                            onExpandedChange = { styleExpanded = it },
+                            modifier = Modifier.weight(1f),
+                        ) {
+                            for (index in layoutTypes.indices) {
+                                DropdownMenuItem(text = { Text(layoutTypes[index]) }, leadingIcon = { RadioButton(selected = index == state.articleStyleIndex, onClick = {}) }, onClick = { actions.onArticleStyleIndexChange(index) })
                             }
                         }
                     }
@@ -706,7 +686,7 @@ private fun CheckRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Checkbox(checked = checked, onCheckedChange = onCheckedChange)
-        Spacer(modifier = Modifier.width(AppSpacing.sm))
+        Spacer(modifier = Modifier.width(AppSpacing.xs))
         Text(
             text = text,
             style = MaterialTheme.typography.bodyMedium,

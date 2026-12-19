@@ -25,11 +25,11 @@ import io.legado.app.R
 import io.legado.app.base.BaseComposeDialogFragment
 import io.legado.app.constant.EventBus
 import io.legado.app.help.config.ReadBookConfig
-import io.legado.app.ui.book.read.config.setupReadConfigWindow
 import io.legado.app.ui.file.HandleFileContract
 import io.legado.app.ui.font.FontSelectDialog
 import io.legado.app.ui.widget.components.M3ChoiceDialog
 import io.legado.app.ui.widget.components.ScrollArea
+import io.legado.app.ui.widget.components.setupSheetWindow
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.utils.RealPathUtil
 import io.legado.app.utils.observeEvent
@@ -54,7 +54,8 @@ import androidx.compose.ui.text.style.TextOverflow
  * 把焦点输入框顶回可视区、`offsetDescendantRectToMyCoords` 算悬浮预览）。
  * 本版换成 [BaseComposeDialogFragment] + [HighlightRuleEditPanel]：
  *
- * - 窗口尺寸/贴底/圆角/墨水屏交给 `setupReadConfigWindow` 与 `ReadConfigDialogSurface`；
+ * - 窗口是全屏透明壳（[setupSheetWindow]），贴底/圆角/遮罩/下拉手势交给 M3 原生
+ *   `ModalBottomSheet`，墨水屏灰阶仍由基类挂在窗口 content 上；
  * - 表单五张卡片由面板声明式铺开，下拉从 `Spinner` 换成下拉选择框；
  * - 悬浮预览的显隐改成「预览卡在滚动内容里的固定偏移 − 已滚距离 > 视口高度」，
  *   滚动量直接读 `ScrollState`，不再做 View 坐标换算，也不必再手动上移窗口躲键盘
@@ -127,7 +128,8 @@ class HighlightRuleEditDialog @JvmOverloads constructor(
         super.onStart()
         // 表单里有十几个输入框，键盘弹出时窗口必须跟着缩短，否则底部字段落到键盘后面
         dialog?.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
-        setupReadConfigWindow(heightFraction = 0.6f)
+        // M3 原生抽屉：窗口退成全屏透明壳，遮罩/圆角/下拉手势由 ModalBottomSheet 独占
+        setupSheetWindow()
     }
 
     override fun observeLiveBus() {

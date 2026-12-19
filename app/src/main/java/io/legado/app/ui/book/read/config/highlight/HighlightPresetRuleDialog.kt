@@ -22,16 +22,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.legado.app.R
 import io.legado.app.base.BaseComposeDialogFragment
-import io.legado.app.ui.shwidget.FragmentDialogSurface
-import io.legado.app.ui.shwidget.setupFragmentDialogWindow
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.widget.components.M3Sheet
+import io.legado.app.ui.widget.components.setupSheetWindow
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 /**
@@ -40,13 +38,12 @@ import androidx.compose.material3.CardDefaults
  * 旧版是 `BaseDialogFragment` + 三个 XML 布局 + `RecyclerAdapter`，自己用
  * `bottomBackground` / `ColorUtils.blendColors` 算 6 个色值并 `setTint`，
  * 还用 `BottomSheetBehavior` 提供下拉收起手势。本版统一到
- * [BaseComposeDialogFragment] + [FragmentDialogSurface] 的 `bottomAligned` 形态：
+ * [BaseComposeDialogFragment] + M3 原生 [M3Sheet]（ModalBottomSheet）：
  *
  * - 颜色全部走 MaterialTheme.colorScheme（卡片 / 描边 / 预览框 / 强调按钮），
  *   手工取色与 `observeLiveBus()` 里针对 `UP_CONFIG` 的重算一并删除；
- * - 沿用第 14 批 `SearchSourceStatusDialog` 口径：项目里底部面板 / 抽屉
- *   都会另开一层窗口，与本基类「Fragment 本身就是弹窗」冲突，故不套用，
- *   代价是失去下拉收起手势，关闭走标题栏 X / 点遮罩 / 返回键；
+ * - 外层 Fragment 窗口退成全屏透明壳（[setupSheetWindow]），由原生 sheet 独占
+ *   遮罩/圆角/下拉手势，恢复下拉收起；关闭走标题栏 X / 下拉 / 点遮罩 / 返回键；
  * - 预览口径：列表卡片直接复用编辑面板的 [HighlightRulePreviewBlock]（同一套自绘链路），
  *   只把底色换成卡片次级底、去掉描边、字号跟 `MaterialTheme.typography.bodyMedium`、限 3 行；
  *   这样九宫格背景图、SVG 波浪下划线、命中段逐字留白在列表里就已可见。
@@ -72,8 +69,8 @@ class HighlightPresetRuleDialog() : BaseComposeDialogFragment() {
 
     override fun onStart() {
         super.onStart()
-        // 全屏透明窗口；贴底面板自己吃 60% 屏高（见 SheetHeightFraction）
-        setupFragmentDialogWindow()
+        // M3 原生抽屉：窗口退成全屏透明壳，遮罩/圆角/下拉手势由 ModalBottomSheet 独占
+        setupSheetWindow()
     }
 
     @Composable
@@ -84,17 +81,12 @@ class HighlightPresetRuleDialog() : BaseComposeDialogFragment() {
         val rules = remember(context) { HighlightRuleStore.defaultPresetRules(context) }
         val defaultGroup = host.arguments?.getString("defaultGroup")
 
-        FragmentDialogSurface(
-            onDismiss = dismiss,
-            bottomAligned = true,
-            heightFraction = SheetHeightFraction,
+        M3Sheet(
+            show = true,
+            onDismissRequest = dismiss,
             title = stringResource(R.string.highlight_rule_preset),
             subtitle = stringResource(R.string.highlight_rule_preset_hint),
-            titleActions = {
-                IconButton(onClick = dismiss) {
-                    Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.back))
-                }
-            },
+            maxHeightFraction = SheetHeightFraction,
         ) {
             LazyColumn(
                 modifier = Modifier
@@ -131,7 +123,8 @@ private fun PresetRuleCard(
     val fonts = LocalAppFonts.current
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        // Sheet 背景是 surfaceContainerLow，卡片提高一档到 surfaceContainer 才能拉开层级
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
 
@@ -189,5 +182,5 @@ private fun PresetRuleCard(
     }
 }
 
-/** 贴底面板期望高度 60% 屏高；全局上限见 AppDimens.PANEL_MAX_HEIGHT_FRACTION（现 80%） */
-private const val SheetHeightFraction = 0.6f
+/** 贴底面板期望高度 80% 屏高；全局上限见 AppDimens.PANEL_MAX_HEIGHT_FRACTION（现 80%） */
+private const val SheetHeightFraction = 0.8f

@@ -17,6 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.DialogFragment
 import io.legado.app.R
@@ -133,6 +134,8 @@ internal fun ReadConfigDialogSurface(
     actions: (@Composable () -> Unit)? = null,
     bottomBar: (@Composable ColumnScope.() -> Unit)? = null,
     panelAlpha: Float = 1f,
+    // 描边宽度：默认 1.dp 保持其它阅读配置弹窗观感；传 0.dp 走 M3 原生无描边面板
+    borderWidth: Dp = 1.dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val context = LocalContext.current
@@ -152,16 +155,20 @@ internal fun ReadConfigDialogSurface(
                 Surface(
             modifier = modifier.fillMaxSize(),
             color = containerColor,
+            // M3 原生 shapes：随主题圆角档位联动，等价于旧的 RoundedCornerShape(appRadius())
             shape = if (centered) {
-                RoundedCornerShape(appRadius())
+                MaterialTheme.shapes.large
             } else {
-
                 RoundedCornerShape(
                     topStart = appRadius(),
                     topEnd = appRadius(),
                 )
             },
-            border = if (1.dp > 0.dp) BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant) else null,
+            border = if (borderWidth > 0.dp) {
+                BorderStroke(borderWidth, MaterialTheme.colorScheme.outlineVariant)
+            } else {
+                null
+            },
         ) {
             Column(modifier = Modifier.padding(PaddingValues(0.dp))) {
 

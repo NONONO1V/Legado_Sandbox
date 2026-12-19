@@ -124,6 +124,8 @@ fun ModernRssContent(
                 showExpand = sortTitles.size >= TAG_EXPAND_THRESHOLD,
                 onExpand = { showSortPicker = true },
             )
+            // 分类标签条与内容列表之间留白，沿用本页标签条之间的行间距口径
+            Spacer(Modifier.height(AppDimens.exploreShowTabRowSpacing))
         }
         Box(
             Modifier

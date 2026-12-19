@@ -8,10 +8,11 @@ import androidx.compose.ui.text.font.FontWeight
 import io.legado.app.ui.theme.appRadius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -67,8 +68,6 @@ import kotlinx.coroutines.launch
 import kotlin.math.abs
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Checkbox
@@ -362,99 +361,69 @@ fun BookSourceEditScreen(
             }
         } else {
             Column(modifier = Modifier.fillMaxSize().padding(paddingValues)) {
-                // 书源属性卡：开关 + 类型收进同一张卡，左右边距与下方 Tabs 对齐。
-                // 旧版是三行各自横滚、开关硬编码两行，窄屏换行错位、类型下拉孤悬留白。
-                Card(
+                // 书源属性区：固定 60dp 单行横向滚动，不套卡片。
+                // 60dp 容得下 M3 原生 Checkbox(48dp) 与下拉输入框(56dp)，无需自绘触发器；
+                // 选项不换行，超出屏宽横向滚动。
+                Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.sm),
-                    // M3 Filled Card：surfaceContainer 填充、无描边，靠色阶与页面分层
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    ),
-                    shape = MaterialTheme.shapes.medium,
+                        .height(60.dp)
+                        .padding(horizontal = AppSpacing.lg)
+                        .horizontalScroll(rememberScrollState()),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(AppSpacing.md),
                 ) {
-                    // M3 1.4 Card 无 contentPadding，内边距由本 Column 自控
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(AppSpacing.md),
-                        verticalArrangement = Arrangement.spacedBy(AppSpacing.sm),
+                    CheckRow(
+                        text = stringResource(R.string.is_enable),
+                        checked = state.enabled,
+                        onCheckedChange = { actions.onFlagChange(BookEditFlag.Enabled, it) },
+                    )
+                    CheckRow(
+                        text = stringResource(R.string.discovery),
+                        checked = state.enabledExplore,
+                        onCheckedChange = { actions.onFlagChange(BookEditFlag.EnabledExplore, it) },
+                    )
+                    CheckRow(
+                        text = stringResource(R.string.auto_save_cookie),
+                        checked = state.enabledCookieJar,
+                        onCheckedChange = { actions.onFlagChange(BookEditFlag.EnabledCookieJar, it) },
+                    )
+                    CheckRow(
+                        text = stringResource(R.string.is_event_listener),
+                        checked = state.eventListener,
+                        onCheckedChange = { actions.onFlagChange(BookEditFlag.EventListener, it) },
+                    )
+                    CheckRow(
+                        text = stringResource(R.string.custom_button),
+                        checked = state.customButton,
+                        onCheckedChange = { actions.onFlagChange(BookEditFlag.CustomButton, it) },
+                    )
+                    CheckRow(
+                        text = stringResource(R.string.next_page_lazy_load),
+                        checked = state.nextPageLazyLoad,
+                        onCheckedChange = { actions.onFlagChange(BookEditFlag.NextPageLazyLoad, it) },
+                    )
+                    // 沿用旧布局的 @array/book_type，0..4 直接对应下标。
+                    // 横向滚动容器内宽度无上限，M3Select 内部 TextField 用 fillMaxWidth，
+                    // 故给固定宽度保证可测量。
+                    Row(
+                        modifier = Modifier.width(200.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
                     ) {
-                        // 6 个开关 + 类型同处一个 FlowRow：宽屏时一行放下，窄屏按宽度自然换行
-                        FlowRow(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(AppSpacing.lg),
-                            verticalArrangement = Arrangement.spacedBy(AppSpacing.xs),
+                        Text(
+                            text = stringResource(R.string.book_type),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        M3Select(
+                            value = bookTypes.getOrElse(state.typeIndex) { bookTypes[0] },
+                            expanded = typeExpanded,
+                            onExpandedChange = { typeExpanded = it },
+                            modifier = Modifier.weight(1f),
                         ) {
-                            CheckRow(
-                                text = stringResource(R.string.is_enable),
-                                checked = state.enabled,
-                                onCheckedChange = {
-                                    actions.onFlagChange(BookEditFlag.Enabled, it)
-                                },
-                            )
-                            CheckRow(
-                                text = stringResource(R.string.discovery),
-                                checked = state.enabledExplore,
-                                onCheckedChange = {
-                                    actions.onFlagChange(BookEditFlag.EnabledExplore, it)
-                                },
-                            )
-                            CheckRow(
-                                text = stringResource(R.string.auto_save_cookie),
-                                checked = state.enabledCookieJar,
-                                onCheckedChange = {
-                                    actions.onFlagChange(BookEditFlag.EnabledCookieJar, it)
-                                },
-                            )
-                            CheckRow(
-                                text = stringResource(R.string.is_event_listener),
-                                checked = state.eventListener,
-                                onCheckedChange = {
-                                    actions.onFlagChange(BookEditFlag.EventListener, it)
-                                },
-                            )
-                            CheckRow(
-                                text = stringResource(R.string.custom_button),
-                                checked = state.customButton,
-                                onCheckedChange = {
-                                    actions.onFlagChange(BookEditFlag.CustomButton, it)
-                                },
-                            )
-                            CheckRow(
-                                text = stringResource(R.string.next_page_lazy_load),
-                                checked = state.nextPageLazyLoad,
-                                onCheckedChange = {
-                                    actions.onFlagChange(BookEditFlag.NextPageLazyLoad, it)
-                                },
-                            )
-                            // 类型：紧跟下一页懒加载，标签与下拉同处一行。
-                            // FlowRow 主轴测量无上限、M3Select 内部 TextField 又用 fillMaxWidth，
-                            // 故给固定宽度保证可测量；窄屏放不下时由 FlowRow 自然换行。
-                            Row(
-                                modifier = Modifier.width(200.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.book_type),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                                // 沿用旧布局的 @array/book_type，0..4 直接对应下标
-                                M3Select(
-                                    value = bookTypes.getOrElse(state.typeIndex) { bookTypes[0] },
-                                    expanded = typeExpanded,
-                                    onExpandedChange = { typeExpanded = it },
-                                    modifier = Modifier.weight(1f),
-                                ) {
-                                    // 用普通 for 而不是 forEachIndexed：后者的 inline lambda 不是
-                                    // composable，里面调 @Composable 组件会编译不过
-                                    for (index in bookTypes.indices) {
-                                        DropdownMenuItem(text = { Text(bookTypes[index]) }, leadingIcon = { RadioButton(selected = index == state.typeIndex, onClick = {}) }, onClick = { actions.onTypeIndexChange(index) })
-                                    }
-                                }
+                            for (index in bookTypes.indices) {
+                                DropdownMenuItem(text = { Text(bookTypes[index]) }, leadingIcon = { RadioButton(selected = index == state.typeIndex, onClick = {}) }, onClick = { actions.onTypeIndexChange(index) })
                             }
                         }
                     }
@@ -711,7 +680,7 @@ private fun CheckRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Checkbox(checked = checked, onCheckedChange = onCheckedChange)
-        Spacer(modifier = Modifier.width(AppSpacing.sm))
+        Spacer(modifier = Modifier.width(AppSpacing.xs))
         Text(
             text = text,
             style = MaterialTheme.typography.bodyMedium,

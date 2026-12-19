@@ -126,7 +126,8 @@ fun FragmentDialogSurface(
         // 贴底面板只圆朝里的那一侧，下缘与屏幕齐平
         RoundedCornerShape(topStart = appRadius(), topEnd = appRadius())
     } else {
-        RoundedCornerShape(appRadius())
+        // M3 原生 shapes：随主题圆角档位联动，等价于旧的 RoundedCornerShape(appRadius())
+        MaterialTheme.shapes.large
     }
     BoxWithConstraints(
         modifier = Modifier

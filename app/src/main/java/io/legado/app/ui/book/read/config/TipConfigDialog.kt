@@ -70,8 +70,12 @@ import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import io.legado.app.ui.widget.components.M3Dialog
+import io.legado.app.ui.widget.components.setupSheetWindow
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import io.legado.app.ui.theme.AppIcons
@@ -111,7 +115,7 @@ private val TipSwatchSize = 18.dp
 /**
  * 阅读页「信息」配置弹窗。
  *
- * 形态：**居中对话框**（[setupReadConfigWindow] 的 centered 分支），不是贴底抽屉。
+ * 形态：**M3 原生居中对话框**（[M3Dialog]，基于 BasicAlertDialog），不是贴底抽屉。
  * 与「界面」页互斥串联：界面页点「信息」先关自己再打开本页；本页关闭时由
  * [ReadBookActivity.showReadStyle] 把界面页弹回来，两个窗口从不叠在一起。
  *
@@ -176,7 +180,8 @@ class TipConfigDialog : BaseComposeDialogFragment() {
 
     override fun onStart() {
         super.onStart()
-        setupReadConfigWindow(heightFraction = 0.8f, centered = true)
+        // M3 原生对话框：窗口退成全屏透明壳，遮罩/圆角/点外部关闭由 BasicAlertDialog 独占
+        setupSheetWindow()
         // 导入/恢复的配置可能越界，回落到量程内，避免取模式名时下标越界
         val modes = requireContext().resources.getStringArray(R.array.title_split_modes)
         ReadBookConfig.titleSplitMode = ReadBookConfig.titleSplitMode.coerceIn(modes.indices)
@@ -251,12 +256,27 @@ class TipConfigDialog : BaseComposeDialogFragment() {
         } else {
             null
         }
+        // 子面板才显示返回箭头；显式标注类型，避免 if（lambda / null）在 @Composable 函数类型上推断歧义
+        val backNavIcon: (@Composable () -> Unit)? = if (backAction != null) {
+            {
+                IconButton(onClick = backAction) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
+                        contentDescription = stringResource(R.string.back),
+                    )
+                }
+            }
+        } else {
+            null
+        }
 
-        ReadConfigDialogSurface(
+        M3Dialog(
+            show = true,
+            onDismissRequest = { dismissAllowingStateLoss() },
             title = if (isSubPanel) "$baseTitle · $subTitle" else baseTitle,
-            onDismiss = { dismissAllowingStateLoss() },
-            onBack = backAction,
-            centered = true,
+            maxHeightFraction = 0.8f,
+            fillHeight = true,
+            startAction = backNavIcon,
             bottomBar = {
                 // 常驻槽位，只在编辑子面板时画按钮；比 if/null 分支更好推断，
                 // 也让按钮固定在不随内容滚动的窗口底部
@@ -1297,7 +1317,7 @@ private fun InlineChoicePanel(
 
 /**
  * 内联文本编辑子面板：单行输入或带占位符的多行模板编辑器。
- * 取消/确认由窗口底部的 [ReadConfigDialogSurface] bottomBar 承载，滚动时始终可见；
+ * 取消/确认由对话框底部的 [M3Dialog] bottomBar 承载，滚动时始终可见；
  * 草稿由 Fragment 持有，见 [TipConfigDialog] 的 editorDraft。
  */
 @OptIn(ExperimentalLayoutApi::class)

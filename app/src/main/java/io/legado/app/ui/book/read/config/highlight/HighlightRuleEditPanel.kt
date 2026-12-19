@@ -50,9 +50,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.legado.app.R
-import io.legado.app.ui.book.read.config.ReadConfigDialogSurface
 import io.legado.app.ui.widget.components.ScrollArea
 import io.legado.app.ui.widget.components.M3Select
+import io.legado.app.ui.widget.components.M3Sheet
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
 import kotlinx.coroutines.Dispatchers
@@ -67,8 +67,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Slider
-import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.OutlinedCard
 
 /**
  * 编辑弹窗里各输入框的**原始文本**。
@@ -149,12 +149,14 @@ internal fun HighlightRuleEditPanel(
         }
     }
 
-    ReadConfigDialogSurface(
+    M3Sheet(
+        show = true,
+        onDismissRequest = onDismiss,
         title = stringResource(
             if (isNewRule) R.string.highlight_rule_add else R.string.highlight_rule_edit,
         ),
-        onDismiss = onDismiss,
-        actions = {
+        maxHeightFraction = 0.8f,
+        endAction = {
             Button(onClick = onSave, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.action_save)) }
         },
     ) {
@@ -302,9 +304,9 @@ private fun InfoCard(
         stringResource(R.string.highlight_rule_theme_scope_dark),
     )
 
-    Card(
+    OutlinedCard(
         modifier = Modifier,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
 
@@ -388,30 +390,19 @@ private fun InfoCard(
                         Spacer(modifier = Modifier.height(AppSpacing.md))
                         FieldLabel(stringResource(R.string.highlight_rule_layout_scope))
                         Spacer(modifier = Modifier.height(AppSpacing.sm))
-                        // 旧版是个 focusable=false 的 EditText，点开多选对话框；这里换成只读触发框
-                        Box(
+                        // M3 原生只读字段：点整字段拉起多选对话框，不再自绘描边框
+                        OutlinedTextField(
+                            value = layoutScopeLabel(rule.layoutScope),
+                            onValueChange = {},
+                            readOnly = true,
+                            singleLine = true,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(appRadius()))
-                                .border(
-                                    width = 1.dp,
-                                    color = MaterialTheme.colorScheme.outline,
-                                    shape = RoundedCornerShape(appRadius()),
-                                )
-                                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                                .clickable { onPickLayoutScope() }
-                                .padding(horizontal = AppSpacing.md, vertical = AppSpacing.sm),
-                        ) {
-                            Text(
-                                text = layoutScopeLabel(rule.layoutScope),
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontFamily = LocalAppFonts.current.body,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
+                                .clickable { onPickLayoutScope() },
+                            textStyle = MaterialTheme.typography.bodyMedium.copy(
+                                fontFamily = LocalAppFonts.current.body,
+                            ),
+                        )
 
                         Spacer(modifier = Modifier.height(AppSpacing.md))
                         FieldLabel(stringResource(R.string.highlight_rule_theme_scope))
@@ -492,9 +483,9 @@ private fun CssCard(
     onRuleChange: (HighlightRule) -> Unit,
 ) {
     val hasCss = rule.css != null
-    Card(
+    OutlinedCard(
         modifier = Modifier,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
 
@@ -561,9 +552,9 @@ private fun StyleCard(
         stringResource(R.string.highlight_rule_bg_fit_nine),
     )
 
-    Card(
+    OutlinedCard(
         modifier = Modifier,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
 
@@ -571,36 +562,26 @@ private fun StyleCard(
                         FieldLabel(stringResource(R.string.highlight_rule_font_label))
                         Spacer(modifier = Modifier.height(AppSpacing.sm))
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            // 只读展示字体文件名，点一下或点「选择」都拉起字体选择弹窗
-                            Box(
+                            // M3 原生只读字段：点字段或「选择」都拉起字体选择弹窗，不再自绘描边框
+                            OutlinedTextField(
+                                value = rule.fontDisplayName().ifBlank {
+                                    stringResource(R.string.highlight_rule_font_hint)
+                                },
+                                onValueChange = {},
+                                readOnly = true,
+                                singleLine = true,
                                 modifier = Modifier
                                     .weight(1f)
-                                    .clip(RoundedCornerShape(appRadius()))
-                                    .border(
-                                        width = 1.dp,
-                                        color = MaterialTheme.colorScheme.outline,
-                                        shape = RoundedCornerShape(appRadius()),
-                                    )
-                                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                                    .clickable { onPickFont() }
-                                    .padding(horizontal = AppSpacing.md, vertical = AppSpacing.sm),
-                            ) {
-                                Text(
-                                    text = rule.fontDisplayName().ifBlank {
-                                        stringResource(R.string.highlight_rule_font_hint)
+                                    .clickable { onPickFont() },
+                                textStyle = MaterialTheme.typography.bodyMedium.copy(
+                                    fontFamily = LocalAppFonts.current.body,
+                                    color = if (rule.font.isNullOrBlank()) {
+                                        MaterialTheme.colorScheme.onSurfaceVariant
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurface
                                     },
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        fontFamily = LocalAppFonts.current.body,
-                                        color = if (rule.font.isNullOrBlank()) {
-                                            MaterialTheme.colorScheme.onSurfaceVariant
-                                        } else {
-                                            MaterialTheme.colorScheme.onSurface
-                                        },
-                                    ),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            }
+                                ),
+                            )
                             Spacer(modifier = Modifier.width(AppSpacing.sm))
                             OutlinedButton(onClick = onPickFont, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.highlight_rule_pick)) }
                         }
@@ -920,9 +901,9 @@ private fun SpacingCard(
     texts: RuleFieldTexts,
     onTextsChange: (RuleFieldTexts) -> Unit,
 ) {
-    Card(
+    OutlinedCard(
         modifier = Modifier,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
 
@@ -982,9 +963,9 @@ private fun LineSpacingCard(
     onTextsChange: (RuleFieldTexts) -> Unit,
     onRuleChange: (HighlightRule) -> Unit,
 ) {
-    Card(
+    OutlinedCard(
         modifier = Modifier,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
 
@@ -1030,9 +1011,9 @@ private fun PreviewCard(
     /** 卡片底边在视口内的位置（含滚动偏移），由调用方补上滚距离还原成内容坐标 */
     onBottomInContent: (Float) -> Unit,
 ) {
-    Card(
+    OutlinedCard(
         modifier = Modifier,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
 
@@ -1058,12 +1039,12 @@ private fun PreviewCard(
 @Composable
 private fun FloatingPreview(rule: HighlightRule) {
 
-    Card(
+    OutlinedCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = AppSpacing.md, vertical = AppSpacing.md)
             .pointerInput(Unit) { detectTapGestures { } },
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
 

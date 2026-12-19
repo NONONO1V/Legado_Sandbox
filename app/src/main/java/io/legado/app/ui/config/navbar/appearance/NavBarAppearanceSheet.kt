@@ -4,7 +4,6 @@ import io.legado.app.ui.theme.appRadius
 import android.content.Context
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -14,6 +13,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -29,6 +29,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -54,7 +55,7 @@ import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.SpaceDashboard
 import androidx.compose.material.icons.outlined.VisibilityOff
-import androidx.compose.material3.Card
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.CardDefaults
 
 /**
@@ -72,6 +73,10 @@ data class NavBarPreset(
 ) {
     val hidden: Boolean get() = layoutMode == NavigationBarConfig.LAYOUT_HIDE
     val floating: Boolean get() = layoutMode == NavigationBarConfig.LAYOUT_FLOATING
+    /** 与 [NavigationBarConfig.hasBackground] 同源：决定预览画实底还是半透明材质底 */
+    val hasBackground: Boolean
+        get() = layoutMode == NavigationBarConfig.LAYOUT_STANDARD ||
+            effectMode == NavigationBarConfig.EFFECT_SOLID
 }
 
 /** 页面状态：只带"当前生效的形态" */
@@ -199,7 +204,7 @@ fun NavBarAppearanceSheet(
             modifier = Modifier
                 .padding(horizontal = AppSpacing.lg)
                 .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(AppSpacing.sm),
+            verticalArrangement = Arrangement.spacedBy(AppSpacing.md),
         ) {
             Text(
                 text = stringResource(R.string.nav_bar_appearance_summary),
@@ -259,9 +264,9 @@ private fun updateNavBarAppearance(
 /**
  * 一张形态卡：底栏缩略图 + 名称 + 说明，选中项用 M3 [RadioButton]。
  *
- * 单选语义交给原生 [RadioButton]：选中态、按压 ripple 与对勾动画都由 M3 提供，
- * 不再自绘圆底对勾，也不给卡片加主色描边——卡片自身保持 M3 `surfaceContainerLow`
- * 底色，靠 RadioButton 的选中圆点区分，符合 M3 单选列表的规范观感。
+ * 用 M3 [OutlinedCard] 让 7 个选项各自成卡、彼此分开；单选语义交给原生 [RadioButton]：
+ * 选中态、按压 ripple 与对勾动画都由 M3 提供，不再自绘圆底对勾或主色描边，
+ * 靠 RadioButton 的选中圆点区分，符合 M3 单选列表的规范观感。
  *
  * 整张卡片仍是点击热区（缩略图与标题行都可点），RadioButton 复用同一个 [onClick]，
  * 两者指向同一动作，不会出现两个选中态打架。
@@ -273,8 +278,7 @@ private fun NavBarPresetCard(
     showLabels: Boolean,
     onClick: () -> Unit,
 ) {
-
-    Card(
+    OutlinedCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(appRadius()))
@@ -283,66 +287,67 @@ private fun NavBarPresetCard(
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                 onClick = onClick,
             ),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        // 抽屉背景是 surfaceContainerLow，卡片提高一档到 surfaceContainer 才能拉开层级
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {
-        Column(modifier = Modifier.padding(AppSpacing.lg)) {
-
-                    Column(modifier = Modifier.padding(AppSpacing.md)) {
-                        if (preset.hidden) {
-                            // 「关闭底栏」没有底栏可预览：左侧 eye-off 图标垂直居中，右侧一列标题 + 说明
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(imageVector = Icons.Outlined.VisibilityOff, contentDescription = null, modifier = Modifier.padding(end = AppSpacing.sm).size(AppIcons.md), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = stringResource(preset.titleRes),
-                                        style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                    Spacer(modifier = Modifier.height(2.dp))
-                                    Text(
-                                        text = stringResource(preset.summaryRes),
-                                        style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
-                                        maxLines = 2,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                }
-                                RadioButton(selected = selected, onClick = onClick)
-                            }
-                        } else {
-                            NavBarPresetPreview(preset = preset, showLabels = showLabels)
-                            Spacer(modifier = Modifier.height(AppSpacing.sm))
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(
-                                    text = stringResource(preset.titleRes),
-                                    style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.weight(1f),
-                                )
-                                RadioButton(selected = selected, onClick = onClick)
-                            }
-                            Text(
-                                text = stringResource(preset.summaryRes),
-                                style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
+        Column(modifier = Modifier.padding(AppSpacing.md)) {
+            if (preset.hidden) {
+                // 「关闭底栏」没有底栏可预览：左侧 eye-off 图标垂直居中，右侧一列标题 + 说明
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(imageVector = Icons.Outlined.VisibilityOff, contentDescription = null, modifier = Modifier.padding(end = AppSpacing.sm).size(AppIcons.md), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(preset.titleRes),
+                            style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = stringResource(preset.summaryRes),
+                            style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
-
+                    RadioButton(selected = selected, onClick = onClick)
+                }
+            } else {
+                NavBarPresetPreview(preset = preset, showLabels = showLabels)
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = stringResource(preset.titleRes),
+                        style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
+                    )
+                    RadioButton(selected = selected, onClick = onClick)
+                }
+                Text(
+                    text = stringResource(preset.summaryRes),
+                    style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
     }
 }
 
 /**
- * 底栏缩略图。
+ * 底栏缩略图：按实际底栏的几何与条目外观等比呈现。
  *
- * 不另画一套符号，直接用**真实的底栏条目**（[NavigationBarConfig.items] 的图标与标题），
- * 所以预览与真机一致；选中项画成主色胶囊。
+ * 对齐 `MainRoot.rememberBottomBarGeometry` + `MainBottomBar`：
+ * - 悬浮档左右 20dp 边距、底部 10dp 边距、28dp 圆角；标准档全宽直角；两者内容高度均为
+ *   M3 `NavigationBar` 的 80dp；
+ * - 选中 indicator 为 56×32dp 胶囊，色用 secondaryContainer，圆角跟随 [appRadius] 并钳到
+ *   半高，与真实底栏自绘的 indicator 同规格；
+ * - 图标 24dp、标签用 M3 labelMedium 且常显，条目直接取 [NavigationBarConfig.items]。
  *
- * 「关闭底栏」预设没有底栏可预览，由调用方 [NavBarPresetCard] 单独处理
- * （叉号放在标题左边），这里只负责画正常底栏的缩略图。
+ * 有底色档画实底，无底色档画半透明底近似磨砂/玻璃的通透观感。「关闭底栏」没有底栏可预览，
+ * 由调用方 [NavBarPresetCard] 单独处理（叉号放在标题左边）。
  */
 @Composable
 private fun NavBarPresetPreview(
@@ -350,21 +355,35 @@ private fun NavBarPresetPreview(
     showLabels: Boolean,
     modifier: Modifier = Modifier,
 ) {
-
+    val floating = preset.floating
+    val barShape = if (floating) RoundedCornerShape(28.dp) else RoundedCornerShape(0.dp)
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(64.dp),
-        contentAlignment = Alignment.Center,
+            .height(100.dp),
+        contentAlignment = Alignment.BottomCenter,
     ) {
-        val barShape = RoundedCornerShape(if (preset.floating) 22.dp else 8.dp)
         Row(
             modifier = Modifier
-                .fillMaxWidth(if (preset.floating) 0.86f else 1f)
+                .fillMaxWidth()
+                .padding(horizontal = if (floating) 20.dp else 0.dp)
+                .then(if (floating) Modifier.padding(bottom = 10.dp) else Modifier)
+                .height(80.dp)
+                .then(
+                    if (floating && preset.hasBackground) {
+                        Modifier.shadow(elevation = 12.dp, shape = barShape)
+                    } else {
+                        Modifier
+                    },
+                )
                 .clip(barShape)
-                .background(MaterialTheme.colorScheme.surfaceContainerLow)
-                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, barShape)
-                .padding(horizontal = AppSpacing.xs, vertical = AppSpacing.xs),
+                .background(
+                    if (preset.hasBackground) {
+                        MaterialTheme.colorScheme.surfaceContainerLow
+                    } else {
+                        MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.55f)
+                    },
+                ),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             NavigationBarConfig.items.forEachIndexed { index, item ->
@@ -372,30 +391,34 @@ private fun NavBarPresetPreview(
                 Column(
                     modifier = Modifier
                         .weight(1f)
-                        .then(
-                            if (active) {
-                                Modifier.background(
-                                    MaterialTheme.colorScheme.primary.copy(alpha = 0.14f),
-                                    RoundedCornerShape(percent = 50),
-                                )
-                            } else {
-                                Modifier
-                            },
-                        )
-                        .padding(vertical = 3.dp),
+                        .fillMaxHeight(),
                     horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
                 ) {
-                    Icon(imageVector = navItemIcon(item.key), contentDescription = null, modifier = Modifier.size(16.dp), tint = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+                    Box(contentAlignment = Alignment.Center) {
+                        if (active) {
+                            Box(
+                                modifier = Modifier
+                                    .size(width = 56.dp, height = 32.dp)
+                                    .clip(RoundedCornerShape(minOf(appRadius(), 16.dp)))
+                                    .background(MaterialTheme.colorScheme.secondaryContainer),
+                            )
+                        }
+                        Icon(
+                            imageVector = navItemIcon(item.key),
+                            contentDescription = null,
+                            modifier = Modifier.size(24.dp),
+                            tint = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                     if (showLabels) {
                         Text(
                             text = stringResource(item.titleRes),
-                            // 颜色随选中态变，其余口径仍走原语
-                            style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant).copy(
+                            style = MaterialTheme.typography.labelMedium.copy(
                                 color = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                             ),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.padding(top = 1.dp),
                         )
                     }
                 }

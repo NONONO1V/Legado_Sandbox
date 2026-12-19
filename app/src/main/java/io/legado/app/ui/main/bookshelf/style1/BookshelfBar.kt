@@ -19,7 +19,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Tab
-import androidx.compose.material3.PrimaryTabRow
+import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -34,8 +34,8 @@ import io.legado.app.ui.theme.AppSpacing
 /**
  * 书架顶栏下方的两行导航：分组 Tab 与二级标签 chip。
  *
- * UI 直用 Material 3：分组行走 [PrimaryTabRow] + [Tab]（均分铺满、原生 state layer、
- * 自定义短下划线），标签行走 [FilterChip]。配色与排版全部取 `MaterialTheme`。
+ * UI 直用 Material 3：分组行走 [PrimaryScrollableTabRow] + [Tab]（按内容宽度、靠左堆叠、
+ * 原生 state layer、自定义短下划线），标签行走 [FilterChip]。配色与排版全部取 `MaterialTheme`。
  * 行为口径（切分组、长按编辑、标签筛选）保持不变。
  */
 @Composable
@@ -77,13 +77,15 @@ internal fun BookshelfBar(
 }
 
 /**
- * 分组 Tab 行：设计稿口径——[PrimaryTabRow] 把 tab 均分铺满整行，选中态「粗体文字 + 深色短下划线」，
- * 底部保留一条浅色分隔线。
+ * 分组 Tab 行：[PrimaryScrollableTabRow] 按内容宽度排列、靠左堆叠，选中态「粗体文字 + 深色短下划线」，
+ * 底部保留一条浅色分隔线。分组较多时可横向滚动，选中项由组件自动滚入视野。
  *
- * 用 [PrimaryTabRow] 而非 [androidx.compose.material3.PrimaryScrollableTabRow]：设计稿是均分铺满，
- * PrimaryTabRow 默认把每个 tab 撑到 1/n 行宽，正好对齐；Scrollable 档按内容收窄、靠左堆叠，不对。
+ * 用 [PrimaryScrollableTabRow] 而非 [androidx.compose.material3.PrimaryTabRow]：不要均分铺满——
+ * 前者按内容收窄、靠左堆叠、不撑满整行；后者把每个 tab 撑到 1/n 行宽。
+ * edgePadding 取 0、左留白交给外层 horizontal padding，与下方标签 chip 行的 `start` 对齐；
+ * 若用 M3 默认的 52dp，首个 tab 会被推到远离左边的位置。
  *
- * indicator 自定义而非用 M3 默认整格宽：设计稿的下划线只覆盖文字宽度（约 tab 宽的 3/5），
+ * indicator 自定义而非用 M3 默认整格宽：下划线只覆盖文字宽度，
  * 用 `TabIndicatorScope.tabIndicatorOffset` 定位后套一层 padding 收窄，配 primary 深色 + 顶部圆角。
  *
  * 长按编辑分组用 [combinedClickable] 挂在 [Tab] 的内容层（M3 Tab 本身没有长按回调）；
@@ -97,9 +99,14 @@ private fun GroupTabRow(
     onClick: (Int) -> Unit,
     onLongClick: (Int) -> Unit,
 ) {
-    PrimaryTabRow(
+    PrimaryScrollableTabRow(
         selectedTabIndex = selectedIndex,
-        modifier = Modifier.padding(top = AppSpacing.xs, bottom = AppSpacing.xs),
+        modifier = Modifier.padding(
+            horizontal = AppSpacing.lg,
+            vertical = AppSpacing.xs,
+        ),
+        // 左留白交给外层 horizontal padding，与下方标签 chip 行对齐；不用 M3 默认 52dp
+        edgePadding = 0.dp,
         containerColor = Color.Transparent,
         contentColor = MaterialTheme.colorScheme.primary,
         indicator = {

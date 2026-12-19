@@ -269,6 +269,8 @@ fun ModernExploreContent(
             onExpand = { showTagPicker = true },
             showExpand = tagItems.size >= TAG_EXPAND_THRESHOLD,
         )
+        // 分类标签条与内容列表之间留白，沿用本页标签条之间的行间距口径
+        Spacer(Modifier.height(AppDimens.exploreShowTabRowSpacing))
         Box(
             Modifier
                 .fillMaxWidth()

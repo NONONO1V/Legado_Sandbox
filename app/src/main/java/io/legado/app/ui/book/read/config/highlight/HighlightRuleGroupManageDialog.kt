@@ -25,15 +25,16 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.fragment.app.viewModels
 import io.legado.app.R
 import io.legado.app.base.BaseComposeDialogFragment
 import io.legado.app.ui.shwidget.ConfirmDialog
-import io.legado.app.ui.shwidget.FragmentDialogSurface
 import io.legado.app.ui.shwidget.TextInputDialog
-import io.legado.app.ui.shwidget.setupFragmentDialogWindow
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.widget.components.M3Sheet
+import io.legado.app.ui.widget.components.setupSheetWindow
 import io.legado.app.utils.sendToClip
 import io.legado.app.utils.toastOnUi
 import androidx.compose.material3.MaterialTheme
@@ -45,7 +46,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -62,11 +62,11 @@ import androidx.compose.material3.CardDefaults
  * `RecyclerAdapter` + 手写 `ViewBindingHolder`，自己用 `bottomBackground` /
  * `ColorUtils.blendColors` 算 6 个色值并 `setTint`，还在 `observeLiveBus()` 里
  * 监听 `UP_CONFIG` 重算颜色；输入弹窗用代码生成 `EditText` + `alert`。本版统一到
- * [BaseComposeDialogFragment] + [FragmentDialogSurface] 的 `bottomAligned` 形态：
+ * [BaseComposeDialogFragment] + M3 原生 [M3Sheet]（ModalBottomSheet）：
  *
  * - 颜色全部走 MaterialTheme.colorScheme，`initTheme()` / `observeLiveBus()` 整块删除
- *   （主题切换由 Compose 重组自动接住）；下拉收起手势同 [HighlightPresetRuleDialog]
- *   一并放弃，关闭走标题栏 X / 点遮罩 / 返回键；
+ *   （主题切换由 Compose 重组自动接住）；外层窗口退成全屏透明壳（[setupSheetWindow]），
+ *   下拉收起手势恢复，关闭走标题栏 X / 下拉 / 点遮罩 / 返回键；
  * - 输入用 [TextInputDialog]（校验失败不关窗）、删除用 [ConfirmDialog]、
  *   长按/三点菜单用下拉菜单，全部由 `uiState` 声明式控制；
  * - 数据仍由 [HighlightRuleGroupManageViewModel] 增删改查，Compose 侧只镜像
@@ -91,8 +91,8 @@ class HighlightRuleGroupManageDialog() : BaseComposeDialogFragment() {
 
     override fun onStart() {
         super.onStart()
-        // 全屏透明窗口；贴底面板自己吃 60% 屏高（与高亮弹窗族统一上限一致）
-        setupFragmentDialogWindow()
+        // M3 原生抽屉：窗口退成全屏透明壳，遮罩/圆角/下拉手势由 ModalBottomSheet 独占
+        setupSheetWindow()
     }
 
     @Composable
@@ -132,18 +132,15 @@ class HighlightRuleGroupManageDialog() : BaseComposeDialogFragment() {
             }
         }
 
-        FragmentDialogSurface(
-            onDismiss = dismiss,
-            bottomAligned = true,
-            heightFraction = 0.6f,
+        M3Sheet(
+            show = true,
+            onDismissRequest = dismiss,
             title = stringResource(R.string.group_manage),
             subtitle = stringResource(R.string.highlight_rule_group_manage_hint),
-            titleActions = {
+            maxHeightFraction = 0.8f,
+            endAction = {
                 IconButton(onClick = { groupInput = GroupInput(null) }) {
                     Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.highlight_rule_group_add))
-                }
-                IconButton(onClick = dismiss) {
-                    Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.back))
                 }
             },
         ) {
@@ -153,7 +150,8 @@ class HighlightRuleGroupManageDialog() : BaseComposeDialogFragment() {
                     host.callback?.onSelectGroup(null)
                     dismiss()
                 }),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                // Sheet 背景是 surfaceContainerLow，卡片提高一档到 surfaceContainer 才能拉开层级
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
             ) {
                 Column(modifier = Modifier.padding(AppSpacing.lg)) {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -338,7 +336,8 @@ private fun GroupRow(
             onClick = { (onClick)?.invoke() },
             onLongClick = onLongClick,
         ),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        // Sheet 背景是 surfaceContainerLow，卡片提高一档到 surfaceContainer 才能拉开层级
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
                     Row(
