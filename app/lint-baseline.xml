@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<issues format="6" by="lint 9.2.1" type="baseline" client="gradle" dependencies="true" name="AGP (9.2.1)" variant="all" version="9.2.1">
+<issues format="6" by="lint 9.2.1" type="baseline" client="gradle" dependencies="false" name="AGP (9.2.1)" variant="all" version="9.2.1">
 
     <issue
         id="EmptySuperCall"
@@ -63,7 +63,7 @@
         errorLine2="              ~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/main/homepage/HomepageViewModel.kt"
-            line="499"
+            line="502"
             column="15"/>
     </issue>
 
@@ -228,7 +228,7 @@
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/widget/dialog/PhotoDialog.kt"
-            line="189"
+            line="182"
             column="17"/>
     </issue>
 
@@ -294,7 +294,7 @@
         errorLine2="                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debug/CurlTestScreen.kt"
-            line="560"
+            line="453"
             column="28"/>
     </issue>
 
@@ -305,7 +305,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debug/CurlTestScreen.kt"
-            line="561"
+            line="454"
             column="13"/>
     </issue>
 
@@ -316,7 +316,7 @@
         errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/upload/DirectLinkUploadScreen.kt"
-            line="1224"
+            line="1043"
             column="27"/>
     </issue>
 
@@ -327,7 +327,7 @@
         errorLine2="                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/upload/DirectLinkUploadScreen.kt"
-            line="1225"
+            line="1044"
             column="34"/>
     </issue>
 
@@ -338,7 +338,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/upload/DirectLinkUploadScreen.kt"
-            line="1226"
+            line="1045"
             column="13"/>
     </issue>
 
@@ -349,7 +349,7 @@
         errorLine2="                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/download/components/DownloadTaskCard.kt"
-            line="336"
+            line="300"
             column="33"/>
     </issue>
 
@@ -360,85 +360,52 @@
         errorLine2="                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/download/components/DownloadTaskCard.kt"
-            line="337"
+            line="301"
             column="28"/>
     </issue>
 
     <issue
         id="DefaultLocale"
-        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`."
-        errorLine1="        this.type = StringUtil.isNotBlank(type) ? type.toLowerCase() : null;"
-        errorLine2="                                                       ~~~~~~~~~~~">
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead"
+        errorLine1="                                                                output.append(&quot;${String.format(&quot;%3d&quot;, i)}: $strReplyFrom ${inetAddress.hostAddress}: time=${result.time}ms\n&quot;)"
+        errorLine2="                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/me/ag2s/epublib/domain/GuideReference.java"
-            line="90"
-            column="56"/>
-    </issue>
-
-    <issue
-        id="DefaultLocale"
-        message="Implicitly using the default locale is a common source of bugs: Use `toUpperCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`."
-        errorLine1="                        .getByIdOrHref(possibleNcxItemId.toUpperCase());"
-        errorLine2="                                                         ~~~~~~~~~~~">
-        <location
-            file="src/main/java/me/ag2s/epublib/epub/PackageDocumentReader.java"
-            line="412"
-            column="58"/>
-    </issue>
-
-    <issue
-        id="DefaultLocale"
-        message="Implicitly using the default locale is a common source of bugs: Use `toUpperCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`."
-        errorLine1="                            + Constants.DEFAULT_TOC_ID.toUpperCase()"
-        errorLine2="                                                       ~~~~~~~~~~~">
-        <location
-            file="src/main/java/me/ag2s/epublib/epub/PackageDocumentReader.java"
-            line="424"
-            column="56"/>
+            file="src/main/java/io/legado/app/ui/debug/PingTestScreen.kt"
+            line="294"
+            column="82"/>
     </issue>
 
     <issue
         id="DefaultLocale"
         message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead"
-        errorLine1="                                            output.append(&quot;${String.format(&quot;%3d&quot;, i)}: $strReplyFrom ${inetAddress.hostAddress}: time=${result.time}ms\n&quot;)"
-        errorLine2="                                                             ~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="                                                                output.append(&quot;${String.format(&quot;%3d&quot;, i)}: $strTimeoutMsg\n&quot;)"
+        errorLine2="                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debug/PingTestScreen.kt"
-            line="299"
-            column="62"/>
+            line="296"
+            column="82"/>
     </issue>
 
     <issue
         id="DefaultLocale"
         message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead"
-        errorLine1="                                            output.append(&quot;${String.format(&quot;%3d&quot;, i)}: $strTimeoutMsg\n&quot;)"
-        errorLine2="                                                             ~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="                                                        output.append(&quot;$strPackets: sent=${stats.sent}, received=${stats.received}, lost=${stats.lost} (${String.format(&quot;%.1f&quot;, stats.lossRate * 100)}% loss)\n&quot;)"
+        errorLine2="                                                                                                                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debug/PingTestScreen.kt"
-            line="301"
-            column="62"/>
+            line="305"
+            column="155"/>
     </issue>
 
     <issue
         id="DefaultLocale"
         message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead"
-        errorLine1="                                    output.append(&quot;$strPackets: sent=${stats.sent}, received=${stats.received}, lost=${stats.lost} (${String.format(&quot;%.1f&quot;, stats.lossRate * 100)}% loss)\n&quot;)"
-        errorLine2="                                                                                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="                                                        value = String.format(&quot;%.1f%%&quot;, stats.lossRate * 100),"
+        errorLine2="                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debug/PingTestScreen.kt"
-            line="310"
-            column="135"/>
-    </issue>
-
-    <issue
-        id="DefaultLocale"
-        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead"
-        errorLine1="                                value = String.format(&quot;%.1f%%&quot;, stats.lossRate * 100),"
-        errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/io/legado/app/ui/debug/PingTestScreen.kt"
-            line="548"
-            column="41"/>
+            line="533"
+            column="65"/>
     </issue>
 
     <issue
@@ -459,74 +426,8 @@
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debuglog/components/RssExecutionStatus.kt"
-            line="435"
+            line="432"
             column="20"/>
-    </issue>
-
-    <issue
-        id="DefaultLocale"
-        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead"
-        errorLine1="internal fun formatChartValue(value: Float): String = if (value % 1f == 0f) value.toInt().toString() else String.format(&quot;%.1f&quot;, value)"
-        errorLine2="                                                                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/io/legado/app/ui/shadcn/ShBarChart.kt"
-            line="113"
-            column="107"/>
-    </issue>
-
-    <issue
-        id="DefaultLocale"
-        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`."
-        errorLine1="                .toLowerCase().endsWith(suffix.toLowerCase());"
-        errorLine2="                 ~~~~~~~~~~~">
-        <location
-            file="src/main/java/me/ag2s/epublib/util/StringUtil.java"
-            line="111"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="DefaultLocale"
-        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`."
-        errorLine1="                .toLowerCase().endsWith(suffix.toLowerCase());"
-        errorLine2="                                               ~~~~~~~~~~~">
-        <location
-            file="src/main/java/me/ag2s/epublib/util/StringUtil.java"
-            line="111"
-            column="48"/>
-    </issue>
-
-    <issue
-        id="DefaultLocale"
-        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`."
-        errorLine1="                .toLowerCase().startsWith(prefix.toLowerCase());"
-        errorLine2="                 ~~~~~~~~~~~">
-        <location
-            file="src/main/java/me/ag2s/epublib/util/StringUtil.java"
-            line="125"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="DefaultLocale"
-        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`."
-        errorLine1="                .toLowerCase().startsWith(prefix.toLowerCase());"
-        errorLine2="                                                 ~~~~~~~~~~~">
-        <location
-            file="src/main/java/me/ag2s/epublib/util/StringUtil.java"
-            line="125"
-            column="50"/>
-    </issue>
-
-    <issue
-        id="DefaultLocale"
-        message="Implicitly using the default locale is a common source of bugs: Use `toUpperCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`."
-        errorLine1="            sb.append(sTmp.toUpperCase());"
-        errorLine2="                           ~~~~~~~~~~~">
-        <location
-            file="src/main/java/me/ag2s/umdlib/tool/UmdUtils.java"
-            line="64"
-            column="28"/>
     </issue>
 
     <issue
@@ -756,7 +657,7 @@
         errorLine2="                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/data/repository/debug/DebugEventCenter.kt"
-            line="174"
+            line="181"
             column="33"/>
     </issue>
 
@@ -767,52 +668,56 @@
         errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/data/repository/debug/DebugEventCenter.kt"
-            line="180"
+            line="187"
             column="35"/>
     </issue>
 
     <issue
-        id="SimpleDateFormat"
-        message="To get local formatting use `getDateInstance()`, `getDateTimeInstance()`, or `getTimeInstance()`, or use `new SimpleDateFormat(String template, Locale locale)` with for example `Locale.US` for ASCII dates."
-        errorLine1="            java.text.SimpleDateFormat(&quot;yyyy-MM-dd&quot;).format(java.util.Date(it.startTime)) == date"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        id="SuspiciousIndentation"
+        message="Suspicious indentation: This is indented but is not continuing the previous expression (`val canDelete = edit`...)"
+        errorLine1="                Surface("
+        errorLine2="                ~~~~~~~~">
         <location
-            file="src/test/java/io/legado/app/data/repository/ReadRecordRepositoryTest.kt"
-            line="701"
-            column="13"/>
+            file="src/main/java/io/legado/app/ui/book/group/GroupEditDialog.kt"
+            line="174"
+            column="17"/>
+        <location
+            file="src/main/java/io/legado/app/ui/book/group/GroupEditDialog.kt"
+            line="170"
+            column="9"
+            message="Previous statement here"/>
     </issue>
 
     <issue
-        id="SimpleDateFormat"
-        message="To get local formatting use `getDateInstance()`, `getDateTimeInstance()`, or `getTimeInstance()`, or use `new SimpleDateFormat(String template, Locale locale)` with for example `Locale.US` for ASCII dates."
-        errorLine1="                    java.text.SimpleDateFormat(&quot;yyyy-MM-dd&quot;).format(java.util.Date(it.startTime)) == date"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        id="SuspiciousIndentation"
+        message="Suspicious indentation: This is indented but is not continuing the previous expression (`val hasResult = (suc`...)"
+        errorLine1="                Surface("
+        errorLine2="                ~~~~~~~~">
         <location
-            file="src/test/java/io/legado/app/data/repository/ReadRecordRepositoryTest.kt"
-            line="744"
-            column="21"/>
+            file="src/main/java/io/legado/app/ui/autoTask/ImportAutoTaskDialog.kt"
+            line="131"
+            column="17"/>
+        <location
+            file="src/main/java/io/legado/app/ui/autoTask/ImportAutoTaskDialog.kt"
+            line="129"
+            column="9"
+            message="Previous statement here"/>
     </issue>
 
     <issue
-        id="SimpleDateFormat"
-        message="To get local formatting use `getDateInstance()`, `getDateTimeInstance()`, or `getTimeInstance()`, or use `new SimpleDateFormat(String template, Locale locale)` with for example `Locale.US` for ASCII dates."
-        errorLine1="            val sdf = java.text.SimpleDateFormat(&quot;yyyy-MM-dd&quot;)"
-        errorLine2="                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        id="SuspiciousIndentation"
+        message="Suspicious indentation: This is indented but is not continuing the previous expression (`val loadingText = st`...)"
+        errorLine1="        Surface("
+        errorLine2="        ~~~~~~~~">
         <location
-            file="src/test/java/io/legado/app/data/repository/ReadRecordRepositoryTest.kt"
-            line="819"
-            column="23"/>
-    </issue>
-
-    <issue
-        id="SimpleDateFormat"
-        message="To get local formatting use `getDateInstance()`, `getDateTimeInstance()`, or `getTimeInstance()`, or use `new SimpleDateFormat(String template, Locale locale)` with for example `Locale.US` for ASCII dates."
-        errorLine1="            val sdf = java.text.SimpleDateFormat(&quot;yyyy-MM-dd&quot;)"
-        errorLine2="                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+            file="src/main/java/io/legado/app/ui/widget/dialog/WaitDialog.kt"
+            line="79"
+            column="9"/>
         <location
-            file="src/test/java/io/legado/app/data/repository/ReadRecordRepositoryTest.kt"
-            line="837"
-            column="23"/>
+            file="src/main/java/io/legado/app/ui/widget/dialog/WaitDialog.kt"
+            line="78"
+            column="5"
+            message="Previous statement here"/>
     </issue>
 
     <issue
@@ -855,7 +760,7 @@
         errorLine2="                                                                       ~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/model/analyzeRule/AnalyzeRule.kt"
-            line="701"
+            line="714"
             column="72"/>
     </issue>
 
@@ -866,7 +771,7 @@
         errorLine2="                                                                          ~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/model/analyzeRule/AnalyzeRule.kt"
-            line="712"
+            line="725"
             column="75"/>
     </issue>
 
@@ -877,7 +782,7 @@
         errorLine2="                                                ~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/model/analyzeRule/AnalyzeRule.kt"
-            line="721"
+            line="734"
             column="49"/>
     </issue>
 
@@ -932,7 +837,7 @@
         errorLine2="              ~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/help/book/BookHelp.kt"
-            line="546"
+            line="608"
             column="15"/>
     </issue>
 
@@ -943,7 +848,7 @@
         errorLine2="              ~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/help/book/BookHelp.kt"
-            line="553"
+            line="615"
             column="15"/>
     </issue>
 
@@ -1064,19 +969,8 @@
         errorLine2="                                                            ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/widget/dialog/BackupInfoDialog.kt"
-            line="73"
+            line="84"
             column="61"/>
-    </issue>
-
-    <issue
-        id="NonObservableLocale"
-        message="Reading locale in a non-observable way in a composable function"
-        errorLine1="                    text = day.getDisplayName(TextStyle.NARROW, Locale.getDefault()),"
-        errorLine2="                                                                ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/io/legado/app/ui/shadcn/ShCalendar.kt"
-            line="130"
-            column="65"/>
     </issue>
 
     <issue
@@ -1099,6 +993,17 @@
             file="../gradle/libs.versions.toml"
             line="3"
             column="10"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.appcompat:appcompat than 1.7.1 is available: 1.8.0"
+        errorLine1="appcompat = &quot;1.7.1&quot;"
+        errorLine2="            ~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="6"
+            column="13"/>
     </issue>
 
     <issue
@@ -1152,7 +1057,7 @@
         errorLine2="             ~~~~~~~~">
         <location
             file="../gradle/libs.versions.toml"
-            line="32"
+            line="30"
             column="14"/>
     </issue>
 
@@ -1163,7 +1068,7 @@
         errorLine2="             ~~~~~~~">
         <location
             file="../gradle/libs.versions.toml"
-            line="53"
+            line="51"
             column="14"/>
     </issue>
 
@@ -1174,7 +1079,7 @@
         errorLine2="        ~~~~~~~~">
         <location
             file="../gradle/libs.versions.toml"
-            line="67"
+            line="65"
             column="9"/>
     </issue>
 
@@ -1185,7 +1090,7 @@
         errorLine2="            ~~~~~~~~">
         <location
             file="../gradle/libs.versions.toml"
-            line="85"
+            line="83"
             column="13"/>
     </issue>
 
@@ -1196,7 +1101,7 @@
         errorLine2="            ~~~~~~~~">
         <location
             file="../gradle/libs.versions.toml"
-            line="85"
+            line="83"
             column="13"/>
     </issue>
 
@@ -1207,7 +1112,7 @@
         errorLine2="            ~~~~~~~~">
         <location
             file="../gradle/libs.versions.toml"
-            line="85"
+            line="83"
             column="13"/>
     </issue>
 
@@ -1218,7 +1123,7 @@
         errorLine2="            ~~~~~~~~">
         <location
             file="../gradle/libs.versions.toml"
-            line="85"
+            line="83"
             column="13"/>
     </issue>
 
@@ -1229,7 +1134,7 @@
         errorLine2="                                                                                      ~~~~~~~">
         <location
             file="../gradle/libs.versions.toml"
-            line="115"
+            line="113"
             column="87"/>
     </issue>
 
@@ -1345,7 +1250,7 @@
 
     <issue
         id="NewerVersionAvailable"
-        message="A newer version of dev.chrisbanes.haze:haze than 2.1.0 is available: 2.2.0"
+        message="A newer version of dev.chrisbanes.haze:haze than 2.1.0 is available: 2.3.0"
         errorLine1="haze = &quot;2.1.0&quot;"
         errorLine2="       ~~~~~~~">
         <location
@@ -1356,7 +1261,7 @@
 
     <issue
         id="NewerVersionAvailable"
-        message="A newer version of dev.chrisbanes.haze:haze-blur than 2.1.0 is available: 2.2.0"
+        message="A newer version of dev.chrisbanes.haze:haze-blur than 2.1.0 is available: 2.3.0"
         errorLine1="haze = &quot;2.1.0&quot;"
         errorLine2="       ~~~~~~~">
         <location
@@ -1394,7 +1299,7 @@
         errorLine2="             ~~~~~~~">
         <location
             file="../gradle/libs.versions.toml"
-            line="22"
+            line="20"
             column="14"/>
     </issue>
 
@@ -1405,7 +1310,7 @@
         errorLine2="             ~~~~~~~~">
         <location
             file="../gradle/libs.versions.toml"
-            line="24"
+            line="22"
             column="14"/>
     </issue>
 
@@ -1416,7 +1321,7 @@
         errorLine2="        ~~~~~~~">
         <location
             file="../gradle/libs.versions.toml"
-            line="25"
+            line="23"
             column="9"/>
     </issue>
 
@@ -1427,7 +1332,7 @@
         errorLine2="        ~~~~~~~">
         <location
             file="../gradle/libs.versions.toml"
-            line="25"
+            line="23"
             column="9"/>
     </issue>
 
@@ -1438,7 +1343,7 @@
         errorLine2="        ~~~~~~~">
         <location
             file="../gradle/libs.versions.toml"
-            line="25"
+            line="23"
             column="9"/>
     </issue>
 
@@ -1449,7 +1354,7 @@
         errorLine2="        ~~~~~~~">
         <location
             file="../gradle/libs.versions.toml"
-            line="25"
+            line="23"
             column="9"/>
     </issue>
 
@@ -1460,7 +1365,7 @@
         errorLine2="        ~~~~~~~">
         <location
             file="../gradle/libs.versions.toml"
-            line="25"
+            line="23"
             column="9"/>
     </issue>
 
@@ -1471,7 +1376,7 @@
         errorLine2="        ~~~~~~~">
         <location
             file="../gradle/libs.versions.toml"
-            line="25"
+            line="23"
             column="9"/>
     </issue>
 
@@ -1482,7 +1387,7 @@
         errorLine2="       ~~~~~~~~">
         <location
             file="../gradle/libs.versions.toml"
-            line="27"
+            line="25"
             column="8"/>
     </issue>
 
@@ -1493,7 +1398,7 @@
         errorLine2="           ~~~~~~~~">
         <location
             file="../gradle/libs.versions.toml"
-            line="30"
+            line="28"
             column="12"/>
     </issue>
 
@@ -1504,7 +1409,7 @@
         errorLine2="             ~~~~~~~">
         <location
             file="../gradle/libs.versions.toml"
-            line="31"
+            line="29"
             column="14"/>
     </issue>
 
@@ -1515,7 +1420,7 @@
         errorLine2="             ~~~~~~~~">
         <location
             file="../gradle/libs.versions.toml"
-            line="32"
+            line="30"
             column="14"/>
     </issue>
 
@@ -1526,7 +1431,7 @@
         errorLine2="             ~~~~~~~~">
         <location
             file="../gradle/libs.versions.toml"
-            line="32"
+            line="30"
             column="14"/>
     </issue>
 
@@ -1537,7 +1442,7 @@
         errorLine2="        ~~~~~~~~~">
         <location
             file="../gradle/libs.versions.toml"
-            line="34"
+            line="32"
             column="9"/>
     </issue>
 
@@ -1548,7 +1453,7 @@
         errorLine2="          ~~~~~~~">
         <location
             file="../gradle/libs.versions.toml"
-            line="44"
+            line="42"
             column="11"/>
     </issue>
 
@@ -1559,7 +1464,7 @@
         errorLine2="          ~~~~~~~">
         <location
             file="../gradle/libs.versions.toml"
-            line="44"
+            line="42"
             column="11"/>
     </issue>
 
@@ -1570,41 +1475,52 @@
         errorLine2="            ~~~~~~~">
         <location
             file="../gradle/libs.versions.toml"
-            line="55"
+            line="53"
             column="13"/>
     </issue>
 
     <issue
         id="NewerVersionAvailable"
-        message="A newer version of org.htmlunit:htmlunit-core-js than 5.3.0-legado.4-android21.1 is available: 5.9.0"
+        message="A newer version of org.htmlunit:htmlunit-core-js than 5.3.0-legado.4-android21.1 is available: 5.10.0"
         errorLine1="htmlunitCoreJs = &quot;5.3.0-legado.4-android21.1&quot;"
         errorLine2="                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="../gradle/libs.versions.toml"
-            line="75"
+            line="73"
             column="18"/>
     </issue>
 
     <issue
         id="NewerVersionAvailable"
-        message="A newer version of io.github.carguo:gsyvideoplayer-exo2 than 11.3.0 is available: 14.1.0"
+        message="A newer version of io.github.carguo:gsyvideoplayer-exo2 than 11.3.0 is available: 15.0.0"
         errorLine1="gsyvideoplayer = &quot;11.3.0&quot;"
         errorLine2="                 ~~~~~~~~">
         <location
             file="../gradle/libs.versions.toml"
-            line="80"
+            line="78"
             column="18"/>
     </issue>
 
     <issue
         id="NewerVersionAvailable"
-        message="A newer version of io.github.carguo:gsyvideoplayer-java than 11.3.0 is available: 14.1.0"
+        message="A newer version of io.github.carguo:gsyvideoplayer-java than 11.3.0 is available: 15.0.0"
         errorLine1="gsyvideoplayer = &quot;11.3.0&quot;"
         errorLine2="                 ~~~~~~~~">
         <location
             file="../gradle/libs.versions.toml"
-            line="80"
+            line="78"
             column="18"/>
+    </issue>
+
+    <issue
+        id="NewerVersionAvailable"
+        message="A newer version of com.diffplug.spotless than 7.0.2 is available: 8.12.0"
+        errorLine1="spotless = &quot;7.0.2&quot;"
+        errorLine2="           ~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="91"
+            column="12"/>
     </issue>
 
     <issue
@@ -1614,7 +1530,7 @@
         errorLine2="                                                                          ~~~~~~~~~~~~~~">
         <location
             file="../gradle/libs.versions.toml"
-            line="189"
+            line="187"
             column="75"/>
     </issue>
 
@@ -1625,7 +1541,7 @@
         errorLine2="                                                      ~~~~~~~">
         <location
             file="../gradle/libs.versions.toml"
-            line="282"
+            line="280"
             column="55"/>
     </issue>
 
@@ -1977,7 +1893,7 @@
         errorLine2="                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/explore/compose/ExploreShowListContent.kt"
-            line="124"
+            line="170"
             column="34"/>
     </issue>
 
@@ -1988,7 +1904,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/explore/compose/ExploreShowListContent.kt"
-            line="126"
+            line="172"
             column="13"/>
     </issue>
 
@@ -1999,7 +1915,7 @@
         errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/shwidget/FragmentDialogSurface.kt"
-            line="178"
+            line="182"
             column="35"/>
     </issue>
 
@@ -2010,19 +1926,8 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/main/homepage/manage/HomepageModuleManageSheet.kt"
-            line="179"
+            line="181"
             column="25"/>
-    </issue>
-
-    <issue
-        id="ConfigurationScreenWidthHeight"
-        message="Using Configuration.screenHeightDp instead of LocalWindowInfo.current.containerSize"
-        errorLine1="                                LocalConfiguration.current.screenHeightDp.dp * maxHeightFraction,"
-        errorLine2="                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/io/legado/app/ui/shadcn/ShDrawer.kt"
-            line="245"
-            column="33"/>
     </issue>
 
     <issue
@@ -2032,7 +1937,7 @@
         errorLine2="             ~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/changesource/ChangeBookSourceDialog.kt"
-            line="195"
+            line="194"
             column="14"/>
     </issue>
 
@@ -2043,7 +1948,7 @@
         errorLine2="             ~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/changesource/ChangeChapterSourceDialog.kt"
-            line="188"
+            line="193"
             column="14"/>
     </issue>
 
@@ -2054,30 +1959,30 @@
         errorLine2="                                                          ~~~">
         <location
             file="src/main/java/io/legado/app/ui/main/homepage/HomepageScreen.kt"
-            line="622"
+            line="609"
             column="59"/>
     </issue>
 
     <issue
         id="LocalContextGetResourceValueCall"
         message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                    onClick = { context.openUrl(context.getString(R.string.contributors_url)) },"
-        errorLine2="                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="                        onClick = { context.openUrl(context.getString(R.string.contributors_url)) },"
+        errorLine2="                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/about/AboutPreferenceSection.kt"
-            line="84"
-            column="49"/>
+            line="125"
+            column="53"/>
     </issue>
 
     <issue
         id="LocalContextGetResourceValueCall"
         message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                    subtitle = &quot;${context.getString(R.string.version)} ${appInfo.versionName}&quot;,"
-        errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="                    supportingContent = (&quot;${context.getString(R.string.version)} ${appInfo.versionName}&quot;)?.takeIf { it.isNotBlank() }?.let { sub -> {"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/about/AboutPreferenceSection.kt"
-            line="88"
-            column="35"/>
+            line="140"
+            column="45"/>
     </issue>
 
     <issue
@@ -2087,7 +1992,7 @@
         errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/about/AboutPreferenceSection.kt"
-            line="91"
+            line="155"
             column="37"/>
     </issue>
 
@@ -2098,7 +2003,7 @@
         errorLine2="                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/BackupConfigScreen.kt"
-            line="424"
+            line="483"
             column="28"/>
     </issue>
 
@@ -2109,7 +2014,7 @@
         errorLine2="                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/BackupConfigScreen.kt"
-            line="432"
+            line="491"
             column="38"/>
     </issue>
 
@@ -2120,7 +2025,7 @@
         errorLine2="                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/BackupConfigScreen.kt"
-            line="505"
+            line="564"
             column="28"/>
     </issue>
 
@@ -2131,7 +2036,7 @@
         errorLine2="                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/BackupConfigScreen.kt"
-            line="513"
+            line="572"
             column="36"/>
     </issue>
 
@@ -2142,7 +2047,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/BackupConfigScreen.kt"
-            line="519"
+            line="578"
             column="42"/>
     </issue>
 
@@ -2153,7 +2058,7 @@
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/BackupConfigScreen.kt"
-            line="531"
+            line="590"
             column="17"/>
     </issue>
 
@@ -2164,7 +2069,7 @@
         errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/BackupConfigScreen.kt"
-            line="549"
+            line="608"
             column="35"/>
     </issue>
 
@@ -2175,7 +2080,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/BackupConfigScreen.kt"
-            line="566"
+            line="625"
             column="21"/>
     </issue>
 
@@ -2186,7 +2091,7 @@
         errorLine2="                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/BackupConfigScreen.kt"
-            line="576"
+            line="635"
             column="28"/>
     </issue>
 
@@ -2197,7 +2102,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/BackupConfigScreen.kt"
-            line="592"
+            line="651"
             column="21"/>
     </issue>
 
@@ -2208,7 +2113,7 @@
         errorLine2="                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/BackupConfigScreen.kt"
-            line="603"
+            line="662"
             column="36"/>
     </issue>
 
@@ -2219,7 +2124,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/BackupConfigScreen.kt"
-            line="607"
+            line="666"
             column="42"/>
     </issue>
 
@@ -2230,7 +2135,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/BackupConfigScreen.kt"
-            line="622"
+            line="681"
             column="21"/>
     </issue>
 
@@ -2241,7 +2146,7 @@
         errorLine2="                               ^">
         <location
             file="src/main/java/io/legado/app/ui/book/changesource/ChangeBookSourceDialog.kt"
-            line="208"
+            line="207"
             column="32"/>
     </issue>
 
@@ -2252,7 +2157,7 @@
         errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/CoverConfigScreen.kt"
-            line="376"
+            line="378"
             column="37"/>
     </issue>
 
@@ -2263,41 +2168,41 @@
         errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/covergallery/CoverGalleryScreen.kt"
-            line="147"
+            line="155"
             column="31"/>
     </issue>
 
     <issue
         id="LocalContextGetResourceValueCall"
         message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                                title = context.getString(R.string.import_zip)"
-        errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="                                            title = context.getString(R.string.import_zip)"
+        errorLine2="                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/covergallery/CoverGalleryScreen.kt"
-            line="244"
-            column="41"/>
+            line="259"
+            column="53"/>
     </issue>
 
     <issue
         id="LocalContextGetResourceValueCall"
         message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                                    context.getString(R.string.cover_gallery),"
-        errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="                                                context.getString(R.string.cover_gallery),"
+        errorLine2="                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/covergallery/CoverGalleryScreen.kt"
-            line="278"
-            column="37"/>
+            line="280"
+            column="49"/>
     </issue>
 
     <issue
         id="LocalContextGetResourceValueCall"
         message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                                    context.getString(R.string.cover_gallery_help_body),"
-        errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="                                                context.getString(R.string.cover_gallery_help_body),"
+        errorLine2="                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/covergallery/CoverGalleryScreen.kt"
-            line="279"
-            column="37"/>
+            line="281"
+            column="49"/>
     </issue>
 
     <issue
@@ -2307,7 +2212,7 @@
         errorLine2="                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/covergallery/CoverGalleryScreen.kt"
-            line="354"
+            line="352"
             column="53"/>
     </issue>
 
@@ -2318,7 +2223,7 @@
         errorLine2="                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/covergallery/CoverGalleryScreen.kt"
-            line="358"
+            line="356"
             column="53"/>
     </issue>
 
@@ -2329,7 +2234,7 @@
         errorLine2="                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/covergallery/CoverGalleryScreen.kt"
-            line="362"
+            line="360"
             column="53"/>
     </issue>
 
@@ -2340,7 +2245,7 @@
         errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/covergallery/CoverGalleryScreen.kt"
-            line="375"
+            line="373"
             column="45"/>
     </issue>
 
@@ -2351,30 +2256,30 @@
         errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/covergallery/CoverGalleryScreen.kt"
-            line="393"
+            line="391"
             column="45"/>
     </issue>
 
     <issue
         id="LocalContextGetResourceValueCall"
         message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                                responseBody = context.getString(R.string.debug_loading)"
-        errorLine2="                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="                                                    responseBody = context.getString(R.string.debug_loading)"
+        errorLine2="                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debug/CurlTestScreen.kt"
-            line="295"
-            column="48"/>
+            line="219"
+            column="68"/>
     </issue>
 
     <issue
         id="LocalContextGetResourceValueCall"
         message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                                val strError = context.getString(R.string.debug_error)"
-        errorLine2="                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="                                                    val strError = context.getString(R.string.debug_error)"
+        errorLine2="                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debug/CurlTestScreen.kt"
-            line="297"
-            column="48"/>
+            line="221"
+            column="68"/>
     </issue>
 
     <issue
@@ -2384,19 +2289,19 @@
         errorLine2="                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debug/CurlTestScreen.kt"
-            line="412"
+            line="333"
             column="62"/>
     </issue>
 
     <issue
         id="LocalContextGetResourceValueCall"
         message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                                                putExtra(&quot;title&quot;, context.getString(R.string.debug_response_body))"
-        errorLine2="                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="                                                                        putExtra(&quot;title&quot;, context.getString(R.string.debug_response_body))"
+        errorLine2="                                                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debug/CurlTestScreen.kt"
-            line="474"
-            column="67"/>
+            line="374"
+            column="91"/>
     </issue>
 
     <issue
@@ -2406,7 +2311,7 @@
         errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/widget/dialog/CustomHelpDocManageDialog.kt"
-            line="196"
+            line="204"
             column="39"/>
     </issue>
 
@@ -2417,7 +2322,7 @@
         errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/widget/dialog/CustomHelpDocManageDialog.kt"
-            line="200"
+            line="208"
             column="39"/>
     </issue>
 
@@ -2428,7 +2333,7 @@
         errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/widget/dialog/CustomHelpDocManageDialog.kt"
-            line="214"
+            line="222"
             column="39"/>
     </issue>
 
@@ -2439,85 +2344,85 @@
         errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/widget/dialog/CustomHelpDocManageDialog.kt"
-            line="218"
+            line="226"
             column="39"/>
     </issue>
 
     <issue
         id="LocalContextGetResourceValueCall"
         message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                                context.getString(R.string.custom_help_add_group),"
-        errorLine2="                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="                                                    context.getString(R.string.custom_help_add_group),"
+        errorLine2="                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/widget/dialog/CustomHelpDocManageDialog.kt"
-            line="280"
-            column="33"/>
+            line="282"
+            column="53"/>
     </issue>
 
     <issue
         id="LocalContextGetResourceValueCall"
         message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                        context.getString(R.string.custom_help_rename_group),"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="                                    context.getString(R.string.custom_help_rename_group),"
+        errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/widget/dialog/CustomHelpDocManageDialog.kt"
-            line="306"
-            column="25"/>
+            line="304"
+            column="37"/>
     </issue>
 
     <issue
         id="LocalContextGetResourceValueCall"
         message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                        title = context.getString(R.string.custom_help_delete_group_title),"
-        errorLine2="                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="                                    title = context.getString(R.string.custom_help_delete_group_title),"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/widget/dialog/CustomHelpDocManageDialog.kt"
-            line="314"
-            column="33"/>
+            line="312"
+            column="45"/>
     </issue>
 
     <issue
         id="LocalContextGetResourceValueCall"
         message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                        message = context.getString("
-        errorLine2="                                  ^">
+        errorLine1="                                    message = context.getString("
+        errorLine2="                                              ^">
         <location
             file="src/main/java/io/legado/app/ui/widget/dialog/CustomHelpDocManageDialog.kt"
-            line="315"
-            column="35"/>
+            line="313"
+            column="47"/>
     </issue>
 
     <issue
         id="LocalContextGetResourceValueCall"
         message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                        context.getString(R.string.custom_help_rename_doc),"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="                                    context.getString(R.string.custom_help_rename_doc),"
+        errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/widget/dialog/CustomHelpDocManageDialog.kt"
-            line="329"
-            column="25"/>
+            line="327"
+            column="37"/>
     </issue>
 
     <issue
         id="LocalContextGetResourceValueCall"
         message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                        title = context.getString(R.string.custom_help_delete_doc_title),"
-        errorLine2="                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="                                    title = context.getString(R.string.custom_help_delete_doc_title),"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/widget/dialog/CustomHelpDocManageDialog.kt"
-            line="337"
-            column="33"/>
+            line="335"
+            column="45"/>
     </issue>
 
     <issue
         id="LocalContextGetResourceValueCall"
         message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                        message = context.getString("
-        errorLine2="                                  ^">
+        errorLine1="                                    message = context.getString("
+        errorLine2="                                              ^">
         <location
             file="src/main/java/io/legado/app/ui/widget/dialog/CustomHelpDocManageDialog.kt"
-            line="338"
-            column="35"/>
+            line="336"
+            column="47"/>
     </issue>
 
     <issue
@@ -2527,7 +2432,7 @@
         errorLine2="                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/upload/DirectLinkUploadScreen.kt"
-            line="239"
+            line="255"
             column="58"/>
     </issue>
 
@@ -2538,7 +2443,7 @@
         errorLine2="                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/upload/DirectLinkUploadScreen.kt"
-            line="253"
+            line="269"
             column="33"/>
     </issue>
 
@@ -2549,19 +2454,30 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/config/highlight/HighlightRuleGroupManageDialog.kt"
-            line="123"
+            line="130"
             column="21"/>
     </issue>
 
     <issue
         id="LocalContextGetResourceValueCall"
         message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                                            putExtra(&quot;title&quot;, context.getString(R.string.debug_response_src))"
-        errorLine2="                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="                    showSnackbar(context.getString(R.string.added_to_favorites))"
+        errorLine2="                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/legado/app/ui/main/homepage/HomepageScreen.kt"
+            line="456"
+            column="34"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                                                putExtra(&quot;title&quot;, context.getString(R.string.debug_response_src))"
+        errorLine2="                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debug/HttpDebugScreen.kt"
-            line="248"
-            column="63"/>
+            line="268"
+            column="67"/>
     </issue>
 
     <issue
@@ -2571,7 +2487,7 @@
         errorLine2="                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debug/HttpDebugScreen.kt"
-            line="468"
+            line="465"
             column="36"/>
     </issue>
 
@@ -2582,7 +2498,7 @@
         errorLine2="                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/OtherConfigScreen.kt"
-            line="565"
+            line="567"
             column="33"/>
     </issue>
 
@@ -2593,7 +2509,7 @@
         errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/OtherConfigScreen.kt"
-            line="566"
+            line="568"
             column="35"/>
     </issue>
 
@@ -2604,7 +2520,7 @@
         errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/OtherConfigScreen.kt"
-            line="567"
+            line="569"
             column="39"/>
     </issue>
 
@@ -2615,7 +2531,7 @@
         errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/OtherConfigScreen.kt"
-            line="599"
+            line="601"
             column="29"/>
     </issue>
 
@@ -2626,7 +2542,7 @@
         errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/OtherConfigScreen.kt"
-            line="601"
+            line="603"
             column="35"/>
     </issue>
 
@@ -2637,7 +2553,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/OtherConfigScreen.kt"
-            line="614"
+            line="616"
             column="25"/>
     </issue>
 
@@ -2648,7 +2564,7 @@
         errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/OtherConfigScreen.kt"
-            line="621"
+            line="623"
             column="29"/>
     </issue>
 
@@ -2659,7 +2575,7 @@
         errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/OtherConfigScreen.kt"
-            line="631"
+            line="633"
             column="29"/>
     </issue>
 
@@ -2670,7 +2586,7 @@
         errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/OtherConfigScreen.kt"
-            line="641"
+            line="643"
             column="29"/>
     </issue>
 
@@ -2681,7 +2597,7 @@
         errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/OtherConfigScreen.kt"
-            line="651"
+            line="653"
             column="29"/>
     </issue>
 
@@ -2692,7 +2608,7 @@
         errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/OtherConfigScreen.kt"
-            line="661"
+            line="663"
             column="29"/>
     </issue>
 
@@ -2703,7 +2619,7 @@
         errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/OtherConfigScreen.kt"
-            line="671"
+            line="673"
             column="29"/>
     </issue>
 
@@ -2714,7 +2630,7 @@
         errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/OtherConfigScreen.kt"
-            line="681"
+            line="683"
             column="29"/>
     </issue>
 
@@ -2725,7 +2641,7 @@
         errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/OtherConfigScreen.kt"
-            line="691"
+            line="693"
             column="29"/>
     </issue>
 
@@ -2736,7 +2652,7 @@
         errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/OtherConfigScreen.kt"
-            line="701"
+            line="703"
             column="29"/>
     </issue>
 
@@ -2747,7 +2663,7 @@
         errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/OtherConfigScreen.kt"
-            line="703"
+            line="705"
             column="35"/>
     </issue>
 
@@ -2758,7 +2674,7 @@
         errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/OtherConfigScreen.kt"
-            line="710"
+            line="712"
             column="29"/>
     </issue>
 
@@ -2769,7 +2685,7 @@
         errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/OtherConfigScreen.kt"
-            line="711"
+            line="713"
             column="31"/>
     </issue>
 
@@ -2780,7 +2696,7 @@
         errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/OtherConfigScreen.kt"
-            line="712"
+            line="714"
             column="35"/>
     </issue>
 
@@ -2791,41 +2707,30 @@
         errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/OtherConfigScreen.kt"
-            line="733"
+            line="735"
             column="29"/>
     </issue>
 
     <issue
         id="LocalContextGetResourceValueCall"
         message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                    title = context.getString(R.string.shrink_database),"
-        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/io/legado/app/ui/config/OtherConfigScreen.kt"
-            line="743"
-            column="29"/>
-    </issue>
-
-    <issue
-        id="LocalContextGetResourceValueCall"
-        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                    message = context.getString(R.string.sure),"
-        errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/io/legado/app/ui/config/OtherConfigScreen.kt"
-            line="744"
-            column="31"/>
-    </issue>
-
-    <issue
-        id="LocalContextGetResourceValueCall"
-        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                    confirmText = context.getString(R.string.sure),"
-        errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="                title = context.getString(R.string.shrink_database),"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/OtherConfigScreen.kt"
             line="745"
-            column="35"/>
+            column="25"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                confirmText = context.getString(R.string.sure),"
+        errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/legado/app/ui/config/OtherConfigScreen.kt"
+            line="748"
+            column="31"/>
     </issue>
 
     <issue
@@ -2835,7 +2740,7 @@
         errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/OtherConfigScreen.kt"
-            line="753"
+            line="756"
             column="29"/>
     </issue>
 
@@ -2846,7 +2751,7 @@
         errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/OtherConfigScreen.kt"
-            line="754"
+            line="757"
             column="31"/>
     </issue>
 
@@ -2857,74 +2762,74 @@
         errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/OtherConfigScreen.kt"
-            line="755"
+            line="758"
             column="35"/>
     </issue>
 
     <issue
         id="LocalContextGetResourceValueCall"
         message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                            val strResolveFailed = context.getString(R.string.debug_ping_resolve_failed)"
-        errorLine2="                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="                                                val strResolveFailed = context.getString(R.string.debug_ping_resolve_failed)"
+        errorLine2="                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/legado/app/ui/debug/PingTestScreen.kt"
+            line="231"
+            column="72"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                                                val strReplyFrom = context.getString(R.string.debug_ping_reply_from)"
+        errorLine2="                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/legado/app/ui/debug/PingTestScreen.kt"
+            line="232"
+            column="68"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                                                val strTimeoutMsg = context.getString(R.string.debug_ping_timeout_msg)"
+        errorLine2="                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/legado/app/ui/debug/PingTestScreen.kt"
+            line="233"
+            column="69"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                                                val strStatistics = context.getString(R.string.debug_ping_statistics)"
+        errorLine2="                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/legado/app/ui/debug/PingTestScreen.kt"
+            line="234"
+            column="69"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                                                val strPackets = context.getString(R.string.debug_ping_packets)"
+        errorLine2="                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/legado/app/ui/debug/PingTestScreen.kt"
+            line="235"
+            column="66"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                                                val strError = context.getString(R.string.debug_error)"
+        errorLine2="                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debug/PingTestScreen.kt"
             line="236"
-            column="52"/>
-    </issue>
-
-    <issue
-        id="LocalContextGetResourceValueCall"
-        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                            val strReplyFrom = context.getString(R.string.debug_ping_reply_from)"
-        errorLine2="                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/io/legado/app/ui/debug/PingTestScreen.kt"
-            line="237"
-            column="48"/>
-    </issue>
-
-    <issue
-        id="LocalContextGetResourceValueCall"
-        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                            val strTimeoutMsg = context.getString(R.string.debug_ping_timeout_msg)"
-        errorLine2="                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/io/legado/app/ui/debug/PingTestScreen.kt"
-            line="238"
-            column="49"/>
-    </issue>
-
-    <issue
-        id="LocalContextGetResourceValueCall"
-        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                            val strStatistics = context.getString(R.string.debug_ping_statistics)"
-        errorLine2="                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/io/legado/app/ui/debug/PingTestScreen.kt"
-            line="239"
-            column="49"/>
-    </issue>
-
-    <issue
-        id="LocalContextGetResourceValueCall"
-        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                            val strPackets = context.getString(R.string.debug_ping_packets)"
-        errorLine2="                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/io/legado/app/ui/debug/PingTestScreen.kt"
-            line="240"
-            column="46"/>
-    </issue>
-
-    <issue
-        id="LocalContextGetResourceValueCall"
-        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                            val strError = context.getString(R.string.debug_error)"
-        errorLine2="                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/io/legado/app/ui/debug/PingTestScreen.kt"
-            line="241"
-            column="44"/>
+            column="64"/>
     </issue>
 
     <issue
@@ -2956,7 +2861,7 @@
         errorLine2="                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/config/ReadAloudScreen.kt"
-            line="715"
+            line="663"
             column="30"/>
     </issue>
 
@@ -2967,7 +2872,7 @@
         errorLine2="                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/config/ReadAloudScreen.kt"
-            line="716"
+            line="664"
             column="22"/>
     </issue>
 
@@ -2978,7 +2883,7 @@
         errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/readRecord/ReadRecordScreen.kt"
-            line="238"
+            line="239"
             column="29"/>
     </issue>
 
@@ -2989,7 +2894,7 @@
         errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/readRecord/ReadRecordScreen.kt"
-            line="240"
+            line="241"
             column="29"/>
     </issue>
 
@@ -3000,7 +2905,7 @@
         errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debug/RegexTestScreen.kt"
-            line="175"
+            line="183"
             column="27"/>
     </issue>
 
@@ -3011,7 +2916,7 @@
         errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debug/RegexTestScreen.kt"
-            line="183"
+            line="191"
             column="27"/>
     </issue>
 
@@ -3022,7 +2927,7 @@
         errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debug/RegexTestScreen.kt"
-            line="201"
+            line="209"
             column="31"/>
     </issue>
 
@@ -3033,7 +2938,7 @@
         errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debug/RegexTestScreen.kt"
-            line="214"
+            line="222"
             column="31"/>
     </issue>
 
@@ -3044,7 +2949,7 @@
         errorLine2="                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debug/RegexTestScreen.kt"
-            line="263"
+            line="271"
             column="32"/>
     </issue>
 
@@ -3055,7 +2960,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debug/RegexTestScreen.kt"
-            line="267"
+            line="275"
             column="21"/>
     </issue>
 
@@ -3066,7 +2971,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debug/RegexTestScreen.kt"
-            line="273"
+            line="281"
             column="21"/>
     </issue>
 
@@ -3077,7 +2982,7 @@
         errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debug/RegexTestScreen.kt"
-            line="279"
+            line="287"
             column="27"/>
     </issue>
 
@@ -3088,7 +2993,7 @@
         errorLine2="                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debug/RegexTestScreen.kt"
-            line="289"
+            line="297"
             column="40"/>
     </issue>
 
@@ -3099,7 +3004,7 @@
         errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/source/usedapi/SourceUsedApiScreen.kt"
-            line="93"
+            line="99"
             column="27"/>
     </issue>
 
@@ -3110,7 +3015,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/theme/legacy/ThemeConfigScreen.kt"
-            line="469"
+            line="421"
             column="21"/>
     </issue>
 
@@ -3121,7 +3026,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/theme/legacy/ThemeConfigScreen.kt"
-            line="489"
+            line="441"
             column="13"/>
     </issue>
 
@@ -3132,19 +3037,19 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/theme/legacy/ThemeConfigScreen.kt"
-            line="492"
+            line="444"
             column="25"/>
     </issue>
 
     <issue
         id="LocalContextGetResourceValueCall"
         message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                    title = context.getString(R.string.font_scale),"
-        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="                .setTitle(context.getString(R.string.font_scale))"
+        errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/theme/legacy/ThemeConfigScreen.kt"
-            line="513"
-            column="29"/>
+            line="459"
+            column="27"/>
     </issue>
 
     <issue
@@ -3154,41 +3059,41 @@
         errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/theme/legacy/ThemeConfigScreen.kt"
-            line="616"
+            line="561"
             column="29"/>
     </issue>
 
     <issue
         id="LocalContextGetResourceValueCall"
         message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                            context.getString("
-        errorLine2="                            ^">
+        errorLine1="                                    ?.let { context.getString(fontTitleRes(role)) }"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/theme/legacy/ThemeConfigScreen.kt"
-            line="625"
-            column="29"/>
+            line="568"
+            column="45"/>
     </issue>
 
     <issue
         id="LocalContextGetResourceValueCall"
         message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                                name.ifEmpty { context.getString(R.string.ui_font_builtin) },"
-        errorLine2="                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="                                context.getString(R.string.ui_font_summary, it.joinToString(&quot;、&quot;))"
+        errorLine2="                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/theme/legacy/ThemeConfigScreen.kt"
-            line="627"
-            column="48"/>
+            line="571"
+            column="33"/>
     </issue>
 
     <issue
         id="LocalContextGetResourceValueCall"
         message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                                        context.getString("
-        errorLine2="                                        ^">
+        errorLine1="                                                    context.getString("
+        errorLine2="                                                    ^">
         <location
             file="src/main/java/io/legado/app/ui/urlRecord/UrlRecordScreen.kt"
-            line="229"
-            column="41"/>
+            line="230"
+            column="53"/>
     </issue>
 
     <issue
@@ -3198,7 +3103,7 @@
         errorLine2="                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/video/config/VideoSettingsContent.kt"
-            line="138"
+            line="171"
             column="43"/>
     </issue>
 
@@ -3209,7 +3114,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/video/config/VideoSettingsContent.kt"
-            line="171"
+            line="204"
             column="47"/>
     </issue>
 
@@ -3220,7 +3125,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/video/config/VideoSettingsContent.kt"
-            line="206"
+            line="239"
             column="47"/>
     </issue>
 
@@ -3231,7 +3136,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/video/config/VideoSettingsContent.kt"
-            line="239"
+            line="272"
             column="47"/>
     </issue>
 
@@ -3242,7 +3147,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/video/config/VideoSettingsContent.kt"
-            line="283"
+            line="316"
             column="47"/>
     </issue>
 
@@ -3253,7 +3158,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/video/config/VideoSettingsContent.kt"
-            line="306"
+            line="339"
             column="47"/>
     </issue>
 
@@ -3286,7 +3191,7 @@
         errorLine2="                                                              ~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/source/check/CheckSourceScreen.kt"
-            line="194"
+            line="208"
             column="63"/>
     </issue>
 
@@ -3297,7 +3202,7 @@
         errorLine2="                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/source/check/CheckSourceScreen.kt"
-            line="1138"
+            line="1129"
             column="43"/>
     </issue>
 
@@ -3308,7 +3213,7 @@
         errorLine2="                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/source/check/CheckSourceScreen.kt"
-            line="1291"
+            line="1256"
             column="43"/>
     </issue>
 
@@ -3319,7 +3224,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/upload/DirectLinkUploadScreen.kt"
-            line="526"
+            line="503"
             column="21"/>
     </issue>
 
@@ -3341,7 +3246,7 @@
         errorLine2="                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/config/FontWeightSheet.kt"
-            line="94"
+            line="88"
             column="18"/>
     </issue>
 
@@ -3352,7 +3257,7 @@
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/config/FontWeightSheet.kt"
-            line="172"
+            line="166"
             column="17"/>
     </issue>
 
@@ -3363,7 +3268,7 @@
         errorLine2="                      ~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/config/ReadStyleDialog.kt"
-            line="357"
+            line="358"
             column="23"/>
     </issue>
 
@@ -3374,7 +3279,7 @@
         errorLine2="                      ~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/config/ReadStyleDialog.kt"
-            line="366"
+            line="367"
             column="23"/>
     </issue>
 
@@ -3385,7 +3290,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/config/TipConfigDialog.kt"
-            line="190"
+            line="198"
             column="13"/>
     </issue>
 
@@ -3396,41 +3301,30 @@
         errorLine2="                                    ~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/urlRecord/UrlRecordScreen.kt"
-            line="343"
+            line="371"
             column="37"/>
     </issue>
 
     <issue
         id="LocalContextResourcesRead"
         message="Reading Resources using LocalContext.current.resources is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                    text = getRelativeTime(record.timestamp, LocalContext.current.resources),"
-        errorLine2="                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="                                text = getRelativeTime(record.timestamp, LocalContext.current.resources),"
+        errorLine2="                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/urlRecord/UrlRecordScreen.kt"
-            line="737"
-            column="62"/>
+            line="747"
+            column="74"/>
     </issue>
 
     <issue
         id="LocalContextResourcesRead"
         message="Reading Resources using LocalContext.current.resources is not configuration-aware and may return stale values if the Configuration changes"
-        errorLine1="                    getRelativeTime(record.timestamp, context.resources),"
-        errorLine2="                                                      ~~~~~~~~~~~~~~~~~">
+        errorLine1="                            getRelativeTime(record.timestamp, context.resources),"
+        errorLine2="                                                              ~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/urlRecord/UrlRecordScreen.kt"
-            line="839"
-            column="55"/>
-    </issue>
-
-    <issue
-        id="ModifierFactoryExtensionFunction"
-        message="Modifier factory functions should be extensions on Modifier"
-        errorLine1="private fun edgePadding(side: ShDrawerSide, statusBarTop: Dp, navBarBottom: Dp): Modifier = when (side) {"
-        errorLine2="            ~~~~~~~~~~~">
-        <location
-            file="src/main/java/io/legado/app/ui/shadcn/ShDrawer.kt"
-            line="444"
-            column="13"/>
+            line="836"
+            column="63"/>
     </issue>
 
     <issue
@@ -3440,7 +3334,7 @@
         errorLine2="                  ~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/login/SourceLoginDialog.kt"
-            line="1202"
+            line="1209"
             column="19"/>
     </issue>
 
@@ -3484,7 +3378,7 @@
         errorLine2="    ~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/autoTask/AutoTaskScreen.kt"
-            line="278"
+            line="296"
             column="5"/>
     </issue>
 
@@ -3506,7 +3400,7 @@
         errorLine2="    ~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/source/manage/BookSourceScreen.kt"
-            line="624"
+            line="673"
             column="5"/>
     </issue>
 
@@ -3517,7 +3411,7 @@
         errorLine2="    ~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/main/bookshelf/style1/BookshelfScreen.kt"
-            line="187"
+            line="200"
             column="5"/>
     </issue>
 
@@ -3539,7 +3433,7 @@
         errorLine2="    ~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/BottomNavItemsDialog.kt"
-            line="351"
+            line="343"
             column="5"/>
     </issue>
 
@@ -3550,7 +3444,7 @@
         errorLine2="    ~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/main/homepage/modules/CardModule.kt"
-            line="41"
+            line="39"
             column="5"/>
     </issue>
 
@@ -3561,7 +3455,7 @@
         errorLine2="    ~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debuglog/components/DebugFloatingBall.kt"
-            line="193"
+            line="189"
             column="5"/>
     </issue>
 
@@ -3572,18 +3466,7 @@
         errorLine2="    ~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debuglog/DebugLogScreen.kt"
-            line="106"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="ModifierParameter"
-        message="Optional Modifier parameter should have a default value of `Modifier`"
-        errorLine1="    modifier: Modifier = Modifier"
-        errorLine2="    ~~~~~~~~">
-        <location
-            file="src/main/java/io/legado/app/ui/shwidget/DialogScaffold.kt"
-            line="64"
+            line="108"
             column="5"/>
     </issue>
 
@@ -3594,7 +3477,7 @@
         errorLine2="    ~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/dict/rule/DictRuleScreen.kt"
-            line="334"
+            line="381"
             column="5"/>
     </issue>
 
@@ -3605,7 +3488,7 @@
         errorLine2="    ~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debuglog/components/FlowStageFilter.kt"
-            line="41"
+            line="42"
             column="5"/>
     </issue>
 
@@ -3616,7 +3499,7 @@
         errorLine2="    ~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/main/homepage/modules/GridModule.kt"
-            line="36"
+            line="35"
             column="5"/>
     </issue>
 
@@ -3627,7 +3510,7 @@
         errorLine2="    ~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/main/homepage/modules/GridRankingModule.kt"
-            line="81"
+            line="77"
             column="5"/>
     </issue>
 
@@ -3638,7 +3521,7 @@
         errorLine2="    ~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/shwidget/GroupManagePanel.kt"
-            line="289"
+            line="337"
             column="5"/>
     </issue>
 
@@ -3649,7 +3532,7 @@
         errorLine2="    ~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/group/GroupSelectDialog.kt"
-            line="250"
+            line="295"
             column="5"/>
     </issue>
 
@@ -3660,7 +3543,7 @@
         errorLine2="    ~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/widget/keyboard/KeyboardAssistsConfig.kt"
-            line="233"
+            line="273"
             column="5"/>
     </issue>
 
@@ -3671,7 +3554,7 @@
         errorLine2="    ~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/main/explore/compose/LegacyExploreContent.kt"
-            line="74"
+            line="81"
             column="5"/>
     </issue>
 
@@ -3682,7 +3565,7 @@
         errorLine2="    ~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/main/rss/compose/LegacyRssContent.kt"
-            line="65"
+            line="75"
             column="5"/>
     </issue>
 
@@ -3693,7 +3576,18 @@
         errorLine2="    ~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/shwidget/LoadMoreFooter.kt"
-            line="52"
+            line="51"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="ModifierParameter"
+        message="Modifier parameter should be the first optional parameter"
+        errorLine1="    modifier: Modifier = Modifier,"
+        errorLine2="    ~~~~~~~~">
+        <location
+            file="src/main/java/io/legado/app/ui/widget/components/M3Sheet.kt"
+            line="48"
             column="5"/>
     </issue>
 
@@ -3704,7 +3598,7 @@
         errorLine2="    ~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/main/homepage/modules/RankingModule.kt"
-            line="58"
+            line="55"
             column="5"/>
     </issue>
 
@@ -3715,7 +3609,7 @@
         errorLine2="    ~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/manga/ReadMangaMenu.kt"
-            line="551"
+            line="493"
             column="5"/>
     </issue>
 
@@ -3726,7 +3620,7 @@
         errorLine2="    ~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/menu/ReadMenuScreen.kt"
-            line="780"
+            line="731"
             column="5"/>
     </issue>
 
@@ -3737,7 +3631,7 @@
         errorLine2="    ~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/replace/ReplaceRuleScreen.kt"
-            line="403"
+            line="447"
             column="5"/>
     </issue>
 
@@ -3748,7 +3642,7 @@
         errorLine2="    ~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debuglog/components/RssExecutionStatus.kt"
-            line="63"
+            line="65"
             column="5"/>
     </issue>
 
@@ -3759,7 +3653,7 @@
         errorLine2="    ~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debuglog/components/RssExecutionStatus.kt"
-            line="135"
+            line="137"
             column="5"/>
     </issue>
 
@@ -3770,7 +3664,7 @@
         errorLine2="    ~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/main/homepage/manage/RssSourceBrowseDetailPage.kt"
-            line="461"
+            line="455"
             column="5"/>
     </issue>
 
@@ -3781,7 +3675,7 @@
         errorLine2="    ~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/rss/source/manage/RssSourceScreen.kt"
-            line="566"
+            line="611"
             column="5"/>
     </issue>
 
@@ -3792,7 +3686,7 @@
         errorLine2="    ~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/rss/subscription/RuleSubActivity.kt"
-            line="311"
+            line="356"
             column="5"/>
     </issue>
 
@@ -3803,7 +3697,7 @@
         errorLine2="    ~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/shwidget/SelectActionBar.kt"
-            line="75"
+            line="77"
             column="5"/>
     </issue>
 
@@ -3814,7 +3708,7 @@
         errorLine2="    ~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/main/homepage/manage/SetDetailPage.kt"
-            line="250"
+            line="242"
             column="5"/>
     </issue>
 
@@ -3825,18 +3719,7 @@
         errorLine2="    ~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/main/homepage/manage/SetListPage.kt"
-            line="198"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="ModifierParameter"
-        message="Modifier parameter should be the first optional parameter"
-        errorLine1="    modifier: Modifier = Modifier,"
-        errorLine2="    ~~~~~~~~">
-        <location
-            file="src/main/java/io/legado/app/ui/shadcn/ShSheet.kt"
-            line="41"
+            line="183"
             column="5"/>
     </issue>
 
@@ -3847,7 +3730,7 @@
         errorLine2="    ~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/main/homepage/manage/SourceBrowseDetailPage.kt"
-            line="485"
+            line="479"
             column="5"/>
     </issue>
 
@@ -3858,7 +3741,7 @@
         errorLine2="    ~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/TextMenuConfigDialog.kt"
-            line="518"
+            line="554"
             column="5"/>
     </issue>
 
@@ -3869,7 +3752,7 @@
         errorLine2="    ~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/toc/rule/TxtTocRuleDialog.kt"
-            line="514"
+            line="554"
             column="5"/>
     </issue>
 
@@ -3880,8 +3763,30 @@
         errorLine2="    ~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/toc/rule/TxtTocRuleScreen.kt"
-            line="345"
+            line="383"
             column="5"/>
+    </issue>
+
+    <issue
+        id="PrivateResource"
+        message="Overriding `@string/selected` which is marked as private in androidx.compose.ui:ui-android:1.12.1. If deliberate, use tools:override=&quot;true&quot;, otherwise pick a different name."
+        errorLine1="    &lt;string name=&quot;selected&quot;>已选择 %1$d&lt;/string>"
+        errorLine2="                  ~~~~~~~~">
+        <location
+            file="src/main/res/values-zh/strings.xml"
+            line="229"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="PrivateResource"
+        message="Overriding `@string/selected` which is marked as private in androidx.compose.ui:ui-android:1.12.1. If deliberate, use tools:override=&quot;true&quot;, otherwise pick a different name."
+        errorLine1="    &lt;string name=&quot;selected&quot;>Selected %1$d&lt;/string>"
+        errorLine2="                  ~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="232"
+            column="19"/>
     </issue>
 
     <issue
@@ -3913,7 +3818,7 @@
         errorLine2="        ~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/autoTask/AutoTaskActivity.kt"
-            line="105"
+            line="109"
             column="9"/>
     </issue>
 
@@ -4155,7 +4060,7 @@
         errorLine2="                                  ~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/theme/legacy/ThemeConfigScreen.kt"
-            line="1165"
+            line="1109"
             column="35"/>
     </issue>
 
@@ -4199,11 +4104,11 @@
         errorLine2="                                                                               ~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/config/MoreConfigDialog.kt"
-            line="278"
+            line="275"
             column="80"/>
         <location
             file="src/main/res/values-zh/strings.xml"
-            line="1181"
+            line="1184"
             column="5"
             message="Conflicting argument declaration here"/>
     </issue>
@@ -4215,11 +4120,11 @@
         errorLine2="                                                                               ~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/config/MoreConfigDialog.kt"
-            line="278"
+            line="275"
             column="80"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="1183"
+            line="1186"
             column="5"
             message="Conflicting argument declaration here"/>
     </issue>
@@ -4235,7 +4140,7 @@
             column="92"/>
         <location
             file="src/main/res/values-zh/strings.xml"
-            line="2878"
+            line="2863"
             column="5"
             message="Conflicting argument declaration here"/>
     </issue>
@@ -4251,7 +4156,7 @@
             column="92"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="2881"
+            line="2866"
             column="5"
             message="Conflicting argument declaration here"/>
     </issue>
@@ -4263,7 +4168,7 @@
         errorLine2="                                                ~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1511"
+            line="1514"
             column="49"/>
     </issue>
 
@@ -4989,7 +4894,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="929"
+            line="930"
             column="5"/>
     </issue>
 
@@ -5000,7 +4905,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1212"
+            line="1215"
             column="5"/>
     </issue>
 
@@ -5011,7 +4916,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1326"
+            line="1329"
             column="5"/>
     </issue>
 
@@ -5022,7 +4927,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1429"
+            line="1432"
             column="5"/>
     </issue>
 
@@ -5033,7 +4938,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1535"
+            line="1538"
             column="5"/>
     </issue>
 
@@ -5044,7 +4949,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1536"
+            line="1539"
             column="5"/>
     </issue>
 
@@ -5055,7 +4960,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1669"
+            line="1672"
             column="5"/>
     </issue>
 
@@ -5066,7 +4971,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1672"
+            line="1675"
             column="5"/>
     </issue>
 
@@ -5077,7 +4982,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1683"
+            line="1686"
             column="5"/>
     </issue>
 
@@ -5088,7 +4993,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1724"
+            line="1727"
             column="5"/>
     </issue>
 
@@ -5099,7 +5004,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1725"
+            line="1728"
             column="5"/>
     </issue>
 
@@ -5110,7 +5015,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1751"
+            line="1754"
             column="5"/>
     </issue>
 
@@ -5121,7 +5026,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1753"
+            line="1756"
             column="5"/>
     </issue>
 
@@ -5132,7 +5037,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1757"
+            line="1760"
             column="5"/>
     </issue>
 
@@ -5143,7 +5048,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1804"
+            line="1816"
             column="5"/>
     </issue>
 
@@ -5154,7 +5059,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1869"
+            line="1881"
             column="5"/>
     </issue>
 
@@ -5165,7 +5070,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1873"
+            line="1885"
             column="5"/>
     </issue>
 
@@ -5176,7 +5081,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1876"
+            line="1888"
             column="5"/>
     </issue>
 
@@ -5187,7 +5092,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1877"
+            line="1889"
             column="5"/>
     </issue>
 
@@ -5198,7 +5103,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1878"
+            line="1890"
             column="5"/>
     </issue>
 
@@ -5209,7 +5114,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1879"
+            line="1891"
             column="5"/>
     </issue>
 
@@ -5220,7 +5125,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1928"
+            line="1940"
             column="5"/>
     </issue>
 
@@ -5231,7 +5136,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1929"
+            line="1941"
             column="5"/>
     </issue>
 
@@ -5242,7 +5147,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1937"
+            line="1949"
             column="5"/>
     </issue>
 
@@ -5253,7 +5158,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1950"
+            line="1962"
             column="5"/>
     </issue>
 
@@ -5264,7 +5169,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1977"
+            line="1989"
             column="5"/>
     </issue>
 
@@ -5275,7 +5180,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1992"
+            line="2004"
             column="5"/>
     </issue>
 
@@ -5286,7 +5191,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2049"
+            line="2061"
             column="5"/>
     </issue>
 
@@ -5297,7 +5202,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2156"
+            line="2166"
             column="5"/>
     </issue>
 
@@ -5308,7 +5213,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2218"
+            line="2226"
             column="5"/>
     </issue>
 
@@ -5319,7 +5224,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2275"
+            line="2283"
             column="5"/>
     </issue>
 
@@ -5330,7 +5235,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2276"
+            line="2284"
             column="5"/>
     </issue>
 
@@ -5341,7 +5246,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2277"
+            line="2285"
             column="5"/>
     </issue>
 
@@ -5352,7 +5257,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2281"
+            line="2289"
             column="5"/>
     </issue>
 
@@ -5363,7 +5268,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2302"
+            line="2310"
             column="5"/>
     </issue>
 
@@ -5374,7 +5279,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2304"
+            line="2312"
             column="5"/>
     </issue>
 
@@ -5385,7 +5290,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2315"
+            line="2323"
             column="5"/>
     </issue>
 
@@ -5396,7 +5301,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2317"
+            line="2325"
             column="5"/>
     </issue>
 
@@ -5407,7 +5312,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2325"
+            line="2333"
             column="5"/>
     </issue>
 
@@ -5418,7 +5323,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2336"
+            line="2344"
             column="5"/>
     </issue>
 
@@ -5429,7 +5334,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2452"
+            line="2435"
             column="5"/>
     </issue>
 
@@ -5440,7 +5345,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2506"
+            line="2491"
             column="5"/>
     </issue>
 
@@ -5451,7 +5356,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2536"
+            line="2521"
             column="5"/>
     </issue>
 
@@ -5462,7 +5367,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2537"
+            line="2522"
             column="5"/>
     </issue>
 
@@ -5473,7 +5378,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2542"
+            line="2527"
             column="5"/>
     </issue>
 
@@ -5484,7 +5389,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2543"
+            line="2528"
             column="5"/>
     </issue>
 
@@ -5495,7 +5400,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2561"
+            line="2546"
             column="5"/>
     </issue>
 
@@ -5506,7 +5411,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2565"
+            line="2550"
             column="5"/>
     </issue>
 
@@ -5517,7 +5422,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2566"
+            line="2551"
             column="5"/>
     </issue>
 
@@ -5528,7 +5433,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2577"
+            line="2562"
             column="5"/>
     </issue>
 
@@ -5539,7 +5444,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2587"
+            line="2572"
             column="5"/>
     </issue>
 
@@ -5550,7 +5455,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2638"
+            line="2623"
             column="5"/>
     </issue>
 
@@ -5561,7 +5466,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2639"
+            line="2624"
             column="5"/>
     </issue>
 
@@ -5572,7 +5477,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2763"
+            line="2748"
             column="5"/>
     </issue>
 
@@ -5583,7 +5488,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2769"
+            line="2754"
             column="5"/>
     </issue>
 
@@ -5594,7 +5499,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2783"
+            line="2768"
             column="5"/>
     </issue>
 
@@ -5605,7 +5510,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2785"
+            line="2770"
             column="5"/>
     </issue>
 
@@ -5616,7 +5521,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2845"
+            line="2830"
             column="5"/>
     </issue>
 
@@ -5627,7 +5532,29 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2958"
+            line="2943"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;tools&quot;): This should probably be a plural rather than a string"
+        errorLine1="    &lt;string name=&quot;mcp_enabled_tool_count&quot;>%1$d/%2$d tools enabled&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2965"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;granted&quot;): This should probably be a plural rather than a string"
+        errorLine1="    &lt;string name=&quot;mcp_keepalive_permission_count&quot;>%1$d/%2$d granted&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2982"
             column="5"/>
     </issue>
 
@@ -5638,19 +5565,8 @@
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/coverhtml/CoverHtmlCodeScreen.kt"
-            line="459"
+            line="452"
             column="17"/>
-    </issue>
-
-    <issue
-        id="SetJavaScriptEnabled"
-        message="Using `setJavaScriptEnabled` can introduce XSS vulnerabilities into your application, review carefully"
-        errorLine1="            settings.javaScriptEnabled = true"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/androidTest/java/io/legado/app/HttpTest.kt"
-            line="27"
-            column="13"/>
     </issue>
 
     <issue
@@ -5671,7 +5587,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/ReadWebSearchPanel.kt"
-            line="746"
+            line="706"
             column="21"/>
     </issue>
 
@@ -5682,7 +5598,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/ReadWebSearchPanel.kt"
-            line="746"
+            line="706"
             column="21"/>
     </issue>
 
@@ -5737,7 +5653,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/AndroidManifest.xml"
-            line="726"
+            line="736"
             column="13"/>
     </issue>
 
@@ -5748,7 +5664,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/App.kt"
-            line="215"
+            line="218"
             column="13"/>
     </issue>
 
@@ -5759,7 +5675,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/App.kt"
-            line="241"
+            line="244"
             column="13"/>
     </issue>
 
@@ -5891,7 +5807,7 @@
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/widget/dialog/BottomWebViewDialog.kt"
-            line="377"
+            line="380"
             column="17"/>
     </issue>
 
@@ -5902,7 +5818,7 @@
         errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/widget/dialog/BottomWebViewDialog.kt"
-            line="471"
+            line="474"
             column="29"/>
     </issue>
 
@@ -6034,7 +5950,7 @@
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/dict/DictDialog.kt"
-            line="330"
+            line="333"
             column="17"/>
     </issue>
 
@@ -6100,7 +6016,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/main/homepage/HomepageViewModel.kt"
-            line="1687"
+            line="1690"
             column="13"/>
     </issue>
 
@@ -6150,6 +6066,61 @@
 
     <issue
         id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 29"
+        errorLine1="    private fun canDrawOverlays(): Boolean = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {"
+        errorLine2="                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/legado/app/ui/mcp/McpFloatingBallWindow.kt"
+            line="119"
+            column="50"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 29"
+        errorLine1="    private fun overlayWindowType(): Int = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {"
+        errorLine2="                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/legado/app/ui/mcp/McpFloatingBallWindow.kt"
+            line="126"
+            column="48"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 29"
+        errorLine1="        OVERLAY, BATTERY -> Build.VERSION.SDK_INT >= Build.VERSION_CODES.M"
+        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/legado/app/ui/mcp/McpKeepAlivePermission.kt"
+            line="76"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 29"
+        errorLine1="        OVERLAY -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {"
+        errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/legado/app/ui/mcp/McpKeepAlivePermission.kt"
+            line="83"
+            column="24"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 29"
+        errorLine1="        BATTERY -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {"
+        errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/legado/app/ui/mcp/McpKeepAlivePermission.kt"
+            line="91"
+            column="24"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
         message="Unnecessary; `SDK_INT` is always >= 24"
         errorLine1="        @RequiresApi(Build.VERSION_CODES.N)"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
@@ -6183,12 +6154,34 @@
 
     <issue
         id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is never &lt; 29"
+        errorLine1="        if (Build.VERSION.SDK_INT &lt; Build.VERSION_CODES.O) {"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/legado/app/ui/book/read/ReadBookActivity.kt"
+            line="539"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 26"
+        errorLine1="    @RequiresApi(Build.VERSION_CODES.O)"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/legado/app/ui/book/read/ReadBookActivity.kt"
+            line="547"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
         message="Unnecessary; `SDK_INT` is always >= 29"
         errorLine1="        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/manga/ReadMangaActivity.kt"
-            line="952"
+            line="991"
             column="13"/>
     </issue>
 
@@ -6199,7 +6192,7 @@
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/config/ReadStyleDialog.kt"
-            line="292"
+            line="293"
             column="17"/>
     </issue>
 
@@ -6393,12 +6386,12 @@
     <issue
         id="ObsoleteSdkInt"
         message="Unnecessary; `SDK_INT` is always >= 29"
-        errorLine1="                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="                                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {"
+        errorLine2="                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/TextMenuConfigDialog.kt"
-            line="148"
-            column="21"/>
+            line="176"
+            column="53"/>
     </issue>
 
     <issue
@@ -6408,7 +6401,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/TextMenuConfigDialog.kt"
-            line="366"
+            line="390"
             column="13"/>
     </issue>
 
@@ -6419,7 +6412,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/TextMenuConfigDialog.kt"
-            line="483"
+            line="519"
             column="9"/>
     </issue>
 
@@ -6430,7 +6423,7 @@
         errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/theme/legacy/ThemeConfigScreen.kt"
-            line="832"
+            line="696"
             column="24"/>
     </issue>
 
@@ -6613,19 +6606,8 @@
         errorLine2="                                                     ~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/config/highlight/HighlightRuleEditPanel.kt"
-            line="236"
+            line="230"
             column="54"/>
-    </issue>
-
-    <issue
-        id="FrequentlyChangingValue"
-        message="Reading a value annotated with @FrequentlyChangingValue inside composition"
-        errorLine1="            val thumbOffsetPx = (scrollState.value / maxValuePx) * (viewportHeightPx - thumbHeightPx)"
-        errorLine2="                                             ~~~~~">
-        <location
-            file="src/main/java/io/legado/app/ui/shadcn/ShScrollArea.kt"
-            line="104"
-            column="46"/>
     </issue>
 
     <issue
@@ -6635,7 +6617,7 @@
         errorLine2="                                  ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/audio/AudioPlayScreen.kt"
-            line="609"
+            line="559"
             column="35"/>
     </issue>
 
@@ -6657,7 +6639,7 @@
         errorLine2="                               ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/widget/dialog/BaseContentEditDialog.kt"
-            line="109"
+            line="116"
             column="32"/>
     </issue>
 
@@ -6668,7 +6650,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/source/BaseContentSearchDialog.kt"
-            line="892"
+            line="898"
             column="42"/>
     </issue>
 
@@ -6690,7 +6672,7 @@
         errorLine2="                                    ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/main/bookshelf/style1/BookshelfScreen.kt"
-            line="252"
+            line="267"
             column="37"/>
     </issue>
 
@@ -6701,7 +6683,7 @@
         errorLine2="                              ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/theme/CommonPageColors.kt"
-            line="126"
+            line="118"
             column="31"/>
     </issue>
 
@@ -6723,7 +6705,7 @@
         errorLine2="                                   ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debug/CurlTestScreen.kt"
-            line="75"
+            line="86"
             column="36"/>
     </issue>
 
@@ -6734,7 +6716,7 @@
         errorLine2="                                   ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debug/CurlTestScreen.kt"
-            line="77"
+            line="88"
             column="36"/>
     </issue>
 
@@ -6745,7 +6727,7 @@
         errorLine2="                                   ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debug/CurlTestScreen.kt"
-            line="78"
+            line="89"
             column="36"/>
     </issue>
 
@@ -6756,7 +6738,7 @@
         errorLine2="                                                ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/dict/DictDialog.kt"
-            line="130"
+            line="132"
             column="49"/>
     </issue>
 
@@ -6767,7 +6749,7 @@
         errorLine2="                                  ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/upload/DirectLinkUploadScreen.kt"
-            line="118"
+            line="133"
             column="35"/>
     </issue>
 
@@ -6778,7 +6760,7 @@
         errorLine2="                                  ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debug/EncodeToolsScreen.kt"
-            line="59"
+            line="71"
             column="35"/>
     </issue>
 
@@ -6789,7 +6771,7 @@
         errorLine2="                                   ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/group/GroupSelectDialog.kt"
-            line="91"
+            line="98"
             column="36"/>
     </issue>
 
@@ -6800,7 +6782,7 @@
         errorLine2="                                      ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/help/HelpDocDialog.kt"
-            line="70"
+            line="73"
             column="39"/>
     </issue>
 
@@ -6811,7 +6793,7 @@
         errorLine2="                                   ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/help/HelpDocDialog.kt"
-            line="183"
+            line="185"
             column="36"/>
     </issue>
 
@@ -6822,7 +6804,7 @@
         errorLine2="                                     ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/config/highlight/HighlightRuleGroupManageDialog.kt"
-            line="99"
+            line="106"
             column="38"/>
     </issue>
 
@@ -6833,7 +6815,7 @@
         errorLine2="                                     ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/config/highlight/HighlightRuleNineSliceDialog.kt"
-            line="74"
+            line="73"
             column="38"/>
     </issue>
 
@@ -6844,7 +6826,7 @@
         errorLine2="                                    ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/config/highlight/HighlightRuleNineSliceDialog.kt"
-            line="75"
+            line="74"
             column="37"/>
     </issue>
 
@@ -6855,7 +6837,7 @@
         errorLine2="                                      ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/config/highlight/HighlightRuleNineSliceDialog.kt"
-            line="76"
+            line="75"
             column="39"/>
     </issue>
 
@@ -6866,7 +6848,7 @@
         errorLine2="                                       ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/config/highlight/HighlightRuleNineSliceDialog.kt"
-            line="77"
+            line="76"
             column="40"/>
     </issue>
 
@@ -6877,7 +6859,7 @@
         errorLine2="                                          ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/config/highlight/HighlightRuleNineSliceDialog.kt"
-            line="81"
+            line="80"
             column="43"/>
     </issue>
 
@@ -6888,7 +6870,7 @@
         errorLine2="                                           ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/config/highlight/HighlightRuleNineSliceDialog.kt"
-            line="82"
+            line="81"
             column="44"/>
     </issue>
 
@@ -6899,7 +6881,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/config/highlight/HighlightRuleNineSliceDialog.kt"
-            line="83"
+            line="82"
             column="42"/>
     </issue>
 
@@ -6910,7 +6892,7 @@
         errorLine2="                                            ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/config/highlight/HighlightRuleNineSliceDialog.kt"
-            line="84"
+            line="83"
             column="45"/>
     </issue>
 
@@ -6921,7 +6903,7 @@
         errorLine2="                                       ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/main/homepage/HomepageScreen.kt"
-            line="520"
+            line="502"
             column="40"/>
     </issue>
 
@@ -6932,7 +6914,7 @@
         errorLine2="                                  ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debug/HttpDebugScreen.kt"
-            line="122"
+            line="134"
             column="35"/>
     </issue>
 
@@ -6943,7 +6925,7 @@
         errorLine2="                              ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debug/HttpDebugScreen.kt"
-            line="123"
+            line="135"
             column="31"/>
     </issue>
 
@@ -6954,7 +6936,7 @@
         errorLine2="                                                            ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/main/explore/compose/ModernExploreContent.kt"
-            line="135"
+            line="144"
             column="61"/>
     </issue>
 
@@ -6965,7 +6947,7 @@
         errorLine2="                                      ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debug/PingTestScreen.kt"
-            line="81"
+            line="93"
             column="39"/>
     </issue>
 
@@ -7020,7 +7002,7 @@
         errorLine2="                                          ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/ReadBookActivity.kt"
-            line="273"
+            line="277"
             column="43"/>
     </issue>
 
@@ -7031,7 +7013,7 @@
         errorLine2="                                  ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/main/homepage/manage/RssSourceBrowseDetailPage.kt"
-            line="106"
+            line="105"
             column="35"/>
     </issue>
 
@@ -7042,7 +7024,7 @@
         errorLine2="            ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/rss/subscription/RuleSubEditDialog.kt"
-            line="91"
+            line="102"
             column="13"/>
     </issue>
 
@@ -7053,7 +7035,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/config/ScriptTtsEngineDialog.kt"
-            line="86"
+            line="89"
             column="47"/>
     </issue>
 
@@ -7064,19 +7046,8 @@
         errorLine2="                                     ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/import/remote/ServersDialog.kt"
-            line="96"
+            line="101"
             column="38"/>
-    </issue>
-
-    <issue
-        id="AutoboxingStateCreation"
-        message="Prefer `mutableIntStateOf` instead of `mutableStateOf`"
-        errorLine1="        var selected by remember { mutableStateOf(1) }"
-        errorLine2="                                   ~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/io/legado/app/ui/shadcn/ShToggle.kt"
-            line="118"
-            column="36"/>
     </issue>
 
     <issue
@@ -7086,8 +7057,30 @@
         errorLine2="                                  ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/main/homepage/manage/SourceBrowseDetailPage.kt"
-            line="103"
+            line="102"
             column="35"/>
+    </issue>
+
+    <issue
+        id="AutoboxingStateCreation"
+        message="Prefer `mutableLongStateOf` instead of `mutableStateOf`"
+        errorLine1="    var lastTap by remember(row.name) { mutableStateOf(0L) }"
+        errorLine2="                                        ~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/legado/app/ui/login/SourceLoginDialog.kt"
+            line="1031"
+            column="41"/>
+    </issue>
+
+    <issue
+        id="AutoboxingStateCreation"
+        message="Prefer `mutableLongStateOf` instead of `mutableStateOf`"
+        errorLine1="    var lastTap by remember { mutableStateOf(0L) }"
+        errorLine2="                              ~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/legado/app/ui/login/SourceLoginDialog.kt"
+            line="1099"
+            column="31"/>
     </issue>
 
     <issue
@@ -7097,7 +7090,7 @@
         errorLine2="                                    ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/main/bookshelf/TagGroupContent.kt"
-            line="64"
+            line="61"
             column="37"/>
     </issue>
 
@@ -7108,7 +7101,7 @@
         errorLine2="                                       ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/main/bookshelf/TagGroupContent.kt"
-            line="65"
+            line="62"
             column="40"/>
     </issue>
 
@@ -7119,7 +7112,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/debug/TimestampConvertScreen.kt"
-            line="86"
+            line="97"
             column="42"/>
     </issue>
 
@@ -7163,30 +7156,8 @@
         errorLine2="                                   ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/widget/components/VerticalScrollbar.kt"
-            line="378"
+            line="379"
             column="36"/>
-    </issue>
-
-    <issue
-        id="AutoboxingStateValueProperty"
-        message="Reading `value` will cause an autoboxing operation. Use `floatValue` to avoid unnecessary allocations."
-        errorLine1="                val measured = textWidthPx.value"
-        errorLine2="                                           ~~~~~">
-        <location
-            file="src/main/java/io/legado/app/ui/shadcn/ShLineTabs.kt"
-            line="236"
-            column="44"/>
-    </issue>
-
-    <issue
-        id="AutoboxingStateValueProperty"
-        message="Assigning `value` will cause an autoboxing operation. Use `floatValue` to avoid unnecessary allocations."
-        errorLine1="            onTextLayout = { textWidthPx.value = it.size.width.toFloat() },"
-        errorLine2="                                         ~~~~~">
-        <location
-            file="src/main/java/io/legado/app/ui/shadcn/ShLineTabs.kt"
-            line="254"
-            column="42"/>
     </issue>
 
     <issue
@@ -7290,6 +7261,17 @@
 
     <issue
         id="UnusedResources"
+        message="The resource `R.layout.dialog_number_picker` appears to be unused"
+        errorLine1="&lt;FrameLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;"
+        errorLine2="^">
+        <location
+            file="src/main/res/layout/dialog_number_picker.xml"
+            line="2"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
         message="The resource `R.color.selector_bookshelf_tag_text` appears to be unused"
         errorLine1="&lt;selector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;>"
         errorLine2="^">
@@ -7311,14 +7293,795 @@
     </issue>
 
     <issue
-        id="UseOfNonLambdaOffsetOverload"
-        message="State backed values should use the lambda overload of Modifier.offset"
-        errorLine1="                .offset(x = (maxWidth - barWidth) * fraction)"
-        errorLine2="                 ~~~~~~">
+        id="UnusedResources"
+        message="The resource `R.string.multi_select_count` appears to be unused"
+        errorLine1="    &lt;string name=&quot;multi_select_count&quot;>Selected %1$d&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/io/legado/app/ui/book/search/SearchScreen.kt"
-            line="366"
-            column="18"/>
+            file="src/main/res/values/strings.xml"
+            line="231"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.debug_curl_warnings` appears to be unused"
+        errorLine1="    &lt;string name=&quot;debug_curl_warnings&quot;>Warnings&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1618"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.debug_curl_method` appears to be unused"
+        errorLine1="    &lt;string name=&quot;debug_curl_method&quot;>Method&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1619"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.debug_curl_url` appears to be unused"
+        errorLine1="    &lt;string name=&quot;debug_curl_url&quot;>URL&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1620"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.select_date` appears to be unused"
+        errorLine1="    &lt;string name=&quot;select_date&quot;>Select date&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1852"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.search_empty` appears to be unused"
+        errorLine1="    &lt;string name=&quot;search_empty&quot;>No matching command&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1853"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.app_theme_too_many_cover_images` appears to be unused"
+        errorLine1="    &lt;string name=&quot;app_theme_too_many_cover_images&quot;>Too many cover images in theme package&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2175"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.app_theme_manifest_too_large` appears to be unused"
+        errorLine1="    &lt;string name=&quot;app_theme_manifest_too_large&quot;>App theme manifest too large&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2177"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_follow_global` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_follow_global&quot;>Follow global&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2343"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_group_color` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_group_color&quot;>Color&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2346"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_group_popup` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_group_popup&quot;>Popup&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2347"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_group_menu` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_group_menu&quot;>Menu&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2348"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_group_input` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_group_input&quot;>Input&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2349"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_group_search` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_group_search&quot;>Search field&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2350"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_group_switch` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_group_switch&quot;>Switch&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2351"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_group_tab` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_group_tab&quot;>Tab&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2352"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_group_shelf` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_group_shelf&quot;>Shelf&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2353"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_primary` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_primary&quot;>Accent color&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2355"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_primary_s` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_primary_s&quot;>Color of emphasized blocks on the page&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2356"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_background` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_background&quot;>Page background&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2357"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_background_s` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_background_s&quot;>Page base color&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2358"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_muted` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_muted&quot;>Muted background&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2359"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_muted_s` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_muted_s&quot;>Base color of display areas&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2360"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_foreground` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_foreground&quot;>Primary text&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2361"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_foreground_s` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_foreground_s&quot;>Main color for text&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2362"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_muted_foreground` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_muted_foreground&quot;>Muted text&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2363"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_muted_foreground_s` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_muted_foreground_s&quot;>Text color in display areas&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2364"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_border` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_border&quot;>Border&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2365"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_border_s` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_border_s&quot;>Border color&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2366"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_divider` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_divider&quot;>Divider&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2367"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_divider_s` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_divider_s&quot;>Line color used by lists, menus and separators&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2368"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_dialog_background` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_dialog_background&quot;>Popup background&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2370"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_dialog_background_s` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_dialog_background_s&quot;>Base color of dialogs and bottom sheets; follows page background when unset&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2371"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_dialog_blur` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_dialog_blur&quot;>Popup blur&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2372"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_dialog_blur_s` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_dialog_blur_s&quot;>Blur amount behind dialogs and bottom sheets&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2373"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_popover` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_popover&quot;>Menu background&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2396"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_popover_s` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_popover_s&quot;>Background of popup, dropdown and input menus&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2397"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_popover_blur` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_popover_blur&quot;>Menu blur&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2398"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_popover_blur_s` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_popover_blur_s&quot;>Blur amount behind those menus&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2399"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_card` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_card&quot;>Card background&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2401"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_card_s` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_card_s&quot;>Base color of list and card areas&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2402"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_card_foreground` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_card_foreground&quot;>Card text&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2403"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_card_foreground_s` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_card_foreground_s&quot;>Text color inside cards&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2404"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_card_radius` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_card_radius&quot;>Card corner radius&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2405"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_card_radius_s` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_card_radius_s&quot;>Corner radius of cards; can follow the global radius&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2406"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_card_padding_h` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_card_padding_h&quot;>Horizontal padding&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2407"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_card_padding_h_s` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_card_padding_h_s&quot;>Minimum distance from card content to left/right edges&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2408"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_card_padding_v` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_card_padding_v&quot;>Vertical padding&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2409"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_card_padding_v_s` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_card_padding_v_s&quot;>Minimum distance from card content to top/bottom edges&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2410"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_input_bg` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_input_bg&quot;>Background&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2412"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_input_bg_s` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_input_bg_s&quot;>Fill color of normal input fields&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2413"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_input_border` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_input_border&quot;>Border color&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2414"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_input_border_s` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_input_border_s&quot;>Border color of normal input fields&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2415"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_search_border` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_search_border&quot;>Show border&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2417"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_search_border_s` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_search_border_s&quot;>Add a border line to the search field&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2418"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_search_bg` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_search_bg&quot;>Background&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2419"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_search_bg_s` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_search_bg_s&quot;>Fill color of the search field&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2420"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_switch_border` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_switch_border&quot;>Switch border&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2422"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_switch_border_s` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_switch_border_s&quot;>Add a border line to switch components&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2423"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_tab_border` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_tab_border&quot;>Tab border&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2425"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_tab_border_s` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_tab_border_s&quot;>Add a border line to tabs&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2426"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_tab_bg` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_tab_bg&quot;>Tab background&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2427"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_tab_bg_s` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_tab_bg_s&quot;>Background color of tabs&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2428"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_shelf` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_shelf&quot;>Shelf color&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2430"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.theme_editor_shelf_s` appears to be unused"
+        errorLine1="    &lt;string name=&quot;theme_editor_shelf_s&quot;>Color of the default shelf&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2431"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.content_search_jump` appears to be unused"
+        errorLine1="    &lt;string name=&quot;content_search_jump&quot;>Go to&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2627"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.direct_link_testing_message` appears to be unused"
+        errorLine1="    &lt;string name=&quot;direct_link_testing_message&quot;>Testing upload rule...&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2822"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.direct_link_download_url_label` appears to be unused"
+        errorLine1="    &lt;string name=&quot;direct_link_download_url_label&quot;>Download link:&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2824"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.direct_link_upload_url_hint` appears to be unused"
+        errorLine1="    &lt;string name=&quot;direct_link_upload_url_hint&quot;>Upload URL *&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2839"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.direct_link_download_url_rule_hint` appears to be unused"
+        errorLine1="    &lt;string name=&quot;direct_link_download_url_rule_hint&quot;>Download URL rule *&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2840"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.direct_link_note_hint` appears to be unused"
+        errorLine1="    &lt;string name=&quot;direct_link_note_hint&quot;>Notes *&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2841"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.direct_link_auto_compress` appears to be unused"
+        errorLine1="    &lt;string name=&quot;direct_link_auto_compress&quot;>Compress file automatically&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2842"
+            column="13"/>
     </issue>
 
     <issue
@@ -7330,17 +8093,6 @@
             file="src/main/java/io/legado/app/ui/config/widget/SegmentedTabRow.kt"
             line="105"
             column="22"/>
-    </issue>
-
-    <issue
-        id="UseOfNonLambdaOffsetOverload"
-        message="State backed values should use the lambda overload of Modifier.offset"
-        errorLine1="                .offset(x = thumbOffset, y = 2.dp)"
-        errorLine2="                 ~~~~~~">
-        <location
-            file="src/main/java/io/legado/app/ui/shadcn/ShSwitch.kt"
-            line="93"
-            column="18"/>
     </issue>
 
     <issue
@@ -7372,7 +8124,7 @@
         errorLine2="                                            ~~~~~~~~~~~">
         <location
             file="src/main/res/values-zh/strings.xml"
-            line="1576"
+            line="1579"
             column="45"/>
     </issue>
 
@@ -7383,7 +8135,7 @@
         errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1631"
+            line="1634"
             column="45"/>
     </issue>
 
@@ -7394,7 +8146,7 @@
         errorLine2="                                     ~~~~~~~~~~~~">
         <location
             file="src/main/res/values-zh/strings.xml"
-            line="2075"
+            line="2084"
             column="38"/>
     </issue>
 
@@ -7405,7 +8157,7 @@
         errorLine2="                                     ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2078"
+            line="2087"
             column="38"/>
     </issue>
 
@@ -7416,7 +8168,7 @@
         errorLine2="                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-zh/strings.xml"
-            line="2680"
+            line="2665"
             column="48"/>
     </issue>
 
@@ -7427,8 +8179,19 @@
         errorLine2="                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2683"
+            line="2668"
             column="48"/>
+    </issue>
+
+    <issue
+        id="TypographyDashes"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
+        errorLine1="    &lt;string name=&quot;mcp_port_invalid&quot;>Port must be 1024-65530 and must not conflict with the web service port&lt;/string>"
+        errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="2961"
+            column="37"/>
     </issue>
 
     <issue
@@ -7482,7 +8245,7 @@
         errorLine2="                                                   ~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-zh/strings.xml"
-            line="1383"
+            line="1386"
             column="52"/>
     </issue>
 
@@ -7493,7 +8256,7 @@
         errorLine2="                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1498"
+            line="1501"
             column="52"/>
     </issue>
 
@@ -7504,7 +8267,7 @@
         errorLine2="                                 ~~~~~~">
         <location
             file="src/main/res/values-zh/strings.xml"
-            line="1525"
+            line="1528"
             column="34"/>
     </issue>
 
@@ -7515,7 +8278,7 @@
         errorLine2="                                      ~~~~~~">
         <location
             file="src/main/res/values-zh/strings.xml"
-            line="1580"
+            line="1583"
             column="39"/>
     </issue>
 
@@ -7526,7 +8289,7 @@
         errorLine2="                                 ~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1580"
+            line="1583"
             column="34"/>
     </issue>
 
@@ -7537,7 +8300,7 @@
         errorLine2="                                      ~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1635"
+            line="1638"
             column="39"/>
     </issue>
 
@@ -7548,7 +8311,7 @@
         errorLine2="                                      ~~~~~~~~~">
         <location
             file="src/main/res/values-zh/strings.xml"
-            line="1772"
+            line="1784"
             column="39"/>
     </issue>
 
@@ -7559,7 +8322,7 @@
         errorLine2="                                 ~~~~~~~">
         <location
             file="src/main/res/values-zh/strings.xml"
-            line="1774"
+            line="1786"
             column="34"/>
     </issue>
 
@@ -7570,7 +8333,7 @@
         errorLine2="                                   ~~~~~~~~~">
         <location
             file="src/main/res/values-zh/strings.xml"
-            line="1775"
+            line="1787"
             column="36"/>
     </issue>
 
@@ -7581,7 +8344,7 @@
         errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1823"
+            line="1835"
             column="39"/>
     </issue>
 
@@ -7592,7 +8355,7 @@
         errorLine2="                                 ~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1825"
+            line="1837"
             column="34"/>
     </issue>
 
@@ -7603,7 +8366,7 @@
         errorLine2="                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1826"
+            line="1838"
             column="36"/>
     </issue>
 
@@ -7614,7 +8377,7 @@
         errorLine2="                                    ~~~~~~">
         <location
             file="src/main/res/values-zh/strings.xml"
-            line="1963"
+            line="1975"
             column="37"/>
     </issue>
 
@@ -7625,7 +8388,7 @@
         errorLine2="                                    ~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1966"
+            line="1978"
             column="37"/>
     </issue>
 
@@ -7636,7 +8399,7 @@
         errorLine2="                                               ~~~~~~~~~~~">
         <location
             file="src/main/res/values-zh/strings.xml"
-            line="1970"
+            line="1982"
             column="48"/>
     </issue>
 
@@ -7647,7 +8410,7 @@
         errorLine2="                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="1973"
+            line="1985"
             column="48"/>
     </issue>
 
@@ -7658,7 +8421,7 @@
         errorLine2="                                              ~~~~~~~~~">
         <location
             file="src/main/res/values-zh/strings.xml"
-            line="2126"
+            line="2136"
             column="47"/>
     </issue>
 
@@ -7669,7 +8432,7 @@
         errorLine2="                                        ~~~~~~~~~">
         <location
             file="src/main/res/values-zh/strings.xml"
-            line="2127"
+            line="2137"
             column="41"/>
     </issue>
 
@@ -7680,7 +8443,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2129"
+            line="2139"
             column="47"/>
     </issue>
 
@@ -7691,7 +8454,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2130"
+            line="2140"
             column="41"/>
     </issue>
 
@@ -7702,7 +8465,7 @@
         errorLine2="                                         ~~~~~~">
         <location
             file="src/main/res/values-zh/strings.xml"
-            line="2154"
+            line="2164"
             column="42"/>
     </issue>
 
@@ -7713,7 +8476,7 @@
         errorLine2="                                         ~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2157"
+            line="2167"
             column="42"/>
     </issue>
 
@@ -7724,7 +8487,7 @@
         errorLine2="                                               ~~~~~~~~~~~">
         <location
             file="src/main/res/values-zh/strings.xml"
-            line="2834"
+            line="2819"
             column="48"/>
     </issue>
 
@@ -7735,7 +8498,7 @@
         errorLine2="                                               ~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="2837"
+            line="2822"
             column="48"/>
     </issue>
 
@@ -7808,7 +8571,7 @@
         errorLine2="      ~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/ShareNotePreviewOverlay.kt"
-            line="85"
+            line="84"
             column="7"/>
     </issue>
 
@@ -7852,7 +8615,7 @@
         errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/about/AboutPreferenceSection.kt"
-            line="208"
+            line="389"
             column="35"/>
     </issue>
 
@@ -7863,7 +8626,7 @@
         errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/about/AboutPreferenceSection.kt"
-            line="231"
+            line="412"
             column="35"/>
     </issue>
 
@@ -8017,7 +8780,7 @@
         errorLine2="                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/BubbleManageScreen.kt"
-            line="569"
+            line="644"
             column="66"/>
     </issue>
 
@@ -8028,7 +8791,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/BubbleManageScreen.kt"
-            line="583"
+            line="658"
             column="9"/>
     </issue>
 
@@ -8127,7 +8890,7 @@
         errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/about/CrashLogsDialog.kt"
-            line="110"
+            line="124"
             column="31"/>
     </issue>
 
@@ -8138,7 +8901,7 @@
         errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/about/CrashLogsDialog.kt"
-            line="146"
+            line="160"
             column="31"/>
     </issue>
 
@@ -8237,7 +9000,7 @@
         errorLine2="                           ~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/association/FileAssociationActivity.kt"
-            line="190"
+            line="192"
             column="28"/>
     </issue>
 
@@ -8270,7 +9033,7 @@
         errorLine2="                                                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/font/FontSelectDialog.kt"
-            line="213"
+            line="247"
             column="57"/>
     </issue>
 
@@ -8292,7 +9055,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/config/highlight/HighlightRuleEditPanel.kt"
-            line="1204"
+            line="1135"
             column="9"/>
     </issue>
 
@@ -8303,7 +9066,7 @@
         errorLine2="            ~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/config/highlight/HighlightRulePreviewBlock.kt"
-            line="312"
+            line="313"
             column="13"/>
     </issue>
 
@@ -8314,7 +9077,7 @@
         errorLine2="    ~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/config/highlight/HighlightRulePreviewBlock.kt"
-            line="386"
+            line="387"
             column="5"/>
     </issue>
 
@@ -8325,7 +9088,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/config/highlight/HighlightRulePreviewBlock.kt"
-            line="469"
+            line="470"
             column="12"/>
     </issue>
 
@@ -8336,7 +9099,7 @@
         errorLine2="                    ~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/config/highlight/HighlightRulePreviewBlock.kt"
-            line="580"
+            line="581"
             column="21"/>
     </issue>
 
@@ -8375,17 +9138,6 @@
 
     <issue
         id="UseKtx"
-        message="Use the KTX extension function `String.toUri` instead?"
-        errorLine1="                DownloadManager.Request(Uri.parse(&quot;https://gj.legado.cc/legado/?url=https://miaogongzi.lanzout.com/iITmP0s7y26d&amp;type=down&quot;))"
-        errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/androidTest/java/io/legado/app/HttpTest.kt"
-            line="43"
-            column="41"/>
-    </issue>
-
-    <issue
-        id="UseKtx"
         message="Use the KTX extension function `Bitmap.scale` instead?"
         errorLine1="            Bitmap.createScaledBitmap(bitmap, safeTargetWidth, targetHeight, true)"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
@@ -8413,7 +9165,7 @@
         errorLine2="                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/widget/number/InputNumberDialog.kt"
-            line="97"
+            line="113"
             column="43"/>
     </issue>
 
@@ -8512,7 +9264,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/widget/dialog/PhotoDialog.kt"
-            line="170"
+            line="163"
             column="21"/>
     </issue>
 
@@ -8600,7 +9352,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/ReadBookActivity.kt"
-            line="2514"
+            line="2561"
             column="25"/>
     </issue>
 
@@ -9117,7 +9869,7 @@
         errorLine2="                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/association/VerificationCodeDialog.kt"
-            line="211"
+            line="209"
             column="44"/>
     </issue>
 
@@ -9167,6 +9919,28 @@
 
     <issue
         id="ClickableViewAccessibility"
+        message="Custom view ``TextView`` has `setOnTouchListener` called on it but does not override `performClick`"
+        errorLine1="        view.setOnTouchListener(DragTouchListener())"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/io/legado/app/ui/mcp/McpFloatingBallWindow.kt"
+            line="65"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="ClickableViewAccessibility"
+        message="`DragTouchListener#onTouch` should call `View#performClick` when a click is detected"
+        errorLine1="        override fun onTouch(view: View, event: MotionEvent): Boolean {"
+        errorLine2="                     ~~~~~~~">
+        <location
+            file="src/main/java/io/legado/app/ui/mcp/McpFloatingBallWindow.kt"
+            line="185"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="ClickableViewAccessibility"
         message="Custom view ``LinearLayout`` has `setOnTouchListener` called on it but does not override `performClick`"
         errorLine1="        readAloudMiniBar.setOnTouchListener { v, event ->"
         errorLine2="        ^">
@@ -9194,7 +9968,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/ShareNotePreviewOverlay.kt"
-            line="184"
+            line="183"
             column="9"/>
     </issue>
 
@@ -9205,7 +9979,7 @@
         errorLine2="                                ~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/book/read/ShareNotePreviewOverlay.kt"
-            line="184"
+            line="183"
             column="33"/>
     </issue>
 
@@ -9348,7 +10122,7 @@
         errorLine2="~">
         <location
             file="src/main/res/values-zh/strings.xml"
-            line="2049"
+            line="2061"
             column="1"/>
     </issue>
 
@@ -9359,7 +10133,7 @@
         errorLine2="                                                                          ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/io/legado/app/ui/config/ShareNoteTemplateCard.kt"
-            line="48"
+            line="47"
             column="75"/>
     </issue>
 
