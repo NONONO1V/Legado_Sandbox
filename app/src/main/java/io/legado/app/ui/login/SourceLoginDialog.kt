@@ -19,12 +19,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -33,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -53,7 +56,6 @@ import io.legado.app.data.entities.rule.FlexChildStyle
 import io.legado.app.data.entities.rule.RowUi
 import io.legado.app.ui.about.AppLogDialog
 import io.legado.app.ui.widget.components.ScrollArea
-import io.legado.app.ui.widget.components.M3Select
 import io.legado.app.ui.shwidget.FragmentDialogSurface
 import io.legado.app.ui.shwidget.setupFragmentDialogWindow
 import io.legado.app.ui.theme.AppIcons
@@ -79,9 +81,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.AssistChip
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Icon
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.CircularProgressIndicator
@@ -92,7 +92,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.UnfoldMore
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.MoreVert
@@ -969,7 +970,7 @@ private fun LoginInput(
     )
 }
 
-/** 单选行：下拉选择框 + 单选菜单项，选中值右侧带勾选态（旧版是 spinner） */
+/** 单选行：卡片按钮 + 下拉菜单，选中值直接显示在卡片上（对齐 legado-with-MD3 的卡片样式） */
 @Composable
 private fun LoginSelect(
     row: RowUi,
@@ -982,38 +983,38 @@ private fun LoginSelect(
 ) {
     val options = remember(row.chars) { row.chars?.filterNotNull().orEmpty() }
     var expanded by remember(row.name) { mutableStateOf(false) }
-    val labelContent: (@Composable () -> Unit)? = if (label.isNotBlank()) {
-        {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelLarge.copy(
-                    color = MaterialTheme.colorScheme.onSurface,
-                    fontWeight = FontWeight.Medium,
-                ),
-            )
-        }
+    // 卡片文案：标签 + 当前值拼一行（该仓库 displayText = "${displayName} $selected"）
+    val displayText = if (value.isNotBlank()) {
+        if (label.isNotBlank()) "$label $value" else value
     } else {
-        null
+        label
     }
-    M3Select(
-        value = value,
-        expanded = expanded,
-        onExpandedChange = { expanded = it },
-        modifier = modifier,
-        enabled = enabled && options.isNotEmpty(),
-        textAlign = align,
-        label = labelContent,
-    ) {
-        options.forEach { option ->
-            // 单选菜单项：用 RadioButton 表示选中态，点击由外层 DropdownMenuItem 处理。
-            DropdownMenuItem(
-                text = { Text(option) },
-                leadingIcon = { RadioButton(selected = option == value, onClick = {}) },
-                onClick = {
-                    expanded = false
-                    onSelect(row, option)
-                },
-            )
+    // Box 承载书源 style 折算出的宽度，Surface 填满 Box；下拉菜单锚在此 Box 上
+    Box(modifier = modifier) {
+        LoginCardButton(
+            text = displayText,
+            selected = false,
+            enabled = enabled && options.isNotEmpty(),
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = align,
+            trailingIcon = Icons.Default.UnfoldMore,
+            onLongTap = null,
+            onClick = { expanded = true },
+        )
+        DropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false },
+        ) {
+            options.forEach { option ->
+                DropdownMenuItem(
+                    text = { Text(option) },
+                    leadingIcon = { RadioButton(selected = option == value, onClick = {}) },
+                    onClick = {
+                        expanded = false
+                        onSelect(row, option)
+                    },
+                )
+            }
         }
     }
 }
@@ -1021,12 +1022,12 @@ private fun LoginSelect(
 /**
  * 切换行：点一下在 `chars` 里轮转一格并回跑 `action`，长按只跑 `action`。
  *
- * M3 [FilterChip] 承载视觉与短按（自带 ripple / state layer / 选中态语义）：
- * `selected = value.isNotBlank()`——已有当前值时是选中态（填充容器 + 对勾），
- * 空值时是描边未选中态。长按由外层 [chipLongPress] 补：Chip 内部 clickable
- * 会 `consume` down，常规 detector 拿不到，必须用 `requireUnconsumed = false`。
- * 长按与短按互斥（长按成功后 clickable 不会回调 onClick），旧版「200ms 连点吞掉
- * + 长按回跑 JS」语义逐条保留。`Refresh` 尾图标是这个隐藏交互的唯一提示。
+ * 卡片形态对齐 legado-with-MD3：`selected = value.isNotBlank()` 决定填充
+ * primaryContainer（选中）还是 surfaceContainer（未选中），`Refresh` 尾图标提示可轮转。
+ * 长按由 [cardLongPress] 补：Surface 内部 clickable 会 `consume` down，
+ * 常规 detector 拿不到，必须用 `requireUnconsumed = false`。回调取最新值的职责
+ * 下沉到 [cardLongPress]，此处直接传捕获当次 row 的 lambda 即可。
+ * 长按与短按互斥，旧版「200ms 连点吞掉 + 长按回跑 JS」语义逐条保留。
  */
 @Composable
 private fun LoginToggle(
@@ -1039,73 +1040,27 @@ private fun LoginToggle(
     onTap: (RowUi, Boolean) -> Unit,
 ) {
     var lastTap by remember(row.name) { mutableStateOf(0L) }
-    val currentLongTap by rememberUpdatedState<() -> Unit> { onTap(row, true) }
     val selected = value.isNotBlank()
-    FilterChip(
+    // 卡片文案：值 + 标签（该仓库 toggle：left 时 "$char${displayName}"）
+    val displayText = if (value.isNotBlank()) "$value$label" else label
+    LoginCardButton(
+        text = displayText,
         selected = selected,
-        onClick = {
-            val now = System.currentTimeMillis()
-            if (now - lastTap >= CLICK_DELAY) {
-                lastTap = now
-                onTap(row, false)
-            }
-        },
-        modifier = modifier.then(
-            if (enabled) {
-                Modifier.chipLongPress(currentLongTap)
-            } else {
-                Modifier
-            },
-        ),
         enabled = enabled,
-        label = {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = when (align) {
-                    TextAlign.Center -> Arrangement.Center
-                    TextAlign.End -> Arrangement.End
-                    else -> Arrangement.Start
-                },
-            ) {
-                Text(
-                    text = label,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                if (value.isNotBlank()) {
-                    Spacer(modifier = Modifier.width(AppSpacing.xs))
-                    Text(
-                        text = value,
-                        fontWeight = FontWeight.Medium,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
-        },
-        leadingIcon = if (selected) {
-            {
-                Icon(
-                    imageVector = Icons.Outlined.Check,
-                    contentDescription = null,
-                    modifier = Modifier.size(FilterChipDefaults.IconSize),
-                )
-            }
-        } else {
-            null
-        },
-        trailingIcon = {
-            Icon(
-                imageVector = Icons.Outlined.Refresh,
-                contentDescription = null,
-                modifier = Modifier.size(FilterChipDefaults.IconSize),
-            )
-        },
-    )
+        modifier = modifier,
+        textAlign = align,
+        trailingIcon = Icons.Outlined.Refresh,
+        onLongTap = if (enabled) ({ onTap(row, true) }) else null,
+    ) {
+        val now = System.currentTimeMillis()
+        if (now - lastTap >= CLICK_DELAY) {
+            lastTap = now
+            onTap(row, false)
+        }
+    }
 }
 
-/** 动作行：整 chip 可点（长按也回传 JS），M3 [AssistChip] 承载 */
+/** 动作行：整卡片可点（长按也回传 JS），右箭头尾图标提示可跳转 */
 @Composable
 private fun LoginAction(
     text: String,
@@ -1116,34 +1071,112 @@ private fun LoginAction(
     onLongTap: () -> Unit,
 ) {
     var lastTap by remember { mutableStateOf(0L) }
-    val currentLongTap by rememberUpdatedState(onLongTap)
-    AssistChip(
+    LoginCardButton(
+        text = text,
+        selected = false,
+        enabled = enabled,
+        modifier = modifier,
+        textAlign = align,
+        trailingIcon = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+        onLongTap = if (enabled) onLongTap else null,
+    ) {
+        val now = System.currentTimeMillis()
+        if (now - lastTap >= CLICK_DELAY) {
+            lastTap = now
+            onTap()
+        }
+    }
+}
+
+/**
+ * 卡片式按钮行：对齐 legado-with-MD3 登录表单的 ExploreKindItem 视觉——
+ * 12dp 圆角 surfaceContainer 容器、选中态 primaryContainer + onPrimaryContainer，
+ * 文字居中加粗、最小高度 44dp、右侧 14dp 尾图标。
+ *
+ * 用 M3 原生 [Surface] 实现（不引入 shadcn 自绘层），点击/长按状态层由 M3 提供。
+ * [onLongTap] 为 null 时不装长按 detector；非 null 时与短按互斥。
+ */
+@Composable
+private fun LoginCardButton(
+    text: String,
+    selected: Boolean,
+    enabled: Boolean,
+    modifier: Modifier,
+    textAlign: TextAlign,
+    trailingIcon: ImageVector,
+    onLongTap: (() -> Unit)?,
+    onClick: () -> Unit,
+) {
+    val containerColor = if (selected) {
+        MaterialTheme.colorScheme.primaryContainer
+    } else {
+        MaterialTheme.colorScheme.surfaceContainer
+    }
+    val contentColor = if (selected) {
+        MaterialTheme.colorScheme.onPrimaryContainer
+    } else {
+        MaterialTheme.colorScheme.onSurface
+    }
+    val iconTint = if (selected) {
+        MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f)
+    } else {
+        MaterialTheme.colorScheme.outlineVariant
+    }
+    // Surface 的 clickable 与 Chip 不同：长按后抬手仍会回调 onClick，一次按住会跑两次 JS。
+    // 这里由长按置位、短按检查后清位跳过；新 down 到来也会清位，避免长按后抬手落在
+    // 边界外（onClick 不触发）导致标志残留、吞掉下一次正常短按。
+    val longPressHandled = remember { mutableStateOf(false) }
+    val pressModifier = if (onLongTap != null) {
+        Modifier.cardLongPress(longPressHandled, onLongTap)
+    } else {
+        Modifier
+    }
+    Surface(
         onClick = {
-            val now = System.currentTimeMillis()
-            if (now - lastTap >= CLICK_DELAY) {
-                lastTap = now
-                onTap()
+            if (longPressHandled.value) {
+                longPressHandled.value = false
+            } else {
+                onClick()
             }
         },
-        modifier = modifier.then(
-            if (enabled) {
-                Modifier.chipLongPress(currentLongTap)
-            } else {
-                Modifier
-            },
-        ),
+        modifier = modifier
+            .heightIn(min = LoginCardMinHeight)
+            .then(pressModifier),
         enabled = enabled,
-        label = {
+        shape = RoundedCornerShape(LoginCardCornerRadius),
+        color = containerColor,
+        contentColor = contentColor,
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = AppSpacing.sm),
+            contentAlignment = Alignment.Center,
+        ) {
             Text(
                 text = text,
-                modifier = Modifier.fillMaxWidth(),
-                textAlign = align,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    // 给尾图标让位（该仓库 KindText 为 18dp）
+                    .padding(end = LoginCardTrailingPadding),
+                textAlign = textAlign,
+                style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Medium,
+                color = contentColor,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-        },
-    )
+            Icon(
+                imageVector = trailingIcon,
+                contentDescription = null,
+                modifier = Modifier
+                    .align(Alignment.CenterEnd)
+                    .padding(end = AppSpacing.sm)
+                    .height(LoginCardIconHeight),
+                tint = iconTint,
+            )
+        }
+    }
 }
 
 /**
@@ -1196,33 +1229,45 @@ private fun LoginHeaderPanel(
 }
 
 /**
- * Chip 的长按补充手势——短按由 Chip 内置 onClick 处理，这里只判长按。
+ * 卡片的长按补充手势——短按由 Surface 内置 onClick 处理，这里只判长按。
  *
- * Chip 内部 clickable 会 `consume` down，常规 detector 拿不到，故用
- * [awaitFirstDown] `requireUnconsumed = false` 抢先拿到 down（与 Chip 的
- * clickable 并存、互不消费）。拿到后计时：超过长按阈值仍未抬手即触发
- * [onLongTap]（回跑 JS `isLongClick=true`），并在超时那一刻结束本次手势；
- * 阈值内抬手则什么都不做，交回 Chip 的 onClick 判短按。
+ * Surface 的 clickable 会 `consume` down，常规 detector 拿不到，故用
+ * [awaitFirstDown] `requireUnconsumed = false` 抢先拿到 down（与 clickable
+ * 并存、互不消费）。拿到后计时：超过长按阈值仍未抬手即触发 [onLongTap]
+ * （回跑 JS `isLongClick=true`），阈值内抬手则什么都不做，交回 Surface 的
+ * onClick 判短按。
  *
- * 长按与短按互斥：Chip 的 clickable 在长按成功时不会回调 onClick，
- * 所以一次按住只会跑 longTap 或 tap 之一。回调经 [rememberUpdatedState]
- * 取最新值，[pointerInput] 的 key 保持 Unit，否则重组换 key 会打断正在按下的手势。
+ * 回调必须经 [rememberUpdatedState] 取最新值：登录表单的 rows 是动态的，
+ * 重组后同一位置的 row 会变；若把 lambda 直接交给 key 为 Unit 的 [pointerInput]，
+ * 协程会一直持有首次组合捕获的 row，长按就会跑错行的 JS。
+ * key 保持 Unit 是必要的——重组换 key 会打断正在按下的手势。
+ *
+ * [handled] 供短按侧判断互斥：新 down 到来时清位，长按成功时置位。
  */
-private fun Modifier.chipLongPress(
+@Composable
+private fun Modifier.cardLongPress(
+    handled: MutableState<Boolean>,
     onLongTap: () -> Unit,
-): Modifier = pointerInput(Unit) {
-    awaitEachGesture {
-        val down = awaitFirstDown(requireUnconsumed = false)
-        // 只等待「是否超时」这一个信号：阈值内抬手/取消返回 true，超时返回 null
-        val releasedInTime = withTimeoutOrNull(LONG_PRESS_TIMEOUT) {
-            do {
-                val event = awaitPointerEvent()
-                val change = event.changes.firstOrNull { it.id == down.id }
-                if (change == null || !change.pressed) break
-            } while (true)
-            true
+): Modifier {
+    val latestLongTap by rememberUpdatedState(onLongTap)
+    return pointerInput(Unit) {
+        awaitEachGesture {
+            val down = awaitFirstDown(requireUnconsumed = false)
+            handled.value = false
+            // 只等待「是否超时」这一个信号：阈值内抬手/取消返回 true，超时返回 null
+            val releasedInTime = withTimeoutOrNull(LONG_PRESS_TIMEOUT) {
+                do {
+                    val event = awaitPointerEvent()
+                    val change = event.changes.firstOrNull { it.id == down.id }
+                    if (change == null || !change.pressed) break
+                } while (true)
+                true
+            }
+            if (releasedInTime == null) {
+                handled.value = true
+                latestLongTap()
+            }
         }
-        if (releasedInTime == null) onLongTap()
     }
 }
 
@@ -1267,3 +1312,10 @@ private const val LONG_PRESS_TIMEOUT = 400L
 /** 面板宽度口径：与 [io.legado.app.ui.book.bookmark.BookmarkDialog] 同档，窄屏占九成、宽屏封顶 560dp */
 private const val DialogWidthRatio = 0.9f
 private val DialogMaxWidth = 560.dp
+
+// 卡片按钮尺寸口径：对齐 legado-with-MD3 的 ExploreKindItem（圆角 12dp、最小高 44dp、尾图标 14dp）
+private val LoginCardCornerRadius = 12.dp
+private val LoginCardMinHeight = 44.dp
+private val LoginCardIconHeight = 14.dp
+/** 卡片文字右侧给尾图标让位的宽度，对齐该仓库 KindText 的 18dp */
+private val LoginCardTrailingPadding = 18.dp

@@ -20,9 +20,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.Composable
@@ -140,7 +142,7 @@ data class RssEditActions(
  * 旧布局是「TitleBar + 两行横向滚动的复选框/下拉 + TabLayout + RecyclerView」，
  * 913 行 Activity 里约 500 行是 Adapter 的机械代码（`swapEditEntities` 按长度差发三种
  * notify、双层 post 定位、itemAnimator 置 null、`SpanSizeLookup` 半宽）。Compose 版这些
- * 整体消失：Tab 只换 [LazyColumn] 的数据，`key` 用枚举名保证复用正确。
+ * 整体消失：Tab 只换 [LazyVerticalGrid] 的数据，`key` 用枚举名保证复用正确。
  *
  * 三个必须一起处理的点：
  * 1. **36 个输入框的 `TextFieldState` 跨 Tab 存活**：在 Screen 顶层按 `state.loaded`
@@ -168,7 +170,7 @@ fun RssSourceEditScreen(
     var menuExpanded by remember { mutableStateOf(false) }
     var typeExpanded by remember { mutableStateOf(false) }
     var styleExpanded by remember { mutableStateOf(false) }
-    val listState = rememberLazyListState()
+    val listState = rememberLazyGridState()
     val rssTypes = stringArrayResource(R.array.rss_type)
     val layoutTypes = stringArrayResource(R.array.layout_type)
     // stringResource 是 @Composable，不能放进 List.map 那种非 composable 的 inline lambda
@@ -232,7 +234,7 @@ fun RssSourceEditScreen(
         }
     }
     val locate = state.locate
-    // 切页签回到顶部：LazyListState 是四个页签共用的，不重置会继承上一个页签的滚动位置，
+    // 切页签回到顶部：LazyGridState 是四个页签共用的，不重置会继承上一个页签的滚动位置，
     // 定位条也会莫名其妙地高亮到第 N 个字段。有定位请求时交给下面那个 effect 处理，别抢。
     LaunchedEffect(state.tabIndex, state.loaded) {
         if (state.loaded && state.locate == null) listState.scrollToItem(0)
@@ -466,7 +468,10 @@ fun RssSourceEditScreen(
                     },
                 )
 
-                LazyColumn(
+                // 2 列网格，与旧版 GridLayoutManager 一致：复选框占 1 格（同行两个），
+                // 其余字段占满整行。item 索引仍是字段顺序，定位条/全屏编辑定位逻辑无需改。
+                LazyVerticalGrid(
+                    columns = GridCells.Fixed(2),
                     state = listState,
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(
@@ -476,8 +481,13 @@ fun RssSourceEditScreen(
                         bottom = AppSpacing.lg + navigationBarBottomInset,
                     ),
                     verticalArrangement = Arrangement.spacedBy(AppSpacing.md),
+                    horizontalArrangement = Arrangement.spacedBy(AppSpacing.md),
                 ) {
-                    items(currentFields, key = { it.name }) { field ->
+                    items(
+                        items = currentFields,
+                        key = { it.name },
+                        span = { field -> GridItemSpan(if (field.checkBox) 1 else maxLineSpan) },
+                    ) { field ->
                         val value = state.values[field].orEmpty()
                         val label = if (field.labelRes != 0) {
                             stringResource(field.labelRes)

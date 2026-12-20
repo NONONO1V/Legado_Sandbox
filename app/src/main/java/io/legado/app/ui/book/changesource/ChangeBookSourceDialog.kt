@@ -615,33 +615,35 @@ private fun MigrateModeDialog(
         Text(text = stringResource(R.string.change_source_migrate_dialog_title), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
     },
     text = {
-
-                Text(
-                    text = stringResource(R.string.change_source_migrate_summary, cachedCount),
-                    style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
-                )
-                Spacer(Modifier.height(AppSpacing.md))
-                MigrateOption(
-                    title = stringResource(R.string.change_source_migrate_none),
-                    desc = stringResource(R.string.change_source_migrate_none_desc),
-                    checked = selected == SourceChangeCacheMigrator.MODE_NONE,
-                    labelStyle = labelStyle,
-                    onClick = { selected = SourceChangeCacheMigrator.MODE_NONE },
-                )
-                MigrateOption(
-                    title = stringResource(R.string.change_source_migrate_index),
-                    desc = stringResource(R.string.change_source_migrate_index_desc),
-                    checked = selected == SourceChangeCacheMigrator.MODE_INDEX,
-                    labelStyle = labelStyle,
-                    onClick = { selected = SourceChangeCacheMigrator.MODE_INDEX },
-                )
-                MigrateOption(
-                    title = stringResource(R.string.change_source_migrate_title),
-                    desc = stringResource(R.string.change_source_migrate_title_desc),
-                    checked = selected == SourceChangeCacheMigrator.MODE_TITLE,
-                    labelStyle = labelStyle,
-                    onClick = { selected = SourceChangeCacheMigrator.MODE_TITLE },
-                )
+        // text 槽不是 Column 作用域，多个直接子组件会重叠；套 Column 纵向排布
+        Column {
+            Text(
+                text = stringResource(R.string.change_source_migrate_summary, cachedCount),
+                style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+            )
+            Spacer(Modifier.height(AppSpacing.md))
+            MigrateOption(
+                title = stringResource(R.string.change_source_migrate_none),
+                desc = stringResource(R.string.change_source_migrate_none_desc),
+                checked = selected == SourceChangeCacheMigrator.MODE_NONE,
+                labelStyle = labelStyle,
+                onClick = { selected = SourceChangeCacheMigrator.MODE_NONE },
+            )
+            MigrateOption(
+                title = stringResource(R.string.change_source_migrate_index),
+                desc = stringResource(R.string.change_source_migrate_index_desc),
+                checked = selected == SourceChangeCacheMigrator.MODE_INDEX,
+                labelStyle = labelStyle,
+                onClick = { selected = SourceChangeCacheMigrator.MODE_INDEX },
+            )
+            MigrateOption(
+                title = stringResource(R.string.change_source_migrate_title),
+                desc = stringResource(R.string.change_source_migrate_title_desc),
+                checked = selected == SourceChangeCacheMigrator.MODE_TITLE,
+                labelStyle = labelStyle,
+                onClick = { selected = SourceChangeCacheMigrator.MODE_TITLE },
+            )
+        }
     },
     dismissButton = {
         TextButton(onClick = onDismissRequest) {
