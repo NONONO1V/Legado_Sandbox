@@ -20,7 +20,7 @@ import io.legado.app.utils.dpToPx
 @Suppress("MemberVisibilityCanBePrivate")
 class RotateLoading @JvmOverloads constructor(
     context: Context,
-    attrs: AttributeSet? = null
+    attrs: AttributeSet? = null,
 ) : View(context, attrs) {
 
     private var mPaint: Paint
@@ -70,11 +70,11 @@ class RotateLoading @JvmOverloads constructor(
                 typedArray.getColor(R.styleable.RotateLoading_loading_color, loadingColor)
             thisWidth = typedArray.getDimensionPixelSize(
                 R.styleable.RotateLoading_loading_width,
-                DEFAULT_WIDTH.dpToPx()
+                DEFAULT_WIDTH.dpToPx(),
             )
             shadowPosition = typedArray.getInt(
                 R.styleable.RotateLoading_shadow_position,
-                DEFAULT_SHADOW_POSITION
+                DEFAULT_SHADOW_POSITION,
             )
             speedOfDegree =
                 typedArray.getInt(R.styleable.RotateLoading_loading_speed, DEFAULT_SPEED_OF_DEGREE)
@@ -99,16 +99,15 @@ class RotateLoading @JvmOverloads constructor(
                 (2 * thisWidth).toFloat(),
                 (2 * thisWidth).toFloat(),
                 (w - 2 * thisWidth).toFloat(),
-                (h - 2 * thisWidth).toFloat()
+                (h - 2 * thisWidth).toFloat(),
             )
         shadowRectF = RectF(
             (2 * thisWidth + shadowPosition).toFloat(),
             (2 * thisWidth + shadowPosition).toFloat(),
             (w - 2 * thisWidth + shadowPosition).toFloat(),
-            (h - 2 * thisWidth + shadowPosition).toFloat()
+            (h - 2 * thisWidth + shadowPosition).toFloat(),
         )
     }
-
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
@@ -224,5 +223,4 @@ class RotateLoading @JvmOverloads constructor(
         private const val DEFAULT_SHADOW_POSITION = 2
         private const val DEFAULT_SPEED_OF_DEGREE = 10
     }
-
 }

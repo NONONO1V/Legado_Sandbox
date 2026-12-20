@@ -23,7 +23,7 @@ object SearchHighlightUtils {
     fun highlightText(
         text: String,
         query: String,
-        highlightColor: Int = Color.YELLOW
+        highlightColor: Int = Color.YELLOW,
     ): Spannable {
         val spannable = SpannableStringBuilder(text)
         if (query.isEmpty()) return spannable
@@ -36,7 +36,7 @@ object SearchHighlightUtils {
                 BackgroundColorSpan(highlightColor),
                 index,
                 index + query.length,
-                Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+                Spannable.SPAN_EXCLUSIVE_EXCLUSIVE,
             )
             startIndex = index + query.length
         }
@@ -54,7 +54,7 @@ object SearchHighlightUtils {
     fun <T> filterList(
         items: List<T>,
         query: String,
-        matcher: (T, String) -> Boolean
+        matcher: (T, String) -> Boolean,
     ): List<T> {
         if (query.isEmpty()) return items
         return items.filter { matcher(it, query) }
@@ -83,12 +83,10 @@ object SearchHighlightUtils {
     fun getHighlightedText(
         text: String,
         query: String,
-        highlightColor: Int = Color.YELLOW
-    ): CharSequence {
-        return if (query.isNotEmpty() && containsIgnoreCase(text, query)) {
-            highlightText(text, query, highlightColor)
-        } else {
-            text
-        }
+        highlightColor: Int = Color.YELLOW,
+    ): CharSequence = if (query.isNotEmpty() && containsIgnoreCase(text, query)) {
+        highlightText(text, query, highlightColor)
+    } else {
+        text
     }
 }

@@ -29,20 +29,20 @@ data class DownloadTask(
     val progress: Int = 0,
     val totalSize: Int = 0,
     val downloadedSize: Int = 0,
-    val speed: Long = 0,              // 下载速度 bytes/s
-    val sourceUrl: String = "",       // 来源页面 URL
-    val downloadUrl: String = ""      // 文件直链 URL
+    val speed: Long = 0, // 下载速度 bytes/s
+    val sourceUrl: String = "", // 来源页面 URL
+    val downloadUrl: String = "", // 文件直链 URL
 )
 
 /**
  * 下载状态枚举
  */
 enum class DownloadStatus {
-    PENDING,      // 等待中
-    RUNNING,      // 下载中
-    PAUSED,       // 已暂停
-    SUCCESSFUL,   // 已完成
-    FAILED        // 下载失败
+    PENDING, // 等待中
+    RUNNING, // 下载中
+    PAUSED, // 已暂停
+    SUCCESSFUL, // 已完成
+    FAILED, // 下载失败
 }
 
 /**
@@ -51,7 +51,7 @@ enum class DownloadStatus {
  * 使用StateFlow提供响应式数据，供UI层订阅
  */
 object DownloadState {
-    
+
     // 任务列表的StateFlow，供UI订阅
     private val _tasks = MutableStateFlow<List<DownloadTask>>(emptyList())
     val tasks: StateFlow<List<DownloadTask>> = _tasks.asStateFlow()
@@ -71,7 +71,7 @@ object DownloadState {
         fileName: String,
         notificationId: Int,
         sourceUrl: String = "",
-        downloadUrl: String = ""
+        downloadUrl: String = "",
     ) {
         val task = DownloadTask(
             id = id,
@@ -80,7 +80,7 @@ object DownloadState {
             notificationId = notificationId,
             startTime = System.currentTimeMillis(),
             sourceUrl = sourceUrl,
-            downloadUrl = downloadUrl
+            downloadUrl = downloadUrl,
         )
         taskMap[id] = task
         updateFlow()
@@ -96,7 +96,7 @@ object DownloadState {
         totalSize: Int = 0,
         downloadedSize: Int = 0,
         sourceUrl: String? = null,
-        downloadUrl: String? = null
+        downloadUrl: String? = null,
     ) {
         taskMap[id]?.let { existing ->
             // 计算瞬时速度: 与上一次的差值 / 轮询间隔(1s)
@@ -117,7 +117,7 @@ object DownloadState {
                 downloadedSize = downloadedSize,
                 speed = speed,
                 sourceUrl = sourceUrl ?: existing.sourceUrl,
-                downloadUrl = downloadUrl ?: existing.downloadUrl
+                downloadUrl = downloadUrl ?: existing.downloadUrl,
             )
             updateFlow()
         }
@@ -190,18 +190,18 @@ object DownloadState {
      */
     fun queryAllTaskStatus(): List<DownloadTask> {
         if (taskMap.isEmpty()) return emptyList()
-        
+
         val ids = taskMap.keys.toLongArray()
         val query = DownloadManager.Query().setFilterById(*ids)
-        
+
         downloadManager.query(query).use { cursor ->
             if (!cursor.moveToFirst()) return emptyList()
-            
+
             val idIndex = cursor.getColumnIndex(DownloadManager.COLUMN_ID)
             val progressIndex = cursor.getColumnIndex(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR)
             val fileSizeIndex = cursor.getColumnIndex(DownloadManager.COLUMN_TOTAL_SIZE_BYTES)
             val statusIndex = cursor.getColumnIndex(DownloadManager.COLUMN_STATUS)
-            
+
             do {
                 val taskId = cursor.getLong(idIndex)
                 val downloaded = cursor.getInt(progressIndex)
@@ -218,7 +218,7 @@ object DownloadState {
                 updateTask(taskId, status, progress, total, downloaded)
             } while (cursor.moveToNext())
         }
-        
+
         return getAllTasks()
     }
 }

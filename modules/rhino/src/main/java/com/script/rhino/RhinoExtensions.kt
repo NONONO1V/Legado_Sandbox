@@ -39,9 +39,7 @@ inline fun <T> runScriptWithContext(context: CoroutineContext, block: () -> T): 
     }
 }
 
-suspend inline fun <T> runScriptWithContext(block: () -> T): T {
-    return runScriptWithContext(coroutineContext, block)
-}
+suspend inline fun <T> runScriptWithContext(block: () -> T): T = runScriptWithContext(coroutineContext, block)
 
 @PublishedApi
 internal fun enterRhinoContext(): RhinoContext {
@@ -52,6 +50,6 @@ internal fun enterRhinoContext(): RhinoContext {
     }
     Context.exit()
     throw IllegalStateException(
-        "线程已绑定非 RhinoContext: ${context.javaClass.name}"
+        "线程已绑定非 RhinoContext: ${context.javaClass.name}",
     )
 }

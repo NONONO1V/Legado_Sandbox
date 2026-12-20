@@ -336,17 +336,13 @@ private class ComposeReadAloudMiniBarHost(
      */
     private val host: BaseComposeActivity? get() = activity as? BaseComposeActivity
 
-    override fun showReadAloudMiniBar(): Boolean =
-        host?.showReadAloudMiniBar() ?: AppConfig.readAloudFloatingUi
+    override fun showReadAloudMiniBar(): Boolean = host?.showReadAloudMiniBar() ?: AppConfig.readAloudFloatingUi
 
-    override fun lockReadAloudMiniBarPosition(): Boolean =
-        host?.lockReadAloudMiniBarPosition() ?: false
+    override fun lockReadAloudMiniBarPosition(): Boolean = host?.lockReadAloudMiniBarPosition() ?: false
 
-    override fun readAloudMiniBarBottomMarginDp(): Int =
-        host?.readAloudMiniBarBottomMarginDp() ?: 76
+    override fun readAloudMiniBarBottomMarginDp(): Int = host?.readAloudMiniBarBottomMarginDp() ?: 76
 
-    override fun defaultReadAloudMiniBarColor(): Int =
-        host?.defaultReadAloudMiniBarColor() ?: 0xFF665185.toInt()
+    override fun defaultReadAloudMiniBarColor(): Int = host?.defaultReadAloudMiniBarColor() ?: 0xFF665185.toInt()
 
     override fun onReadAloudMiniBarClick() {
         val composeHost = host
@@ -357,6 +353,5 @@ private class ComposeReadAloudMiniBarHost(
         }
     }
 
-    override fun onReadAloudMiniBarLongClick(): Boolean =
-        host?.onReadAloudMiniBarLongClick() ?: false
+    override fun onReadAloudMiniBarLongClick(): Boolean = host?.onReadAloudMiniBarLongClick() ?: false
 }

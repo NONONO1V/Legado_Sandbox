@@ -1,6 +1,5 @@
 package io.legado.app.model.debug
 
-import androidx.compose.runtime.Immutable
 import java.util.UUID
 
 /**
@@ -29,14 +28,12 @@ data class DebugEvent(
     val cookies: String? = null,
     val throwable: Throwable? = null,
     val tags: Map<String, String> = emptyMap(),
-    val dialogName: String? = null
+    val dialogName: String? = null,
 ) {
     /**
      * 转换为旧版AppLog格式（兼容性）
      */
-    fun toLegacyFormat(): Triple<Long, String, Throwable?> {
-        return Triple(time, message, throwable)
-    }
+    fun toLegacyFormat(): Triple<Long, String, Throwable?> = Triple(time, message, throwable)
 
     /**
      * 转换为旧版Debug日志格式（兼容性）
@@ -44,7 +41,7 @@ data class DebugEvent(
     fun toDebugLogFormat(sourceUrl: String?): String {
         val timeStr = java.text.SimpleDateFormat(
             "[mm:ss.SSS]",
-            java.util.Locale.getDefault()
+            java.util.Locale.getDefault(),
         ).format(java.util.Date(System.currentTimeMillis()))
         return "$timeStr $message"
     }

@@ -156,14 +156,14 @@ object SharedJsScope {
         coroutineContext: CoroutineContext?,
         bookSourceClassPolicy: Boolean = false,
         bookSourceLabel: String? = null,
-        scopeNamespace: String? = null
+        scopeNamespace: String? = null,
     ): ScriptBindings? {
         if (jsLib.isNullOrBlank()) {
             return null
         }
         return RhinoClassShutter.withBookSourceClassPolicy(
             enabled = bookSourceClassPolicy,
-            sourceLabel = bookSourceLabel
+            sourceLabel = bookSourceLabel,
         ) {
             val key = scopeKey(jsLib, bookSourceClassPolicy, scopeNamespace)
             var scope = scopeMap[key]?.get()
@@ -184,8 +184,8 @@ object SharedJsScope {
                         TypeToken.getParameterized(
                             Map::class.java,
                             String::class.java,
-                            String::class.java
-                        ).type
+                            String::class.java,
+                        ).type,
                     )
                     jsMap.values.forEach { value ->
                         if (value.isAbsUrl()) {
@@ -230,8 +230,8 @@ object SharedJsScope {
                     TypeToken.getParameterized(
                         Map::class.java,
                         String::class.java,
-                        String::class.java
-                    ).type
+                        String::class.java,
+                    ).type,
                 )
                 jsMap.values.forEach { value ->
                     if (value.isAbsUrl()) {
@@ -264,8 +264,8 @@ object SharedJsScope {
             TypeToken.getParameterized(
                 Map::class.java,
                 String::class.java,
-                String::class.java
-            ).type
+                String::class.java,
+            ).type,
         )
         return buildString {
             jsMap.values.forEach { value ->
@@ -293,8 +293,8 @@ object SharedJsScope {
                 TypeToken.getParameterized(
                     Map::class.java,
                     String::class.java,
-                    String::class.java
-                ).type
+                    String::class.java,
+                ).type,
             ) as? Map<String, String>
         }.getOrNull() ?: return
         jsMap.values.forEach { value ->
@@ -332,8 +332,8 @@ object SharedJsScope {
                 TypeToken.getParameterized(
                     Map::class.java,
                     String::class.java,
-                    String::class.java
-                ).type
+                    String::class.java,
+                ).type,
             )
             jsMap.values.forEach { value ->
                 if (value.isAbsUrl()) {
@@ -381,7 +381,7 @@ object SharedJsScope {
     private fun evalLegacyUrlFragment(
         url: String,
         scope: ScriptBindings,
-        coroutineContext: CoroutineContext?
+        coroutineContext: CoroutineContext?,
     ) {
         loadLegacyUrlFragment(url)?.let {
             RhinoScriptEngine.eval(it, scope, coroutineContext)
@@ -391,7 +391,7 @@ object SharedJsScope {
     private fun scopeKey(
         jsLib: String,
         bookSourceClassPolicy: Boolean,
-        scopeNamespace: String?
+        scopeNamespace: String?,
     ): String {
         val policyPrefix = if (bookSourceClassPolicy) {
             require(!scopeNamespace.isNullOrBlank()) {

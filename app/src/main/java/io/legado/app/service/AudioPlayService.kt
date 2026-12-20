@@ -31,7 +31,6 @@ import io.legado.app.constant.EventBus
 import io.legado.app.constant.IntentAction
 import io.legado.app.constant.NotificationId
 import io.legado.app.constant.Status
-import io.legado.app.exception.NoStackTraceException
 import io.legado.app.help.MediaHelp
 import io.legado.app.help.book.CacheManifestHelper
 import io.legado.app.help.config.AppConfig
@@ -65,7 +64,8 @@ import splitties.systemservices.wifiManager
 /**
  * 音频播放服务
  */
-class AudioPlayService : BaseService(),
+class AudioPlayService :
+    BaseService(),
     AudioManager.OnAudioFocusChangeListener,
     Player.Listener {
 
@@ -87,12 +87,14 @@ class AudioPlayService : BaseService(),
         var url: String = ""
             private set
 
-        private const val MEDIA_SESSION_ACTIONS = (PlaybackStateCompat.ACTION_PLAY
+        private const val MEDIA_SESSION_ACTIONS = (
+            PlaybackStateCompat.ACTION_PLAY
                 or PlaybackStateCompat.ACTION_PAUSE
                 or PlaybackStateCompat.ACTION_PLAY_PAUSE
                 or PlaybackStateCompat.ACTION_SEEK_TO
                 or PlaybackStateCompat.ACTION_SKIP_TO_PREVIOUS
-                or PlaybackStateCompat.ACTION_SKIP_TO_NEXT)
+                or PlaybackStateCompat.ACTION_SKIP_TO_NEXT
+            )
 
         private const val APP_ACTION_STOP = "Stop"
         private const val APP_ACTION_TIMER = "Timer"
@@ -245,9 +247,9 @@ class AudioPlayService : BaseService(),
             return
         }
         val book = AudioPlay.book
-        //音频离线缓存按书隔离：优先读该书已缓存的音频；是否顺带边播边缓存跟随音频自己的开关（与视频分开）
+        // 音频离线缓存按书隔离：优先读该书已缓存的音频；是否顺带边播边缓存跟随音频自己的开关（与视频分开）
         val playCacheEnabled = AppConfig.audioPlayCacheEnabled
-        //缓存按缓存当时的地址做 key：章节表里的地址过期/被覆盖后，用清单里那个仍能读到缓存的地址播
+        // 缓存按缓存当时的地址做 key：章节表里的地址过期/被覆盖后，用清单里那个仍能读到缓存的地址播
         val cachedUrl = book?.let { b ->
             AudioPlay.durChapter?.let { chapter -> CacheManifestHelper.cachedMediaUrl(b, chapter) }
         }
@@ -262,8 +264,8 @@ class AudioPlayService : BaseService(),
                         this@AudioPlayService,
                         playUrl,
                         book,
-                        writable = playCacheEnabled
-                    )
+                        writable = playCacheEnabled,
+                    ),
                 )
                 position = 0
             } else {
@@ -272,14 +274,14 @@ class AudioPlayService : BaseService(),
                     source = AudioPlay.bookSource,
                     ruleData = book,
                     chapter = AudioPlay.durChapter,
-                    coroutineContext = coroutineContext
+                    coroutineContext = coroutineContext,
                 )
                 exoPlayer.setMediaSource(
-                    analyzeUrl.getMediaSource(this@AudioPlayService, book, playCacheEnabled)
+                    analyzeUrl.getMediaSource(this@AudioPlayService, book, playCacheEnabled),
                 )
             }
             exoPlayer.playWhenReady = true
-            //获取片头设定
+            // 获取片头设定
             val skipStartMs = (book?.getOpenCredits() ?: 0) * 1000L
             val playtime = if (position == 0) skipStartMs else position.toLong()
             exoPlayer.seekTo(playtime)
@@ -367,7 +369,7 @@ class AudioPlayService : BaseService(),
      * 调节进度
      */
     private fun adjustProgress(position: Int) {
-        //时长未知/不可 seek 的媒体直接忽略：此时 seekTo 只会落到 0，表现为"一拖就回到开头"
+        // 时长未知/不可 seek 的媒体直接忽略：此时 seekTo 只会落到 0，表现为"一拖就回到开头"
         if (!exoPlayer.isCurrentMediaItemSeekable) return
         this.position = position
         exoPlayer.seekTo(position.toLong())
@@ -505,7 +507,7 @@ class AudioPlayService : BaseService(),
             val skipEnds = AudioPlay.book?.getCloseCredits() ?: 0
             while (isActive) {
                 val durP = exoPlayer.currentPosition
-                //更新buffer位置
+                // 更新buffer位置
                 AudioPlay.playPositionChanged(durP.toInt())
                 val bufferedPosition = exoPlayer.bufferedPosition.toInt()
                 if (bufferedPosition != lastBufferedPosition) {
@@ -523,13 +525,13 @@ class AudioPlayService : BaseService(),
                     lastMediaSessionUpdate = now
                     upMediaSessionPlaybackState(PlaybackStateCompat.STATE_PLAYING)
                 }
-                //更新歌词
+                // 更新歌词
                 AudioPlay.callback?.upLyricP(durP.toInt())
                 // === 添加片尾跳过检查 ===
                 if (skipEnds > 0 && duration > 0) {
                     val skipThreshold = duration - (skipEnds * 1000L)
                     if (durP >= skipThreshold) {
-                        //同Player.STATE_ENDED
+                        // 同Player.STATE_ENDED
                         upPlayProgressJob?.cancel()
                         AudioPlay.playPositionChanged(duration)
                         pause = true
@@ -553,14 +555,14 @@ class AudioPlayService : BaseService(),
                 .addCustomAction(
                     APP_ACTION_STOP,
                     getString(R.string.stop),
-                    R.drawable.ic_stop_black_24dp
+                    R.drawable.ic_stop_black_24dp,
                 )
                 .addCustomAction(
                     APP_ACTION_TIMER,
                     getString(R.string.set_timer),
-                    R.drawable.ic_time_add_24dp
+                    R.drawable.ic_time_add_24dp,
                 )
-                .build()
+                .build(),
         )
     }
 
@@ -571,19 +573,17 @@ class AudioPlayService : BaseService(),
     private fun initMediaSession() {
         mediaSessionCompat.setFlags(
             MediaSessionCompat.FLAG_HANDLES_MEDIA_BUTTONS or
-                    MediaSessionCompat.FLAG_HANDLES_TRANSPORT_CONTROLS
+                MediaSessionCompat.FLAG_HANDLES_TRANSPORT_CONTROLS,
         )
         mediaSessionCompat.setCallback(object : MediaSessionCompat.Callback() {
             override fun onSeekTo(pos: Long) {
-                //同 adjustProgress：不可 seek 的媒体上 seekTo 只会落到 0
+                // 同 adjustProgress：不可 seek 的媒体上 seekTo 只会落到 0
                 if (!exoPlayer.isCurrentMediaItemSeekable) return
                 position = pos.toInt()
                 exoPlayer.seekTo(pos)
             }
 
-            override fun onMediaButtonEvent(mediaButtonEvent: Intent): Boolean {
-                return MediaButtonReceiver.handleIntent(this@AudioPlayService, mediaButtonEvent)
-            }
+            override fun onMediaButtonEvent(mediaButtonEvent: Intent): Boolean = MediaButtonReceiver.handleIntent(this@AudioPlayService, mediaButtonEvent)
 
             override fun onPlay() = resume()
 
@@ -607,10 +607,9 @@ class AudioPlayService : BaseService(),
                 super.onSkipToNext()
                 AudioPlay.next()
             }
-
         })
         mediaSessionCompat.setMediaButtonReceiver(
-            broadcastPendingIntent<MediaButtonReceiver>(Intent.ACTION_MEDIA_BUTTON)
+            broadcastPendingIntent<MediaButtonReceiver>(Intent.ACTION_MEDIA_BUTTON),
         )
         mediaSessionCompat.isActive = true
     }
@@ -673,7 +672,7 @@ class AudioPlayService : BaseService(),
             pause -> getString(R.string.audio_pause)
             timeMinute in 1..60 -> getString(
                 R.string.playing_timer,
-                timeMinute
+                timeMinute,
             )
 
             else -> getString(R.string.audio_play_t)
@@ -692,46 +691,46 @@ class AudioPlayService : BaseService(),
             .setContentTitle(nTitle)
             .setContentText(nSubtitle)
             .setContentIntent(
-                activityPendingIntent<AudioPlayActivity>("activity")
+                activityPendingIntent<AudioPlayActivity>("activity"),
             )
         builder.setLargeIcon(cover)
         builder.addAction(
             R.drawable.ic_skip_previous,
             getString(R.string.previous),
-            servicePendingIntent<AudioPlayService>(IntentAction.prev)
+            servicePendingIntent<AudioPlayService>(IntentAction.prev),
         )
         if (pause) {
             builder.addAction(
                 R.drawable.ic_play_24dp,
                 getString(R.string.resume),
-                servicePendingIntent<AudioPlayService>(IntentAction.resume)
+                servicePendingIntent<AudioPlayService>(IntentAction.resume),
             )
         } else {
             builder.addAction(
                 R.drawable.ic_pause_24dp,
                 getString(R.string.pause),
-                servicePendingIntent<AudioPlayService>(IntentAction.pause)
+                servicePendingIntent<AudioPlayService>(IntentAction.pause),
             )
         }
         builder.addAction(
             R.drawable.ic_skip_next,
             getString(R.string.next),
-            servicePendingIntent<AudioPlayService>(IntentAction.next)
+            servicePendingIntent<AudioPlayService>(IntentAction.next),
         )
         builder.addAction(
             R.drawable.ic_stop_black_24dp,
             getString(R.string.stop),
-            servicePendingIntent<AudioPlayService>(IntentAction.stop)
+            servicePendingIntent<AudioPlayService>(IntentAction.stop),
         )
         builder.addAction(
             R.drawable.ic_time_add_24dp,
             getString(R.string.set_timer),
-            servicePendingIntent<AudioPlayService>(IntentAction.addTimer)
+            servicePendingIntent<AudioPlayService>(IntentAction.addTimer),
         )
         builder.setStyle(
             androidx.media.app.NotificationCompat.MediaStyle()
                 .setShowActionsInCompactView(0, 1, 2)
-                .setMediaSession(mediaSessionCompat.sessionToken)
+                .setMediaSession(mediaSessionCompat.sessionToken),
         )
         builder.setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
         return builder
@@ -758,7 +757,7 @@ class AudioPlayService : BaseService(),
                 startForeground(NotificationId.AudioPlayService, notification.build())
             } catch (e: Exception) {
                 AppLog.put("创建音频播放通知出错,${e.localizedMessage}", e, true)
-                //创建通知出错不结束服务就会崩溃,服务必须绑定通知
+                // 创建通知出错不结束服务就会崩溃,服务必须绑定通知
                 stopSelf()
             }
         }
@@ -782,5 +781,4 @@ class AudioPlayService : BaseService(),
         @Suppress("DEPRECATION")
         audioManager.abandonAudioFocus(this)
     }
-
 }

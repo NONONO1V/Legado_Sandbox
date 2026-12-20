@@ -46,7 +46,11 @@ class AutoTaskBatchRunnerTest {
         val result = kotlinx.coroutines.withTimeoutOrNull(100) {
             AutoTaskBatchRunner.run((1..50).toList(), 2) {
                 started.incrementAndGet()
-                try { delay(10_000) } finally { released.incrementAndGet() }
+                try {
+                    delay(10_000)
+                } finally {
+                    released.incrementAndGet()
+                }
             }
             true
         }

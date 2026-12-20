@@ -13,5 +13,4 @@ object PaintPool : BaseSafeObjectPool<Paint>(8) {
         target.set(emptyPaint)
         super.recycle(target)
     }
-
 }

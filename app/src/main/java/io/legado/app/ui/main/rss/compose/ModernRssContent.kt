@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.main.rss.compose
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -281,33 +282,33 @@ private fun ModernRssSourceRow(
     // 与书架 / 我的 / 首页 / 发现同一套原生顶栏：壁纸/沉浸下透明，状态栏 inset 由组件内部补
     val topBarColors = pageTopBarColors(transparentWhenWallpaper = true, elevated = true)
     TopAppBar(
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = topBarColors.containerColor,
-                scrolledContainerColor = topBarColors.containerColor,
-                navigationIconContentColor = topBarColors.contentColor,
-                titleContentColor = topBarColors.contentColor,
-                actionIconContentColor = topBarColors.contentColor,
-            ),
-            title = { Text(text = currentName, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-            modifier = modifier,
-            navigationIcon = mainTopBarNavIcon(),
-            actions = {
-                Box {
-                    IconButton(onClick = { showMoreMenu = true }) {
-                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more), modifier = Modifier.size(AppIcons.lg))
-                    }
-                    DropdownMenu(expanded = showMoreMenu, onDismissRequest = { showMoreMenu = false }) {
-                        moreMenuItems().filter { it.visible }.forEach { item ->
-                            if (item.dividerBefore) {
-                                HorizontalDivider()
-                            }
-                            DropdownMenuItem(onClick = {
-                                    showMoreMenu = false
-                                    onMenuItem(item.id)
-                                }, text = { Text(text = item.title) })
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = topBarColors.containerColor,
+            scrolledContainerColor = topBarColors.containerColor,
+            navigationIconContentColor = topBarColors.contentColor,
+            titleContentColor = topBarColors.contentColor,
+            actionIconContentColor = topBarColors.contentColor,
+        ),
+        title = { Text(text = currentName, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+        modifier = modifier,
+        navigationIcon = mainTopBarNavIcon(),
+        actions = {
+            Box {
+                IconButton(onClick = { showMoreMenu = true }) {
+                    Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more), modifier = Modifier.size(AppIcons.lg))
+                }
+                DropdownMenu(expanded = showMoreMenu, onDismissRequest = { showMoreMenu = false }) {
+                    moreMenuItems().filter { it.visible }.forEach { item ->
+                        if (item.dividerBefore) {
+                            HorizontalDivider()
                         }
+                        DropdownMenuItem(onClick = {
+                            showMoreMenu = false
+                            onMenuItem(item.id)
+                        }, text = { Text(text = item.title) })
                     }
                 }
-            },
-        )
+            }
+        },
+    )
 }

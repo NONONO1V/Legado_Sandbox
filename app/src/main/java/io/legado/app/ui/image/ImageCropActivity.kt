@@ -190,12 +190,10 @@ class ImageCropActivity : BaseComposeActivity() {
         } ?: error("Open input stream failed")
     }
 
-    private fun decodeBounds(file: File): BitmapFactory.Options {
-        return BitmapFactory.Options().apply {
-            inJustDecodeBounds = true
-            file.inputStream().use {
-                BitmapFactory.decodeStream(it, null, this)
-            }
+    private fun decodeBounds(file: File): BitmapFactory.Options = BitmapFactory.Options().apply {
+        inJustDecodeBounds = true
+        file.inputStream().use {
+            BitmapFactory.decodeStream(it, null, this)
         }
     }
 
@@ -203,36 +201,32 @@ class ImageCropActivity : BaseComposeActivity() {
         file: File,
         targetDecodeWidth: Int,
         targetDecodeHeight: Int,
-    ): Bitmap? {
-        return kotlin.runCatching {
-            val source = ImageDecoder.createSource(file)
-            ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
-                decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
-                decoder.isMutableRequired = false
-                val sampleSize = ImageProcessUtils.calculateSampleSize(
-                    info.size.width,
-                    info.size.height,
-                    targetDecodeWidth,
-                    targetDecodeHeight,
-                )
-                val width = (info.size.width / sampleSize).coerceAtLeast(1)
-                val height = (info.size.height / sampleSize).coerceAtLeast(1)
-                decoder.setTargetSize(width, height)
-            }
-        }.getOrNull()
-    }
-
-    private fun decodeBitmapWithBitmapFactory(file: File, sampleSize: Int): Bitmap? {
-        return file.inputStream().use {
-            BitmapFactory.decodeStream(
-                it,
-                null,
-                BitmapFactory.Options().apply {
-                    inSampleSize = sampleSize
-                    inPreferredConfig = Bitmap.Config.ARGB_8888
-                },
+    ): Bitmap? = kotlin.runCatching {
+        val source = ImageDecoder.createSource(file)
+        ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
+            decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+            decoder.isMutableRequired = false
+            val sampleSize = ImageProcessUtils.calculateSampleSize(
+                info.size.width,
+                info.size.height,
+                targetDecodeWidth,
+                targetDecodeHeight,
             )
+            val width = (info.size.width / sampleSize).coerceAtLeast(1)
+            val height = (info.size.height / sampleSize).coerceAtLeast(1)
+            decoder.setTargetSize(width, height)
         }
+    }.getOrNull()
+
+    private fun decodeBitmapWithBitmapFactory(file: File, sampleSize: Int): Bitmap? = file.inputStream().use {
+        BitmapFactory.decodeStream(
+            it,
+            null,
+            BitmapFactory.Options().apply {
+                inSampleSize = sampleSize
+                inPreferredConfig = Bitmap.Config.ARGB_8888
+            },
+        )
     }
 
     /** 裁剪框尺寸决定图片 View 的宽高与偏移，这一步必须落在真实的 FrameLayout 上。 */

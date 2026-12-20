@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.about
 import androidx.compose.material3.ExperimentalMaterial3Api
 
@@ -8,7 +9,6 @@ import android.os.Bundle
 import android.view.ViewGroup
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -143,25 +143,25 @@ private fun UpdateContent(
             .background(MaterialTheme.colorScheme.background),
     ) {
         TopAppBar(
-                title = { Text(text = version, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                navigationIcon = {
-                        IconButton(onClick = onDismiss) {
-                            Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
-                        }
-                    },
-                actions = {
-                        IconButton(onClick = {
-                                if (downloadUrl != null && fileName != null) {
-                                    download(downloadUrl, fileName)
-                                }
-                            }, enabled = downloadUrl != null && fileName != null) {
-                            Icon(imageVector = Icons.Outlined.Download, contentDescription = stringResource(R.string.action_download))
-                        }
-                        IconButton(onClick = onLoadVariants) {
-                            Icon(imageVector = Icons.Outlined.List, contentDescription = stringResource(R.string.all_versions))
-                        }
-                    },
-            )
+            title = { Text(text = version, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+            navigationIcon = {
+                IconButton(onClick = onDismiss) {
+                    Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                }
+            },
+            actions = {
+                IconButton(onClick = {
+                    if (downloadUrl != null && fileName != null) {
+                        download(downloadUrl, fileName)
+                    }
+                }, enabled = downloadUrl != null && fileName != null) {
+                    Icon(imageVector = Icons.Outlined.Download, contentDescription = stringResource(R.string.action_download))
+                }
+                IconButton(onClick = onLoadVariants) {
+                    Icon(imageVector = Icons.Outlined.List, contentDescription = stringResource(R.string.all_versions))
+                }
+            },
+        )
         if (updateBody != null) {
             Markdown(
                 markdown = updateBody,
@@ -175,51 +175,50 @@ private fun UpdateContent(
 
     variants?.let { list ->
         AlertDialog(
-    onDismissRequest = onDismissVariants,
-    title = {
-        Text(text = stringResource(R.string.all_versions), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                    // 版本列表走标准列表行 + 分隔线，不再裸 BasicText 铺点击
-                    ScrollArea(
-                        modifier = Modifier.heightIn(max = 360.dp),
-                        scrollbarOutset = AppSpacing.lg,
-                    ) {
-                        list.forEachIndexed { index, variant ->
-                            if (index > 0) {
-                                HorizontalDivider()
-                            }
-                            ListItem(
-                                headlineContent = {
-                                    Text(
-                                        text = variant.fileName,
-                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            fontWeight = FontWeight.Medium,
-                                        ),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                },
-                                leadingContent = {
-                                    Icon(imageVector = Icons.Outlined.Label, contentDescription = null, modifier = Modifier.size(16.dp))
-                                },
-                                trailingContent = {
-                                    Icon(imageVector = Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
-                                },
-                                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                                modifier = Modifier.clickable(onClick = {
-                                    onDismissVariants()
-                                    download(variant.downloadUrl, variant.fileName)
-                                }),
-                            )
+            onDismissRequest = onDismissVariants,
+            title = {
+                Text(text = stringResource(R.string.all_versions), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+            },
+            text = {
+                // 版本列表走标准列表行 + 分隔线，不再裸 BasicText 铺点击
+                ScrollArea(
+                    modifier = Modifier.heightIn(max = 360.dp),
+                    scrollbarOutset = AppSpacing.lg,
+                ) {
+                    list.forEachIndexed { index, variant ->
+                        if (index > 0) {
+                            HorizontalDivider()
                         }
+                        ListItem(
+                            headlineContent = {
+                                Text(
+                                    text = variant.fileName,
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        fontWeight = FontWeight.Medium,
+                                    ),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            },
+                            leadingContent = {
+                                Icon(imageVector = Icons.Outlined.Label, contentDescription = null, modifier = Modifier.size(16.dp))
+                            },
+                            trailingContent = {
+                                Icon(imageVector = Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
+                            },
+                            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                            modifier = Modifier.clickable(onClick = {
+                                onDismissVariants()
+                                download(variant.downloadUrl, variant.fileName)
+                            }),
+                        )
                     }
-    },
-    confirmButton = {
-        TextButton(onClick = onDismissVariants) { Text(text = stringResource(R.string.confirm)) }
-    },
-)
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = onDismissVariants) { Text(text = stringResource(R.string.confirm)) }
+            },
+        )
     }
 }

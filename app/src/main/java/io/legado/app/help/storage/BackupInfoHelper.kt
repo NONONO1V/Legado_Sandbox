@@ -379,9 +379,11 @@ object BackupInfoHelper {
     fun scanRestoreDirectory(path: String): List<BackupFileInfo> = File(path).listFiles()
         ?.filter { entry ->
             entry.name != BackupManifest.FILE_NAME &&
-                (entry.isFile &&
-                    (entry.name.endsWith(".json") || entry.name.endsWith(".xml")) ||
-                    entry.isDirectory)
+                (
+                    entry.isFile &&
+                        (entry.name.endsWith(".json") || entry.name.endsWith(".xml")) ||
+                        entry.isDirectory
+                    )
         }
         ?.map { entry ->
             val size = if (entry.isDirectory) {

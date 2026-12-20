@@ -20,8 +20,6 @@
  * - calculateExploreKindRows 完全对标 MD3-main 逻辑（含 flexBasisPercent / wrapBefore / tailFill）
  */
 package io.legado.app.ui.shwidget
-import io.legado.app.ui.theme.AppSpacing
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Icon
 import io.legado.app.ui.theme.AppIcons
@@ -215,7 +213,6 @@ private fun RowScope.KindChip(
     spanWeight: Float,
     onClick: () -> Unit,
 ) {
-
     val backgroundColor by animateColorAsState(
         targetValue = if (isSelected) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
         animationSpec = tween(durationMillis = 200, easing = FastOutSlowInEasing),

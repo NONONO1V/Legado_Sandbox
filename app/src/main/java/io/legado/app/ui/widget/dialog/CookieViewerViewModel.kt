@@ -46,7 +46,7 @@ class CookieViewerViewModel(application: Application) : BaseViewModel(applicatio
             val webViewCookie = webCookieManager.getCookie(url)
             if (!webViewCookie.isNullOrBlank()) {
                 if (cookies.isNotEmpty()) {
-                    cookies.add("")  // 添加空行分隔
+                    cookies.add("") // 添加空行分隔
                 }
                 webViewCookie.splitNotBlank(";").forEach { cookie ->
                     val trimmed = cookie.trim()

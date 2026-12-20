@@ -32,44 +32,87 @@ import kotlinx.coroutines.flow.first
  * the parsed fields, and is validated before it is decoded into the Room entity.
  */
 object RssContentMcpTools {
-    private val identity = RssSourceMcpTools.sourceArgument + mapOf("link" to field("string", "Exact article link"),
-        "sort" to field("string", "Exact article category; required when selecting cached articles"))
+    private val identity = RssSourceMcpTools.sourceArgument + mapOf(
+        "link" to field("string", "Exact article link"),
+        "sort" to field("string", "Exact article category; required when selecting cached articles"),
+    )
     private val articleInput = identity + mapOf("article" to field("object", "Complete article returned by rss_articles_fetch; alternatively identify a cached article/favorite"))
-    private val filters = McpModuleSupport.paging + mapOf("source_url" to field("string", "Optional source filter"),
-        "keyword" to field("string", "Title keyword"))
+    private val filters = McpModuleSupport.paging + mapOf(
+        "source_url" to field("string", "Optional source filter"),
+        "keyword" to field("string", "Title keyword"),
+    )
 
     fun tools(): List<Map<String, Any>> = listOf(
-        tool("rss_articles_fetch", "Parse one remote category/search page without saving articles. Pass next_page_url as sort_url on the next call and increment page. PAGE rules may intentionally reuse the URL.",
+        tool(
+            "rss_articles_fetch",
+            "Parse one remote category/search page without saving articles. Pass next_page_url as sort_url on the next call and increment page. PAGE rules may intentionally reuse the URL.",
             RssSourceMcpTools.sourceArgument + McpModuleSupport.paging + McpModuleSupport.timeout + mapOf(
                 "sort_url" to field("string", "Category URL/rule or previous next_page_url; omit for first category/search"),
-                "sort" to field("string", "Category name, kept across pages"), "key" to field("string", "Search keyword; source must support search"),
-                "page" to field("integer", "Remote page, starts at 1")), "source_url"),
-        tool("rss_article_list", "Read locally cached articles in one source/category, without network requests.",
-            RssSourceMcpTools.sourceArgument + McpModuleSupport.paging + mapOf("sort" to field("string", "Exact category name, including empty name")), "source_url", "sort"),
+                "sort" to field("string", "Category name, kept across pages"),
+                "key" to field("string", "Search keyword; source must support search"),
+                "page" to field("integer", "Remote page, starts at 1"),
+            ),
+            "source_url",
+        ),
+        tool(
+            "rss_article_list",
+            "Read locally cached articles in one source/category, without network requests.",
+            RssSourceMcpTools.sourceArgument + McpModuleSupport.paging + mapOf("sort" to field("string", "Exact category name, including empty name")),
+            "source_url",
+            "sort",
+        ),
         tool("rss_article_get", "Read one cached article or favorite by exact identity.", identity, "source_url", "link", "sort"),
-        tool("rss_article_content_get", "Return feed description or parse the source's content rule. No read markers or cache writes. WebView-only pages return requires_ui rather than invented content.",
-            articleInput + McpModuleSupport.timeout + mapOf("offset" to field("integer", "Content character offset"),
+        tool(
+            "rss_article_content_get",
+            "Return feed description or parse the source's content rule. No read markers or cache writes. WebView-only pages return requires_ui rather than invented content.",
+            articleInput + McpModuleSupport.timeout + mapOf(
+                "offset" to field("integer", "Content character offset"),
                 "max_chars" to field("integer", "Content window, 1..65536, default 16000"),
-                "refresh" to field("boolean", "Reparse ruleContent instead of using description, default false")), "source_url"),
+                "refresh" to field("boolean", "Reparse ruleContent instead of using description, default false"),
+            ),
+            "source_url",
+        ),
         tool("rss_star_list", "List subscription favorites.", filters + mapOf("group" to field("string", "Exact favorite group"))),
         tool("rss_star_get", "Read one subscription favorite.", identity, "source_url", "link"),
-        tool("rss_star_save", "Favorite an article or update its favorite group; preserve existing favorite time.",
-            articleInput + mapOf("group" to field("string", "Favorite group")), "source_url"),
+        tool(
+            "rss_star_save",
+            "Favorite an article or update its favorite group; preserve existing favorite time.",
+            articleInput + mapOf("group" to field("string", "Favorite group")),
+            "source_url",
+        ),
         tool("rss_star_delete", "Remove one favorite, preserving article cache/history.", identity, "source_url", "link"),
         tool("rss_read_record_list", "Read subscription browsing history.", filters),
         tool("rss_read_record_get", "Read one subscription history entry.", identity, "source_url", "link"),
-        tool("rss_read_record_save", "Explicitly mark an article read and save progress using the existing record model.",
-            articleInput + mapOf("position" to field("integer", "Non-negative reading position")), "source_url"),
+        tool(
+            "rss_read_record_save",
+            "Explicitly mark an article read and save progress using the existing record model.",
+            articleInput + mapOf("position" to field("integer", "Non-negative reading position")),
+            "source_url",
+        ),
         tool("rss_read_record_delete", "Remove one exact history entry; no bulk history clear.", identity, "source_url", "link"),
         tool("rss_rule_subscription_list", "List rule subscriptions (book sources=0, RSS sources=1, replacement rules=2).", McpModuleSupport.paging),
         tool("rss_rule_subscription_get", "Get a rule subscription by URL.", mapOf("url" to field("string", "Exact subscription URL")), "url"),
-        tool("rss_rule_subscription_save", "Create/patch a rule subscription by URL. Does not fetch/import its remote contents or execute subscription scripts.",
-            mapOf("subscription" to field("object", "Editable RuleSub fields; URL is identity, id is managed by the App")), "subscription"),
-        tool("rss_rule_subscription_refresh", "Run the existing rule subscription updater. Honors update interval unless force=true. silentUpdate may overwrite local rules; otherwise returns the pending import preview without applying it.",
-            McpModuleSupport.timeout + McpModuleSupport.paging + mapOf("url" to field("string", "Exact subscription URL"),
-                "force" to field("boolean", "Ignore update interval, default false")), "url"),
-        tool("rss_rule_subscription_delete", "Delete one rule subscription; leave previously imported rules intact.",
-            mapOf("url" to field("string", "Exact subscription URL")), "url")
+        tool(
+            "rss_rule_subscription_save",
+            "Create/patch a rule subscription by URL. Does not fetch/import its remote contents or execute subscription scripts.",
+            mapOf("subscription" to field("object", "Editable RuleSub fields; URL is identity, id is managed by the App")),
+            "subscription",
+        ),
+        tool(
+            "rss_rule_subscription_refresh",
+            "Run the existing rule subscription updater. Honors update interval unless force=true. silentUpdate may overwrite local rules; otherwise returns the pending import preview without applying it.",
+            McpModuleSupport.timeout + McpModuleSupport.paging + mapOf(
+                "url" to field("string", "Exact subscription URL"),
+                "force" to field("boolean", "Ignore update interval, default false"),
+            ),
+            "url",
+        ),
+        tool(
+            "rss_rule_subscription_delete",
+            "Delete one rule subscription; leave previously imported rules intact.",
+            mapOf("url" to field("string", "Exact subscription URL")),
+            "url",
+        ),
     )
 
     fun call(name: String, args: JsonObject): Map<String, Any?>? {
@@ -90,12 +133,22 @@ object RssContentMcpTools {
                     val source = args.string("source_url")
                     val keyword = args.string("keyword").orEmpty()
                     val group = args.string("group")
-                    page(appDb.rssStarDao.all.filter {
-                        (source == null || source == it.origin) && (group == null || group == it.group) && it.title.contains(keyword, true)
-                    }.map { GSON.toJsonTree(it) }, args, "stars")
+                    page(
+                        appDb.rssStarDao.all.filter {
+                            (source == null || source == it.origin) && (group == null || group == it.group) && it.title.contains(keyword, true)
+                        }.map { GSON.toJsonTree(it) },
+                        args,
+                        "stars",
+                    )
                 }
-                "rss_star_get" -> GSON.toJsonTree(requireNotNull(appDb.rssStarDao.get(args.string("source_url", true)!!,
-                    args.string("link", true)!!)) { "Favorite not found" })
+                "rss_star_get" -> GSON.toJsonTree(
+                    requireNotNull(
+                        appDb.rssStarDao.get(
+                            args.string("source_url", true)!!,
+                            args.string("link", true)!!,
+                        ),
+                    ) { "Favorite not found" },
+                )
                 "rss_star_save" -> {
                     val article = article(args)
                     val group = args.string("group")
@@ -125,8 +178,14 @@ object RssContentMcpTools {
                     val records = if (origin == null) appDb.rssReadRecordDao.getRecords() else appDb.rssReadRecordDao.getRecordsByOrigin(origin)
                     page(records.filter { it.title.orEmpty().contains(keyword, true) }.map { GSON.toJsonTree(it) }, args, "records")
                 }
-                "rss_read_record_get" -> GSON.toJsonTree(requireNotNull(appDb.rssReadRecordDao.getRecord(
-                    args.string("link", true)!!, args.string("source_url", true)!!)) { "Read record not found" })
+                "rss_read_record_get" -> GSON.toJsonTree(
+                    requireNotNull(
+                        appDb.rssReadRecordDao.getRecord(
+                            args.string("link", true)!!,
+                            args.string("source_url", true)!!,
+                        ),
+                    ) { "Read record not found" },
+                )
                 "rss_read_record_save" -> {
                     val article = article(args)
                     val record = article.toRecord().apply { durPos = args.int("position", article.durPos.coerceAtLeast(0)) }
@@ -138,8 +197,12 @@ object RssContentMcpTools {
                     }
                     GSON.toJsonTree(record)
                 }
-                "rss_read_record_delete" -> mapOf("deleted" to deleteReadRecord(
-                    args.string("source_url", true)!!, args.string("link", true)!!))
+                "rss_read_record_delete" -> mapOf(
+                    "deleted" to deleteReadRecord(
+                        args.string("source_url", true)!!,
+                        args.string("link", true)!!,
+                    ),
+                )
                 "rss_rule_subscription_list" -> page(appDb.ruleSubDao.all.map { GSON.toJsonTree(it) }, args, "subscriptions")
                 "rss_rule_subscription_get" -> GSON.toJsonTree(requireNotNull(appDb.ruleSubDao.findByUrl(args.string("url", true)!!)) { "Rule subscription not found" })
                 "rss_rule_subscription_save" -> saveSubscription(args.obj("subscription"))
@@ -156,14 +219,20 @@ object RssContentMcpTools {
                         else -> error("Unsupported subscription type")
                     }
                     page(if (pending) rules else emptyList(), args, "pending_rules") + mapOf(
-                        "checked" to due, "preview_available" to pending, "silent_update" to subscription.silentUpdate,
-                        "subscription" to GSON.toJsonTree(appDb.ruleSubDao.findByUrl(subscription.url)))
+                        "checked" to due,
+                        "preview_available" to pending,
+                        "silent_update" to subscription.silentUpdate,
+                        "subscription" to GSON.toJsonTree(appDb.ruleSubDao.findByUrl(subscription.url)),
+                    )
                 }
                 else -> {
                     val url = args.string("url", true)!!
                     var deleted = false
                     appDb.runInTransaction {
-                        appDb.ruleSubDao.findByUrl(url)?.let { appDb.ruleSubDao.delete(it); deleted = true }
+                        appDb.ruleSubDao.findByUrl(url)?.let {
+                            appDb.ruleSubDao.delete(it)
+                            deleted = true
+                        }
                     }
                     mapOf("deleted" to deleted)
                 }
@@ -184,7 +253,9 @@ object RssContentMcpTools {
             var sort = args.string("sort") ?: if (key == null) "" else "搜索"
             val explicit = args.string("sort_url")
             require(remotePage == 1 || !explicit.isNullOrBlank()) { "Subsequent pages require sort_url from next_page_url" }
-            val url = explicit ?: if (key != null) source.searchUrl!! else {
+            val url = explicit ?: if (key != null) {
+                source.searchUrl!!
+            } else {
                 // First page without an explicit URL: resolve the source's own category list, and
                 // adopt its name when the caller did not pass one, so the cached articles land in
                 // the same `sort` bucket the App UI uses.
@@ -195,9 +266,12 @@ object RssContentMcpTools {
             require(url.isNotBlank()) { "sort_url must not be blank" }
             val (articles, next) = Rss.getArticlesAwait(sort, url, source, remotePage, key)
             page(articles.map { GSON.toJsonTree(it) }, args, "articles") + mapOf(
-                "source_url" to source.sourceUrl, "sort" to sort, "page" to remotePage,
+                "source_url" to source.sourceUrl,
+                "sort" to sort,
+                "page" to remotePage,
                 "next_page_url" to next?.takeIf { it.isNotBlank() && articles.isNotEmpty() },
-                "has_more" to (articles.isNotEmpty() && !next.isNullOrBlank()))
+                "has_more" to (articles.isNotEmpty() && !next.isNullOrBlank()),
+            )
         }
     }
 
@@ -233,8 +307,10 @@ object RssContentMcpTools {
         val nullable = setOf("pubDate", "description", "content", "image", "variable")
         value.entrySet().forEach { (key, item) ->
             when {
-                key in strings -> require((item.isJsonNull && key in nullable) ||
-                    (item.isJsonPrimitive && item.asJsonPrimitive.isString)) { "$key must be a valid string" }
+                key in strings -> require(
+                    (item.isJsonNull && key in nullable) ||
+                        (item.isJsonPrimitive && item.asJsonPrimitive.isString),
+                ) { "$key must be a valid string" }
                 key == "order" -> {
                     require(item.isJsonPrimitive && item.asJsonPrimitive.isNumber) { "order must be an integer" }
                     item.asBigDecimal.longValueExact()
@@ -257,8 +333,13 @@ object RssContentMcpTools {
         val refresh = args.bool("refresh", false)!!
         val body = article.description?.takeIf { it.isNotBlank() && !refresh } ?: run {
             val source = RssSourceMcpTools.source(args)
-            if (source.ruleContent.isNullOrBlank() || source.singleUrl) return mapOf(
-                "requires_ui" to true, "url" to article.link, "reason" to "This source delegates content to WebView")
+            if (source.ruleContent.isNullOrBlank() || source.singleUrl) {
+                return mapOf(
+                    "requires_ui" to true,
+                    "url" to article.link,
+                    "reason" to "This source delegates content to WebView",
+                )
+            }
             timed(args) { Rss.getContentAwait(article, source.ruleContent!!, source) }
         }
         return mapOf("requires_ui" to false) + mcpTextWindow(body, offset, maxChars)
@@ -284,15 +365,20 @@ object RssContentMcpTools {
                 silentUpdate = patch.bool("silentUpdate", base.silentUpdate)!!,
                 js = nullableText(patch, "js", base.js),
                 showRule = nullableText(patch, "showRule", base.showRule),
-                sourceUrl = nullableText(patch, "sourceUrl", base.sourceUrl)
+                sourceUrl = nullableText(patch, "sourceUrl", base.sourceUrl),
             )
             appDb.ruleSubDao.insert(saved)
         }
         return GSON.toJsonTree(saved)
     }
 
-    private fun nullableText(args: JsonObject, key: String, fallback: String?): String? =
-        if (!args.has(key)) fallback else if (args.get(key).isJsonNull) null else args.string(key)
+    private fun nullableText(args: JsonObject, key: String, fallback: String?): String? = if (!args.has(key)) {
+        fallback
+    } else if (args.get(key).isJsonNull) {
+        null
+    } else {
+        args.string(key)
+    }
 
     /**
      * Per-entry history deletion.
@@ -309,7 +395,9 @@ object RssContentMcpTools {
         appDb.runInTransaction {
             if (appDb.rssReadRecordDao.getRecord(link, origin) == null) return@runInTransaction
             deleted = appDb.openHelper.writableDatabase.delete(
-                "rssReadRecords", "record = ? and origin = ?", arrayOf(link, origin)
+                "rssReadRecords",
+                "record = ? and origin = ?",
+                arrayOf(link, origin),
             ) > 0
         }
         return deleted

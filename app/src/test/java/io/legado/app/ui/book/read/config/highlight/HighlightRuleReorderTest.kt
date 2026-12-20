@@ -12,8 +12,7 @@ import org.junit.Test
  */
 class HighlightRuleReorderTest {
 
-    private fun rule(id: String, group: String) =
-        HighlightRule(id = id, name = id, pattern = ".*", group = group)
+    private fun rule(id: String, group: String) = HighlightRule(id = id, name = id, pattern = ".*", group = group)
 
     @Test
     fun `未筛选时按列表顺序整体重排`() {

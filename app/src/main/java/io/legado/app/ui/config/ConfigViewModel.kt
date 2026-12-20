@@ -47,5 +47,4 @@ class ConfigViewModel(application: Application) : BaseViewModel(application) {
             context.toastOnUi(R.string.success)
         }
     }
-
 }

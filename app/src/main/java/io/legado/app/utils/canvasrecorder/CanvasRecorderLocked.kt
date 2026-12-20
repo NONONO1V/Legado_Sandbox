@@ -3,8 +3,7 @@ package io.legado.app.utils.canvasrecorder
 import android.graphics.Canvas
 import java.util.concurrent.locks.ReentrantLock
 
-class CanvasRecorderLocked(private val delegate: CanvasRecorder) :
-    CanvasRecorder by delegate {
+class CanvasRecorderLocked(private val delegate: CanvasRecorder) : CanvasRecorder by delegate {
 
     var lock: ReentrantLock? = ReentrantLock()
 
@@ -60,5 +59,4 @@ class CanvasRecorderLocked(private val delegate: CanvasRecorder) :
         }
         lock = null
     }
-
 }

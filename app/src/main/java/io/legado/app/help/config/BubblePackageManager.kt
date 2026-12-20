@@ -29,14 +29,19 @@ object BubblePackageManager {
 
     /** 备份目录名 */
     const val backupDirName = "bubblePackages"
+
     /** 内置气泡包目录名 */
     const val BUILTIN_DIR_NAME = "builtin_default"
+
     /** 默认强调色 */
     const val DEFAULT_EMPHASIS_COLOR = "#FF0000"
+
     /** 默认常规色 */
     const val DEFAULT_NORMAL_COLOR = "#808080"
+
     /** 最小缩放比例 */
     const val MIN_SIZE_SCALE = 0.5f
+
     /** 最大缩放比例 */
     const val MAX_SIZE_SCALE = 1.5f
     private const val packageFileName = "bubble.json"
@@ -78,7 +83,7 @@ object BubblePackageManager {
         var dayEmphasisColor: String? = null,
         var nightNormalColor: String? = null,
         var nightEmphasisColor: String? = null,
-        var updatedAt: Long = System.currentTimeMillis()
+        var updatedAt: Long = System.currentTimeMillis(),
     )
 
     /** 配置条目：包含配置数据和来源信息 */
@@ -86,34 +91,30 @@ object BubblePackageManager {
         val config: Config,
         val source: Source,
         val dirName: String,
-        val localDir: File? = null
+        val localDir: File? = null,
     )
 
     /** 配置来源类型 */
     enum class Source { BUILTIN, LOCAL }
 
     /** 创建内置默认配置 */
-    fun builtinConfig(): Config {
-        return Config(
-            name = appCtx.getString(R.string.bubble_builtin_name),
-            dirName = BUILTIN_DIR_NAME,
-            svgTemplate = defaultSvgTemplate(),
-            sizeScale = 1f,
-            dayNormalColor = DEFAULT_NORMAL_COLOR,
-            dayEmphasisColor = DEFAULT_EMPHASIS_COLOR,
-            nightNormalColor = DEFAULT_NORMAL_COLOR,
-            nightEmphasisColor = DEFAULT_EMPHASIS_COLOR,
-            updatedAt = 0L
-        )
-    }
+    fun builtinConfig(): Config = Config(
+        name = appCtx.getString(R.string.bubble_builtin_name),
+        dirName = BUILTIN_DIR_NAME,
+        svgTemplate = defaultSvgTemplate(),
+        sizeScale = 1f,
+        dayNormalColor = DEFAULT_NORMAL_COLOR,
+        dayEmphasisColor = DEFAULT_EMPHASIS_COLOR,
+        nightNormalColor = DEFAULT_NORMAL_COLOR,
+        nightEmphasisColor = DEFAULT_EMPHASIS_COLOR,
+        updatedAt = 0L,
+    )
 
-    fun builtinEntry(): Entry {
-        return Entry(
-            config = builtinConfig(),
-            source = Source.BUILTIN,
-            dirName = BUILTIN_DIR_NAME
-        )
-    }
+    fun builtinEntry(): Entry = Entry(
+        config = builtinConfig(),
+        source = Source.BUILTIN,
+        dirName = BUILTIN_DIR_NAME,
+    )
 
     /** 加载所有气泡包条目（内置 + 本地），按更新时间排序 */
     fun loadEntries(): List<Entry> {
@@ -126,11 +127,9 @@ object BubblePackageManager {
     }
 
     /** 获取当前激活的气泡包目录名 */
-    fun activeDirName(): String {
-        return appCtx.getPrefString(PreferKey.paragraphBubblePackage, BUILTIN_DIR_NAME)
-            ?.ifBlank { BUILTIN_DIR_NAME }
-            ?: BUILTIN_DIR_NAME
-    }
+    fun activeDirName(): String = appCtx.getPrefString(PreferKey.paragraphBubblePackage, BUILTIN_DIR_NAME)
+        ?.ifBlank { BUILTIN_DIR_NAME }
+        ?: BUILTIN_DIR_NAME
 
     /** 应用指定气泡包：设置激活 key 并清除缓存 */
     fun apply(entry: Entry) {
@@ -170,13 +169,13 @@ object BubblePackageManager {
         val name = normalized.name.trim().ifBlank { appCtx.getString(R.string.bubble_default_name) }
         val dirName = editableOldEntry?.dirName ?: uniqueDirName(
             normalized.dirName.ifBlank { name.normalizeFileName() }
-                .ifBlank { "bubble_${System.currentTimeMillis()}" }
+                .ifBlank { "bubble_${System.currentTimeMillis()}" },
         )
         val dir = localDir(dirName).apply { mkdirs() }
         val next = normalized.copy(
             name = name,
             dirName = dirName,
-            updatedAt = System.currentTimeMillis()
+            updatedAt = System.currentTimeMillis(),
         )
         File(dir, packageFileName).writeText(GSON.toJson(next))
         invalidateCurrentEntry()
@@ -249,11 +248,11 @@ object BubblePackageManager {
             for (packageFile in packageFiles) {
                 runCatching {
                     val config = normalizeConfig(
-                        GSON.fromJsonObject<Config>(packageFile.readText()).getOrThrow()
+                        GSON.fromJsonObject<Config>(packageFile.readText()).getOrThrow(),
                     )
                     val dirName = uniqueDirName(
                         config.dirName.ifBlank { config.name.normalizeFileName() }
-                            .ifBlank { "bubble_${System.currentTimeMillis()}" }
+                            .ifBlank { "bubble_${System.currentTimeMillis()}" },
                     )
                     val targetDir = localDir(dirName)
                     if (targetDir.exists()) FileUtils.delete(targetDir, deleteRootDir = true)
@@ -261,7 +260,7 @@ object BubblePackageManager {
                     packageFile.parentFile?.copyRecursively(targetDir, overwrite = true)
                     val finalConfig = config.copy(
                         dirName = dirName,
-                        updatedAt = System.currentTimeMillis()
+                        updatedAt = System.currentTimeMillis(),
                     )
                     File(targetDir, packageFileName).writeText(GSON.toJson(finalConfig))
                     Entry(finalConfig, Source.LOCAL, dirName, localDir = targetDir)
@@ -296,7 +295,7 @@ object BubblePackageManager {
             dayNormalColor = normalizeColor(config.dayNormalColor, DEFAULT_NORMAL_COLOR),
             dayEmphasisColor = normalizeColor(config.dayEmphasisColor, DEFAULT_EMPHASIS_COLOR),
             nightNormalColor = normalizeColor(config.nightNormalColor, DEFAULT_NORMAL_COLOR),
-            nightEmphasisColor = normalizeColor(config.nightEmphasisColor, DEFAULT_EMPHASIS_COLOR)
+            nightEmphasisColor = normalizeColor(config.nightEmphasisColor, DEFAULT_EMPHASIS_COLOR),
         )
     }
 
@@ -309,9 +308,7 @@ object BubblePackageManager {
         }.getOrDefault(fallback)
     }
 
-    private fun localDir(dirName: String): File {
-        return rootDir.getFile(dirName)
-    }
+    private fun localDir(dirName: String): File = rootDir.getFile(dirName)
 
     private fun uniqueDirName(preferred: String): String {
         val clean = preferred.normalizeFileName().ifBlank { "bubble_${System.currentTimeMillis()}" }
@@ -325,12 +322,10 @@ object BubblePackageManager {
     }
 
     /** 生成默认 SVG 模板，包含气泡路径和数字文本 */
-    private fun defaultSvgTemplate(): String {
-        return """
+    private fun defaultSvgTemplate(): String = """
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
               <path d="$defaultBubblePath" fill="none" stroke="${'$'}{color}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
               <text x="32" y="32" dy=".35em" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="600" fill="${'$'}{color}">${'$'}{num}</text>
             </svg>
-        """.trimIndent()
-    }
+    """.trimIndent()
 }

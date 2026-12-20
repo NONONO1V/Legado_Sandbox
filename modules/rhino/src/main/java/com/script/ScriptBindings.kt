@@ -83,13 +83,11 @@ class ScriptBindings : TopLevel(newIsolateGlobal()) {
             }
         }
 
-        fun getSharedGlobalStateHandle(key: String): SharedGlobalStateHandle {
-            return synchronized(sharedGlobalLock) {
-                SharedGlobalStateHandle(
-                    key,
-                    sharedGlobalGenerations.getOrPut(key) { 0L },
-                )
-            }
+        fun getSharedGlobalStateHandle(key: String): SharedGlobalStateHandle = synchronized(sharedGlobalLock) {
+            SharedGlobalStateHandle(
+                key,
+                sharedGlobalGenerations.getOrPut(key) { 0L },
+            )
         }
 
         fun removeSharedGlobalStates(keyPrefix: String) {
@@ -115,14 +113,12 @@ class ScriptBindings : TopLevel(newIsolateGlobal()) {
         private fun getSharedGlobal(
             handle: SharedGlobalStateHandle,
             parent: Scriptable,
-        ): SharedGlobalObject {
-            return synchronized(sharedGlobalLock) {
-                val generation = sharedGlobalGenerations.getOrPut(handle.key) { 0L }
-                if (generation != handle.generation) {
-                    SharedGlobalObject(parent)
-                } else {
-                    sharedGlobals.getOrPut(handle.key) { SharedGlobalObject(parent) }
-                }
+        ): SharedGlobalObject = synchronized(sharedGlobalLock) {
+            val generation = sharedGlobalGenerations.getOrPut(handle.key) { 0L }
+            if (generation != handle.generation) {
+                SharedGlobalObject(parent)
+            } else {
+                sharedGlobals.getOrPut(handle.key) { SharedGlobalObject(parent) }
             }
         }
 

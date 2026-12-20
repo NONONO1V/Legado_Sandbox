@@ -56,16 +56,12 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Code
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
-import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import io.legado.app.ui.theme.AppIcons
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
 
@@ -87,7 +83,7 @@ private enum class FieldKey { SearchUrl, CoverUrlRule }
  *
  * 旧版 `initData` 里那条 `Log.e("coverRule", GSON.toJson(rule))` 是调试日志，未随迁。
  */
-class CoverRuleConfigDialog() : BaseComposeDialogFragment() {
+class CoverRuleConfigDialog : BaseComposeDialogFragment() {
 
     private val fields = mutableStateMapOf<FieldKey, TextFieldValue>().apply {
         FieldKey.entries.forEach { put(it, TextFieldValue("")) }
@@ -147,27 +143,27 @@ class CoverRuleConfigDialog() : BaseComposeDialogFragment() {
             },
             buttons = {
                 TextButton(onClick = {
-                        BookCover.delCoverRule()
-                        dismiss()
-                    }) { Text(text = stringResource(R.string.btn_default_s)) }
+                    BookCover.delCoverRule()
+                    dismiss()
+                }) { Text(text = stringResource(R.string.btn_default_s)) }
                 Spacer(modifier = Modifier.weight(1f))
-                                TextButton(onClick = dismiss) {
+                TextButton(onClick = dismiss) {
                     Text(text = stringResource(R.string.cancel))
                 }
                 Spacer(modifier = Modifier.width(AppSpacing.sm))
                 Button(onClick = {
-                        val host = this@CoverRuleConfigDialog
-                        val searchUrl = fields[FieldKey.SearchUrl]?.text.orEmpty()
-                        val coverRule = fields[FieldKey.CoverUrlRule]?.text.orEmpty()
-                        if (searchUrl.isBlank() || coverRule.isBlank()) {
-                            host.toastOnUi(host.getString(R.string.cover_rule_empty))
-                        } else {
-                            BookCover.saveCoverRule(
-                                BookCover.CoverRule(enabled, searchUrl, coverRule)
-                            )
-                            dismiss()
-                        }
-                    }) {
+                    val host = this@CoverRuleConfigDialog
+                    val searchUrl = fields[FieldKey.SearchUrl]?.text.orEmpty()
+                    val coverRule = fields[FieldKey.CoverUrlRule]?.text.orEmpty()
+                    if (searchUrl.isBlank() || coverRule.isBlank()) {
+                        host.toastOnUi(host.getString(R.string.cover_rule_empty))
+                    } else {
+                        BookCover.saveCoverRule(
+                            BookCover.CoverRule(enabled, searchUrl, coverRule),
+                        )
+                        dismiss()
+                    }
+                }) {
                     Text(text = stringResource(R.string.confirm))
                 }
             },
@@ -192,8 +188,7 @@ class CoverRuleConfigDialog() : BaseComposeDialogFragment() {
                     },
                     trailingContent = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                        Switch(checked = enabled, onCheckedChange = { enabled = it })
-
+                            Switch(checked = enabled, onCheckedChange = { enabled = it })
                         }
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
@@ -213,7 +208,6 @@ class CoverRuleConfigDialog() : BaseComposeDialogFragment() {
 
     @Composable
     private fun RuleField(key: FieldKey, label: String) {
-
         val fonts = LocalAppFonts.current
         val shape = RoundedCornerShape(appRadius())
         val value = fields[key] ?: TextFieldValue("")

@@ -25,7 +25,7 @@ object AppModule {
             versionName = info.versionName,
             versionCode = info.versionCode,
             debug = BuildConfig.DEBUG,
-            channel = info.appVariant.name
+            channel = info.appVariant.name,
         )
     }
 }

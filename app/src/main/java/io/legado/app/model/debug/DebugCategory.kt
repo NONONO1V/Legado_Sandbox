@@ -38,5 +38,5 @@ enum class DebugCategory(val displayName: String) {
     CRASH("崩溃"),
 
     /** 阅读器调试：阅读器模块专属调试日志，仅通过调试悬浮球通道输出 */
-    READER("阅读器")
+    READER("阅读器"),
 }

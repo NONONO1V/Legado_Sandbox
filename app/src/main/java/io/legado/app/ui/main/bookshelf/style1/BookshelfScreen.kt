@@ -362,7 +362,10 @@ internal fun BookshelfScreen(
                                                 onClick = {},
                                             )
                                         },
-                                        onClick = { dismiss(); selectGroup(index) },
+                                        onClick = {
+                                            dismiss()
+                                            selectGroup(index)
+                                        },
                                     )
                                 }
                             }
@@ -406,65 +409,101 @@ internal fun BookshelfScreen(
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.book_local)) },
                                     leadingIcon = { Icon(Icons.Outlined.FolderOpen, null) },
-                                    onClick = { showOverflowMenu = false; actions.onAddLocal() },
+                                    onClick = {
+                                        showOverflowMenu = false
+                                        actions.onAddLocal()
+                                    },
                                 )
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.add_remote_book)) },
                                     leadingIcon = { Icon(Icons.Outlined.Public, null) },
-                                    onClick = { showOverflowMenu = false; actions.onAddRemote() },
+                                    onClick = {
+                                        showOverflowMenu = false
+                                        actions.onAddRemote()
+                                    },
                                 )
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.add_url)) },
                                     leadingIcon = { Icon(Icons.Outlined.Link, null) },
-                                    onClick = { showOverflowMenu = false; actions.onAddUrl() },
+                                    onClick = {
+                                        showOverflowMenu = false
+                                        actions.onAddUrl()
+                                    },
                                 )
                                 HorizontalDivider()
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.update_toc)) },
                                     leadingIcon = { Icon(Icons.Outlined.Refresh, null) },
-                                    onClick = { showOverflowMenu = false; actions.onUpdateToc() },
+                                    onClick = {
+                                        showOverflowMenu = false
+                                        actions.onUpdateToc()
+                                    },
                                 )
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.cache_export)) },
                                     leadingIcon = { Icon(Icons.Outlined.Download, null) },
-                                    onClick = { showOverflowMenu = false; actions.onCacheExport() },
+                                    onClick = {
+                                        showOverflowMenu = false
+                                        actions.onCacheExport()
+                                    },
                                 )
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.import_bookshelf)) },
                                     leadingIcon = { Icon(Icons.Outlined.Input, null) },
-                                    onClick = { showOverflowMenu = false; actions.onImport() },
+                                    onClick = {
+                                        showOverflowMenu = false
+                                        actions.onImport()
+                                    },
                                 )
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.export_bookshelf)) },
                                     leadingIcon = { Icon(Icons.Outlined.Output, null) },
-                                    onClick = { showOverflowMenu = false; actions.onExport() },
+                                    onClick = {
+                                        showOverflowMenu = false
+                                        actions.onExport()
+                                    },
                                 )
                                 HorizontalDivider()
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.bookshelf_management)) },
                                     leadingIcon = { Icon(Icons.Outlined.Settings, null) },
-                                    onClick = { showOverflowMenu = false; actions.onBookshelfManage() },
+                                    onClick = {
+                                        showOverflowMenu = false
+                                        actions.onBookshelfManage()
+                                    },
                                 )
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.group_manage)) },
                                     leadingIcon = { Icon(Icons.AutoMirrored.Outlined.Sort, null) },
-                                    onClick = { showOverflowMenu = false; actions.onGroupManage() },
+                                    onClick = {
+                                        showOverflowMenu = false
+                                        actions.onGroupManage()
+                                    },
                                 )
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.bookshelf_tag_manage)) },
                                     leadingIcon = { Icon(Icons.Outlined.Bookmark, null) },
-                                    onClick = { showOverflowMenu = false; actions.onTagManage() },
+                                    onClick = {
+                                        showOverflowMenu = false
+                                        actions.onTagManage()
+                                    },
                                 )
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.bookshelf_layout)) },
                                     leadingIcon = { Icon(Icons.Outlined.GridView, null) },
-                                    onClick = { showOverflowMenu = false; actions.onLayoutConfig() },
+                                    onClick = {
+                                        showOverflowMenu = false
+                                        actions.onLayoutConfig()
+                                    },
                                 )
                                 HorizontalDivider()
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.log)) },
                                     leadingIcon = { Icon(Icons.Outlined.Info, null) },
-                                    onClick = { showOverflowMenu = false; actions.onLog() },
+                                    onClick = {
+                                        showOverflowMenu = false
+                                        actions.onLog()
+                                    },
                                 )
                             }
                         }

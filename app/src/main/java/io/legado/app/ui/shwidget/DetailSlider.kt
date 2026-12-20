@@ -60,7 +60,6 @@ fun DetailSlider(
     onValueChange: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-
     val first = valueRange.first.toFloat()
     val last = valueRange.last.toFloat()
     var draft by remember { mutableFloatStateOf(value.coerceIn(valueRange).toFloat()) }

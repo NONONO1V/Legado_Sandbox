@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.debug
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -78,16 +79,16 @@ fun EncodeToolsScreen(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             TopAppBar(
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    ),
-                    title = { Text(text = stringResource(R.string.debug_encode_tools), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                    navigationIcon = {
-                        IconButton(onClick = onBackClick) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                        }
-                    },
-                )
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                ),
+                title = { Text(text = stringResource(R.string.debug_encode_tools), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                navigationIcon = {
+                    IconButton(onClick = onBackClick) {
+                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                    }
+                },
+            )
         },
     ) { paddingValues ->
         Column(
@@ -104,32 +105,30 @@ fun EncodeToolsScreen(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
             ) {
                 Column(modifier = Modifier.padding(AppSpacing.lg)) {
+                    Text(
+                        text = stringResource(R.string.debug_encode_type),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.primary,
+                            fontFamily = LocalAppFonts.current.body,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                    )
 
-                                    Text(
-                                        text = stringResource(R.string.debug_encode_type),
-                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                            color = MaterialTheme.colorScheme.primary,
-                                            fontFamily = LocalAppFonts.current.body,
-                                            fontWeight = FontWeight.Medium,
-                                        ),
-                                    )
+                    Spacer(modifier = Modifier.height(8.dp))
 
-                                    Spacer(modifier = Modifier.height(8.dp))
-
-                                    M3Select(
-                                        value = encodeTypes[currentType],
-                                        expanded = expanded,
-                                        onExpandedChange = { expanded = it },
-                                        modifier = Modifier.fillMaxWidth(),
-                                    ) { dismiss ->
-                                        encodeTypes.forEachIndexed { index, type ->
-                                            DropdownMenuItem(onClick = {
-                                                    currentType = index
-                                                    dismiss()
-                                                }, text = { Text(text = type) })
-                                        }
-                                    }
-
+                    M3Select(
+                        value = encodeTypes[currentType],
+                        expanded = expanded,
+                        onExpandedChange = { expanded = it },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) { dismiss ->
+                        encodeTypes.forEachIndexed { index, type ->
+                            DropdownMenuItem(onClick = {
+                                currentType = index
+                                dismiss()
+                            }, text = { Text(text = type) })
+                        }
+                    }
                 }
             }
 
@@ -138,26 +137,25 @@ fun EncodeToolsScreen(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
             ) {
                 Column(modifier = Modifier.padding(AppSpacing.lg)) {
+                    Text(
+                        text = stringResource(R.string.debug_input),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.primary,
+                            fontFamily = LocalAppFonts.current.body,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                    )
 
-                                    Text(
-                                        text = stringResource(R.string.debug_input),
-                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                            color = MaterialTheme.colorScheme.primary,
-                                            fontFamily = LocalAppFonts.current.body,
-                                            fontWeight = FontWeight.Medium,
-                                        ),
-                                    )
-
-                                    Spacer(modifier = Modifier.height(8.dp))
-                                    OutlinedTextField(value = input, onValueChange = { input = it }, modifier = Modifier.fillMaxWidth(), minLines = 5, placeholder = { Text(text = stringResource(R.string.debug_input_hint)) })
-
+                    Spacer(modifier = Modifier.height(8.dp))
+                    OutlinedTextField(value = input, onValueChange = { input = it }, modifier = Modifier.fillMaxWidth(), minLines = 5, placeholder = { Text(text = stringResource(R.string.debug_input_hint)) })
                 }
             }
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Button(onClick = {
+                Button(
+                    onClick = {
                         if (input.isEmpty()) {
                             context.toastOnUi(R.string.input_is_empty)
                             return@Button
@@ -183,7 +181,8 @@ fun EncodeToolsScreen(
                             result = "错误: ${e.message}"
                         }
                     },
-                    modifier = Modifier.weight(1f),) { Text(text = stringResource(R.string.debug_convert)) }
+                    modifier = Modifier.weight(1f),
+                ) { Text(text = stringResource(R.string.debug_convert)) }
 
                 OutlinedButton(
                     onClick = {
@@ -235,33 +234,31 @@ fun EncodeToolsScreen(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
             ) {
                 Column(modifier = Modifier.padding(AppSpacing.lg)) {
+                    Text(
+                        text = stringResource(R.string.debug_result),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.primary,
+                            fontFamily = LocalAppFonts.current.body,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                    )
 
-                                    Text(
-                                        text = stringResource(R.string.debug_result),
-                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                            color = MaterialTheme.colorScheme.primary,
-                                            fontFamily = LocalAppFonts.current.body,
-                                            fontWeight = FontWeight.Medium,
-                                        ),
-                                    )
+                    Spacer(modifier = Modifier.height(8.dp))
 
-                                    Spacer(modifier = Modifier.height(8.dp))
-
-                                    Text(
-                                        text = result.ifEmpty { "暂无结果" },
-                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                            color = if (result.isEmpty()) {
-                                                MaterialTheme.colorScheme.onSurfaceVariant
-                                            } else {
-                                                MaterialTheme.colorScheme.onSurface
-                                            },
-                                            fontFamily = LocalAppFonts.current.body,
-                                        ),
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .heightIn(min = 80.dp),
-                                    )
-
+                    Text(
+                        text = result.ifEmpty { "暂无结果" },
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = if (result.isEmpty()) {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            } else {
+                                MaterialTheme.colorScheme.onSurface
+                            },
+                            fontFamily = LocalAppFonts.current.body,
+                        ),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 80.dp),
+                    )
                 }
             }
         }

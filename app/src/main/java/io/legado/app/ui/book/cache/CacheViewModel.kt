@@ -161,14 +161,13 @@ class CacheViewModel(application: Application) : BaseViewModel(application) {
         return if (key.isEmpty()) books else books.filter { it.contains(key) }
     }
 
-    private fun sortBooks(books: List<Book>): List<Book> =
-        when (AppConfig.getBookSortByGroupId(groupId)) {
-            1 -> books.sortedByDescending { it.latestChapterTime }
-            2 -> books.sortedWith { o1, o2 -> o1.name.cnCompare(o2.name) }
-            3 -> books.sortedBy { it.order }
-            4 -> books.sortedByDescending { max(it.latestChapterTime, it.durChapterTime) }
-            else -> books.sortedByDescending { it.durChapterTime }
-        }
+    private fun sortBooks(books: List<Book>): List<Book> = when (AppConfig.getBookSortByGroupId(groupId)) {
+        1 -> books.sortedByDescending { it.latestChapterTime }
+        2 -> books.sortedWith { o1, o2 -> o1.name.cnCompare(o2.name) }
+        3 -> books.sortedBy { it.order }
+        4 -> books.sortedByDescending { max(it.latestChapterTime, it.durChapterTime) }
+        else -> books.sortedByDescending { it.durChapterTime }
+    }
 
     private fun publish() {
         val exportProgress = ExportBookService.exportProgress
@@ -312,7 +311,8 @@ class CacheViewModel(application: Application) : BaseViewModel(application) {
                 }
             } while (synchronized(pendingRefreshBooks) {
                     pendingRefreshBooks.contains(book.bookUrl)
-                })
+                }
+            )
         } finally {
             synchronized(refreshingBooks) {
                 refreshingBooks.remove(book.bookUrl)

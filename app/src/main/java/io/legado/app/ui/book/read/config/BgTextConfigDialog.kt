@@ -332,22 +332,23 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                                 overflow = TextOverflow.Ellipsis,
                             )
                         },
-                        supportingContent = (values.name)?.takeIf { it.isNotBlank() }?.let { sub -> {
-                            Text(
-                                text = sub,
-                                style = MaterialTheme.typography.bodySmall.copy(
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                ),
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        } },
+                        supportingContent = (values.name)?.takeIf { it.isNotBlank() }?.let { sub ->
+                            {
+                                Text(
+                                    text = sub,
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    ),
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        },
                         trailingContent = {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                            IconButton(onClick = { panel = BgPanel.NameEditor }) {
-                                Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.edit))
-                            }
-
+                                IconButton(onClick = { panel = BgPanel.NameEditor }) {
+                                    Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.edit))
+                                }
                             }
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
@@ -398,8 +399,7 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                         },
                         trailingContent = {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                            Switch(checked = values.darkStatusIcon, onCheckedChange = toggleDarkStatusIcon)
-
+                                Switch(checked = values.darkStatusIcon, onCheckedChange = toggleDarkStatusIcon)
                             }
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
@@ -420,43 +420,47 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                                 overflow = TextOverflow.Ellipsis,
                             )
                         },
-                        supportingContent = (if (values.isImage) {
-                            null
-                        } else {
-                            UnderlineModeNames.getOrElse(values.underlineMode) { "" }
-                        })?.takeIf { it.isNotBlank() }?.let { sub -> {
-                            Text(
-                                text = sub,
-                                style = MaterialTheme.typography.bodySmall.copy(
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                ),
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        } },
+                        supportingContent = (
+                            if (values.isImage) {
+                                null
+                            } else {
+                                UnderlineModeNames.getOrElse(values.underlineMode) { "" }
+                            }
+                            )?.takeIf { it.isNotBlank() }?.let { sub ->
+                            {
+                                Text(
+                                    text = sub,
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    ),
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        },
                         trailingContent = {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                ColorSwatch(
-                                    color = values.underlineColor,
-                                    label = "A",
-                                    onClick = {
-                                        showColorPicker(
-                                            UNDERLINE_COLOR,
-                                            ReadBookConfig.durConfig.curUnderlineColor(),
-                                        )
-                                    },
-                                )
-                                Spacer(Modifier.width(AppSpacing.sm))
-                                IconButton(onClick = {
-                                    UnderlineWidthDialog().show(
-                                        childFragmentManager,
-                                        "underlineWidthDialog",
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    ColorSwatch(
+                                        color = values.underlineColor,
+                                        label = "A",
+                                        onClick = {
+                                            showColorPicker(
+                                                UNDERLINE_COLOR,
+                                                ReadBookConfig.durConfig.curUnderlineColor(),
+                                            )
+                                        },
                                     )
-                                }) {
-                                    Icon(imageVector = Icons.Outlined.Tune, contentDescription = stringResource(R.string.underline_width_setting))
+                                    Spacer(Modifier.width(AppSpacing.sm))
+                                    IconButton(onClick = {
+                                        UnderlineWidthDialog().show(
+                                            childFragmentManager,
+                                            "underlineWidthDialog",
+                                        )
+                                    }) {
+                                        Icon(imageVector = Icons.Outlined.Tune, contentDescription = stringResource(R.string.underline_width_setting))
+                                    }
                                 }
-                            }
 
                                 Spacer(modifier = Modifier.width(AppSpacing.sm))
                                 Icon(
@@ -471,8 +475,8 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                         modifier = Modifier.clickable(
                             enabled = true,
                             onClick = {
-                            if (!values.isImage) panel = BgPanel.UnderlineMode
-                        },
+                                if (!values.isImage) panel = BgPanel.UnderlineMode
+                            },
                         ),
                     )
                     ListItem(
@@ -496,8 +500,8 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                         modifier = Modifier.clickable(
                             enabled = true,
                             onClick = {
-                            showColorPicker(TEXT_COLOR, ReadBookConfig.durConfig.curTextColor())
-                        },
+                                showColorPicker(TEXT_COLOR, ReadBookConfig.durConfig.curTextColor())
+                            },
                         ),
                     )
                     ListItem(
@@ -544,11 +548,11 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                         modifier = Modifier.clickable(
                             enabled = true,
                             onClick = {
-                            showColorPicker(
-                                TEXT_ACCENT_COLOR,
-                                ReadBookConfig.durConfig.curTextAccentColor(),
-                            )
-                        },
+                                showColorPicker(
+                                    TEXT_ACCENT_COLOR,
+                                    ReadBookConfig.durConfig.curTextAccentColor(),
+                                )
+                            },
                         ),
                     )
                     DetailSlider(
@@ -826,7 +830,6 @@ private data class BgValues(
 /** 小节标题：强调色 + 标题字号，随阅读菜单配色走。 */
 @Composable
 private fun BgSectionLabel(text: String) {
-
     Text(
         text = text,
         style = MaterialTheme.typography.titleMedium.copy(
@@ -892,14 +895,14 @@ private fun BgInlineTextInputPanel(
             horizontalArrangement = Arrangement.End,
             modifier = Modifier.fillMaxWidth(),
         ) {
-                        TextButton(onClick = onClose) {
+            TextButton(onClick = onClose) {
                 Text(text = stringResource(R.string.cancel))
             }
             Spacer(modifier = Modifier.width(AppSpacing.sm))
             Button(onClick = {
-                    onConfirm(text)
-                    onClose()
-                }) {
+                onConfirm(text)
+                onClose()
+            }) {
                 Text(text = stringResource(R.string.confirm))
             }
         }
@@ -913,7 +916,6 @@ private fun ColorSwatch(
     label: String? = null,
     onClick: (() -> Unit)? = null,
 ) {
-
     val shape = RoundedCornerShape(appRadius())
     val textColor = if (ColorUtils.isColorLight(color)) Color.Black else Color.White
     Box(

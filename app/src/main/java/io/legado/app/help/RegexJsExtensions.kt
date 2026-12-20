@@ -9,7 +9,7 @@ import io.legado.app.utils.ChineseUtils
 
 @Keep
 @Suppress("unused")
-class RegexJsExtensions(private val name: String): JsEncodeUtils {
+class RegexJsExtensions(private val name: String) : JsEncodeUtils {
     private val ruleData by lazy { RuleData() }
 
     /**
@@ -31,13 +31,9 @@ class RegexJsExtensions(private val name: String): JsEncodeUtils {
         }
     }
 
-    fun t2s(text: String): String {
-        return ChineseUtils.t2s(text)
-    }
+    fun t2s(text: String): String = ChineseUtils.t2s(text)
 
-    fun s2t(text: String): String {
-        return ChineseUtils.s2t(text)
-    }
+    fun s2t(text: String): String = ChineseUtils.s2t(text)
 
     fun get(key: String): String {
         val value = ruleData.getVariable(key).takeIf { it.isNotEmpty() } ?: ""
@@ -46,7 +42,7 @@ class RegexJsExtensions(private val name: String): JsEncodeUtils {
                 source = null,
                 key = key,
                 value = value,
-                storage = VariableStorage.RULE_DATA
+                storage = VariableStorage.RULE_DATA,
             )
         }
         return value
@@ -60,7 +56,7 @@ class RegexJsExtensions(private val name: String): JsEncodeUtils {
             key = key,
             value = value,
             oldValue = oldValue,
-            storage = VariableStorage.RULE_DATA
+            storage = VariableStorage.RULE_DATA,
         )
         return value
     }

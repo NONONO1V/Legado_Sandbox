@@ -289,7 +289,8 @@ class AutoTaskService : BaseService() {
                     return@launch
                 }
                 val remaining = AutoTaskExecutionBudget.remaining(createdElapsed, SystemClock.elapsedRealtime())
-                if (remaining == 0L || withTimeoutOrNull(remaining.coerceAtLeast(1)) {
+                if (remaining == 0L ||
+                    withTimeoutOrNull(remaining.coerceAtLeast(1)) {
                         runDueCycle("$trigger:$startId", scheduleAlarm = true)
                         true
                     } != true
@@ -557,8 +558,11 @@ class AutoTaskService : BaseService() {
                     if (!getPrefBoolean(PreferKey.autoTaskService) || budgetExpired.get()) return@run
                     // Re-read before execution: edits/deletions/manual completion can occur while queued.
                     val task = appDb.autoTaskRuleDao.getById(scheduled.id)
-                    if (task == null || !task.enable || task.lastRunAt != scheduled.lastRunAt ||
-                        task.script != scheduled.script || task.cron != scheduled.cron
+                    if (task == null ||
+                        !task.enable ||
+                        task.lastRunAt != scheduled.lastRunAt ||
+                        task.script != scheduled.script ||
+                        task.cron != scheduled.cron
                     ) {
                         continuation.completed(scheduled.id, scheduled.lastRunAt)
                         return@run

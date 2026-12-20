@@ -142,16 +142,16 @@ class DictRuleActivity : BaseComposeActivity() {
         )
         val confirm = deleteConfirm
         if (confirm != null) {
-                        AlertDialog(
+            AlertDialog(
                 onDismissRequest = { deleteConfirm = null },
                 title = { Text(text = getString(R.string.draw)) },
                 text = { Text(text = confirm.first) },
                 confirmButton = {
                     TextButton(
                         onClick = {
-                                confirm.second()
-                                deleteConfirm = null
-                                },
+                            confirm.second()
+                            deleteConfirm = null
+                        },
                         colors = ButtonDefaults.textButtonColors(
                             contentColor = MaterialTheme.colorScheme.error,
                         ),

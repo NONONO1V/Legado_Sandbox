@@ -76,28 +76,26 @@ class WaitDialog(context: Context) : ComponentDialog(context) {
 @Composable
 private fun WaitDialogContent(message: String) {
     val loadingText = stringResource(R.string.loading)
-        Surface(
+    Surface(
         modifier = Modifier.widthIn(min = 132.dp),
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
         shape = MaterialTheme.shapes.small,
         border = if (1.dp > 0.dp) BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant) else null,
     ) {
         Column(modifier = Modifier.padding(PaddingValues(horizontal = AppSpacing.xl, vertical = AppSpacing.lg))) {
-
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(AppSpacing.md),
-                    ) {
-                        CircularProgressIndicator(modifier = Modifier.size(AppIcons.lg))
-                        Text(
-                            text = message.ifEmpty { loadingText },
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontFamily = LocalAppFonts.current.body,
-                            ),
-                        )
-                    }
-
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(AppSpacing.md),
+            ) {
+                CircularProgressIndicator(modifier = Modifier.size(AppIcons.lg))
+                Text(
+                    text = message.ifEmpty { loadingText },
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        color = MaterialTheme.colorScheme.onSurface,
+                        fontFamily = LocalAppFonts.current.body,
+                    ),
+                )
+            }
         }
     }
 }

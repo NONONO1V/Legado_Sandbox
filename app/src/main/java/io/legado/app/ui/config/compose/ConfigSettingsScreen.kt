@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalFoundationApi::class)
+
 package io.legado.app.ui.config.compose
 
 import androidx.annotation.StringRes
@@ -23,7 +24,6 @@ import io.legado.app.ui.theme.AppSpacing
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Surface
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
@@ -173,42 +173,50 @@ private fun ConfigSectionCard(
         shape = MaterialTheme.shapes.medium,
     ) {
         Column {
-
-                section.titleRes?.let { titleRes ->
-                    Text(
-                        text = stringResource(titleRes),
-                        style = MaterialTheme.typography.labelMedium.copy(
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            fontWeight = FontWeight.Medium,
+            section.titleRes?.let { titleRes ->
+                Text(
+                    text = stringResource(titleRes),
+                    style = MaterialTheme.typography.labelMedium.copy(
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontWeight = FontWeight.Medium,
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(
+                            start = AppSpacing.lg,
+                            top = AppSpacing.sm,
+                            end = AppSpacing.lg,
+                            bottom = AppSpacing.xxs,
                         ),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(
-                                start = AppSpacing.lg,
-                                top = AppSpacing.sm,
-                                end = AppSpacing.lg,
-                                bottom = AppSpacing.xxs,
+                )
+            }
+            section.rows.forEach { row ->
+                val isSwitch = row.kind == ConfigRowKind.Switch
+                val isSelect = row.kind == ConfigRowKind.Select
+                val enabled = rowEnabled(row.key)
+                ListItem(
+                    headlineContent = {
+                        Text(
+                            text = stringResource(row.titleRes),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = if (!(enabled)) {
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                } else if (row.danger) {
+                                    MaterialTheme.colorScheme.error
+                                } else {
+                                    MaterialTheme.colorScheme.onSurface
+                                },
+                                fontWeight = FontWeight.Medium,
                             ),
-                    )
-                }
-                section.rows.forEach { row ->
-                    val isSwitch = row.kind == ConfigRowKind.Switch
-                    val isSelect = row.kind == ConfigRowKind.Select
-                    val enabled = rowEnabled(row.key)
-                    ListItem(
-                        headlineContent = {
-                            Text(
-                                text = stringResource(row.titleRes),
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = if (!(enabled)) MaterialTheme.colorScheme.onSurfaceVariant else if (row.danger) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
-                                    fontWeight = FontWeight.Medium,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
-                        supportingContent = (summaryOverride(row.key)
-                            ?: row.summaryRes?.let { stringResource(it) })?.takeIf { it.isNotBlank() }?.let { sub -> {
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
+                    supportingContent = (
+                        summaryOverride(row.key)
+                            ?: row.summaryRes?.let { stringResource(it) }
+                        )?.takeIf { it.isNotBlank() }?.let { sub ->
+                        {
                             Text(
                                 text = sub,
                                 style = MaterialTheme.typography.bodySmall.copy(
@@ -217,51 +225,59 @@ private fun ConfigSectionCard(
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,
                             )
-                        } },
-                        leadingContent = {
-                            row.icon?.let { icon ->
-                                Icon(
-                                    imageVector = icon,
-                                    contentDescription = null,
-                                    tint = if (row.danger) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(AppIcons.md),
+                        }
+                    },
+                    leadingContent = {
+                        row.icon?.let { icon ->
+                            Icon(
+                                imageVector = icon,
+                                contentDescription = null,
+                                tint = if (row.danger) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(AppIcons.md),
+                            )
+                        }
+                    },
+                    trailingContent = {
+                        // 只有「跳转下一层」的 Action 行才画右箭头：
+                        // Switch 行本身有开关、Select 行本身有下拉箭头，再画一枚是多余的。
+                        // 行尾自定义控件（图标预览、当前选项名）仍按 key 正常提供。
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            if (isSwitch) {
+                                Switch(
+                                    checked = switchChecked(row.key),
+                                    onCheckedChange = { onSwitchChange(row.key, it) },
+                                    enabled = enabled,
                                 )
-                            }
-                        },
-                        trailingContent = {
-                            // 只有「跳转下一层」的 Action 行才画右箭头：
-                            // Switch 行本身有开关、Select 行本身有下拉箭头，再画一枚是多余的。
-                            // 行尾自定义控件（图标预览、当前选项名）仍按 key 正常提供。
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                if (isSwitch) {
-                                    Switch(
-                                        checked = switchChecked(row.key),
-                                        onCheckedChange = { onSwitchChange(row.key, it) },
-                                        enabled = enabled,
+                            } else {
+                                rowTrailing?.let { slot -> slot(row.key) }
+                                if (!isSelect) {
+                                    Spacer(modifier = Modifier.width(AppSpacing.sm))
+                                    Icon(
+                                        imageVector = Icons.Outlined.ChevronRight,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.size(AppIcons.sm),
                                     )
-                                } else {
-                                    rowTrailing?.let { slot -> slot(row.key) }
-                                    if (!isSelect) {
-                                        Spacer(modifier = Modifier.width(AppSpacing.sm))
-                                        Icon(
-                                            imageVector = Icons.Outlined.ChevronRight,
-                                            contentDescription = null,
-                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            modifier = Modifier.size(AppIcons.sm),
-                                        )
-                                    }
                                 }
                             }
+                        }
+                    },
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                    modifier = Modifier.combinedClickable(
+                        enabled = enabled,
+                        onClick = {
+                            (
+                                if (isSwitch) {
+                                    null
+                                } else {
+                                    { onRowClick(row.key) }
+                                }
+                                )?.invoke()
                         },
-                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.combinedClickable(
-                            enabled = enabled,
-                            onClick = { (if (isSwitch) null else { { onRowClick(row.key) } })?.invoke() },
-                            onLongClick = if (isSwitch) null else onRowLongClick?.let { longClick -> { longClick(row.key) } },
-                        ),
-                    )
-                }
-
+                        onLongClick = if (isSwitch) null else onRowLongClick?.let { longClick -> { longClick(row.key) } },
+                    ),
+                )
+            }
         }
     }
 }

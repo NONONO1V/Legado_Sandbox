@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.replace
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.height
@@ -197,56 +198,56 @@ fun ReplaceRuleScreen(
         topBar = {
             Column {
                 TopAppBar(
-                        colors = TopAppBarDefaults.topAppBarColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                        ),
-                        title = { Text(text = stringResource(R.string.replace_purify), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                        navigationIcon = {
-                                        IconButton(onClick = onBackClick) {
-                                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                                        }
-                                    },
-                        actions = {
-                                        Box {
-                                            IconButton(onClick = { groupMenuExpanded = true }) {
-                                                Icon(imageVector = Icons.Outlined.FilterList, contentDescription = stringResource(R.string.menu_action_group))
-                                            }
-                                            GroupMenu(
-                                                expanded = groupMenuExpanded,
-                                                groups = groups,
-                                                enabledKey = stringResource(R.string.enabled),
-                                                disabledKey = stringResource(R.string.disabled),
-                                                noGroupKey = stringResource(R.string.no_group),
-                                                onDismissRequest = { groupMenuExpanded = false },
-                                                onGroupManageClick = {
-                                                    groupMenuExpanded = false
-                                                    onGroupManageClick()
-                                                },
-                                                onFilterClick = { key ->
-                                                    groupMenuExpanded = false
-                                                    onQueryChange(key)
-                                                },
-                                            )
-                                        }
-                                        IconButton(onClick = onAddClick) {
-                                            Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.add_replace_rule))
-                                        }
-                                        Box {
-                                            IconButton(onClick = { menuExpanded = true }) {
-                                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
-                                            }
-                                            OverflowMenu(
-                                                expanded = menuExpanded,
-                                                onDismissRequest = { menuExpanded = false },
-                                                onImportLocalClick = onImportLocalClick,
-                                                onImportOnlineClick = onImportOnlineClick,
-                                                onImportQrClick = onImportQrClick,
-                                                onContentQueryClick = onContentQueryClick,
-                                                onHelpClick = onHelpClick,
-                                            )
-                                        }
-                                    },
-                    )
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    ),
+                    title = { Text(text = stringResource(R.string.replace_purify), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                    navigationIcon = {
+                        IconButton(onClick = onBackClick) {
+                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        }
+                    },
+                    actions = {
+                        Box {
+                            IconButton(onClick = { groupMenuExpanded = true }) {
+                                Icon(imageVector = Icons.Outlined.FilterList, contentDescription = stringResource(R.string.menu_action_group))
+                            }
+                            GroupMenu(
+                                expanded = groupMenuExpanded,
+                                groups = groups,
+                                enabledKey = stringResource(R.string.enabled),
+                                disabledKey = stringResource(R.string.disabled),
+                                noGroupKey = stringResource(R.string.no_group),
+                                onDismissRequest = { groupMenuExpanded = false },
+                                onGroupManageClick = {
+                                    groupMenuExpanded = false
+                                    onGroupManageClick()
+                                },
+                                onFilterClick = { key ->
+                                    groupMenuExpanded = false
+                                    onQueryChange(key)
+                                },
+                            )
+                        }
+                        IconButton(onClick = onAddClick) {
+                            Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.add_replace_rule))
+                        }
+                        Box {
+                            IconButton(onClick = { menuExpanded = true }) {
+                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                            }
+                            OverflowMenu(
+                                expanded = menuExpanded,
+                                onDismissRequest = { menuExpanded = false },
+                                onImportLocalClick = onImportLocalClick,
+                                onImportOnlineClick = onImportOnlineClick,
+                                onImportQrClick = onImportQrClick,
+                                onContentQueryClick = onContentQueryClick,
+                                onHelpClick = onHelpClick,
+                            )
+                        }
+                    },
+                )
                 AppSearchBar(
                     query = query,
                     onQueryChange = onQueryChange,
@@ -446,15 +447,14 @@ private fun ReplaceRuleItem(
     onDelete: () -> Unit,
     dragModifier: Modifier,
 ) {
-
     var itemMenuExpanded by remember { mutableStateOf(false) }
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.xs)
-        .clip(MaterialTheme.shapes.small)
-        .background(MaterialTheme.colorScheme.surfaceContainerLow)
-        .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.xs),
+            .clip(MaterialTheme.shapes.small)
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (canDrag) {

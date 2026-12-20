@@ -36,18 +36,17 @@ class DownloadManageViewModelTest {
     private val viewModelStore = ViewModelStore()
 
     /** 经 ViewModelStore 创建，便于结束时 clear() 触发 onCleared 停轮询 */
-    private fun newViewModel(): DownloadManageViewModel =
-        ViewModelProvider(
-            viewModelStore,
-            viewModelFactory {
-                initializer {
-                    DownloadManageViewModel(taskSource, commander) { "/downloads" }
-                }
+    private fun newViewModel(): DownloadManageViewModel = ViewModelProvider(
+        viewModelStore,
+        viewModelFactory {
+            initializer {
+                DownloadManageViewModel(taskSource, commander) { "/downloads" }
             }
-        )[DownloadManageViewModel::class.java]
+        },
+    )[DownloadManageViewModel::class.java]
 
     private suspend fun TestScope.withViewModel(
-        block: suspend (DownloadManageViewModel) -> Unit
+        block: suspend (DownloadManageViewModel) -> Unit,
     ) {
         val viewModel = newViewModel()
         try {
@@ -60,14 +59,14 @@ class DownloadManageViewModelTest {
     private fun task(
         id: Long,
         status: DownloadStatus,
-        fileName: String = "file$id.epub"
+        fileName: String = "file$id.epub",
     ) = DownloadTask(
         id = id,
         url = "https://example.com/$id",
         fileName = fileName,
         notificationId = id.toInt(),
         startTime = 0L,
-        status = status
+        status = status,
     )
 
     @Test
@@ -103,7 +102,7 @@ class DownloadManageViewModelTest {
             task(1L, DownloadStatus.RUNNING),
             task(2L, DownloadStatus.PAUSED),
             task(3L, DownloadStatus.SUCCESSFUL),
-            task(4L, DownloadStatus.FAILED)
+            task(4L, DownloadStatus.FAILED),
         )
         withViewModel { viewModel ->
             runCurrent()
@@ -149,7 +148,7 @@ class DownloadManageViewModelTest {
             task(1L, DownloadStatus.RUNNING),
             task(2L, DownloadStatus.SUCCESSFUL),
             task(3L, DownloadStatus.FAILED),
-            task(4L, DownloadStatus.PAUSED)
+            task(4L, DownloadStatus.PAUSED),
         )
         withViewModel { viewModel ->
             runCurrent()

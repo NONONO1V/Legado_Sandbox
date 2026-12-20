@@ -41,7 +41,7 @@ class CrashHandler(val context: Context) : Thread.UncaughtExceptionHandler {
     private var mDefaultHandler = Thread.getDefaultUncaughtExceptionHandler()
 
     init {
-        //设置该CrashHandler为系统默认的
+        // 设置该CrashHandler为系统默认的
         Thread.setDefaultUncaughtExceptionHandler(this)
     }
 
@@ -59,16 +59,15 @@ class CrashHandler(val context: Context) : Thread.UncaughtExceptionHandler {
         }
     }
 
-    private fun shouldAbsorb(e: Throwable): Boolean {
-        return when {
-            e::class.simpleName == "CannotDeliverBroadcastException" -> true
-            e is SecurityException && e.message?.contains(
+    private fun shouldAbsorb(e: Throwable): Boolean = when {
+        e::class.simpleName == "CannotDeliverBroadcastException" -> true
+        e is SecurityException &&
+            e.message?.contains(
                 "nor current process has android.permission.OBSERVE_GRANT_REVOKE_PERMISSIONS",
-                true
+                true,
             ) == true -> true
 
-            else -> false
-        }
+        else -> false
     }
 
     /**
@@ -77,9 +76,9 @@ class CrashHandler(val context: Context) : Thread.UncaughtExceptionHandler {
     private fun handleException(ex: Throwable?) {
         if (ex == null) return
         LocalConfig.appCrash = true
-        //保存日志文件
+        // 保存日志文件
         saveCrashInfo2File(ex)
-        //复制到剪贴板
+        // 复制到剪贴板
         if (AppConfig.copyCrashLog) {
             copyCrashLogToClipboard(ex)
         }
@@ -106,7 +105,7 @@ class CrashHandler(val context: Context) : Thread.UncaughtExceptionHandler {
         private val paramsMap by lazy {
             val map = LinkedHashMap<String, String>()
             kotlin.runCatching {
-                //获取系统信息
+                // 获取系统信息
                 map["MANUFACTURER"] = Build.MANUFACTURER
                 map["BRAND"] = Build.BRAND
                 map["MODEL"] = Build.MODEL
@@ -119,7 +118,7 @@ class CrashHandler(val context: Context) : Thread.UncaughtExceptionHandler {
                 }
                 map["packageName"] = appCtx.packageName
                 map["heapSize"] = Runtime.getRuntime().maxMemory().toString()
-                //获取app版本信息
+                // 获取app版本信息
                 AppConst.appInfo.let {
                     map["versionName"] = it.versionName
                     map["versionCode"] = it.versionCode.toString()
@@ -204,7 +203,5 @@ class CrashHandler(val context: Context) : Thread.UncaughtExceptionHandler {
             val heapDumpName = heapFile.absolutePath
             Debug.dumpHprofData(heapDumpName)
         }
-
     }
-
 }

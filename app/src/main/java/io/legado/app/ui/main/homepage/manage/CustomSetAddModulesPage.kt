@@ -179,14 +179,14 @@ fun CustomSetAddModulesPage(
                             }
                             // 分配开关：开启表示加入当前集，关闭表示移出当前集
                             Switch(checked = effectiveChecked, onCheckedChange = { checked ->
-                                    pendingToggle = checked
-                                    // 添加时传源模块ID（创建副本），移除时传目标集中副本的ID（删除副本）
-                                    val moduleId = if (checked) module.id else copyInTargetSet?.id ?: module.id
-                                    onAssignModule(
-                                        moduleId,
-                                        if (checked) targetSetId else null,
-                                    )
-                                }, enabled = isEnabled)
+                                pendingToggle = checked
+                                // 添加时传源模块ID（创建副本），移除时传目标集中副本的ID（删除副本）
+                                val moduleId = if (checked) module.id else copyInTargetSet?.id ?: module.id
+                                onAssignModule(
+                                    moduleId,
+                                    if (checked) targetSetId else null,
+                                )
+                            }, enabled = isEnabled)
                         }
                     }
                 }

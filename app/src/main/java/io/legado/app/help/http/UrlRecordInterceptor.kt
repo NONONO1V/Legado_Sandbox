@@ -78,7 +78,9 @@ object UrlRecordInterceptor : Interceptor {
                         null
                     }
                 }
-            } else null
+            } else {
+                null
+            }
 
             // 原有逻辑：写入数据库
             val record = UrlRecord(
@@ -91,7 +93,7 @@ object UrlRecordInterceptor : Interceptor {
                 responseCode = responseCode,
                 duration = duration,
                 requestBody = requestBody,
-                errorMsg = errorMsg
+                errorMsg = errorMsg,
             )
 
             scope.launch {
@@ -112,7 +114,7 @@ object UrlRecordInterceptor : Interceptor {
 
                     // 简单的URL脱敏（移除敏感参数）
                     val sanitizedUrl = sanitizeUrl(url)
-                    
+
                     // 提取请求头信息
                     val requestHeaders = request.headers.toMap()
                     val userAgent = request.header("User-Agent")
@@ -142,9 +144,9 @@ object UrlRecordInterceptor : Interceptor {
                             throwable = if (errorMsg != null) IOException(errorMsg) else null,
                             tags = mapOf(
                                 "domain" to domain,
-                                "responseCode" to responseCode.toString()
-                            )
-                        )
+                                "responseCode" to responseCode.toString(),
+                            ),
+                        ),
                     )
                 } catch (e: Exception) {
                     e.printStackTrace()
@@ -170,7 +172,7 @@ object UrlRecordInterceptor : Interceptor {
                             "token", "access_token", "auth_token",
                             "api_key", "apikey", "key",
                             "password", "passwd", "pwd",
-                            "secret", "authorization"
+                            "secret", "authorization",
                         ) -> "$key=***"
                         else -> param
                     }
@@ -184,7 +186,7 @@ object UrlRecordInterceptor : Interceptor {
                 uri.port,
                 uri.path,
                 sanitizedQuery,
-                uri.fragment
+                uri.fragment,
             ).toString()
         } catch (e: Exception) {
             url

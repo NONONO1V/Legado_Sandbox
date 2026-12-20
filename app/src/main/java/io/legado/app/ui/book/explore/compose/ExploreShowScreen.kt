@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.book.explore.compose
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -141,47 +142,51 @@ private fun ExploreShowTopBar(
     )
 
     TopAppBar(
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainer,
-            ),
-            title = { Text(text = controller.pageTitle, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-            modifier = modifier,
-            navigationIcon = {
-                IconButton(onClick = actions.onBackClick) {
-                    Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                }
-            },
-            actions = {
-                if (controller.layoutMode != EXPLORE_LAYOUT_LIST) {
-                    IconButton(onClick = {
-                            actions.onColumnPick(controller.effectiveColumnCount()) {
-                                controller.selectColumnCount(it)
-                            }
-                        }) {
-                        Icon(imageVector = Icons.Outlined.GridView, contentDescription = stringResource(R.string.select_column_count))
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        ),
+        title = { Text(text = controller.pageTitle, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+        modifier = modifier,
+        navigationIcon = {
+            IconButton(onClick = actions.onBackClick) {
+                Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+            }
+        },
+        actions = {
+            if (controller.layoutMode != EXPLORE_LAYOUT_LIST) {
+                IconButton(onClick = {
+                    actions.onColumnPick(controller.effectiveColumnCount()) {
+                        controller.selectColumnCount(it)
                     }
+                }) {
+                    Icon(imageVector = Icons.Outlined.GridView, contentDescription = stringResource(R.string.select_column_count))
                 }
-                TextButton(onClick = {
-                        actions.onPagePick(controller.currentPage) { controller.skipPageTo(it) }
-                    }, modifier = Modifier.height(36.dp)) { Text(text = stringResource(R.string.menu_page, controller.currentPage)) }
-                Box {
-                    IconButton(onClick = { showOverflowMenu = true }) {
-                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
-                    }
-                    DropdownMenu(expanded = showOverflowMenu, onDismissRequest = { showOverflowMenu = false }) {
-                        DropdownMenuItem(onClick = actions.onAddAllToShelfClick, text = { Text(text = stringResource(R.string.add_all_to_shelf)) })
-                        DropdownMenuItem(onClick = controller::switchLayout, text = { Text(text = stringResource(
+            }
+            TextButton(onClick = {
+                actions.onPagePick(controller.currentPage) { controller.skipPageTo(it) }
+            }, modifier = Modifier.height(36.dp)) { Text(text = stringResource(R.string.menu_page, controller.currentPage)) }
+            Box {
+                IconButton(onClick = { showOverflowMenu = true }) {
+                    Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                }
+                DropdownMenu(expanded = showOverflowMenu, onDismissRequest = { showOverflowMenu = false }) {
+                    DropdownMenuItem(onClick = actions.onAddAllToShelfClick, text = { Text(text = stringResource(R.string.add_all_to_shelf)) })
+                    DropdownMenuItem(onClick = controller::switchLayout, text = {
+                        Text(
+                            text = stringResource(
                                 R.string.switch_layout_current,
                                 layoutModeName,
-                            )) })
-                        DropdownMenuItem(onClick = actions.onShowBlockRuleClick, text = { Text(text = stringResource(R.string.explore_block_rule)) })
-                        // 复选菜单项的指示器画在行尾（照旧版 PopupMenu 口径），交互由整行点击承担
-                        DropdownMenuItem(text = { Text(stringResource(R.string.show_category_tab)) }, leadingIcon = { Checkbox(checked = controller.showCategoryTab, onCheckedChange = null) }, onClick = {  controller.toggleShowCategoryTab() })
-                        if (controller.showCategoryTab) {
-                            DropdownMenuItem(text = { Text(stringResource(R.string.explore_preload)) }, leadingIcon = { Checkbox(checked = controller.preloadMode == 1, onCheckedChange = null) }, onClick = {  controller.togglePreload() })
-                        }
+                            ),
+                        )
+                    })
+                    DropdownMenuItem(onClick = actions.onShowBlockRuleClick, text = { Text(text = stringResource(R.string.explore_block_rule)) })
+                    // 复选菜单项的指示器画在行尾（照旧版 PopupMenu 口径），交互由整行点击承担
+                    DropdownMenuItem(text = { Text(stringResource(R.string.show_category_tab)) }, leadingIcon = { Checkbox(checked = controller.showCategoryTab, onCheckedChange = null) }, onClick = { controller.toggleShowCategoryTab() })
+                    if (controller.showCategoryTab) {
+                        DropdownMenuItem(text = { Text(stringResource(R.string.explore_preload)) }, leadingIcon = { Checkbox(checked = controller.preloadMode == 1, onCheckedChange = null) }, onClick = { controller.togglePreload() })
                     }
                 }
-            },
-        )
+            }
+        },
+    )
 }

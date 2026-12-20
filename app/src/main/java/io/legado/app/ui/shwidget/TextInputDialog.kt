@@ -53,42 +53,41 @@ fun TextInputDialog(
     var value by remember { mutableStateOf(initialValue) }
 
     AlertDialog(
-    onDismissRequest = onDismissRequest,
-    title = {
-        Text(text = title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                if (multiline) {
-                    OutlinedTextField(
-                        value = value,
-                        onValueChange = { value = it },
-                        placeholder = { if (placeholder != null) Text(text = placeholder) },
-                        minLines = minLines,
-                        maxLines = minLines + 5,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                } else {
-                    M3Input(
-                        value = value,
-                        onValueChange = { value = it },
-                        placeholder = placeholder,
-                        isPassword = isPassword,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
-    },
-    dismissButton = {
-        TextButton(onClick = onDismissRequest) {
+        onDismissRequest = onDismissRequest,
+        title = {
+            Text(text = title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            if (multiline) {
+                OutlinedTextField(
+                    value = value,
+                    onValueChange = { value = it },
+                    placeholder = { if (placeholder != null) Text(text = placeholder) },
+                    minLines = minLines,
+                    maxLines = minLines + 5,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            } else {
+                M3Input(
+                    value = value,
+                    onValueChange = { value = it },
+                    placeholder = placeholder,
+                    isPassword = isPassword,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismissRequest) {
                 Text(text = stringResource(R.string.cancel))
             }
-    },
-    confirmButton = {
-        Button(
+        },
+        confirmButton = {
+            Button(
                 onClick = { onConfirm(value) },
             ) {
                 Text(text = stringResource(R.string.confirm))
             }
-    },
-)
+        },
+    )
 }

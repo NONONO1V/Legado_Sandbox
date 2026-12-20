@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.config.widget
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -65,33 +66,33 @@ fun ConfigManageScaffold(
         modifier = modifier,
         topBar = {
             TopAppBar(
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    ),
-                    title = {
-                        Text(
-                            text = if (isMultiSelectMode) {
-                                stringResource(R.string.selected, selectedCount)
-                            } else {
-                                title
-                            },
-                            style = MaterialTheme.typography.titleLarge,
-                            maxLines = 1,
-                        )
-                    },
-                    navigationIcon = {
-                        IconButton(onClick = {
-                                if (isMultiSelectMode) {
-                                    onExitMultiSelect()
-                                } else {
-                                    onBackClick()
-                                }
-                            }) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                ),
+                title = {
+                    Text(
+                        text = if (isMultiSelectMode) {
+                            stringResource(R.string.selected, selectedCount)
+                        } else {
+                            title
+                        },
+                        style = MaterialTheme.typography.titleLarge,
+                        maxLines = 1,
+                    )
+                },
+                navigationIcon = {
+                    IconButton(onClick = {
+                        if (isMultiSelectMode) {
+                            onExitMultiSelect()
+                        } else {
+                            onBackClick()
                         }
-                    },
-                    actions = if (isMultiSelectMode) multiSelectActions else actions,
-                )
+                    }) {
+                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                    }
+                },
+                actions = if (isMultiSelectMode) multiSelectActions else actions,
+            )
         },
         bottomBar = {
             if (!isMultiSelectMode) {

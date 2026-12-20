@@ -54,7 +54,7 @@ object RhinoWrapFactory : WrapFactory() {
         cx: Context,
         scope: VarScope?,
         javaObject: Any,
-        staticType: TypeInfo?
+        staticType: TypeInfo?,
     ): Scriptable? {
         if (!RhinoClassShutter.visibleToScripts(javaObject)) {
             return null
@@ -90,7 +90,7 @@ object RhinoWrapFactory : WrapFactory() {
     override fun wrapJavaClass(
         cx: Context,
         scope: VarScope,
-        javaClass: Class<*>
+        javaClass: Class<*>,
     ): Scriptable {
         if (!RhinoClassShutter.visibleToScripts(javaClass)) {
             @Suppress("DEPRECATION")
@@ -104,10 +104,8 @@ object RhinoWrapFactory : WrapFactory() {
     private fun wrapOrNull(
         scope: VarScope?,
         javaObject: Any,
-        staticType: Class<*>?
-    ): Scriptable? {
-        return factories[javaObject.javaClass]?.wrap(scope, javaObject, staticType)
-    }
+        staticType: Class<*>?,
+    ): Scriptable? = factories[javaObject.javaClass]?.wrap(scope, javaObject, staticType)
 
     private fun runtimeType(scope: VarScope?, javaObject: Any): TypeInfo {
         val typeFactory = scope?.let {
@@ -123,5 +121,4 @@ object RhinoWrapFactory : WrapFactory() {
     }
 
     private const val JSoupElementsClassName = "org.jsoup.select.Elements"
-
 }

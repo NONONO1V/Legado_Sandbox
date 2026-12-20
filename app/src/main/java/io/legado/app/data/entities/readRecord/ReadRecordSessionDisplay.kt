@@ -9,5 +9,5 @@ package io.legado.app.data.entities.readRecord
  */
 data class ReadRecordSessionDisplay(
     val session: ReadRecordSession,
-    val readTime: Long
+    val readTime: Long,
 )

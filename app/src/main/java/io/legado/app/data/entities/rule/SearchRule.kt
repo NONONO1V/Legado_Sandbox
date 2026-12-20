@@ -1,4 +1,4 @@
- package io.legado.app.data.entities.rule
+package io.legado.app.data.entities.rule
 
 import android.os.Parcelable
 import com.google.gson.JsonDeserializer
@@ -22,8 +22,9 @@ data class SearchRule(
     override var updateTime: String? = null,
     override var bookUrl: String? = null,
     override var coverUrl: String? = null,
-    override var wordCount: String? = null
-) : BookListRule, Parcelable {
+    override var wordCount: String? = null,
+) : BookListRule,
+    Parcelable {
 
     companion object {
 
@@ -42,7 +43,5 @@ data class SearchRule(
                 else -> null
             }
         }
-
     }
-
 }

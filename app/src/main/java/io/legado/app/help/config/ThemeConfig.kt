@@ -187,11 +187,10 @@ object ThemeConfig {
      * **不乘屏幕密度**：旧偏好存的也是同一量级的像素半径，乘密度会把 50 档放大成
      * 150px 半径，既过模糊又拖慢 CPU 模糊。未设置 / 0 表示不虚化。
      */
-    private fun backgroundImageBlurRadius(isNight: Boolean): Int =
-        ApplicationThemeManager.appM3Roles(isNight)
-            .backgroundImageBlur
-            ?.coerceIn(0, M3ThemeRoles.BLUR_MAX)
-            ?: 0
+    private fun backgroundImageBlurRadius(isNight: Boolean): Int = ApplicationThemeManager.appM3Roles(isNight)
+        .backgroundImageBlur
+        ?.coerceIn(0, M3ThemeRoles.BLUR_MAX)
+        ?: 0
 
     /**
      * 当前日/夜主题的壁纸不透明度，真源是 [M3ThemeRoles.backgroundImageOpacity]。
@@ -200,11 +199,10 @@ object ThemeConfig {
      * [ApplicationThemeManager.appM3Roles] 直接取值，没有应用级偏好需要搬运，
      * 配置入口只有「编辑配色 → 壁纸·透明度」。值域 0..1，未设置按不透明处理。
      */
-    private fun backgroundImageOpacity(isNight: Boolean): Float =
-        ApplicationThemeManager.appM3Roles(isNight)
-            .backgroundImageOpacity
-            ?.coerceIn(0f, 1f)
-            ?: 1f
+    private fun backgroundImageOpacity(isNight: Boolean): Float = ApplicationThemeManager.appM3Roles(isNight)
+        .backgroundImageOpacity
+        ?.coerceIn(0f, 1f)
+        ?: 1f
 
     /**
      * 把壁纸按不透明度叠到主题**页面底色**上，得到一个仍然完全不透明的成品 Drawable。

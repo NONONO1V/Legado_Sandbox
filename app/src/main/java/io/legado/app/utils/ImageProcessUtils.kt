@@ -29,7 +29,7 @@ object ImageProcessUtils {
         dirName: String,
         prefix: String,
         targetWidth: Int = 1600,
-        outputPath: String? = null
+        outputPath: String? = null,
     ): String? {
         val safeAspectWidth = aspectWidth.coerceAtLeast(1)
         val safeAspectHeight = aspectHeight.coerceAtLeast(1)

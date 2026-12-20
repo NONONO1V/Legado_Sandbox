@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
@@ -109,60 +108,59 @@ internal fun MySettingsScreen(
         )
 
         MySettingsDialog.WebServiceActions -> AlertDialog(
-    onDismissRequest = { onAction(MySettingsAction.DismissDialog) },
-    title = {
-        Text(text = stringResource(R.string.web_service), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                    // 这是操作列表（复制地址 / 浏览器打开），不是单选：两项都没有"当前选中"状态，
-                    // 用选择对话框的 radio 行会让人以为能勾选。按弹窗内容规范走
-                    // 列表项 + 分隔线（同崩溃日志等弹窗）；主题模式选择器才是真正的
-                    // 「选一个值」，保留卡片式 ThemeModeChoiceDialog，两者不强行同形态。
-                    Column {
-                        ListItem(
-                            headlineContent = {
-                                Text(
-                                    text = stringResource(R.string.copy_url),
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        fontWeight = FontWeight.Medium,
-                                    ),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            },
-                            leadingContent = {
-                                Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = null, tint = iconTintForeground())
-                            },
-                            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            modifier = Modifier.clickable(onClick = { onAction(MySettingsAction.CopyWebServiceAddress) }),
-                        )
-                        HorizontalDivider()
-                        ListItem(
-                            headlineContent = {
-                                Text(
-                                    text = stringResource(R.string.open_in_browser),
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        fontWeight = FontWeight.Medium,
-                                    ),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            },
-                            leadingContent = {
-                                Icon(imageVector = Icons.Outlined.Public, contentDescription = null, tint = iconTintForeground())
-                            },
-                            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            modifier = Modifier.clickable(onClick = { onAction(MySettingsAction.OpenWebServiceAddressInBrowser) }),
-                        )
-                    }
-    },
-    confirmButton = {
-        TextButton(onClick = { onAction(MySettingsAction.DismissDialog) }) { Text(text = stringResource(R.string.cancel)) }
-    },
-)
+            onDismissRequest = { onAction(MySettingsAction.DismissDialog) },
+            title = {
+                Text(text = stringResource(R.string.web_service), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+            },
+            text = {
+                // 这是操作列表（复制地址 / 浏览器打开），不是单选：两项都没有"当前选中"状态，
+                // 用选择对话框的 radio 行会让人以为能勾选。按弹窗内容规范走
+                // 列表项 + 分隔线（同崩溃日志等弹窗）；主题模式选择器才是真正的
+                // 「选一个值」，保留卡片式 ThemeModeChoiceDialog，两者不强行同形态。
+                Column {
+                    ListItem(
+                        headlineContent = {
+                            Text(
+                                text = stringResource(R.string.copy_url),
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    fontWeight = FontWeight.Medium,
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
+                        leadingContent = {
+                            Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = null, tint = iconTintForeground())
+                        },
+                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                        modifier = Modifier.clickable(onClick = { onAction(MySettingsAction.CopyWebServiceAddress) }),
+                    )
+                    HorizontalDivider()
+                    ListItem(
+                        headlineContent = {
+                            Text(
+                                text = stringResource(R.string.open_in_browser),
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    fontWeight = FontWeight.Medium,
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
+                        leadingContent = {
+                            Icon(imageVector = Icons.Outlined.Public, contentDescription = null, tint = iconTintForeground())
+                        },
+                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                        modifier = Modifier.clickable(onClick = { onAction(MySettingsAction.OpenWebServiceAddressInBrowser) }),
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { onAction(MySettingsAction.DismissDialog) }) { Text(text = stringResource(R.string.cancel)) }
+            },
+        )
 
         // 「退出」在列表最末、整行都是热区，滑动到底部误触的代价是整个应用退出，必须二次确认
         MySettingsDialog.ConfirmExit -> ConfirmDialog(

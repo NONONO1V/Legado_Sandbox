@@ -5,13 +5,9 @@ import java.io.File
 
 object IntentType {
 
-    fun from(uri: Uri): String {
-        return from(uri.toString())
-    }
+    fun from(uri: Uri): String = from(uri.toString())
 
-    fun from(file: File): String {
-        return from(file.absolutePath)
-    }
+    fun from(file: File): String = from(file.absolutePath)
 
     fun from(path: String?): String {
         val suffix = path
@@ -27,5 +23,4 @@ object IntentType {
             else -> "*/*"
         }
     }
-
 }

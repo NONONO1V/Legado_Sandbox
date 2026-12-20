@@ -6,7 +6,6 @@ import io.legado.app.lib.mobi.entities.NCX
 import io.legado.app.lib.mobi.entities.TOC
 import java.nio.CharBuffer
 
-
 /**
  * Kindle Format 6 Book
  */
@@ -14,7 +13,7 @@ class KF6Book(
     pdbFile: PDBFile,
     headers: MobiEntryHeaders,
     kf8BoundaryOffset: Int,
-    resourceStart: Int
+    resourceStart: Int,
 ) : MobiBook(pdbFile, headers, kf8BoundaryOffset, resourceStart) {
 
     lateinit var sections: List<KF6Section>
@@ -136,5 +135,4 @@ class KF6Book(
     companion object {
         val mbpPagebreakRegex = "(?i)<\\s*(?:mbp:)?pagebreak[^>]*>".toRegex()
     }
-
 }

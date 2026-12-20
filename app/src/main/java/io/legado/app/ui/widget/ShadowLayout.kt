@@ -18,7 +18,7 @@ import io.legado.app.utils.getCompatColor
 @Suppress("unused")
 class ShadowLayout @JvmOverloads constructor(
     context: Context,
-    attrs: AttributeSet? = null
+    attrs: AttributeSet? = null,
 ) : RelativeLayout(context, attrs) {
     private val mPaint =
         Paint(Paint.ANTI_ALIAS_FLAG)
@@ -54,7 +54,6 @@ class ShadowLayout @JvmOverloads constructor(
      */
     private var mShadowShape = SHAPE_RECTANGLE
 
-
     init {
         setLayerType(LAYER_TYPE_SOFTWARE, null) // 关闭硬件加速
         setWillNotDraw(false) // 调用此方法后，才会执行 onDraw(Canvas) 方法
@@ -62,7 +61,7 @@ class ShadowLayout @JvmOverloads constructor(
             context.obtainStyledAttributes(attrs, R.styleable.ShadowLayout)
         mShadowColor = typedArray.getColor(
             R.styleable.ShadowLayout_shadowColor,
-            context.getCompatColor(android.R.color.black)
+            context.getCompatColor(android.R.color.black),
         )
         mShadowRadius =
             typedArray.getDimension(R.styleable.ShadowLayout_shadowRadius, dip2px(0f))
@@ -72,7 +71,7 @@ class ShadowLayout @JvmOverloads constructor(
             typedArray.getInt(R.styleable.ShadowLayout_shadowSide, ALL)
         mShadowShape = typedArray.getInt(
             R.styleable.ShadowLayout_shadowShape,
-            SHAPE_RECTANGLE
+            SHAPE_RECTANGLE,
         )
         typedArray.recycle()
 
@@ -135,7 +134,7 @@ class ShadowLayout @JvmOverloads constructor(
                 mRectF.centerX(),
                 mRectF.centerY(),
                 mRectF.width().coerceAtMost(mRectF.height()) / 2,
-                mPaint
+                mPaint,
             )
         }
     }
@@ -180,5 +179,4 @@ class ShadowLayout @JvmOverloads constructor(
         const val SHAPE_RECTANGLE = 0x0001
         const val SHAPE_OVAL = 0x0010
     }
-
 }

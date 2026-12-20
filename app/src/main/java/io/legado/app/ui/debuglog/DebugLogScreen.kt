@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.debuglog
 import androidx.compose.material3.ExperimentalMaterial3Api
 
@@ -80,7 +81,6 @@ import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.TopAppBarDefaults
 
 /**
@@ -146,73 +146,73 @@ fun DebugLogScreen(
         // 顶部工具栏
         Column {
             TopAppBar(
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    ),
-                    title = { Text(text = stringResource(R.string.debug_log), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                    navigationIcon = {
-                        IconButton(onClick = onDismiss) {
-                            Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                ),
+                title = { Text(text = stringResource(R.string.debug_log), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                navigationIcon = {
+                    IconButton(onClick = onDismiss) {
+                        Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                    }
+                },
+                actions = {
+                    // 刷新按钮：手动刷新日志列表
+                    IconButton(onClick = {
+                        viewModel.refreshLogs()
+                        viewModel.refreshFlowLogs()
+                        viewModel.refreshRssExecutionRecords()
+                    }) {
+                        Icon(imageVector = Icons.Outlined.Refresh, contentDescription = stringResource(R.string.refresh))
+                    }
+                    // 搜索按钮：切换搜索框显示
+                    IconButton(onClick = { showSearch = !showSearch }) {
+                        Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
+                    }
+                    // 暂停/继续按钮：控制日志采集
+                    IconButton(onClick = { viewModel.togglePause() }) {
+                        Icon(imageVector = if (isPaused) Icons.Outlined.PlayArrow else Icons.Outlined.Pause, contentDescription = if (isPaused) stringResource(R.string.resume) else stringResource(R.string.pause))
+                    }
+
+                    // 清空按钮：清除所有日志
+                    IconButton(onClick = { viewModel.clearLogs() }) {
+                        Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.clear), tint = MaterialTheme.colorScheme.error)
+                    }
+
+                    // 溢出菜单：包含导出操作
+                    var showOverflowMenu by remember { mutableStateOf(false) }
+                    Box {
+                        IconButton(onClick = { showOverflowMenu = true }) {
+                            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
                         }
-                    },
-                    actions = {
-                                // 刷新按钮：手动刷新日志列表
-                                IconButton(onClick = {
-                                    viewModel.refreshLogs()
-                                    viewModel.refreshFlowLogs()
-                                    viewModel.refreshRssExecutionRecords()
-                                }) {
-                                    Icon(imageVector = Icons.Outlined.Refresh, contentDescription = stringResource(R.string.refresh))
-                                }
-                                // 搜索按钮：切换搜索框显示
-                                IconButton(onClick = { showSearch = !showSearch }) {
-                                    Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
-                                }
-                                // 暂停/继续按钮：控制日志采集
-                                IconButton(onClick = { viewModel.togglePause() }) {
-                                    Icon(imageVector = if (isPaused) Icons.Outlined.PlayArrow else Icons.Outlined.Pause, contentDescription = if (isPaused) stringResource(R.string.resume) else stringResource(R.string.pause))
-                                }
-
-                                // 清空按钮：清除所有日志
-                                IconButton(onClick = { viewModel.clearLogs() }) {
-                                    Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.clear), tint = MaterialTheme.colorScheme.error)
-                                }
-
-                                // 溢出菜单：包含导出操作
-                                var showOverflowMenu by remember { mutableStateOf(false) }
-                                Box {
-                                    IconButton(onClick = { showOverflowMenu = true }) {
-                                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
-                                    }
-                                    DropdownMenu(expanded = showOverflowMenu, onDismissRequest = { showOverflowMenu = false }) {
-                                        DropdownMenuItem(text = { Text(stringResource(R.string.export_log)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.Save, contentDescription = null, tint = iconTintForeground()) }, onClick = {
-                                                val exportedText = viewModel.exportFilteredLogs()
-                                                context.share(exportedText, "导出调试日志")
-                                            })
-                                        DropdownMenuItem(text = { Text(stringResource(R.string.debug_tools)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.BugReport, contentDescription = null, tint = iconTintForeground()) }, onClick = {
-                                                context.startActivity(Intent(context, DebugToolsActivity::class.java))
-                                            })
-                                        DropdownMenuItem(text = { Text(stringResource(R.string.precise_manage)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.Settings, contentDescription = null, tint = iconTintForeground()) }, onClick = {
-                                                context.startActivity(
-                                                    Intent(context, PreciseManageActivity::class.java),
-                                                )
-                                            })
-                                        DropdownMenuItem(text = { Text(stringResource(R.string.other_settings)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.Tune, contentDescription = null, tint = iconTintForeground()) }, onClick = {
-                                                context.startActivity(
-                                                    Intent(context, OtherConfigActivity::class.java),
-                                                )
-                                            })
-                                        DropdownMenuItem(text = { Text("调试专属日志") }, leadingIcon = { Icon(imageVector = Icons.Outlined.Visibility, contentDescription = null, tint = iconTintForeground()) }, onClick = { showCategoryVisibilityDialog = true })
-                                        HorizontalDivider()
-                                        DropdownMenuItem(text = { Text("关闭调试球") }, leadingIcon = { Icon(imageVector = Icons.Outlined.Cancel, contentDescription = null, tint = iconTintForeground()) }, onClick = {
-                                                context.putPrefBoolean(PreferKey.debugLogFloatingBall, false)
-                                                DebugFloatingBallManager.updateFloatingBallState(false)
-                                                onDismiss()
-                                            })
-                                    }
-                                }
-                            },
-                )
+                        DropdownMenu(expanded = showOverflowMenu, onDismissRequest = { showOverflowMenu = false }) {
+                            DropdownMenuItem(text = { Text(stringResource(R.string.export_log)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.Save, contentDescription = null, tint = iconTintForeground()) }, onClick = {
+                                val exportedText = viewModel.exportFilteredLogs()
+                                context.share(exportedText, "导出调试日志")
+                            })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.debug_tools)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.BugReport, contentDescription = null, tint = iconTintForeground()) }, onClick = {
+                                context.startActivity(Intent(context, DebugToolsActivity::class.java))
+                            })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.precise_manage)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.Settings, contentDescription = null, tint = iconTintForeground()) }, onClick = {
+                                context.startActivity(
+                                    Intent(context, PreciseManageActivity::class.java),
+                                )
+                            })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.other_settings)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.Tune, contentDescription = null, tint = iconTintForeground()) }, onClick = {
+                                context.startActivity(
+                                    Intent(context, OtherConfigActivity::class.java),
+                                )
+                            })
+                            DropdownMenuItem(text = { Text("调试专属日志") }, leadingIcon = { Icon(imageVector = Icons.Outlined.Visibility, contentDescription = null, tint = iconTintForeground()) }, onClick = { showCategoryVisibilityDialog = true })
+                            HorizontalDivider()
+                            DropdownMenuItem(text = { Text("关闭调试球") }, leadingIcon = { Icon(imageVector = Icons.Outlined.Cancel, contentDescription = null, tint = iconTintForeground()) }, onClick = {
+                                context.putPrefBoolean(PreferKey.debugLogFloatingBall, false)
+                                DebugFloatingBallManager.updateFloatingBallState(false)
+                                onDismiss()
+                            })
+                        }
+                    }
+                },
+            )
 
             // 搜索框（可展开/收起）
             AnimatedVisibility(
@@ -220,15 +220,21 @@ fun DebugLogScreen(
                 enter = fadeIn(),
                 exit = fadeOut(),
             ) {
-                OutlinedTextField(value = searchQuery ?: "", onValueChange = { viewModel.setSearchQuery(it.ifBlank { null }) }, modifier = Modifier
+                OutlinedTextField(
+                    value = searchQuery ?: "", onValueChange = { viewModel.setSearchQuery(it.ifBlank { null }) },
+                    modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 8.dp), singleLine = true, keyboardOptions = KeyboardOptions(
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(
                         imeAction = ImeAction.Search,
-                    ), keyboardActions = KeyboardActions(
+                    ),
+                    keyboardActions = KeyboardActions(
                         onSearch = {
                             viewModel.setSearchQuery(searchQuery)
                         },
-                    ), leadingIcon = {
+                    ),
+                    leadingIcon = {
                         Icon(imageVector = Icons.Outlined.Search, contentDescription = null)
                     }, trailingIcon = {
                         if (!searchQuery.isNullOrBlank()) {
@@ -236,7 +242,8 @@ fun DebugLogScreen(
                                 Icon(imageVector = Icons.Outlined.Close, contentDescription = "清除")
                             }
                         }
-                    }, placeholder = { Text(text = "搜索日志内容...") })
+                    }, placeholder = { Text(text = "搜索日志内容...") },
+                )
             }
         }
 

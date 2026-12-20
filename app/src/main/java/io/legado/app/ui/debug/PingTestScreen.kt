@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.debug
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -102,38 +103,38 @@ fun PingTestScreen(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             TopAppBar(
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    ),
-                    title = { Text(text = stringResource(R.string.debug_ping_test), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                    navigationIcon = {
-                        IconButton(onClick = onBackClick) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                ),
+                title = { Text(text = stringResource(R.string.debug_ping_test), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                navigationIcon = {
+                    IconButton(onClick = onBackClick) {
+                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                    }
+                },
+                actions = {
+                    IconButton(onClick = {
+                        val clipText = clipboardManager.getText()?.text ?: ""
+                        if (clipText.isNotBlank()) {
+                            host = clipText.trim()
+                        } else {
+                            context.toastOnUi(R.string.debug_clipboard_empty)
                         }
-                    },
-                    actions = {
-                                IconButton(onClick = {
-                                    val clipText = clipboardManager.getText()?.text ?: ""
-                                    if (clipText.isNotBlank()) {
-                                        host = clipText.trim()
-                                    } else {
-                                        context.toastOnUi(R.string.debug_clipboard_empty)
-                                    }
-                                }) {
-                                    Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = stringResource(R.string.paste), modifier = Modifier.size(20.dp))
-                                }
-                                IconButton(onClick = {
-                                    host = ""
-                                    pingResults = emptyList()
-                                    pingStats = null
-                                    pingOutput = ""
-                                    resolvedIp = ""
-                                    currentProgress = 0
-                                }) {
-                                    Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.clear), modifier = Modifier.size(20.dp))
-                                }
-                            },
-                )
+                    }) {
+                        Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = stringResource(R.string.paste), modifier = Modifier.size(20.dp))
+                    }
+                    IconButton(onClick = {
+                        host = ""
+                        pingResults = emptyList()
+                        pingStats = null
+                        pingOutput = ""
+                        resolvedIp = ""
+                        currentProgress = 0
+                    }) {
+                        Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.clear), modifier = Modifier.size(20.dp))
+                    }
+                },
+            )
         },
     ) { paddingValues ->
         Column(
@@ -150,220 +151,224 @@ fun PingTestScreen(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
             ) {
                 Column(modifier = Modifier.padding(AppSpacing.lg)) {
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        Text(
+                            text = stringResource(R.string.debug_ping_host),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.primary,
+                                fontWeight = FontWeight.Bold,
+                                fontFamily = LocalAppFonts.current.body,
+                            ),
+                        )
 
-                                    Column(modifier = Modifier.fillMaxWidth()) {
-                                        Text(
-                                            text = stringResource(R.string.debug_ping_host),
-                                            style = MaterialTheme.typography.bodyMedium.copy(
-                                                color = MaterialTheme.colorScheme.primary,
-                                                fontWeight = FontWeight.Bold,
-                                                fontFamily = LocalAppFonts.current.body,
-                                            ),
-                                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        OutlinedTextField(value = host, onValueChange = { host = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, trailingIcon = {
+                            if (host.isNotEmpty()) {
+                                IconButton(onClick = { host = "" }) {
+                                    Icon(imageVector = Icons.Outlined.Close, contentDescription = "清除", modifier = Modifier.size(18.dp))
+                                }
+                            }
+                        }, placeholder = { Text(text = stringResource(R.string.debug_ping_host_hint)) })
 
-                                        Spacer(modifier = Modifier.height(8.dp))
-                                        OutlinedTextField(value = host, onValueChange = { host = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, trailingIcon = {
-                                                if (host.isNotEmpty()) {
-                                                    IconButton(onClick = { host = "" }) {
-                                                        Icon(imageVector = Icons.Outlined.Close, contentDescription = "清除", modifier = Modifier.size(18.dp))
-                                                    }
-                                                }
-                                            }, placeholder = { Text(text = stringResource(R.string.debug_ping_host_hint)) })
+                        Spacer(modifier = Modifier.height(12.dp))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = stringResource(R.string.debug_ping_count),
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        fontFamily = LocalAppFonts.current.body,
+                                    ),
+                                )
+                                Spacer(modifier = Modifier.height(4.dp))
+                                OutlinedTextField(
+                                    value = count,
+                                    onValueChange = { count = it.filter { c -> c.isDigit() } },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    singleLine = true,
+                                )
+                            }
 
-                                        Spacer(modifier = Modifier.height(12.dp))
-                                        Row(
-                                            modifier = Modifier.fillMaxWidth(),
-                                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                        ) {
-                                            Column(modifier = Modifier.weight(1f)) {
-                                                Text(
-                                                    text = stringResource(R.string.debug_ping_count),
-                                                    style = MaterialTheme.typography.bodySmall.copy(
-                                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                        fontFamily = LocalAppFonts.current.body,
-                                                    ),
-                                                )
-                                                Spacer(modifier = Modifier.height(4.dp))
-                                                OutlinedTextField(value = count, onValueChange = { count = it.filter { c -> c.isDigit() } },
-                                                    modifier = Modifier.fillMaxWidth(),
-                                                    singleLine = true,)
-                                            }
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = stringResource(R.string.debug_ping_timeout),
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        fontFamily = LocalAppFonts.current.body,
+                                    ),
+                                )
+                                Spacer(modifier = Modifier.height(4.dp))
+                                OutlinedTextField(
+                                    value = timeout,
+                                    onValueChange = { timeout = it.filter { c -> c.isDigit() } },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    singleLine = true,
+                                )
+                            }
+                        }
 
-                                            Column(modifier = Modifier.weight(1f)) {
-                                                Text(
-                                                    text = stringResource(R.string.debug_ping_timeout),
-                                                    style = MaterialTheme.typography.bodySmall.copy(
-                                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                        fontFamily = LocalAppFonts.current.body,
-                                                    ),
-                                                )
-                                                Spacer(modifier = Modifier.height(4.dp))
-                                                OutlinedTextField(value = timeout, onValueChange = { timeout = it.filter { c -> c.isDigit() } },
-                                                    modifier = Modifier.fillMaxWidth(),
-                                                    singleLine = true,)
+                        Spacer(modifier = Modifier.height(12.dp))
+
+                        Button(
+                            onClick = onClick@{
+                                if (host.isBlank()) {
+                                    context.toastOnUi(R.string.debug_ping_host_empty)
+                                    return@onClick
+                                }
+
+                                val pingCount = count.toIntOrNull() ?: 4
+                                val pingTimeout = timeout.toIntOrNull() ?: 3000
+
+                                if (pingCount < 1 || pingCount > 100) {
+                                    context.toastOnUi(R.string.debug_ping_count_invalid)
+                                    return@onClick
+                                }
+
+                                isPinging = true
+                                pingResults = emptyList()
+                                pingStats = null
+                                pingOutput = ""
+                                resolvedIp = ""
+                                currentProgress = 0
+
+                                val strResolveFailed = context.getString(R.string.debug_ping_resolve_failed)
+                                val strReplyFrom = context.getString(R.string.debug_ping_reply_from)
+                                val strTimeoutMsg = context.getString(R.string.debug_ping_timeout_msg)
+                                val strStatistics = context.getString(R.string.debug_ping_statistics)
+                                val strPackets = context.getString(R.string.debug_ping_packets)
+                                val strError = context.getString(R.string.debug_error)
+
+                                coroutineScope.launch {
+                                    try {
+                                        val output = StringBuilder()
+                                        val results = mutableListOf<PingResult>()
+
+                                        output.append("PING $host\n")
+
+                                        val inetAddress = withContext(Dispatchers.IO) {
+                                            try {
+                                                InetAddress.getByName(host)
+                                            } catch (e: Exception) {
+                                                null
                                             }
                                         }
 
-                                        Spacer(modifier = Modifier.height(12.dp))
+                                        if (inetAddress == null) {
+                                            output.append("\n$strResolveFailed\n")
+                                            pingOutput = output.toString()
+                                            isPinging = false
+                                            return@launch
+                                        }
 
-                                        Button(
-                                            onClick = onClick@{
-                                                if (host.isBlank()) {
-                                                    context.toastOnUi(R.string.debug_ping_host_empty)
-                                                    return@onClick
+                                        resolvedIp = inetAddress.hostAddress ?: ""
+                                        output.append("(${inetAddress.hostAddress})\n\n")
+
+                                        val times = mutableListOf<Long>()
+
+                                        for (i in 1..pingCount) {
+                                            if (!isPinging) break
+
+                                            currentProgress = i
+
+                                            val startTime = System.currentTimeMillis()
+                                            val result = withContext(Dispatchers.IO) {
+                                                try {
+                                                    val reachable = inetAddress.isReachable(pingTimeout)
+                                                    val elapsed = System.currentTimeMillis() - startTime
+                                                    PingResult(
+                                                        seq = i,
+                                                        success = reachable,
+                                                        time = elapsed,
+                                                    )
+                                                } catch (e: Exception) {
+                                                    PingResult(
+                                                        seq = i,
+                                                        success = false,
+                                                        error = e.message,
+                                                    )
                                                 }
+                                            }
 
-                                                val pingCount = count.toIntOrNull() ?: 4
-                                                val pingTimeout = timeout.toIntOrNull() ?: 3000
+                                            results.add(result)
+                                            pingResults = results.toList()
 
-                                                if (pingCount < 1 || pingCount > 100) {
-                                                    context.toastOnUi(R.string.debug_ping_count_invalid)
-                                                    return@onClick
-                                                }
-
-                                                isPinging = true
-                                                pingResults = emptyList()
-                                                pingStats = null
-                                                pingOutput = ""
-                                                resolvedIp = ""
-                                                currentProgress = 0
-
-                                                val strResolveFailed = context.getString(R.string.debug_ping_resolve_failed)
-                                                val strReplyFrom = context.getString(R.string.debug_ping_reply_from)
-                                                val strTimeoutMsg = context.getString(R.string.debug_ping_timeout_msg)
-                                                val strStatistics = context.getString(R.string.debug_ping_statistics)
-                                                val strPackets = context.getString(R.string.debug_ping_packets)
-                                                val strError = context.getString(R.string.debug_error)
-
-                                                coroutineScope.launch {
-                                                    try {
-                                                        val output = StringBuilder()
-                                                        val results = mutableListOf<PingResult>()
-
-                                                        output.append("PING $host\n")
-
-                                                        val inetAddress = withContext(Dispatchers.IO) {
-                                                            try {
-                                                                InetAddress.getByName(host)
-                                                            } catch (e: Exception) {
-                                                                null
-                                                            }
-                                                        }
-
-                                                        if (inetAddress == null) {
-                                                            output.append("\n$strResolveFailed\n")
-                                                            pingOutput = output.toString()
-                                                            isPinging = false
-                                                            return@launch
-                                                        }
-
-                                                        resolvedIp = inetAddress.hostAddress ?: ""
-                                                        output.append("(${inetAddress.hostAddress})\n\n")
-
-                                                        val times = mutableListOf<Long>()
-
-                                                        for (i in 1..pingCount) {
-                                                            if (!isPinging) break
-
-                                                            currentProgress = i
-
-                                                            val startTime = System.currentTimeMillis()
-                                                            val result = withContext(Dispatchers.IO) {
-                                                                try {
-                                                                    val reachable = inetAddress.isReachable(pingTimeout)
-                                                                    val elapsed = System.currentTimeMillis() - startTime
-                                                                    PingResult(
-                                                                        seq = i,
-                                                                        success = reachable,
-                                                                        time = elapsed,
-                                                                    )
-                                                                } catch (e: Exception) {
-                                                                    PingResult(
-                                                                        seq = i,
-                                                                        success = false,
-                                                                        error = e.message,
-                                                                    )
-                                                                }
-                                                            }
-
-                                                            results.add(result)
-                                                            pingResults = results.toList()
-
-                                                            if (result.success) {
-                                                                times.add(result.time)
-                                                                output.append("${String.format("%3d", i)}: $strReplyFrom ${inetAddress.hostAddress}: time=${result.time}ms\n")
-                                                            } else {
-                                                                output.append("${String.format("%3d", i)}: $strTimeoutMsg\n")
-                                                            }
-                                                        }
-
-                                                        output.append("\n--- $host $strStatistics ---\n")
-
-                                                        val stats = calculateStats(results, times)
-                                                        pingStats = stats
-
-                                                        output.append("$strPackets: sent=${stats.sent}, received=${stats.received}, lost=${stats.lost} (${String.format("%.1f", stats.lossRate * 100)}% loss)\n")
-
-                                                        if (times.isNotEmpty()) {
-                                                            output.append("rtt min/avg/max = ${stats.minTime}/${stats.avgTime}/${stats.maxTime} ms\n")
-                                                        }
-
-                                                        pingOutput = output.toString()
-                                                    } catch (e: Exception) {
-                                                        pingOutput = "$strError: ${e.message}"
-                                                    } finally {
-                                                        isPinging = false
-                                                    }
-                                                }
-                                            },
-                                            modifier = Modifier.fillMaxWidth(),
-                                            enabled = !isPinging && host.isNotBlank(),
-                                        ) {
-                                            if (isPinging) {
-                                                CircularProgressIndicator(modifier = Modifier.size(20.dp), color = LocalContentColor.current)
+                                            if (result.success) {
+                                                times.add(result.time)
+                                                output.append("${String.format("%3d", i)}: $strReplyFrom ${inetAddress.hostAddress}: time=${result.time}ms\n")
                                             } else {
-                                                Icon(imageVector = Icons.Outlined.PlayArrow, contentDescription = null, modifier = Modifier.size(20.dp))
-                                            }
-                                            Spacer(modifier = Modifier.width(AppSpacing.xs))
-                                            Text(
-                                                text = if (isPinging) stringResource(R.string.debug_ping_running) else stringResource(R.string.debug_ping_start),
-                                                maxLines = 1,
-                                            )
-                                        }
-
-                                        if (isPinging) {
-                                            Spacer(modifier = Modifier.height(8.dp))
-
-                                            val pingCount = count.toIntOrNull() ?: 4
-                                            val progressFraction = (currentProgress.toFloat() / pingCount).coerceIn(0f, 1f)
-                                            Box(
-                                                modifier = Modifier
-                                                    .fillMaxWidth()
-                                                    .height(8.dp)
-                                                    .clip(RoundedCornerShape(4.dp))
-                                                    .background(MaterialTheme.colorScheme.outlineVariant),
-                                            ) {
-                                                Box(
-                                                    modifier = Modifier
-                                                        .fillMaxWidth(progressFraction)
-                                                        .height(8.dp)
-                                                        .background(MaterialTheme.colorScheme.primary),
-                                                )
-                                            }
-
-                                            Spacer(modifier = Modifier.height(8.dp))
-
-                                            OutlinedButton(
-                                                onClick = { isPinging = false },
-                                                modifier = Modifier.fillMaxWidth(),
-                                            ) {
-                                                Icon(imageVector = Icons.Outlined.CheckBoxOutlineBlank, contentDescription = null, modifier = Modifier.size(20.dp))
-                                                Spacer(modifier = Modifier.width(AppSpacing.xs))
-                                                Text(text = stringResource(R.string.debug_ping_stop), maxLines = 1)
+                                                output.append("${String.format("%3d", i)}: $strTimeoutMsg\n")
                                             }
                                         }
+
+                                        output.append("\n--- $host $strStatistics ---\n")
+
+                                        val stats = calculateStats(results, times)
+                                        pingStats = stats
+
+                                        output.append("$strPackets: sent=${stats.sent}, received=${stats.received}, lost=${stats.lost} (${String.format("%.1f", stats.lossRate * 100)}% loss)\n")
+
+                                        if (times.isNotEmpty()) {
+                                            output.append("rtt min/avg/max = ${stats.minTime}/${stats.avgTime}/${stats.maxTime} ms\n")
+                                        }
+
+                                        pingOutput = output.toString()
+                                    } catch (e: Exception) {
+                                        pingOutput = "$strError: ${e.message}"
+                                    } finally {
+                                        isPinging = false
                                     }
+                                }
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                            enabled = !isPinging && host.isNotBlank(),
+                        ) {
+                            if (isPinging) {
+                                CircularProgressIndicator(modifier = Modifier.size(20.dp), color = LocalContentColor.current)
+                            } else {
+                                Icon(imageVector = Icons.Outlined.PlayArrow, contentDescription = null, modifier = Modifier.size(20.dp))
+                            }
+                            Spacer(modifier = Modifier.width(AppSpacing.xs))
+                            Text(
+                                text = if (isPinging) stringResource(R.string.debug_ping_running) else stringResource(R.string.debug_ping_start),
+                                maxLines = 1,
+                            )
+                        }
 
+                        if (isPinging) {
+                            Spacer(modifier = Modifier.height(8.dp))
+
+                            val pingCount = count.toIntOrNull() ?: 4
+                            val progressFraction = (currentProgress.toFloat() / pingCount).coerceIn(0f, 1f)
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(8.dp)
+                                    .clip(RoundedCornerShape(4.dp))
+                                    .background(MaterialTheme.colorScheme.outlineVariant),
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth(progressFraction)
+                                        .height(8.dp)
+                                        .background(MaterialTheme.colorScheme.primary),
+                                )
+                            }
+
+                            Spacer(modifier = Modifier.height(8.dp))
+
+                            OutlinedButton(
+                                onClick = { isPinging = false },
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Icon(imageVector = Icons.Outlined.CheckBoxOutlineBlank, contentDescription = null, modifier = Modifier.size(20.dp))
+                                Spacer(modifier = Modifier.width(AppSpacing.xs))
+                                Text(text = stringResource(R.string.debug_ping_stop), maxLines = 1)
+                            }
+                        }
+                    }
                 }
             }
 
@@ -373,41 +378,39 @@ fun PingTestScreen(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
                 ) {
                     Column(modifier = Modifier.padding(AppSpacing.lg)) {
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(imageVector = Icons.Outlined.Public, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.primary)
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    Text(
+                                        text = stringResource(R.string.debug_ping_resolved),
+                                        style = MaterialTheme.typography.bodyMedium.copy(
+                                            color = MaterialTheme.colorScheme.primary,
+                                            fontWeight = FontWeight.Bold,
+                                            fontFamily = LocalAppFonts.current.body,
+                                        ),
+                                    )
+                                }
+                                IconButton(onClick = { context.sendToClip(resolvedIp) }) {
+                                    Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
+                                }
+                            }
 
-                                            Column(modifier = Modifier.fillMaxWidth()) {
-                                                Row(
-                                                    modifier = Modifier.fillMaxWidth(),
-                                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                                    verticalAlignment = Alignment.CenterVertically,
-                                                ) {
-                                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                                        Icon(imageVector = Icons.Outlined.Public, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.primary)
-                                                        Spacer(modifier = Modifier.width(8.dp))
-                                                        Text(
-                                                            text = stringResource(R.string.debug_ping_resolved),
-                                                            style = MaterialTheme.typography.bodyMedium.copy(
-                                                                color = MaterialTheme.colorScheme.primary,
-                                                                fontWeight = FontWeight.Bold,
-                                                                fontFamily = LocalAppFonts.current.body,
-                                                            ),
-                                                        )
-                                                    }
-                                                    IconButton(onClick = { context.sendToClip(resolvedIp) }) {
-                                                        Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
-                                                    }
-                                                }
+                            Spacer(modifier = Modifier.height(8.dp))
 
-                                                Spacer(modifier = Modifier.height(8.dp))
-
-                                                Text(
-                                                    text = resolvedIp,
-                                                    style = MaterialTheme.typography.bodyLarge.copy(
-                                                        fontWeight = FontWeight.Medium,
-                                                        fontFamily = LocalAppFonts.current.body,
-                                                    ),
-                                                )
-                                            }
-
+                            Text(
+                                text = resolvedIp,
+                                style = MaterialTheme.typography.bodyLarge.copy(
+                                    fontWeight = FontWeight.Medium,
+                                    fontFamily = LocalAppFonts.current.body,
+                                ),
+                            )
+                        }
                     }
                 }
             }
@@ -418,71 +421,69 @@ fun PingTestScreen(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
                 ) {
                     Column(modifier = Modifier.padding(AppSpacing.lg)) {
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.debug_ping_results),
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        color = MaterialTheme.colorScheme.primary,
+                                        fontWeight = FontWeight.Bold,
+                                        fontFamily = LocalAppFonts.current.body,
+                                    ),
+                                )
+                                TextButton(onClick = { showHistory = !showHistory }) { Text(text = if (showHistory) stringResource(R.string.debug_ping_hide) else stringResource(R.string.debug_ping_show_all)) }
+                            }
 
-                                            Column(modifier = Modifier.fillMaxWidth()) {
-                                                Row(
-                                                    modifier = Modifier.fillMaxWidth(),
-                                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                                    verticalAlignment = Alignment.CenterVertically,
-                                                ) {
-                                                    Text(
-                                                        text = stringResource(R.string.debug_ping_results),
-                                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                                            color = MaterialTheme.colorScheme.primary,
-                                                            fontWeight = FontWeight.Bold,
-                                                            fontFamily = LocalAppFonts.current.body,
-                                                        ),
-                                                    )
-                                                    TextButton(onClick = { showHistory = !showHistory }) { Text(text = if (showHistory) stringResource(R.string.debug_ping_hide) else stringResource(R.string.debug_ping_show_all)) }
-                                                }
+                            Spacer(modifier = Modifier.height(8.dp))
 
-                                                Spacer(modifier = Modifier.height(8.dp))
+                            if (showHistory) {
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .heightIn(max = 200.dp)
+                                        .verticalScroll(rememberScrollState()),
+                                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                                ) {
+                                    pingResults.forEach { result ->
+                                        PingResultItem(result)
+                                    }
+                                }
+                            } else {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceEvenly,
+                                ) {
+                                    val successCount = pingResults.count { it.success }
+                                    val failCount = pingResults.count { !it.success }
+                                    val avgTime = pingResults.filter { it.success }.map { it.time }.average().toLong()
 
-                                                if (showHistory) {
-                                                    Column(
-                                                        modifier = Modifier
-                                                            .fillMaxWidth()
-                                                            .heightIn(max = 200.dp)
-                                                            .verticalScroll(rememberScrollState()),
-                                                        verticalArrangement = Arrangement.spacedBy(4.dp),
-                                                    ) {
-                                                        pingResults.forEach { result ->
-                                                            PingResultItem(result)
-                                                        }
-                                                    }
-                                                } else {
-                                                    Row(
-                                                        modifier = Modifier.fillMaxWidth(),
-                                                        horizontalArrangement = Arrangement.SpaceEvenly,
-                                                    ) {
-                                                        val successCount = pingResults.count { it.success }
-                                                        val failCount = pingResults.count { !it.success }
-                                                        val avgTime = pingResults.filter { it.success }.map { it.time }.average().toLong()
-
-                                                        StatChip(
-                                                            icon = Icons.Outlined.CheckCircle,
-                                                            label = stringResource(R.string.debug_ping_success),
-                                                            value = successCount.toString(),
-                                                            color = pageSuccessColor(),
-                                                        )
-                                                        StatChip(
-                                                            icon = Icons.Outlined.Cancel,
-                                                            label = stringResource(R.string.debug_ping_failed),
-                                                            value = failCount.toString(),
-                                                            color = MaterialTheme.colorScheme.error,
-                                                        )
-                                                        if (successCount > 0) {
-                                                            StatChip(
-                                                                icon = Icons.Outlined.Timer,
-                                                                label = stringResource(R.string.debug_ping_avg_time),
-                                                                value = "${avgTime}ms",
-                                                                color = MaterialTheme.colorScheme.primary,
-                                                            )
-                                                        }
-                                                    }
-                                                }
-                                            }
-
+                                    StatChip(
+                                        icon = Icons.Outlined.CheckCircle,
+                                        label = stringResource(R.string.debug_ping_success),
+                                        value = successCount.toString(),
+                                        color = pageSuccessColor(),
+                                    )
+                                    StatChip(
+                                        icon = Icons.Outlined.Cancel,
+                                        label = stringResource(R.string.debug_ping_failed),
+                                        value = failCount.toString(),
+                                        color = MaterialTheme.colorScheme.error,
+                                    )
+                                    if (successCount > 0) {
+                                        StatChip(
+                                            icon = Icons.Outlined.Timer,
+                                            label = stringResource(R.string.debug_ping_avg_time),
+                                            value = "${avgTime}ms",
+                                            color = MaterialTheme.colorScheme.primary,
+                                        )
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -493,76 +494,74 @@ fun PingTestScreen(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
                 ) {
                     Column(modifier = Modifier.padding(AppSpacing.lg)) {
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            Text(
+                                text = stringResource(R.string.debug_ping_statistics),
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    color = MaterialTheme.colorScheme.primary,
+                                    fontWeight = FontWeight.Bold,
+                                    fontFamily = LocalAppFonts.current.body,
+                                ),
+                            )
 
-                                            Column(modifier = Modifier.fillMaxWidth()) {
-                                                Text(
-                                                    text = stringResource(R.string.debug_ping_statistics),
-                                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                                        color = MaterialTheme.colorScheme.primary,
-                                                        fontWeight = FontWeight.Bold,
-                                                        fontFamily = LocalAppFonts.current.body,
-                                                    ),
-                                                )
+                            Spacer(modifier = Modifier.height(12.dp))
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceEvenly,
+                            ) {
+                                StatItem(
+                                    label = stringResource(R.string.debug_ping_sent),
+                                    value = stats.sent.toString(),
+                                )
+                                StatItem(
+                                    label = stringResource(R.string.debug_ping_received),
+                                    value = stats.received.toString(),
+                                )
+                                StatItem(
+                                    label = stringResource(R.string.debug_ping_lost),
+                                    value = stats.lost.toString(),
+                                )
+                            }
 
-                                                Spacer(modifier = Modifier.height(12.dp))
-                                                Row(
-                                                    modifier = Modifier.fillMaxWidth(),
-                                                    horizontalArrangement = Arrangement.SpaceEvenly,
-                                                ) {
-                                                    StatItem(
-                                                        label = stringResource(R.string.debug_ping_sent),
-                                                        value = stats.sent.toString(),
-                                                    )
-                                                    StatItem(
-                                                        label = stringResource(R.string.debug_ping_received),
-                                                        value = stats.received.toString(),
-                                                    )
-                                                    StatItem(
-                                                        label = stringResource(R.string.debug_ping_lost),
-                                                        value = stats.lost.toString(),
-                                                    )
-                                                }
+                            Spacer(modifier = Modifier.height(12.dp))
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceEvenly,
+                            ) {
+                                StatItem(
+                                    label = stringResource(R.string.debug_ping_loss_rate),
+                                    value = String.format("%.1f%%", stats.lossRate * 100),
+                                    valueColor = when {
+                                        stats.lossRate == 0f -> pageSuccessColor()
+                                        stats.lossRate < 0.3f -> pageWarningColor()
+                                        else -> MaterialTheme.colorScheme.error
+                                    },
+                                )
+                                if (stats.received > 0) {
+                                    StatItem(
+                                        label = stringResource(R.string.debug_ping_avg_time),
+                                        value = "${stats.avgTime}ms",
+                                    )
+                                }
+                            }
 
-                                                Spacer(modifier = Modifier.height(12.dp))
-                                                Row(
-                                                    modifier = Modifier.fillMaxWidth(),
-                                                    horizontalArrangement = Arrangement.SpaceEvenly,
-                                                ) {
-                                                    StatItem(
-                                                        label = stringResource(R.string.debug_ping_loss_rate),
-                                                        value = String.format("%.1f%%", stats.lossRate * 100),
-                                                        valueColor = when {
-                                                            stats.lossRate == 0f -> pageSuccessColor()
-                                                            stats.lossRate < 0.3f -> pageWarningColor()
-                                                            else -> MaterialTheme.colorScheme.error
-                                                        },
-                                                    )
-                                                    if (stats.received > 0) {
-                                                        StatItem(
-                                                            label = stringResource(R.string.debug_ping_avg_time),
-                                                            value = "${stats.avgTime}ms",
-                                                        )
-                                                    }
-                                                }
-
-                                                if (stats.received > 0) {
-                                                    Spacer(modifier = Modifier.height(12.dp))
-                                                    Row(
-                                                        modifier = Modifier.fillMaxWidth(),
-                                                        horizontalArrangement = Arrangement.SpaceEvenly,
-                                                    ) {
-                                                        StatItem(
-                                                            label = stringResource(R.string.debug_ping_min_time),
-                                                            value = "${stats.minTime}ms",
-                                                        )
-                                                        StatItem(
-                                                            label = stringResource(R.string.debug_ping_max_time),
-                                                            value = "${stats.maxTime}ms",
-                                                        )
-                                                    }
-                                                }
-                                            }
-
+                            if (stats.received > 0) {
+                                Spacer(modifier = Modifier.height(12.dp))
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceEvenly,
+                                ) {
+                                    StatItem(
+                                        label = stringResource(R.string.debug_ping_min_time),
+                                        value = "${stats.minTime}ms",
+                                    )
+                                    StatItem(
+                                        label = stringResource(R.string.debug_ping_max_time),
+                                        value = "${stats.maxTime}ms",
+                                    )
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -573,41 +572,39 @@ fun PingTestScreen(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
                 ) {
                     Column(modifier = Modifier.padding(AppSpacing.lg)) {
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.debug_ping_output),
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        color = MaterialTheme.colorScheme.primary,
+                                        fontWeight = FontWeight.Bold,
+                                        fontFamily = LocalAppFonts.current.body,
+                                    ),
+                                )
+                                IconButton(onClick = { context.sendToClip(pingOutput) }) {
+                                    Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
+                                }
+                            }
 
-                                            Column(modifier = Modifier.fillMaxWidth()) {
-                                                Row(
-                                                    modifier = Modifier.fillMaxWidth(),
-                                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                                    verticalAlignment = Alignment.CenterVertically,
-                                                ) {
-                                                    Text(
-                                                        text = stringResource(R.string.debug_ping_output),
-                                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                                            color = MaterialTheme.colorScheme.primary,
-                                                            fontWeight = FontWeight.Bold,
-                                                            fontFamily = LocalAppFonts.current.body,
-                                                        ),
-                                                    )
-                                                    IconButton(onClick = { context.sendToClip(pingOutput) }) {
-                                                        Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
-                                                    }
-                                                }
+                            Spacer(modifier = Modifier.height(8.dp))
 
-                                                Spacer(modifier = Modifier.height(8.dp))
-
-                                                SelectionContainer {
-                                                    Text(
-                                                        text = pingOutput,
-                                                        style = MaterialTheme.typography.bodySmall.copy(
-                                                            fontFamily = LocalAppFonts.current.body,
-                                                        ),
-                                                        modifier = Modifier
-                                                            .fillMaxWidth()
-                                                            .heightIn(max = 300.dp),
-                                                    )
-                                                }
-                                            }
-
+                            SelectionContainer {
+                                Text(
+                                    text = pingOutput,
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        fontFamily = LocalAppFonts.current.body,
+                                    ),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .heightIn(max = 300.dp),
+                                )
+                            }
+                        }
                     }
                 }
             }

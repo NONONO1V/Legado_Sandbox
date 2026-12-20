@@ -17,7 +17,7 @@ import io.legado.app.utils.dpToPx
 
 class BatteryView @JvmOverloads constructor(
     context: Context,
-    attrs: AttributeSet? = null
+    attrs: AttributeSet? = null,
 ) : LinearLayout(context, attrs) {
 
     private val batteryTextView: TextView
@@ -84,7 +84,7 @@ class BatteryView @JvmOverloads constructor(
         textSizePxValue = TypedValue.applyDimension(
             unit,
             size,
-            resources.displayMetrics
+            resources.displayMetrics,
         )
         batteryTextView.setTextSize(unit, size)
         batteryTextEndView.setTextSize(unit, size)
@@ -225,7 +225,7 @@ class BatteryView @JvmOverloads constructor(
         val scale = scaleFactor()
         batteryTextInnerView.setTextSize(
             TypedValue.COMPLEX_UNIT_PX,
-            batteryTextView.textSize * 0.73f
+            batteryTextView.textSize * 0.73f,
         )
         updateLayoutSize(batteryIconView, (28.dpToPx() * scale).toInt(), (12.dpToPx() * scale).toInt())
         updateLayoutSize(arrowIconView, (12.dpToPx() * scale).toInt(), (12.dpToPx() * scale).toInt())

@@ -52,11 +52,7 @@ class HighlightRuleGroupManageViewModel(application: Application) : BaseViewMode
         loadData()
     }
 
-    fun groupCount(group: String): Int {
-        return rules.count { it.group == group }
-    }
+    fun groupCount(group: String): Int = rules.count { it.group == group }
 
-    fun rulesInGroup(group: String): List<HighlightRule> {
-        return rules.filter { it.group == group }
-    }
+    fun rulesInGroup(group: String): List<HighlightRule> = rules.filter { it.group == group }
 }

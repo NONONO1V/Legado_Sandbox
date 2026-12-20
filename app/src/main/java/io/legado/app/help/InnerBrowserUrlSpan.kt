@@ -20,5 +20,4 @@ class InnerBrowserUrlSpan(url: String) : URLSpan(url) {
             widget.context.openUrl(url)
         }
     }
-
 }

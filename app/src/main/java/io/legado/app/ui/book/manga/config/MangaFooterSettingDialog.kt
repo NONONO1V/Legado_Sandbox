@@ -37,9 +37,7 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import io.legado.app.ui.theme.AppIcons
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.ui.Alignment
 
 /** 当前展开的取值弹窗；一次只画一个，null 时不画。 */
@@ -231,18 +229,22 @@ class MangaFooterSettingDialog : BaseComposeDialogFragment() {
                             overflow = TextOverflow.Ellipsis,
                         )
                     },
-                    supportingContent = (stringResource(
-                        if (hideFooter) R.string.hide else R.string.show,
-                    ))?.takeIf { it.isNotBlank() }?.let { sub -> {
-                        Text(
-                            text = sub,
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            ),
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
+                    supportingContent = (
+                        stringResource(
+                            if (hideFooter) R.string.hide else R.string.show,
                         )
-                    } },
+                        )?.takeIf { it.isNotBlank() }?.let { sub ->
+                        {
+                            Text(
+                                text = sub,
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                ),
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    },
                     trailingContent = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
@@ -263,7 +265,7 @@ class MangaFooterSettingDialog : BaseComposeDialogFragment() {
                     headlineContent = {
                         Text(
                             text = stringResource(R.string.manga_radio_left) + " / " +
-                        stringResource(R.string.manga_radio_center),
+                                stringResource(R.string.manga_radio_center),
                             style = MaterialTheme.typography.bodyMedium.copy(
                                 color = MaterialTheme.colorScheme.onSurface,
                                 fontWeight = FontWeight.Medium,
@@ -272,18 +274,22 @@ class MangaFooterSettingDialog : BaseComposeDialogFragment() {
                             overflow = TextOverflow.Ellipsis,
                         )
                     },
-                    supportingContent = (stringResource(
-                        if (centered) R.string.manga_radio_center else R.string.manga_radio_left,
-                    ))?.takeIf { it.isNotBlank() }?.let { sub -> {
-                        Text(
-                            text = sub,
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            ),
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
+                    supportingContent = (
+                        stringResource(
+                            if (centered) R.string.manga_radio_center else R.string.manga_radio_left,
                         )
-                    } },
+                        )?.takeIf { it.isNotBlank() }?.let { sub ->
+                        {
+                            Text(
+                                text = sub,
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                ),
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    },
                     trailingContent = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(

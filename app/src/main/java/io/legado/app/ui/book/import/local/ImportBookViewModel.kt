@@ -39,15 +39,16 @@ import kotlinx.coroutines.flow.takeWhile
  *
  * `FileDoc` 不进列表行模型：导入、删除、开读都按 [keyOf] 回查 [rawBooks]。
  */
-class ImportBookViewModel(application: Application) : BaseImportBookViewModel(
-    application,
-    ImportBookUiState(
-        origin = ImportBookOrigin.Local,
-        titleRes = R.string.import_local,
-        scopeRes = R.string.local_book,
-        emptyRes = R.string.empty_msg_import_book,
-    ),
-) {
+class ImportBookViewModel(application: Application) :
+    BaseImportBookViewModel(
+        application,
+        ImportBookUiState(
+            origin = ImportBookOrigin.Local,
+            titleRes = R.string.import_local,
+            scopeRes = R.string.local_book,
+            emptyRes = R.string.empty_msg_import_book,
+        ),
+    ) {
 
     var rootDoc: FileDoc? = null
     val subDocs = arrayListOf<FileDoc>()
@@ -63,8 +64,7 @@ class ImportBookViewModel(application: Application) : BaseImportBookViewModel(
 
     private fun keyOf(file: FileDoc): String = file.uri.toString()
 
-    fun fileDocByKey(key: String): FileDoc? =
-        rawBooks.firstOrNull { keyOf(it.file) == key }?.file
+    fun fileDocByKey(key: String): FileDoc? = rawBooks.firstOrNull { keyOf(it.file) == key }?.file
 
     fun updateQuery(key: String?) {
         filterKey = key.orEmpty()

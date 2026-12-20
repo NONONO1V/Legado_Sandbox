@@ -29,15 +29,16 @@ import io.legado.app.utils.ConvertUtils
  * 列表 / 筛选 / 排序 / 多选计数写进共享 `uiState`，权限拒绝改走一次性事件
  * [ImportBookEvent.RequestBookTreeSelect]，由宿主重新拉起目录授权。
  */
-class RemoteBookViewModel(application: Application) : BaseImportBookViewModel(
-    application,
-    ImportBookUiState(
-        origin = ImportBookOrigin.Remote,
-        titleRes = R.string.remote_book,
-        scopeRes = R.string.remote_book,
-        emptyRes = R.string.empty,
-    ),
-) {
+class RemoteBookViewModel(application: Application) :
+    BaseImportBookViewModel(
+        application,
+        ImportBookUiState(
+            origin = ImportBookOrigin.Remote,
+            titleRes = R.string.remote_book,
+            scopeRes = R.string.remote_book,
+            emptyRes = R.string.empty,
+        ),
+    ) {
 
     var sortKey = RemoteBookSort.Default
     var sortAscending = false
@@ -151,30 +152,38 @@ class RemoteBookViewModel(application: Application) : BaseImportBookViewModel(
 
     private fun publish() {
         val skipFilter = filterKey.isBlank()
-        val filtered = if (skipFilter) rawBooks else rawBooks.filter {
-            it.filename.contains(filterKey)
-        }
-        val sorted = if (sortAscending) when (sortKey) {
-            RemoteBookSort.Name -> filtered.sortedWith(
-                compareBy<RemoteBook> { !it.isDir } then compareBy(AlphanumComparator) { it.filename }
-            )
-
-            else -> filtered.sortedWith(compareBy({ !it.isDir }, { it.lastModify }))
-        } else when (sortKey) {
-            RemoteBookSort.Name -> filtered.sortedWith { o1, o2 ->
-                val compare = -compareValues(o1.isDir, o2.isDir)
-                if (compare == 0) {
-                    return@sortedWith -AlphanumComparator.compare(o1.filename, o2.filename)
-                }
-                return@sortedWith compare
+        val filtered = if (skipFilter) {
+            rawBooks
+        } else {
+            rawBooks.filter {
+                it.filename.contains(filterKey)
             }
+        }
+        val sorted = if (sortAscending) {
+            when (sortKey) {
+                RemoteBookSort.Name -> filtered.sortedWith(
+                    compareBy<RemoteBook> { !it.isDir } then compareBy(AlphanumComparator) { it.filename },
+                )
 
-            else -> filtered.sortedWith { o1, o2 ->
-                val compare = -compareValues(o1.isDir, o2.isDir)
-                if (compare == 0) {
-                    return@sortedWith -compareValues(o1.lastModify, o2.lastModify)
+                else -> filtered.sortedWith(compareBy({ !it.isDir }, { it.lastModify }))
+            }
+        } else {
+            when (sortKey) {
+                RemoteBookSort.Name -> filtered.sortedWith { o1, o2 ->
+                    val compare = -compareValues(o1.isDir, o2.isDir)
+                    if (compare == 0) {
+                        return@sortedWith -AlphanumComparator.compare(o1.filename, o2.filename)
+                    }
+                    return@sortedWith compare
                 }
-                return@sortedWith compare
+
+                else -> filtered.sortedWith { o1, o2 ->
+                    val compare = -compareValues(o1.isDir, o2.isDir)
+                    if (compare == 0) {
+                        return@sortedWith -compareValues(o1.lastModify, o2.lastModify)
+                    }
+                    return@sortedWith compare
+                }
             }
         }
         val rows = sorted.map {

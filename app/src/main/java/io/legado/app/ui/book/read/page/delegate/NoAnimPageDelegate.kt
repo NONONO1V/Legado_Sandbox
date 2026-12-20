@@ -23,6 +23,4 @@ class NoAnimPageDelegate(readView: ReadView) : HorizontalPageDelegate(readView) 
     override fun onAnimStop() {
         // nothing
     }
-
-
 }

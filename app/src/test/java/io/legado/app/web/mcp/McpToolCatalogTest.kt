@@ -35,7 +35,7 @@ class McpToolCatalogTest {
         "network_log_clear",
         "debug_log_list",
         "debug_log_get",
-        "debug_log_clear"
+        "debug_log_clear",
     )
 
     /** 所有已注册工具：协议层 + 各模块 `tools()`（与 [McpServer.moduleToolProviders] 同一份清单）。 */
@@ -74,9 +74,9 @@ class McpToolCatalogTest {
                 McpToolCatalog.RSS,
                 McpToolCatalog.BOOKSHELF,
                 McpToolCatalog.SETTINGS,
-                McpToolCatalog.DEVELOPER
+                McpToolCatalog.DEVELOPER,
             ),
-            McpToolCatalog.modules.map { it.id }.toSet()
+            McpToolCatalog.modules.map { it.id }.toSet(),
         )
     }
 
@@ -91,7 +91,7 @@ class McpToolCatalogTest {
         val disabled = McpToolCatalog.enabledModules(setOf(McpToolCatalog.GENERAL, McpToolCatalog.DEVELOPER))
         assertEquals(
             McpToolCatalog.modules.size - 2,
-            disabled.size
+            disabled.size,
         )
         assertTrue(disabled.none { it.id == McpToolCatalog.GENERAL })
     }

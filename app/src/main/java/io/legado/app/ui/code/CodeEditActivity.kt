@@ -459,7 +459,7 @@ class CodeEditActivity :
                 .onFailure {
                     toastOnUi(
                         getString(R.string.js_source_save_failed)
-                            .format(it.localizedMessage.orEmpty())
+                            .format(it.localizedMessage.orEmpty()),
                     )
                     AppLog.put("JS书源保存失败:${it.localizedMessage}", it)
                 }
@@ -487,7 +487,7 @@ class CodeEditActivity :
                 .onFailure {
                     toastOnUi(
                         getString(R.string.js_source_save_failed)
-                            .format(it.localizedMessage.orEmpty())
+                            .format(it.localizedMessage.orEmpty()),
                     )
                     AppLog.put("JS书源调试保存失败:${it.localizedMessage}", it)
                 }

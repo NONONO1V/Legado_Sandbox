@@ -42,9 +42,8 @@ object RssParserDefault {
     fun parseXML(
         sortName: String,
         xml: String,
-        sourceUrl: String
+        sourceUrl: String,
     ): Pair<MutableList<RssArticle>, String?> {
-
         val articleList = mutableListOf<RssArticle>()
         var currentArticle = RssArticle()
 
@@ -61,7 +60,6 @@ object RssParserDefault {
 
         // Start parsing the xml
         loop@ while (eventType != XmlPullParser.END_DOCUMENT) {
-
             // Start parsing the item
             if (eventType == XmlPullParser.START_TAG) {
                 when {
@@ -72,8 +70,10 @@ object RssParserDefault {
                     xmlPullParser.name.equals(RSS_ITEM_LINK, true) ->
                         if (insideItem) currentArticle.link = xmlPullParser.nextText().trim()
                     xmlPullParser.name.equals(RSS_ITEM_THUMBNAIL, true) ->
-                        if (insideItem) currentArticle.image =
-                            xmlPullParser.getAttributeValue(null, RSS_ITEM_URL)
+                        if (insideItem) {
+                            currentArticle.image =
+                                xmlPullParser.getAttributeValue(null, RSS_ITEM_URL)
+                        }
                     xmlPullParser.name.equals(RSS_ITEM_ENCLOSURE, true) ->
                         if (insideItem) {
                             val type =
@@ -113,8 +113,8 @@ object RssParserDefault {
                     xmlPullParser.name.equals(RSS_ITEM_TIME, true) ->
                         if (insideItem) currentArticle.pubDate = xmlPullParser.nextText()
                 }
-            } else if (eventType == XmlPullParser.END_TAG
-                && xmlPullParser.name.equals("item", true)
+            } else if (eventType == XmlPullParser.END_TAG &&
+                xmlPullParser.name.equals("item", true)
             ) {
                 // The item is correctly parsed
                 insideItem = false
@@ -149,7 +149,6 @@ object RssParserDefault {
      * @return 图片URL，如果未找到则返回null
      */
     private fun getImageUrl(input: String): String? {
-
         var url: String? = null
         val patternImg = "(<img [^>]*>)".toPattern()
         val matcherImg = patternImg.matcher(input)

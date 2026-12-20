@@ -1,6 +1,5 @@
 package io.legado.app.web
 
-import fi.iki.elonen.NanoHTTPD
 import fi.iki.elonen.NanoWSD
 import io.legado.app.help.config.AppConfig
 import io.legado.app.service.WebService

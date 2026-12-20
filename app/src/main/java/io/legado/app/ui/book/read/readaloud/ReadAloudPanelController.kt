@@ -9,10 +9,8 @@ import io.legado.app.constant.PreferKey
 import io.legado.app.data.appDb
 import io.legado.app.help.config.AppConfig
 import io.legado.app.help.tts.TtsEngineStore
-import io.legado.app.lib.dialogs.SelectItem
 import io.legado.app.model.ReadBook
 import io.legado.app.service.BaseReadAloudService
-import io.legado.app.utils.fromJsonObject
 import io.legado.app.utils.getPrefBoolean
 
 /**
@@ -78,7 +76,5 @@ class ReadAloudPanelController(private val context: Context) {
         )
     }
 
-    private fun resolveEngineSummary(): String {
-        return TtsEngineStore.activeEngineName() ?: context.getString(R.string.speak_engine)
-    }
+    private fun resolveEngineSummary(): String = TtsEngineStore.activeEngineName() ?: context.getString(R.string.speak_engine)
 }

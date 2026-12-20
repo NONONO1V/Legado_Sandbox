@@ -65,7 +65,6 @@ private const val DialogWidthRatio = 0.9f
 /** 面板宽度上限 */
 private val DialogMaxWidth = 520.dp
 
-
 /**
  * 底栏一个导航项的可编辑状态。
  *
@@ -268,7 +267,7 @@ internal fun BottomNavItemsDialogContent(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.End,
         ) {
-                        TextButton(onClick = onCancel) {
+            TextButton(onClick = onCancel) {
                 Text(text = stringResource(R.string.cancel))
             }
             Spacer(modifier = Modifier.width(AppSpacing.sm))
@@ -342,7 +341,6 @@ private fun NavItemRow(
     onVisibleChange: (Boolean) -> Unit,
     dragModifier: Modifier,
 ) {
-
     val contentColor = if (row.visible) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant
     // 关掉的页面进不了底栏，也就不该成为默认主页：整行与单选标记都不响应这一操作
     val selectable = row.visible
@@ -350,9 +348,9 @@ private fun NavItemRow(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.xs)
-        .clip(MaterialTheme.shapes.small)
-        .background(MaterialTheme.colorScheme.surfaceContainerLow)
-        .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.xs),
+            .clip(MaterialTheme.shapes.small)
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(imageVector = Icons.Outlined.DragIndicator, contentDescription = null, modifier = dragModifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)

@@ -35,4 +35,3 @@ interface SourceRecycleBinDao {
     @Query("delete from source_recycle_bin")
     fun deleteAll()
 }
-

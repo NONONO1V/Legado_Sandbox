@@ -5,7 +5,7 @@ import androidx.recyclerview.widget.RecyclerView
 @Suppress("unused")
 internal class HeaderAdapterDataObserver(
     private var adapterDataObserver: RecyclerView.AdapterDataObserver,
-    private var headerCount: Int
+    private var headerCount: Int,
 ) : RecyclerView.AdapterDataObserver() {
     override fun onChanged() {
         adapterDataObserver.onChanged()

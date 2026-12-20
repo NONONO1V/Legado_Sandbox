@@ -17,9 +17,7 @@ object RegexCache {
      * 获取或编译正则表达式
      * 缓存命中直接返回，未命中则编译并缓存
      */
-    fun getOrCompile(pattern: String): Regex {
-        return cache.getOrPut(pattern) { Regex(pattern) }
-    }
+    fun getOrCompile(pattern: String): Regex = cache.getOrPut(pattern) { Regex(pattern) }
 
     /**
      * 获取或编译正则表达式（带选项）
@@ -37,9 +35,7 @@ object RegexCache {
      * 使用此重载，以 [key] 作为缓存键，[compiler] 作为编译函数。
      * 缓存命中直接返回，未命中则编译并缓存。
      */
-    fun getOrCompile(key: String, compiler: () -> Regex): Regex {
-        return cache.getOrPut(key, compiler)
-    }
+    fun getOrCompile(key: String, compiler: () -> Regex): Regex = cache.getOrPut(key, compiler)
 
     /**
      * 清除缓存

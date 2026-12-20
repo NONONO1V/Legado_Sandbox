@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.main.explore.compose
 import androidx.compose.material3.ExperimentalMaterial3Api
 
@@ -409,92 +410,92 @@ private fun ModernExploreHeader(
     // 与书架 / 我的 / 首页同一套原生顶栏：壁纸/沉浸下透明，状态栏 inset 由组件内部补
     val topBarColors = pageTopBarColors(transparentWhenWallpaper = true, elevated = true)
     TopAppBar(
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = topBarColors.containerColor,
-                scrolledContainerColor = topBarColors.containerColor,
-                navigationIconContentColor = topBarColors.contentColor,
-                titleContentColor = topBarColors.contentColor,
-                actionIconContentColor = topBarColors.contentColor,
-            ),
-            title = { Text(text = currentName, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-            modifier = modifier,
-            navigationIcon = mainTopBarNavIcon(),
-            actions = {
-                // 搜索书籍：图标入口，放在「发现页管理」左侧（此前收在三点菜单里）
-                if (currentSource != null) {
-                    IconButton(onClick = onSearchSource) {
-                        Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search), modifier = Modifier.size(AppIcons.lg))
-                    }
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = topBarColors.containerColor,
+            scrolledContainerColor = topBarColors.containerColor,
+            navigationIconContentColor = topBarColors.contentColor,
+            titleContentColor = topBarColors.contentColor,
+            actionIconContentColor = topBarColors.contentColor,
+        ),
+        title = { Text(text = currentName, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+        modifier = modifier,
+        navigationIcon = mainTopBarNavIcon(),
+        actions = {
+            // 搜索书籍：图标入口，放在「发现页管理」左侧（此前收在三点菜单里）
+            if (currentSource != null) {
+                IconButton(onClick = onSearchSource) {
+                    Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search), modifier = Modifier.size(AppIcons.lg))
                 }
-                if (hasSettings) {
-                    IconButton(onClick = onOpenSettings) {
-                        // 发现页管理=筛选/调节参数表单：用调节滑杆，比通用齿轮更贴语义
-                        Icon(
-                            imageVector = Icons.Outlined.Tune,
-                            contentDescription = stringResource(R.string.setting),
-                            modifier = Modifier.size(AppIcons.lg),
-                        )
-                    }
+            }
+            if (hasSettings) {
+                IconButton(onClick = onOpenSettings) {
+                    // 发现页管理=筛选/调节参数表单：用调节滑杆，比通用齿轮更贴语义
+                    Icon(
+                        imageVector = Icons.Outlined.Tune,
+                        contentDescription = stringResource(R.string.setting),
+                        modifier = Modifier.size(AppIcons.lg),
+                    )
                 }
-                Box {
-                    IconButton(onClick = { showMoreMenu = true }) {
-                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more), modifier = Modifier.size(AppIcons.lg))
-                    }
-                    DropdownMenu(expanded = showMoreMenu, onDismissRequest = { showMoreMenu = false }) {
-                        DropdownMenuItem(onClick = {
-                                showMoreMenu = false
-                                actions.onPagePick(controller.currentPage) { controller.skipPageTo(it) }
-                            }, text = { Text(text = stringResource(R.string.menu_page, controller.currentPage)) })
-                        DropdownMenuItem(onClick = {
-                                showMoreMenu = false
-                                onRefreshSource()
-                            }, text = { Text(text = stringResource(R.string.refresh)) })
-                        if (hasLoginUrl) {
-                            DropdownMenuItem(onClick = {
-                                    showMoreMenu = false
-                                    onLogin()
-                                }, text = { Text(text = stringResource(R.string.login)) })
-                        }
-                        DropdownMenuItem(onClick = {
-                                showMoreMenu = false
-                                actions.onAddAllToShelfClick()
-                            }, text = { Text(text = stringResource(R.string.add_all_to_shelf)) })
-                        val modeName = when (controller.layoutMode) {
-                            EXPLORE_LAYOUT_GRID -> stringResource(R.string.switch_layout_grid)
-                            EXPLORE_LAYOUT_WATERFALL -> stringResource(R.string.switch_layout_waterfall)
-                            else -> stringResource(R.string.switch_layout_list)
-                        }
-                        DropdownMenuItem(onClick = {
-                                showMoreMenu = false
-                                controller.switchLayout()
-                            }, text = { Text(text = stringResource(R.string.switch_layout_current, modeName)) })
-                        // 列表布局没有列数概念，不显示选列入口
-                        if (controller.layoutMode != EXPLORE_LAYOUT_LIST) {
-                            DropdownMenuItem(onClick = {
-                                    showMoreMenu = false
-                                    actions.onColumnPick(controller.effectiveColumnCount()) {
-                                        controller.selectColumnCount(it)
-                                    }
-                                }, text = { Text(text = stringResource(R.string.select_column_count)) })
-                        }
-                        DropdownMenuItem(onClick = {
-                                showMoreMenu = false
-                                actions.onShowBlockRuleClick()
-                            }, text = { Text(text = stringResource(R.string.explore_block_rule)) })
-                        // 与旧版长按书源菜单里的「编辑」同一动作，作用于当前选中的书源
-                        DropdownMenuItem(onClick = {
-                                showMoreMenu = false
-                                onEditSource()
-                            }, text = { Text(text = stringResource(R.string.edit)) })
-                        HorizontalDivider()
-                        DropdownMenuItem(onClick = {
-                                showMoreMenu = false
-                                onSwitchLegacy()
-                            }, text = { Text(text = stringResource(R.string.switch_to_old_explore)) })
-                    }
+            }
+            Box {
+                IconButton(onClick = { showMoreMenu = true }) {
+                    Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more), modifier = Modifier.size(AppIcons.lg))
                 }
-            },
-        )
+                DropdownMenu(expanded = showMoreMenu, onDismissRequest = { showMoreMenu = false }) {
+                    DropdownMenuItem(onClick = {
+                        showMoreMenu = false
+                        actions.onPagePick(controller.currentPage) { controller.skipPageTo(it) }
+                    }, text = { Text(text = stringResource(R.string.menu_page, controller.currentPage)) })
+                    DropdownMenuItem(onClick = {
+                        showMoreMenu = false
+                        onRefreshSource()
+                    }, text = { Text(text = stringResource(R.string.refresh)) })
+                    if (hasLoginUrl) {
+                        DropdownMenuItem(onClick = {
+                            showMoreMenu = false
+                            onLogin()
+                        }, text = { Text(text = stringResource(R.string.login)) })
+                    }
+                    DropdownMenuItem(onClick = {
+                        showMoreMenu = false
+                        actions.onAddAllToShelfClick()
+                    }, text = { Text(text = stringResource(R.string.add_all_to_shelf)) })
+                    val modeName = when (controller.layoutMode) {
+                        EXPLORE_LAYOUT_GRID -> stringResource(R.string.switch_layout_grid)
+                        EXPLORE_LAYOUT_WATERFALL -> stringResource(R.string.switch_layout_waterfall)
+                        else -> stringResource(R.string.switch_layout_list)
+                    }
+                    DropdownMenuItem(onClick = {
+                        showMoreMenu = false
+                        controller.switchLayout()
+                    }, text = { Text(text = stringResource(R.string.switch_layout_current, modeName)) })
+                    // 列表布局没有列数概念，不显示选列入口
+                    if (controller.layoutMode != EXPLORE_LAYOUT_LIST) {
+                        DropdownMenuItem(onClick = {
+                            showMoreMenu = false
+                            actions.onColumnPick(controller.effectiveColumnCount()) {
+                                controller.selectColumnCount(it)
+                            }
+                        }, text = { Text(text = stringResource(R.string.select_column_count)) })
+                    }
+                    DropdownMenuItem(onClick = {
+                        showMoreMenu = false
+                        actions.onShowBlockRuleClick()
+                    }, text = { Text(text = stringResource(R.string.explore_block_rule)) })
+                    // 与旧版长按书源菜单里的「编辑」同一动作，作用于当前选中的书源
+                    DropdownMenuItem(onClick = {
+                        showMoreMenu = false
+                        onEditSource()
+                    }, text = { Text(text = stringResource(R.string.edit)) })
+                    HorizontalDivider()
+                    DropdownMenuItem(onClick = {
+                        showMoreMenu = false
+                        onSwitchLegacy()
+                    }, text = { Text(text = stringResource(R.string.switch_to_old_explore)) })
+                }
+            }
+        },
+    )
 }
 
 /**
@@ -533,52 +534,51 @@ private fun ModernExploreSettingsSheet(
     }
 
     AlertDialog(
-    onDismissRequest = { dismissWithRefresh() },
-    title = {
-        Text(text = stringResource(R.string.setting), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                FlexWrapLayout(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .verticalScroll(rememberScrollState()),
-                    items = items.map { item ->
-                        val style = item.kind.style()
-                        FlexWrapItemSpec(
-                            style = style,
-                            fillLine = style.layout_flexBasisPercent < 0f && style.layout_flexGrow <= 0f,
-                        )
-                    },
-                    // 表单读的是字，不是分类区的胶囊流：项间距按参考分支 RowUiForm 的 margin
-                    // （4dp/6dp → 8dp/12dp）收紧，而不是分类区那套 14dp
-                    horizontalSpacing = AppDimens.exploreFormItemSpacingHorizontal,
-                    verticalSpacing = AppDimens.exploreFormItemSpacingVertical,
-                ) { index ->
-                    val item = items[index]
-                    ExploreKindItem(
-                        kind = item.kind,
-                        sourceUrl = sourceUrl,
-                        controller = kindsController,
-                        actions = kindsActions,
-                        onSelected = if (item.kind.type == ExploreKind.Type.select) {
-                            {
-                                // select 选中即关闭（对齐参考分支 dismissOnSelect），
-                                // 关闭前必须标记变更，否则刷新信号在关闭路径上丢失
-                                formChanged = true
-                                dismissWithRefresh()
-                            }
-                        } else {
-                            null
-                        },
-                        onFormChanged = { formChanged = true },
+        onDismissRequest = { dismissWithRefresh() },
+        title = {
+            Text(text = stringResource(R.string.setting), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            FlexWrapLayout(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState()),
+                items = items.map { item ->
+                    val style = item.kind.style()
+                    FlexWrapItemSpec(
+                        style = style,
+                        fillLine = style.layout_flexBasisPercent < 0f && style.layout_flexGrow <= 0f,
                     )
-                }
-    },
-    confirmButton = {
-        Button(onClick = { dismissWithRefresh() }) { Text(text = stringResource(R.string.confirm)) }
-    },
-)
+                },
+                // 表单读的是字，不是分类区的胶囊流：项间距按参考分支 RowUiForm 的 margin
+                // （4dp/6dp → 8dp/12dp）收紧，而不是分类区那套 14dp
+                horizontalSpacing = AppDimens.exploreFormItemSpacingHorizontal,
+                verticalSpacing = AppDimens.exploreFormItemSpacingVertical,
+            ) { index ->
+                val item = items[index]
+                ExploreKindItem(
+                    kind = item.kind,
+                    sourceUrl = sourceUrl,
+                    controller = kindsController,
+                    actions = kindsActions,
+                    onSelected = if (item.kind.type == ExploreKind.Type.select) {
+                        {
+                            // select 选中即关闭（对齐参考分支 dismissOnSelect），
+                            // 关闭前必须标记变更，否则刷新信号在关闭路径上丢失
+                            formChanged = true
+                            dismissWithRefresh()
+                        }
+                    } else {
+                        null
+                    },
+                    onFormChanged = { formChanged = true },
+                )
+            }
+        },
+        confirmButton = {
+            Button(onClick = { dismissWithRefresh() }) { Text(text = stringResource(R.string.confirm)) }
+        },
+    )
 }
 
 /**

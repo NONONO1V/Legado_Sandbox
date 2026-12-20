@@ -16,9 +16,9 @@ class PunctuationRulesTest {
     @Test
     fun `收尾标点覆盖中英文常见形态`() {
         listOf(
-            "，", "。", "：", "？", "！", "、",      // 中文句读
-            "”", "’", "）", "》", "】", "」", "；",   // 中文收尾引号/括号/分号
-            ",", ".", "?", "!", ":", ";", ")", "]", "}", ">" // 半角
+            "，", "。", "：", "？", "！", "、", // 中文句读
+            "”", "’", "）", "》", "】", "」", "；", // 中文收尾引号/括号/分号
+            ",", ".", "?", "!", ":", ";", ")", "]", "}", ">", // 半角
         ).forEach { punct ->
             assertTrue("「$punct」应被识别为收尾标点", PunctuationRules.isPostPunctuation(punct))
         }
@@ -27,8 +27,8 @@ class PunctuationRulesTest {
     @Test
     fun `起首标点覆盖中英文常见形态`() {
         listOf(
-            "“", "‘", "（", "《", "【", "「",  // 中文起首
-            "(", "<", "[", "{",                // 半角
+            "“", "‘", "（", "《", "【", "「", // 中文起首
+            "(", "<", "[", "{", // 半角
         ).forEach { punct ->
             assertTrue("「$punct」应被识别为起首标点", PunctuationRules.isPrePunctuation(punct))
         }

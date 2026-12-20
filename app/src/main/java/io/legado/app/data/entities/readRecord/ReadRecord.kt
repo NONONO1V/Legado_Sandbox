@@ -16,5 +16,5 @@ data class ReadRecord(
     @ColumnInfo(defaultValue = "")
     var durChapterTitle: String = "",
     @ColumnInfo(defaultValue = "0")
-    var durChapterIndex: Int = 0
+    var durChapterIndex: Int = 0,
 )

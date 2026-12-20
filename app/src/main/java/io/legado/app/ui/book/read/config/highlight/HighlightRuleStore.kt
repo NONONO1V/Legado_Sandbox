@@ -164,8 +164,10 @@ object HighlightRuleStore {
      * 迁移与读取都幂等，重复调用不会叠加。
      */
     private fun migrateLegacySpacing(rule: HighlightRule): HighlightRule {
-        val allSidesUnset = rule.bgSpacingLeft == 0f && rule.bgSpacingRight == 0f &&
-            rule.bgSpacingTop == 0f && rule.bgSpacingBottom == 0f
+        val allSidesUnset = rule.bgSpacingLeft == 0f &&
+            rule.bgSpacingRight == 0f &&
+            rule.bgSpacingTop == 0f &&
+            rule.bgSpacingBottom == 0f
         if (!allSidesUnset || (rule.bgSpacingH == 0f && rule.bgSpacingV == 0f)) return rule
         return rule.copy(
             bgSpacingLeft = rule.bgSpacingH,

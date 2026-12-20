@@ -36,7 +36,6 @@ import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.List
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.foundation.clickable
-import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -115,9 +114,9 @@ class AutoReadDialog : BaseComposeDialogFragment() {
                     )
                 }
                 Slider(value = speed.toFloat(), onValueChange = { speed = it.roundToInt().coerceIn(SpeedRange) }, modifier = Modifier.fillMaxWidth(), valueRange = 1f..120f, steps = 118, onValueChangeFinished = {
-                        ReadBookConfig.autoReadSpeed = speed
-                        upTtsSpeechRate()
-                    })
+                    ReadBookConfig.autoReadSpeed = speed
+                    upTtsSpeechRate()
+                })
                 ListItem(
                     headlineContent = {
                         Text(
@@ -168,9 +167,9 @@ class AutoReadDialog : BaseComposeDialogFragment() {
                     modifier = Modifier.clickable(
                         enabled = true,
                         onClick = {
-                        callBack?.showMenuBar()
-                        dismissAllowingStateLoss()
-                    },
+                            callBack?.showMenuBar()
+                            dismissAllowingStateLoss()
+                        },
                     ),
                 )
                 ListItem(
@@ -197,9 +196,9 @@ class AutoReadDialog : BaseComposeDialogFragment() {
                     modifier = Modifier.clickable(
                         enabled = true,
                         onClick = {
-                        callBack?.autoPageStop()
-                        dismissAllowingStateLoss()
-                    },
+                            callBack?.autoPageStop()
+                            dismissAllowingStateLoss()
+                        },
                     ),
                 )
                 ListItem(
@@ -226,11 +225,11 @@ class AutoReadDialog : BaseComposeDialogFragment() {
                     modifier = Modifier.clickable(
                         enabled = true,
                         onClick = {
-                        (activity as? BaseReadBookActivity)?.showPageAnimConfig {
-                            (activity as? ReadBookActivity)?.upPageAnim()
-                            ReadBook.loadContent(false)
-                        }
-                    },
+                            (activity as? BaseReadBookActivity)?.showPageAnimConfig {
+                                (activity as? ReadBookActivity)?.upPageAnim()
+                                ReadBook.loadContent(false)
+                            }
+                        },
                     ),
                 )
             }

@@ -183,21 +183,23 @@ interface UrlRecordDao {
      * @param keyword 搜索关键词，为null则不过滤
      * @return 符合条件的URL记录
      */
-    @Query("""
-        SELECT * FROM url_records 
+    @Query(
+        """
+        SELECT * FROM url_records
         WHERE (:domain IS NULL OR domain = :domain)
         AND (:sourceName IS NULL OR sourceName = :sourceName)
         AND (:method IS NULL OR method = :method)
         AND (:success IS NULL OR (:success AND responseCode >= 200 AND responseCode < 300) OR (NOT :success AND (responseCode < 200 OR responseCode >= 300)))
         AND (:keyword IS NULL OR url LIKE '%' || :keyword || '%' OR domain LIKE '%' || :keyword || '%' OR sourceName LIKE '%' || :keyword || '%')
         ORDER BY timestamp DESC
-    """)
+    """,
+    )
     fun flowFilter(
         domain: String?,
         sourceName: String?,
         method: String?,
         success: Boolean?,
-        keyword: String?
+        keyword: String?,
     ): Flow<List<UrlRecord>>
 
     /**
@@ -213,5 +215,4 @@ interface UrlRecordDao {
      */
     @Query("SELECT DISTINCT method FROM url_records ORDER BY method")
     fun flowAllMethods(): Flow<List<String>>
-
 }

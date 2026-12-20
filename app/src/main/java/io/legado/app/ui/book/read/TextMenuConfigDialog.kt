@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.book.read
 
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -152,7 +153,7 @@ fun TextMenuConfigDialogContent(
             )
         }
 
-                Dialog(
+        Dialog(
             onDismissRequest = onDismiss,
             properties = DialogProperties(dismissOnBackPress = true, dismissOnClickOutside = true),
         ) {
@@ -172,91 +173,87 @@ fun TextMenuConfigDialogContent(
                                 }
                             },
                             actions = {
-
-                                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                                                    IconButton(onClick = { showProcessTextConfig = true }) {
-                                                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu))
-                                                    }
-                                                }
-
+                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                                    IconButton(onClick = { showProcessTextConfig = true }) {
+                                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu))
+                                    }
+                                }
                             },
                         )
                     }
 
                     Text(
-                    text = stringResource(R.string.text_menu_config_desc),
-                    style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
-                    modifier = Modifier.padding(
-                    horizontal = AppSpacing.lg,
-                    vertical = AppSpacing.sm,
-                    ),
+                        text = stringResource(R.string.text_menu_config_desc),
+                        style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                        modifier = Modifier.padding(
+                            horizontal = AppSpacing.lg,
+                            vertical = AppSpacing.sm,
+                        ),
                     )
 
                     TextMenuVisibleCountRow(
-                    count = visibleCount,
-                    onCountChange = { count ->
-                    TextMenuConfig.setTextMenuVisibleCount(context, count)
-                    visibleCount = TextMenuConfig.getTextMenuVisibleCount(context)
-                    },
+                        count = visibleCount,
+                        onCountChange = { count ->
+                            TextMenuConfig.setTextMenuVisibleCount(context, count)
+                            visibleCount = TextMenuConfig.getTextMenuVisibleCount(context)
+                        },
                     )
 
                     LazyColumn(
-                    state = listState,
-                    modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f, fill = false),
+                        state = listState,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f, fill = false),
                     ) {
-                    items(menuItems, key = { it.id }) { item ->
-                    ReorderableItem(reorderableState, key = item.id) { isDragging ->
-                    MenuItemRow(
-                    item = item,
-                    title = customTitles[item.id]
-                    ?: TextMenuConfig.getDefaultMenuTitle(context, item),
-                    isChecked = item.id !in hiddenIds,
-                    onEditClick = { editingItem = item },
-                    onCheckedChange = { checked ->
-                    val newHiddenIds = hiddenIds.toMutableSet()
-                    if (checked) {
-                    newHiddenIds.remove(item.id)
-                    } else {
-                    newHiddenIds.add(item.id)
+                        items(menuItems, key = { it.id }) { item ->
+                            ReorderableItem(reorderableState, key = item.id) { isDragging ->
+                                MenuItemRow(
+                                    item = item,
+                                    title = customTitles[item.id]
+                                        ?: TextMenuConfig.getDefaultMenuTitle(context, item),
+                                    isChecked = item.id !in hiddenIds,
+                                    onEditClick = { editingItem = item },
+                                    onCheckedChange = { checked ->
+                                        val newHiddenIds = hiddenIds.toMutableSet()
+                                        if (checked) {
+                                            newHiddenIds.remove(item.id)
+                                        } else {
+                                            newHiddenIds.add(item.id)
+                                        }
+                                        TextMenuConfig.setHiddenMenuItemIds(context, newHiddenIds)
+                                        hiddenIds = newHiddenIds
+                                    },
+                                    dragModifier = Modifier
+                                        .zIndex(if (isDragging) 1f else 0f)
+                                        .longPressDraggableHandle(
+                                            onDragStarted = {
+                                                hapticFeedback.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
+                                            },
+                                            onDragStopped = {
+                                                hapticFeedback.performHapticFeedback(HapticFeedbackType.GestureEnd)
+                                            },
+                                        ),
+                                )
+                            }
+                        }
                     }
-                    TextMenuConfig.setHiddenMenuItemIds(context, newHiddenIds)
-                    hiddenIds = newHiddenIds
-                    },
-                    dragModifier = Modifier
-                    .zIndex(if (isDragging) 1f else 0f)
-                    .longPressDraggableHandle(
-                    onDragStarted = {
-                    hapticFeedback.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
-                    },
-                    onDragStopped = {
-                    hapticFeedback.performHapticFeedback(HapticFeedbackType.GestureEnd)
-                    },
-                    ),
-                    )
-                    }
-                    }
-                    }
-
 
                     Row(
-                    modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(AppSpacing.lg),
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(AppSpacing.lg),
+                        horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
-                    TextButton(onClick = {
-                    TextMenuConfig.resetToDefault(context)
-                    hiddenIds = emptySet()
-                    customTitles = emptyMap()
-                    visibleCount = TextMenuConfig.DEFAULT_VISIBLE_COUNT
-                    menuItems = TextMenuConfig.getAllMenuItems(context)
-                    context.toastOnUi(resetTip)
-                    }) { Text(text = stringResource(R.string.reset_to_default)) }
-                    TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.close)) }
+                        TextButton(onClick = {
+                            TextMenuConfig.resetToDefault(context)
+                            hiddenIds = emptySet()
+                            customTitles = emptyMap()
+                            visibleCount = TextMenuConfig.DEFAULT_VISIBLE_COUNT
+                            menuItems = TextMenuConfig.getAllMenuItems(context)
+                            context.toastOnUi(resetTip)
+                        }) { Text(text = stringResource(R.string.reset_to_default)) }
+                        TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.close)) }
                     }
-
                 }
             }
         }
@@ -339,38 +336,43 @@ fun EditMenuTitleDialog(
     var value by remember(title) { mutableStateOf(title) }
 
     AlertDialog(
-    onDismissRequest = onDismiss,
-    title = {
-        Text(text = stringResource(R.string.text_menu_edit_title), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                Text(
-                    text = stringResource(R.string.text_menu_edit_name),
-                    style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
-                )
-                OutlinedTextField(value = value, onValueChange = { value = it }, modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = AppSpacing.xs), singleLine = true, placeholder = { Text(text = defaultTitle) })
-                Text(
-                    text = stringResource(R.string.text_menu_edit_name_desc),
-                    style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
-                    modifier = Modifier.padding(top = AppSpacing.sm),
-                )
-    },
-    dismissButton = {
-        TextButton(onClick = onDismiss) {
+        onDismissRequest = onDismiss,
+        title = {
+            Text(text = stringResource(R.string.text_menu_edit_title), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            Text(
+                text = stringResource(R.string.text_menu_edit_name),
+                style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+            )
+            OutlinedTextField(
+                value = value,
+                onValueChange = { value = it },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = AppSpacing.xs),
+                singleLine = true,
+                placeholder = { Text(text = defaultTitle) },
+            )
+            Text(
+                text = stringResource(R.string.text_menu_edit_name_desc),
+                style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                modifier = Modifier.padding(top = AppSpacing.sm),
+            )
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
                 Text(text = stringResource(R.string.cancel))
             }
-    },
-    confirmButton = {
-        Button(
+        },
+        confirmButton = {
+            Button(
                 onClick = { onConfirm(value) },
             ) {
                 Text(text = stringResource(R.string.confirm))
             }
-    },
-)
+        },
+    )
 }
 
 @Composable
@@ -409,7 +411,7 @@ fun ProcessTextConfigContent(
         )
     }
 
-        Dialog(
+    Dialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(dismissOnBackPress = true, dismissOnClickOutside = true),
     ) {
@@ -433,69 +435,67 @@ fun ProcessTextConfigContent(
                 }
 
                 Text(
-                text = stringResource(R.string.process_text_menu_config_desc),
-                style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
-                modifier = Modifier.padding(
-                horizontal = AppSpacing.lg,
-                vertical = AppSpacing.sm,
-                ),
+                    text = stringResource(R.string.process_text_menu_config_desc),
+                    style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                    modifier = Modifier.padding(
+                        horizontal = AppSpacing.lg,
+                        vertical = AppSpacing.sm,
+                    ),
                 )
 
                 if (processTextApps.isEmpty()) {
-                Box(
-                modifier = Modifier
-                .fillMaxWidth()
-                .padding(AppSpacing.xxxl),
-                contentAlignment = Alignment.Center,
-                ) {
-                Text(
-                text = stringResource(R.string.no_process_text_apps),
-                style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
-                )
-                }
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(AppSpacing.xxxl),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = stringResource(R.string.no_process_text_apps),
+                            style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                        )
+                    }
                 } else {
-                LazyColumn(
-                modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f, fill = false),
-                ) {
-                items(processTextApps, key = { it.key }) { appInfo ->
-                ProcessTextAppRow(
-                appInfo = appInfo,
-                title = customTitles[appInfo.key] ?: appInfo.label,
-                isChecked = appInfo.key !in hiddenItems,
-                onEditClick = { editingAppInfo = appInfo },
-                onCheckedChange = { checked ->
-                val newHiddenItems = hiddenItems.toMutableSet()
-                if (checked) {
-                newHiddenItems.remove(appInfo.key)
-                } else {
-                newHiddenItems.add(appInfo.key)
+                    LazyColumn(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f, fill = false),
+                    ) {
+                        items(processTextApps, key = { it.key }) { appInfo ->
+                            ProcessTextAppRow(
+                                appInfo = appInfo,
+                                title = customTitles[appInfo.key] ?: appInfo.label,
+                                isChecked = appInfo.key !in hiddenItems,
+                                onEditClick = { editingAppInfo = appInfo },
+                                onCheckedChange = { checked ->
+                                    val newHiddenItems = hiddenItems.toMutableSet()
+                                    if (checked) {
+                                        newHiddenItems.remove(appInfo.key)
+                                    } else {
+                                        newHiddenItems.add(appInfo.key)
+                                    }
+                                    TextMenuConfig.setHiddenProcessTextItems(context, newHiddenItems)
+                                    hiddenItems = newHiddenItems
+                                },
+                            )
+                        }
+                    }
                 }
-                TextMenuConfig.setHiddenProcessTextItems(context, newHiddenItems)
-                hiddenItems = newHiddenItems
-                },
-                )
-                }
-                }
-                }
-
 
                 Row(
-                modifier = Modifier
-                .fillMaxWidth()
-                .padding(AppSpacing.lg),
-                horizontalArrangement = Arrangement.SpaceBetween,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(AppSpacing.lg),
+                    horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
-                TextButton(onClick = {
-                TextMenuConfig.resetProcessTextConfig(context)
-                hiddenItems = emptySet()
-                customTitles = emptyMap()
-                context.toastOnUi(resetTip)
-                }) { Text(text = stringResource(R.string.reset_to_default)) }
-                TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.close)) }
+                    TextButton(onClick = {
+                        TextMenuConfig.resetProcessTextConfig(context)
+                        hiddenItems = emptySet()
+                        customTitles = emptyMap()
+                        context.toastOnUi(resetTip)
+                    }) { Text(text = stringResource(R.string.reset_to_default)) }
+                    TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.close)) }
                 }
-
             }
         }
     }

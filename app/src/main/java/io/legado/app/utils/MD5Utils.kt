@@ -18,13 +18,9 @@ object MD5Utils {
             DigestUtil.digester("MD5")
         }
 
-    fun md5Encode(str: String?): String {
-        return MD5Digester.digestHex(str)
-    }
+    fun md5Encode(str: String?): String = MD5Digester.digestHex(str)
 
-    fun md5Encode(inputStream: InputStream): String {
-        return MD5Digester.digestHex(inputStream)
-    }
+    fun md5Encode(inputStream: InputStream): String = MD5Digester.digestHex(inputStream)
 
     fun md5Encode16(str: String): String {
         var reStr = md5Encode(str)

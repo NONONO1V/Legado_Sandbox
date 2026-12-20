@@ -19,7 +19,6 @@ import io.legado.app.utils.LogUtils
 import io.legado.app.utils.getPrefBoolean
 import io.legado.app.utils.postEvent
 
-
 /**
  * Created by GKF on 2018/1/6.
  * 监听耳机键
@@ -117,5 +116,4 @@ class MediaButtonReceiver : BroadcastReceiver() {
             }
         }
     }
-
 }

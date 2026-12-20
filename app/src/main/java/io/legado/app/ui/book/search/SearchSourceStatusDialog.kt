@@ -166,7 +166,6 @@ private fun StatusRow(
     record: SourceSearchRecord,
     onOpenSource: () -> Unit,
 ) {
-
     val fonts = LocalAppFonts.current
     val status = record.status
     val slow = record.duration > SlowThresholdMs
@@ -181,7 +180,7 @@ private fun StatusRow(
             SourceSearchRecord.Status.SUCCESS -> R.string.success
             SourceSearchRecord.Status.EMPTY -> R.string.search_status_empty
             SourceSearchRecord.Status.FAILED -> R.string.search_status_failed
-        }
+        },
     )
     val statusColor = when (status) {
         SourceSearchRecord.Status.PENDING -> MaterialTheme.colorScheme.onSurfaceVariant

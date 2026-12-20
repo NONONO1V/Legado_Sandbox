@@ -8,7 +8,8 @@ import io.legado.app.model.AutoTaskProtocol
 import io.legado.app.model.Debug
 import io.legado.app.utils.stackTraceStr
 
-class AutoTaskDebugViewModel(application: Application) : BaseViewModel(application),
+class AutoTaskDebugViewModel(application: Application) :
+    BaseViewModel(application),
     Debug.Callback {
 
     var task: AutoTaskRule? = null
@@ -73,7 +74,5 @@ class AutoTaskDebugViewModel(application: Application) : BaseViewModel(applicati
         Debug.cancelDebug(true)
     }
 
-    private fun normalizeScript(script: String): String {
-        return AutoTask.normalizeScript(script)
-    }
+    private fun normalizeScript(script: String): String = AutoTask.normalizeScript(script)
 }

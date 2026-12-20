@@ -7,7 +7,6 @@ import io.legado.app.utils.startService
 
 object Download {
 
-
     /**
      * 启动下载服务
      * @param context 上下文
@@ -22,5 +21,4 @@ object Download {
             putExtra("sourceUrl", sourceUrl)
         }
     }
-
 }

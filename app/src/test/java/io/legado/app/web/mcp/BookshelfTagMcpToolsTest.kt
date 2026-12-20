@@ -54,13 +54,12 @@ class BookshelfTagMcpToolsTest {
         name: String,
         json: String = "{}",
         repo: BookTagRepository = repository(),
-    ): Map<String, Any?>? =
-        BookshelfTagMcpTools.call(
-            name,
-            JsonParser.parseString(json).asJsonObject,
-            repo,
-            { null },
-        )
+    ): Map<String, Any?>? = BookshelfTagMcpTools.call(
+        name,
+        JsonParser.parseString(json).asJsonObject,
+        repo,
+        { null },
+    )
 
     private fun info(url: String, customTag: String?, group: Long = 0L) = BookTagInfo(
         bookUrl = url,
@@ -86,8 +85,7 @@ class BookshelfTagMcpToolsTest {
     private fun warnings(result: Map<String, Any?>): List<String> = result["warnings"] as List<String>
 
     @Suppress("UNCHECKED_CAST")
-    private fun data(result: Map<String, Any?>): Map<String, Any?> =
-        result["normalized_data"] as Map<String, Any?>
+    private fun data(result: Map<String, Any?>): Map<String, Any?> = result["normalized_data"] as Map<String, Any?>
 
     @Test
     fun `tools exposes the 13 tag tools`() {

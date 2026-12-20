@@ -6,7 +6,5 @@ import android.view.View
 
 class SlideInBottomAnimation : BaseAnimation {
 
-
-    override fun getAnimators(view: View): Array<Animator> =
-        arrayOf(ObjectAnimator.ofFloat(view, "translationY", view.measuredHeight.toFloat(), 0f))
+    override fun getAnimators(view: View): Array<Animator> = arrayOf(ObjectAnimator.ofFloat(view, "translationY", view.measuredHeight.toFloat(), 0f))
 }

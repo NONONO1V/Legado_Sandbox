@@ -40,25 +40,21 @@ interface RecycleBinRepository {
                 AppConfig.sourceRecycleBinEnabled = value
             }
 
-        override fun flowAll(): Flow<List<SourceRecycleBin>> =
-            appDb.sourceRecycleBinDao.flowAll()
+        override fun flowAll(): Flow<List<SourceRecycleBin>> = appDb.sourceRecycleBinDao.flowAll()
 
-        override fun flowByType(type: String): Flow<List<SourceRecycleBin>> =
-            appDb.sourceRecycleBinDao.flowByType(type)
+        override fun flowByType(type: String): Flow<List<SourceRecycleBin>> = appDb.sourceRecycleBinDao.flowByType(type)
 
         override suspend fun cleanupExpired() = withContext(Dispatchers.IO) {
             SourceRecycleBinHelp.cleanupExpired()
         }
 
-        override suspend fun hasConflict(item: SourceRecycleBin): Boolean =
-            withContext(Dispatchers.IO) {
-                SourceRecycleBinHelp.hasConflict(item)
-            }
+        override suspend fun hasConflict(item: SourceRecycleBin): Boolean = withContext(Dispatchers.IO) {
+            SourceRecycleBinHelp.hasConflict(item)
+        }
 
-        override suspend fun restore(item: SourceRecycleBin, overwrite: Boolean) =
-            withContext(Dispatchers.IO) {
-                SourceRecycleBinHelp.restore(item, overwrite)
-            }
+        override suspend fun restore(item: SourceRecycleBin, overwrite: Boolean) = withContext(Dispatchers.IO) {
+            SourceRecycleBinHelp.restore(item, overwrite)
+        }
 
         override suspend fun delete(items: List<SourceRecycleBin>) = withContext(Dispatchers.IO) {
             appDb.sourceRecycleBinDao.delete(*items.toTypedArray())

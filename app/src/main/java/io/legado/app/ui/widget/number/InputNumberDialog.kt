@@ -162,8 +162,7 @@ private fun InputNumberDialogContent(
     onConfirm: (Int) -> Unit,
 ) {
     // 小数模式只在显示层除以 10，内部值与回调仍是整数（与旧转轮 displayedValues 同口径）。
-    fun formatValue(value: Int): String =
-        if (isDecimalMode) (value / 10.0).toString() else value.toString()
+    fun formatValue(value: Int): String = if (isDecimalMode) (value / 10.0).toString() else value.toString()
 
     // 输入框文本是唯一可编辑状态，编辑过程中不回写归一化后的数值，
     // 避免每敲一位就 coerce 导致打字被中途改写（如 20 → 2 → 夹到 10 → 补 0 变 100）。

@@ -7,7 +7,7 @@ import androidx.core.graphics.withSave
 inline fun CanvasRecorder.recordIfNeeded(
     width: Int,
     height: Int,
-    block: Canvas.() -> Unit
+    block: Canvas.() -> Unit,
 ): Boolean {
     if (!needRecord()) return false
     record(width, height, block)
@@ -37,7 +37,7 @@ inline fun CanvasRecorder.recordIfNeededThenDraw(
     canvas: Canvas,
     width: Int,
     height: Int,
-    block: Canvas.() -> Unit
+    block: Canvas.() -> Unit,
 ) {
     recordIfNeeded(width, height, block)
     draw(canvas)

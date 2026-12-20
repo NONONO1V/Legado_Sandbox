@@ -35,11 +35,11 @@ import kotlinx.coroutines.cancelChildren
 import splitties.init.appCtx
 import kotlin.text.trim
 
-
 @SuppressLint("StaticFieldLeak")
 @Suppress("unused")
 object AudioPlay : CoroutineScope by MainScope() {
     private const val PROGRESS_SAVE_INTERVAL = 15_000L
+
     /**
      * 播放模式枚举
      */
@@ -47,15 +47,14 @@ object AudioPlay : CoroutineScope by MainScope() {
         LIST_END_STOP,
         SINGLE_LOOP,
         RANDOM,
-        LIST_LOOP;
+        LIST_LOOP,
+        ;
 
-        fun next(): PlayMode {
-            return when (this) {
-                LIST_END_STOP -> SINGLE_LOOP
-                SINGLE_LOOP -> RANDOM
-                RANDOM -> LIST_LOOP
-                LIST_LOOP -> LIST_END_STOP
-            }
+        fun next(): PlayMode = when (this) {
+            LIST_END_STOP -> SINGLE_LOOP
+            SINGLE_LOOP -> RANDOM
+            RANDOM -> LIST_LOOP
+            LIST_LOOP -> LIST_END_STOP
         }
     }
 
@@ -129,7 +128,7 @@ object AudioPlay : CoroutineScope by MainScope() {
         bookSource = book.getBookSource()
         durChapterIndex = book.durChapterIndex
         durChapterPos = book.durChapterPos
-        PlayMode.entries.getOrNull(book.getPlayMode())?.let{
+        PlayMode.entries.getOrNull(book.getPlayMode())?.let {
             playMode = it
             postEvent(EventBus.PLAY_MODE_CHANGED, it)
         }
@@ -156,7 +155,7 @@ object AudioPlay : CoroutineScope by MainScope() {
             deviceId = AppConst.androidId,
             bookName = book.name,
             bookAuthor = book.author,
-            chapterTitle = book.durChapterTitle.orEmpty()
+            chapterTitle = book.durChapterTitle.orEmpty(),
         )
         ReadSessionRecorder.flush()
     }
@@ -170,7 +169,7 @@ object AudioPlay : CoroutineScope by MainScope() {
             deviceId = AppConst.androidId,
             bookName = book.name,
             bookAuthor = book.author,
-            chapterTitle = book.durChapterTitle.orEmpty()
+            chapterTitle = book.durChapterTitle.orEmpty(),
         )
     }
 
@@ -314,7 +313,7 @@ object AudioPlay : CoroutineScope by MainScope() {
     fun upDurChapter() {
         val book = book ?: return
         durChapter = appDb.bookChapterDao.getChapter(book.bookUrl, durChapterIndex)
-        //章节 end 存的是上次播放实测到的时长；历史数据里可能混进过 TIME_UNSET，别拿它当进度条 max
+        // 章节 end 存的是上次播放实测到的时长；历史数据里可能混进过 TIME_UNSET，别拿它当进度条 max
         durAudioSize = durChapter?.end?.takeIf { it > 0 }?.toInt() ?: 0
         val title = durChapter?.title ?: appCtx.getString(R.string.data_loading)
         postEvent(EventBus.AUDIO_SUB_TITLE, title)
@@ -522,9 +521,9 @@ object AudioPlay : CoroutineScope by MainScope() {
                     book.durChapterTitle = it.getDisplayTitle(
                         ContentProcessor.get(book.name, book.origin).getTitleReplaceRules(),
                         book.getUseReplaceRule(),
-                        replaceBook = book.toReplaceBook()
+                        replaceBook = book.toReplaceBook(),
                     )
-                    SourceCallBack.callBackBook(SourceCallBack.SAVE_READ, bookSource, book, it,durTime.toString())
+                    SourceCallBack.callBackBook(SourceCallBack.SAVE_READ, bookSource, book, it, durTime.toString())
                 }
             }
             book.update()
@@ -568,10 +567,8 @@ object AudioPlay : CoroutineScope by MainScope() {
      * 判断是否播放到结尾
      * @return 是否播放到结尾
      */
-    private fun isPlayToEnd(): Boolean {
-        return durChapterIndex + 1 == simulatedChapterSize
-                && durChapterPos == durAudioSize
-    }
+    private fun isPlayToEnd(): Boolean = durChapterIndex + 1 == simulatedChapterSize &&
+        durChapterPos == durAudioSize
 
     /**
      * 注册回调
@@ -615,5 +612,4 @@ object AudioPlay : CoroutineScope by MainScope() {
         fun upLyric(lyric: String?)
         fun upLyricP(position: Int)
     }
-
 }

@@ -5,7 +5,7 @@ import androidx.room.Entity
 
 @Entity(
     tableName = "ttsEngineRuntime",
-    primaryKeys = ["engineId"]
+    primaryKeys = ["engineId"],
 )
 data class TtsEngineRuntimeEntity(
     var engineId: String = "",
@@ -18,5 +18,5 @@ data class TtsEngineRuntimeEntity(
     @ColumnInfo(defaultValue = "{}")
     var voiceParamsJson: String = "{}",
     @ColumnInfo(defaultValue = "0")
-    var updatedAt: Long = 0L
+    var updatedAt: Long = 0L,
 )

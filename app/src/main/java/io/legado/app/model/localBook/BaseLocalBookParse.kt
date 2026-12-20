@@ -17,5 +17,4 @@ interface BaseLocalBookParse {
     fun getContent(book: Book, chapter: BookChapter): String?
 
     fun getImage(book: Book, href: String): InputStream?
-
 }

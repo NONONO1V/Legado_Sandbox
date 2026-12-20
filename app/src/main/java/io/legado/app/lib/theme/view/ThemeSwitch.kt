@@ -41,5 +41,4 @@ class ThemeSwitch(context: Context, attrs: AttributeSet) : SwitchCompat(context,
             }
         }
     }
-
 }

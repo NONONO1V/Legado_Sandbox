@@ -48,7 +48,7 @@ object JsSourceMarshaller {
         if (json.isNullOrBlank()) return result
         val array = runCatching { GSON.fromJson(json, JsonArray::class.java) }.getOrNull()
             ?: throw NoStackTraceException(
-                appCtx.getString(R.string.js_source_error_result_type, "search/explore")
+                appCtx.getString(R.string.js_source_error_result_type, "search/explore"),
             )
         array.forEach { element ->
             val jsonObject = element as? JsonObject ?: return@forEach
@@ -76,7 +76,7 @@ object JsSourceMarshaller {
         if (json.isNullOrBlank()) return
         val jsonObject = runCatching { GSON.fromJson(json, JsonObject::class.java) }.getOrNull()
             ?: throw NoStackTraceException(
-                appCtx.getString(R.string.js_source_error_result_type, "getBookInfo")
+                appCtx.getString(R.string.js_source_error_result_type, "getBookInfo"),
             )
         jsonObject.entrySet().forEach { (key, value) ->
             if (value.isJsonNull) return@forEach
@@ -156,7 +156,7 @@ object JsSourceMarshaller {
         if (json.isNullOrBlank()) return chapters
         val array = runCatching { GSON.fromJson(json, JsonArray::class.java) }.getOrNull()
             ?: throw NoStackTraceException(
-                appCtx.getString(R.string.js_source_error_result_type, "getChapters")
+                appCtx.getString(R.string.js_source_error_result_type, "getChapters"),
             )
         array.forEach { element ->
             val jsonObject = element as? JsonObject ?: return@forEach

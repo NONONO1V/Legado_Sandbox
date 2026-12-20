@@ -60,7 +60,8 @@ import java.io.InputStream
  * 脚本语音引擎朗读
  */
 @SuppressLint("UnsafeOptInUsageError")
-class ScriptTtsReadAloudService : BaseReadAloudService(),
+class ScriptTtsReadAloudService :
+    BaseReadAloudService(),
     Player.Listener {
     private val exoPlayer: ExoPlayer by lazy {
         ExoPlayer.Builder(this).build()
@@ -72,7 +73,7 @@ class ScriptTtsReadAloudService : BaseReadAloudService(),
         SimpleCache(
             File(cacheDir, "ttsEngineV2_cache"),
             LeastRecentlyUsedCacheEvictor(128 * 1024 * 1024),
-            StandaloneDatabaseProvider(appCtx)
+            StandaloneDatabaseProvider(appCtx),
         )
     }
     private val cacheDataSinkFactory by lazy {
@@ -252,7 +253,7 @@ class ScriptTtsReadAloudService : BaseReadAloudService(),
 
     private suspend fun preDownloadAudiosStream(
         ttsEngine: TtsEngineSetting,
-        downloaderChannel: Channel<Downloader>
+        downloaderChannel: Channel<Downloader>,
     ) {
         val textChapter = getPreparedNextTextChapter() ?: return
         val contentList = textChapter.getNeedReadAloud(0, readAloudByPage, 0, 1)
@@ -272,7 +273,7 @@ class ScriptTtsReadAloudService : BaseReadAloudService(),
 
     private fun createDataSourceFactory(
         ttsEngine: TtsEngineSetting,
-        speakText: String
+        speakText: String,
     ): CacheDataSource.Factory {
         val upstreamFactory = DataSource.Factory {
             InputStreamDataSource {
@@ -286,7 +287,8 @@ class ScriptTtsReadAloudService : BaseReadAloudService(),
                     }.onFailure {
                         when (it) {
                             is InterruptedException,
-                            is CancellationException -> Unit
+                            is CancellationException,
+                            -> Unit
 
                             else -> pauseReadAloud()
                         }
@@ -308,71 +310,59 @@ class ScriptTtsReadAloudService : BaseReadAloudService(),
             .createDownloader(request)
     }
 
-    private fun createMediaSource(factory: DataSource.Factory, fileName: String): MediaSource {
-        return DefaultMediaSourceFactory(this)
-            .setDataSourceFactory(factory)
-            .setLoadErrorHandlingPolicy(loadErrorHandlingPolicy)
-            .createMediaSource(MediaItem.fromUri(fileName))
-    }
+    private fun createMediaSource(factory: DataSource.Factory, fileName: String): MediaSource = DefaultMediaSourceFactory(this)
+        .setDataSourceFactory(factory)
+        .setLoadErrorHandlingPolicy(loadErrorHandlingPolicy)
+        .createMediaSource(MediaItem.fromUri(fileName))
 
     private suspend fun getSpeakStream(
         ttsEngine: TtsEngineSetting,
-        speakText: String
-    ): InputStream? {
-        return try {
-            var engine = TtsEngineStore.ensureVoiceCatalog(ttsEngine)
-            if (engine.activeVoiceId.isNullOrBlank()) {
-                engine.effectiveVoices().firstOrNull()?.let { voice ->
-                    engine = engine.copy(activeVoiceId = voice.id)
-                }
+        speakText: String,
+    ): InputStream? = try {
+        var engine = TtsEngineStore.ensureVoiceCatalog(ttsEngine)
+        if (engine.activeVoiceId.isNullOrBlank()) {
+            engine.effectiveVoices().firstOrNull()?.let { voice ->
+                engine = engine.copy(activeVoiceId = voice.id)
             }
-            val response = TtsScriptEngineClient.getSynthesisResponse(
-                engine = engine,
-                text = speakText,
-                speed = speechRate,
-                volume = engine.effectiveVolume(),
-                pitch = engine.effectivePitch(),
-                coroutineContext = currentCoroutineContext()
-            )
-            currentCoroutineContext().ensureActive()
-            downloadErrorNo = 0
-            response.body.byteStream()
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Throwable) {
-            downloadErrorNo++
-            AppLog.put("脚本语音合成失败\n${e.localizedMessage}", e)
-            e.printOnDebug()
-            if (downloadErrorNo > 5) {
-                AppLog.put("TTS服务器连续5次错误，已暂停阅读。", e, true)
-                throw e
-            }
-            AppLog.put("TTS下载音频出错，使用无声音频代替。\n朗读文本：$speakText")
-            null
         }
+        val response = TtsScriptEngineClient.getSynthesisResponse(
+            engine = engine,
+            text = speakText,
+            speed = speechRate,
+            volume = engine.effectiveVolume(),
+            pitch = engine.effectivePitch(),
+            coroutineContext = currentCoroutineContext(),
+        )
+        currentCoroutineContext().ensureActive()
+        downloadErrorNo = 0
+        response.body.byteStream()
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Throwable) {
+        downloadErrorNo++
+        AppLog.put("脚本语音合成失败\n${e.localizedMessage}", e)
+        e.printOnDebug()
+        if (downloadErrorNo > 5) {
+            AppLog.put("TTS服务器连续5次错误，已暂停阅读。", e, true)
+            throw e
+        }
+        AppLog.put("TTS下载音频出错，使用无声音频代替。\n朗读文本：$speakText")
+        null
     }
 
-    private fun md5SpeakFileName(content: String, textChapter: TextChapter? = this.textChapter): String {
-        return MD5Utils.md5Encode16(textChapter?.title ?: "") + "_" +
-                MD5Utils.md5Encode16("${TtsEngineStore.activeEngineId()}-|-$speechRate-|-$content")
-    }
+    private fun md5SpeakFileName(content: String, textChapter: TextChapter? = this.textChapter): String = MD5Utils.md5Encode16(textChapter?.title ?: "") + "_" +
+        MD5Utils.md5Encode16("${TtsEngineStore.activeEngineId()}-|-$speechRate-|-$content")
 
     private fun createSilentSound(fileName: String) {
         val file = createSpeakFile(fileName)
         file.writeBytes(resources.openRawResource(R.raw.silent_sound).readBytes())
     }
 
-    private fun hasSpeakFile(name: String): Boolean {
-        return FileUtils.exist("${ttsFolderPath}$name.mp3")
-    }
+    private fun hasSpeakFile(name: String): Boolean = FileUtils.exist("${ttsFolderPath}$name.mp3")
 
-    private fun getSpeakFileAsMd5(name: String): File {
-        return File("${ttsFolderPath}$name.mp3")
-    }
+    private fun getSpeakFileAsMd5(name: String): File = File("${ttsFolderPath}$name.mp3")
 
-    private fun createSpeakFile(name: String): File {
-        return FileUtils.createFileIfNotExist("${ttsFolderPath}$name.mp3")
-    }
+    private fun createSpeakFile(name: String): File = FileUtils.createFileIfNotExist("${ttsFolderPath}$name.mp3")
 
     private fun createSpeakFile(name: String, inputStream: InputStream) {
         FileUtils.createFileIfNotExist("${ttsFolderPath}$name.mp3").outputStream().use { out ->
@@ -389,15 +379,16 @@ class ScriptTtsReadAloudService : BaseReadAloudService(),
         val titleMd5 = MD5Utils.md5Encode16(textChapter?.title ?: "")
         FileUtils.listDirsAndFiles(ttsFolderPath)?.forEach {
             val isSilentSound = it.length() == 2160L
-            if ((!it.name.startsWith(titleMd5)
-                        && System.currentTimeMillis() - it.lastModified() > 600000)
-                || isSilentSound
+            if ((
+                    !it.name.startsWith(titleMd5) &&
+                        System.currentTimeMillis() - it.lastModified() > 600000
+                    ) ||
+                isSilentSound
             ) {
                 FileUtils.delete(it.absolutePath)
             }
         }
     }
-
 
     override fun pauseReadAloud(abandonFocus: Boolean) {
         super.pauseReadAloud(abandonFocus)
@@ -434,8 +425,8 @@ class ScriptTtsReadAloudService : BaseReadAloudService(),
             val sleep = exoPlayer.duration / speakTextLength
             val start = speakTextLength * exoPlayer.currentPosition / exoPlayer.duration
             for (i in start..contentList[nowSpeak].length) {
-                if (pageIndex + 1 < textChapter.pageSize
-                    && readAloudNumber + i > textChapter.getReadLength(pageIndex + 1)
+                if (pageIndex + 1 < textChapter.pageSize &&
+                    readAloudNumber + i > textChapter.getReadLength(pageIndex + 1)
                 ) {
                     pageIndex++
                     ReadBook.moveToNextPage()
@@ -538,14 +529,9 @@ class ScriptTtsReadAloudService : BaseReadAloudService(),
         File(filePath).delete()
     }
 
-    override fun aloudServicePendingIntent(actionStr: String): PendingIntent? {
-        return servicePendingIntent<ScriptTtsReadAloudService>(actionStr)
-    }
+    override fun aloudServicePendingIntent(actionStr: String): PendingIntent? = servicePendingIntent<ScriptTtsReadAloudService>(actionStr)
 
     class CustomLoadErrorHandlingPolicy : DefaultLoadErrorHandlingPolicy(0) {
-        override fun getRetryDelayMsFor(loadErrorInfo: LoadErrorHandlingPolicy.LoadErrorInfo): Long {
-            return C.TIME_UNSET
-        }
+        override fun getRetryDelayMsFor(loadErrorInfo: LoadErrorHandlingPolicy.LoadErrorInfo): Long = C.TIME_UNSET
     }
-
 }

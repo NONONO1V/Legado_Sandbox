@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.autoTask
 import androidx.compose.material3.ExperimentalMaterial3Api
 
@@ -54,10 +55,8 @@ class AutoTaskDebugActivity : BaseComposeActivity() {
     companion object {
         private const val EXTRA_TASK_ID = "taskId"
 
-        fun startIntent(context: Context, id: String): Intent {
-            return Intent(context, AutoTaskDebugActivity::class.java).apply {
-                putExtra(EXTRA_TASK_ID, id)
-            }
+        fun startIntent(context: Context, id: String): Intent = Intent(context, AutoTaskDebugActivity::class.java).apply {
+            putExtra(EXTRA_TASK_ID, id)
         }
     }
 
@@ -99,16 +98,16 @@ class AutoTaskDebugActivity : BaseComposeActivity() {
 
         Column(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
             TopAppBar(
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    ),
-                    title = { Text(text = stringResource(R.string.auto_task_debug), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                    navigationIcon = {
-                                IconButton(onClick = { finish() }) {
-                                    Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                                }
-                            },
-                )
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                ),
+                title = { Text(text = stringResource(R.string.auto_task_debug), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                navigationIcon = {
+                    IconButton(onClick = { finish() }) {
+                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                    }
+                },
+            )
             if (running) {
                 Box(
                     modifier = Modifier.fillMaxWidth().padding(AppSpacing.sm),

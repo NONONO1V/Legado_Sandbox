@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.about
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.ui.text.font.FontWeight
@@ -61,24 +62,24 @@ private fun AboutScreen(
 ) {
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                ),
-                title = { Text(text = stringResource(R.string.about), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                navigationIcon = {
-                        IconButton(onClick = onBackClick) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                        }
-                    },
-                actions = {
-                        IconButton(onClick = onShareClick) {
-                            Icon(imageVector = Icons.Outlined.Upload, contentDescription = stringResource(R.string.share))
-                        }
-                        IconButton(onClick = onScoringClick) {
-                            Icon(imageVector = Icons.Outlined.Star, contentDescription = stringResource(R.string.scoring))
-                        }
-                    },
-            )
+            colors = TopAppBarDefaults.topAppBarColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer,
+            ),
+            title = { Text(text = stringResource(R.string.about), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+            navigationIcon = {
+                IconButton(onClick = onBackClick) {
+                    Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                }
+            },
+            actions = {
+                IconButton(onClick = onShareClick) {
+                    Icon(imageVector = Icons.Outlined.Upload, contentDescription = stringResource(R.string.share))
+                }
+                IconButton(onClick = onScoringClick) {
+                    Icon(imageVector = Icons.Outlined.Star, contentDescription = stringResource(R.string.scoring))
+                }
+            },
+        )
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -123,22 +124,20 @@ private fun AboutHeader(modifier: Modifier = Modifier) {
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
-
-                    Column(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.app_name_sandbox),
-                            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface),
-                        )
-                        Text(
-                            text = summaryText,
-                            style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
-                            modifier = Modifier.padding(top = AppSpacing.sm),
-                        )
-                    }
-
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Text(
+                    text = stringResource(R.string.app_name_sandbox),
+                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface),
+                )
+                Text(
+                    text = summaryText,
+                    style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
+                    modifier = Modifier.padding(top = AppSpacing.sm),
+                )
+            }
         }
     }
 }

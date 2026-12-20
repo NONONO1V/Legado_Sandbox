@@ -190,8 +190,7 @@ object BookshelfTagMcpTools {
 
     // --------------------------------------------------------------- entry
 
-    fun call(name: String, arguments: JsonObject): Map<String, Any?>? =
-        call(name, arguments, defaultRepository(), BookshelfMcpTools::resolveBook)
+    fun call(name: String, arguments: JsonObject): Map<String, Any?>? = call(name, arguments, defaultRepository(), BookshelfMcpTools::resolveBook)
 
     /**
      * 供测试注入 DAO/配置与书籍定位器的重载。
@@ -217,8 +216,7 @@ object BookshelfTagMcpTools {
         }
     }
 
-    private fun defaultRepository(): BookTagRepository =
-        BookTagRepository(appDb.bookDao, appDb.bookGroupDao, AndroidBookTagConfig(appCtx))
+    private fun defaultRepository(): BookTagRepository = BookTagRepository(appDb.bookDao, appDb.bookGroupDao, AndroidBookTagConfig(appCtx))
 
     private suspend fun dispatch(
         name: String,
@@ -439,7 +437,8 @@ object BookshelfTagMcpTools {
         resolveBook: (JsonObject) -> Book?,
     ): Book {
         require(
-            arguments.has("book_url") || arguments.has("work_key") ||
+            arguments.has("book_url") ||
+                arguments.has("work_key") ||
                 (arguments.has("name") && arguments.has("author")),
         ) { "book_url, work_key or name+author is required" }
         return resolveBook(arguments)

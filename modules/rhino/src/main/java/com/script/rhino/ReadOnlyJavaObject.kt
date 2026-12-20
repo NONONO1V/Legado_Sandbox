@@ -11,13 +11,10 @@ class ReadOnlyJavaObject(
     staticType: Class<*>?,
     private val blockedMethods: Set<String> = emptySet(),
     private val onBlockedMethod: ((String) -> Unit)? = null,
-) :
-    CatchableNativeJavaObject(scope, javaObject, staticType) {
+) : CatchableNativeJavaObject(scope, javaObject, staticType) {
 
-    private fun isBlockedMethod(name: String): Boolean {
-        return blockedMethods.any { method ->
-            name == method || name.startsWith("$method(")
-        }
+    private fun isBlockedMethod(name: String): Boolean = blockedMethods.any { method ->
+        name == method || name.startsWith("$method(")
     }
 
     override fun has(name: String, start: Scriptable): Boolean {
@@ -53,7 +50,7 @@ class ReadOnlyJavaObject(
     override fun put(
         name: String,
         start: Scriptable,
-        value: Any?
+        value: Any?,
     ) {
         // do nothing
     }
@@ -76,5 +73,4 @@ class ReadOnlyJavaObject(
             )
         }
     }
-
 }

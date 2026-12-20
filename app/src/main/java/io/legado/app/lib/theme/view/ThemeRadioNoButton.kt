@@ -21,8 +21,7 @@ import io.legado.app.utils.getCompatColor
  * 通过自定义 Selector 绘制圆形边框 + 选中填充，
  * 支持通过 `isBottomBackground` 属性切换底部背景模式（使用 bottomBackground 色 vs primaryText 色）。
  */
-class ThemeRadioNoButton(context: Context, attrs: AttributeSet) :
-    AppCompatRadioButton(context, attrs) {
+class ThemeRadioNoButton(context: Context, attrs: AttributeSet) : AppCompatRadioButton(context, attrs) {
 
     private val isBottomBackground: Boolean
 
@@ -58,7 +57,7 @@ class ThemeRadioNoButton(context: Context, attrs: AttributeSet) :
                     Selector.colorBuild()
                         .setDefaultColor(textColor)
                         .setCheckedColor(checkedTextColor)
-                        .create()
+                        .create(),
                 )
             }
             else -> {
@@ -80,11 +79,9 @@ class ThemeRadioNoButton(context: Context, attrs: AttributeSet) :
                     Selector.colorBuild()
                         .setDefaultColor(defaultTextColor)
                         .setCheckedColor(checkedTextColor)
-                        .create()
+                        .create(),
                 )
             }
         }
-
     }
-
 }

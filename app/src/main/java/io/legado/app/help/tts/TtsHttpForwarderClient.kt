@@ -11,13 +11,9 @@ import java.io.InputStream
 
 object TtsHttpForwarderClient {
 
-    fun sampleText(voice: TtsVoice?): String {
-        return voice?.sampleText?.takeIf { it.isNotBlank() } ?: DEFAULT_TTS_PREVIEW_TEXT
-    }
+    fun sampleText(voice: TtsVoice?): String = voice?.sampleText?.takeIf { it.isNotBlank() } ?: DEFAULT_TTS_PREVIEW_TEXT
 
-    fun buildVoicesUrl(engine: TtsEngineSetting): HttpUrl {
-        return engine.effectiveVoicesUrl().toHttpUrl()
-    }
+    fun buildVoicesUrl(engine: TtsEngineSetting): HttpUrl = engine.effectiveVoicesUrl().toHttpUrl()
 
     fun buildSynthesisUrl(
         engine: TtsEngineSetting,
@@ -25,7 +21,7 @@ object TtsHttpForwarderClient {
         voiceId: String? = engine.activeVoiceId,
         speed: Int = engine.effectiveSpeed(),
         volume: Int = engine.effectiveVolume(),
-        pitch: Int = engine.effectivePitch()
+        pitch: Int = engine.effectivePitch(),
     ): HttpUrl {
         val builder = buildUrl(engine.baseUrl, engine.synthesisPath).newBuilder()
         builder.addQueryParameter(engine.textParam.ifBlank { "text" }, text)
@@ -50,7 +46,7 @@ object TtsHttpForwarderClient {
         }
         val body = AnalyzeUrl(
             engine.effectiveVoicesUrl(),
-            source = engine
+            source = engine,
         ).getStrResponseAwait().body
         return parseVoices(body.orEmpty())
     }
@@ -61,7 +57,7 @@ object TtsHttpForwarderClient {
         voiceId: String? = engine.activeVoiceId,
         speed: Int = engine.effectiveSpeed(),
         volume: Int = engine.effectiveVolume(),
-        pitch: Int = engine.effectivePitch()
+        pitch: Int = engine.effectivePitch(),
     ): Response {
         val voice = engine.effectiveVoices().firstOrNull { it.id == voiceId }
         val analyzeUrl = AnalyzeUrl(
@@ -73,7 +69,7 @@ object TtsHttpForwarderClient {
             voiceId = voiceId,
             voiceName = voice?.name,
             source = engine,
-            readTimeout = 300 * 1000L
+            readTimeout = 300 * 1000L,
         )
         val checkJs = engine.loginCheckJs
         return runCatching {
@@ -100,10 +96,8 @@ object TtsHttpForwarderClient {
         voiceId: String? = engine.activeVoiceId,
         speed: Int = engine.effectiveSpeed(),
         volume: Int = engine.effectiveVolume(),
-        pitch: Int = engine.effectivePitch()
-    ): InputStream {
-        return getSynthesisResponse(engine, text, voiceId, speed, volume, pitch).body.byteStream()
-    }
+        pitch: Int = engine.effectivePitch(),
+    ): InputStream = getSynthesisResponse(engine, text, voiceId, speed, volume, pitch).body.byteStream()
 
     fun parseVoices(body: String): List<TtsVoice> {
         val trimmed = body.trim()
@@ -125,23 +119,19 @@ object TtsHttpForwarderClient {
         voiceId: String? = engine.activeVoiceId,
         speed: Int = engine.effectiveSpeed(),
         volume: Int = engine.effectiveVolume(),
-        pitch: Int = engine.effectivePitch()
-    ): String {
-        return listOf(
-            engine.id,
-            engine.effectiveSynthesisUrl(),
-            voiceId.orEmpty(),
-            speed.coerceIn(0, 100).toString(),
-            volume.coerceIn(0, 100).toString(),
-            pitch.coerceIn(0, 100).toString(),
-            text
-        ).joinToString("-|-")
-    }
+        pitch: Int = engine.effectivePitch(),
+    ): String = listOf(
+        engine.id,
+        engine.effectiveSynthesisUrl(),
+        voiceId.orEmpty(),
+        speed.coerceIn(0, 100).toString(),
+        volume.coerceIn(0, 100).toString(),
+        pitch.coerceIn(0, 100).toString(),
+        text,
+    ).joinToString("-|-")
 
-    private fun parseVoiceArray(array: JsonArray): List<TtsVoice> {
-        return array.mapNotNull { element ->
-            element.takeIf { it.isJsonObject }?.asJsonObject?.let { parseVoiceObject(it) }
-        }
+    private fun parseVoiceArray(array: JsonArray): List<TtsVoice> = array.mapNotNull { element ->
+        element.takeIf { it.isJsonObject }?.asJsonObject?.let { parseVoiceObject(it) }
     }
 
     private fun parseVoiceObject(obj: JsonObject): TtsVoice? {
@@ -155,13 +145,11 @@ object TtsHttpForwarderClient {
             style = obj.stringValue("style"),
             tags = obj.tags(),
             sampleText = obj.stringValue("sample_text"),
-            extra = obj.get("extra")?.takeIf { it.isJsonObject }?.asJsonObject
+            extra = obj.get("extra")?.takeIf { it.isJsonObject }?.asJsonObject,
         )
     }
 
-    private fun JsonObject.stringValue(name: String): String? {
-        return get(name)?.takeIf { it.isJsonPrimitive }?.asString?.takeIf { it.isNotBlank() }
-    }
+    private fun JsonObject.stringValue(name: String): String? = get(name)?.takeIf { it.isJsonPrimitive }?.asString?.takeIf { it.isNotBlank() }
 
     private fun JsonObject.tags(): List<String> {
         val tagsElement = get("tags") ?: return emptyList()
@@ -171,10 +159,11 @@ object TtsHttpForwarderClient {
                     value.isNotBlank()
                 }
             }
-            tagsElement.isJsonPrimitive -> tagsElement.asString
-                .split(",", "，", "|", "/")
-                .map { it.trim() }
-                .filter { it.isNotEmpty() }
+            tagsElement.isJsonPrimitive ->
+                tagsElement.asString
+                    .split(",", "，", "|", "/")
+                    .map { it.trim() }
+                    .filter { it.isNotEmpty() }
             else -> emptyList()
         }
     }

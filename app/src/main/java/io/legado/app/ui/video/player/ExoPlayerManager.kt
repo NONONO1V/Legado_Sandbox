@@ -7,7 +7,6 @@ import android.os.Build
 import android.os.Message
 import android.view.Surface
 import android.view.SurfaceControl
-import androidx.annotation.RequiresApi
 import androidx.core.net.toUri
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.video.PlaceholderSurface
@@ -17,7 +16,6 @@ import com.shuyu.gsyvideoplayer.model.VideoOptionModel
 import com.shuyu.gsyvideoplayer.player.BasePlayerManager
 import io.legado.app.model.VideoPlay
 import tv.danmaku.ijk.media.player.IMediaPlayer
-
 
 /**
  * 播放器差异管理接口
@@ -32,15 +30,13 @@ class ExoPlayerManager : BasePlayerManager() {
     private var surfaceControl: SurfaceControl? = null
     private var videoSurface: Surface? = null
     private var mediaPlayer: Exo2MediaPlayer? = null
-    override fun getMediaPlayer(): IMediaPlayer? {
-        return mediaPlayer
-    }
+    override fun getMediaPlayer(): IMediaPlayer? = mediaPlayer
 
     override fun initVideoPlayer(
         context: Context,
         msg: Message,
         optionModelList: List<VideoOptionModel>?,
-        cacheManager: ICacheManager
+        cacheManager: ICacheManager,
     ) {
         mediaPlayer = Exo2MediaPlayer(context)
         mediaPlayer!!.setAudioStreamType(AudioManager.STREAM_MUSIC)
@@ -58,26 +54,26 @@ class ExoPlayerManager : BasePlayerManager() {
             mediaPlayer!!.setLooping(model.isLooping)
             mediaPlayer!!.setPreview(!model.getMapHeadData().isNullOrEmpty())
             if (model.isCache()) {
-                //通过管理器处理
+                // 通过管理器处理
                 cacheManager.doCacheLogic(
                     context,
                     mediaPlayer,
                     model.getUrl(),
                     model.getMapHeadData(),
-                    model.cachePath
+                    model.cachePath,
                 )
             } else {
-                //通过自己的内部缓存机制
+                // 通过自己的内部缓存机制
                 mediaPlayer!!.setCache(model.isCache())
                 mediaPlayer!!.setCacheDir(model.cachePath)
                 mediaPlayer!!.setOverrideExtension(model.getOverrideExtension())
                 mediaPlayer!!.setDataSource(
                     context,
                     model.getUrl().toUri(),
-                    model.getMapHeadData()
+                    model.getMapHeadData(),
                 )
             }
-            //很遗憾，EXO2的setSpeed只能在播放前生效
+            // 很遗憾，EXO2的setSpeed只能在播放前生效
             if (model.getSpeed() != 1f && model.getSpeed() > 0) {
                 mediaPlayer!!.setSpeed(model.getSpeed(), 1f)
             }
@@ -110,8 +106,8 @@ class ExoPlayerManager : BasePlayerManager() {
     }
 
     override fun setSpeed(speed: Float, soundTouch: Boolean) {
-        //很遗憾，EXO2的setSpeed只能在播放前生效
-        //Debuger.printfError("很遗憾，目前EXO2的setSpeed只能在播放前设置生效");
+        // 很遗憾，EXO2的setSpeed只能在播放前生效
+        // Debuger.printfError("很遗憾，目前EXO2的setSpeed只能在播放前设置生效");
         if (mediaPlayer != null) {
             try {
                 mediaPlayer!!.setSpeed(speed, 1f)
@@ -139,7 +135,7 @@ class ExoPlayerManager : BasePlayerManager() {
 
     override fun releaseSurface() {
         if (surface != null) {
-            //surface.release();
+            // surface.release();
             surface = null
         }
     }
@@ -168,9 +164,7 @@ class ExoPlayerManager : BasePlayerManager() {
         }
     }
 
-    override fun getBufferedPercentage(): Int {
-        return -1
-    }
+    override fun getBufferedPercentage(): Int = -1
 
     /**
      * 上一集
@@ -192,9 +186,7 @@ class ExoPlayerManager : BasePlayerManager() {
         mediaPlayer!!.next()
     }
 
-    override fun getNetSpeed(): Long {
-        return 0
-    }
+    override fun getNetSpeed(): Long = 0
 
     override fun setSpeedPlaying(speed: Float, soundTouch: Boolean) {
     }
@@ -272,9 +264,5 @@ class ExoPlayerManager : BasePlayerManager() {
         return 1
     }
 
-    override fun isSurfaceSupportLockCanvas(): Boolean {
-        return false
-    }
-
-
+    override fun isSurfaceSupportLockCanvas(): Boolean = false
 }

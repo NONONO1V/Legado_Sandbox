@@ -134,7 +134,7 @@ class ShareNoteTemplateManageActivity : BaseComposeActivity() {
                 onAddActionSelected = ::onAddActionSelected,
                 onDeleteConfirmed = ::deletePendingTemplate,
                 onDismissDialog = { dialogState = null },
-            )
+            ),
         )
     }
 
@@ -159,7 +159,7 @@ class ShareNoteTemplateManageActivity : BaseComposeActivity() {
 
     private fun refreshPreviews(
         entries: List<ShareNoteTemplateManager.Entry>,
-        force: Boolean = false
+        force: Boolean = false,
     ) {
         cancelPreviewJobs()
         val currentDirs = entries.mapTo(hashSetOf()) { it.dirName }
@@ -173,7 +173,7 @@ class ShareNoteTemplateManageActivity : BaseComposeActivity() {
                         context = this@ShareNoteTemplateManageActivity,
                         entry = entry,
                         force = force,
-                        style = style
+                        style = style,
                     )
                 } catch (e: CancellationException) {
                     throw e
@@ -233,15 +233,13 @@ class ShareNoteTemplateManageActivity : BaseComposeActivity() {
         }
     }
 
-    private fun templateActions(entry: ShareNoteTemplateManager.Entry): List<ShareNoteMenuAction> {
-        return buildList {
-            add(ShareNoteMenuAction(getString(R.string.share_note_action_preview)) { openPreview(entry) })
-            add(ShareNoteMenuAction(getString(R.string.share_note_action_copy)) { copyTemplate(entry, editAfterCopy = true) })
-            add(ShareNoteMenuAction(getString(R.string.share_note_export_html)) { exportHtml(entry) })
-            add(ShareNoteMenuAction(getString(R.string.share_note_export_zip)) { exportZip(entry) })
-            if (entry.source == ShareNoteTemplateManager.Source.LOCAL) {
-                add(ShareNoteMenuAction(getString(R.string.delete), danger = true) { confirmDelete(entry) })
-            }
+    private fun templateActions(entry: ShareNoteTemplateManager.Entry): List<ShareNoteMenuAction> = buildList {
+        add(ShareNoteMenuAction(getString(R.string.share_note_action_preview)) { openPreview(entry) })
+        add(ShareNoteMenuAction(getString(R.string.share_note_action_copy)) { copyTemplate(entry, editAfterCopy = true) })
+        add(ShareNoteMenuAction(getString(R.string.share_note_export_html)) { exportHtml(entry) })
+        add(ShareNoteMenuAction(getString(R.string.share_note_export_zip)) { exportZip(entry) })
+        if (entry.source == ShareNoteTemplateManager.Source.LOCAL) {
+            add(ShareNoteMenuAction(getString(R.string.delete), danger = true) { confirmDelete(entry) })
         }
     }
 
@@ -252,7 +250,7 @@ class ShareNoteTemplateManageActivity : BaseComposeActivity() {
                     context = this@ShareNoteTemplateManageActivity,
                     entry = entry,
                     force = true,
-                    style = shareStyleState.value
+                    style = shareStyleState.value,
                 )
             } catch (e: CancellationException) {
                 throw e
@@ -290,11 +288,13 @@ class ShareNoteTemplateManageActivity : BaseComposeActivity() {
             entry
         }
         editingEntry = editable
-        editTemplateLauncher.launch(Intent(this, CodeEditActivity::class.java).apply {
-            putExtra("title", editable.meta.name)
-            CodeEditLauncher.putText(this, ShareNoteTemplateManager.readTemplateHtml(editable))
-            putExtra("languageName", "text.html.basic")
-        })
+        editTemplateLauncher.launch(
+            Intent(this, CodeEditActivity::class.java).apply {
+                putExtra("title", editable.meta.name)
+                CodeEditLauncher.putText(this, ShareNoteTemplateManager.readTemplateHtml(editable))
+                putExtra("languageName", "text.html.basic")
+            },
+        )
     }
 
     private fun exportHtml(entry: ShareNoteTemplateManager.Entry) {
@@ -303,7 +303,7 @@ class ShareNoteTemplateManageActivity : BaseComposeActivity() {
             fileData = HandleFileContract.FileData(
                 "${safeFileName(entry.meta.name)}.html",
                 ShareNoteTemplateManager.exportHtmlBytes(entry),
-                "text/html"
+                "text/html",
             )
         }
     }
@@ -318,7 +318,7 @@ class ShareNoteTemplateManageActivity : BaseComposeActivity() {
                     fileData = HandleFileContract.FileData(
                         "${safeFileName(entry.meta.name)}.zip",
                         file,
-                        "application/zip"
+                        "application/zip",
                     )
                 }
             }.onFailure {
@@ -342,8 +342,6 @@ class ShareNoteTemplateManageActivity : BaseComposeActivity() {
         loadTemplates()
     }
 
-    private fun safeFileName(name: String): String {
-        return name.trim().ifBlank { "share_note_template" }
-            .replace(Regex("""[\\/:*?"<>|]"""), "_")
-    }
+    private fun safeFileName(name: String): String = name.trim().ifBlank { "share_note_template" }
+        .replace(Regex("""[\\/:*?"<>|]"""), "_")
 }

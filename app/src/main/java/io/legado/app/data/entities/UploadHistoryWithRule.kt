@@ -12,25 +12,23 @@ data class UploadHistoryWithRule(
     val ruleId: Long,
     val ruleSummary: String?,
     val success: Boolean,
-    val errorMsg: String?
+    val errorMsg: String?,
 ) {
-    fun toUploadHistory(): UploadHistory {
-        return UploadHistory(
-            id = id,
-            fileName = fileName,
-            fileSize = fileSize,
-            contentType = contentType,
-            uploadTime = uploadTime,
-            duration = duration,
-            downloadUrl = downloadUrl,
-            expireTime = expireTime,
-            ruleId = ruleId,
-            ruleSummary = ruleSummary ?: "",
-            success = success,
-            errorMsg = errorMsg
-        )
-    }
-    
+    fun toUploadHistory(): UploadHistory = UploadHistory(
+        id = id,
+        fileName = fileName,
+        fileSize = fileSize,
+        contentType = contentType,
+        uploadTime = uploadTime,
+        duration = duration,
+        downloadUrl = downloadUrl,
+        expireTime = expireTime,
+        ruleId = ruleId,
+        ruleSummary = ruleSummary ?: "",
+        success = success,
+        errorMsg = errorMsg,
+    )
+
     fun getDisplayRuleSummary(): String {
         val summary = ruleSummary ?: ""
         return if (summary.length > 6) {

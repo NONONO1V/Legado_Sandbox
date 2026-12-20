@@ -13,7 +13,7 @@ import io.legado.app.utils.getCompatColor
 
 class AccentBgTextView @JvmOverloads constructor(
     context: Context,
-    attrs: AttributeSet? = null
+    attrs: AttributeSet? = null,
 ) : AppCompatTextView(context, attrs) {
 
     private var radius = 0
@@ -46,7 +46,7 @@ class AccentBgTextView @JvmOverloads constructor(
                 Color.BLACK
             } else {
                 Color.WHITE
-            }
+            },
         )
     }
 }

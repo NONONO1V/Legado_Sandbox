@@ -112,15 +112,15 @@ class ServerConfigDialog() : BaseComposeDialogFragment() {
             maxWidth = DialogMaxWidth,
             title = stringResource(R.string.server_config),
             buttons = {
-                                TextButton(onClick = { this@ServerConfigDialog.dismissAllowingStateLoss() }) {
+                TextButton(onClick = { this@ServerConfigDialog.dismissAllowingStateLoss() }) {
                     Text(text = stringResource(R.string.cancel))
                 }
                 Spacer(modifier = Modifier.width(AppSpacing.sm))
                 Button(onClick = {
-                        original?.let {
-                            this@ServerConfigDialog.save(it, name, url, account, password)
-                        }
-                    }, enabled = original != null) {
+                    original?.let {
+                        this@ServerConfigDialog.save(it, name, url, account, password)
+                    }
+                }, enabled = original != null) {
                     Text(text = stringResource(R.string.action_save))
                 }
             },

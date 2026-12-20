@@ -7,5 +7,5 @@ data class CheckSourceResultEvent(
     val respondTime: Long,
     val message: String?,
     val errorType: String,
-    val checkTime: Long = System.currentTimeMillis()
+    val checkTime: Long = System.currentTimeMillis(),
 )

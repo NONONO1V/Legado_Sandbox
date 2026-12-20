@@ -134,5 +134,4 @@ object CookieStore : CookieManagerInterface {
     fun clear() {
         appDb.cookieDao.deleteOkHttp()
     }
-
 }

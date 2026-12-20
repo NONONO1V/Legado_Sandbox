@@ -13,12 +13,13 @@ import io.legado.app.help.book.CacheBookManifest
  */
 enum class CacheManageMode(
     @StringRes val titleRes: Int,
-    @BookType.Type val bookType: Int
+    @BookType.Type val bookType: Int,
 ) {
     BOOK(R.string.cache_manage_books, BookType.text),
     AUDIO(R.string.cache_manage_audio, BookType.audio),
     VIDEO(R.string.cache_manage_video, BookType.video),
-    MANGA(R.string.cache_manage_manga, BookType.image);
+    MANGA(R.string.cache_manage_manga, BookType.image),
+    ;
 
     /** 音视频的缓存内容是媒体文件，已缓存判定与统计走 ExoPlayer 媒体缓存 */
     val isMedia: Boolean
@@ -42,14 +43,14 @@ data class CacheBookItem(
     val storageSizeBytes: Long = 0L,
     val storageCalculated: Boolean = false,
     val manifest: CacheBookManifest? = null,
-    val inBookshelf: Boolean = true
+    val inBookshelf: Boolean = true,
 )
 
 /** 章节弹窗里的一项 */
 @Immutable
 data class CacheChapterItem(
     val chapter: BookChapter,
-    val cached: Boolean
+    val cached: Boolean,
 )
 
 /**
@@ -63,7 +64,7 @@ data class CacheChapterDialogState(
     val loading: Boolean = false,
     val error: String? = null,
     val selectedIndexes: Set<Int> = emptySet(),
-    val selectionMode: Boolean = false
+    val selectionMode: Boolean = false,
 ) {
     val selectedCount: Int
         get() = selectedIndexes.size
@@ -88,7 +89,7 @@ data class CacheManageUiState(
     val chapterDialog: CacheChapterDialogState? = null,
     val confirm: CacheManageConfirm? = null,
     val working: Boolean = false,
-    val error: String? = null
+    val error: String? = null,
 )
 
 /** 一次性事件：提示与"用缓存打开某章"（导航由 Activity 执行） */
@@ -111,11 +112,9 @@ fun interface CacheTaskStarter {
 /**
  * 书是否命中列表的搜索关键字（书名 / 作者 / 书源，忽略大小写）
  */
-internal fun CacheBookItem.matchesKey(key: String): Boolean {
-    return book.name.contains(key, true) ||
-        book.author.contains(key, true) ||
-        book.originName.contains(key, true)
-}
+internal fun CacheBookItem.matchesKey(key: String): Boolean = book.name.contains(key, true) ||
+    book.author.contains(key, true) ||
+    book.originName.contains(key, true)
 
 /** 章节按标题命中搜索关键字；空关键字视为全部命中 */
 internal fun List<BookChapter>.filterByKey(key: String): List<BookChapter> {
@@ -125,13 +124,11 @@ internal fun List<BookChapter>.filterByKey(key: String): List<BookChapter> {
 
 /** 章节弹窗的三态筛选 */
 internal fun List<CacheChapterItem>.applyChapterFilter(
-    filter: CacheChapterFilter
-): List<CacheChapterItem> {
-    return when (filter) {
-        CacheChapterFilter.ALL -> this
-        CacheChapterFilter.CACHED -> filter { it.cached }
-        CacheChapterFilter.UNCACHED -> filterNot { it.cached }
-    }
+    filter: CacheChapterFilter,
+): List<CacheChapterItem> = when (filter) {
+    CacheChapterFilter.ALL -> this
+    CacheChapterFilter.CACHED -> filter { it.cached }
+    CacheChapterFilter.UNCACHED -> filterNot { it.cached }
 }
 
 /**

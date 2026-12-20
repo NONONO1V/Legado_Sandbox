@@ -70,7 +70,9 @@ import androidx.compose.material3.Surface
  * `ImportAutoTaskDialog(source, finishOnDismiss)` 起 Fragment，导入完成后回传
  * `setFragmentResult(RESULT_KEY, …)` 让列表页刷新。
  */
-class ImportAutoTaskDialog() : BaseComposeDialogFragment(), CodeDialog.Callback {
+class ImportAutoTaskDialog() :
+    BaseComposeDialogFragment(),
+    CodeDialog.Callback {
 
     constructor(source: String, finishOnDismiss: Boolean = false) : this() {
         arguments = Bundle().apply {
@@ -104,7 +106,6 @@ class ImportAutoTaskDialog() : BaseComposeDialogFragment(), CodeDialog.Callback 
 
     @Composable
     override fun ComposeDialogContent() {
-
         val lifecycleOwner = LocalLifecycleOwner.current
         // 项目没引 runtime-livedata，LiveData 用 Observer 桥成 Compose 状态
         var error by remember { mutableStateOf<String?>(null) }
@@ -128,126 +129,124 @@ class ImportAutoTaskDialog() : BaseComposeDialogFragment(), CodeDialog.Callback 
         val parsed = success != null
         val hasResult = (success ?: 0) > 0
 
-                Surface(
+        Surface(
             modifier = Modifier.fillMaxWidth(),
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
             shape = MaterialTheme.shapes.small,
             border = if (1.dp > 0.dp) BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant) else null,
         ) {
             Column(modifier = Modifier.padding(PaddingValues(AppSpacing.lg))) {
+                Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.import_auto_task),
+                            style = MaterialTheme.typography.titleLarge.copy(color = MaterialTheme.colorScheme.primary),
+                            maxLines = 2,
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(AppSpacing.md))
 
-                                        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                Column(modifier = Modifier.weight(1f)) {
+                when {
+                    importing -> {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = AppSpacing.xxxl * 3),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            CircularProgressIndicator()
+                        }
+                    }
+
+                    hasError -> {
+                        Text(
+                            // ViewModel 给 errorLiveData 带了 "ImportError:" 前缀（旧版日志口径），展示时去掉
+                            text = error.orEmpty().removePrefix("ImportError:"),
+                            style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface).copy(color = MaterialTheme.colorScheme.error),
+                        )
+                    }
+
+                    !parsed -> {
+                        // 解析还没回来：首次解析由下面的 LaunchedEffect 触发
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = AppSpacing.xxxl * 3),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            CircularProgressIndicator()
+                        }
+                    }
+
+                    viewModel.allTasks.isEmpty() -> {
+                        run {
+                            val emptyModifier: Modifier = Modifier.fillMaxWidth()
+                            val emptyIcon: (@Composable () -> Unit)? = null
+                            val emptyTitle: String? = stringResource(R.string.wrong_format)
+                            val emptyDescription: String? = null
+                            val emptyTitleColor: Color? = null
+                            val emptyActions: (@Composable () -> Unit)? = null
+                            Column(
+                                modifier = emptyModifier.padding(horizontal = AppSpacing.xxl, vertical = AppSpacing.xxl),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.Center,
+                            ) {
+                                if (emptyIcon != null) {
+                                    Box(modifier = Modifier.padding(bottom = AppSpacing.lg)) {
+                                        emptyIcon()
+                                    }
+                                }
+                                if (emptyTitle != null) {
                                     Text(
-                                        text = stringResource(R.string.import_auto_task),
-                                        style = MaterialTheme.typography.titleLarge.copy(color = MaterialTheme.colorScheme.primary),
-                                        maxLines = 2,
+                                        text = emptyTitle,
+                                        style = MaterialTheme.typography.titleMedium.copy(textAlign = TextAlign.Center),
+                                        color = emptyTitleColor ?: MaterialTheme.colorScheme.onSurface,
                                     )
                                 }
-                            }
-                            Spacer(modifier = Modifier.height(AppSpacing.md))
-
-                            when {
-                                importing -> {
-                                    Box(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .heightIn(min = AppSpacing.xxxl * 3),
-                                        contentAlignment = Alignment.Center,
-                                    ) {
-                                        CircularProgressIndicator()
-                                    }
+                                if (emptyTitle != null && emptyDescription != null) {
+                                    Spacer(modifier = Modifier.height(AppSpacing.sm))
                                 }
-
-                                hasError -> {
+                                if (emptyDescription != null) {
                                     Text(
-                                        // ViewModel 给 errorLiveData 带了 "ImportError:" 前缀（旧版日志口径），展示时去掉
-                                        text = error.orEmpty().removePrefix("ImportError:"),
-                                        style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface).copy(color = MaterialTheme.colorScheme.error),
+                                        text = emptyDescription,
+                                        style = MaterialTheme.typography.bodyMedium.copy(textAlign = TextAlign.Center),
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
                                 }
-
-                                !parsed -> {
-                                    // 解析还没回来：首次解析由下面的 LaunchedEffect 触发
-                                    Box(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .heightIn(min = AppSpacing.xxxl * 3),
-                                        contentAlignment = Alignment.Center,
-                                    ) {
-                                        CircularProgressIndicator()
-                                    }
-                                }
-
-                                viewModel.allTasks.isEmpty() -> {
-                                    run {
-                                        val emptyModifier: Modifier = Modifier.fillMaxWidth()
-                                        val emptyIcon: (@Composable () -> Unit)? = null
-                                        val emptyTitle: String? = stringResource(R.string.wrong_format)
-                                        val emptyDescription: String? = null
-                                        val emptyTitleColor: Color? = null
-                                        val emptyActions: (@Composable () -> Unit)? = null
-                                        Column(
-                                            modifier = emptyModifier.padding(horizontal = AppSpacing.xxl, vertical = AppSpacing.xxl),
-                                            horizontalAlignment = Alignment.CenterHorizontally,
-                                            verticalArrangement = Arrangement.Center,
-                                        ) {
-                                            if (emptyIcon != null) {
-                                                Box(modifier = Modifier.padding(bottom = AppSpacing.lg)) {
-                                                    emptyIcon()
-                                                }
-                                            }
-                                            if (emptyTitle != null) {
-                                                Text(
-                                                    text = emptyTitle,
-                                                    style = MaterialTheme.typography.titleMedium.copy(textAlign = TextAlign.Center),
-                                                    color = emptyTitleColor ?: MaterialTheme.colorScheme.onSurface,
-                                                )
-                                            }
-                                            if (emptyTitle != null && emptyDescription != null) {
-                                                Spacer(modifier = Modifier.height(AppSpacing.sm))
-                                            }
-                                            if (emptyDescription != null) {
-                                                Text(
-                                                    text = emptyDescription,
-                                                    style = MaterialTheme.typography.bodyMedium.copy(textAlign = TextAlign.Center),
-                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                )
-                                            }
-                                            if (emptyActions != null) {
-                                                Spacer(modifier = Modifier.height(AppSpacing.lg))
-                                                emptyActions()
-                                            }
-                                        }
-                                    }
-                                }
-
-                                else -> {
-                                    ImportTaskList(rev)
+                                if (emptyActions != null) {
+                                    Spacer(modifier = Modifier.height(AppSpacing.lg))
+                                    emptyActions()
                                 }
                             }
+                        }
+                    }
 
-                            Spacer(modifier = Modifier.height(AppSpacing.md))
-                            Row(modifier = Modifier.fillMaxWidth()) {
-                                                TextButton(onClick = { dismissAllowingStateLoss() }) {
-                                    Text(text = stringResource(R.string.cancel))
-                                }
-                                Spacer(modifier = Modifier.width(AppSpacing.sm))
-                                Button(onClick = {
-                                        importing = true
-                                        viewModel.importSelect {
-                                            importing = false
-                                            parentFragmentManager.setFragmentResult(
-                                                RESULT_KEY,
-                                                bundleOf("refresh" to true),
-                                            )
-                                            dismissAllowingStateLoss()
-                                        }
-                                    }, enabled = hasResult && !importing) {
-                                    Text(text = stringResource(R.string.import_str))
-                                }
-                            }
+                    else -> {
+                        ImportTaskList(rev)
+                    }
+                }
 
+                Spacer(modifier = Modifier.height(AppSpacing.md))
+                Row(modifier = Modifier.fillMaxWidth()) {
+                    TextButton(onClick = { dismissAllowingStateLoss() }) {
+                        Text(text = stringResource(R.string.cancel))
+                    }
+                    Spacer(modifier = Modifier.width(AppSpacing.sm))
+                    Button(onClick = {
+                        importing = true
+                        viewModel.importSelect {
+                            importing = false
+                            parentFragmentManager.setFragmentResult(
+                                RESULT_KEY,
+                                bundleOf("refresh" to true),
+                            )
+                            dismissAllowingStateLoss()
+                        }
+                    }, enabled = hasResult && !importing) {
+                        Text(text = stringResource(R.string.import_str))
+                    }
+                }
             }
         }
 
@@ -263,10 +262,11 @@ class ImportAutoTaskDialog() : BaseComposeDialogFragment(), CodeDialog.Callback 
 
     @Composable
     private fun ImportTaskList(rev: Int) {
-
         val fonts = LocalAppFonts.current
+
         // rev 参与重组：ViewModel 的 ArrayList 状态变化靠它驱动
-        @Suppress("UNUSED_VARIABLE") val revisionTick = rev
+        @Suppress("UNUSED_VARIABLE")
+        val revisionTick = rev
         val selectAll = viewModel.isSelectAll
         val count = viewModel.selectCount
         val total = viewModel.allTasks.size
@@ -353,7 +353,6 @@ private fun ImportTaskRow(
     onCheckedChange: (Boolean) -> Unit,
     onViewSource: () -> Unit,
 ) {
-
     val fonts = LocalAppFonts.current
     Row(
         modifier = Modifier

@@ -20,8 +20,7 @@ object SourceVerificationHelp {
 
     private val waitTime = 1.minutes.inWholeNanoseconds
 
-    private fun getVerificationResultKey(source: BaseSource) =
-        getVerificationResultKey(source.getKey())
+    private fun getVerificationResultKey(source: BaseSource) = getVerificationResultKey(source.getKey())
 
     private fun getVerificationResultKey(sourceKey: String) = "${sourceKey}_verificationResult"
 
@@ -36,7 +35,7 @@ object SourceVerificationHelp {
         title: String,
         useBrowser: Boolean,
         refetchAfterSuccess: Boolean = true,
-        html: String? = null
+        html: String? = null,
     ): Pair<String, String> {
         source
             ?: throw NoStackTraceException("getVerificationResult parameter source cannot be null")
@@ -81,7 +80,7 @@ object SourceVerificationHelp {
         title: String,
         saveResult: Boolean? = false,
         refetchAfterSuccess: Boolean? = true,
-        html: String? = null
+        html: String? = null,
     ) {
         source ?: throw NoStackTraceException("startBrowser parameter source cannot be null")
         require(url.length < 64 * 1024) { "startBrowser parameter url too long" }
@@ -98,7 +97,6 @@ object SourceVerificationHelp {
         }
     }
 
-
     fun checkResult(sourceKey: String) {
         getResult(sourceKey) ?: setResult(sourceKey, "")
         val thread = IntentData.get<Thread>(getVerificationResultKey(sourceKey))
@@ -112,7 +110,7 @@ object SourceVerificationHelp {
     fun getResult(sourceKey: String): Pair<String, String>? {
         val pair = CacheManager.getFromMemory(getVerificationResultKey(sourceKey)) as? Pair<*, *>
             ?: return null
-        if (pair.first is String && pair.second is  String) {
+        if (pair.first is String && pair.second is String) {
             return pair.first as String to pair.second as String
         }
         return null

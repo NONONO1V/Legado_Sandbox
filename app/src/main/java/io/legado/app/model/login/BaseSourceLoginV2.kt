@@ -16,8 +16,7 @@ import io.legado.app.utils.isAbsUrl
  * - loginUrl 字段的登录 JS（LegadoT 语义，定时任务虚拟源即此形态）；
  * - JS 书源的 mainJs（NGJS 单文件书源形态）。
  */
-fun BaseSource.isLoginUiV2(): Boolean =
-    LoginUiV2.isV2(loginUi) || (loginUi.isNullOrBlank() && declaresLoginUiV2Functions())
+fun BaseSource.isLoginUiV2(): Boolean = LoginUiV2.isV2(loginUi) || (loginUi.isNullOrBlank() && declaresLoginUiV2Functions())
 
 /**
  * 判定 v2 登录界面能否渲染。两者都没有时（例如只写了 v2 标记、脚本里无函数的定时任务）
@@ -46,9 +45,7 @@ private fun BaseSource.jsEngineOrNull(): JsSourceEngine? {
  *
  * 必须经 [getLoginJs] 取脚本：`@js:` / `<js>` 外壳要剥掉，否则拼进待执行表达式会直接语法错误。
  */
-internal fun BaseSource.loginUiV2HostJs(): String? {
-    return getLoginJs()?.takeIf { it.isNotBlank() && !it.isAbsUrl() }
-}
+internal fun BaseSource.loginUiV2HostJs(): String? = getLoginJs()?.takeIf { it.isNotBlank() && !it.isAbsUrl() }
 
 /** 渲染一帧：返回 `{rows:[...]}` 原文，非法结构由 [LoginUiV2.parseRender] 判负 */
 fun BaseSource.evalLoginUiV2(stateJson: String): String? {

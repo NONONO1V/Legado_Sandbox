@@ -57,79 +57,78 @@ fun TagGridDialog(
     itemSpecs: List<FlexWrapItemSpec>? = null,
 ) {
     AlertDialog(
-    onDismissRequest = onDismissRequest,
-    modifier = modifier,
-    title = {
-        Text(text = title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                if (options.isNotEmpty()) {
-                    Box(
-                        Modifier
-                            .fillMaxWidth()
-                            .heightIn(max = AppDimens.dialogOptionsMaxHeight),
-                    ) {
-                        // 带宽度声明时（新版发现的分组/分类弹窗）按书源 style 换行排布：
-                        // 声明整行的分组标题独占一行、声明 0.4 的分类一行 2-3 个，
-                        // 口径与发现分类区、「发现页管理」表单完全一致
-                        if (itemSpecs != null && itemSpecs.size == options.size) {
-                            ScrollArea(
-                                modifier = Modifier.fillMaxWidth(),
-                                scrollbarOutset = AppSpacing.lg,
-                            ) {
-                                FlexWrapLayout(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(bottom = AppSpacing.sm),
-                                    items = itemSpecs,
-                                    horizontalSpacing = AppDimens.exploreShowTabSpacing,
-                                    verticalSpacing = AppDimens.exploreShowTabSpacing,
-                                ) { index ->
-                                    TagGridOptionChip(
-                                        label = options[index],
-                                        selected = index == selectedIndex,
-                                        onClick = { onSelect(index) },
-                                    )
-                                }
-                            }
-                        } else {
-                            val gridState = rememberLazyGridState()
-                            LazyVerticalGrid(
-                                columns = GridCells.Fixed(AppDimens.TAG_DIALOG_COLUMNS),
-                                state = gridState,
-                                // 有滚动块时给右侧留出轨道位置，胶囊不被拖柄压住
+        onDismissRequest = onDismissRequest,
+        modifier = modifier,
+        title = {
+            Text(text = title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            if (options.isNotEmpty()) {
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = AppDimens.dialogOptionsMaxHeight),
+                ) {
+                    // 带宽度声明时（新版发现的分组/分类弹窗）按书源 style 换行排布：
+                    // 声明整行的分组标题独占一行、声明 0.4 的分类一行 2-3 个，
+                    // 口径与发现分类区、「发现页管理」表单完全一致
+                    if (itemSpecs != null && itemSpecs.size == options.size) {
+                        ScrollArea(
+                            modifier = Modifier.fillMaxWidth(),
+                            scrollbarOutset = AppSpacing.lg,
+                        ) {
+                            FlexWrapLayout(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(end = AppDimens.scrollbarRailWidth / 2),
-                                horizontalArrangement = Arrangement.spacedBy(AppDimens.exploreShowTabSpacing),
-                                verticalArrangement = Arrangement.spacedBy(AppDimens.exploreShowTabSpacing),
-                                contentPadding = PaddingValues(bottom = AppSpacing.sm),
-                            ) {
-                                itemsIndexed(options) { index, label ->
-                                    TagGridOptionChip(
-                                        label = label,
-                                        selected = index == selectedIndex,
-                                        onClick = { onSelect(index) },
-                                    )
-                                }
+                                    .padding(bottom = AppSpacing.sm),
+                                items = itemSpecs,
+                                horizontalSpacing = AppDimens.exploreShowTabSpacing,
+                                verticalSpacing = AppDimens.exploreShowTabSpacing,
+                            ) { index ->
+                                TagGridOptionChip(
+                                    label = options[index],
+                                    selected = index == selectedIndex,
+                                    onClick = { onSelect(index) },
+                                )
                             }
-                            VerticalScrollbar(
-                                state = gridState,
-                                modifier = Modifier.align(Alignment.CenterEnd),
-                            )
                         }
+                    } else {
+                        val gridState = rememberLazyGridState()
+                        LazyVerticalGrid(
+                            columns = GridCells.Fixed(AppDimens.TAG_DIALOG_COLUMNS),
+                            state = gridState,
+                            // 有滚动块时给右侧留出轨道位置，胶囊不被拖柄压住
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(end = AppDimens.scrollbarRailWidth / 2),
+                            horizontalArrangement = Arrangement.spacedBy(AppDimens.exploreShowTabSpacing),
+                            verticalArrangement = Arrangement.spacedBy(AppDimens.exploreShowTabSpacing),
+                            contentPadding = PaddingValues(bottom = AppSpacing.sm),
+                        ) {
+                            itemsIndexed(options) { index, label ->
+                                TagGridOptionChip(
+                                    label = label,
+                                    selected = index == selectedIndex,
+                                    onClick = { onSelect(index) },
+                                )
+                            }
+                        }
+                        VerticalScrollbar(
+                            state = gridState,
+                            modifier = Modifier.align(Alignment.CenterEnd),
+                        )
                     }
                 }
-    },
-    confirmButton = {
-        TextButton(
-                        onClick = onDismissRequest,
-                    ) {
-                        Text(text = stringResource(R.string.cancel))
-                    }
-    },
-)
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = onDismissRequest,
+            ) {
+                Text(text = stringResource(R.string.cancel))
+            }
+        },
+    )
 }
 
 /** 网格里的单个分类胶囊：选中高亮，未选中描边（样式见标签片） */

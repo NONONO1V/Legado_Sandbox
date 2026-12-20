@@ -7,9 +7,7 @@ import androidx.activity.result.contract.ActivityResultContract
 
 class QrCodeResult : ActivityResultContract<Unit?, String?>() {
 
-    override fun createIntent(context: Context, input: Unit?): Intent {
-        return Intent(context, QrCodeActivity::class.java)
-    }
+    override fun createIntent(context: Context, input: Unit?): Intent = Intent(context, QrCodeActivity::class.java)
 
     override fun parseResult(resultCode: Int, intent: Intent?): String? {
         if (resultCode == RESULT_OK) {
@@ -19,5 +17,4 @@ class QrCodeResult : ActivityResultContract<Unit?, String?>() {
         }
         return null
     }
-
 }

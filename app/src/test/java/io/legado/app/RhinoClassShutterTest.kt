@@ -37,7 +37,7 @@ class RhinoClassShutterTest {
             var StrResponse = Packages.io.legado.app.help.http.StrResponse
             var emptySource = new Packages.io.legado.app.data.entities.BookSource()
             emptySource.bookSourceUrl
-            """.trimIndent()
+            """.trimIndent(),
         )
         Assert.assertEquals("", result)
     }
@@ -47,7 +47,7 @@ class RhinoClassShutterTest {
     fun unlistedAppClassDeniedUnderPolicy() {
         try {
             evalInBookSourcePolicy(
-                "new Packages.io.legado.app.data.entities.BookChapter()"
+                "new Packages.io.legado.app.data.entities.BookChapter()",
             )
             Assert.fail("未列入白名单的 app 类应被默认拒绝")
         } catch (ignored: Exception) {

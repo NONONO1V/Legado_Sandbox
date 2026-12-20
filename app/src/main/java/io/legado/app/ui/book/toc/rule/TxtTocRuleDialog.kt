@@ -430,7 +430,7 @@ internal fun TxtTocRuleDialogContent(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.End,
         ) {
-                        TextButton(onClick = onCancel) {
+            TextButton(onClick = onCancel) {
                 Text(text = stringResource(R.string.cancel))
             }
             Spacer(modifier = Modifier.width(AppSpacing.sm))
@@ -557,9 +557,9 @@ private fun TxtTocRulePickItem(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.xs)
-        .clip(MaterialTheme.shapes.small)
-        .background(MaterialTheme.colorScheme.surfaceContainerLow)
-        .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.xs),
+            .clip(MaterialTheme.shapes.small)
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(imageVector = Icons.Outlined.DragIndicator, contentDescription = null, modifier = dragModifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)

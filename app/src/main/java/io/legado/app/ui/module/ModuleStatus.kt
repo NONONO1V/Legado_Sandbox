@@ -12,10 +12,10 @@ import io.legado.app.service.WebService
  * 模块运行状态枚举
  */
 enum class ModuleRunStatus {
-    RUNNING,   // 运行中
-    IDLE,      // 空闲
-    ERROR,     // 异常
-    DISABLED   // 未启用
+    RUNNING, // 运行中
+    IDLE, // 空闲
+    ERROR, // 异常
+    DISABLED, // 未启用
 }
 
 /**
@@ -25,7 +25,7 @@ enum class ModuleRunStatus {
  */
 data class ModuleStatusItem(
     val name: String,
-    val status: ModuleRunStatus
+    val status: ModuleRunStatus,
 )
 
 /**
@@ -44,7 +44,7 @@ object ModuleStatusProvider {
             // Web服务：检查WebService.isRun静态标志
             ModuleStatusItem(
                 name = "Web 服务",
-                status = if (WebService.isRun) ModuleRunStatus.RUNNING else ModuleRunStatus.IDLE
+                status = if (WebService.isRun) ModuleRunStatus.RUNNING else ModuleRunStatus.IDLE,
             ),
             // 离线缓存：优先检查错误，再检查运行状态
             ModuleStatusItem(
@@ -53,17 +53,17 @@ object ModuleStatusProvider {
                     CacheBook.errorDownloadMap.isNotEmpty() -> ModuleRunStatus.ERROR
                     CacheBookService.isRun || CacheBook.isRun -> ModuleRunStatus.RUNNING
                     else -> ModuleRunStatus.IDLE
-                }
+                },
             ),
             // 朗读服务：TTS朗读
             ModuleStatusItem(
                 name = "朗读服务",
-                status = if (BaseReadAloudService.isRun) ModuleRunStatus.RUNNING else ModuleRunStatus.IDLE
+                status = if (BaseReadAloudService.isRun) ModuleRunStatus.RUNNING else ModuleRunStatus.IDLE,
             ),
             // 音频播放：有声书/音乐播放
             ModuleStatusItem(
                 name = "音频播放",
-                status = if (AudioPlayService.isRun) ModuleRunStatus.RUNNING else ModuleRunStatus.IDLE
+                status = if (AudioPlayService.isRun) ModuleRunStatus.RUNNING else ModuleRunStatus.IDLE,
             ),
             // 文件下载：遍历任务状态，错误优先
             ModuleStatusItem(
@@ -74,21 +74,21 @@ object ModuleStatusProvider {
                         it.status == DownloadStatus.RUNNING || it.status == DownloadStatus.PENDING
                     } -> ModuleRunStatus.RUNNING
                     else -> ModuleRunStatus.IDLE
-                }
+                },
             ),
             // 以下模块暂未实现状态检测，预留扩展
             ModuleStatusItem(
                 name = "书源搜索",
-                status = ModuleRunStatus.IDLE
+                status = ModuleRunStatus.IDLE,
             ),
             ModuleStatusItem(
                 name = "订阅模块",
-                status = ModuleRunStatus.IDLE
+                status = ModuleRunStatus.IDLE,
             ),
             ModuleStatusItem(
                 name = "备份同步",
-                status = ModuleRunStatus.IDLE
-            )
+                status = ModuleRunStatus.IDLE,
+            ),
         )
     }
 }

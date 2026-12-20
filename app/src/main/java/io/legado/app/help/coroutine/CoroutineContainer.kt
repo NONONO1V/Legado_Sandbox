@@ -11,5 +11,4 @@ internal interface CoroutineContainer {
     fun delete(coroutine: Coroutine<*>): Boolean
 
     fun clear()
-
 }

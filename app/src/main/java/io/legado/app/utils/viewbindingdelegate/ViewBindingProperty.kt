@@ -13,7 +13,7 @@ import kotlin.properties.ReadOnlyProperty
 import kotlin.reflect.KProperty
 
 public abstract class ViewBindingProperty<in R : Any, T : ViewBinding>(
-    private val viewBinder: (R) -> T
+    private val viewBinder: (R) -> T,
 ) : ReadOnlyProperty<R, T> {
 
     private var viewBinding: T? = null
@@ -32,11 +32,11 @@ public abstract class ViewBindingProperty<in R : Any, T : ViewBinding>(
         } catch (e: IllegalStateException) {
             throw IllegalStateException(
                 "Cannot access view binding: the fragment view is not available. " +
-                "This typically happens when trying to access the binding from a coroutine " +
-                "that outlives the fragment view lifecycle. " +
-                "Use viewLifecycleOwner.lifecycleScope instead of lifecycleScope, " +
-                "or check isAdded && view != null before accessing the binding.",
-                e
+                    "This typically happens when trying to access the binding from a coroutine " +
+                    "that outlives the fragment view lifecycle. " +
+                    "Use viewLifecycleOwner.lifecycleScope instead of lifecycleScope, " +
+                    "or check isAdded && view != null before accessing the binding.",
+                e,
             )
         }
         if (lifecycle.currentState == Lifecycle.State.DESTROYED) {

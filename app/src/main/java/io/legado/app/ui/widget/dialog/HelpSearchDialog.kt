@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.widget.dialog
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -160,23 +161,29 @@ private fun HelpSearchContent(
             .background(MaterialTheme.colorScheme.background),
     ) {
         TopAppBar(
-                title = { Text(text = stringResource(R.string.help_search), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                navigationIcon = {
-                        IconButton(onClick = onDismiss) {
-                            Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
-                        }
-                    },
-            )
-        OutlinedTextField(value = query, onValueChange = { query = it }, modifier = Modifier
+            title = { Text(text = stringResource(R.string.help_search), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+            navigationIcon = {
+                IconButton(onClick = onDismiss) {
+                    Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                }
+            },
+        )
+        OutlinedTextField(
+            value = query,
+            onValueChange = { query = it },
+            modifier = Modifier
                 .fillMaxWidth()
                 .padding(
                     start = AppSpacing.md,
                     end = AppSpacing.md,
                     top = AppSpacing.xs,
                     bottom = AppSpacing.xs,
-                ), leadingIcon = {
+                ),
+            leadingIcon = {
                 Icon(imageVector = Icons.Outlined.Search, contentDescription = null, modifier = Modifier.size(16.dp))
-            }, placeholder = { Text(text = stringResource(R.string.search_help_hint)) })
+            },
+            placeholder = { Text(text = stringResource(R.string.search_help_hint)) },
+        )
         when {
             // 文档还没读完，或用户还没输入：都算初始态
             docs == null || query.isBlank() -> EmptyHint(
@@ -243,7 +250,6 @@ private fun GroupHeader(
     expanded: Boolean,
     onClick: () -> Unit,
 ) {
-
     ListItem(
         headlineContent = {
             Text(
@@ -256,19 +262,23 @@ private fun GroupHeader(
                 overflow = TextOverflow.Ellipsis,
             )
         },
-        supportingContent = (stringResource(
-            R.string.search_doc_result_count,
-            header.result.items.size,
-        ))?.takeIf { it.isNotBlank() }?.let { sub -> {
-            Text(
-                text = sub,
-                style = MaterialTheme.typography.bodySmall.copy(
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                ),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+        supportingContent = (
+            stringResource(
+                R.string.search_doc_result_count,
+                header.result.items.size,
             )
-        } },
+            )?.takeIf { it.isNotBlank() }?.let { sub ->
+            {
+                Text(
+                    text = sub,
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        },
         trailingContent = {
             Icon(imageVector = Icons.Outlined.ExpandMore, contentDescription = null, modifier = Modifier.rotate(if (expanded) 180f else 0f).size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         },
@@ -283,7 +293,6 @@ private fun ResultRow(
     row: SearchRow.Item,
     onClick: () -> Unit,
 ) {
-
     val fonts = LocalAppFonts.current
     Column(
         modifier = Modifier

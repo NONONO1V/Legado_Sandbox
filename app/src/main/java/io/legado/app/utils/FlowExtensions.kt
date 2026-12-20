@@ -1,7 +1,6 @@
 package io.legado.app.utils
 
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import io.legado.app.data.appDb
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -21,13 +20,12 @@ import kotlinx.coroutines.flow.flatMapMerge
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
-import kotlinx.coroutines.flow.produceIn
 import kotlinx.coroutines.sync.Semaphore
 
 @OptIn(ExperimentalCoroutinesApi::class)
 inline fun <T> Flow<T>.onEachParallel(
     concurrency: Int,
-    crossinline action: suspend (T) -> Unit
+    crossinline action: suspend (T) -> Unit,
 ): Flow<T> = flatMapMerge(concurrency) { value ->
     flow {
         action(value)
@@ -38,7 +36,7 @@ inline fun <T> Flow<T>.onEachParallel(
 @OptIn(ExperimentalCoroutinesApi::class)
 inline fun <T> Flow<T>.onEachParallelSafe(
     concurrency: Int,
-    crossinline action: suspend (T) -> Unit
+    crossinline action: suspend (T) -> Unit,
 ): Flow<T> = flatMapMerge(concurrency) { value ->
     flow {
         try {
@@ -55,7 +53,6 @@ inline fun <T, R> Flow<T>.mapParallel(
     concurrency: Int,
     crossinline transform: suspend (T) -> R,
 ): Flow<R> = flatMapMerge(concurrency) { value -> flow { emit(transform(value)) } }.buffer(0)
-
 
 @OptIn(ExperimentalCoroutinesApi::class)
 inline fun <T, R> Flow<T>.mapParallelSafe(
@@ -111,7 +108,7 @@ inline fun <T, R> Flow<T>.mapIndexed(
 
 inline fun <T, R> Flow<T>.mapAsync(
     concurrency: Int,
-    crossinline transform: suspend (T) -> R
+    crossinline transform: suspend (T) -> R,
 ): Flow<R> = if (concurrency == 1) {
     map { transform(it) }
 } else {
@@ -129,7 +126,7 @@ inline fun <T, R> Flow<T>.mapAsync(
 
 inline fun <T, R> Flow<T>.mapAsyncIndexed(
     concurrency: Int,
-    crossinline transform: suspend (index: Int, T) -> R
+    crossinline transform: suspend (index: Int, T) -> R,
 ): Flow<R> = if (concurrency == 1) {
     mapIndexed { index, value ->
         transform(index, value)
@@ -151,7 +148,7 @@ inline fun <T, R> Flow<T>.mapAsyncIndexed(
 
 inline fun <T> Flow<T>.onEachAsync(
     concurrency: Int,
-    crossinline action: suspend (T) -> Unit
+    crossinline action: suspend (T) -> Unit,
 ): Flow<T> = if (concurrency == 1) {
     onEach { action(it) }
 } else {
@@ -159,10 +156,12 @@ inline fun <T> Flow<T>.onEachAsync(
         channelFlow {
             collect {
                 semaphore.acquire()
-                send(async {
-                    action(it)
-                    it
-                })
+                send(
+                    async {
+                        action(it)
+                        it
+                    },
+                )
             }
         }.map {
             it.await()
@@ -172,7 +171,7 @@ inline fun <T> Flow<T>.onEachAsync(
 
 inline fun <T> Flow<T>.onEachAsyncIndexed(
     concurrency: Int,
-    crossinline action: suspend (index: Int, T) -> Unit
+    crossinline action: suspend (index: Int, T) -> Unit,
 ): Flow<T> = if (concurrency == 1) {
     onEachIndexed { index, value ->
         action(index, value)
@@ -184,10 +183,12 @@ inline fun <T> Flow<T>.onEachAsyncIndexed(
             collect {
                 semaphore.acquire()
                 val i = index++
-                send(async {
-                    action(i, it)
-                    it
-                })
+                send(
+                    async {
+                        action(i, it)
+                        it
+                    },
+                )
             }
         }.map {
             it.await()
@@ -197,7 +198,7 @@ inline fun <T> Flow<T>.onEachAsyncIndexed(
 
 fun <T> Flow<T>.flowWithLifecycleFirst(
     lifecycle: Lifecycle,
-    minActiveState: Lifecycle.State = Lifecycle.State.STARTED
+    minActiveState: Lifecycle.State = Lifecycle.State.STARTED,
 ): Flow<T> = callbackFlow {
     if (!lifecycle.currentState.isAtLeast(minActiveState)) {
         firstOrNull()?.let {
@@ -216,7 +217,7 @@ fun <T> Flow<T>.flowWithLifecycleFirst(
 fun <T> Flow<T>.flowWithLifecycleAndDatabaseChange(
     lifecycle: Lifecycle,
     minActiveState: Lifecycle.State = Lifecycle.State.STARTED,
-    table: String
+    table: String,
 ): Flow<T> = callbackFlow {
     lifecycle.repeatOnLifecycle(minActiveState) {
         appDb.invalidationTracker.createFlow(table, emitInitialState = true)
@@ -233,7 +234,7 @@ fun <T> Flow<T>.flowWithLifecycleAndDatabaseChange(
 fun <T> Flow<T>.flowWithLifecycleAndDatabaseChangeFirst(
     lifecycle: Lifecycle,
     minActiveState: Lifecycle.State = Lifecycle.State.STARTED,
-    table: String
+    table: String,
 ): Flow<T> = callbackFlow {
     lifecycle.repeatOnLifecycle(minActiveState) {
         appDb.invalidationTracker.createFlow(table, emitInitialState = true)

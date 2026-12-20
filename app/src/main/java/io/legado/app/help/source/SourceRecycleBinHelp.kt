@@ -35,7 +35,7 @@ object SourceRecycleBinHelp {
                 key = it.bookSourceUrl,
                 name = it.bookSourceName,
                 groupName = it.bookSourceGroup,
-                payload = GSON.toJson(it)
+                payload = GSON.toJson(it),
             )
         }
     }
@@ -47,7 +47,7 @@ object SourceRecycleBinHelp {
                 key = it.sourceUrl,
                 name = it.sourceName,
                 groupName = it.sourceGroup,
-                payload = GSON.toJson(it)
+                payload = GSON.toJson(it),
             )
         }
     }
@@ -59,7 +59,7 @@ object SourceRecycleBinHelp {
                 key = it.id.toString(),
                 name = it.name,
                 groupName = it.group,
-                payload = GSON.toJson(it)
+                payload = GSON.toJson(it),
             )
         }
     }
@@ -70,7 +70,7 @@ object SourceRecycleBinHelp {
                 type = TYPE_TXT_TOC_RULE,
                 key = it.id.toString(),
                 name = it.name,
-                payload = GSON.toJson(it)
+                payload = GSON.toJson(it),
             )
         }
     }
@@ -81,7 +81,7 @@ object SourceRecycleBinHelp {
                 type = TYPE_DICT_RULE,
                 key = it.name,
                 name = it.name,
-                payload = GSON.toJson(it)
+                payload = GSON.toJson(it),
             )
         }
     }
@@ -93,7 +93,7 @@ object SourceRecycleBinHelp {
                 key = it.id,
                 name = it.name.ifBlank { it.pattern },
                 groupName = it.group,
-                payload = GSON.toJson(it)
+                payload = GSON.toJson(it),
             )
         }
     }
@@ -104,7 +104,7 @@ object SourceRecycleBinHelp {
                 type = TYPE_SEARCH_ENGINE,
                 key = it.url,
                 name = it.title,
-                payload = GSON.toJson(it)
+                payload = GSON.toJson(it),
             )
         }
     }
@@ -112,7 +112,7 @@ object SourceRecycleBinHelp {
     private fun <T> recycle(
         rules: List<T>,
         now: Long,
-        toRecycleBin: (T) -> SourceRecycleBin
+        toRecycleBin: (T) -> SourceRecycleBin,
     ) {
         if (!AppConfig.sourceRecycleBinEnabled) return
         cleanupExpired(now)
@@ -193,17 +193,15 @@ object SourceRecycleBinHelp {
         appDb.sourceRecycleBinDao.delete(item)
     }
 
-    fun hasConflict(item: SourceRecycleBin): Boolean {
-        return when (item.type) {
-            TYPE_BOOK_SOURCE -> appDb.bookSourceDao.has(item.key)
-            TYPE_RSS_SOURCE -> appDb.rssSourceDao.has(item.key)
-            TYPE_REPLACE_RULE -> item.key.toLongOrNull()?.let { appDb.replaceRuleDao.findById(it) != null } == true
-            TYPE_TXT_TOC_RULE -> item.key.toLongOrNull()?.let { appDb.txtTocRuleDao.get(it) != null } == true
-            TYPE_DICT_RULE -> appDb.dictRuleDao.getByName(item.key) != null
-            TYPE_HIGHLIGHT_RULE -> HighlightRuleStore.load(appCtx).any { it.id == item.key }
-            TYPE_SEARCH_ENGINE -> SearchEngineHelper.loadSearchEngines(appCtx).any { it.url == item.key }
-            else -> false
-        }
+    fun hasConflict(item: SourceRecycleBin): Boolean = when (item.type) {
+        TYPE_BOOK_SOURCE -> appDb.bookSourceDao.has(item.key)
+        TYPE_RSS_SOURCE -> appDb.rssSourceDao.has(item.key)
+        TYPE_REPLACE_RULE -> item.key.toLongOrNull()?.let { appDb.replaceRuleDao.findById(it) != null } == true
+        TYPE_TXT_TOC_RULE -> item.key.toLongOrNull()?.let { appDb.txtTocRuleDao.get(it) != null } == true
+        TYPE_DICT_RULE -> appDb.dictRuleDao.getByName(item.key) != null
+        TYPE_HIGHLIGHT_RULE -> HighlightRuleStore.load(appCtx).any { it.id == item.key }
+        TYPE_SEARCH_ENGINE -> SearchEngineHelper.loadSearchEngines(appCtx).any { it.url == item.key }
+        else -> false
     }
 
     fun cleanupExpired(now: Long = System.currentTimeMillis()) {

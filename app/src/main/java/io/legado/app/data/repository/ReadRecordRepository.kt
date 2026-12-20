@@ -181,7 +181,7 @@ class ReadRecordRepository(
                     ReadRecordTimelineDay(
                         date = dateFormat.format(Date(daySessions.minOf { it.startTime })),
                         sessions = mergeCloseSessions(daySessions).sortedByDescending { it.session.startTime },
-                        readTime = daySessions.sumOf { (it.endTime - it.startTime).coerceAtLeast(0L) }
+                        readTime = daySessions.sumOf { (it.endTime - it.startTime).coerceAtLeast(0L) },
                     )
                 }
                 .toSortedMap(compareByDescending { it })
@@ -204,8 +204,8 @@ class ReadRecordRepository(
         merged.add(
             ReadRecordSessionDisplay(
                 session = first.copy(),
-                readTime = (first.endTime - first.startTime).coerceAtLeast(0L)
-            )
+                readTime = (first.endTime - first.startTime).coerceAtLeast(0L),
+            ),
         )
         for (i in 1 until sorted.size) {
             val current = sorted[i]
@@ -216,16 +216,16 @@ class ReadRecordRepository(
                         endTime = max(current.endTime, last.session.endTime),
                         words = last.session.words + current.words,
                         // 章节名取最新碎片：连续阅读时碎片会不断合并，必须跟随最后读到的章节
-                        durChapterTitle = current.durChapterTitle.ifBlank { last.session.durChapterTitle }
+                        durChapterTitle = current.durChapterTitle.ifBlank { last.session.durChapterTitle },
                     ),
-                    readTime = last.readTime + (current.endTime - current.startTime).coerceAtLeast(0L)
+                    readTime = last.readTime + (current.endTime - current.startTime).coerceAtLeast(0L),
                 )
             } else {
                 merged.add(
                     ReadRecordSessionDisplay(
                         session = current.copy(),
-                        readTime = (current.endTime - current.startTime).coerceAtLeast(0L)
-                    )
+                        readTime = (current.endTime - current.startTime).coerceAtLeast(0L),
+                    ),
                 )
             }
         }

@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.verticalScroll
@@ -65,6 +64,7 @@ import androidx.compose.material.icons.outlined.Save
 private const val DialogWidthFraction = 0.95f
 private const val DialogMaxHeightFraction = 0.9f
 private val DialogMaxWidth = 960.dp
+
 /** 显示规则框的最大行数：横线形态的多行输入框，语法高亮由 M3Input 的 syntaxPatterns 提供 */
 private const val DictRuleCodeMaxLines = 12
 
@@ -223,7 +223,6 @@ class DictRuleEditDialog() : BaseComposeDialogFragment() {
 
     @Composable
     private fun FieldLabel(text: String) {
-
         Text(
             text = text,
             style = MaterialTheme.typography.bodySmall.copy(

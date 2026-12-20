@@ -7,9 +7,7 @@ object ChineseUtils {
 
     private var fixed = false
 
-    fun s2t(content: String): String {
-        return ChineseUtils.s2t(content)
-    }
+    fun s2t(content: String): String = ChineseUtils.s2t(content)
 
     fun t2s(content: String): String {
         if (!fixed) {
@@ -43,9 +41,8 @@ object ChineseUtils {
             "斯瓦巴", "斜角巷", "战列舰", "快速面", "希特拉", "太空梭", "吐瓦魯", "吉布堤",
             "吉布地", "史太林", "南冰洋", "区域网", "波札那", "解析度", "酷洛米", "金夏沙",
             "魔獸紀元", "高空彈跳", "铁达尼号", "太空战士", "埃及妖后", "吉里巴斯", "附加元件",
-            "魔鬼終結者", "純文字檔案", "奇幻魔法Melody", "列支敦斯登"
+            "魔鬼終結者", "純文字檔案", "奇幻魔法Melody", "列支敦斯登",
         )
         ChineseUtils.loadExcludeDict(TransType.TRADITIONAL_TO_SIMPLE, excludeList)
     }
-
 }

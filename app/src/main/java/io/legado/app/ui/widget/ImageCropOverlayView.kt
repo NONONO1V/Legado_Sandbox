@@ -19,7 +19,7 @@ import kotlin.math.min
  */
 class ImageCropOverlayView @JvmOverloads constructor(
     context: Context,
-    attrs: AttributeSet? = null
+    attrs: AttributeSet? = null,
 ) : View(context, attrs) {
 
     private val cropRect = RectF()

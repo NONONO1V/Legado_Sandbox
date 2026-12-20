@@ -12,5 +12,4 @@ object SourceType {
     @Retention(AnnotationRetention.SOURCE)
     @IntDef(book, rss)
     annotation class Type
-
 }

@@ -150,8 +150,9 @@ class ReplaceRuleViewModel(application: Application) : BaseViewModel(application
             sources.forEach { source ->
                 source.group?.splitNotBlank(",")?.toHashSet()?.let {
                     it.remove(oldGroup)
-                    if (!newGroup.isNullOrEmpty())
+                    if (!newGroup.isNullOrEmpty()) {
                         it.add(newGroup)
+                    }
                     source.group = TextUtils.join(",", it)
                 }
             }

@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.dict.rule
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -97,7 +98,6 @@ fun DictRuleDebugScreen(
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-
     val fonts = LocalAppFonts.current
     var menuExpanded by remember { mutableStateOf(false) }
     val listState = rememberLazyListState()
@@ -115,29 +115,29 @@ fun DictRuleDebugScreen(
         topBar = {
             Column {
                 TopAppBar(
-                        colors = TopAppBarDefaults.topAppBarColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                        ),
-                        title = { Text(text = stringResource(R.string.dict_rule_debug_title), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                        navigationIcon = {
-                                        IconButton(onClick = onBackClick) {
-                                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                                        }
-                                    },
-                        actions = {
-                                        Box {
-                                            IconButton(onClick = { menuExpanded = true }) {
-                                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
-                                            }
-                                            DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
-                                                DropdownMenuItem(onClick = onUrlSrcClick, text = { Text(text = stringResource(R.string.url_source_code)) })
-                                                DropdownMenuItem(onClick = onResultSrcClick, text = { Text(text = stringResource(R.string.result_source_code)) })
-                                                DropdownMenuItem(onClick = onPreviewClick, text = { Text(text = stringResource(R.string.preview)) })
-                                                DropdownMenuItem(onClick = onHelpClick, text = { Text(text = stringResource(R.string.help)) })
-                                            }
-                                        }
-                                    },
-                    )
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    ),
+                    title = { Text(text = stringResource(R.string.dict_rule_debug_title), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                    navigationIcon = {
+                        IconButton(onClick = onBackClick) {
+                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        }
+                    },
+                    actions = {
+                        Box {
+                            IconButton(onClick = { menuExpanded = true }) {
+                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                            }
+                            DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
+                                DropdownMenuItem(onClick = onUrlSrcClick, text = { Text(text = stringResource(R.string.url_source_code)) })
+                                DropdownMenuItem(onClick = onResultSrcClick, text = { Text(text = stringResource(R.string.result_source_code)) })
+                                DropdownMenuItem(onClick = onPreviewClick, text = { Text(text = stringResource(R.string.preview)) })
+                                DropdownMenuItem(onClick = onHelpClick, text = { Text(text = stringResource(R.string.help)) })
+                            }
+                        }
+                    },
+                )
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -145,10 +145,10 @@ fun DictRuleDebugScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     OutlinedTextField(value = query, onValueChange = onQueryChange, modifier = Modifier.weight(1f), keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { onSubmit() }), trailingIcon = {
-                            IconButton(onClick = onSubmit) {
-                                Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
-                            }
-                        }, placeholder = { Text(text = stringResource(R.string.dict_rule_debug_hint)) })
+                        IconButton(onClick = onSubmit) {
+                            Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
+                        }
+                    }, placeholder = { Text(text = stringResource(R.string.dict_rule_debug_hint)) })
                     IconButton(onClick = onToggleHelp) {
                         Icon(imageVector = Icons.Outlined.Info, contentDescription = stringResource(R.string.dict_rule_debug_tips))
                     }
@@ -241,9 +241,11 @@ fun DictRuleDebugScreen(
                 }
             }
             if (state.loading) {
-                CircularProgressIndicator(modifier = Modifier
+                CircularProgressIndicator(
+                    modifier = Modifier
                         .align(Alignment.TopCenter)
-                        .padding(AppSpacing.sm).size(36.dp))
+                        .padding(AppSpacing.sm).size(36.dp),
+                )
             }
         }
     }
@@ -256,7 +258,6 @@ private fun DictRuleDebugTips(
     onClearLogsClick: () -> Unit,
     onClearHistoryClick: () -> Unit,
 ) {
-
     val fonts = LocalAppFonts.current
     Column(
         modifier = Modifier

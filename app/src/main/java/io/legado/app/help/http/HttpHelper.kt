@@ -32,13 +32,11 @@ private val proxyClientCache: ConcurrentHashMap<String, OkHttpClient> by lazy {
 val cookieJar by lazy {
     object : CookieJar {
 
-        override fun loadForRequest(url: HttpUrl): List<Cookie> {
-            return emptyList()
-        }
+        override fun loadForRequest(url: HttpUrl): List<Cookie> = emptyList()
 
         override fun saveFromResponse(url: HttpUrl, cookies: List<Cookie>) {
             if (cookies.isEmpty()) return
-            //临时保存 书源启用cookie选项再添加到数据库
+            // 临时保存 书源启用cookie选项再添加到数据库
             val cookieBuilder = StringBuilder()
             cookies.forEachIndexed { index, cookie ->
                 if (index > 0) cookieBuilder.append(";")
@@ -47,7 +45,6 @@ val cookieJar by lazy {
             val domain = NetworkUtils.getSubDomain(url.toString())
             CacheManager.putMemory("${domain}_cookieJar", cookieBuilder.toString())
         }
-
     }
 }
 
@@ -55,7 +52,7 @@ val okHttpClient: OkHttpClient by lazy {
     val specs = arrayListOf(
         ConnectionSpec.MODERN_TLS,
         ConnectionSpec.COMPATIBLE_TLS,
-        ConnectionSpec.CLEARTEXT
+        ConnectionSpec.CLEARTEXT,
     )
 
     val builder = OkHttpClient.Builder()
@@ -119,7 +116,7 @@ val okHttpClient: OkHttpClient by lazy {
     }
     builder.addInterceptor(DecompressInterceptor)
     builder.addInterceptor(UrlRecordInterceptor)
-    //Chucker只存在debug版本
+    // Chucker只存在debug版本
     if (BuildConfig.DEBUG) {
         builder.addInterceptor(ChuckerInterceptor.Builder(appCtx).build())
     }

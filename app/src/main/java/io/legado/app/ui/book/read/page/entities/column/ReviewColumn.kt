@@ -16,7 +16,7 @@ import io.legado.app.ui.book.read.page.provider.ChapterProvider
 data class ReviewColumn(
     override var start: Float,
     override var end: Float,
-    val count: Int = 0
+    val count: Int = 0,
 ) : BaseColumn {
 
     override var textLine: TextLine = emptyTextLine
@@ -57,9 +57,7 @@ data class ReviewColumn(
             countText,
             (start + height / 9 + end) / 2,
             baseLine - height * 0.23f,
-            reviewPaint
+            reviewPaint,
         )
     }
-
-
 }

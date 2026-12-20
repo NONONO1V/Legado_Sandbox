@@ -33,9 +33,7 @@ class CodeDialog() : BaseContentEditDialog() {
 
     private val patterns: Map<Pattern, Int> = legadoJsSyntaxPatterns()
 
-    override fun getTitle(): CharSequence {
-        return if (isReadOnly) "code view" else getString(R.string.edit_content)
-    }
+    override fun getTitle(): CharSequence = if (isReadOnly) "code view" else getString(R.string.edit_content)
 
     override val isReadOnly: Boolean
         get() = arguments?.getBoolean(ARG_DISABLE_EDIT) == true

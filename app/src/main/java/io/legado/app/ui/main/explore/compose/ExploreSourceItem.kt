@@ -17,12 +17,10 @@ data class ExploreSourceItem(
     val hasLoginUrl: Boolean,
 )
 
-internal fun List<BookSourcePart>.toExploreSourceItems(): List<ExploreSourceItem> {
-    return map { part ->
-        ExploreSourceItem(
-            sourceUrl = part.bookSourceUrl,
-            sourceName = part.bookSourceName,
-            hasLoginUrl = part.hasLoginUrl,
-        )
-    }
+internal fun List<BookSourcePart>.toExploreSourceItems(): List<ExploreSourceItem> = map { part ->
+    ExploreSourceItem(
+        sourceUrl = part.bookSourceUrl,
+        sourceName = part.bookSourceName,
+        hasLoginUrl = part.hasLoginUrl,
+    )
 }

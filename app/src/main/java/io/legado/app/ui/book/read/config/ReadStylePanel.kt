@@ -1,4 +1,5 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.book.read.config
 
 import io.legado.app.ui.theme.appRadius
@@ -363,7 +364,6 @@ private fun StyleToolButton(
     text: AnnotatedString,
     onClick: () -> Unit,
 ) {
-
     val shape = RoundedCornerShape(appRadius())
     Box(
         modifier = Modifier
@@ -442,7 +442,6 @@ private fun StyleGroupHeader(
     label: String,
     trailing: (@Composable () -> Unit)? = null,
 ) {
-
     val fonts = LocalAppFonts.current
     Row(
         modifier = Modifier
@@ -486,7 +485,6 @@ private fun ShareLayoutControl(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
 ) {
-
     val fonts = LocalAppFonts.current
     Row(
         modifier = Modifier.clickable { onCheckedChange(!checked) },
@@ -551,7 +549,6 @@ private fun StyleThumb(
     onClick: () -> Unit,
     onLongClick: () -> Unit,
 ) {
-
     val emptyName = stringResource(R.string.text)
     val painter by produceState<Painter?>(null, config, nightTheme) {
         value = withContext(ThumbDecodeDispatcher) {
@@ -617,7 +614,6 @@ private fun StyleThumb(
 /** 尾部「+」：与缩略图同尺寸的圆，描边取文字色（旧版 `borderColor = textColor` 且图标内缩 6dp） */
 @Composable
 private fun AddStyleThumb(onClick: () -> Unit) {
-
     val addDesc = stringResource(R.string.add)
     Box(
         modifier = Modifier

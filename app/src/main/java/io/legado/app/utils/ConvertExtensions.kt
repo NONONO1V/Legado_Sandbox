@@ -27,11 +27,9 @@ object ConvertUtils {
     const val MB: Long = 1048576
     const val KB: Long = 1024
 
-    fun toInt(obj: Any): Int {
-        return kotlin.runCatching {
-            Integer.parseInt(obj.toString())
-        }.getOrDefault(-1)
-    }
+    fun toInt(obj: Any): Int = kotlin.runCatching {
+        Integer.parseInt(obj.toString())
+    }.getOrDefault(-1)
 
     fun toInt(bytes: ByteArray): Int {
         var result = 0
@@ -43,11 +41,9 @@ object ConvertUtils {
         return result
     }
 
-    fun toFloat(obj: Any): Float {
-        return kotlin.runCatching {
-            java.lang.Float.parseFloat(obj.toString())
-        }.getOrDefault(-1f)
-    }
+    fun toFloat(obj: Any): Float = kotlin.runCatching {
+        java.lang.Float.parseFloat(obj.toString())
+    }.getOrDefault(-1f)
 
     fun toString(objects: Array<Any>, tag: String): String {
         val sb = StringBuilder()
@@ -71,26 +67,22 @@ object ConvertUtils {
                     options.outHeight = height
                 }
                 bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
-                bitmap!!.density = 96// 96 dpi
+                bitmap!!.density = 96 // 96 dpi
             }
         }
         return bitmap
     }
 
-    private fun toDrawable(bitmap: Bitmap?): Drawable? {
-        return if (bitmap == null) null else BitmapDrawable(Resources.getSystem(), bitmap)
-    }
+    private fun toDrawable(bitmap: Bitmap?): Drawable? = if (bitmap == null) null else BitmapDrawable(Resources.getSystem(), bitmap)
 
-    fun toDrawable(bytes: ByteArray): Drawable? {
-        return toDrawable(toBitmap(bytes))
-    }
+    fun toDrawable(bytes: ByteArray): Drawable? = toDrawable(toBitmap(bytes))
 
     fun formatFileSize(length: Long): String {
         if (length <= 0) return "0"
         val units = arrayOf("b", "kb", "M", "G", "T")
-        //计算单位的，原理是利用lg,公式是 lg(1024^n) = nlg(1024)，最后 nlg(1024)/lg(1024) = n。
+        // 计算单位的，原理是利用lg,公式是 lg(1024^n) = nlg(1024)，最后 nlg(1024)/lg(1024) = n。
         val digitGroups = (log10(length.toDouble()) / log10(1024.0)).toInt()
-        //计算原理是，size/单位值。单位值指的是:比如说b = 1024,KB = 1024^2
+        // 计算原理是，size/单位值。单位值指的是:比如说b = 1024,KB = 1024^2
         return DecimalFormat("#,##0.##").format(length / 1024.0.pow(digitGroups.toDouble())) + " " + units[digitGroups]
     }
 
@@ -112,8 +104,6 @@ object ConvertUtils {
         }
         return sb.toString()
     }
-
-
 }
 
 val Int.hexString: String
@@ -138,7 +128,9 @@ fun Float.dpToPx(): Float {
     val displayMetrics = Resources.getSystem().displayMetrics
     return if (displayMetrics != null) {
         android.util.TypedValue.applyDimension(
-            android.util.TypedValue.COMPLEX_UNIT_DIP, this, displayMetrics
+            android.util.TypedValue.COMPLEX_UNIT_DIP,
+            this,
+            displayMetrics,
         )
     } else {
         // Fallback: use typical density (2.75 is common for xhdpi devices)
@@ -150,7 +142,9 @@ fun Float.spToPx(): Float {
     val displayMetrics = Resources.getSystem().displayMetrics
     return if (displayMetrics != null) {
         android.util.TypedValue.applyDimension(
-            android.util.TypedValue.COMPLEX_UNIT_SP, this, displayMetrics
+            android.util.TypedValue.COMPLEX_UNIT_SP,
+            this,
+            displayMetrics,
         )
     } else {
         // Fallback: use typical scaled density (2.75 is common for xhdpi devices)

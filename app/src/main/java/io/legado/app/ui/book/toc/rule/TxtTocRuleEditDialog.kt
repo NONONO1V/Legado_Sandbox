@@ -53,6 +53,7 @@ import androidx.compose.material.icons.outlined.Save
 private const val DialogWidthFraction = 0.95f
 private const val DialogMaxHeightFraction = 0.9f
 private val DialogMaxWidth = 960.dp
+
 /** 替换规则框的最大行数：横线形态的多行输入框，语法高亮由 M3Input 的 syntaxPatterns 提供 */
 private const val TxtTocCodeMaxLines = 12
 

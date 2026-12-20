@@ -45,5 +45,4 @@ class Lz77Decompressor(private val textRecordSize: Int) : Decompressor {
         System.arraycopy(out, 0, result, 0, o)
         return result.also { pool.release(out) }
     }
-
 }

@@ -36,7 +36,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.isActive
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
@@ -46,7 +45,7 @@ enum class CheckState {
     IDLE,
     CHECKING,
     PAUSED,
-    COMPLETED
+    COMPLETED,
 }
 
 /**
@@ -59,7 +58,7 @@ enum class CheckState {
 data class CheckProgress(
     val current: Int = 0,
     val total: Int = 0,
-    val currentSourceName: String = ""
+    val currentSourceName: String = "",
 ) {
     val progress: Float
         get() = if (total > 0) current.toFloat() / total else 0f
@@ -82,7 +81,7 @@ enum class ErrorType {
     DISCOVERY_ERROR,
     INFO_ERROR,
     TOC_ERROR,
-    CONTENT_ERROR
+    CONTENT_ERROR,
 }
 
 /**
@@ -103,22 +102,18 @@ data class CheckResult(
     val respondTime: Long = 0,
     val errorMessage: String? = null,
     val errorType: ErrorType = ErrorType.NONE,
-    val checkTime: Long = System.currentTimeMillis()
+    val checkTime: Long = System.currentTimeMillis(),
 ) {
-    fun getRespondTimeText(): String {
-        return if (respondTime > 0) {
-            "${respondTime}ms"
-        } else {
-            "-"
-        }
+    fun getRespondTimeText(): String = if (respondTime > 0) {
+        "${respondTime}ms"
+    } else {
+        "-"
     }
 
-    fun getStatusText(resources: Resources): String {
-        return if (isSuccess) {
-            resources.getString(R.string.success)
-        } else {
-            errorMessage ?: resources.getString(R.string.failed)
-        }
+    fun getStatusText(resources: Resources): String = if (isSuccess) {
+        resources.getString(R.string.success)
+    } else {
+        errorMessage ?: resources.getString(R.string.failed)
     }
 }
 
@@ -136,7 +131,7 @@ data class CheckStatistics(
     val successCount: Int = 0,
     val failedCount: Int = 0,
     val timeoutCount: Int = 0,
-    val avgRespondTime: Long = 0
+    val avgRespondTime: Long = 0,
 ) {
     val successRate: Float
         get() = if (totalCount > 0) successCount.toFloat() / totalCount else 0f
@@ -162,7 +157,7 @@ data class CheckStatistics(
 enum class ResultFilter {
     ALL,
     SUCCESS,
-    FAILED
+    FAILED,
 }
 
 /**
@@ -171,25 +166,25 @@ enum class ResultFilter {
 sealed class CheckSourceUIState {
     data class Idle(
         val results: List<CheckResult> = emptyList(),
-        val statistics: CheckStatistics = CheckStatistics()
+        val statistics: CheckStatistics = CheckStatistics(),
     ) : CheckSourceUIState()
 
     data class Checking(
         val progress: CheckProgress,
         val currentMessage: String,
         val results: List<CheckResult>,
-        val statistics: CheckStatistics
+        val statistics: CheckStatistics,
     ) : CheckSourceUIState()
 
     data class Paused(
         val progress: CheckProgress,
         val results: List<CheckResult>,
-        val statistics: CheckStatistics
+        val statistics: CheckStatistics,
     ) : CheckSourceUIState()
 
     data class Completed(
         val results: List<CheckResult>,
-        val statistics: CheckStatistics
+        val statistics: CheckStatistics,
     ) : CheckSourceUIState()
 }
 
@@ -262,7 +257,7 @@ class CheckSourceViewModel(application: Application) : BaseViewModel(application
                                 isSuccess = debugMessage.contains("成功"),
                                 respondTime = respondTime,
                                 errorMessage = if (debugMessage.contains("成功")) null else debugMessage,
-                                errorType = parseErrorType(debugMessage)
+                                errorType = parseErrorType(debugMessage),
                             )
 
                             checkResultMap[source.bookSourceUrl] = result
@@ -345,7 +340,7 @@ class CheckSourceViewModel(application: Application) : BaseViewModel(application
             progress = initialProgress,
             currentMessage = getApplication<Application>().getString(R.string.check_source_message_start),
             results = emptyList(),
-            statistics = initialStatistics
+            statistics = initialStatistics,
         )
 
         val sourceUrls = sources.map { it.bookSourceUrl }
@@ -381,7 +376,7 @@ class CheckSourceViewModel(application: Application) : BaseViewModel(application
             _uiState.value = CheckSourceUIState.Paused(
                 progress = currentState.progress,
                 results = currentState.results,
-                statistics = currentState.statistics
+                statistics = currentState.statistics,
             )
         }
     }
@@ -395,7 +390,7 @@ class CheckSourceViewModel(application: Application) : BaseViewModel(application
                 progress = currentState.progress,
                 currentMessage = getApplication<Application>().getString(R.string.check_source_message_resuming),
                 results = currentState.results,
-                statistics = currentState.statistics
+                statistics = currentState.statistics,
             )
         }
     }
@@ -449,7 +444,7 @@ class CheckSourceViewModel(application: Application) : BaseViewModel(application
             is CheckSourceUIState.Checking -> {
                 val progress = state.progress.copy(
                     current = results.size.coerceAtMost(state.progress.total),
-                    currentSourceName = event.sourceName
+                    currentSourceName = event.sourceName,
                 )
                 _uiState.value = CheckSourceUIState.Checking(
                     progress = progress,
@@ -457,14 +452,14 @@ class CheckSourceViewModel(application: Application) : BaseViewModel(application
                         ?: getApplication<Application>()
                             .getString(R.string.check_source_message_passed),
                     results = results,
-                    statistics = statistics
+                    statistics = statistics,
                 )
             }
             is CheckSourceUIState.Paused -> {
                 _uiState.value = CheckSourceUIState.Paused(
                     progress = state.progress,
                     results = results,
-                    statistics = statistics
+                    statistics = statistics,
                 )
             }
             else -> {
@@ -519,7 +514,7 @@ class CheckSourceViewModel(application: Application) : BaseViewModel(application
             val newProgress = currentState.progress.copy(
                 current = current.toIntOrNull() ?: currentState.progress.current,
                 total = total.toIntOrNull() ?: currentState.progress.total,
-                currentSourceName = sourceName.trim()
+                currentSourceName = sourceName.trim(),
             )
 
             updateCurrentSourceResult(sourceName.trim())
@@ -531,7 +526,7 @@ class CheckSourceViewModel(application: Application) : BaseViewModel(application
                 progress = newProgress,
                 currentMessage = message,
                 results = results,
-                statistics = statistics
+                statistics = statistics,
             )
             applyFilter(results)
         }
@@ -549,7 +544,7 @@ class CheckSourceViewModel(application: Application) : BaseViewModel(application
                 isSuccess = debugMessage?.contains("成功") == true,
                 respondTime = respondTime,
                 errorMessage = if (debugMessage?.contains("成功") == true) null else debugMessage,
-                errorType = parseErrorType(debugMessage)
+                errorType = parseErrorType(debugMessage),
             )
 
             checkResultMap[source.bookSourceUrl] = result
@@ -574,33 +569,29 @@ class CheckSourceViewModel(application: Application) : BaseViewModel(application
         }
     }
 
-    private fun parseEventErrorType(errorType: String): ErrorType {
-        return when (errorType) {
-            "TIMEOUT" -> ErrorType.TIMEOUT
-            "NETWORK_ERROR" -> ErrorType.NETWORK_ERROR
-            "PARSE_ERROR" -> ErrorType.PARSE_ERROR
-            "SCRIPT_ERROR" -> ErrorType.SCRIPT_ERROR
-            "DOMAIN_ERROR" -> ErrorType.DOMAIN_ERROR
-            "SEARCH_ERROR" -> ErrorType.SEARCH_ERROR
-            "DISCOVERY_ERROR" -> ErrorType.DISCOVERY_ERROR
-            "INFO_ERROR" -> ErrorType.INFO_ERROR
-            "TOC_ERROR" -> ErrorType.TOC_ERROR
-            "CONTENT_ERROR" -> ErrorType.CONTENT_ERROR
-            else -> ErrorType.NONE
-        }
+    private fun parseEventErrorType(errorType: String): ErrorType = when (errorType) {
+        "TIMEOUT" -> ErrorType.TIMEOUT
+        "NETWORK_ERROR" -> ErrorType.NETWORK_ERROR
+        "PARSE_ERROR" -> ErrorType.PARSE_ERROR
+        "SCRIPT_ERROR" -> ErrorType.SCRIPT_ERROR
+        "DOMAIN_ERROR" -> ErrorType.DOMAIN_ERROR
+        "SEARCH_ERROR" -> ErrorType.SEARCH_ERROR
+        "DISCOVERY_ERROR" -> ErrorType.DISCOVERY_ERROR
+        "INFO_ERROR" -> ErrorType.INFO_ERROR
+        "TOC_ERROR" -> ErrorType.TOC_ERROR
+        "CONTENT_ERROR" -> ErrorType.CONTENT_ERROR
+        else -> ErrorType.NONE
     }
 
-    private fun CheckSourceResultEvent.toCheckResult(): CheckResult {
-        return CheckResult(
-            sourceUrl = sourceUrl,
-            sourceName = sourceName,
-            isSuccess = isSuccess,
-            respondTime = respondTime,
-            errorMessage = if (isSuccess) null else message,
-            errorType = parseEventErrorType(errorType),
-            checkTime = checkTime
-        )
-    }
+    private fun CheckSourceResultEvent.toCheckResult(): CheckResult = CheckResult(
+        sourceUrl = sourceUrl,
+        sourceName = sourceName,
+        isSuccess = isSuccess,
+        respondTime = respondTime,
+        errorMessage = if (isSuccess) null else message,
+        errorType = parseEventErrorType(errorType),
+        checkTime = checkTime,
+    )
 
     private fun applyFilter(results: List<CheckResult>) {
         filteredResults = when (resultFilter) {
@@ -625,7 +616,7 @@ class CheckSourceViewModel(application: Application) : BaseViewModel(application
             successCount = successCount,
             failedCount = failedCount,
             timeoutCount = timeoutCount,
-            avgRespondTime = avgTime
+            avgRespondTime = avgTime,
         )
     }
 
@@ -651,7 +642,7 @@ class CheckSourceViewModel(application: Application) : BaseViewModel(application
                             isSuccess = debugMessage.contains("成功"),
                             respondTime = respondTime,
                             errorMessage = if (debugMessage.contains("成功")) null else debugMessage,
-                            errorType = parseErrorType(debugMessage)
+                            errorType = parseErrorType(debugMessage),
                         )
 
                         checkResultMap[source.bookSourceUrl] = result
@@ -668,7 +659,7 @@ class CheckSourceViewModel(application: Application) : BaseViewModel(application
                             progress = state.progress,
                             currentMessage = state.currentMessage,
                             results = results,
-                            statistics = statistics
+                            statistics = statistics,
                         )
                         applyFilter(results)
                     }

@@ -111,7 +111,6 @@ class TTS {
             }
             onInit = false
         }
-
     }
 
     /**
@@ -120,22 +119,21 @@ class TTS {
     private inner class TTSUtteranceListener : UtteranceProgressListener() {
 
         override fun onStart(utteranceId: String?) {
-            //开始朗读取消释放资源任务
+            // 开始朗读取消释放资源任务
             handler.removeCallbacks(clearTtsRunnable)
             speakStateListener?.onStart()
         }
 
         override fun onDone(utteranceId: String?) {
-            //一分钟没有朗读释放资源
+            // 一分钟没有朗读释放资源
             handler.postDelayed(clearTtsRunnable, 60000L)
             speakStateListener?.onDone()
         }
 
         @Deprecated("Deprecated in Java")
         override fun onError(utteranceId: String?) {
-            //Deprecated
+            // Deprecated
         }
-
     }
 
     interface SpeakStateListener {

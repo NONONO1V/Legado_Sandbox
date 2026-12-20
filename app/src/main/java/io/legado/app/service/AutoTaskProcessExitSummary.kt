@@ -2,8 +2,7 @@ package io.legado.app.service
 
 /** Pure, bounded formatting for fields returned by Android's process-exit API. */
 internal object AutoTaskProcessExitSummary {
-    fun formatStart(sdk: Int, manufacturer: String, model: String, version: String, pid: Int): String =
-        "sdk=$sdk manufacturer=${field(manufacturer)} model=${field(model)} version=${field(version)} pid=$pid"
+    fun formatStart(sdk: Int, manufacturer: String, model: String, version: String, pid: Int): String = "sdk=$sdk manufacturer=${field(manufacturer)} model=${field(model)} version=${field(version)} pid=$pid"
 
     fun formatExit(
         timestamp: Long,

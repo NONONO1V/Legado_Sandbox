@@ -87,27 +87,38 @@ internal object AutoTaskScheduler {
                         putExtra(EXTRA_SCHEDULED_AT, at)
                         putExtra(EXTRA_RECOVERY, recovery)
                     }
-                    val operation = PendingIntent.getBroadcast(app,
+                    val operation = PendingIntent.getBroadcast(
+                        app,
                         if (recovery) RECOVERY_REQUEST else PRIMARY_REQUEST,
-                        intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+                        intent,
+                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+                    )
                     val exact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || manager.canScheduleExactAlarms()
                     if (exact) {
                         manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, operation)
                     } else {
                         manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, operation)
                     }
-                    log("alarm.scheduled", "kind=${if (recovery) "recovery" else "primary"} " +
-                        "generation=$generation triggerAt=$at exact=$exact")
+                    log(
+                        "alarm.scheduled",
+                        "kind=${if (recovery) "recovery" else "primary"} " +
+                            "generation=$generation triggerAt=$at exact=$exact",
+                    )
                     cancelLegacy(app, manager)
                 }
 
                 override fun cancel() {
                     val manager = app.getSystemService(AlarmManager::class.java) ?: return
                     for (recovery in listOf(false, true)) {
-                        PendingIntent.getBroadcast(app,
+                        PendingIntent.getBroadcast(
+                            app,
                             if (recovery) RECOVERY_REQUEST else PRIMARY_REQUEST,
-                            alarmIntent(app, recovery), PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE
-                        )?.let { manager.cancel(it); it.cancel() }
+                            alarmIntent(app, recovery),
+                            PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE,
+                        )?.let {
+                            manager.cancel(it)
+                            it.cancel()
+                        }
                     }
                     cancelLegacy(app, manager)
                 }
@@ -116,15 +127,19 @@ internal object AutoTaskScheduler {
         ).also { instance = it }
     }
 
-    private fun alarmIntent(context: Context, recovery: Boolean) =
-        Intent(context, AutoTaskAlarmReceiver::class.java).setAction(ACTION_WAKE)
-            .putExtra(EXTRA_RECOVERY, recovery)
+    private fun alarmIntent(context: Context, recovery: Boolean) = Intent(context, AutoTaskAlarmReceiver::class.java).setAction(ACTION_WAKE)
+        .putExtra(EXTRA_RECOVERY, recovery)
 
     private fun cancelLegacy(context: Context, manager: AlarmManager) {
-        PendingIntent.getService(context, LEGACY_REQUEST,
+        PendingIntent.getService(
+            context,
+            LEGACY_REQUEST,
             Intent(context, AutoTaskService::class.java).setAction(IntentAction.refreshSchedule),
-            PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE
-        )?.let { manager.cancel(it); it.cancel() }
+            PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE,
+        )?.let {
+            manager.cancel(it)
+            it.cancel()
+        }
     }
 
     /** Capture the epoch BEFORE reading rules; cancelled/obsolete services cannot publish old plans. */
@@ -146,8 +161,11 @@ internal object AutoTaskScheduler {
     fun cancel(context: Context, reason: String) {
         val app = context.applicationContext
         launchSafely {
-            if (!usesAlarms() || !hasScheduledRules()) controller(app).cancel(reason)
-            else controller(app).cancelWhenDisabled(reason)
+            if (!usesAlarms() || !hasScheduledRules()) {
+                controller(app).cancel(reason)
+            } else {
+                controller(app).cancelWhenDisabled(reason)
+            }
             if (!app.getPrefBoolean(PreferKey.autoTaskService)) AutoTaskContinuationStore(app).clear()
             syncRecoveryWork(app)
         }
@@ -163,8 +181,11 @@ internal object AutoTaskScheduler {
         val app = context.applicationContext
         val enteredAt = SystemClock.elapsedRealtime()
         // On the receiver thread, before IO dispatch: distinguishes delivery from delayed application work.
-        log("alarm.receiver_enter", "action=${AutoTaskBatchTrace.field(intent.action)} " +
-            "generation=${intent.getLongExtra(EXTRA_GENERATION, -1)} elapsedAt=$enteredAt")
+        log(
+            "alarm.receiver_enter",
+            "action=${AutoTaskBatchTrace.field(intent.action)} " +
+                "generation=${intent.getLongExtra(EXTRA_GENERATION, -1)} elapsedAt=$enteredAt",
+        )
         val deadline = try {
             AutoTaskReceiverDeadline(finished, { log("alarm.receiver_timeout", "budgetMs=8000") })
         } catch (error: Exception) {
@@ -221,20 +242,28 @@ internal object AutoTaskScheduler {
     private fun startForeground(context: Context, action: String, scheduledAt: Long = 0, recovery: Boolean = false) {
         val manager = context.getSystemService(NotificationManager::class.java)
         if (manager?.getNotificationChannel(AppConst.channelIdWeb) == null) {
-            manager?.createNotificationChannel(NotificationChannel(AppConst.channelIdWeb,
-                context.getString(R.string.web_service), NotificationManager.IMPORTANCE_DEFAULT).apply {
-                enableLights(false)
-                enableVibration(false)
-                setSound(null, null)
-                lockscreenVisibility = Notification.VISIBILITY_PUBLIC
-            })
+            manager?.createNotificationChannel(
+                NotificationChannel(
+                    AppConst.channelIdWeb,
+                    context.getString(R.string.web_service),
+                    NotificationManager.IMPORTANCE_DEFAULT,
+                ).apply {
+                    enableLights(false)
+                    enableVibration(false)
+                    setSound(null, null)
+                    lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+                },
+            )
         }
         // Unlike the old getService/startService path, explicitly request foreground execution.
-        ContextCompat.startForegroundService(context, Intent(context, AutoTaskService::class.java).apply {
-            this.action = action
-            putExtra(EXTRA_SCHEDULED_AT, scheduledAt)
-            putExtra(EXTRA_RECOVERY, recovery)
-        })
+        ContextCompat.startForegroundService(
+            context,
+            Intent(context, AutoTaskService::class.java).apply {
+                this.action = action
+                putExtra(EXTRA_SCHEDULED_AT, scheduledAt)
+                putExtra(EXTRA_RECOVERY, recovery)
+            },
+        )
     }
 
     /** Called after normal initialization, but foreground/alarm repair never waits for it. */
@@ -260,7 +289,9 @@ internal object AutoTaskScheduler {
         }
     }
 
-    fun onAppBackground() { foreground.set(false) }
+    fun onAppBackground() {
+        foreground.set(false)
+    }
 
     private fun recoverForeground(context: Context) {
         if (!foreground.get()) return
@@ -276,8 +307,11 @@ internal object AutoTaskScheduler {
         val control = controller(context.applicationContext)
         val repaired = control.reconcileBackground(reason) { AutoTaskService.hasLiveInstance }
         val state = control.snapshot()
-        if (context.getPrefBoolean(PreferKey.autoTaskService) && !AutoTaskService.hasLiveInstance &&
-            (state.needsRecovery || state.installing) && maxOf(state.primaryAt, state.recoveryAt) <= System.currentTimeMillis()) {
+        if (context.getPrefBoolean(PreferKey.autoTaskService) &&
+            !AutoTaskService.hasLiveInstance &&
+            (state.needsRecovery || state.installing) &&
+            maxOf(state.primaryAt, state.recoveryAt) <= System.currentTimeMillis()
+        ) {
             error("AutoTask background repair failed; no future wake installed")
         }
         repaired
@@ -310,7 +344,9 @@ internal object AutoTaskScheduler {
 
     private fun launchSafely(block: () -> Unit) {
         scope.launch {
-            try { block() } catch (error: Exception) {
+            try {
+                block()
+            } catch (error: Exception) {
                 log("recovery.failed", "error=${error.javaClass.simpleName}")
             }
         }

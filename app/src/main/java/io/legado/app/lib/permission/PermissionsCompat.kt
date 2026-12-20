@@ -38,7 +38,7 @@ class PermissionsCompat private constructor() {
         }
 
         fun onError(callback: (e: Exception) -> Unit): Builder {
-            request.setOnErrorCallBack(object : OnErrorCallback{
+            request.setOnErrorCallBack(object : OnErrorCallback {
                 override fun onError(e: Exception) {
                     callback(e)
                 }
@@ -68,5 +68,4 @@ class PermissionsCompat private constructor() {
             return compat
         }
     }
-
 }

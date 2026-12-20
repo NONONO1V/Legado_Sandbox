@@ -19,5 +19,5 @@ enum class DebugLevel(val displayName: String, val priority: Int) {
     WARN("警告", 2),
 
     /** 错误信息，需要关注和处理 */
-    ERROR("错误", 3)
+    ERROR("错误", 3),
 }

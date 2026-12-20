@@ -26,20 +26,39 @@ object ExploreMcpTools {
     private val sourceArgument = mapOf("source_url" to field("string", "Exact bookSourceUrl"))
 
     fun tools(): List<Map<String, Any>> = listOf(
-        tool("explore_source_list", "List discovery sources, independently of search enablement.",
-            McpModuleSupport.paging + mapOf("keyword" to field("string", "Name/URL keyword"),
+        tool(
+            "explore_source_list",
+            "List discovery sources, independently of search enablement.",
+            McpModuleSupport.paging + mapOf(
+                "keyword" to field("string", "Name/URL keyword"),
                 "group" to field("string", "Exact comma-delimited group"),
-                "enabled" to field("boolean", "Discovery enabled filter; omitted means all"))),
-        tool("explore_source_set_enabled", "Enable/disable discovery only; leave search state unchanged.",
-            McpModuleSupport.urls + mapOf("enabled" to field("boolean", "Required discovery state")), "urls", "enabled"),
-        tool("explore_books", "Fetch one remote discovery page without adding books to the shelf. Use category_index from book_source_explore_kinds_get or an explicit explore_url. UI controls are not categories.",
+                "enabled" to field("boolean", "Discovery enabled filter; omitted means all"),
+            ),
+        ),
+        tool(
+            "explore_source_set_enabled",
+            "Enable/disable discovery only; leave search state unchanged.",
+            McpModuleSupport.urls + mapOf("enabled" to field("boolean", "Required discovery state")),
+            "urls",
+            "enabled",
+        ),
+        tool(
+            "explore_books",
+            "Fetch one remote discovery page without adding books to the shelf. Use category_index from book_source_explore_kinds_get or an explicit explore_url. UI controls are not categories.",
             sourceArgument + McpModuleSupport.timeout + McpModuleSupport.paging + mapOf(
                 "category_index" to field("integer", "Index of an openable category"),
                 "explore_url" to field("string", "Explicit category URL/rule; mutually exclusive with category_index"),
-                "page" to field("integer", "Remote page, starts at 1")), "source_url"),
-        tool("explore_book_info", "Parse book details with the selected source without adding to the shelf.",
+                "page" to field("integer", "Remote page, starts at 1"),
+            ),
+            "source_url",
+        ),
+        tool(
+            "explore_book_info",
+            "Parse book details with the selected source without adding to the shelf.",
             sourceArgument + McpModuleSupport.timeout + mapOf("book_url" to field("string", "Book detail URL")),
-            "source_url", "book_url")
+            "source_url",
+            "book_url",
+        ),
     )
 
     fun call(name: String, args: JsonObject): Map<String, Any?>? {
@@ -52,12 +71,20 @@ object ExploreMcpTools {
                     val keyword = args.string("keyword").orEmpty()
                     val group = args.string("group")
                     val sources = appDb.bookSourceDao.allPart.filter {
-                        it.hasExploreUrl && (enabled == null || it.enabledExplore == enabled) &&
+                        it.hasExploreUrl &&
+                            (enabled == null || it.enabledExplore == enabled) &&
                             (group == null || group in it.bookSourceGroup.orEmpty().split(',')) &&
                             (it.bookSourceName.contains(keyword, true) || it.bookSourceUrl.contains(keyword, true))
-                    }.map { mapOf("source_url" to it.bookSourceUrl, "name" to it.bookSourceName,
-                        "group" to it.bookSourceGroup, "enabled" to it.enabledExplore,
-                        "search_enabled" to it.enabled, "type" to it.bookSourceType) }
+                    }.map {
+                        mapOf(
+                            "source_url" to it.bookSourceUrl,
+                            "name" to it.bookSourceName,
+                            "group" to it.bookSourceGroup,
+                            "enabled" to it.enabledExplore,
+                            "search_enabled" to it.enabled,
+                            "type" to it.bookSourceType,
+                        )
+                    }
                     page(sources, args, "sources")
                 }
                 "explore_source_set_enabled" -> {
@@ -74,13 +101,17 @@ object ExploreMcpTools {
                     val source = requireNotNull(appDb.bookSourceDao.getBookSource(args.string("source_url", true)!!)) { "Book source not found" }
                     timed(args) {
                         if (name == "explore_book_info") {
-                            val book = WebBook.getBookInfoAwait(source,
-                                Book(bookUrl = args.string("book_url", true)!!, origin = source.bookSourceUrl))
-                            mapOf("book_url" to book.bookUrl, "source_url" to book.origin,
+                            val book = WebBook.getBookInfoAwait(
+                                source,
+                                Book(bookUrl = args.string("book_url", true)!!, origin = source.bookSourceUrl),
+                            )
+                            mapOf(
+                                "book_url" to book.bookUrl, "source_url" to book.origin,
                                 "name" to book.name, "author" to book.author, "intro" to book.intro,
                                 "cover_url" to book.coverUrl, "toc_url" to book.tocUrl,
                                 "kind" to book.kind, "latest_chapter_title" to book.latestChapterTitle,
-                                "variable" to book.variable)
+                                "variable" to book.variable,
+                            )
                         } else {
                             val explicit = args.string("explore_url")
                             require(explicit == null || !args.has("category_index")) { "Choose category_index or explore_url" }
@@ -94,16 +125,21 @@ object ExploreMcpTools {
                             }
                             val remotePage = args.int("page", 1, 1)
                             val books = WebBook.exploreBookAwait(source, url, remotePage).map {
-                                mapOf("book_url" to it.bookUrl, "source_url" to it.origin, "name" to it.name,
+                                mapOf(
+                                    "book_url" to it.bookUrl, "source_url" to it.origin, "name" to it.name,
                                     "author" to it.author, "cover_url" to it.coverUrl, "intro" to it.intro,
                                     "kind" to it.kind, "latest_chapter_title" to it.latestChapterTitle,
-                                    "toc_url" to it.tocUrl, "variable" to it.variable)
+                                    "toc_url" to it.tocUrl, "variable" to it.variable,
+                                )
                             }
                             // 远端页码与本地 offset 是两回事：翻到空页才算"确认到底"，
                             // 有结果时 next_page_candidate 只是候选，不代表一定还有下一页
-                            page(books, args, "books") + mapOf("page" to remotePage, "explore_url" to url,
+                            page(books, args, "books") + mapOf(
+                                "page" to remotePage,
+                                "explore_url" to url,
                                 "next_page_candidate" to (remotePage.toLong() + 1).takeIf { books.isNotEmpty() },
-                                "end_confirmed" to books.isEmpty())
+                                "end_confirmed" to books.isEmpty(),
+                            )
                         }
                     }
                 }

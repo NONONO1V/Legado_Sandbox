@@ -12,10 +12,10 @@ import androidx.room.PrimaryKey
             entity = CoverGalleryGroup::class,
             parentColumns = ["id"],
             childColumns = ["groupId"],
-            onDelete = ForeignKey.CASCADE
-        )
+            onDelete = ForeignKey.CASCADE,
+        ),
     ],
-    indices = [Index("groupId")]
+    indices = [Index("groupId")],
 )
 data class CoverGalleryImage(
     @PrimaryKey(autoGenerate = true)
@@ -23,5 +23,5 @@ data class CoverGalleryImage(
     val groupId: Long = 0,
     val path: String = "",
     val order: Int = 0,
-    val createdAt: Long = System.currentTimeMillis()
+    val createdAt: Long = System.currentTimeMillis(),
 )

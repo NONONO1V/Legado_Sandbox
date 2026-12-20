@@ -145,9 +145,12 @@ private fun PhotoContent(
                     },
             )
         }
-        IconButton(onClick = onDismiss, modifier = Modifier
+        IconButton(
+            onClick = onDismiss,
+            modifier = Modifier
                 .align(Alignment.TopEnd)
-                .padding(AppSpacing.md)) {
+                .padding(AppSpacing.md),
+        ) {
             Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
         }
     }

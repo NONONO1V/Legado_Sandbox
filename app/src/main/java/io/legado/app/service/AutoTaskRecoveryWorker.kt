@@ -37,13 +37,16 @@ class AutoTaskRecoveryWorker(context: Context, parameters: WorkerParameters) : C
             val manager = WorkManager.getInstance(context)
             if (AutoTaskScheduler.usesAlarms() && context.getPrefBoolean(PreferKey.autoTaskService) && AutoTaskScheduler.hasScheduledRules()) {
                 manager.enqueueUniquePeriodicWork(
-                    UNIQUE_NAME, ExistingPeriodicWorkPolicy.KEEP,
+                    UNIQUE_NAME,
+                    ExistingPeriodicWorkPolicy.KEEP,
                     PeriodicWorkRequestBuilder<AutoTaskRecoveryWorker>(15, TimeUnit.MINUTES)
                         .setInitialDelay(15, TimeUnit.MINUTES)
                         .addTag(UNIQUE_NAME)
-                        .build()
+                        .build(),
                 )
-            } else manager.cancelUniqueWork(UNIQUE_NAME)
+            } else {
+                manager.cancelUniqueWork(UNIQUE_NAME)
+            }
         }
     }
 }

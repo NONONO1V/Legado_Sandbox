@@ -14,6 +14,7 @@
  * - 模块添加通过 onAddRssCustomModule 操作
  */
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.main.homepage.manage
 
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -299,9 +300,9 @@ private fun RssDiscoverTab(
             HomepageModuleType.entries.forEach { moduleType ->
                 if (moduleType == HomepageModuleType.Unknown) return@forEach
                 DropdownMenuItem(onClick = {
-                        selectedModuleType = moduleType.key
-                        dismiss()
-                    }, text = { Text(text = stringResource(moduleType.titleRes)) })
+                    selectedModuleType = moduleType.key
+                    dismiss()
+                }, text = { Text(text = stringResource(moduleType.titleRes)) })
             }
         }
         Spacer(modifier = Modifier.height(8.dp))
@@ -368,13 +369,13 @@ private fun RssDiscoverTab(
 
         // ---- 手动添加按钮 ----
         OutlinedButton(onClick = {
-                manualAddPrefill = ModuleDef(
-                    type = selectedModuleType,
-                    title = sourceName,
-                    sourceUrl = sourceUrl,
-                )
-                showManualAddDialog = true
-            }, modifier = Modifier.fillMaxWidth()) { Text(text = stringResource(R.string.homepage_manual_add_module)) }
+            manualAddPrefill = ModuleDef(
+                type = selectedModuleType,
+                title = sourceName,
+                sourceUrl = sourceUrl,
+            )
+            showManualAddDialog = true
+        }, modifier = Modifier.fillMaxWidth()) { Text(text = stringResource(R.string.homepage_manual_add_module)) }
     }
 
     // ---- 分类选择底部弹窗（对标 MD3-main ExploreKindSelectSheet） ----

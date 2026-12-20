@@ -42,10 +42,14 @@ data class SourceSearchRecord(
     var endTime: Long? = null,
     var status: Status = Status.PENDING,
     var resultCount: Int = 0,
-    var errorMsg: String? = null
+    var errorMsg: String? = null,
 ) {
     enum class Status {
-        PENDING, RUNNING, SUCCESS, EMPTY, FAILED
+        PENDING,
+        RUNNING,
+        SUCCESS,
+        EMPTY,
+        FAILED,
     }
 
     val duration: Long
@@ -81,6 +85,7 @@ class SearchModel(private val scope: CoroutineScope, private val callBack: CallB
     private var searchBooks = arrayListOf<SearchBook>()
     private var searchJob: Job? = null
     private var workingState = MutableStateFlow(true)
+
     /** 书源搜索状态记录，按书源URL索引 */
     val sourceRecords = ConcurrentHashMap<String, SourceSearchRecord>()
 
@@ -143,7 +148,7 @@ class SearchModel(private val scope: CoroutineScope, private val callBack: CallB
                             sourceName = source.bookSourceName,
                             sourceUrl = source.bookSourceUrl,
                             startTime = System.currentTimeMillis(),
-                            status = SourceSearchRecord.Status.PENDING
+                            status = SourceSearchRecord.Status.PENDING,
                         )
                         emit(source)
                         callBack.onSourceStatesChanged(ArrayList(sourceRecords.values))
@@ -160,12 +165,16 @@ class SearchModel(private val scope: CoroutineScope, private val callBack: CallB
                 val result = try {
                     withTimeout(30000L) {
                         WebBook.searchBookAwait(
-                            source, searchKey, searchPage,
+                            source,
+                            searchKey,
+                            searchPage,
                             filter = { name, author, kind ->
-                                !precision || name.contains(searchKey) ||
-                                        author.contains(searchKey) ||
-                                        kind?.contains(searchKey) == true
-                            })
+                                !precision ||
+                                    name.contains(searchKey) ||
+                                    author.contains(searchKey) ||
+                                    kind?.contains(searchKey) == true
+                            },
+                        )
                     }
                 } catch (e: Throwable) {
                     record.status = SourceSearchRecord.Status.FAILED
@@ -346,16 +355,22 @@ class SearchModel(private val scope: CoroutineScope, private val callBack: CallB
     interface CallBack {
         /** 获取搜索范围（书源列表） */
         fun getSearchScope(): SearchScope
+
         /** 搜索开始回调 */
         fun onSearchStart()
+
         /** 搜索成功回调（实时更新） */
         fun onSearchSuccess(searchBooks: List<SearchBook>)
+
         /** 搜索进度回调（每完成一个书源后触发） */
         fun onSearchProgress(completed: Int, total: Int, resultCount: Int)
+
         /** 搜索完成回调 */
         fun onSearchFinish(isEmpty: Boolean, hasMore: Boolean)
+
         /** 搜索取消回调 */
         fun onSearchCancel(exception: Throwable? = null)
+
         /** 书源状态变化回调 */
         fun onSourceStatesChanged(records: List<SourceSearchRecord>)
     }

@@ -23,7 +23,6 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import splitties.init.appCtx
 
-
 /**
  * 获取书籍详情
  * 书籍详情解析器
@@ -63,9 +62,9 @@ object BookInfo {
         canReName: Boolean,
     ) {
         body ?: throw NoStackTraceException(
-            appCtx.getString(R.string.error_get_web_content, baseUrl)
+            appCtx.getString(R.string.error_get_web_content, baseUrl),
         )
-        Debug.log(bookSource.bookSourceUrl, "≡获取成功:${baseUrl}")
+        Debug.log(bookSource.bookSourceUrl, "≡获取成功:$baseUrl")
         Debug.log(bookSource.bookSourceUrl, body, state = 20)
         val analyzeRule = AnalyzeRule(book, bookSource)
         analyzeRule.setContent(body).setBaseUrl(baseUrl)
@@ -107,16 +106,16 @@ object BookInfo {
             }
         }
         val mCanReName = canReName && !infoRule.canReName.isNullOrBlank()
-        
+
         val dataFlowFields = mutableListOf<FieldFillRecord>()
-        
+
         FlowLogRecorder.logExtract(
             source = bookSource,
             message = "开始提取书籍信息字段",
             book = book,
-            bookSource = bookSource
+            bookSource = bookSource,
         )
-        
+
         currentCoroutineContext().ensureActive()
         Debug.log(bookSource.bookSourceUrl, "┌获取书名")
         val originalName = book.name
@@ -124,8 +123,8 @@ object BookInfo {
             if (it.isNotEmpty() && (mCanReName || book.name.isEmpty())) {
                 book.name = it
             }
-            Debug.log(bookSource.bookSourceUrl, "└${it}")
-            
+            Debug.log(bookSource.bookSourceUrl, "└$it")
+
             FlowLogRecorder.logExtract(
                 source = bookSource,
                 message = "提取书名",
@@ -133,14 +132,14 @@ object BookInfo {
                 result = it,
                 originalValue = originalName.takeIf { it.isNotEmpty() },
                 book = book,
-                bookSource = bookSource
+                bookSource = bookSource,
             )
-            
+
             dataFlowFields.recordField(
                 "name",
                 rule = infoRule.name,
                 result = it,
-                original = originalName
+                original = originalName,
             )
         }
         currentCoroutineContext().ensureActive()
@@ -150,8 +149,8 @@ object BookInfo {
             if (it.isNotEmpty() && (mCanReName || book.author.isEmpty())) {
                 book.author = it
             }
-            Debug.log(bookSource.bookSourceUrl, "└${it}")
-            
+            Debug.log(bookSource.bookSourceUrl, "└$it")
+
             FlowLogRecorder.logExtract(
                 source = bookSource,
                 message = "提取作者",
@@ -159,14 +158,14 @@ object BookInfo {
                 result = it,
                 originalValue = originalAuthor.takeIf { it.isNotEmpty() },
                 book = book,
-                bookSource = bookSource
+                bookSource = bookSource,
             )
-            
+
             dataFlowFields.recordField(
                 "author",
                 rule = infoRule.author,
                 result = it,
-                original = originalAuthor
+                original = originalAuthor,
             )
         }
         currentCoroutineContext().ensureActive()
@@ -177,8 +176,8 @@ object BookInfo {
                 ?.joinToString(",")
                 ?.let {
                     if (it.isNotEmpty()) book.kind = it
-                    Debug.log(bookSource.bookSourceUrl, "└${it}")
-                    
+                    Debug.log(bookSource.bookSourceUrl, "└$it")
+
                     FlowLogRecorder.logExtract(
                         source = bookSource,
                         message = "提取分类",
@@ -186,35 +185,35 @@ object BookInfo {
                         result = it,
                         originalValue = originalKind,
                         book = book,
-                        bookSource = bookSource
+                        bookSource = bookSource,
                     )
-                    
+
                     dataFlowFields.recordField(
                         "kind",
                         rule = infoRule.kind,
                         result = it,
-                        original = originalKind
+                        original = originalKind,
                     )
                 } ?: Debug.log(bookSource.bookSourceUrl, "└")
         } catch (e: Exception) {
             currentCoroutineContext().ensureActive()
             Debug.log(bookSource.bookSourceUrl, "└${e.localizedMessage}")
             DebugLog.e("获取分类出错", e)
-            
+
             FlowLogRecorder.logExtract(
                 source = bookSource,
                 message = "提取分类",
                 rule = infoRule.kind,
                 error = e,
                 book = book,
-                bookSource = bookSource
+                bookSource = bookSource,
             )
-            
+
             dataFlowFields.recordField(
                 "kind",
                 rule = infoRule.kind,
                 isError = true,
-                errorMessage = e.localizedMessage
+                errorMessage = e.localizedMessage,
             )
         }
         currentCoroutineContext().ensureActive()
@@ -223,8 +222,8 @@ object BookInfo {
             val originalWordCount = book.wordCount
             wordCountFormat(analyzeRule.getString(infoRule.wordCount)).let {
                 if (it.isNotEmpty()) book.wordCount = it
-                Debug.log(bookSource.bookSourceUrl, "└${it}")
-                
+                Debug.log(bookSource.bookSourceUrl, "└$it")
+
                 FlowLogRecorder.logExtract(
                     source = bookSource,
                     message = "提取字数",
@@ -232,35 +231,35 @@ object BookInfo {
                     result = it,
                     originalValue = originalWordCount?.takeIf { it.isNotEmpty() },
                     book = book,
-                    bookSource = bookSource
+                    bookSource = bookSource,
                 )
-                
+
                 dataFlowFields.recordField(
                     "wordCount",
                     rule = infoRule.wordCount,
                     result = it,
-                    original = originalWordCount
+                    original = originalWordCount,
                 )
             }
         } catch (e: Exception) {
             currentCoroutineContext().ensureActive()
             Debug.log(bookSource.bookSourceUrl, "└${e.localizedMessage}")
             DebugLog.e("获取字数出错", e)
-            
+
             FlowLogRecorder.logExtract(
                 source = bookSource,
                 message = "提取字数",
                 rule = infoRule.wordCount,
                 error = e,
                 book = book,
-                bookSource = bookSource
+                bookSource = bookSource,
             )
-            
+
             dataFlowFields.recordField(
                 "wordCount",
                 rule = infoRule.wordCount,
                 isError = true,
-                errorMessage = e.localizedMessage
+                errorMessage = e.localizedMessage,
             )
         }
         currentCoroutineContext().ensureActive()
@@ -269,8 +268,8 @@ object BookInfo {
             val originalLatestChapter = book.latestChapterTitle
             analyzeRule.getString(infoRule.lastChapter).let {
                 if (it.isNotEmpty()) book.latestChapterTitle = it
-                Debug.log(bookSource.bookSourceUrl, "└${it}")
-                
+                Debug.log(bookSource.bookSourceUrl, "└$it")
+
                 FlowLogRecorder.logExtract(
                     source = bookSource,
                     message = "提取最新章节",
@@ -278,35 +277,35 @@ object BookInfo {
                     result = it,
                     originalValue = originalLatestChapter?.takeIf { it.isNotEmpty() },
                     book = book,
-                    bookSource = bookSource
+                    bookSource = bookSource,
                 )
-                
+
                 dataFlowFields.recordField(
                     "latestChapterTitle",
                     rule = infoRule.lastChapter,
                     result = it,
-                    original = originalLatestChapter
+                    original = originalLatestChapter,
                 )
             }
         } catch (e: Exception) {
             currentCoroutineContext().ensureActive()
             Debug.log(bookSource.bookSourceUrl, "└${e.localizedMessage}")
             DebugLog.e("获取最新章节出错", e)
-            
+
             FlowLogRecorder.logExtract(
                 source = bookSource,
                 message = "提取最新章节",
                 rule = infoRule.lastChapter,
                 error = e,
                 book = book,
-                bookSource = bookSource
+                bookSource = bookSource,
             )
-            
+
             dataFlowFields.recordField(
                 "latestChapterTitle",
                 rule = infoRule.lastChapter,
                 isError = true,
-                errorMessage = e.localizedMessage
+                errorMessage = e.localizedMessage,
             )
         }
         currentCoroutineContext().ensureActive()
@@ -317,8 +316,8 @@ object BookInfo {
             val introTrimS = intro.trimStart()
             if (introTrimS.startsWith("<usehtml>") || introTrimS.startsWith("<md>") || introTrimS.startsWith("<useweb>")) {
                 book.intro = introTrimS
-                Debug.log(bookSource.bookSourceUrl, "└${introTrimS}")
-                
+                Debug.log(bookSource.bookSourceUrl, "└$introTrimS")
+
                 FlowLogRecorder.logExtract(
                     source = bookSource,
                     message = "提取简介",
@@ -326,21 +325,21 @@ object BookInfo {
                     result = introTrimS,
                     originalValue = originalIntro,
                     book = book,
-                    bookSource = bookSource
+                    bookSource = bookSource,
                 )
-                
+
                 dataFlowFields.recordField(
                     "intro",
                     rule = infoRule.intro,
                     result = introTrimS,
                     original = originalIntro,
-                    truncate = true
+                    truncate = true,
                 )
             } else {
                 HtmlFormatter.format(intro).let {
                     if (it.isNotEmpty()) book.intro = it
-                    Debug.log(bookSource.bookSourceUrl, "└${it}")
-                    
+                    Debug.log(bookSource.bookSourceUrl, "└$it")
+
                     FlowLogRecorder.logExtract(
                         source = bookSource,
                         message = "提取简介",
@@ -348,15 +347,15 @@ object BookInfo {
                         result = it,
                         originalValue = originalIntro,
                         book = book,
-                        bookSource = bookSource
+                        bookSource = bookSource,
                     )
-                    
+
                     dataFlowFields.recordField(
                         "intro",
                         rule = infoRule.intro,
                         result = it,
                         original = originalIntro,
-                        truncate = true
+                        truncate = true,
                     )
                 }
             }
@@ -364,21 +363,21 @@ object BookInfo {
             currentCoroutineContext().ensureActive()
             Debug.log(bookSource.bookSourceUrl, "└${e.localizedMessage}")
             DebugLog.e("获取简介出错", e)
-            
+
             FlowLogRecorder.logExtract(
                 source = bookSource,
                 message = "提取简介",
                 rule = infoRule.intro,
                 error = e,
                 book = book,
-                bookSource = bookSource
+                bookSource = bookSource,
             )
-            
+
             dataFlowFields.recordField(
                 "intro",
                 rule = infoRule.intro,
                 isError = true,
-                errorMessage = e.localizedMessage
+                errorMessage = e.localizedMessage,
             )
         }
         currentCoroutineContext().ensureActive()
@@ -390,8 +389,8 @@ object BookInfo {
                     book.coverUrl =
                         NetworkUtils.getAbsoluteURL(redirectUrl, it)
                 }
-                Debug.log(bookSource.bookSourceUrl, "└${it}")
-                
+                Debug.log(bookSource.bookSourceUrl, "└$it")
+
                 FlowLogRecorder.logExtract(
                     source = bookSource,
                     message = "提取封面链接",
@@ -399,35 +398,35 @@ object BookInfo {
                     result = book.coverUrl,
                     originalValue = originalCoverUrl,
                     book = book,
-                    bookSource = bookSource
+                    bookSource = bookSource,
                 )
-                
+
                 dataFlowFields.recordField(
                     "coverUrl",
                     rule = infoRule.coverUrl,
                     result = book.coverUrl,
-                    original = originalCoverUrl
+                    original = originalCoverUrl,
                 )
             }
         } catch (e: Exception) {
             currentCoroutineContext().ensureActive()
             Debug.log(bookSource.bookSourceUrl, "└${e.localizedMessage}")
             DebugLog.e("获取封面出错", e)
-            
+
             FlowLogRecorder.logExtract(
                 source = bookSource,
                 message = "提取封面链接",
                 rule = infoRule.coverUrl,
                 error = e,
                 book = book,
-                bookSource = bookSource
+                bookSource = bookSource,
             )
-            
+
             dataFlowFields.recordField(
                 "coverUrl",
                 rule = infoRule.coverUrl,
                 isError = true,
-                errorMessage = e.localizedMessage
+                errorMessage = e.localizedMessage,
             )
         }
         currentCoroutineContext().ensureActive()
@@ -440,7 +439,7 @@ object BookInfo {
                 book.tocHtml = body
             }
             Debug.log(bookSource.bookSourceUrl, "└${book.tocUrl}")
-            
+
             FlowLogRecorder.logExtract(
                 source = bookSource,
                 message = "提取目录链接",
@@ -448,14 +447,14 @@ object BookInfo {
                 result = book.tocUrl,
                 originalValue = originalTocUrl.takeIf { it.isNotEmpty() },
                 book = book,
-                bookSource = bookSource
+                bookSource = bookSource,
             )
-            
+
             dataFlowFields.recordField(
                 "tocUrl",
                 rule = infoRule.tocUrl,
                 result = book.tocUrl,
-                original = originalTocUrl
+                original = originalTocUrl,
             )
         } else {
             Debug.log(bookSource.bookSourceUrl, "┌获取文件下载链接")
@@ -467,9 +466,9 @@ object BookInfo {
             } else {
                 Debug.log(
                     bookSource.bookSourceUrl,
-                    "└" + TextUtils.join("，\n", book.downloadUrls!!)
+                    "└" + TextUtils.join("，\n", book.downloadUrls!!),
                 )
-                
+
                 FlowLogRecorder.logExtract(
                     source = bookSource,
                     message = "提取文件下载链接",
@@ -477,18 +476,18 @@ object BookInfo {
                     result = book.downloadUrls?.joinToString("\n"),
                     originalValue = originalDownloadUrls,
                     book = book,
-                    bookSource = bookSource
+                    bookSource = bookSource,
                 )
-                
+
                 dataFlowFields.recordField(
                     "downloadUrls",
                     rule = infoRule.downloadUrls,
                     result = book.downloadUrls?.joinToString("\n"),
-                    original = originalDownloadUrls
+                    original = originalDownloadUrls,
                 )
             }
         }
-        
+
         FlowLogRecorder.logStageDataFlow(
             source = bookSource,
             stage = DataFlowStage.BOOK_INFO,
@@ -498,8 +497,7 @@ object BookInfo {
             bookName = book.name,
             author = book.author,
             book = book,
-            bookSource = bookSource
+            bookSource = bookSource,
         )
     }
-
 }

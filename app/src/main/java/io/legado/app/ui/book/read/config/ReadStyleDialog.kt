@@ -389,7 +389,7 @@ private fun WeightTipDialog(
         WeightTip.NotSupported -> R.string.text_bold_not_supported_message
         WeightTip.FirstTime -> R.string.text_bold_fine_tip_message
     }
-        AlertDialog(
+    AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(text = stringResource(titleRes)) },
         text = { Text(text = stringResource(messageRes)) },

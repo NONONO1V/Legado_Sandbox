@@ -37,12 +37,12 @@ object ShareNoteTemplateManager {
         val text: String,
         val secondaryText: String,
         val accent: String,
-        val divider: String
+        val divider: String,
     )
 
     data class ShareStyle(
         val paletteId: String = "classic",
-        val fontFamily: String = FONT_SYSTEM
+        val fontFamily: String = FONT_SYSTEM,
     )
 
     val stylePalettes: List<StylePalette> = listOf(
@@ -54,7 +54,7 @@ object ShareNoteTemplateManager {
             text = "#3E3427",
             secondaryText = "#8A7B68",
             accent = "#8C6B2F",
-            divider = "#D8C9A2"
+            divider = "#D8C9A2",
         ),
         StylePalette(
             id = "mint",
@@ -64,7 +64,7 @@ object ShareNoteTemplateManager {
             text = "#223B31",
             secondaryText = "#648174",
             accent = "#2E8B70",
-            divider = "#B7D9C8"
+            divider = "#B7D9C8",
         ),
         StylePalette(
             id = "rose",
@@ -74,7 +74,7 @@ object ShareNoteTemplateManager {
             text = "#453033",
             secondaryText = "#8A6A6E",
             accent = "#B66D78",
-            divider = "#E2BFC4"
+            divider = "#E2BFC4",
         ),
         StylePalette(
             id = "coffee",
@@ -84,7 +84,7 @@ object ShareNoteTemplateManager {
             text = "#F3E2C8",
             secondaryText = "#C1A98E",
             accent = "#D6A15D",
-            divider = "#6B4A2F"
+            divider = "#6B4A2F",
         ),
         StylePalette(
             id = "navy",
@@ -94,7 +94,7 @@ object ShareNoteTemplateManager {
             text = "#EAF0F7",
             secondaryText = "#A7B5C8",
             accent = "#80B7E8",
-            divider = "#38506F"
+            divider = "#38506F",
         ),
         StylePalette(
             id = "paper",
@@ -104,8 +104,8 @@ object ShareNoteTemplateManager {
             text = "#2F2F2B",
             secondaryText = "#77736A",
             accent = "#7B6F4A",
-            divider = "#DDD8C9"
-        )
+            divider = "#DDD8C9",
+        ),
     )
 
     val rootDir: File
@@ -127,18 +127,14 @@ object ShareNoteTemplateManager {
         val radius: Int = 0,
         val output: String = OUTPUT_IMAGE,
         val version: Int = 1,
-        val updatedAt: Long = 0L
+        val updatedAt: Long = 0L,
     ) {
-        fun canvasLabel(): String {
-            return if (canvas == CANVAS_WIDE) "宽图" else "长图"
-        }
+        fun canvasLabel(): String = if (canvas == CANVAS_WIDE) "宽图" else "长图"
 
-        fun sizeLabel(): String {
-            return if (canvas == CANVAS_WIDE) {
-                "${height}px"
-            } else {
-                "${width}px"
-            }
+        fun sizeLabel(): String = if (canvas == CANVAS_WIDE) {
+            "${height}px"
+        } else {
+            "${width}px"
         }
     }
 
@@ -146,22 +142,18 @@ object ShareNoteTemplateManager {
         val meta: Meta,
         val source: Source,
         val dirName: String,
-        val localDir: File? = null
+        val localDir: File? = null,
     )
 
     enum class Source { BUILTIN, LOCAL }
 
-    fun activeDirName(): String {
-        return appCtx.getPrefString(PREF_ACTIVE_TEMPLATE, BUILTIN_DIR_NAME)
-            ?.ifBlank { BUILTIN_DIR_NAME }
-            ?: BUILTIN_DIR_NAME
-    }
+    fun activeDirName(): String = appCtx.getPrefString(PREF_ACTIVE_TEMPLATE, BUILTIN_DIR_NAME)
+        ?.ifBlank { BUILTIN_DIR_NAME }
+        ?: BUILTIN_DIR_NAME
 
-    fun lastDirName(): String {
-        return appCtx.getPrefString(PREF_LAST_TEMPLATE, activeDirName())
-            ?.ifBlank { activeDirName() }
-            ?: activeDirName()
-    }
+    fun lastDirName(): String = appCtx.getPrefString(PREF_LAST_TEMPLATE, activeDirName())
+        ?.ifBlank { activeDirName() }
+        ?: activeDirName()
 
     fun apply(entry: Entry) {
         appCtx.putPrefString(PREF_ACTIVE_TEMPLATE, entry.dirName)
@@ -189,17 +181,13 @@ object ShareNoteTemplateManager {
         appCtx.putPrefString(PREF_STYLE_FONT, fontFamily)
     }
 
-    fun palette(id: String): StylePalette {
-        return stylePalettes.firstOrNull { it.id == id } ?: stylePalettes.first()
-    }
+    fun palette(id: String): StylePalette = stylePalettes.firstOrNull { it.id == id } ?: stylePalettes.first()
 
-    fun fontLabel(fontFamily: String): String {
-        return when (fontFamily) {
-            FONT_SERIF -> "衬线字体"
-            FONT_ROUND -> "圆体"
-            FONT_MONO -> "等宽字体"
-            else -> "系统字体"
-        }
+    fun fontLabel(fontFamily: String): String = when (fontFamily) {
+        FONT_SERIF -> "衬线字体"
+        FONT_ROUND -> "圆体"
+        FONT_MONO -> "等宽字体"
+        else -> "系统字体"
     }
 
     suspend fun loadEntries(): List<Entry> = withContext(IO) {
@@ -207,7 +195,7 @@ object ShareNoteTemplateManager {
         listOf(builtinEntry()) + local.sortedWith(
             compareByDescending<Entry> { it.meta.updatedAt }
                 .thenBy { it.meta.name }
-                .thenBy { it.dirName }
+                .thenBy { it.dirName },
         )
     }
 
@@ -217,24 +205,20 @@ object ShareNoteTemplateManager {
             meta = parseMeta(html).copy(updatedAt = 0L),
             source = Source.BUILTIN,
             dirName = BUILTIN_DIR_NAME,
-            localDir = null
+            localDir = null,
         )
     }
 
-    fun readTemplateHtml(entry: Entry): String {
-        return if (entry.source == Source.BUILTIN || entry.dirName == BUILTIN_DIR_NAME) {
-            readBuiltinHtml()
-        } else {
-            File(entry.localDir ?: localDir(entry.dirName), TEMPLATE_FILE_NAME).readText()
-        }
+    fun readTemplateHtml(entry: Entry): String = if (entry.source == Source.BUILTIN || entry.dirName == BUILTIN_DIR_NAME) {
+        readBuiltinHtml()
+    } else {
+        File(entry.localDir ?: localDir(entry.dirName), TEMPLATE_FILE_NAME).readText()
     }
 
-    fun baseUrl(entry: Entry): String {
-        return if (entry.source == Source.BUILTIN || entry.dirName == BUILTIN_DIR_NAME) {
-            "file:///android_asset/$ASSET_ROOT/"
-        } else {
-            (entry.localDir ?: localDir(entry.dirName)).toURI().toString()
-        }
+    fun baseUrl(entry: Entry): String = if (entry.source == Source.BUILTIN || entry.dirName == BUILTIN_DIR_NAME) {
+        "file:///android_asset/$ASSET_ROOT/"
+    } else {
+        (entry.localDir ?: localDir(entry.dirName)).toURI().toString()
     }
 
     fun addOrUpdate(html: String, oldEntry: Entry? = null): Entry {
@@ -244,7 +228,7 @@ object ShareNoteTemplateManager {
             it.source == Source.LOCAL && it.dirName.isNotBlank() && it.dirName != BUILTIN_DIR_NAME
         }
         val dirName = editableOld?.dirName ?: uniqueDirName(
-            meta.name.normalizeFileName().ifBlank { "share_note_${System.currentTimeMillis()}" }
+            meta.name.normalizeFileName().ifBlank { "share_note_${System.currentTimeMillis()}" },
         )
         val dir = localDir(dirName).apply { mkdirs() }
         File(dir, TEMPLATE_FILE_NAME).writeText(html)
@@ -253,7 +237,7 @@ object ShareNoteTemplateManager {
             meta = meta.copy(updatedAt = System.currentTimeMillis()),
             source = Source.LOCAL,
             dirName = dirName,
-            localDir = dir
+            localDir = dir,
         )
     }
 
@@ -262,12 +246,12 @@ object ShareNoteTemplateManager {
         val meta = parseMeta(html)
         val nameMetaRegex = Regex(
             """(<meta\s+name=["']reeden-template-name["']\s+content=["'])([^"']*)(["'][^>]*>)""",
-            RegexOption.IGNORE_CASE
+            RegexOption.IGNORE_CASE,
         )
         val copied = nameMetaRegex.find(html)?.let { matchResult ->
             html.replaceRange(
                 matchResult.range,
-                "${matchResult.groupValues[1]}${meta.name} 副本${matchResult.groupValues[3]}"
+                "${matchResult.groupValues[1]}${meta.name} 副本${matchResult.groupValues[3]}",
             )
         } ?: html
         return addOrUpdate(copied)
@@ -303,7 +287,7 @@ object ShareNoteTemplateManager {
             val meta = parseMeta(html)
             require(meta.type.equals("note", ignoreCase = true)) { "只支持摘录分享模板" }
             val dirName = uniqueDirName(
-                meta.name.normalizeFileName().ifBlank { "share_note_${System.currentTimeMillis()}" }
+                meta.name.normalizeFileName().ifBlank { "share_note_${System.currentTimeMillis()}" },
             )
             val target = localDir(dirName)
             if (target.exists()) FileUtils.delete(target, deleteRootDir = true)
@@ -329,16 +313,12 @@ object ShareNoteTemplateManager {
         }
     }
 
-    fun exportHtmlBytes(entry: Entry): ByteArray {
-        return readTemplateHtml(entry).toByteArray()
-    }
+    fun exportHtmlBytes(entry: Entry): ByteArray = readTemplateHtml(entry).toByteArray()
 
     fun previewFile(
         entry: Entry,
-        style: ShareStyle = currentStyle()
-    ): File {
-        return previewDir.getFile("${entry.dirName}_${previewStyleKey(style)}.png")
-    }
+        style: ShareStyle = currentStyle(),
+    ): File = previewDir.getFile("${entry.dirName}_${previewStyleKey(style)}.png")
 
     fun clearPreview(dirName: String) {
         previewDir.getFile("$dirName.png").delete()
@@ -350,14 +330,12 @@ object ShareNoteTemplateManager {
     private fun previewStyleKey(style: ShareStyle): String {
         val paletteId = style.paletteId.takeIf { id -> stylePalettes.any { it.id == id } } ?: "classic"
         val fontFamily = style.fontFamily.takeIf { it in fontFamilies } ?: FONT_SYSTEM
-        return "${paletteId}_${fontFamily}"
+        return "${paletteId}_$fontFamily"
     }
 
     fun parseMeta(html: String): Meta {
         val doc = Jsoup.parse(html)
-        fun meta(name: String): String {
-            return doc.selectFirst("""meta[name=$name]""")?.attr("content").orEmpty().trim()
-        }
+        fun meta(name: String): String = doc.selectFirst("""meta[name=$name]""")?.attr("content").orEmpty().trim()
         val canvas = meta("reeden-template-canvas").lowercase().ifBlank { CANVAS_LONG }
             .let { if (it == CANVAS_WIDE) CANVAS_WIDE else CANVAS_LONG }
         return Meta(
@@ -368,7 +346,7 @@ object ShareNoteTemplateManager {
             height = meta("reeden-template-height").toIntOrNull()?.coerceIn(240, 2400) ?: 720,
             radius = meta("reeden-template-radius").toIntOrNull()?.coerceIn(0, 120) ?: 0,
             output = meta("reeden-template-output").lowercase().ifBlank { OUTPUT_IMAGE },
-            version = meta("reeden-template-version").toIntOrNull()?.coerceAtLeast(1) ?: 1
+            version = meta("reeden-template-version").toIntOrNull()?.coerceAtLeast(1) ?: 1,
         )
     }
 
@@ -397,13 +375,11 @@ object ShareNoteTemplateManager {
             meta = meta.copy(updatedAt = template.lastModified()),
             source = Source.LOCAL,
             dirName = dir.name,
-            localDir = dir
+            localDir = dir,
         )
     }
 
-    private fun localDir(dirName: String): File {
-        return rootDir.getFile(dirName)
-    }
+    private fun localDir(dirName: String): File = rootDir.getFile(dirName)
 
     private fun uniqueDirName(base: String): String {
         val normalized = base.normalizeFileName().ifBlank { "share_note" }
@@ -415,9 +391,7 @@ object ShareNoteTemplateManager {
         return candidate
     }
 
-    private fun readBuiltinHtml(): String {
-        return appCtx.assets.open("$ASSET_ROOT/$TEMPLATE_FILE_NAME").bufferedReader().use { it.readText() }
-    }
+    private fun readBuiltinHtml(): String = appCtx.assets.open("$ASSET_ROOT/$TEMPLATE_FILE_NAME").bufferedReader().use { it.readText() }
 
     const val CANVAS_LONG = "long"
     const val CANVAS_WIDE = "wide"

@@ -18,7 +18,7 @@ import io.legado.app.data.entities.BaseSource
 class RuleExecutionTracker(
     private val source: BaseSource?,
     private val fullRule: String,
-    private val operation: String? = null
+    private val operation: String? = null,
 ) {
     private val steps = mutableListOf<StepInfo>()
     private var currentStep: StepInfo? = null
@@ -35,20 +35,20 @@ class RuleExecutionTracker(
         var jsContext: JsExecutionContext? = null,
         var regexGroups: List<String>? = null,
         var error: Throwable? = null,
-        val startTime: Long = System.currentTimeMillis()
+        val startTime: Long = System.currentTimeMillis(),
     )
 
     fun startStep(
         ruleType: RuleType,
         ruleContent: String,
-        input: Any? = null
+        input: Any? = null,
     ) {
         val stepIndex = steps.size
         currentStep = StepInfo(
             index = stepIndex,
             ruleType = ruleType,
             ruleContent = ruleContent,
-            input = input.toDebugString(200)
+            input = input.toDebugString(200),
         )
     }
 
@@ -56,7 +56,7 @@ class RuleExecutionTracker(
         output: Any? = null,
         matchCount: Int? = null,
         jsContext: JsExecutionContext? = null,
-        regexGroups: List<String>? = null
+        regexGroups: List<String>? = null,
     ) {
         currentStep?.let { step ->
             step.output = output.toDebugString(200)
@@ -80,13 +80,13 @@ class RuleExecutionTracker(
 
     fun buildTree(): RuleExecutionTree {
         val totalDuration = System.currentTimeMillis() - startTime
-        
+
         val rootNode = if (steps.isEmpty()) {
             RuleExecutionNode(
                 stepIndex = 0,
                 ruleType = RuleType.ROOT,
                 ruleContent = fullRule,
-                duration = totalDuration
+                duration = totalDuration,
             )
         } else {
             val children = steps.map { step ->
@@ -101,10 +101,10 @@ class RuleExecutionTracker(
                     jsContext = step.jsContext,
                     regexGroups = step.regexGroups,
                     error = step.error,
-                    startTime = step.startTime
+                    startTime = step.startTime,
                 )
             }
-            
+
             RuleExecutionNode(
                 stepIndex = 0,
                 ruleType = RuleType.ROOT,
@@ -113,10 +113,10 @@ class RuleExecutionTracker(
                 duration = totalDuration,
                 matchCount = steps.firstNotNullOfOrNull { it.matchCount },
                 children = children,
-                error = steps.firstNotNullOfOrNull { it.error }
+                error = steps.firstNotNullOfOrNull { it.error },
             )
         }
-        
+
         return RuleExecutionTree(
             sourceUrl = source?.getKey(),
             sourceName = source?.getTag(),
@@ -124,7 +124,7 @@ class RuleExecutionTracker(
             fullRule = fullRule,
             root = rootNode,
             startTime = startTime,
-            totalDuration = totalDuration
+            totalDuration = totalDuration,
         )
     }
 

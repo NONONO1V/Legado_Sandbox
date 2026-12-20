@@ -12,7 +12,6 @@ import io.legado.app.R
 import io.legado.app.constant.IntentAction
 import io.legado.app.utils.printOnDebug
 
-
 /**
  * web服务快捷开关
  */
@@ -75,5 +74,4 @@ class WebTileService : TileService() {
             }
         }
     }
-
 }

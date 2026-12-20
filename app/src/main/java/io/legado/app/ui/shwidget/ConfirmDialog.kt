@@ -1,6 +1,5 @@
 package io.legado.app.ui.shwidget
 
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults

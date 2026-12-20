@@ -165,136 +165,136 @@ private fun ExecutionSessionCard(
     // 执行记录列表项：会话数无上限，不加载卡片背景图
     Card(
         modifier = modifier,
-        colors = CardDefaults.cardColors(containerColor = if (failedCount > 0) {
-            MaterialTheme.colorScheme.error.copy(alpha = 0.15f)
-        } else {
-            MaterialTheme.colorScheme.surfaceContainerLow
-        }),
+        colors = CardDefaults.cardColors(
+            containerColor = if (failedCount > 0) {
+                MaterialTheme.colorScheme.error.copy(alpha = 0.15f)
+            } else {
+                MaterialTheme.colorScheme.surfaceContainerLow
+            },
+        ),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
-
-                    Column(
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        // 卡片头部
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable { expanded = !expanded },
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text(
-                                        text = sourceName,
-                                        style = MaterialTheme.typography.bodyLarge.copy(
-                                            color = if (failedCount > 0) {
-                                                MaterialTheme.colorScheme.error
-                                            } else {
-                                                MaterialTheme.colorScheme.onSurface
-                                            },
-                                            fontFamily = LocalAppFonts.current.body,
-                                            fontWeight = FontWeight.Bold,
-                                        ),
-                                    )
-                                    Spacer(modifier = Modifier.width(8.dp))
-                                    Icon(imageVector = if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, contentDescription = if (expanded) "收缩" else "展开", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                                }
-                                if (firstRecord.sourceUrl.isNotBlank()) {
-                                    Text(
-                                        text = firstRecord.sourceUrl,
-                                        style = MaterialTheme.typography.bodySmall.copy(
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            fontFamily = LocalAppFonts.current.body,
-                                        ),
-                                        maxLines = 1,
-                                    )
-                                }
-                            }
-
-                            Column(horizontalAlignment = Alignment.End) {
-                                if (startTime > 0) {
-                                    Text(
-                                        text = timeFormatter.format(Date(startTime)),
-                                        style = MaterialTheme.typography.bodySmall.copy(
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            fontFamily = LocalAppFonts.current.body,
-                                        ),
-                                    )
-                                }
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text(
-                                        text = "${stepRecords.size}步骤",
-                                        style = MaterialTheme.typography.bodySmall.copy(
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            fontFamily = LocalAppFonts.current.body,
-                                        ),
-                                    )
-                                    totalDuration?.let {
-                                        Spacer(modifier = Modifier.width(8.dp))
-                                        Text(
-                                            text = formatTotalDuration(it),
-                                            style = MaterialTheme.typography.bodySmall.copy(
-                                                color = if (failedCount > 0) {
-                                                    MaterialTheme.colorScheme.error
-                                                } else {
-                                                    MaterialTheme.colorScheme.primary
-                                                },
-                                                fontFamily = LocalAppFonts.current.body,
-                                                fontWeight = FontWeight.Medium,
-                                            ),
-                                        )
-                                    }
-                                }
-                            }
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                // 卡片头部
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { expanded = !expanded },
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = sourceName,
+                                style = MaterialTheme.typography.bodyLarge.copy(
+                                    color = if (failedCount > 0) {
+                                        MaterialTheme.colorScheme.error
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurface
+                                    },
+                                    fontFamily = LocalAppFonts.current.body,
+                                    fontWeight = FontWeight.Bold,
+                                ),
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Icon(imageVector = if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, contentDescription = if (expanded) "收缩" else "展开", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
-
-                        // 展开内容
-                        if (expanded) {
-                            Spacer(modifier = Modifier.height(8.dp))
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(16.dp),
-                            ) {
-                                StatChip("✔ $successCount 成功", MaterialTheme.colorScheme.primary)
-                                if (failedCount > 0) {
-                                    StatChip("✘ $failedCount 失败", MaterialTheme.colorScheme.error)
-                                }
-                                if (skippedCount > 0) {
-                                    StatChip("⊘ $skippedCount 跳过", MaterialTheme.colorScheme.onSurfaceVariant)
-                                }
-                            }
-
-                            Spacer(modifier = Modifier.height(8.dp))
-
-                            val configRecords = stepRecords.filter { it.step.isConfigCheck }
-                            if (configRecords.isNotEmpty()) {
-                                SectionHeader("配置检查")
-                                configRecords.forEach { record ->
-                                    ExecutionStepRow(record = record)
-                                }
-                            }
-
-                            val executionRecords = stepRecords.filter { !it.step.isConfigCheck }
-                            if (executionRecords.isNotEmpty()) {
-                                Spacer(modifier = Modifier.height(4.dp))
-                                SectionHeader("执行步骤")
-                                executionRecords.forEach { record ->
-                                    ExecutionStepRow(record = record)
-                                }
-                            }
-
-                            if (ruleRecords.isNotEmpty()) {
-                                Spacer(modifier = Modifier.height(4.dp))
-                                SectionHeader("规则执行路径")
-                                ruleRecords.forEach { ruleRecord ->
-                                    RuleExecutionRow(record = ruleRecord)
-                                }
-                            }
+                        if (firstRecord.sourceUrl.isNotBlank()) {
+                            Text(
+                                text = firstRecord.sourceUrl,
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    fontFamily = LocalAppFonts.current.body,
+                                ),
+                                maxLines = 1,
+                            )
                         }
                     }
 
+                    Column(horizontalAlignment = Alignment.End) {
+                        if (startTime > 0) {
+                            Text(
+                                text = timeFormatter.format(Date(startTime)),
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    fontFamily = LocalAppFonts.current.body,
+                                ),
+                            )
+                        }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = "${stepRecords.size}步骤",
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    fontFamily = LocalAppFonts.current.body,
+                                ),
+                            )
+                            totalDuration?.let {
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                    text = formatTotalDuration(it),
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        color = if (failedCount > 0) {
+                                            MaterialTheme.colorScheme.error
+                                        } else {
+                                            MaterialTheme.colorScheme.primary
+                                        },
+                                        fontFamily = LocalAppFonts.current.body,
+                                        fontWeight = FontWeight.Medium,
+                                    ),
+                                )
+                            }
+                        }
+                    }
+                }
+
+                // 展开内容
+                if (expanded) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    ) {
+                        StatChip("✔ $successCount 成功", MaterialTheme.colorScheme.primary)
+                        if (failedCount > 0) {
+                            StatChip("✘ $failedCount 失败", MaterialTheme.colorScheme.error)
+                        }
+                        if (skippedCount > 0) {
+                            StatChip("⊘ $skippedCount 跳过", MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    val configRecords = stepRecords.filter { it.step.isConfigCheck }
+                    if (configRecords.isNotEmpty()) {
+                        SectionHeader("配置检查")
+                        configRecords.forEach { record ->
+                            ExecutionStepRow(record = record)
+                        }
+                    }
+
+                    val executionRecords = stepRecords.filter { !it.step.isConfigCheck }
+                    if (executionRecords.isNotEmpty()) {
+                        Spacer(modifier = Modifier.height(4.dp))
+                        SectionHeader("执行步骤")
+                        executionRecords.forEach { record ->
+                            ExecutionStepRow(record = record)
+                        }
+                    }
+
+                    if (ruleRecords.isNotEmpty()) {
+                        Spacer(modifier = Modifier.height(4.dp))
+                        SectionHeader("规则执行路径")
+                        ruleRecords.forEach { ruleRecord ->
+                            RuleExecutionRow(record = ruleRecord)
+                        }
+                    }
+                }
+            }
         }
     }
 }

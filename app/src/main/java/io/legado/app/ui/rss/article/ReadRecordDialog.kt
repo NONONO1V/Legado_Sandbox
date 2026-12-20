@@ -113,9 +113,9 @@ class ReadRecordDialog() : BaseComposeDialogFragment() {
             title = stringResource(R.string.read_record),
             titleActions = {
                 IconButton(onClick = {
-                        searching = !searching
-                        if (!searching) query = ""
-                    }) {
+                    searching = !searching
+                    if (!searching) query = ""
+                }) {
                     Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
                 }
                 IconButton(onClick = { showClearConfirm = true }) {
@@ -124,9 +124,14 @@ class ReadRecordDialog() : BaseComposeDialogFragment() {
             },
         ) {
             if (searching) {
-                OutlinedTextField(value = query, onValueChange = { query = it }, modifier = Modifier
+                OutlinedTextField(
+                    value = query,
+                    onValueChange = { query = it },
+                    modifier = Modifier
                         .fillMaxWidth()
-                        .padding(bottom = AppSpacing.sm), placeholder = { Text(text = stringResource(R.string.search)) })
+                        .padding(bottom = AppSpacing.sm),
+                    placeholder = { Text(text = stringResource(R.string.search)) },
+                )
             }
             Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
                 if (visible.isEmpty()) {
@@ -189,19 +194,23 @@ class ReadRecordDialog() : BaseComposeDialogFragment() {
         }
 
         if (showClearConfirm) {
-                        AlertDialog(
+            AlertDialog(
                 onDismissRequest = { showClearConfirm = false },
                 title = { Text(text = stringResource(R.string.draw)) },
-                text = { Text(text = stringResource(R.string.sure_del) + "\n" +
-                                this@ReadRecordDialog.viewModel.countRecords(this@ReadRecordDialog.origin) +
-                                " " + stringResource(R.string.read_record)) },
+                text = {
+                    Text(
+                        text = stringResource(R.string.sure_del) + "\n" +
+                            this@ReadRecordDialog.viewModel.countRecords(this@ReadRecordDialog.origin) +
+                            " " + stringResource(R.string.read_record),
+                    )
+                },
                 confirmButton = {
                     TextButton(
                         onClick = {
-                                this@ReadRecordDialog.viewModel.deleteAllRecord(this@ReadRecordDialog.origin)
-                                records = emptyList()
-                                showClearConfirm = false
-                                },
+                            this@ReadRecordDialog.viewModel.deleteAllRecord(this@ReadRecordDialog.origin)
+                            records = emptyList()
+                            showClearConfirm = false
+                        },
                         colors = ButtonDefaults.textButtonColors(
                             contentColor = MaterialTheme.colorScheme.error,
                         ),
@@ -231,9 +240,9 @@ private fun ReadRecordRow(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 0.dp, vertical = AppSpacing.xs)
-        .clip(MaterialTheme.shapes.small)
-        .background(MaterialTheme.colorScheme.surfaceContainerLow)
-        .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.sm)
+            .clip(MaterialTheme.shapes.small)
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.sm)
             .clickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),

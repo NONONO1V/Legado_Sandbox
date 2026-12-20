@@ -107,9 +107,13 @@ import kotlin.math.ceil
  * `menu/book_manga.xml` 已删，顶栏三图标 + 9 项溢出菜单由 [MangaMenuActions] /
  * [MangaMenuOverflowAction] 分发，勾选与可见性镜像在 [MangaMenuState]。
  */
-class ReadMangaActivity : BaseComposeActivity(),
-    ReadManga.Callback, ChangeBookSourceDialog.CallBack,
-    MangaColorFilterDialog.Callback, ScrollTimer.ScrollCallback, MangaEpaperDialog.Callback,
+class ReadMangaActivity :
+    BaseComposeActivity(),
+    ReadManga.Callback,
+    ChangeBookSourceDialog.CallBack,
+    MangaColorFilterDialog.Callback,
+    ScrollTimer.ScrollCallback,
+    MangaEpaperDialog.Callback,
     MangaQuickSettingDialog.Callback {
 
     private val mLayoutManager by lazy {
@@ -163,7 +167,7 @@ class ReadMangaActivity : BaseComposeActivity(),
         }
     }
 
-    //打开目录返回选择章节返回结果
+    // 打开目录返回选择章节返回结果
     private val tocActivity = registerForActivityResult(TocActivityResult()) {
         it?.let {
             viewModel.openChapter(it[0] as Int, it[1] as Int)
@@ -459,14 +463,14 @@ class ReadMangaActivity : BaseComposeActivity(),
                 if (!hidePageNumberLabel) {
                     mLabelBuilder.append(getString(R.string.manga_check_page_number))
                 }
-                mLabelBuilder.append("${chapterPos + 1}/${imageCount}").append(" ")
+                mLabelBuilder.append("${chapterPos + 1}/$imageCount").append(" ")
             }
 
             if (!hideChapter) {
                 if (!hideChapterLabel) {
                     mLabelBuilder.append(getString(R.string.manga_check_chapter))
                 }
-                mLabelBuilder.append("${chapterIndex + 1}/${chapterSize}").append(" ")
+                mLabelBuilder.append("${chapterIndex + 1}/$chapterSize").append(" ")
             }
 
             if (!hideProgressRatio) {
@@ -481,7 +485,7 @@ class ReadMangaActivity : BaseComposeActivity(),
                     var percent =
                         df.format(
                             chapterIndex * 1.0f / chapterSize + 1.0f /
-                                    chapterSize * (chapterPos + 1) / imageCount.toDouble()
+                                chapterSize * (chapterPos + 1) / imageCount.toDouble(),
                         )
                     if (percent == "100.0%" && (chapterIndex + 1 != chapterSize || chapterPos + 1 != imageCount)) {
                         percent = "99.9%"
@@ -492,7 +496,7 @@ class ReadMangaActivity : BaseComposeActivity(),
             }
         }
         infobar.update(
-            if (mLabelBuilder.isEmpty()) "" else mLabelBuilder.toString()
+            if (mLabelBuilder.isEmpty()) "" else mLabelBuilder.toString(),
         )
     }
 
@@ -629,8 +633,9 @@ class ReadMangaActivity : BaseComposeActivity(),
                 setAutoScrollEnabled(!state.menu.autoScroll)
 
             MangaMenuOverflowAction.AutoSpeed -> showNumberPickerDialog(
-                1, getString(R.string.setting_manga_auto_page_speed),
-                AppConfig.mangaAutoPageSpeed
+                1,
+                getString(R.string.setting_manga_auto_page_speed),
+                AppConfig.mangaAutoPageSpeed,
             ) {
                 AppConfig.mangaAutoPageSpeed = it
                 state = state.copy(menu = state.menu.copy(autoSpeed = it))
@@ -899,7 +904,7 @@ class ReadMangaActivity : BaseComposeActivity(),
         }
     }
 
-    //处理按键事件
+    // 处理按键事件
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         val keyCode = event.keyCode
         val isDown = event.action == KeyEvent.ACTION_DOWN
@@ -921,6 +926,7 @@ class ReadMangaActivity : BaseComposeActivity(),
         }
         return super.dispatchKeyEvent(event)
     }
+
     /**
      * 按阅读方向预取后面/前面的页面。
      *
@@ -956,7 +962,7 @@ class ReadMangaActivity : BaseComposeActivity(),
         mImagePrefetcher.prefetch(mAdapter.getItems(), pos until (pos + count))
     }
 
-    //设置是否启用水平滚动
+    // 设置是否启用水平滚动
     private fun setHorizontalScroll(enable: Boolean) {
         mAdapter.isHorizontal = enable
         if (enable) {

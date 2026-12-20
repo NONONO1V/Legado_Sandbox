@@ -60,53 +60,52 @@ fun MultiChoiceDialog(
     }
 
     AlertDialog(
-    onDismissRequest = onDismissRequest,
-    title = {
-        Text(text = title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 360.dp)
-                        .verticalScroll(rememberScrollState()),
-                ) {
-                    options.forEachIndexed { index, label ->
-                        val isChecked = index in checked
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(appRadius()))
-                                .clickable {
-                                    if (isChecked) checked.remove(index) else checked.add(index)
-                                }
-                                .padding(horizontal = AppSpacing.xs, vertical = AppSpacing.sm),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Checkbox(
-                                checked = isChecked,
-                                onCheckedChange = { newChecked ->
-                                    if (newChecked) checked.add(index) else checked.remove(index)
-                                },
-                            )
-                            Spacer(modifier = Modifier.width(AppSpacing.sm))
-                            Text(text = label, style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface))
-                        }
+        onDismissRequest = onDismissRequest,
+        title = {
+            Text(text = title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = 360.dp)
+                    .verticalScroll(rememberScrollState()),
+            ) {
+                options.forEachIndexed { index, label ->
+                    val isChecked = index in checked
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(appRadius()))
+                            .clickable {
+                                if (isChecked) checked.remove(index) else checked.add(index)
+                            }
+                            .padding(horizontal = AppSpacing.xs, vertical = AppSpacing.sm),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Checkbox(
+                            checked = isChecked,
+                            onCheckedChange = { newChecked ->
+                                if (newChecked) checked.add(index) else checked.remove(index)
+                            },
+                        )
+                        Spacer(modifier = Modifier.width(AppSpacing.sm))
+                        Text(text = label, style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface))
                     }
                 }
-    },
-    dismissButton = {
-        TextButton(onClick = onDismissRequest) {
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismissRequest) {
                 Text(text = stringResource(R.string.cancel))
             }
-    },
-    confirmButton = {
-        Button(
+        },
+        confirmButton = {
+            Button(
                 onClick = { onConfirm(checked.toSet()) },
             ) {
                 Text(text = stringResource(R.string.confirm))
             }
-    },
-)
+        },
+    )
 }

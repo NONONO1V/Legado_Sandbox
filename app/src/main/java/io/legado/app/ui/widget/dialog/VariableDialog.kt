@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.widget.dialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 
@@ -78,7 +79,6 @@ class VariableDialog() : BaseComposeDialogFragment() {
     interface Callback {
 
         fun setVariable(key: String, variable: String?)
-
     }
 
     companion object {
@@ -105,18 +105,18 @@ private fun VariableDialogContent(
             .background(MaterialTheme.colorScheme.background),
     ) {
         TopAppBar(
-                title = { Text(text = title, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                navigationIcon = {
-                        IconButton(onClick = onDismiss) {
-                            Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
-                        }
-                    },
-                actions = {
-                        IconButton(onClick = { onSave(value) }) {
-                            Icon(imageVector = Icons.Outlined.Save, contentDescription = stringResource(R.string.action_save))
-                        }
-                    },
-            )
+            title = { Text(text = title, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+            navigationIcon = {
+                IconButton(onClick = onDismiss) {
+                    Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                }
+            },
+            actions = {
+                IconButton(onClick = { onSave(value) }) {
+                    Icon(imageVector = Icons.Outlined.Save, contentDescription = stringResource(R.string.action_save))
+                }
+            },
+        )
 
         Column(
             modifier = Modifier

@@ -34,13 +34,11 @@ interface RssSortRepository {
             appDb.rssArticleDao.delete(sourceUrl)
         }
 
-        override fun getRecords(origin: String?): List<RssReadRecord> =
-            origin?.let { appDb.rssReadRecordDao.getRecordsByOrigin(it) }
-                ?: appDb.rssReadRecordDao.getRecords()
+        override fun getRecords(origin: String?): List<RssReadRecord> = origin?.let { appDb.rssReadRecordDao.getRecordsByOrigin(it) }
+            ?: appDb.rssReadRecordDao.getRecords()
 
-        override fun countRecords(origin: String?): Int =
-            origin?.let { appDb.rssReadRecordDao.countRecordsByOrigin(it) }
-                ?: appDb.rssReadRecordDao.countRecords
+        override fun countRecords(origin: String?): Int = origin?.let { appDb.rssReadRecordDao.countRecordsByOrigin(it) }
+            ?: appDb.rssReadRecordDao.countRecords
 
         override fun deleteRecords(origin: String?) {
             if (origin == null) {

@@ -100,7 +100,6 @@ class MobiReader {
     }
 
     private fun readPalmDocHeader(content: ByteBuffer): PalmDocHeader {
-
         val compression = content.readUInt16(0)
         val numTextRecords = content.readUInt16(8)
         val recordSize = content.readUInt16(10)
@@ -110,7 +109,6 @@ class MobiReader {
     }
 
     private fun readMobiHeader(content: ByteBuffer): MobiHeader {
-
         val identifier = content.readString(16, 4)
 
         check(identifier == "MOBI") { "Missing MOBI header" }
@@ -143,7 +141,7 @@ class MobiReader {
         return MobiHeader(
             identifier, length, type, encoding, uid, version, titleOffset, titleLength,
             localeRegion, localeLanguage, resourceStar, huffcdic, numHuffcdic, exthFlag,
-            trailingFlags, indx, title, language
+            trailingFlags, indx, title, language,
         )
     }
 
@@ -189,7 +187,7 @@ class MobiReader {
         val mobiLangMap = mapOf(
             1 to listOf(
                 "ar", "ar-SA", "ar-IQ", "ar-EG", "ar-LY", "ar-DZ", "ar-MA", "ar-TN", "ar-OM",
-                "ar-YE", "ar-SY", "ar-JO", "ar-LB", "ar-KW", "ar-AE", "ar-BH", "ar-QA"
+                "ar-YE", "ar-SY", "ar-JO", "ar-LB", "ar-KW", "ar-AE", "ar-BH", "ar-QA",
             ),
             2 to listOf("bg"), 3 to listOf("ca"),
             4 to listOf("zh", "zh-TW", "zh-CN", "zh-HK", "zh-SG"),
@@ -197,12 +195,12 @@ class MobiReader {
             7 to listOf("de", "de-DE", "de-CH", "de-AT", "de-LU", "de-LI"), 8 to listOf("el"),
             9 to listOf(
                 "en", "en-US", "en-GB", "en-AU", "en-CA", "en-NZ", "en-IE", "en-ZA",
-                "en-JM", null, "en-BZ", "en-TT", "en-ZW", "en-PH"
+                "en-JM", null, "en-BZ", "en-TT", "en-ZW", "en-PH",
             ),
             10 to listOf(
                 "es", "es-ES", "es-MX", null, "es-GT", "es-CR", "es-PA", "es-DO",
                 "es-VE", "es-CO", "es-PE", "es-AR", "es-EC", "es-CL", "es-UY", "es-PY",
-                "es-BO", "es-SV", "es-HN", "es-NI", "es-PR"
+                "es-BO", "es-SV", "es-HN", "es-NI", "es-PR",
             ),
             11 to listOf("fi"),
             12 to listOf("fr", "fr-FR", "fr-BE", "fr-CA", "fr-CH", "fr-LU", "fr-MC"),
@@ -225,8 +223,7 @@ class MobiReader {
             74 to listOf("te"), 75 to listOf("kn"), 76 to listOf("ml"), 77 to listOf("as"),
             78 to listOf("mr"), 79 to listOf("sa"), 82 to listOf("cy", "cy-GB"),
             83 to listOf("gl", "gl-ES"), 87 to listOf("kok"), 97 to listOf("ne"),
-            98 to listOf("fy")
+            98 to listOf("fy"),
         )
     }
-
 }

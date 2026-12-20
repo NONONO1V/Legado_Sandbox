@@ -162,6 +162,7 @@ object PreferKey {
     const val adaptSpecialStyle = "adaptSpecialStyle"
     const val keepBlankLine = "keepBlankLine"
     const val autoReadSpeed = "autoReadSpeed"
+
     /** 全局圆角覆盖档位（0..2 三档：方形/圆角/全圆；-1 表示跟随主题自身的 themeRadius） */
     const val themeRadius = "themeRadius"
 

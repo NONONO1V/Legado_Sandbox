@@ -70,7 +70,6 @@ private fun ReadMangaLoadingOverlay(
     state: ReadMangaUiState,
     onRetry: () -> Unit,
 ) {
-
     Box(
         modifier = Modifier
             .fillMaxSize()

@@ -27,14 +27,14 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * 流程日志记录器
- * 
+ *
  * 负责记录源规则执行的完整流程，包括：
  * - 网络请求阶段
  * - 规则解析阶段（含规则执行路径树）
  * - 字段提取阶段
  * - 数据替换阶段
  * - JS执行环境状态
- * 
+ *
  * 特性：
  * - 异步记录日志，不阻塞主流程
  * - 最多保留500条日志，超过自动删除最旧的
@@ -43,34 +43,33 @@ import java.util.concurrent.atomic.AtomicBoolean
  */
 object FlowLogRecorder {
 
-     // 最大日志数量限制
+    // 最大日志数量限制
     private const val MAX_LOG_COUNT = 500
     private const val UPDATE_DEBOUNCE_MS = 100L
+
     // 日志列表，使用MutableSharedFlow实现响应式更新，设置缓冲区避免丢失更新
     private val _logs = MutableSharedFlow<List<FlowLogItem>>(
         replay = 1, // 保留最新的1个值，新订阅者可以立即收到
-        extraBufferCapacity = 64// 缓冲区大小，减少丢失更新的风险
+        extraBufferCapacity = 64, // 缓冲区大小，减少丢失更新的风险
     )
     val logs: SharedFlow<List<FlowLogItem>> = _logs.asSharedFlow()
-    
-     // 请求会话映射：书源URL -> 请求ID
+
+    // 请求会话映射：书源URL -> 请求ID
     private val logDeque = ArrayDeque<FlowLogItem>()
     private val pendingUpdate = AtomicBoolean(false)
 
     private val requestSessions = ConcurrentHashMap<String, String>()
-    
+
     // 操作类型映射：书源URL -> 操作类型（搜索/详情/目录/正文）
     private val operationMap = ConcurrentHashMap<String, String>()
 
     val isEnabled: Boolean get() = AppConfig.debugLogFloatingBall
 
-    private fun sourceTypeOf(source: BaseSource?): SourceType {
-        return if (source is RssSource) SourceType.RSS else SourceType.BOOK
-    }
+    private fun sourceTypeOf(source: BaseSource?): SourceType = if (source is RssSource) SourceType.RSS else SourceType.BOOK
 
     /**
      * 设置当前书源的操作类型
-     * 
+     *
      * @param sourceUrl 书源URL
      * @param operation 操作类型（搜索/发现/详情/目录/正文）
      */
@@ -81,13 +80,11 @@ object FlowLogRecorder {
     /**
      * 获取当前书源的操作类型
      */
-    private fun getOperation(sourceUrl: String?): String? {
-        return sourceUrl?.let { operationMap[it] }
-    }
+    private fun getOperation(sourceUrl: String?): String? = sourceUrl?.let { operationMap[it] }
 
     /**
      * 开始新的调试会话
-     * 
+     *
      * @param sourceUrl 书源URL
      * @param sourceName 书源名称
      * @return 请求ID
@@ -100,19 +97,17 @@ object FlowLogRecorder {
 
     /**
      * 获取或创建请求ID
-     * 
+     *
      * @param sourceUrl 书源URL
      * @return 请求ID，如果没有则创建新的
      */
-    fun getOrCreateRequestId(sourceUrl: String): String {
-        return requestSessions.getOrPut(sourceUrl) {
-            UUID.randomUUID().toString()
-        }
+    fun getOrCreateRequestId(sourceUrl: String): String = requestSessions.getOrPut(sourceUrl) {
+        UUID.randomUUID().toString()
     }
 
     /**
      * 结束调试会话
-     * 
+     *
      * @param sourceUrl 书源URL
      */
     fun endSession(sourceUrl: String) {
@@ -122,7 +117,7 @@ object FlowLogRecorder {
 
     /**
      * 记录网络请求日志
-     * 
+     *
      * @param source 书源对象
      * @param message 日志消息
      * @param url 请求URL
@@ -144,7 +139,7 @@ object FlowLogRecorder {
         /** 请求头，从 AnalyzeUrl.headerMap 传入 */
         requestHeaders: Map<String, String>? = null,
         /** Cookie 值，从 headerMap["Cookie"] 提取 */
-        cookies: String? = null
+        cookies: String? = null,
     ) {
         val sourceUrl = source?.getKey()
         log(
@@ -161,7 +156,7 @@ object FlowLogRecorder {
             duration = duration,
             error = error,
             requestHeaders = requestHeaders,
-            cookies = cookies
+            cookies = cookies,
         )
     }
 
@@ -172,7 +167,7 @@ object FlowLogRecorder {
         result: String? = null,
         duration: Long? = null,
         detail: String? = null,
-        error: Throwable? = null
+        error: Throwable? = null,
     ) {
         val sourceUrl = source?.getKey()
         log(
@@ -186,13 +181,13 @@ object FlowLogRecorder {
             rule = rule,
             result = result,
             duration = duration,
-            error = error
+            error = error,
         )
     }
 
     /**
      * 记录规则执行路径树日志
-     * 
+     *
      * @param source 书源对象
      * @param executionTree 规则执行路径树
      * @param message 日志消息
@@ -205,14 +200,14 @@ object FlowLogRecorder {
         error: Throwable? = null,
         book: Book? = null,
         bookChapter: BookChapter? = null,
-        bookSource: BookSource? = null
+        bookSource: BookSource? = null,
     ) {
         if (!isEnabled) return
-        
+
         val sourceUrl = source?.getKey()
         val sourceName = source?.getTag()
         val operation = getOperation(sourceUrl)
-        
+
         DebugLogScope.launch {
             val requestId = sourceUrl?.let { getOrCreateRequestId(it) }
                 ?: UUID.randomUUID().toString()
@@ -236,7 +231,7 @@ object FlowLogRecorder {
                 error = error,
                 book = book,
                 bookChapter = bookChapter,
-                bookSource = bookSource
+                bookSource = bookSource,
             )
 
             addLog(item)
@@ -245,7 +240,7 @@ object FlowLogRecorder {
 
     /**
      * 记录JS执行日志
-     * 
+     *
      * @param source 书源对象
      * @param jsExecution JS执行记录
      * @param message 日志消息
@@ -258,14 +253,14 @@ object FlowLogRecorder {
         error: Throwable? = null,
         book: Book? = null,
         bookChapter: BookChapter? = null,
-        bookSource: BookSource? = null
+        bookSource: BookSource? = null,
     ) {
         if (!isEnabled) return
-        
+
         val sourceUrl = source?.getKey()
         val sourceName = source?.getTag()
         val operation = getOperation(sourceUrl)
-        
+
         DebugLogScope.launch {
             val requestId = sourceUrl?.let { getOrCreateRequestId(it) }
                 ?: UUID.randomUUID().toString()
@@ -286,7 +281,7 @@ object FlowLogRecorder {
                 error = error ?: jsExecution.error,
                 book = book,
                 bookChapter = bookChapter,
-                bookSource = bookSource
+                bookSource = bookSource,
             )
 
             addLog(item)
@@ -295,7 +290,7 @@ object FlowLogRecorder {
 
     /**
      * 记录JS执行环境状态
-     * 
+     *
      * @param source 书源对象
      * @param jsCode JS代码
      * @param context JS执行环境
@@ -312,14 +307,14 @@ object FlowLogRecorder {
         error: Throwable? = null,
         book: Book? = null,
         bookChapter: BookChapter? = null,
-        bookSource: BookSource? = null
+        bookSource: BookSource? = null,
     ) {
         val jsExecution = JsExecutionRecord(
             jsCode = jsCode,
             context = context,
             result = result,
             duration = duration,
-            error = error
+            error = error,
         )
         logJsExecution(
             source = source,
@@ -328,7 +323,7 @@ object FlowLogRecorder {
             error = error,
             book = book,
             bookChapter = bookChapter,
-            bookSource = bookSource
+            bookSource = bookSource,
         )
     }
 
@@ -343,7 +338,7 @@ object FlowLogRecorder {
         error: Throwable? = null,
         book: Book? = null,
         bookChapter: BookChapter? = null,
-        bookSource: BookSource? = null
+        bookSource: BookSource? = null,
     ) {
         val sourceUrl = source?.getKey()
         log(
@@ -361,13 +356,13 @@ object FlowLogRecorder {
             error = error,
             book = book,
             bookChapter = bookChapter,
-            bookSource = bookSource
+            bookSource = bookSource,
         )
     }
 
     /**
      * 记录数据替换日志
-     * 
+     *
      * @param source 书源对象
      * @param message 日志消息
      * @param rule 替换规则
@@ -388,7 +383,7 @@ object FlowLogRecorder {
         error: Throwable? = null,
         book: Book? = null,
         bookChapter: BookChapter? = null,
-        bookSource: BookSource? = null
+        bookSource: BookSource? = null,
     ) {
         val sourceUrl = source?.getKey()
         log(
@@ -406,13 +401,13 @@ object FlowLogRecorder {
             error = error,
             book = book,
             bookChapter = bookChapter,
-            bookSource = bookSource
+            bookSource = bookSource,
         )
     }
 
     /**
      * 记录变量操作日志
-     * 
+     *
      * @param source 书源对象
      * @param operations 变量操作列表
      * @param message 日志消息
@@ -420,14 +415,14 @@ object FlowLogRecorder {
     fun logVariable(
         source: BaseSource?,
         operations: List<io.legado.app.model.debug.VariableOperation>,
-        message: String = "变量操作"
+        message: String = "变量操作",
     ) {
         if (!isEnabled || operations.isEmpty()) return
-        
+
         val sourceUrl = source?.getKey()
         val sourceName = source?.getTag()
         val operation = getOperation(sourceUrl)
-        
+
         DebugLogScope.launch {
             val requestId = sourceUrl?.let { getOrCreateRequestId(it) }
                 ?: UUID.randomUUID().toString()
@@ -450,7 +445,7 @@ object FlowLogRecorder {
                 operation = operation,
                 message = message,
                 detail = summary,
-                variableOperations = operations
+                variableOperations = operations,
             )
 
             addLog(item)
@@ -459,7 +454,7 @@ object FlowLogRecorder {
 
     /**
      * 记录单个变量读取操作
-     * 
+     *
      * @param source 书源对象
      * @param key 变量名
      * @param value 变量值
@@ -469,20 +464,20 @@ object FlowLogRecorder {
         source: BaseSource?,
         key: String,
         value: String?,
-        storage: io.legado.app.model.debug.VariableStorage = io.legado.app.model.debug.VariableStorage.UNKNOWN
+        storage: io.legado.app.model.debug.VariableStorage = io.legado.app.model.debug.VariableStorage.UNKNOWN,
     ) {
         val operation = io.legado.app.model.debug.VariableOperation(
             operationType = io.legado.app.model.debug.VariableOperationType.READ,
             key = key,
             value = value,
-            storage = storage
+            storage = storage,
         )
         logVariable(source, listOf(operation), "读取变量 $key")
     }
 
     /**
      * 记录单个变量写入操作
-     * 
+     *
      * @param source 书源对象
      * @param key 变量名
      * @param value 变量值
@@ -494,23 +489,23 @@ object FlowLogRecorder {
         key: String,
         value: String,
         oldValue: String? = null,
-        storage: io.legado.app.model.debug.VariableStorage = io.legado.app.model.debug.VariableStorage.UNKNOWN
+        storage: io.legado.app.model.debug.VariableStorage = io.legado.app.model.debug.VariableStorage.UNKNOWN,
     ) {
         val operation = io.legado.app.model.debug.VariableOperation(
             operationType = io.legado.app.model.debug.VariableOperationType.WRITE,
             key = key,
             value = value,
             oldValue = oldValue,
-            storage = storage
+            storage = storage,
         )
         logVariable(source, listOf(operation), "写入变量 $key")
     }
 
     /**
      * 记录阶段数据流转日志
-     * 
+     *
      * 用于记录单个阶段的数据流转，支持增量更新
-     * 
+     *
      * @param source 书源对象
      * @param stage 数据流转阶段
      * @param fields 字段填充记录列表
@@ -526,7 +521,7 @@ object FlowLogRecorder {
         author: String? = null,
         book: Book? = null,
         bookChapter: BookChapter? = null,
-        bookSource: BookSource? = null
+        bookSource: BookSource? = null,
     ) {
         if (!isEnabled || fields.isEmpty()) return
 
@@ -540,7 +535,7 @@ object FlowLogRecorder {
 
             val stageDataFlow = io.legado.app.model.debug.StageDataFlow(
                 stage = stage,
-                fields = fields
+                fields = fields,
             )
 
             val bookDataFlow = BookDataFlow(
@@ -549,7 +544,7 @@ object FlowLogRecorder {
                 author = author,
                 sourceUrl = sourceUrl,
                 sourceName = sourceName,
-                stages = listOf(stageDataFlow)
+                stages = listOf(stageDataFlow),
             )
 
             val summary = buildString {
@@ -574,7 +569,7 @@ object FlowLogRecorder {
                 dataFlow = bookDataFlow,
                 book = book,
                 bookChapter = bookChapter,
-                bookSource = bookSource
+                bookSource = bookSource,
             )
 
             addLog(item)
@@ -583,7 +578,7 @@ object FlowLogRecorder {
 
     /**
      * 记录流程日志（异步）
-     * 
+     *
      * @param sourceUrl 书源URL
      * @param sourceName 书源名称
      * @param stage 流程阶段
@@ -629,7 +624,7 @@ object FlowLogRecorder {
         book: Book? = null,
         /** 当前处理的章节 */
         bookChapter: BookChapter? = null,
-        bookSource: BookSource? = null
+        bookSource: BookSource? = null,
     ) {
         if (!isEnabled) return
 
@@ -666,7 +661,7 @@ object FlowLogRecorder {
                 cookies = cookies,
                 book = book,
                 bookChapter = bookChapter,
-                bookSource = bookSource
+                bookSource = bookSource,
             )
 
             addLog(item)
@@ -675,7 +670,7 @@ object FlowLogRecorder {
 
     /**
      * 添加日志项（内部方法）
-     * 
+     *
      * @param item 日志项
      */
     private fun addLog(item: FlowLogItem) {
@@ -687,7 +682,7 @@ object FlowLogRecorder {
         }
         scheduleUpdate()
     }
-    
+
     private fun scheduleUpdate() {
         if (pendingUpdate.compareAndSet(false, true)) {
             DebugLogScope.launch {
@@ -697,16 +692,14 @@ object FlowLogRecorder {
             }
         }
     }
-    
+
     /**
      * 获取当前日志列表快照（同步方法）
-     * 
+     *
      * @return 当前日志列表
      */
-    fun getCurrentLogs(): List<FlowLogItem> {
-        return synchronized(logDeque) {
-            logDeque.toList()
-        }
+    fun getCurrentLogs(): List<FlowLogItem> = synchronized(logDeque) {
+        logDeque.toList()
     }
 
     /**
@@ -718,7 +711,7 @@ object FlowLogRecorder {
         }
         requestSessions.clear()
         operationMap.clear()
-        
+
         // 发送空列表到Flow
         DebugLogScope.launch {
             _logs.emit(emptyList())
@@ -727,44 +720,36 @@ object FlowLogRecorder {
 
     /**
      * 按请求ID分组
-     * 
+     *
      * @param logs 日志列表
      * @return 按请求ID分组的日志Map
      */
-    fun groupByRequestId(logs: List<FlowLogItem>): Map<String, List<FlowLogItem>> {
-        return logs.groupBy { it.requestId }
-    }
+    fun groupByRequestId(logs: List<FlowLogItem>): Map<String, List<FlowLogItem>> = logs.groupBy { it.requestId }
 
     /**
      * 按阶段过滤
-     * 
+     *
      * @param logs 日志列表
      * @param stage 流程阶段（null表示不过滤）
      * @return 过滤后的日志列表
      */
-    fun filterByStage(logs: List<FlowLogItem>, stage: FlowStage?): List<FlowLogItem> {
-        return if (stage == null) logs else logs.filter { it.stage == stage }
-    }
+    fun filterByStage(logs: List<FlowLogItem>, stage: FlowStage?): List<FlowLogItem> = if (stage == null) logs else logs.filter { it.stage == stage }
 
     /**
      * 按书源过滤
-     * 
+     *
      * @param logs 日志列表
      * @param sourceUrl 书源URL（null表示不过滤）
      * @return 过滤后的日志列表
      */
-    fun filterBySource(logs: List<FlowLogItem>, sourceUrl: String?): List<FlowLogItem> {
-        return if (sourceUrl == null) logs else logs.filter { it.sourceUrl == sourceUrl }
-    }
+    fun filterBySource(logs: List<FlowLogItem>, sourceUrl: String?): List<FlowLogItem> = if (sourceUrl == null) logs else logs.filter { it.sourceUrl == sourceUrl }
 
     /**
      * 按操作类型过滤
-     * 
+     *
      * @param logs 日志列表
      * @param operation 操作类型（null表示不过滤）
      * @return 过滤后的日志列表
      */
-    fun filterByOperation(logs: List<FlowLogItem>, operation: String?): List<FlowLogItem> {
-        return if (operation == null) logs else logs.filter { it.operation == operation }
-    }
+    fun filterByOperation(logs: List<FlowLogItem>, operation: String?): List<FlowLogItem> = if (operation == null) logs else logs.filter { it.operation == operation }
 }

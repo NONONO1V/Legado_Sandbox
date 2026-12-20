@@ -75,13 +75,13 @@ object BookList {
         isSearch: Boolean = true,
         isRedirect: Boolean = false,
         filter: ((name: String, author: String, kind: String?) -> Boolean)? = null,
-        shouldBreak: ((size: Int) -> Boolean)? = null
+        shouldBreak: ((size: Int) -> Boolean)? = null,
     ): ArrayList<SearchBook> {
         body ?: throw NoStackTraceException(
             appCtx.getString(
                 R.string.error_get_web_content,
-                analyzeUrl.ruleUrl
-            )
+                analyzeUrl.ruleUrl,
+            ),
         )
         val bookList = ArrayList<SearchBook>()
         Debug.log(bookSource.bookSourceUrl, "≡获取成功:${analyzeUrl.ruleUrl}")
@@ -94,24 +94,26 @@ object BookList {
         if (!isSearch) {
             checkExploreJson(bookSource)
         }
-        if (isSearch) bookSource.bookUrlPattern?.let {
-            currentCoroutineContext().ensureActive()
-            if (baseUrl.matches(it.toRegex())) {
-                Debug.log(bookSource.bookSourceUrl, "≡链接为详情页")
-                getInfoItem(
-                    bookSource,
-                    analyzeRule,
-                    analyzeUrl,
-                    body,
-                    baseUrl,
-                    ruleData.getVariable(),
-                    isRedirect,
-                    filter
-                )?.let { searchBook ->
-                    searchBook.infoHtml = body
-                    bookList.add(searchBook)
+        if (isSearch) {
+            bookSource.bookUrlPattern?.let {
+                currentCoroutineContext().ensureActive()
+                if (baseUrl.matches(it.toRegex())) {
+                    Debug.log(bookSource.bookSourceUrl, "≡链接为详情页")
+                    getInfoItem(
+                        bookSource,
+                        analyzeRule,
+                        analyzeUrl,
+                        body,
+                        baseUrl,
+                        ruleData.getVariable(),
+                        isRedirect,
+                        filter,
+                    )?.let { searchBook ->
+                        searchBook.infoHtml = body
+                        bookList.add(searchBook)
+                    }
+                    return bookList
                 }
-                return bookList
             }
         }
         val collections: List<Any>
@@ -135,8 +137,14 @@ object BookList {
         if (collections.isEmpty() && bookSource.bookUrlPattern.isNullOrEmpty()) {
             Debug.log(bookSource.bookSourceUrl, "└列表为空,按详情页解析")
             getInfoItem(
-                bookSource, analyzeRule, analyzeUrl, body, baseUrl, ruleData.getVariable(),
-                isRedirect, filter
+                bookSource,
+                analyzeRule,
+                analyzeUrl,
+                body,
+                baseUrl,
+                ruleData.getVariable(),
+                isRedirect,
+                filter,
             )?.let { searchBook ->
                 searchBook.infoHtml = body
                 bookList.add(searchBook)
@@ -164,7 +172,7 @@ object BookList {
                     ruleIntro = ruleIntro,
                     ruleKind = ruleKind,
                     ruleLastChapter = ruleLastChapter,
-                    ruleWordCount = ruleWordCount
+                    ruleWordCount = ruleWordCount,
                 )?.let { searchBook ->
                     if (baseUrl == searchBook.bookUrl) {
                         searchBook.infoHtml = body
@@ -211,7 +219,7 @@ object BookList {
         baseUrl: String,
         variable: String?,
         isRedirect: Boolean,
-        filter: ((name: String, author: String, kind: String?) -> Boolean)?
+        filter: ((name: String, author: String, kind: String?) -> Boolean)?,
     ): SearchBook? {
         val book = Book(variable = variable)
         book.bookUrl = if (isRedirect) {
@@ -231,7 +239,7 @@ object BookList {
             bookSource,
             baseUrl,
             baseUrl,
-            false
+            false,
         )
         if (filter?.invoke(book.name, book.author, book.kind) == false) {
             return null
@@ -285,7 +293,7 @@ object BookList {
         ruleCoverUrl: List<AnalyzeRule.SourceRule>,
         ruleWordCount: List<AnalyzeRule.SourceRule>,
         ruleIntro: List<AnalyzeRule.SourceRule>,
-        ruleLastChapter: List<AnalyzeRule.SourceRule>
+        ruleLastChapter: List<AnalyzeRule.SourceRule>,
     ): SearchBook? {
         val searchBook = SearchBook(variable = variable)
         searchBook.type = bookSource.getBookType()
@@ -294,94 +302,94 @@ object BookList {
         searchBook.originOrder = bookSource.customOrder
         analyzeRule.setRuleData(searchBook)
         analyzeRule.setContent(item)
-        
+
         val dataFlowFields = mutableListOf<FieldFillRecord>()
-        
+
         FlowLogRecorder.logExtract(
             source = bookSource,
-            message = "开始提取搜索结果字段"
+            message = "开始提取搜索结果字段",
         )
-        
+
         currentCoroutineContext().ensureActive()
         Debug.log(bookSource.bookSourceUrl, "┌获取书名", log)
         val originalName = searchBook.name
         searchBook.name = BookHelp.formatBookName(analyzeRule.getString(ruleName))
         Debug.log(bookSource.bookSourceUrl, "└${searchBook.name}", log)
-        
+
         FlowLogRecorder.logExtract(
             source = bookSource,
             message = "提取书名",
             rule = ruleName.joinToString("&&") { it.rule },
             result = searchBook.name,
-            originalValue = originalName.takeIf { it.isNotEmpty() }
+            originalValue = originalName.takeIf { it.isNotEmpty() },
         )
-        
+
         dataFlowFields.recordField(
             "name",
             rule = ruleName.joinToString("&&") { it.rule },
             result = searchBook.name,
-            original = originalName
+            original = originalName,
         )
-        
+
         if (searchBook.name.isNotEmpty()) {
             currentCoroutineContext().ensureActive()
             Debug.log(bookSource.bookSourceUrl, "┌获取作者", log)
             val originalAuthor = searchBook.author
             searchBook.author = BookHelp.formatBookAuthor(analyzeRule.getString(ruleAuthor))
             Debug.log(bookSource.bookSourceUrl, "└${searchBook.author}", log)
-            
+
             FlowLogRecorder.logExtract(
                 source = bookSource,
                 message = "提取作者",
                 rule = ruleAuthor.joinToString("&&") { it.rule },
                 result = searchBook.author,
-                originalValue = originalAuthor.takeIf { it.isNotEmpty() }
+                originalValue = originalAuthor.takeIf { it.isNotEmpty() },
             )
-            
+
             dataFlowFields.recordField(
                 "author",
                 rule = ruleAuthor.joinToString("&&") { it.rule },
                 result = searchBook.author,
-                original = originalAuthor
+                original = originalAuthor,
             )
-            
+
             currentCoroutineContext().ensureActive()
             Debug.log(bookSource.bookSourceUrl, "┌获取分类", log)
             try {
                 val originalKind = searchBook.kind
                 searchBook.kind = analyzeRule.getStringList(ruleKind)?.joinToString(",")
                 Debug.log(bookSource.bookSourceUrl, "└${searchBook.kind ?: ""}", log)
-                
+
                 FlowLogRecorder.logExtract(
                     source = bookSource,
                     message = "提取分类",
                     rule = ruleKind.joinToString("&&") { it.rule },
                     result = searchBook.kind,
-                    originalValue = originalKind
+                    originalValue = originalKind,
                 )
-                
+
                 dataFlowFields.recordField(
                     "kind",
                     rule = ruleKind.joinToString("&&") { it.rule },
                     result = searchBook.kind,
-                    original = originalKind
+                    original = originalKind,
                 )
             } catch (e: Exception) {
                 currentCoroutineContext().ensureActive()
                 Debug.log(bookSource.bookSourceUrl, "└${e.localizedMessage}", log)
-                
+
                 FlowLogRecorder.logExtract(
                     source = bookSource,
                     message = "提取分类",
                     rule = ruleKind.joinToString("&&") { it.rule },
-                    error = e
+                    error = e,
                 )
-                
+
                 dataFlowFields.recordField(
                     "kind",
                     rule = ruleKind.joinToString("&&") { it.rule },
                     isError = true,
-                    errorMessage = e.localizedMessage
+                    errorMessage = e.localizedMessage,
                 )
             }
             if (filter?.invoke(searchBook.name, searchBook.author, searchBook.kind) == false) {
@@ -393,37 +401,37 @@ object BookList {
                 val originalWordCount = searchBook.wordCount
                 searchBook.wordCount = wordCountFormat(analyzeRule.getString(ruleWordCount))
                 Debug.log(bookSource.bookSourceUrl, "└${searchBook.wordCount}", log)
-                
+
                 FlowLogRecorder.logExtract(
                     source = bookSource,
                     message = "提取字数",
                     rule = ruleWordCount.joinToString("&&") { it.rule },
                     result = searchBook.wordCount,
-                    originalValue = originalWordCount?.takeIf { it.isNotEmpty() }
+                    originalValue = originalWordCount?.takeIf { it.isNotEmpty() },
                 )
-                
+
                 dataFlowFields.recordField(
                     "wordCount",
                     rule = ruleWordCount.joinToString("&&") { it.rule },
                     result = searchBook.wordCount,
-                    original = originalWordCount
+                    original = originalWordCount,
                 )
             } catch (e: Exception) {
                 currentCoroutineContext().ensureActive()
                 Debug.log(bookSource.bookSourceUrl, "└${e.localizedMessage}", log)
-                
+
                 FlowLogRecorder.logExtract(
                     source = bookSource,
                     message = "提取字数",
                     rule = ruleWordCount.joinToString("&&") { it.rule },
-                    error = e
+                    error = e,
                 )
-                
+
                 dataFlowFields.recordField(
                     "wordCount",
                     rule = ruleWordCount.joinToString("&&") { it.rule },
                     isError = true,
-                    errorMessage = e.localizedMessage
+                    errorMessage = e.localizedMessage,
                 )
             }
             currentCoroutineContext().ensureActive()
@@ -432,37 +440,37 @@ object BookList {
                 val originalLatestChapter = searchBook.latestChapterTitle
                 searchBook.latestChapterTitle = analyzeRule.getString(ruleLastChapter)
                 Debug.log(bookSource.bookSourceUrl, "└${searchBook.latestChapterTitle}", log)
-                
+
                 FlowLogRecorder.logExtract(
                     source = bookSource,
                     message = "提取最新章节",
                     rule = ruleLastChapter.joinToString("&&") { it.rule },
                     result = searchBook.latestChapterTitle,
-                    originalValue = originalLatestChapter?.takeIf { it.isNotEmpty() }
+                    originalValue = originalLatestChapter?.takeIf { it.isNotEmpty() },
                 )
-                
+
                 dataFlowFields.recordField(
                     "latestChapterTitle",
                     rule = ruleLastChapter.joinToString("&&") { it.rule },
                     result = searchBook.latestChapterTitle,
-                    original = originalLatestChapter
+                    original = originalLatestChapter,
                 )
             } catch (e: Exception) {
                 currentCoroutineContext().ensureActive()
                 Debug.log(bookSource.bookSourceUrl, "└${e.localizedMessage}", log)
-                
+
                 FlowLogRecorder.logExtract(
                     source = bookSource,
                     message = "提取最新章节",
                     rule = ruleLastChapter.joinToString("&&") { it.rule },
-                    error = e
+                    error = e,
                 )
-                
+
                 dataFlowFields.recordField(
                     "latestChapterTitle",
                     rule = ruleLastChapter.joinToString("&&") { it.rule },
                     isError = true,
-                    errorMessage = e.localizedMessage
+                    errorMessage = e.localizedMessage,
                 )
             }
             currentCoroutineContext().ensureActive()
@@ -471,38 +479,38 @@ object BookList {
                 val originalIntro = searchBook.intro
                 searchBook.intro = HtmlFormatter.format(analyzeRule.getString(ruleIntro))
                 Debug.log(bookSource.bookSourceUrl, "└${searchBook.intro}", log)
-                
+
                 FlowLogRecorder.logExtract(
                     source = bookSource,
                     message = "提取简介",
                     rule = ruleIntro.joinToString("&&") { it.rule },
                     result = searchBook.intro,
-                    originalValue = originalIntro
+                    originalValue = originalIntro,
                 )
-                
+
                 dataFlowFields.recordField(
                     "intro",
                     rule = ruleIntro.joinToString("&&") { it.rule },
                     result = searchBook.intro,
                     original = originalIntro,
-                    truncate = true
+                    truncate = true,
                 )
             } catch (e: Exception) {
                 currentCoroutineContext().ensureActive()
                 Debug.log(bookSource.bookSourceUrl, "└${e.localizedMessage}", log)
-                
+
                 FlowLogRecorder.logExtract(
                     source = bookSource,
                     message = "提取简介",
                     rule = ruleIntro.joinToString("&&") { it.rule },
-                    error = e
+                    error = e,
                 )
-                
+
                 dataFlowFields.recordField(
                     "intro",
                     rule = ruleIntro.joinToString("&&") { it.rule },
                     isError = true,
-                    errorMessage = e.localizedMessage
+                    errorMessage = e.localizedMessage,
                 )
             }
             currentCoroutineContext().ensureActive()
@@ -515,37 +523,37 @@ object BookList {
                     }
                 }
                 Debug.log(bookSource.bookSourceUrl, "└${searchBook.coverUrl ?: ""}", log)
-                
+
                 FlowLogRecorder.logExtract(
                     source = bookSource,
                     message = "提取封面链接",
                     rule = ruleCoverUrl.joinToString("&&") { it.rule },
                     result = searchBook.coverUrl,
-                    originalValue = originalCoverUrl
+                    originalValue = originalCoverUrl,
                 )
-                
+
                 dataFlowFields.recordField(
                     "coverUrl",
                     rule = ruleCoverUrl.joinToString("&&") { it.rule },
                     result = searchBook.coverUrl,
-                    original = originalCoverUrl
+                    original = originalCoverUrl,
                 )
             } catch (e: Exception) {
                 currentCoroutineContext().ensureActive()
                 Debug.log(bookSource.bookSourceUrl, "└${e.localizedMessage}", log)
-                
+
                 FlowLogRecorder.logExtract(
                     source = bookSource,
                     message = "提取封面链接",
                     rule = ruleCoverUrl.joinToString("&&") { it.rule },
-                    error = e
+                    error = e,
                 )
-                
+
                 dataFlowFields.recordField(
                     "coverUrl",
                     rule = ruleCoverUrl.joinToString("&&") { it.rule },
                     isError = true,
-                    errorMessage = e.localizedMessage
+                    errorMessage = e.localizedMessage,
                 )
             }
             currentCoroutineContext().ensureActive()
@@ -556,22 +564,22 @@ object BookList {
                 searchBook.bookUrl = baseUrl
             }
             Debug.log(bookSource.bookSourceUrl, "└${searchBook.bookUrl}", log)
-            
+
             FlowLogRecorder.logExtract(
                 source = bookSource,
                 message = "提取详情页链接",
                 rule = ruleBookUrl.joinToString("&&") { it.rule },
                 result = searchBook.bookUrl,
-                originalValue = originalBookUrl.takeIf { it.isNotEmpty() }
+                originalValue = originalBookUrl.takeIf { it.isNotEmpty() },
             )
-            
+
             dataFlowFields.recordField(
                 "bookUrl",
                 rule = ruleBookUrl.joinToString("&&") { it.rule },
                 result = searchBook.bookUrl,
-                original = originalBookUrl
+                original = originalBookUrl,
             )
-            
+
             FlowLogRecorder.logStageDataFlow(
                 source = bookSource,
                 stage = if (isSearch) DataFlowStage.SEARCH else DataFlowStage.EXPLORE,
@@ -579,9 +587,9 @@ object BookList {
                 message = if (isSearch) "搜索阶段数据流转" else "发现阶段数据流转",
                 bookUrl = searchBook.bookUrl,
                 bookName = searchBook.name,
-                author = searchBook.author
+                author = searchBook.author,
             )
-            
+
             return searchBook
         }
         return null
@@ -601,9 +609,9 @@ object BookList {
         }
         val json = bookSource.exploreKindsJson()
         if (
-            json.isEmpty()
-            || json.startsWith("<usehtml>")
-            || json.startsWith("<useweb>")
+            json.isEmpty() ||
+            json.startsWith("<usehtml>") ||
+            json.startsWith("<useweb>")
         ) {
             return
         }
@@ -615,5 +623,4 @@ object BookList {
             Debug.log("≡发现地址规则 JSON 格式不规范，请改为规范格式")
         }
     }
-
 }

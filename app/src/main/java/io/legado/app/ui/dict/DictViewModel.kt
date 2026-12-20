@@ -22,7 +22,7 @@ class DictViewModel(application: Application) : BaseViewModel(application) {
     fun dict(
         dictRule: DictRule,
         word: String,
-        onFinally: (String) -> Unit
+        onFinally: (String) -> Unit,
     ) {
         dictJob?.cancel()
         dictJob = execute {
@@ -37,7 +37,7 @@ class DictViewModel(application: Application) : BaseViewModel(application) {
     fun onButtonClick(
         dictRule: DictRule,
         name: String,
-        click: String
+        click: String,
     ) {
         if (click.isBlank()) {
             return
@@ -48,5 +48,4 @@ class DictViewModel(application: Application) : BaseViewModel(application) {
             AppLog.put("$name click error\n${it.localizedMessage}", it)
         }
     }
-
 }

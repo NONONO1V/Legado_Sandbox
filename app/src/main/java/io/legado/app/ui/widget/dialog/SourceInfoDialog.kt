@@ -122,8 +122,7 @@ private fun SourceInfoContent(
     fileSize: Long,
     onDismiss: () -> Unit,
 ) {
-
-        Surface(
+    Surface(
         modifier = Modifier
             .widthIn(max = 400.dp)
             .fillMaxWidth(),
@@ -132,67 +131,64 @@ private fun SourceInfoContent(
         border = if (1.dp > 0.dp) BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant) else null,
     ) {
         Column(modifier = Modifier.padding(PaddingValues(AppSpacing.lg))) {
-
-                            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = stringResource(R.string.source_info),
-                                style = MaterialTheme.typography.titleLarge.copy(color = MaterialTheme.colorScheme.primary),
-                                maxLines = 2,
-                            )
-                        }
-                    }
-                    Spacer(modifier = Modifier.height(AppSpacing.md))
-                    if (sourceName.isNotBlank()) {
-                        InfoRow(stringResource(R.string.source_info_name), sourceName)
-                    }
-                    InfoRow(
-                        stringResource(R.string.source_info_order),
-                        customOrder.toString(),
+            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.source_info),
+                        style = MaterialTheme.typography.titleLarge.copy(color = MaterialTheme.colorScheme.primary),
+                        maxLines = 2,
                     )
-                    InfoRow(
-                        stringResource(R.string.source_info_update_time),
-                        if (lastUpdateTime > 0) {
-                            // 从可观察的 LocalLocale 取当前语言/地区构造 java.locale，避免在非可观察方式下读 Locale.getDefault()
-                            val composeLocale = LocalLocale.current
-                            SimpleDateFormat(
-                                "yyyy-MM-dd HH:mm:ss",
-                                Locale(composeLocale.language, composeLocale.region),
-                            )
-                                .format(Date(lastUpdateTime))
-                        } else {
-                            stringResource(R.string.source_info_never)
-                        },
+                }
+            }
+            Spacer(modifier = Modifier.height(AppSpacing.md))
+            if (sourceName.isNotBlank()) {
+                InfoRow(stringResource(R.string.source_info_name), sourceName)
+            }
+            InfoRow(
+                stringResource(R.string.source_info_order),
+                customOrder.toString(),
+            )
+            InfoRow(
+                stringResource(R.string.source_info_update_time),
+                if (lastUpdateTime > 0) {
+                    // 从可观察的 LocalLocale 取当前语言/地区构造 java.locale，避免在非可观察方式下读 Locale.getDefault()
+                    val composeLocale = LocalLocale.current
+                    SimpleDateFormat(
+                        "yyyy-MM-dd HH:mm:ss",
+                        Locale(composeLocale.language, composeLocale.region),
                     )
-                    InfoRow(
-                        stringResource(R.string.source_info_code_lines),
-                        codeLines.toString(),
-                    )
-                    InfoRow(
-                        stringResource(R.string.source_info_file_size),
-                        ConvertUtils.formatFileSize(fileSize),
-                    )
-                    Spacer(modifier = Modifier.height(AppSpacing.md))
-                    HorizontalDivider()
-                    // 纯信息展示，只有一个关闭动作：走按钮行口径，去掉取消位
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = AppSpacing.sm),
-                        horizontalArrangement = Arrangement.End,
-                    ) {
-                                    Button(onClick = onDismiss) {
-                            Text(text = stringResource(R.string.close))
-                        }
-                    }
-
+                        .format(Date(lastUpdateTime))
+                } else {
+                    stringResource(R.string.source_info_never)
+                },
+            )
+            InfoRow(
+                stringResource(R.string.source_info_code_lines),
+                codeLines.toString(),
+            )
+            InfoRow(
+                stringResource(R.string.source_info_file_size),
+                ConvertUtils.formatFileSize(fileSize),
+            )
+            Spacer(modifier = Modifier.height(AppSpacing.md))
+            HorizontalDivider()
+            // 纯信息展示，只有一个关闭动作：走按钮行口径，去掉取消位
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = AppSpacing.sm),
+                horizontalArrangement = Arrangement.End,
+            ) {
+                Button(onClick = onDismiss) {
+                    Text(text = stringResource(R.string.close))
+                }
+            }
         }
     }
 }
 
 @Composable
 private fun InfoRow(label: String, value: String) {
-
     Column(
         modifier = Modifier
             .fillMaxWidth()

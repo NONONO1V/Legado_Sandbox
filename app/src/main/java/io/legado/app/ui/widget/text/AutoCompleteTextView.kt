@@ -18,11 +18,10 @@ import io.legado.app.utils.applyTint
 import io.legado.app.utils.gone
 import io.legado.app.utils.visible
 
-
 @Suppress("unused")
 class AutoCompleteTextView @JvmOverloads constructor(
     context: Context,
-    attrs: AttributeSet? = null
+    attrs: AttributeSet? = null,
 ) : AppCompatAutoCompleteTextView(context, attrs) {
 
     var delCallBack: ((value: String) -> Unit)? = null
@@ -34,9 +33,7 @@ class AutoCompleteTextView @JvmOverloads constructor(
         }
     }
 
-    override fun enoughToFilter(): Boolean {
-        return true
-    }
+    override fun enoughToFilter(): Boolean = true
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent?): Boolean {
@@ -56,8 +53,7 @@ class AutoCompleteTextView @JvmOverloads constructor(
         setAdapter(MyAdapter(context, value.toMutableList()))
     }
 
-    inner class MyAdapter(context: Context, values: List<String>) :
-        ArrayAdapter<String>(context, android.R.layout.simple_dropdown_item_1line, values) {
+    inner class MyAdapter(context: Context, values: List<String>) : ArrayAdapter<String>(context, android.R.layout.simple_dropdown_item_1line, values) {
 
         override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
             val view = convertView ?: LayoutInflater.from(context)
@@ -76,5 +72,4 @@ class AutoCompleteTextView @JvmOverloads constructor(
             return view
         }
     }
-
 }

@@ -70,11 +70,16 @@ fun DebugCategoryTabs(
                     )
                 },
                 leadingIcon = {
-                    Icon(imageVector = getIconForCategory(category), contentDescription = null, modifier = Modifier.size(16.dp), tint = if (isSelected) {
+                    Icon(
+                        imageVector = getIconForCategory(category),
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp),
+                        tint = if (isSelected) {
                             MaterialTheme.colorScheme.onSecondaryContainer
                         } else {
                             MaterialTheme.colorScheme.onSurfaceVariant
-                        })
+                        },
+                    )
                 },
             )
         }

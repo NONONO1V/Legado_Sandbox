@@ -21,8 +21,7 @@ import androidx.compose.ui.graphics.luminance
  */
 
 /** 压在 [background] 之上的可读文字色：亮底近黑、暗底纯白 */
-private fun onColorFor(background: Color): Color =
-    if (background.luminance() > 0.5f) Color(0xFF171717) else Color(0xFFFFFFFF)
+private fun onColorFor(background: Color): Color = if (background.luminance() > 0.5f) Color(0xFF171717) else Color(0xFFFFFFFF)
 
 /**
  * 由阅读背景色与文字色构造一份完整 M3 色板。

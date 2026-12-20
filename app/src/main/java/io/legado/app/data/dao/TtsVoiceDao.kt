@@ -39,5 +39,5 @@ interface TtsVoiceDao {
 
 data class TtsVoiceCount(
     val engineId: String,
-    val count: Int
+    val count: Int,
 )

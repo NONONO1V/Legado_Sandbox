@@ -50,7 +50,7 @@ sealed interface RecycleBinEvent {
  * 依赖经 [RecycleBinRepository] 构造注入（默认 Default 实现），JVM 单测可直接 Fake（testing.md §16）
  */
 class SourceRecycleBinViewModel(
-    private val repository: RecycleBinRepository = RecycleBinRepository.Default
+    private val repository: RecycleBinRepository = RecycleBinRepository.Default,
 ) : ViewModel() {
 
     private val _filter = MutableStateFlow(SourceRecycleBinFilter.ALL)
@@ -126,8 +126,7 @@ class SourceRecycleBinViewModel(
     suspend fun hasConflict(item: SourceRecycleBin): Boolean = repository.hasConflict(item)
 
     /** 列表中任意一项是否存在同名源 */
-    suspend fun hasConflict(items: List<SourceRecycleBin>): Boolean =
-        items.any { repository.hasConflict(it) }
+    suspend fun hasConflict(items: List<SourceRecycleBin>): Boolean = items.any { repository.hasConflict(it) }
 
     fun restore(items: List<SourceRecycleBin>, overwrite: Boolean) {
         viewModelScope.launch {
@@ -168,7 +167,7 @@ class SourceRecycleBinViewModel(
 
 enum class SourceRecycleBinFilter(
     val labelRes: Int,
-    val type: String?
+    val type: String?,
 ) {
     ALL(R.string.all, null),
     BOOK_SOURCE(R.string.book_source, SourceRecycleBinHelp.TYPE_BOOK_SOURCE),
@@ -177,5 +176,5 @@ enum class SourceRecycleBinFilter(
     TXT_TOC_RULE(R.string.txt_toc_rule, SourceRecycleBinHelp.TYPE_TXT_TOC_RULE),
     DICT_RULE(R.string.dict_rule, SourceRecycleBinHelp.TYPE_DICT_RULE),
     HIGHLIGHT_RULE(R.string.highlight_rule_config, SourceRecycleBinHelp.TYPE_HIGHLIGHT_RULE),
-    SEARCH_ENGINE(R.string.search_engine_rule, SourceRecycleBinHelp.TYPE_SEARCH_ENGINE)
+    SEARCH_ENGINE(R.string.search_engine_rule, SourceRecycleBinHelp.TYPE_SEARCH_ENGINE),
 }

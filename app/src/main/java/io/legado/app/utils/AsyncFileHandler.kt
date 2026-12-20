@@ -14,5 +14,4 @@ class AsyncFileHandler(pattern: String) : FileHandler(pattern) {
             super.publish(record)
         }
     }
-
 }

@@ -6,8 +6,8 @@ import kotlin.coroutines.AbstractCoroutineContextElement
 import kotlin.coroutines.CoroutineContext
 
 internal class RhinoContextElement(private val cx: Context) :
-    ThreadContextElement<Boolean>,
-    AbstractCoroutineContextElement(Key) {
+    AbstractCoroutineContextElement(Key),
+    ThreadContextElement<Boolean> {
 
     override fun updateThreadContext(context: CoroutineContext): Boolean {
         val current = Context.getCurrentContext()

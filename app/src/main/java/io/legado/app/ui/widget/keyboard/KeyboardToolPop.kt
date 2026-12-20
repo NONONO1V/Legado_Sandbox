@@ -306,7 +306,6 @@ private fun KeyboardToolContent(
     onSendText: (String) -> Unit,
     onHeightChanged: (Int) -> Unit,
 ) {
-
     val cells = buildList {
         add(ToolCell(HELP_CHAR, onHelp))
         // minSdk 29，撤销/重做两个按键恒在（旧版有 SDK_INT 判断，已被 minSdk 覆盖）
@@ -348,7 +347,6 @@ private fun KeyboardToolContent(
 
 @Composable
 private fun ToolCellView(cell: ToolCell, modifier: Modifier = Modifier) {
-
     Box(
         modifier = modifier
             .padding(3.dp)

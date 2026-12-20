@@ -13,5 +13,4 @@ open class NoStackTraceException(msg: String) : Exception(msg) {
     companion object {
         private val emptyStackTrace = emptyArray<StackTraceElement>()
     }
-
 }

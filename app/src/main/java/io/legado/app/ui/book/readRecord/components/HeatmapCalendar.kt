@@ -404,7 +404,6 @@ fun MonthCalendarGrid(
     focusedDate: LocalDate,
     onDateSelected: (LocalDate?) -> Unit,
 ) {
-
     val firstDayOfMonth = yearMonth.atDay(1)
     val lastDayOfMonth = yearMonth.atEndOfMonth()
     val firstDayOfWeek = firstDayOfMonth.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
@@ -515,7 +514,6 @@ fun HeatmapWeekColumn(
     today: LocalDate,
     onDateSelected: (LocalDate?) -> Unit,
 ) {
-
     val surfaceColor = MaterialTheme.colorScheme.surfaceContainerLow
     val onSurfaceColor = MaterialTheme.colorScheme.onSurface
 
@@ -621,7 +619,6 @@ private fun MonthStatPill(
     value: String,
     modifier: Modifier = Modifier,
 ) {
-
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(8.dp))
@@ -713,7 +710,6 @@ private fun heatmapCellColor(
     isCurrentMonth: Boolean,
     isSelected: Boolean,
 ): Color {
-
     if (isSelected) {
         return MaterialTheme.colorScheme.primary
     }
@@ -743,7 +739,6 @@ private fun heatmapTextColor(
     isCurrentMonth: Boolean,
     isSelected: Boolean,
 ): Color {
-
     if (isSelected) {
         return MaterialTheme.colorScheme.onPrimary
     }
@@ -787,7 +782,6 @@ fun rememberDaysInRange(startDate: LocalDate, endDate: LocalDate): List<LocalDat
 /** 「更早无数据」提示行（周年视图顶部），弱化小字 */
 @Composable
 fun NoEarlierDataIndicator(modifier: Modifier = Modifier) {
-
     Text(
         text = stringResource(R.string.rr_heatmap_no_earlier_data),
         style = MaterialTheme.typography.bodySmall.copy(
@@ -814,7 +808,6 @@ fun HeatmapCalendarBottomSheet(
     onModeChanged: (HeatmapMode) -> Unit,
     onDismiss: () -> Unit,
 ) {
-
     // 面板自带滚动 / 状态栏·手势条避让 / 灰阶；标题与维度切换交给组件的标题行
     M3Sheet(
         show = true,

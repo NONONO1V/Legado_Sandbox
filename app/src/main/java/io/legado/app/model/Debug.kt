@@ -18,7 +18,6 @@ import io.legado.app.model.debug.SourceSubCategory
 import io.legado.app.model.rss.Rss
 import io.legado.app.model.webBook.WebBook
 import io.legado.app.utils.HtmlFormatter
-import io.legado.app.utils.NetworkUtils
 import io.legado.app.utils.isAbsUrl
 import io.legado.app.utils.stackTraceStr
 import kotlinx.coroutines.CoroutineScope
@@ -76,13 +75,13 @@ object Debug {
         isHtml: Boolean = false,
         showTime: Boolean = true,
         state: Int = 1,
-        category: DebugCategory? = null
+        category: DebugCategory? = null,
     ) {
         val safeMsg = sanitizeDebugMessage(msg)
         if (BuildConfig.DEBUG) {
             Log.d("sourceDebug", safeMsg)
         }
-        //调试信息始终要执行
+        // 调试信息始终要执行
         callback?.let {
             if ((debugSource != sourceUrl || !print)) return
             var printMsg = safeMsg
@@ -116,33 +115,33 @@ object Debug {
                     printMsg = "$time $printMsg"
                 }
 
-            // 根据category参数或sourceUrl判断分类
-            val eventCategory = capturedCategory ?: when {
-                capturedSourceUrl?.contains("rss", ignoreCase = true) == true -> DebugCategory.RSS
-                else -> DebugCategory.RULE  // 默认归为规则执行
-            }
+                // 根据category参数或sourceUrl判断分类
+                val eventCategory = capturedCategory ?: when {
+                    capturedSourceUrl?.contains("rss", ignoreCase = true) == true -> DebugCategory.RSS
+                    else -> DebugCategory.RULE // 默认归为规则执行
+                }
 
-            DebugEventCenter.emit(
-                DebugEvent(
-                    level = when {
-                        capturedState < 0 -> DebugLevel.ERROR
-                        capturedState == 0 -> DebugLevel.WARN
-                        else -> DebugLevel.DEBUG
-                    },
-                    category = eventCategory,
-                    subCategory = when (eventCategory) {
-                        DebugCategory.RULE -> SourceSubCategory.RULE
-                        DebugCategory.SOURCE -> SourceSubCategory.RULE
-                        DebugCategory.RSS -> SourceSubCategory.RULE
-                        else -> null
-                    },
-                    message = printMsg,
-                    detail = capturedMsg,
-                    sourceUrl = capturedSourceUrl,
-                    tags = mapOf("state" to capturedState.toString())
+                DebugEventCenter.emit(
+                    DebugEvent(
+                        level = when {
+                            capturedState < 0 -> DebugLevel.ERROR
+                            capturedState == 0 -> DebugLevel.WARN
+                            else -> DebugLevel.DEBUG
+                        },
+                        category = eventCategory,
+                        subCategory = when (eventCategory) {
+                            DebugCategory.RULE -> SourceSubCategory.RULE
+                            DebugCategory.SOURCE -> SourceSubCategory.RULE
+                            DebugCategory.RSS -> SourceSubCategory.RULE
+                            else -> null
+                        },
+                        message = printMsg,
+                        detail = capturedMsg,
+                        sourceUrl = capturedSourceUrl,
+                        tags = mapOf("state" to capturedState.toString()),
+                    ),
                 )
-            )
-        }
+            }
         }
 
         if (isChecking && sourceUrl != null && safeMsg.length < 30) {
@@ -184,7 +183,7 @@ object Debug {
         print: Boolean = true,
         isHtml: Boolean = false,
         showTime: Boolean = true,
-        state: Int = 1
+        state: Int = 1,
     ) {
         log(sourceUrl, msg, print, isHtml, showTime, state, DebugCategory.RSS)
     }
@@ -215,9 +214,7 @@ object Debug {
     /**
      * 当前源是否处于本地调试会话：本地调试下流水线不发网络请求，规则直跑
      */
-    fun isLocalDebug(sourceUrl: String?): Boolean {
-        return localDebugSession != null && localDebugSession == sourceUrl
-    }
+    fun isLocalDebug(sourceUrl: String?): Boolean = localDebugSession != null && localDebugSession == sourceUrl
 
     /**
      * 开始校验
@@ -241,9 +238,7 @@ object Debug {
      * @param sourceUrl 书源URL
      * @return 响应时间
      */
-    fun getRespondTime(sourceUrl: String): Long {
-        return debugTimeMap[sourceUrl] ?: CheckSource.timeout
-    }
+    fun getRespondTime(sourceUrl: String): Long = debugTimeMap[sourceUrl] ?: CheckSource.timeout
 
     /**
      * 更新最终消息
@@ -396,7 +391,7 @@ object Debug {
         scope: CoroutineScope,
         rssArticle: RssArticle,
         ruleContent: String,
-        rssSource: RssSource
+        rssSource: RssSource,
     ) {
         logRss(debugSource, "︾开始解析内容页")
         Rss.getContent(scope, rssArticle, ruleContent, rssSource)
@@ -592,7 +587,7 @@ object Debug {
         bookSource: BookSource,
         book: Book,
         bookChapter: BookChapter,
-        nextChapterUrl: String?
+        nextChapterUrl: String?,
     ) {
         log(debugSource, "︾开始解析正文页")
         val content = WebBook.getContent(
@@ -601,7 +596,7 @@ object Debug {
             book = book,
             bookChapter = bookChapter,
             nextChapterUrl = nextChapterUrl,
-            needSave = false
+            needSave = false,
         ).onSuccess {
             log(debugSource, "︽正文页解析完成", state = 1000)
         }.onError {

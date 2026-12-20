@@ -43,5 +43,4 @@ class CanvasRecorderApi23Impl : BaseCanvasRecorder() {
     companion object {
         private val picturePool = PicturePool().synchronized()
     }
-
 }

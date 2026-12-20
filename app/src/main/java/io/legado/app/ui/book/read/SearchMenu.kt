@@ -27,7 +27,8 @@ import io.legado.app.utils.visible
  * 搜索界面菜单
  */
 class SearchMenu @JvmOverloads constructor(
-    context: Context, attrs: AttributeSet? = null
+    context: Context,
+    attrs: AttributeSet? = null,
 ) : FrameLayout(context, attrs) {
 
     private val callBack: CallBack get() = activity as CallBack
@@ -87,7 +88,6 @@ class SearchMenu @JvmOverloads constructor(
         applyNavigationBarPadding()
     }
 
-
     fun runMenuIn() {
         this.visible()
         binding.llBottomMenu.visible()
@@ -123,14 +123,14 @@ class SearchMenu @JvmOverloads constructor(
     }
 
     private fun bindEvent() = binding.run {
-        //搜索结果
+        // 搜索结果
         llSearchResults.setOnClickListener {
             runMenuOut {
                 callBack.openSearchActivity(selectedSearchResult?.query)
             }
         }
 
-        //主菜单
+        // 主菜单
         llMainMenu.setOnClickListener {
             runMenuOut {
                 callBack.cancelSelect()
@@ -139,7 +139,7 @@ class SearchMenu @JvmOverloads constructor(
             }
         }
 
-        //退出
+        // 退出
         llSearchExit.setOnClickListener {
             runMenuOut {
                 callBack.exitSearchMenu()
@@ -150,7 +150,7 @@ class SearchMenu @JvmOverloads constructor(
             updateSearchResultIndex(currentSearchResultIndex - 1)
             callBack.navigateToSearch(
                 searchResultList[currentSearchResultIndex],
-                currentSearchResultIndex
+                currentSearchResultIndex,
             )
         }
 
@@ -158,7 +158,7 @@ class SearchMenu @JvmOverloads constructor(
             updateSearchResultIndex(currentSearchResultIndex - 1)
             callBack.navigateToSearch(
                 searchResultList[currentSearchResultIndex],
-                currentSearchResultIndex
+                currentSearchResultIndex,
             )
         }
 
@@ -166,7 +166,7 @@ class SearchMenu @JvmOverloads constructor(
             updateSearchResultIndex(currentSearchResultIndex + 1)
             callBack.navigateToSearch(
                 searchResultList[currentSearchResultIndex],
-                currentSearchResultIndex
+                currentSearchResultIndex,
             )
         }
 
@@ -174,13 +174,13 @@ class SearchMenu @JvmOverloads constructor(
             updateSearchResultIndex(currentSearchResultIndex + 1)
             callBack.navigateToSearch(
                 searchResultList[currentSearchResultIndex],
-                currentSearchResultIndex
+                currentSearchResultIndex,
             )
         }
     }
 
     private fun initAnimation() {
-        //显示菜单
+        // 显示菜单
         menuBottomIn.setAnimationListener(object : Animation.AnimationListener {
             override fun onAnimationStart(animation: Animation) {
                 callBack.upSystemUiVisibility()
@@ -197,7 +197,7 @@ class SearchMenu @JvmOverloads constructor(
             override fun onAnimationRepeat(animation: Animation) = Unit
         })
 
-        //隐藏菜单
+        // 隐藏菜单
         menuBottomOut.setAnimationListener(object : Animation.AnimationListener {
             override fun onAnimationStart(animation: Animation) {
                 isMenuOutAnimating = true
@@ -230,5 +230,4 @@ class SearchMenu @JvmOverloads constructor(
         fun onMenuHide()
         fun cancelSelect()
     }
-
 }

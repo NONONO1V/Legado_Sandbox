@@ -126,22 +126,22 @@ class OpenUrlConfirmDialog() : BaseComposeDialogFragment() {
                 )
             },
             buttons = {
-                                TextButton(onClick = {
-                        if (rememberChoice) {
-                            this@OpenUrlConfirmDialog.viewModel.rememberChoice(false)
-                        }
-                        dismiss()
-                    }) {
+                TextButton(onClick = {
+                    if (rememberChoice) {
+                        this@OpenUrlConfirmDialog.viewModel.rememberChoice(false)
+                    }
+                    dismiss()
+                }) {
                     Text(text = stringResource(R.string.cancel))
                 }
                 Spacer(modifier = Modifier.width(AppSpacing.sm))
                 Button(onClick = {
-                        if (rememberChoice) {
-                            this@OpenUrlConfirmDialog.viewModel.rememberChoice(true)
-                        }
-                        this@OpenUrlConfirmDialog.openUrl()
-                        dismiss()
-                    }) {
+                    if (rememberChoice) {
+                        this@OpenUrlConfirmDialog.viewModel.rememberChoice(true)
+                    }
+                    this@OpenUrlConfirmDialog.openUrl()
+                    dismiss()
+                }) {
                     Text(text = stringResource(R.string.confirm))
                 }
             },
@@ -219,16 +219,16 @@ internal fun SourceManageMenu(
     }
 
     if (confirmDelete) {
-                AlertDialog(
+        AlertDialog(
             onDismissRequest = { confirmDelete = false },
             title = { Text(text = stringResource(R.string.draw)) },
             text = { Text(text = stringResource(R.string.sure_del) + "\n" + sourceName) },
             confirmButton = {
                 TextButton(
                     onClick = {
-                            confirmDelete = false
-                            onDelete()
-                            },
+                        confirmDelete = false
+                        onDelete()
+                    },
                     colors = ButtonDefaults.textButtonColors(
                         contentColor = MaterialTheme.colorScheme.error,
                     ),

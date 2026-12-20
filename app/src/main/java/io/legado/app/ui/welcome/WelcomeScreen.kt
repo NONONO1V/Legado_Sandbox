@@ -75,7 +75,6 @@ fun WelcomeScreen(
     showText: Boolean,
     showIcon: Boolean,
 ) {
-
     val fonts = LocalAppFonts.current
     val halo = welcomeHalo()
     var entered by remember { mutableStateOf(false) }
@@ -149,12 +148,17 @@ fun WelcomeScreen(
                 // Lucide 线稿，跟着次要文字色走；旧 PNG 是写死的蓝色，与任意主题都对不上
                 // 无障碍：同时显示文字时图标只是装饰（文案本身会被播报），留 null 避免重复；
                 // 只显图标时整页没有任何文字语义，得由它承担播报
-                Icon(imageVector = Icons.Outlined.MenuBook, contentDescription = if (showText) null else stringResource(R.string.welcome), modifier = Modifier.reveal(
+                Icon(
+                    imageVector = Icons.Outlined.MenuBook,
+                    contentDescription = if (showText) null else stringResource(R.string.welcome),
+                    modifier = Modifier.reveal(
                         visible = entered,
                         delayMillis = RevealDelayGlyph,
                         riseDp = 8f,
                         scaleFrom = 0.92f,
-                    ).size(GlyphSize), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    ).size(GlyphSize),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
 
             // 只有图标时给等权留白，让图标正好落在视觉中心
@@ -179,7 +183,6 @@ private fun Signature(
     halo: Shadow,
     entered: Boolean,
 ) {
-
     val fonts = LocalAppFonts.current
     val style = MaterialTheme.typography.bodySmall.copy(
         fontFamily = fonts.body,
@@ -218,7 +221,6 @@ private fun Hairline(color: Color) {
  */
 @Composable
 private fun welcomeHalo(): Shadow {
-
     val density = LocalDensity.current
     val haloColor = MaterialTheme.colorScheme.background
     return remember(haloColor, density) {

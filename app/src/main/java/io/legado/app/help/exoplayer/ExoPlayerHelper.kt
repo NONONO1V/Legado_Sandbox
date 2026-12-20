@@ -386,11 +386,11 @@ object ExoPlayerHelper {
         context,
         mediaPlaybackDataSourceFactory(url, headers, cacheDir, writable),
     ).createMediaSource(
-            MediaItem.Builder()
-                .setUri(url)
-                .setMimeType(mimeType ?: mediaMimeTypeOfUrl(url))
-                .build(),
-        )
+        MediaItem.Builder()
+            .setUri(url)
+            .setMimeType(mimeType ?: mediaMimeTypeOfUrl(url))
+            .build(),
+    )
 
     /**
      * 播放器扩展名 -> MIME，地址本身看不出流类型时（如 m3u8 只出现在 query 里）使用
@@ -761,7 +761,7 @@ object ExoPlayerHelper {
                     .build(),
             )
         }
-        //多段拼接同样按恒定码率 seek，否则每段都拿不到时长、播完一段进度条就回一次 0
+        // 多段拼接同样按恒定码率 seek，否则每段都拿不到时长、播完一段进度条就回一次 0
         val extractorsFactory = DefaultExtractorsFactory().setConstantBitrateSeekingEnabled(true)
         val mediaSourceBuilder = ConcatenatingMediaSource2.Builder()
         for (uri in uris) {

@@ -19,5 +19,5 @@ data class ReadRecordSession(
 
     val words: Long = 0,
     @ColumnInfo(defaultValue = "")
-    val durChapterTitle: String = ""
+    val durChapterTitle: String = "",
 )

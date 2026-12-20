@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -85,309 +84,316 @@ fun DebugLogDetailDialog(
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
         ) {
             Column(modifier = Modifier.padding(AppSpacing.lg)) {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(color = MaterialTheme.colorScheme.surfaceVariant),
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 12.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(
+                                    imageVector = when (log.level) {
+                                        DebugLevel.ERROR -> Icons.Outlined.ErrorOutline
+                                        DebugLevel.WARN -> Icons.Outlined.Warning
+                                        else -> Icons.Outlined.Info
+                                    },
+                                    tint = when (log.level) {
+                                        DebugLevel.ERROR -> MaterialTheme.colorScheme.error
+                                        DebugLevel.WARN -> MaterialTheme.colorScheme.tertiaryContainer
+                                        else -> MaterialTheme.colorScheme.primary
+                                    },
+                                    contentDescription = null,
+                                    modifier = Modifier.size(20.dp),
+                                )
+                                Spacer(Modifier.width(8.dp))
+                                Text(
+                                    text = "日志详情",
+                                    style = MaterialTheme.typography.titleLarge.copy(
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        fontFamily = LocalAppFonts.current.body,
+                                        fontWeight = FontWeight.SemiBold,
+                                    ),
+                                )
+                            }
 
-                            Column(
-                                modifier = Modifier.fillMaxWidth(),
-                            ) {
+                            Row {
+                                IconButton(onClick = { showSearch = !showSearch }) {
+                                    Icon(imageVector = Icons.Outlined.Search, contentDescription = "查找", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
+                                }
+                                IconButton(onClick = onDismiss) {
+                                    Icon(imageVector = Icons.Outlined.Close, contentDescription = "关闭", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
+                                }
+                            }
+                        }
+                    }
+
+                    if (showSearch) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .background(color = MaterialTheme.colorScheme.surfaceVariant),
+                        ) {
+                            OutlinedTextField(
+                                value = searchQuery, onValueChange = { searchQuery = it },
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                                singleLine = true,
+                                keyboardOptions = KeyboardOptions(
+                                    imeAction = ImeAction.Search,
+                                ),
+                                keyboardActions = KeyboardActions(
+                                    onSearch = {
+                                        // 搜索功能已通过 searchQuery 状态自动实现
+                                    },
+                                ),
+                                leadingIcon = {
+                                    Icon(imageVector = Icons.Outlined.Search, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }, trailingIcon = {
+                                    if (searchQuery.isNotEmpty()) {
+                                        IconButton(onClick = { searchQuery = "" }, modifier = Modifier.size(28.dp)) {
+                                            Icon(imageVector = Icons.Outlined.Close, contentDescription = "清除", modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                        }
+                                    }
+                                }, placeholder = { Text(text = "在日志中查找...") },
+                            )
+                        }
+                    }
+
+                    // 内容区域：可滚动 Column + 可拖拽滚动条，替代原来的 verticalScroll 修饰符
+                    Box(modifier = Modifier.weight(1f)) {
+                        val scrollState = rememberScrollState()
+                        Column(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .verticalScroll(scrollState)
+                                .padding(16.dp),
+                        ) {
+                            DetailSection(title = "基本信息", searchQuery = searchQuery) {
+                                DetailRow("时间", DebugLogUtils.formatFullTime(log.time), searchQuery)
+                                DetailRow("级别", log.level.displayName, searchQuery)
+                                DetailRow("分类", log.category.displayName, searchQuery)
+
+                                if (!log.dialogName.isNullOrBlank()) {
+                                    DetailRow("Dialog", log.dialogName, searchQuery)
+                                }
+
+                                if (!log.traceId.isNullOrBlank()) {
+                                    DetailRow("Trace ID", log.traceId, searchQuery)
+                                }
+                            }
+
+                            Spacer(Modifier.height(12.dp))
+
+                            DetailSection(title = "消息", searchQuery = searchQuery) {
                                 Box(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .background(color = MaterialTheme.colorScheme.surfaceVariant),
+                                        .background(
+                                            color = MaterialTheme.colorScheme.surfaceVariant,
+                                            shape = RoundedCornerShape(appRadius()),
+                                        ),
                                 ) {
-                                    Row(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .padding(horizontal = 16.dp, vertical = 12.dp),
-                                        horizontalArrangement = Arrangement.SpaceBetween,
-                                        verticalAlignment = Alignment.CenterVertically,
-                                    ) {
-                                        Row(verticalAlignment = Alignment.CenterVertically) {
-                                            Icon(imageVector = when (log.level) {
-                                                    DebugLevel.ERROR -> Icons.Outlined.ErrorOutline
-                                                    DebugLevel.WARN -> Icons.Outlined.Warning
-                                                    else -> Icons.Outlined.Info
-                                                },
-                                                tint = when (log.level) {
-                                                    DebugLevel.ERROR -> MaterialTheme.colorScheme.error
-                                                    DebugLevel.WARN -> MaterialTheme.colorScheme.tertiaryContainer
-                                                    else -> MaterialTheme.colorScheme.primary
-                                                },
-                                                contentDescription = null,
-                                                modifier = Modifier.size(20.dp))
-                                            Spacer(Modifier.width(8.dp))
-                                            Text(
-                                                text = "日志详情",
-                                                style = MaterialTheme.typography.titleLarge.copy(
-                                                    color = MaterialTheme.colorScheme.onSurface,
-                                                    fontFamily = LocalAppFonts.current.body,
-                                                    fontWeight = FontWeight.SemiBold,
-                                                ),
-                                            )
-                                        }
-
-                                        Row {
-                                            IconButton(onClick = { showSearch = !showSearch }) {
-                                                Icon(imageVector = Icons.Outlined.Search, contentDescription = "查找", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
-                                            }
-                                            IconButton(onClick = onDismiss) {
-                                                Icon(imageVector = Icons.Outlined.Close, contentDescription = "关闭", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
-                                            }
-                                        }
-                                    }
-                                }
-
-                                if (showSearch) {
-                                    Box(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .background(color = MaterialTheme.colorScheme.surfaceVariant),
-                                    ) {
-                                        OutlinedTextField(value = searchQuery, onValueChange = { searchQuery = it }, modifier = Modifier
-                                                .fillMaxWidth()
-                                                .padding(horizontal = 16.dp, vertical = 8.dp), singleLine = true, keyboardOptions = KeyboardOptions(
-                                                imeAction = ImeAction.Search,
-                                            ), keyboardActions = KeyboardActions(
-                                                onSearch = {
-                                                    // 搜索功能已通过 searchQuery 状态自动实现
-                                                },
-                                            ), leadingIcon = {
-                                                Icon(imageVector = Icons.Outlined.Search, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                                            }, trailingIcon = {
-                                                if (searchQuery.isNotEmpty()) {
-                                                    IconButton(onClick = { searchQuery = "" }, modifier = Modifier.size(28.dp)) {
-                                                        Icon(imageVector = Icons.Outlined.Close, contentDescription = "清除", modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                                                    }
-                                                }
-                                            }, placeholder = { Text(text = "在日志中查找...") })
-                                    }
-                                }
-
-                                // 内容区域：可滚动 Column + 可拖拽滚动条，替代原来的 verticalScroll 修饰符
-                                Box(modifier = Modifier.weight(1f)) {
-                                    val scrollState = rememberScrollState()
-                                    Column(
-                                        modifier = Modifier
-                                            .fillMaxSize()
-                                            .verticalScroll(scrollState)
-                                            .padding(16.dp),
-                                    ) {
-                                        DetailSection(title = "基本信息", searchQuery = searchQuery) {
-                                            DetailRow("时间", DebugLogUtils.formatFullTime(log.time), searchQuery)
-                                            DetailRow("级别", log.level.displayName, searchQuery)
-                                            DetailRow("分类", log.category.displayName, searchQuery)
-
-                                            if (!log.dialogName.isNullOrBlank()) {
-                                                DetailRow("Dialog", log.dialogName, searchQuery)
-                                            }
-
-                                            if (!log.traceId.isNullOrBlank()) {
-                                                DetailRow("Trace ID", log.traceId, searchQuery)
-                                            }
-                                        }
-
-                                        Spacer(Modifier.height(12.dp))
-
-                                        DetailSection(title = "消息", searchQuery = searchQuery) {
-                                            Box(
-                                                modifier = Modifier
-                                                    .fillMaxWidth()
-                                                    .background(
-                                                        color = MaterialTheme.colorScheme.surfaceVariant,
-                                                        shape = RoundedCornerShape(appRadius()),
-                                                    ),
-                                            ) {
-                                                Text(
-                                                    text = highlightText(log.message, searchQuery),
-                                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                                        color = MaterialTheme.colorScheme.onSurface,
-                                                        fontFamily = LocalAppFonts.current.body,
-                                                    ),
-                                                    modifier = Modifier.padding(8.dp),
-                                                )
-                                            }
-                                        }
-
-                                        Spacer(Modifier.height(12.dp))
-
-                                        when (log.category) {
-                                            DebugCategory.NETWORK -> {
-                                                if (log.url != null) {
-                                                    DetailSection(title = "请求信息", searchQuery = searchQuery) {
-                                                        DetailRow("URL", log.url, searchQuery)
-                                                        DetailRow("方法", log.method ?: "-", searchQuery)
-                                                        DetailRow("状态码", log.statusCode?.toString() ?: "-", searchQuery)
-                                                        DetailRow("耗时", "${log.duration ?: 0}ms", searchQuery)
-                                                    }
-
-                                                    // 请求详情板块
-                                                    if (log.userAgent != null || log.cookies != null || !log.requestHeaders.isNullOrEmpty()) {
-                                                        Spacer(Modifier.height(12.dp))
-                                                        DetailSection(title = "请求详情", searchQuery = searchQuery) {
-                                                            log.userAgent?.let {
-                                                                DetailRow("User-Agent", it, searchQuery)
-                                                            }
-                                                            log.cookies?.let {
-                                                                DetailRow("Cookie", it, searchQuery)
-                                                            }
-
-                                                            // 显示其他请求头
-                                                            log.requestHeaders?.forEach { (key, value) ->
-                                                                if (key !in listOf("User-Agent", "Cookie", "X-Source-Name", "X-Source-Url")) {
-                                                                    DetailRow(key, value, searchQuery)
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-
-                                                    if (log.sourceName != null || log.sourceUrl != null) {
-                                                        Spacer(Modifier.height(12.dp))
-                                                        DetailSection(title = "来源信息", searchQuery = searchQuery) {
-                                                            log.sourceName?.let { DetailRow("书源名", it, searchQuery) }
-                                                            log.sourceUrl?.let { DetailRow("书源URL", it, searchQuery) }
-                                                        }
-                                                    }
-                                                }
-                                            }
-
-                                            DebugCategory.SOURCE, DebugCategory.RULE -> {
-                                                if (log.sourceName != null || log.sourceUrl != null || log.url != null) {
-                                                    DetailSection(title = "书源信息", searchQuery = searchQuery) {
-                                                        log.sourceName?.let { DetailRow("书源名", it, searchQuery) }
-                                                        log.sourceUrl?.let { DetailRow("书源URL", it, searchQuery) }
-                                                        log.url?.let { DetailRow("请求URL", it, searchQuery) }
-                                                        log.method?.let { DetailRow("请求方法", it, searchQuery) }
-                                                        log.statusCode?.let { DetailRow("状态码", it.toString(), searchQuery) }
-                                                        log.duration?.let { DetailRow("耗时", "${it}ms", searchQuery) }
-                                                    }
-                                                }
-                                            }
-
-                                            DebugCategory.RSS -> {
-                                                if (log.sourceName != null || log.sourceUrl != null || log.url != null) {
-                                                    DetailSection(title = "订阅源信息", searchQuery = searchQuery) {
-                                                        log.sourceName?.let { DetailRow("订阅源名", it, searchQuery) }
-                                                        log.sourceUrl?.let { DetailRow("订阅源URL", it, searchQuery) }
-                                                        log.url?.let { DetailRow("请求URL", it, searchQuery) }
-                                                        log.method?.let { DetailRow("请求方法", it, searchQuery) }
-                                                        log.statusCode?.let { DetailRow("状态码", it.toString(), searchQuery) }
-                                                        log.duration?.let { DetailRow("耗时", "${it}ms", searchQuery) }
-                                                    }
-                                                }
-                                            }
-
-                                            DebugCategory.TOAST -> {
-                                                val toastContext = ToastContext.fromTagsMap(log.tags)
-
-                                                if (toastContext.activityName != null) {
-                                                    DetailSection(title = "显示位置", searchQuery = searchQuery) {
-                                                        DetailRow("界面", toastContext.activityName, searchQuery)
-                                                    }
-                                                }
-
-                                                if (toastContext.hasSourceContext()) {
-                                                    Spacer(Modifier.height(12.dp))
-                                                    DetailSection(title = "源信息", searchQuery = searchQuery) {
-                                                        toastContext.sourceName?.let {
-                                                            DetailRow("源名称", it, searchQuery)
-                                                        }
-                                                        toastContext.sourceType?.let {
-                                                            DetailRow("源类型", it.displayName, searchQuery)
-                                                        }
-                                                        toastContext.ruleType?.let {
-                                                            DetailRow("规则类型", it.displayName, searchQuery)
-                                                        }
-                                                        toastContext.ruleLine?.let {
-                                                            DetailRow("规则行号", "第${it}行", searchQuery)
-                                                        }
-                                                    }
-                                                }
-                                            }
-
-                                            else -> {
-                                                if (log.sourceName != null || log.sourceUrl != null) {
-                                                    DetailSection(title = "来源信息", searchQuery = searchQuery) {
-                                                        log.sourceName?.let { DetailRow("来源名", it, searchQuery) }
-                                                        log.sourceUrl?.let { DetailRow("来源URL", it, searchQuery) }
-                                                    }
-                                                }
-                                            }
-                                        }
-
-                                        if (log.throwable != null) {
-                                            Spacer(Modifier.height(12.dp))
-                                            DetailSection(title = "异常信息", searchQuery = searchQuery) {
-                                                // 异常红底属「用语义色表达状态」，按原样保留为自绘 Box
-                                                Box(
-                                                    modifier = Modifier
-                                                        .fillMaxWidth()
-                                                        .horizontalScroll(rememberScrollState())
-                                                        .background(
-                                                            color = MaterialTheme.colorScheme.error.copy(alpha = 0.3f),
-                                                            shape = RoundedCornerShape(appRadius()),
-                                                        ),
-                                                ) {
-                                                    Text(
-                                                        text = highlightText(
-                                                            log.throwable?.stackTraceToString() ?: "",
-                                                            searchQuery,
-                                                        ),
-                                                        style = MaterialTheme.typography.bodySmall.copy(
-                                                            fontFamily = LocalAppFonts.current.mono,
-                                                            color = MaterialTheme.colorScheme.error,
-                                                        ),
-                                                        modifier = Modifier.padding(12.dp),
-                                                    )
-                                                }
-                                            }
-                                        }
-
-                                        if (!log.detail.isNullOrBlank()) {
-                                            Spacer(Modifier.height(12.dp))
-                                            DetailSection(title = "详细内容", searchQuery = searchQuery) {
-                                                Text(
-                                                    text = highlightText(log.detail ?: "", searchQuery),
-                                                    style = MaterialTheme.typography.bodySmall.copy(
-                                                        color = MaterialTheme.colorScheme.onSurface,
-                                                        fontFamily = LocalAppFonts.current.body,
-                                                    ),
-                                                    modifier = Modifier.fillMaxWidth(),
-                                                )
-                                            }
-                                        }
-                                    }
-                                    io.legado.app.ui.widget.components.VerticalScrollbar(
-                                        state = scrollState,
-                                        modifier = Modifier.align(Alignment.CenterEnd),
+                                    Text(
+                                        text = highlightText(log.message, searchQuery),
+                                        style = MaterialTheme.typography.bodyMedium.copy(
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            fontFamily = LocalAppFonts.current.body,
+                                        ),
+                                        modifier = Modifier.padding(8.dp),
                                     )
                                 }
+                            }
 
-                                Box(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .background(color = MaterialTheme.colorScheme.surfaceVariant),
-                                ) {
-                                    Row(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .padding(16.dp),
-                                        horizontalArrangement = Arrangement.End,
-                                        verticalAlignment = Alignment.CenterVertically,
-                                    ) {
-                                        OutlinedButton(onClick = onDismiss) { Text(text = "关闭") }
+                            Spacer(Modifier.height(12.dp))
 
-                                        Spacer(Modifier.width(8.dp))
+                            when (log.category) {
+                                DebugCategory.NETWORK -> {
+                                    if (log.url != null) {
+                                        DetailSection(title = "请求信息", searchQuery = searchQuery) {
+                                            DetailRow("URL", log.url, searchQuery)
+                                            DetailRow("方法", log.method ?: "-", searchQuery)
+                                            DetailRow("状态码", log.statusCode?.toString() ?: "-", searchQuery)
+                                            DetailRow("耗时", "${log.duration ?: 0}ms", searchQuery)
+                                        }
 
-                                        Button(
-                                            onClick = onCopy,
-                                        ) {
-                                            Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
-                                            Spacer(modifier = Modifier.width(AppSpacing.xs))
-                                            Text(text = "复制全部", maxLines = 1)
+                                        // 请求详情板块
+                                        if (log.userAgent != null || log.cookies != null || !log.requestHeaders.isNullOrEmpty()) {
+                                            Spacer(Modifier.height(12.dp))
+                                            DetailSection(title = "请求详情", searchQuery = searchQuery) {
+                                                log.userAgent?.let {
+                                                    DetailRow("User-Agent", it, searchQuery)
+                                                }
+                                                log.cookies?.let {
+                                                    DetailRow("Cookie", it, searchQuery)
+                                                }
+
+                                                // 显示其他请求头
+                                                log.requestHeaders?.forEach { (key, value) ->
+                                                    if (key !in listOf("User-Agent", "Cookie", "X-Source-Name", "X-Source-Url")) {
+                                                        DetailRow(key, value, searchQuery)
+                                                    }
+                                                }
+                                            }
+                                        }
+
+                                        if (log.sourceName != null || log.sourceUrl != null) {
+                                            Spacer(Modifier.height(12.dp))
+                                            DetailSection(title = "来源信息", searchQuery = searchQuery) {
+                                                log.sourceName?.let { DetailRow("书源名", it, searchQuery) }
+                                                log.sourceUrl?.let { DetailRow("书源URL", it, searchQuery) }
+                                            }
+                                        }
+                                    }
+                                }
+
+                                DebugCategory.SOURCE, DebugCategory.RULE -> {
+                                    if (log.sourceName != null || log.sourceUrl != null || log.url != null) {
+                                        DetailSection(title = "书源信息", searchQuery = searchQuery) {
+                                            log.sourceName?.let { DetailRow("书源名", it, searchQuery) }
+                                            log.sourceUrl?.let { DetailRow("书源URL", it, searchQuery) }
+                                            log.url?.let { DetailRow("请求URL", it, searchQuery) }
+                                            log.method?.let { DetailRow("请求方法", it, searchQuery) }
+                                            log.statusCode?.let { DetailRow("状态码", it.toString(), searchQuery) }
+                                            log.duration?.let { DetailRow("耗时", "${it}ms", searchQuery) }
+                                        }
+                                    }
+                                }
+
+                                DebugCategory.RSS -> {
+                                    if (log.sourceName != null || log.sourceUrl != null || log.url != null) {
+                                        DetailSection(title = "订阅源信息", searchQuery = searchQuery) {
+                                            log.sourceName?.let { DetailRow("订阅源名", it, searchQuery) }
+                                            log.sourceUrl?.let { DetailRow("订阅源URL", it, searchQuery) }
+                                            log.url?.let { DetailRow("请求URL", it, searchQuery) }
+                                            log.method?.let { DetailRow("请求方法", it, searchQuery) }
+                                            log.statusCode?.let { DetailRow("状态码", it.toString(), searchQuery) }
+                                            log.duration?.let { DetailRow("耗时", "${it}ms", searchQuery) }
+                                        }
+                                    }
+                                }
+
+                                DebugCategory.TOAST -> {
+                                    val toastContext = ToastContext.fromTagsMap(log.tags)
+
+                                    if (toastContext.activityName != null) {
+                                        DetailSection(title = "显示位置", searchQuery = searchQuery) {
+                                            DetailRow("界面", toastContext.activityName, searchQuery)
+                                        }
+                                    }
+
+                                    if (toastContext.hasSourceContext()) {
+                                        Spacer(Modifier.height(12.dp))
+                                        DetailSection(title = "源信息", searchQuery = searchQuery) {
+                                            toastContext.sourceName?.let {
+                                                DetailRow("源名称", it, searchQuery)
+                                            }
+                                            toastContext.sourceType?.let {
+                                                DetailRow("源类型", it.displayName, searchQuery)
+                                            }
+                                            toastContext.ruleType?.let {
+                                                DetailRow("规则类型", it.displayName, searchQuery)
+                                            }
+                                            toastContext.ruleLine?.let {
+                                                DetailRow("规则行号", "第${it}行", searchQuery)
+                                            }
+                                        }
+                                    }
+                                }
+
+                                else -> {
+                                    if (log.sourceName != null || log.sourceUrl != null) {
+                                        DetailSection(title = "来源信息", searchQuery = searchQuery) {
+                                            log.sourceName?.let { DetailRow("来源名", it, searchQuery) }
+                                            log.sourceUrl?.let { DetailRow("来源URL", it, searchQuery) }
                                         }
                                     }
                                 }
                             }
 
+                            if (log.throwable != null) {
+                                Spacer(Modifier.height(12.dp))
+                                DetailSection(title = "异常信息", searchQuery = searchQuery) {
+                                    // 异常红底属「用语义色表达状态」，按原样保留为自绘 Box
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .horizontalScroll(rememberScrollState())
+                                            .background(
+                                                color = MaterialTheme.colorScheme.error.copy(alpha = 0.3f),
+                                                shape = RoundedCornerShape(appRadius()),
+                                            ),
+                                    ) {
+                                        Text(
+                                            text = highlightText(
+                                                log.throwable?.stackTraceToString() ?: "",
+                                                searchQuery,
+                                            ),
+                                            style = MaterialTheme.typography.bodySmall.copy(
+                                                fontFamily = LocalAppFonts.current.mono,
+                                                color = MaterialTheme.colorScheme.error,
+                                            ),
+                                            modifier = Modifier.padding(12.dp),
+                                        )
+                                    }
+                                }
+                            }
+
+                            if (!log.detail.isNullOrBlank()) {
+                                Spacer(Modifier.height(12.dp))
+                                DetailSection(title = "详细内容", searchQuery = searchQuery) {
+                                    Text(
+                                        text = highlightText(log.detail ?: "", searchQuery),
+                                        style = MaterialTheme.typography.bodySmall.copy(
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            fontFamily = LocalAppFonts.current.body,
+                                        ),
+                                        modifier = Modifier.fillMaxWidth(),
+                                    )
+                                }
+                            }
+                        }
+                        io.legado.app.ui.widget.components.VerticalScrollbar(
+                            state = scrollState,
+                            modifier = Modifier.align(Alignment.CenterEnd),
+                        )
+                    }
+
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(color = MaterialTheme.colorScheme.surfaceVariant),
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp),
+                            horizontalArrangement = Arrangement.End,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            OutlinedButton(onClick = onDismiss) { Text(text = "关闭") }
+
+                            Spacer(Modifier.width(8.dp))
+
+                            Button(
+                                onClick = onCopy,
+                            ) {
+                                Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(modifier = Modifier.width(AppSpacing.xs))
+                                Text(text = "复制全部", maxLines = 1)
+                            }
+                        }
+                    }
+                }
             }
         }
     }

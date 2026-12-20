@@ -50,15 +50,10 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.text.font.FontWeight
 import io.legado.app.ui.theme.AppSpacing
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Row
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ChevronRight
-import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
-import io.legado.app.ui.theme.AppIcons
 
 /**
  * 关于页的设置项区（Compose 版）。
@@ -96,224 +91,226 @@ fun AboutPreferenceSection(modifier: Modifier = Modifier) {
                 shape = MaterialTheme.shapes.medium,
             ) {
                 Column {
-
-                ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.contributors),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
-                    supportingContent = (stringResource(R.string.contributors_summary_sigma))?.takeIf { it.isNotBlank() }?.let { sub -> {
-                        Text(
-                            text = sub,
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            ),
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    } },
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clickable(
-                        enabled = true,
-                        onClick = { context.openUrl(context.getString(R.string.contributors_url)) },
-                    ),
-                )
-                ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.update_log),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
-                    supportingContent = ("${context.getString(R.string.version)} ${appInfo.versionName}")?.takeIf { it.isNotBlank() }?.let { sub -> {
-                        Text(
-                            text = sub,
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            ),
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    } },
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clickable(
-                        enabled = true,
-                        onClick = {
-                        activity?.showMdDialog(
-                            title = context.getString(R.string.update_log),
-                            content = context.readAsset("web/help/md/updateLog.md"),
-                            helpDocName = "updateLog",
-                        )
-                    },
-                    ),
-                )
-                ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.check_update),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clickable(
-                        enabled = true,
-                        onClick = { activity?.checkAppUpdate(waitDialog) },
-                    ),
-                )
+                    ListItem(
+                        headlineContent = {
+                            Text(
+                                text = stringResource(R.string.contributors),
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    fontWeight = FontWeight.Medium,
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
+                        supportingContent = (stringResource(R.string.contributors_summary_sigma))?.takeIf { it.isNotBlank() }?.let { sub ->
+                            {
+                                Text(
+                                    text = sub,
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    ),
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        },
+                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                        modifier = Modifier.clickable(
+                            enabled = true,
+                            onClick = { context.openUrl(context.getString(R.string.contributors_url)) },
+                        ),
+                    )
+                    ListItem(
+                        headlineContent = {
+                            Text(
+                                text = stringResource(R.string.update_log),
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    fontWeight = FontWeight.Medium,
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
+                        supportingContent = ("${context.getString(R.string.version)} ${appInfo.versionName}")?.takeIf { it.isNotBlank() }?.let { sub ->
+                            {
+                                Text(
+                                    text = sub,
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    ),
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        },
+                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                        modifier = Modifier.clickable(
+                            enabled = true,
+                            onClick = {
+                                activity?.showMdDialog(
+                                    title = context.getString(R.string.update_log),
+                                    content = context.readAsset("web/help/md/updateLog.md"),
+                                    helpDocName = "updateLog",
+                                )
+                            },
+                        ),
+                    )
+                    ListItem(
+                        headlineContent = {
+                            Text(
+                                text = stringResource(R.string.check_update),
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    fontWeight = FontWeight.Medium,
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
+                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                        modifier = Modifier.clickable(
+                            enabled = true,
+                            onClick = { activity?.checkAppUpdate(waitDialog) },
+                        ),
+                    )
                 }
-    }
+            }
         }
 
         item(key = "other") {
             Surface(
-        modifier = Modifier.padding(horizontal = AppDimens.panelHorizontalPadding),
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        shape = MaterialTheme.shapes.medium,
-    ) {
-    Column {
-
-                Text(
-                    text = stringResource(R.string.other),
-                    style = MaterialTheme.typography.labelMedium.copy(
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontWeight = FontWeight.Medium,
-                    ),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(
-                            start = AppSpacing.lg,
-                            top = AppSpacing.sm,
-                            end = AppSpacing.lg,
-                            bottom = AppSpacing.xxs,
+                modifier = Modifier.padding(horizontal = AppDimens.panelHorizontalPadding),
+                color = MaterialTheme.colorScheme.surfaceContainer,
+                shape = MaterialTheme.shapes.medium,
+            ) {
+                Column {
+                    Text(
+                        text = stringResource(R.string.other),
+                        style = MaterialTheme.typography.labelMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontWeight = FontWeight.Medium,
                         ),
-                )
-                ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.crash_log),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(
+                                start = AppSpacing.lg,
+                                top = AppSpacing.sm,
+                                end = AppSpacing.lg,
+                                bottom = AppSpacing.xxs,
                             ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clickable(
-                        enabled = true,
-                        onClick = { activity?.showDialogFragment<CrashLogsDialog>() },
-                    ),
-                )
-                ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.save_log),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clickable(
-                        enabled = true,
-                        onClick = { activity?.saveLogToBackup() },
-                    ),
-                )
-                ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.create_heap_dump),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clickable(
-                        enabled = true,
-                        onClick = { activity?.createHeapDumpToBackup() },
-                    ),
-                )
-                ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.privacy_policy),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clickable(
-                        enabled = true,
-                        onClick = { activity?.showMdFile(R.string.privacy_policy, "privacyPolicy.md") },
-                    ),
-                )
-                ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.license),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clickable(
-                        enabled = true,
-                        onClick = { activity?.showMdFile(R.string.license, "LICENSE.md") },
-                    ),
-                )
-                ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.disclaimer),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clickable(
-                        enabled = true,
-                        onClick = { activity?.showMdFile(R.string.disclaimer, "disclaimer.md") },
-                    ),
-                )
+                    )
+                    ListItem(
+                        headlineContent = {
+                            Text(
+                                text = stringResource(R.string.crash_log),
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    fontWeight = FontWeight.Medium,
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
+                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                        modifier = Modifier.clickable(
+                            enabled = true,
+                            onClick = { activity?.showDialogFragment<CrashLogsDialog>() },
+                        ),
+                    )
+                    ListItem(
+                        headlineContent = {
+                            Text(
+                                text = stringResource(R.string.save_log),
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    fontWeight = FontWeight.Medium,
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
+                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                        modifier = Modifier.clickable(
+                            enabled = true,
+                            onClick = { activity?.saveLogToBackup() },
+                        ),
+                    )
+                    ListItem(
+                        headlineContent = {
+                            Text(
+                                text = stringResource(R.string.create_heap_dump),
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    fontWeight = FontWeight.Medium,
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
+                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                        modifier = Modifier.clickable(
+                            enabled = true,
+                            onClick = { activity?.createHeapDumpToBackup() },
+                        ),
+                    )
+                    ListItem(
+                        headlineContent = {
+                            Text(
+                                text = stringResource(R.string.privacy_policy),
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    fontWeight = FontWeight.Medium,
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
+                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                        modifier = Modifier.clickable(
+                            enabled = true,
+                            onClick = { activity?.showMdFile(R.string.privacy_policy, "privacyPolicy.md") },
+                        ),
+                    )
+                    ListItem(
+                        headlineContent = {
+                            Text(
+                                text = stringResource(R.string.license),
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    fontWeight = FontWeight.Medium,
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
+                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                        modifier = Modifier.clickable(
+                            enabled = true,
+                            onClick = { activity?.showMdFile(R.string.license, "LICENSE.md") },
+                        ),
+                    )
+                    ListItem(
+                        headlineContent = {
+                            Text(
+                                text = stringResource(R.string.disclaimer),
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    fontWeight = FontWeight.Medium,
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
+                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                        modifier = Modifier.clickable(
+                            enabled = true,
+                            onClick = { activity?.showMdFile(R.string.disclaimer, "disclaimer.md") },
+                        ),
+                    )
                 }
-    }
+            }
         }
     }
 }

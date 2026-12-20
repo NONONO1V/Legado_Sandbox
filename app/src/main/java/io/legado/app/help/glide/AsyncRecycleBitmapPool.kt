@@ -13,7 +13,7 @@ class AsyncRecycleBitmapPool(private val delegate: BitmapPool) : BitmapPool by d
             LruBitmapPool(maxSize.toLong())
         } else {
             BitmapPoolAdapter()
-        }
+        },
     )
 
     override fun put(bitmap: Bitmap) {
@@ -21,5 +21,4 @@ class AsyncRecycleBitmapPool(private val delegate: BitmapPool) : BitmapPool by d
             delegate.put(bitmap)
         }
     }
-
 }

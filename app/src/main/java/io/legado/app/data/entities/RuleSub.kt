@@ -19,13 +19,11 @@ data class RuleSub(
     var updateInterval: Int = 0,
     @ColumnInfo(defaultValue = "0")
     var silentUpdate: Boolean = false,
-    var js: String? = null, //在访问链接前执行的js规则
-    var showRule: String? = null , //显示规则
-    var sourceUrl: String? = null //绑定的源链接，能调用源的资源
+    var js: String? = null, // 在访问链接前执行的js规则
+    var showRule: String? = null, // 显示规则
+    var sourceUrl: String? = null, // 绑定的源链接，能调用源的资源
 ) {
-    override fun hashCode(): Int {
-        return id.hashCode()
-    }
+    override fun hashCode(): Int = id.hashCode()
 
     override fun equals(other: Any?): Boolean {
         if (other is RuleSub) {
@@ -33,5 +31,4 @@ data class RuleSub(
         }
         return false
     }
-
 }

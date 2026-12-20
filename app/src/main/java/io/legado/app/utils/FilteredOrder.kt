@@ -4,7 +4,7 @@ package io.legado.app.utils
 internal fun <T, K> mergeFilteredOrder(
     allItems: List<T>,
     orderedItems: List<T>,
-    keyOf: (T) -> K
+    keyOf: (T) -> K,
 ): List<T> {
     val currentItemsByKey = allItems.associateBy(keyOf)
     val ordered = orderedItems

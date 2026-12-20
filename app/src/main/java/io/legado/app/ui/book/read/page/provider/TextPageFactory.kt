@@ -12,9 +12,7 @@ class TextPageFactory(dataSource: DataSource) : PageFactory<TextPage>(dataSource
     private val keepSwipeTip = appCtx.getString(R.string.keep_swipe_tip)
     private val lazyLoadingTip = appCtx.getString(R.string.next_page_lazy_loading)
 
-    private fun lazyLoadingPage(title: String): TextPage {
-        return TextPage(text = lazyLoadingTip, title = title).format()
-    }
+    private fun lazyLoadingPage(title: String): TextPage = TextPage(text = lazyLoadingTip, title = title).format()
 
     override fun hasPrev(): Boolean = with(dataSource) {
         return hasPrevChapter() || pageIndex > 0
@@ -67,8 +65,9 @@ class TextPageFactory(dataSource: DataSource) : PageFactory<TextPage>(dataSource
             }
             if (upContent) upContent(resetPageOffset = false)
             true
-        } else
+        } else {
             false
+        }
     }
 
     override fun moveToPrev(upContent: Boolean): Boolean = with(dataSource) {
@@ -83,7 +82,7 @@ class TextPageFactory(dataSource: DataSource) : PageFactory<TextPage>(dataSource
                     ReadBook.loadContent(
                         ReadBook.durChapterIndex - 1,
                         upContent = true,
-                        resetPageOffset = false
+                        resetPageOffset = false,
                     )
                     return@with false
                 }
@@ -99,8 +98,9 @@ class TextPageFactory(dataSource: DataSource) : PageFactory<TextPage>(dataSource
             }
             if (upContent) upContent(resetPageOffset = false)
             true
-        } else
+        } else {
             false
+        }
     }
 
     override val curPage: TextPage

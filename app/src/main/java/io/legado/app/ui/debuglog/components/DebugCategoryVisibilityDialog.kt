@@ -39,75 +39,74 @@ fun DebugCategoryVisibilityDialog(
     val categories = DebugCategory.entries.filter { it != DebugCategory.ALL }
 
     AlertDialog(
-    onDismissRequest = onDismiss,
-    title = {
-        Text(text = "调试专属日志", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                // scrollbarOutset：面板内边距 16dp，滚动条要顶到面板边缘，否则会压在右侧开关上
-                ScrollArea(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 320.dp),
-                    scrollbarOutset = AppSpacing.lg,
+        onDismissRequest = onDismiss,
+        title = {
+            Text(text = "调试专属日志", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            // scrollbarOutset：面板内边距 16dp，滚动条要顶到面板边缘，否则会压在右侧开关上
+            ScrollArea(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = 320.dp),
+                scrollbarOutset = AppSpacing.lg,
+            ) {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(AppSpacing.md),
                 ) {
-                    Column(
+                    Row(
                         modifier = Modifier.fillMaxWidth(),
-                        verticalArrangement = Arrangement.spacedBy(AppSpacing.md),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
+                        Text(
+                            text = "启用调试专属模式",
+                            style = MaterialTheme.typography.bodyLarge.copy(
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontFamily = LocalAppFonts.current.body,
+                            ),
+                        )
+                        Switch(checked = enabled, onCheckedChange = {
+                            enabled = it
+                            AppConfig.debugLogOnlyEnabled = it
+                        })
+                    }
+
+                    HorizontalDivider()
+
+                    categories.forEach { category ->
+                        val checked = category in selectedCategories
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = AppSpacing.xxs),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                text = "启用调试专属模式",
-                                style = MaterialTheme.typography.bodyLarge.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
+                                text = category.displayName,
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    color = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
                                     fontFamily = LocalAppFonts.current.body,
                                 ),
                             )
-                            Switch(checked = enabled, onCheckedChange = {
-                                    enabled = it
-                                    AppConfig.debugLogOnlyEnabled = it
-                                })
-                        }
-
-                        HorizontalDivider()
-
-                        categories.forEach { category ->
-                            val checked = category in selectedCategories
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(vertical = AppSpacing.xxs),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Text(
-                                    text = category.displayName,
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        color = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
-                                        fontFamily = LocalAppFonts.current.body,
-                                    ),
-                                )
-                                Switch(checked = checked, onCheckedChange = {
-                                        val next = if (it) {
-                                            selectedCategories + category
-                                        } else {
-                                            selectedCategories - category
-                                        }
-                                        selectedCategories = next
-                                        AppConfig.debugLogOnlyCategories = next
-                                    }, enabled = enabled)
-                            }
+                            Switch(checked = checked, onCheckedChange = {
+                                val next = if (it) {
+                                    selectedCategories + category
+                                } else {
+                                    selectedCategories - category
+                                }
+                                selectedCategories = next
+                                AppConfig.debugLogOnlyCategories = next
+                            }, enabled = enabled)
                         }
                     }
                 }
-    },
-    confirmButton = {
-        TextButton(onClick = onDismiss) { Text(text = "完成") }
-    },
-)
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text(text = "完成") }
+        },
+    )
 }

@@ -35,7 +35,8 @@ class HighlightStyleSpan(
     val bgSpacingBottom: Float = 0f,
     val letterSpacingBefore: Float = 0f,
     val letterSpacingAfter: Float = 0f,
-) : CharacterStyle(), UpdateAppearance {
+) : CharacterStyle(),
+    UpdateAppearance {
 
     constructor(style: HighlightRuleStyle) : this(
         underlineMode = style.underlineMode,
@@ -61,7 +62,6 @@ class HighlightStyleSpan(
     )
 
     override fun updateDrawState(tp: TextPaint) = Unit
-
 }
 
 /**

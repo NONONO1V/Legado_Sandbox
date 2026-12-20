@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.replace.edit
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
@@ -116,49 +117,49 @@ fun ReplaceEditScreen(
         modifier = modifier,
         topBar = {
             TopAppBar(
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    ),
-                    title = { Text(text = stringResource(R.string.replace_rule_edit), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                    navigationIcon = {
-                                IconButton(onClick = actions.onBack) {
-                                    Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                                }
-                            },
-                    actions = {
-                                IconButton(onClick = actions.onFullEdit) {
-                                    Icon(imageVector = Icons.Outlined.Code, contentDescription = stringResource(R.string.edit_content))
-                                }
-                                IconButton(onClick = actions.onSave) {
-                                    Icon(imageVector = Icons.Outlined.Save, contentDescription = stringResource(R.string.action_save))
-                                }
-                                Box {
-                                    IconButton(onClick = { menuExpanded = true }) {
-                                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
-                                    }
-                                    DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
-                                        // 这几个菜单项不会自己关菜单（只有 Checkbox/Radio 项会），统一手动关
-                                        DropdownMenuItem(onClick = {
-                                                menuExpanded = false
-                                                actions.onCopyRule()
-                                            }, text = { Text(text = stringResource(R.string.copy_rule)) })
-                                        DropdownMenuItem(onClick = {
-                                                menuExpanded = false
-                                                actions.onPasteRule()
-                                            }, text = { Text(text = stringResource(R.string.paste_rule)) })
-                                        HorizontalDivider()
-                                        DropdownMenuItem(onClick = {
-                                                menuExpanded = false
-                                                actions.onRegexTest()
-                                            }, text = { Text(text = stringResource(R.string.debug_regex_test)) })
-                                        DropdownMenuItem(onClick = {
-                                                menuExpanded = false
-                                                actions.onHighlightRuleHelp()
-                                            }, text = { Text(text = stringResource(R.string.highlight_rule_help)) })
-                                    }
-                                }
-                            },
-                )
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                ),
+                title = { Text(text = stringResource(R.string.replace_rule_edit), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                navigationIcon = {
+                    IconButton(onClick = actions.onBack) {
+                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                    }
+                },
+                actions = {
+                    IconButton(onClick = actions.onFullEdit) {
+                        Icon(imageVector = Icons.Outlined.Code, contentDescription = stringResource(R.string.edit_content))
+                    }
+                    IconButton(onClick = actions.onSave) {
+                        Icon(imageVector = Icons.Outlined.Save, contentDescription = stringResource(R.string.action_save))
+                    }
+                    Box {
+                        IconButton(onClick = { menuExpanded = true }) {
+                            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                        }
+                        DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
+                            // 这几个菜单项不会自己关菜单（只有 Checkbox/Radio 项会），统一手动关
+                            DropdownMenuItem(onClick = {
+                                menuExpanded = false
+                                actions.onCopyRule()
+                            }, text = { Text(text = stringResource(R.string.copy_rule)) })
+                            DropdownMenuItem(onClick = {
+                                menuExpanded = false
+                                actions.onPasteRule()
+                            }, text = { Text(text = stringResource(R.string.paste_rule)) })
+                            HorizontalDivider()
+                            DropdownMenuItem(onClick = {
+                                menuExpanded = false
+                                actions.onRegexTest()
+                            }, text = { Text(text = stringResource(R.string.debug_regex_test)) })
+                            DropdownMenuItem(onClick = {
+                                menuExpanded = false
+                                actions.onHighlightRuleHelp()
+                            }, text = { Text(text = stringResource(R.string.highlight_rule_help)) })
+                        }
+                    }
+                },
+            )
         },
     ) { paddingValues ->
         if (!state.loaded) {

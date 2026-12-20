@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.config.navbar.appearance
 import androidx.compose.material3.ExperimentalMaterial3Api
 
@@ -107,19 +108,18 @@ fun NavBarIconScreen(
     onAction: (NavBarIconAction) -> Unit,
     onBack: () -> Unit,
 ) {
-
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                ),
-                title = { Text(text = stringResource(R.string.nav_bar_icon), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                navigationIcon = {
-                        IconButton(onClick = onBack) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                        }
-                    },
-            )
+            colors = TopAppBarDefaults.topAppBarColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer,
+            ),
+            title = { Text(text = stringResource(R.string.nav_bar_icon), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+            navigationIcon = {
+                IconButton(onClick = onBack) {
+                    Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                }
+            },
+        )
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
@@ -150,50 +150,49 @@ fun NavBarIconScreen(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
                 ) {
                     Column(modifier = Modifier.padding(AppSpacing.lg)) {
-                                            Row(
-                                                modifier = Modifier.padding(AppSpacing.md),
-                                                verticalAlignment = Alignment.CenterVertically,
-                                            ) {
-                                                Text(
-                                                    text = stringResource(item.titleRes),
-                                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                                        color = MaterialTheme.colorScheme.onSurface,
-                                                        fontFamily = LocalAppFonts.current.body,
-                                                    ),
-                                                    maxLines = 1,
-                                                    overflow = TextOverflow.Ellipsis,
-                                                    modifier = Modifier.weight(1f),
-                                                )
-                                                Spacer(modifier = Modifier.width(AppSpacing.sm))
-                                                NavBarIconSlot(
-                                                    config = state.config,
-                                                    item = item,
-                                                    selected = false,
-                                                    onClick = {
-                                                        onAction(
-                                                            NavBarIconAction.ShowActions(
-                                                                item,
-                                                                NavigationBarConfig.STATE_NORMAL,
-                                                            ),
-                                                        )
-                                                    },
-                                                )
-                                                Spacer(modifier = Modifier.width(AppSpacing.sm))
-                                                NavBarIconSlot(
-                                                    config = state.config,
-                                                    item = item,
-                                                    selected = true,
-                                                    onClick = {
-                                                        onAction(
-                                                            NavBarIconAction.ShowActions(
-                                                                item,
-                                                                NavigationBarConfig.STATE_SELECTED,
-                                                            ),
-                                                        )
-                                                    },
-                                                )
-                                            }
-
+                        Row(
+                            modifier = Modifier.padding(AppSpacing.md),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                text = stringResource(item.titleRes),
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    fontFamily = LocalAppFonts.current.body,
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f),
+                            )
+                            Spacer(modifier = Modifier.width(AppSpacing.sm))
+                            NavBarIconSlot(
+                                config = state.config,
+                                item = item,
+                                selected = false,
+                                onClick = {
+                                    onAction(
+                                        NavBarIconAction.ShowActions(
+                                            item,
+                                            NavigationBarConfig.STATE_NORMAL,
+                                        ),
+                                    )
+                                },
+                            )
+                            Spacer(modifier = Modifier.width(AppSpacing.sm))
+                            NavBarIconSlot(
+                                config = state.config,
+                                item = item,
+                                selected = true,
+                                onClick = {
+                                    onAction(
+                                        NavBarIconAction.ShowActions(
+                                            item,
+                                            NavigationBarConfig.STATE_SELECTED,
+                                        ),
+                                    )
+                                },
+                            )
+                        }
                     }
                 }
             }
@@ -232,7 +231,6 @@ private fun NavBarIconSlot(
     selected: Boolean,
     onClick: () -> Unit,
 ) {
-
     val context = LocalContext.current
     val drawable = remember(config, item, selected) {
         config?.let { NavigationBarConfig.customIconDrawable(context, it, item, selected) }
@@ -262,9 +260,14 @@ private fun NavBarIconSlot(
         } else {
             // 没设自定义图标时画底栏真正用的 lucide 图标，而不是另画一套内置素材：
             // 槽位展示的默认图标必须与用户在主界面看到的完全一致。
-            Icon(imageVector = navItemIcon(item.key), contentDescription = stringResource(
+            Icon(
+                imageVector = navItemIcon(item.key),
+                contentDescription = stringResource(
                     if (selected) R.string.navigation_icon_selected else R.string.navigation_icon_normal,
-                ), modifier = Modifier.size(AppIcons.md), tint = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+                ),
+                modifier = Modifier.size(AppIcons.md),
+                tint = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }

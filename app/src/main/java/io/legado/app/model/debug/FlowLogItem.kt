@@ -11,7 +11,7 @@ import java.util.UUID
  */
 enum class SourceType(val displayName: String) {
     BOOK("书源"),
-    RSS("订阅源")
+    RSS("订阅源"),
 }
 
 /**
@@ -62,14 +62,12 @@ data class FlowLogItem(
     /** 当前处理的章节对象 */
     val bookChapter: BookChapter? = null,
     /** 当前处理的书源对象 */
-    val bookSource: BookSource? = null
+    val bookSource: BookSource? = null,
 ) {
     /**
      * 格式化显示时间
      */
-    fun formatTime(): String {
-        return DebugLogUtils.formatShortTime(startTime)
-    }
+    fun formatTime(): String = DebugLogUtils.formatShortTime(startTime)
 
     fun hasExecutionTree(): Boolean = executionTree != null
 
@@ -85,9 +83,9 @@ data class FlowLogItem(
         val writes = variableOperations.count { it.operationType == VariableOperationType.WRITE }
         val deletes = variableOperations.count { it.operationType == VariableOperationType.DELETE }
         val parts = mutableListOf<String>()
-        if (reads > 0) parts.add("读${reads}")
-        if (writes > 0) parts.add("写${writes}")
-        if (deletes > 0) parts.add("删${deletes}")
+        if (reads > 0) parts.add("读$reads")
+        if (writes > 0) parts.add("写$writes")
+        if (deletes > 0) parts.add("删$deletes")
         return parts.joinToString(" ")
     }
 

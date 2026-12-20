@@ -7,21 +7,32 @@ import kotlinx.coroutines.withTimeout
 
 /** Shared wire validation for the discovery/subscription tools. Identifiers are never trimmed. */
 internal object McpModuleSupport {
-    fun field(type: String, description: String): Map<String, Any> =
-        mapOf("type" to type, "description" to description)
+    fun field(type: String, description: String): Map<String, Any> = mapOf("type" to type, "description" to description)
 
-    fun tool(name: String, description: String, properties: Map<String, Any>, vararg required: String) =
-        mapOf<String, Any>(
-            "name" to name, "description" to description,
-            "inputSchema" to mapOf("type" to "object", "properties" to properties,
-                "required" to required.toList(), "additionalProperties" to false)
-        )
+    fun tool(name: String, description: String, properties: Map<String, Any>, vararg required: String) = mapOf<String, Any>(
+        "name" to name,
+        "description" to description,
+        "inputSchema" to mapOf(
+            "type" to "object",
+            "properties" to properties,
+            "required" to required.toList(),
+            "additionalProperties" to false,
+        ),
+    )
 
-    val paging = mapOf("offset" to field("integer", "Local result offset, default 0"),
-        "limit" to field("integer", "Local result limit, 1..200, default 50"))
+    val paging = mapOf(
+        "offset" to field("integer", "Local result offset, default 0"),
+        "limit" to field("integer", "Local result limit, 1..200, default 50"),
+    )
     val timeout = mapOf("timeout_seconds" to field("integer", "Timeout, 1..120 seconds, default 30"))
-    val urls = mapOf("urls" to mapOf("type" to "array", "minItems" to 1, "maxItems" to 200,
-        "items" to field("string", "Exact source identifier")))
+    val urls = mapOf(
+        "urls" to mapOf(
+            "type" to "array",
+            "minItems" to 1,
+            "maxItems" to 200,
+            "items" to field("string", "Exact source identifier"),
+        ),
+    )
 
     fun validate(name: String, args: JsonObject, definitions: List<Map<String, Any>>) {
         val schema = definitions.single { it["name"] == name }["inputSchema"] as Map<*, *>
@@ -35,8 +46,10 @@ internal object McpModuleSupport {
                 "array" -> value.isJsonArray
                 "string" -> value.isJsonPrimitive && value.asJsonPrimitive.isString
                 "boolean" -> value.isJsonPrimitive && value.asJsonPrimitive.isBoolean
-                "integer" -> value.isJsonPrimitive && value.asJsonPrimitive.isNumber &&
-                    runCatching { value.asBigDecimal.intValueExact() }.isSuccess
+                "integer" ->
+                    value.isJsonPrimitive &&
+                        value.asJsonPrimitive.isNumber &&
+                        runCatching { value.asBigDecimal.intValueExact() }.isSuccess
                 else -> false
             }
             require(valid) { "$key must be $type" }
@@ -86,16 +99,25 @@ internal object McpModuleSupport {
     }
 
     fun result(name: String, data: Any?, error: String? = null): Map<String, Any?> = mapOf(
-        "ok" to (error == null), "upstream_endpoint" to "native://$name", "normalized_data" to data,
-        "raw_upstream" to null, "warnings" to listOfNotNull(error), "session_id" to null
+        "ok" to (error == null),
+        "upstream_endpoint" to "native://$name",
+        "normalized_data" to data,
+        "raw_upstream" to null,
+        "warnings" to listOfNotNull(error),
+        "session_id" to null,
     )
 
     fun <T> page(items: List<T>, args: JsonObject, key: String): Map<String, Any?> {
         val offset = args.int("offset", 0)
         val limit = args.int("limit", 50, 1, 200)
         val selected = items.drop(offset).take(limit)
-        return mapOf(key to selected, "total" to items.size, "offset" to offset, "limit" to limit,
-            "next_offset" to (offset + selected.size).takeIf { it < items.size })
+        return mapOf(
+            key to selected,
+            "total" to items.size,
+            "offset" to offset,
+            "limit" to limit,
+            "next_offset" to (offset + selected.size).takeIf { it < items.size },
+        )
     }
 
     fun <T> timed(args: JsonObject, block: suspend () -> T): T = runBlocking(Dispatchers.IO) {
@@ -113,6 +135,10 @@ internal fun mcpTextWindow(body: String, offset: Int, maxChars: Int): Map<String
         // A one-unit window at an emoji must still make progress.
         if (end - 1 == start) end++ else end--
     }
-    return mapOf("content" to body.substring(start, end), "total_chars" to body.length,
-        "offset" to start, "next_offset" to end.takeIf { it < body.length })
+    return mapOf(
+        "content" to body.substring(start, end),
+        "total_chars" to body.length,
+        "offset" to start,
+        "next_offset" to end.takeIf { it < body.length },
+    )
 }

@@ -119,15 +119,15 @@ internal fun ExploreKindSelectField(
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             chars.forEach { char ->
                 DropdownMenuItem(onClick = {
-                        expanded = false
-                        if (char == selected) return@DropdownMenuItem
-                        // 走控制器写值：infoMap 不是可观察状态，必须递增版本号让显示值重组
-                        controller.setInfoMapValue(sourceUrl, kind.title, char)
-                        kind.action?.takeIf { it.isNotBlank() }?.let {
-                            controller.evalAction(sourceUrl, it, kind.title)
-                        }
-                        onSelected?.invoke(char)
-                    }, text = { Text(text = char) })
+                    expanded = false
+                    if (char == selected) return@DropdownMenuItem
+                    // 走控制器写值：infoMap 不是可观察状态，必须递增版本号让显示值重组
+                    controller.setInfoMapValue(sourceUrl, kind.title, char)
+                    kind.action?.takeIf { it.isNotBlank() }?.let {
+                        controller.evalAction(sourceUrl, it, kind.title)
+                    }
+                    onSelected?.invoke(char)
+                }, text = { Text(text = char) })
             }
         }
     }

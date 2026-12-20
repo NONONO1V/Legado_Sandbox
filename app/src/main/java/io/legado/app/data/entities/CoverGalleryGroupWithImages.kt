@@ -8,7 +8,7 @@ data class CoverGalleryGroupWithImages(
     val group: CoverGalleryGroup,
     @Relation(
         parentColumn = "id",
-        entityColumn = "groupId"
+        entityColumn = "groupId",
     )
-    val images: List<CoverGalleryImage>
+    val images: List<CoverGalleryImage>,
 )

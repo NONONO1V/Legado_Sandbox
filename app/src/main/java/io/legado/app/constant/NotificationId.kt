@@ -20,5 +20,4 @@ object NotificationId {
     const val ExportBook = 201
     const val AutoTaskBookUpdateBase = 12000
     const val AutoTaskNotifyBase = 13000
-
 }

@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.widget.dialog
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,7 +40,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.TopAppBar
-import androidx.compose.foundation.clickable
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.ui.graphics.Color
@@ -56,7 +56,7 @@ class BackupInfoDialog : BaseComposeDialogFragment() {
 
     enum class Mode {
         Backup,
-        Restore
+        Restore,
     }
 
     private val mode: Mode
@@ -98,22 +98,28 @@ class BackupInfoDialog : BaseComposeDialogFragment() {
                 .background(MaterialTheme.colorScheme.background),
         ) {
             TopAppBar(
-                    title = { Column {
-                                Text(text = stringResource(
+                title = {
+                    Column {
+                        Text(
+                            text = stringResource(
                                 if (currentMode == Mode.Restore) {
                                     R.string.view_restore_info
                                 } else {
                                     R.string.view_backup_info
                                 },
-                            ), style = MaterialTheme.typography.titleLarge, maxLines = 1)
-                                Text(text = subtitle.orEmpty(), style = MaterialTheme.typography.labelSmall, maxLines = 1)
-                            } },
-                    navigationIcon = {
-                                IconButton(onClick = { dismissAllowingStateLoss() }) {
-                                    Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
-                                }
-                            },
-                )
+                            ),
+                            style = MaterialTheme.typography.titleLarge,
+                            maxLines = 1,
+                        )
+                        Text(text = subtitle.orEmpty(), style = MaterialTheme.typography.labelSmall, maxLines = 1)
+                    }
+                },
+                navigationIcon = {
+                    IconButton(onClick = { dismissAllowingStateLoss() }) {
+                        Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                    }
+                },
+            )
             if (rows.isEmpty()) {
                 run {
                     val emptyModifier: Modifier = Modifier
@@ -180,11 +186,9 @@ class BackupInfoDialog : BaseComposeDialogFragment() {
     companion object {
         private const val ARG_MODE = "mode"
 
-        fun newInstance(mode: Mode = Mode.Backup): BackupInfoDialog {
-            return BackupInfoDialog().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_MODE, mode.name)
-                }
+        fun newInstance(mode: Mode = Mode.Backup): BackupInfoDialog = BackupInfoDialog().apply {
+            arguments = Bundle().apply {
+                putString(ARG_MODE, mode.name)
             }
         }
     }
@@ -235,16 +239,18 @@ private fun BackupInfoRowItem(row: BackupInfoRow) {
                     overflow = TextOverflow.Ellipsis,
                 )
             },
-            supportingContent = (row.subtitle)?.takeIf { it.isNotBlank() }?.let { sub -> {
-                Text(
-                    text = sub,
-                    style = MaterialTheme.typography.bodySmall.copy(
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    ),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            } },
+            supportingContent = (row.subtitle)?.takeIf { it.isNotBlank() }?.let { sub ->
+                {
+                    Text(
+                        text = sub,
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            },
             leadingContent = { Text(text = "📦", style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface)) },
             trailingContent = { Text(text = row.totalSize, style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)) },
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
@@ -290,16 +296,18 @@ private fun BackupInfoRowItem(row: BackupInfoRow) {
                     overflow = TextOverflow.Ellipsis,
                 )
             },
-            supportingContent = (row.fileName)?.takeIf { it.isNotBlank() }?.let { sub -> {
-                Text(
-                    text = sub,
-                    style = MaterialTheme.typography.bodySmall.copy(
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    ),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            } },
+            supportingContent = (row.fileName)?.takeIf { it.isNotBlank() }?.let { sub ->
+                {
+                    Text(
+                        text = sub,
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            },
             leadingContent = {
                 Text(
                     text = if (row.ignored) "-" else "✓",

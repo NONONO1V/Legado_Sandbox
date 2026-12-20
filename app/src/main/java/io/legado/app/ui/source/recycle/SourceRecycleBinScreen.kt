@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.source.recycle
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -130,137 +131,158 @@ fun SourceRecycleBinScreen(
         topBar = {
             // 统一顶栏（theme-styles.md §14.2）；选择态切换标题/返回图标
             TopAppBar(
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    ),
-                    title = { Column {
-                                Text(text = if (isSelectionMode) {
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                ),
+                title = {
+                    Column {
+                        Text(
+                            text = if (isSelectionMode) {
                                 stringResource(R.string.selected, selectedItems.size)
                             } else {
                                 stringResource(R.string.source_recycle_bin)
-                            }, style = MaterialTheme.typography.titleLarge, maxLines = 1)
-                                Text(text = if (isSelectionMode) {
+                            },
+                            style = MaterialTheme.typography.titleLarge,
+                            maxLines = 1,
+                        )
+                        Text(
+                            text = if (isSelectionMode) {
                                 stringResource(R.string.select_count, selectedItems.size, items.size)
                             } else {
                                 stringResource(R.string.source_recycle_bin_count, filterLabel, items.size)
-                            }, style = MaterialTheme.typography.labelSmall, maxLines = 1)
-                            } },
-                    navigationIcon = {
-                        IconButton(onClick = {
-                                if (isSelectionMode) {
-                                    viewModel.clearSelection()
-                                } else {
-                                    onBackClick()
-                                }
-                            }) {
-                            Icon(imageVector = if (isSelectionMode) Icons.Outlined.Close else Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(
-                                if (isSelectionMode) R.string.cancel else R.string.back,
-                            ))
-                        }
-                    },
-                    actions = {
-                                if (isSelectionMode) {
-                                    IconButton(onClick = {
-                                            val targets = selectedItems
-                                            coroutineScope.launch {
-                                                // R3：suspend 获取冲突结果后设置 Dialog 状态（§4.5）
-                                                viewModel.showDialog(
-                                                    if (viewModel.hasConflict(targets)) {
-                                                        RecycleBinDialogState.ConflictConfirm(targets)
-                                                    } else {
-                                                        RecycleBinDialogState.RestoreConfirm(targets)
-                                                    },
-                                                )
-                                            }
-                                        }, enabled = selectedItems.isNotEmpty()) {
-                                        Icon(imageVector = Icons.Outlined.Restore, contentDescription = stringResource(R.string.restore))
-                                    }
-                                    IconButton(onClick = {
-                                            viewModel.showDialog(
-                                                RecycleBinDialogState.DeleteConfirm(selectedItems),
-                                            )
-                                        }, enabled = selectedItems.isNotEmpty()) {
-                                        Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.delete_forever))
-                                    }
-                                    Box {
-                                        IconButton(onClick = { actionMenuExpanded = true }) {
-                                            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
-                                        }
-                                        DropdownMenu(expanded = actionMenuExpanded, onDismissRequest = { actionMenuExpanded = false }) {
-                                            DropdownMenuItem(onClick = {
-                                                    if (selectedIds.size == displayedItems.size) {
-                                                        viewModel.clearSelection()
-                                                    } else {
-                                                        viewModel.setSelected(
-                                                            displayedItems.mapTo(linkedSetOf()) { it.id },
-                                                        )
-                                                    }
-                                                    actionMenuExpanded = false
-                                                }, text = { Text(text = stringResource(
-                                                    if (selectedIds.size == displayedItems.size) {
-                                                        R.string.un_select_all
-                                                    } else {
-                                                        R.string.select_all
-                                                    },
-                                                )) })
-                                        }
-                                    }
-                                } else {
-                                    if (activity != null) {
-                                        IconButton(onClick = { activity.showHelp("sourceRecycleBinHelp") }) {
-                                            Icon(imageVector = Icons.Outlined.Help, contentDescription = stringResource(R.string.help))
-                                        }
-                                    }
-                                    IconButton(onClick = {
-                                            searchQuery = if (searchQuery == null) "" else null
-                                        }) {
-                                        Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
-                                    }
-                                    Box {
-                                        IconButton(onClick = { filterMenuExpanded = true }) {
-                                            Icon(imageVector = Icons.Outlined.FilterList, contentDescription = stringResource(R.string.filter))
-                                        }
-                                        DropdownMenu(expanded = filterMenuExpanded, onDismissRequest = { filterMenuExpanded = false }) {
-                                            SourceRecycleBinFilter.entries.forEach {
-                                                DropdownMenuItem(text = { Text(stringResource(it.labelRes)) }, leadingIcon = { RadioButton(selected = it == filter, onClick = {}) }, onClick = {
-                                                        viewModel.setFilter(it)
-                                                        filterMenuExpanded = false
-                                                    })
-                                            }
-                                        }
-                                    }
-                                    Box {
-                                        IconButton(onClick = { actionMenuExpanded = true }) {
-                                            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
-                                        }
-                                        DropdownMenu(expanded = actionMenuExpanded, onDismissRequest = { actionMenuExpanded = false }) {
-                                            DropdownMenuItem(onClick = {
-                                                    viewModel.setEnabled(!enabled)
-                                                    actionMenuExpanded = false
-                                                }, text = { Text(text = stringResource(
-                                                    if (enabled) {
-                                                        R.string.disable_source_recycle_bin
-                                                    } else {
-                                                        R.string.enable_source_recycle_bin
-                                                    },
-                                                )) })
-                                            DropdownMenuItem(onClick = {
-                                                    viewModel.setSelected(
-                                                        displayedItems.mapTo(linkedSetOf()) { it.id },
-                                                    )
-                                                    actionMenuExpanded = false
-                                                }, enabled = displayedItems.isNotEmpty(), text = { Text(text = stringResource(R.string.select_all)) })
-                                            DropdownMenuItem(text = { Text(stringResource(R.string.clear)) }, leadingIcon = {
-                                                    Icon(imageVector = Icons.Outlined.FormatClear, contentDescription = null)
-                                                }, enabled = items.isNotEmpty(), onClick = {
-                                                    actionMenuExpanded = false
-                                                    viewModel.showDialog(RecycleBinDialogState.ClearAll)
-                                                })
-                                        }
-                                    }
-                                }
                             },
-                )
+                            style = MaterialTheme.typography.labelSmall,
+                            maxLines = 1,
+                        )
+                    }
+                },
+                navigationIcon = {
+                    IconButton(onClick = {
+                        if (isSelectionMode) {
+                            viewModel.clearSelection()
+                        } else {
+                            onBackClick()
+                        }
+                    }) {
+                        Icon(
+                            imageVector = if (isSelectionMode) Icons.Outlined.Close else Icons.AutoMirrored.Outlined.ArrowBack,
+                            contentDescription = stringResource(
+                                if (isSelectionMode) R.string.cancel else R.string.back,
+                            ),
+                        )
+                    }
+                },
+                actions = {
+                    if (isSelectionMode) {
+                        IconButton(onClick = {
+                            val targets = selectedItems
+                            coroutineScope.launch {
+                                // R3：suspend 获取冲突结果后设置 Dialog 状态（§4.5）
+                                viewModel.showDialog(
+                                    if (viewModel.hasConflict(targets)) {
+                                        RecycleBinDialogState.ConflictConfirm(targets)
+                                    } else {
+                                        RecycleBinDialogState.RestoreConfirm(targets)
+                                    },
+                                )
+                            }
+                        }, enabled = selectedItems.isNotEmpty()) {
+                            Icon(imageVector = Icons.Outlined.Restore, contentDescription = stringResource(R.string.restore))
+                        }
+                        IconButton(onClick = {
+                            viewModel.showDialog(
+                                RecycleBinDialogState.DeleteConfirm(selectedItems),
+                            )
+                        }, enabled = selectedItems.isNotEmpty()) {
+                            Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.delete_forever))
+                        }
+                        Box {
+                            IconButton(onClick = { actionMenuExpanded = true }) {
+                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                            }
+                            DropdownMenu(expanded = actionMenuExpanded, onDismissRequest = { actionMenuExpanded = false }) {
+                                DropdownMenuItem(onClick = {
+                                    if (selectedIds.size == displayedItems.size) {
+                                        viewModel.clearSelection()
+                                    } else {
+                                        viewModel.setSelected(
+                                            displayedItems.mapTo(linkedSetOf()) { it.id },
+                                        )
+                                    }
+                                    actionMenuExpanded = false
+                                }, text = {
+                                    Text(
+                                        text = stringResource(
+                                            if (selectedIds.size == displayedItems.size) {
+                                                R.string.un_select_all
+                                            } else {
+                                                R.string.select_all
+                                            },
+                                        ),
+                                    )
+                                })
+                            }
+                        }
+                    } else {
+                        if (activity != null) {
+                            IconButton(onClick = { activity.showHelp("sourceRecycleBinHelp") }) {
+                                Icon(imageVector = Icons.Outlined.Help, contentDescription = stringResource(R.string.help))
+                            }
+                        }
+                        IconButton(onClick = {
+                            searchQuery = if (searchQuery == null) "" else null
+                        }) {
+                            Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
+                        }
+                        Box {
+                            IconButton(onClick = { filterMenuExpanded = true }) {
+                                Icon(imageVector = Icons.Outlined.FilterList, contentDescription = stringResource(R.string.filter))
+                            }
+                            DropdownMenu(expanded = filterMenuExpanded, onDismissRequest = { filterMenuExpanded = false }) {
+                                SourceRecycleBinFilter.entries.forEach {
+                                    DropdownMenuItem(text = { Text(stringResource(it.labelRes)) }, leadingIcon = { RadioButton(selected = it == filter, onClick = {}) }, onClick = {
+                                        viewModel.setFilter(it)
+                                        filterMenuExpanded = false
+                                    })
+                                }
+                            }
+                        }
+                        Box {
+                            IconButton(onClick = { actionMenuExpanded = true }) {
+                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                            }
+                            DropdownMenu(expanded = actionMenuExpanded, onDismissRequest = { actionMenuExpanded = false }) {
+                                DropdownMenuItem(onClick = {
+                                    viewModel.setEnabled(!enabled)
+                                    actionMenuExpanded = false
+                                }, text = {
+                                    Text(
+                                        text = stringResource(
+                                            if (enabled) {
+                                                R.string.disable_source_recycle_bin
+                                            } else {
+                                                R.string.enable_source_recycle_bin
+                                            },
+                                        ),
+                                    )
+                                })
+                                DropdownMenuItem(onClick = {
+                                    viewModel.setSelected(
+                                        displayedItems.mapTo(linkedSetOf()) { it.id },
+                                    )
+                                    actionMenuExpanded = false
+                                }, enabled = displayedItems.isNotEmpty(), text = { Text(text = stringResource(R.string.select_all)) })
+                                DropdownMenuItem(text = { Text(stringResource(R.string.clear)) }, leadingIcon = {
+                                    Icon(imageVector = Icons.Outlined.FormatClear, contentDescription = null)
+                                }, enabled = items.isNotEmpty(), onClick = {
+                                    actionMenuExpanded = false
+                                    viewModel.showDialog(RecycleBinDialogState.ClearAll)
+                                })
+                            }
+                        }
+                    }
+                },
+            )
         },
     ) { paddingValues ->
         Column(
@@ -382,16 +404,20 @@ fun SourceRecycleBinScreen(
         is RecycleBinDialogState.RestoreConfirm -> AlertDialog(
             onDismissRequest = { viewModel.dismissDialog() },
             title = { Text(text = stringResource(R.string.restore)) },
-            text = { Text(text = if (state.items.size == 1) {
-                            stringResource(R.string.source_recycle_bin_restore_msg, state.items.first().name)
-                            } else {
-                            stringResource(R.string.source_recycle_bin_batch_restore_msg, state.items.size)
-                            }) },
+            text = {
+                Text(
+                    text = if (state.items.size == 1) {
+                        stringResource(R.string.source_recycle_bin_restore_msg, state.items.first().name)
+                    } else {
+                        stringResource(R.string.source_recycle_bin_batch_restore_msg, state.items.size)
+                    },
+                )
+            },
             confirmButton = {
                 TextButton(onClick = {
-                            viewModel.restore(state.items, overwrite = false)
-                            viewModel.dismissDialog()
-                            }) {
+                    viewModel.restore(state.items, overwrite = false)
+                    viewModel.dismissDialog()
+                }) {
                     Text(text = stringResource(R.string.restore))
                 }
             },
@@ -404,16 +430,20 @@ fun SourceRecycleBinScreen(
         is RecycleBinDialogState.ConflictConfirm -> AlertDialog(
             onDismissRequest = { viewModel.dismissDialog() },
             title = { Text(text = stringResource(R.string.source_recycle_bin_conflict_title)) },
-            text = { Text(text = if (state.items.size == 1) {
-                            stringResource(R.string.source_recycle_bin_conflict_msg, state.items.first().name)
-                            } else {
-                            stringResource(R.string.source_recycle_bin_batch_conflict_msg, state.items.size)
-                            }) },
+            text = {
+                Text(
+                    text = if (state.items.size == 1) {
+                        stringResource(R.string.source_recycle_bin_conflict_msg, state.items.first().name)
+                    } else {
+                        stringResource(R.string.source_recycle_bin_batch_conflict_msg, state.items.size)
+                    },
+                )
+            },
             confirmButton = {
                 TextButton(onClick = {
-                            viewModel.restore(state.items, overwrite = true)
-                            viewModel.dismissDialog()
-                            }) {
+                    viewModel.restore(state.items, overwrite = true)
+                    viewModel.dismissDialog()
+                }) {
                     Text(text = stringResource(R.string.overwrite))
                 }
             },
@@ -426,17 +456,21 @@ fun SourceRecycleBinScreen(
         is RecycleBinDialogState.DeleteConfirm -> AlertDialog(
             onDismissRequest = { viewModel.dismissDialog() },
             title = { Text(text = stringResource(R.string.delete_forever)) },
-            text = { Text(text = if (state.items.size == 1) {
-                            stringResource(R.string.source_recycle_bin_delete_msg, state.items.first().name)
-                            } else {
-                            stringResource(R.string.source_recycle_bin_batch_delete_msg, state.items.size)
-                            }) },
+            text = {
+                Text(
+                    text = if (state.items.size == 1) {
+                        stringResource(R.string.source_recycle_bin_delete_msg, state.items.first().name)
+                    } else {
+                        stringResource(R.string.source_recycle_bin_batch_delete_msg, state.items.size)
+                    },
+                )
+            },
             confirmButton = {
                 TextButton(
                     onClick = {
-                            viewModel.delete(state.items)
-                            viewModel.dismissDialog()
-                            },
+                        viewModel.delete(state.items)
+                        viewModel.dismissDialog()
+                    },
                     colors = ButtonDefaults.textButtonColors(
                         contentColor = MaterialTheme.colorScheme.error,
                     ),
@@ -457,9 +491,9 @@ fun SourceRecycleBinScreen(
             confirmButton = {
                 TextButton(
                     onClick = {
-                            viewModel.clearAll()
-                            viewModel.dismissDialog()
-                            },
+                        viewModel.clearAll()
+                        viewModel.dismissDialog()
+                    },
                     colors = ButtonDefaults.textButtonColors(
                         contentColor = MaterialTheme.colorScheme.error,
                     ),

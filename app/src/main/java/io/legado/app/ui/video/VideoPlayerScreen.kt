@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.video
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -160,86 +161,85 @@ private fun VideoPlayerTopBar(
     state: VideoPlayerUiState,
     actions: VideoPlayerActions,
 ) {
-
     var menuOpen by remember { mutableStateOf(false) }
 
     TopAppBar(
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainer,
-            ),
-            title = { Text(text = state.title.ifBlank { stringResource(R.string.loading) }, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-            navigationIcon = {
-                IconButton(onClick = actions.onBack) {
-                    Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back), modifier = Modifier.size(AppIcons.lg))
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        ),
+        title = { Text(text = state.title.ifBlank { stringResource(R.string.loading) }, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+        navigationIcon = {
+            IconButton(onClick = actions.onBack) {
+                Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back), modifier = Modifier.size(AppIcons.lg))
+            }
+        },
+        actions = {
+            if (state.customButtonVisible) {
+                IconButton(onClick = { actions.onMenuAction(VideoMenuAction.CustomButton) }) {
+                    Icon(imageVector = Icons.Outlined.AutoAwesome, contentDescription = stringResource(R.string.custom_button), modifier = Modifier.size(AppIcons.lg))
                 }
-            },
-            actions = {
-                if (state.customButtonVisible) {
-                    IconButton(onClick = { actions.onMenuAction(VideoMenuAction.CustomButton) }) {
-                        Icon(imageVector = Icons.Outlined.AutoAwesome, contentDescription = stringResource(R.string.custom_button), modifier = Modifier.size(AppIcons.lg))
-                    }
+            }
+            if (state.favoriteVisible) {
+                IconButton(onClick = { actions.onMenuAction(VideoMenuAction.Favorite) }) {
+                    Icon(
+                        imageVector = Icons.Outlined.Star,
+                        contentDescription = stringResource(
+                            if (state.isFavorite) R.string.in_favorites else R.string.out_favorites,
+                        ),
+                        // Lucide 只有描边星，两态靠取色区分：已收藏用主色，未收藏跟随顶栏前景色
+                        tint = if (state.isFavorite) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            LocalContentColor.current
+                        },
+                        modifier = Modifier.size(AppIcons.lg),
+                    )
                 }
-                if (state.favoriteVisible) {
-                    IconButton(onClick = { actions.onMenuAction(VideoMenuAction.Favorite) }) {
-                        Icon(
-                            imageVector = Icons.Outlined.Star,
-                            contentDescription = stringResource(
-                                if (state.isFavorite) R.string.in_favorites else R.string.out_favorites,
-                            ),
-                            // Lucide 只有描边星，两态靠取色区分：已收藏用主色，未收藏跟随顶栏前景色
-                            tint = if (state.isFavorite) {
-                                MaterialTheme.colorScheme.primary
-                            } else {
-                                LocalContentColor.current
-                            },
-                            modifier = Modifier.size(AppIcons.lg),
-                        )
-                    }
+            }
+            IconButton(onClick = { actions.onMenuAction(VideoMenuAction.FloatWindow) }) {
+                Icon(imageVector = Icons.Outlined.OpenInNew, contentDescription = stringResource(R.string.float_window), modifier = Modifier.size(AppIcons.lg))
+            }
+            if (state.cacheVisible) {
+                IconButton(onClick = { actions.onMenuAction(VideoMenuAction.VideoCache) }) {
+                    Icon(imageVector = Icons.Outlined.SaveAlt, contentDescription = stringResource(R.string.offline_cache), modifier = Modifier.size(AppIcons.lg))
                 }
-                IconButton(onClick = { actions.onMenuAction(VideoMenuAction.FloatWindow) }) {
-                    Icon(imageVector = Icons.Outlined.OpenInNew, contentDescription = stringResource(R.string.float_window), modifier = Modifier.size(AppIcons.lg))
+            }
+            Box {
+                IconButton(onClick = { menuOpen = true }) {
+                    Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu), modifier = Modifier.size(AppIcons.lg))
                 }
-                if (state.cacheVisible) {
-                    IconButton(onClick = { actions.onMenuAction(VideoMenuAction.VideoCache) }) {
-                        Icon(imageVector = Icons.Outlined.SaveAlt, contentDescription = stringResource(R.string.offline_cache), modifier = Modifier.size(AppIcons.lg))
-                    }
-                }
-                Box {
-                    IconButton(onClick = { menuOpen = true }) {
-                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu), modifier = Modifier.size(AppIcons.lg))
-                    }
-                    DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                    DropdownMenuItem(onClick = {
+                        menuOpen = false
+                        actions.onMenuAction(VideoMenuAction.Settings)
+                    }, text = { Text(text = stringResource(R.string.config_settings)) })
+                    if (state.loginVisible) {
                         DropdownMenuItem(onClick = {
-                                menuOpen = false
-                                actions.onMenuAction(VideoMenuAction.Settings)
-                            }, text = { Text(text = stringResource(R.string.config_settings)) })
-                        if (state.loginVisible) {
-                            DropdownMenuItem(onClick = {
-                                    menuOpen = false
-                                    actions.onMenuAction(VideoMenuAction.Login)
-                                }, text = { Text(text = stringResource(R.string.login)) })
-                        }
-                        HorizontalDivider()
-                        DropdownMenuItem(onClick = {
-                                menuOpen = false
-                                actions.onMenuAction(VideoMenuAction.CopyUrl)
-                            }, text = { Text(text = stringResource(R.string.copy_play_url)) })
-                        DropdownMenuItem(onClick = {
-                                menuOpen = false
-                                actions.onMenuAction(VideoMenuAction.OpenOtherPlayer)
-                            }, text = { Text(text = stringResource(R.string.open_other_video_player)) })
-                        DropdownMenuItem(onClick = {
-                                menuOpen = false
-                                actions.onMenuAction(VideoMenuAction.EditSource)
-                            }, text = { Text(text = stringResource(R.string.edit_book_source)) })
-                        DropdownMenuItem(onClick = {
-                                menuOpen = false
-                                actions.onMenuAction(VideoMenuAction.Log)
-                            }, text = { Text(text = stringResource(R.string.log)) })
+                            menuOpen = false
+                            actions.onMenuAction(VideoMenuAction.Login)
+                        }, text = { Text(text = stringResource(R.string.login)) })
                     }
+                    HorizontalDivider()
+                    DropdownMenuItem(onClick = {
+                        menuOpen = false
+                        actions.onMenuAction(VideoMenuAction.CopyUrl)
+                    }, text = { Text(text = stringResource(R.string.copy_play_url)) })
+                    DropdownMenuItem(onClick = {
+                        menuOpen = false
+                        actions.onMenuAction(VideoMenuAction.OpenOtherPlayer)
+                    }, text = { Text(text = stringResource(R.string.open_other_video_player)) })
+                    DropdownMenuItem(onClick = {
+                        menuOpen = false
+                        actions.onMenuAction(VideoMenuAction.EditSource)
+                    }, text = { Text(text = stringResource(R.string.edit_book_source)) })
+                    DropdownMenuItem(onClick = {
+                        menuOpen = false
+                        actions.onMenuAction(VideoMenuAction.Log)
+                    }, text = { Text(text = stringResource(R.string.log)) })
                 }
-            },
-        )
+            }
+        },
+    )
 }
 
 /**
@@ -419,7 +419,6 @@ private fun VideoChapterChip(
     height: Dp,
     fontSize: TextUnit,
 ) {
-
     val shape = RoundedCornerShape(appRadius())
     Box(
         modifier = Modifier

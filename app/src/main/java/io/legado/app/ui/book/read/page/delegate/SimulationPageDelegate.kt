@@ -25,7 +25,7 @@ import kotlin.math.sin
 
 @Suppress("DEPRECATION")
 class SimulationPageDelegate(readView: ReadView) : HorizontalPageDelegate(readView) {
-    //不让x,y为0,否则在点计算时会有问题
+    // 不让x,y为0,否则在点计算时会有问题
     private var mTouchX = 0.1f
     private var mTouchY = 0.1f
 
@@ -70,9 +70,9 @@ class SimulationPageDelegate(readView: ReadView) : HorizontalPageDelegate(readVi
                 1f, 0f, 0f, 0f, 0f,
                 0f, 1f, 0f, 0f, 0f,
                 0f, 0f, 1f, 0f, 0f,
-                0f, 0f, 0f, 1f, 0f
-            )
-        )
+                0f, 0f, 0f, 1f, 0f,
+            ),
+        ),
     )
     private val mMatrix: Matrix = Matrix()
     private val mMatrixArray = floatArrayOf(0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 1f)
@@ -106,7 +106,7 @@ class SimulationPageDelegate(readView: ReadView) : HorizontalPageDelegate(readVi
     private var canvas: Canvas = Canvas()
 
     init {
-        //设置颜色数组
+        // 设置颜色数组
         val color = intArrayOf(0x333333, -0x4fcccccd)
         mFolderShadowDrawableRL = GradientDrawable(GradientDrawable.Orientation.RIGHT_LEFT, color)
         mFolderShadowDrawableRL.gradientType = GradientDrawable.LINEAR_GRADIENT
@@ -170,14 +170,15 @@ class SimulationPageDelegate(readView: ReadView) : HorizontalPageDelegate(readVi
             }
 
             MotionEvent.ACTION_MOVE -> {
-                if ((startY > viewHeight / 3 && startY < viewHeight * 2 / 3)
-                    || mDirection == PageDirection.PREV
+                if ((startY > viewHeight / 3 && startY < viewHeight * 2 / 3) ||
+                    mDirection == PageDirection.PREV
                 ) {
                     readView.touchY = viewHeight.toFloat()
                 }
 
-                if (startY > viewHeight / 3 && startY < viewHeight / 2
-                    && mDirection == PageDirection.NEXT
+                if (startY > viewHeight / 3 &&
+                    startY < viewHeight / 2 &&
+                    mDirection == PageDirection.NEXT
                 ) {
                     readView.touchY = 1f
                 }
@@ -189,7 +190,7 @@ class SimulationPageDelegate(readView: ReadView) : HorizontalPageDelegate(readVi
         super.setDirection(direction)
         when (direction) {
             PageDirection.PREV ->
-                //上一页滑动不出现对角
+                // 上一页滑动不出现对角
                 if (startX > viewWidth / 2) {
                     calcCornerXY(startX, viewHeight.toFloat())
                 } else {
@@ -272,7 +273,7 @@ class SimulationPageDelegate(readView: ReadView) : HorizontalPageDelegate(readVi
      */
     private fun drawCurrentBackArea(
         canvas: Canvas,
-        bitmap: Bitmap?
+        bitmap: Bitmap?,
     ) {
         bitmap ?: return
         val i = ((mBezierStart1.x + mBezierControl1.x) / 2).toInt()
@@ -310,7 +311,7 @@ class SimulationPageDelegate(readView: ReadView) : HorizontalPageDelegate(readVi
         mPaint.colorFilter = mColorMatrixFilter
         val dis = hypot(
             mCornerX - mBezierControl1.x.toDouble(),
-            mBezierControl2.y - mCornerY.toDouble()
+            mBezierControl2.y - mCornerY.toDouble(),
         ).toFloat()
         val f8 = (mCornerX - mBezierControl1.x) / dis
         val f9 = (mBezierControl2.y - mCornerY) / dis
@@ -327,8 +328,10 @@ class SimulationPageDelegate(readView: ReadView) : HorizontalPageDelegate(readVi
         mPaint.colorFilter = null
         canvas.rotate(mDegrees, mBezierStart1.x, mBezierStart1.y)
         mFolderShadowDrawable.setBounds(
-            left, mBezierStart1.y.toInt(),
-            right, (mBezierStart1.y + mMaxLength).toInt()
+            left,
+            mBezierStart1.y.toInt(),
+            right,
+            (mBezierStart1.y + mMaxLength).toInt(),
         )
         mFolderShadowDrawable.draw(canvas)
         canvas.restore()
@@ -379,12 +382,14 @@ class SimulationPageDelegate(readView: ReadView) : HorizontalPageDelegate(readVi
             mCurrentPageShadow = mFrontShadowDrawableVRL
         }
         var rotateDegrees = Math.toDegrees(
-            atan2(mTouchX - mBezierControl1.x, mBezierControl1.y - mTouchY).toDouble()
+            atan2(mTouchX - mBezierControl1.x, mBezierControl1.y - mTouchY).toDouble(),
         ).toFloat()
         canvas.rotate(rotateDegrees, mBezierControl1.x, mBezierControl1.y)
         mCurrentPageShadow.setBounds(
-            leftX, (mBezierControl1.y - mMaxLength).toInt(),
-            rightX, mBezierControl1.y.toInt()
+            leftX,
+            (mBezierControl1.y - mMaxLength).toInt(),
+            rightX,
+            mBezierControl1.y.toInt(),
         )
         mCurrentPageShadow.draw(canvas)
         canvas.restore()
@@ -413,23 +418,31 @@ class SimulationPageDelegate(readView: ReadView) : HorizontalPageDelegate(readVi
             mCurrentPageShadow = mFrontShadowDrawableHBT
         }
         rotateDegrees = Math.toDegrees(
-            atan2(mBezierControl2.y - mTouchY, mBezierControl2.x - mTouchX).toDouble()
+            atan2(mBezierControl2.y - mTouchY, mBezierControl2.x - mTouchX).toDouble(),
         ).toFloat()
         canvas.rotate(rotateDegrees, mBezierControl2.x, mBezierControl2.y)
         val temp =
-            if (mBezierControl2.y < 0) (mBezierControl2.y - viewHeight).toDouble()
-            else mBezierControl2.y.toDouble()
+            if (mBezierControl2.y < 0) {
+                (mBezierControl2.y - viewHeight).toDouble()
+            } else {
+                mBezierControl2.y.toDouble()
+            }
         val hmg = hypot(mBezierControl2.x.toDouble(), temp)
-        if (hmg > mMaxLength)
+        if (hmg > mMaxLength) {
             mCurrentPageShadow.setBounds(
-                (mBezierControl2.x - 25 - hmg).toInt(), leftX,
-                (mBezierControl2.x + mMaxLength - hmg).toInt(), rightX
+                (mBezierControl2.x - 25 - hmg).toInt(),
+                leftX,
+                (mBezierControl2.x + mMaxLength - hmg).toInt(),
+                rightX,
             )
-        else
+        } else {
             mCurrentPageShadow.setBounds(
-                (mBezierControl2.x - mMaxLength).toInt(), leftX,
-                mBezierControl2.x.toInt(), rightX
+                (mBezierControl2.x - mMaxLength).toInt(),
+                leftX,
+                mBezierControl2.x.toInt(),
+                rightX,
             )
+        }
         mCurrentPageShadow.draw(canvas)
         canvas.restore()
     }
@@ -437,7 +450,7 @@ class SimulationPageDelegate(readView: ReadView) : HorizontalPageDelegate(readVi
     //
     private fun drawNextPageAreaAndShadow(
         canvas: Canvas,
-        bitmap: Bitmap?
+        bitmap: Bitmap?,
     ) {
         bitmap ?: return
         mPath1.reset()
@@ -450,13 +463,13 @@ class SimulationPageDelegate(readView: ReadView) : HorizontalPageDelegate(readVi
         mDegrees = Math.toDegrees(
             atan2(
                 (mBezierControl1.x - mCornerX).toDouble(),
-                mBezierControl2.y - mCornerY.toDouble()
-            )
+                mBezierControl2.y - mCornerY.toDouble(),
+            ),
         ).toFloat()
         val leftX: Int
         val rightX: Int
         val mBackShadowDrawable: GradientDrawable
-        if (mIsRtOrLb) { //左下及右上
+        if (mIsRtOrLb) { // 左下及右上
             leftX = mBezierStart1.x.toInt()
             rightX = (mBezierStart1.x + mTouchToCornerDis / 4).toInt()
             mBackShadowDrawable = mBackShadowDrawableLR
@@ -475,9 +488,11 @@ class SimulationPageDelegate(readView: ReadView) : HorizontalPageDelegate(readVi
         canvas.drawBitmap(bitmap, 0f, 0f, null)
         canvas.rotate(mDegrees, mBezierStart1.x, mBezierStart1.y)
         mBackShadowDrawable.setBounds(
-            leftX, mBezierStart1.y.toInt(),
-            rightX, (mMaxLength + mBezierStart1.y).toInt()
-        ) //左上及右下角的xy坐标值,构成一个矩形
+            leftX,
+            mBezierStart1.y.toInt(),
+            rightX,
+            (mMaxLength + mBezierStart1.y).toInt(),
+        ) // 左上及右下角的xy坐标值,构成一个矩形
         mBackShadowDrawable.draw(canvas)
         canvas.restore()
     }
@@ -485,7 +500,7 @@ class SimulationPageDelegate(readView: ReadView) : HorizontalPageDelegate(readVi
     //
     private fun drawCurrentPageArea(
         canvas: Canvas,
-        bitmap: Bitmap?
+        bitmap: Bitmap?,
     ) {
         bitmap ?: return
         mPath0.reset()
@@ -513,8 +528,8 @@ class SimulationPageDelegate(readView: ReadView) : HorizontalPageDelegate(readVi
     private fun calcCornerXY(x: Float, y: Float) {
         mCornerX = if (x <= viewWidth / 2) 0 else viewWidth
         mCornerY = if (y <= viewHeight / 2) 0 else viewHeight
-        mIsRtOrLb = (mCornerX == 0 && mCornerY == viewHeight)
-                || (mCornerY == 0 && mCornerX == viewWidth)
+        mIsRtOrLb = (mCornerX == 0 && mCornerY == viewHeight) ||
+            (mCornerY == 0 && mCornerX == viewWidth)
     }
 
     private fun calcPoints() {
@@ -531,7 +546,6 @@ class SimulationPageDelegate(readView: ReadView) : HorizontalPageDelegate(readVi
         val f4 = mCornerY - mMiddleY
         if (f4 == 0f) {
             mBezierControl2.y = mMiddleY - (mCornerX - mMiddleX) * (mCornerX - mMiddleX) / 0.1f
-
         } else {
             mBezierControl2.y =
                 mMiddleY - (mCornerX - mMiddleX) * (mCornerX - mMiddleX) / (mCornerY - mMiddleY)
@@ -542,8 +556,9 @@ class SimulationPageDelegate(readView: ReadView) : HorizontalPageDelegate(readVi
         // 固定左边上下两个点
         if (mTouchX > 0 && mTouchX < viewWidth) {
             if (mBezierStart1.x < 0 || mBezierStart1.x > viewWidth) {
-                if (mBezierStart1.x < 0)
+                if (mBezierStart1.x < 0) {
                     mBezierStart1.x = viewWidth - mBezierStart1.x
+                }
 
                 val f1 = abs(mCornerX - mTouchX)
                 val f2 = viewWidth * f1 / mBezierStart1.x
@@ -578,16 +593,20 @@ class SimulationPageDelegate(readView: ReadView) : HorizontalPageDelegate(readVi
 
         mTouchToCornerDis = hypot(
             (mTouchX - mCornerX).toDouble(),
-            (mTouchY - mCornerY).toDouble()
+            (mTouchY - mCornerY).toDouble(),
         ).toFloat()
 
         mBezierEnd1 = getCross(
-            PointF(mTouchX, mTouchY), mBezierControl1, mBezierStart1,
-            mBezierStart2
+            PointF(mTouchX, mTouchY),
+            mBezierControl1,
+            mBezierStart1,
+            mBezierStart2,
         )
         mBezierEnd2 = getCross(
-            PointF(mTouchX, mTouchY), mBezierControl2, mBezierStart1,
-            mBezierStart2
+            PointF(mTouchX, mTouchY),
+            mBezierControl2,
+            mBezierStart1,
+            mBezierStart2,
         )
 
         mBezierVertex1.x = (mBezierStart1.x + 2 * mBezierControl1.x + mBezierEnd1.x) / 4

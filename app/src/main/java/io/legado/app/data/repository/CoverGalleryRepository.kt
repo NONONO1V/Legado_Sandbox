@@ -43,9 +43,7 @@ class CoverGalleryRepository {
 
     fun flowGroupWithImages(groupId: Long) = dao.flowGroupWithImages(groupId)
 
-    fun allGroupsWithImages(): List<CoverGalleryGroupWithImages> {
-        return dao.getAllGroupsWithImages()
-    }
+    fun allGroupsWithImages(): List<CoverGalleryGroupWithImages> = dao.getAllGroupsWithImages()
 
     fun getGroupName(groupId: Long?): String? {
         groupId ?: return null
@@ -57,8 +55,8 @@ class CoverGalleryRepository {
         return dao.insertGroup(
             CoverGalleryGroup(
                 name = name.trim(),
-                order = order
-            )
+                order = order,
+            ),
         )
     }
 
@@ -67,8 +65,8 @@ class CoverGalleryRepository {
         dao.updateGroup(
             group.copy(
                 name = name.trim(),
-                updatedAt = System.currentTimeMillis()
-            )
+                updatedAt = System.currentTimeMillis(),
+            ),
         )
         refreshDefaultCover()
     }
@@ -86,8 +84,8 @@ class CoverGalleryRepository {
             CoverGalleryImage(
                 groupId = groupId,
                 path = path,
-                order = order
-            )
+                order = order,
+            ),
         )
         refreshDefaultCover()
     }
@@ -96,80 +94,78 @@ class CoverGalleryRepository {
      * 直接从 File 列表批量添加图片到指定分组。
      * 绕过 URI 机制，适用于已解压到本地临时目录的图片文件。
      */
-    suspend fun addImageFiles(context: Context, groupId: Long, files: List<File>): Int =
-        withContext(IO) {
-            if (files.isEmpty()) return@withContext 0
-            val targetDir = context.externalFiles.getFile("covers").createFolderIfNotExist()
-            val existingPaths = dao.getGroupWithImagesNow(groupId)
-                ?.images
-                .orEmpty()
-                .mapTo(hashSetOf()) { it.path }
-            var nextOrder = (dao.getMaxImageOrder(groupId) ?: -1) + 1
-            val images = ArrayList<CoverGalleryImage>(files.size)
-            files.forEach { file ->
-                if (!file.isFile) return@forEach
-                val suffix = when {
-                    file.name.contains(".9.png", true) -> ".9.png"
-                    file.extension.isNotBlank() -> ".${file.extension}"
-                    else -> ".jpg"
-                }
-                val fileName = file.inputStream().use { MD5Utils.md5Encode(it) + suffix }
-                val targetFile = FileUtils.createFileIfNotExist(targetDir, fileName)
-                if (!existingPaths.add(targetFile.absolutePath)) return@forEach
-                file.inputStream().use { input ->
-                    FileOutputStream(targetFile).use { input.copyTo(it) }
-                }
-                images.add(
-                    CoverGalleryImage(
-                        groupId = groupId,
-                        path = targetFile.absolutePath,
-                        order = nextOrder++
-                    )
-                )
+    suspend fun addImageFiles(context: Context, groupId: Long, files: List<File>): Int = withContext(IO) {
+        if (files.isEmpty()) return@withContext 0
+        val targetDir = context.externalFiles.getFile("covers").createFolderIfNotExist()
+        val existingPaths = dao.getGroupWithImagesNow(groupId)
+            ?.images
+            .orEmpty()
+            .mapTo(hashSetOf()) { it.path }
+        var nextOrder = (dao.getMaxImageOrder(groupId) ?: -1) + 1
+        val images = ArrayList<CoverGalleryImage>(files.size)
+        files.forEach { file ->
+            if (!file.isFile) return@forEach
+            val suffix = when {
+                file.name.contains(".9.png", true) -> ".9.png"
+                file.extension.isNotBlank() -> ".${file.extension}"
+                else -> ".jpg"
             }
-            if (images.isNotEmpty()) {
-                dao.insertImages(*images.toTypedArray())
-                refreshDefaultCover()
+            val fileName = file.inputStream().use { MD5Utils.md5Encode(it) + suffix }
+            val targetFile = FileUtils.createFileIfNotExist(targetDir, fileName)
+            if (!existingPaths.add(targetFile.absolutePath)) return@forEach
+            file.inputStream().use { input ->
+                FileOutputStream(targetFile).use { input.copyTo(it) }
             }
-            images.size
+            images.add(
+                CoverGalleryImage(
+                    groupId = groupId,
+                    path = targetFile.absolutePath,
+                    order = nextOrder++,
+                ),
+            )
         }
+        if (images.isNotEmpty()) {
+            dao.insertImages(*images.toTypedArray())
+            refreshDefaultCover()
+        }
+        images.size
+    }
 
-    suspend fun addImages(context: Context, groupId: Long, uris: List<Uri>): BatchAddResult =
-        withContext(IO) {
-            val uniqueUris = uris.distinct()
-            val existingPaths = dao.getGroupWithImagesNow(groupId)
-                ?.images
-                .orEmpty()
-                .mapTo(hashSetOf()) { it.path }
-            var nextOrder = (dao.getMaxImageOrder(groupId) ?: -1) + 1
-            var skippedCount = 0
-            var failedCount = 0
-            val images = ArrayList<CoverGalleryImage>(uniqueUris.size)
+    suspend fun addImages(context: Context, groupId: Long, uris: List<Uri>): BatchAddResult = withContext(IO) {
+        val uniqueUris = uris.distinct()
+        val existingPaths = dao.getGroupWithImagesNow(groupId)
+            ?.images
+            .orEmpty()
+            .mapTo(hashSetOf()) { it.path }
+        var nextOrder = (dao.getMaxImageOrder(groupId) ?: -1) + 1
+        var skippedCount = 0
+        var failedCount = 0
+        val images = ArrayList<CoverGalleryImage>(uniqueUris.size)
 
-            uniqueUris.forEach { uri ->
-                runCatching { copyImageToCovers(context, uri) }
-                    .onSuccess { path ->
-                        if (!existingPaths.add(path)) {
-                            skippedCount++
-                        } else {
-                            images.add(
-                                CoverGalleryImage(
-                                    groupId = groupId,
-                                    path = path,
-                                    order = nextOrder++
-                                )
-                            )
-                        }
+        uniqueUris.forEach { uri ->
+            runCatching { copyImageToCovers(context, uri) }
+                .onSuccess { path ->
+                    if (!existingPaths.add(path)) {
+                        skippedCount++
+                    } else {
+                        images.add(
+                            CoverGalleryImage(
+                                groupId = groupId,
+                                path = path,
+                                order = nextOrder++,
+                            ),
+                        )
                     }
-                    .onFailure { failedCount++ }
-            }
-
-            if (images.isNotEmpty()) {
-                dao.insertImages(*images.toTypedArray())
-                refreshDefaultCover()
-            }
-            BatchAddResult(images.size, skippedCount, failedCount)
+                }
+                .onFailure { failedCount++ }
         }
+
+        if (images.isNotEmpty()) {
+            dao.insertImages(*images.toTypedArray())
+            refreshDefaultCover()
+        }
+        BatchAddResult(images.size, skippedCount, failedCount)
+    }
 
     suspend fun deleteImage(imageId: Long) {
         dao.deleteImage(imageId)
@@ -194,7 +190,7 @@ class CoverGalleryRepository {
 
     suspend fun exportGroupZip(
         context: Context,
-        groupWithImages: CoverGalleryGroupWithImages
+        groupWithImages: CoverGalleryGroupWithImages,
     ): File = withContext(IO) {
         val group = groupWithImages.group
         val fileName = "${group.name.normalizeFileName().ifBlank { "封面图集" }}.zip"
@@ -264,7 +260,7 @@ class CoverGalleryRepository {
             CoverGalleryImage(
                 groupId = groupId,
                 path = path,
-                order = index
+                order = index,
             )
         }
         dao.insertImages(*images.toTypedArray())
@@ -274,7 +270,7 @@ class CoverGalleryRepository {
 
     fun getDefaultCoverPath(
         identity: String? = null,
-        originalCoverPath: String? = null
+        originalCoverPath: String? = null,
     ): String? {
         val selected = getSelectedGroupWithImages(originalCoverPath)
         val groupWithImages = selected ?: dao.getDefaultGroupWithImages() ?: return null
@@ -289,7 +285,7 @@ class CoverGalleryRepository {
             val randomSeed = CacheManager.getLong(randomSeedKeyPrefix + groupWithImages.group.id) ?: 0L
             stableIndex(
                 key = "${groupWithImages.group.id}:$randomSeed:$key",
-                size = images.size
+                size = images.size,
             )
         }
         return images[index].path
@@ -306,17 +302,15 @@ class CoverGalleryRepository {
             return null
         }
         val groupId = appCtx.getPrefString(
-            if (isNight) PreferKey.coverCollectionNight else PreferKey.coverCollectionDay
+            if (isNight) PreferKey.coverCollectionNight else PreferKey.coverCollectionDay,
         )?.toLongOrNull() ?: return null
         return dao.getGroupWithImagesNow(groupId)
     }
 
-    private fun selectedMode(isNight: Boolean = AppConfig.isNightTheme): String {
-        return appCtx.getPrefString(
-            if (isNight) PreferKey.coverCollectionModeNight else PreferKey.coverCollectionModeDay,
-            MODE_RANDOM
-        ) ?: MODE_RANDOM
-    }
+    private fun selectedMode(isNight: Boolean = AppConfig.isNightTheme): String = appCtx.getPrefString(
+        if (isNight) PreferKey.coverCollectionModeNight else PreferKey.coverCollectionModeDay,
+        MODE_RANDOM,
+    ) ?: MODE_RANDOM
 
     private fun sequentialIndex(groupId: Long, key: String, size: Int): Int {
         if (size <= 1) return 0
@@ -395,17 +389,13 @@ class CoverGalleryRepository {
         return file.absolutePath
     }
 
-    private fun File.isCoverGalleryImageFile(): Boolean {
-        return name.isCoverGalleryImageFileName()
-    }
+    private fun File.isCoverGalleryImageFile(): Boolean = name.isCoverGalleryImageFileName()
 
-    private fun String.isCoverGalleryImageFileName(): Boolean {
-        return substringAfterLast('.', "").lowercase() in imageExtensions
-    }
+    private fun String.isCoverGalleryImageFileName(): Boolean = substringAfterLast('.', "").lowercase() in imageExtensions
 
     private fun uniqueFileName(
         fileName: String,
-        usedNames: MutableSet<String>
+        usedNames: MutableSet<String>,
     ): String {
         val fallbackName = "image.jpg"
         val normalizedName = fileName.ifBlank { fallbackName }.normalizeFileName().ifBlank { fallbackName }
@@ -431,13 +421,13 @@ class CoverGalleryRepository {
 
     data class ZipImportResult(
         val groupName: String,
-        val imageCount: Int
+        val imageCount: Int,
     )
 
     data class BatchAddResult(
         val addedCount: Int,
         val skippedCount: Int,
-        val failedCount: Int
+        val failedCount: Int,
     )
 
     class NoCoverGalleryImageException(message: String) : IllegalArgumentException(message)

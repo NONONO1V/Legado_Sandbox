@@ -66,8 +66,8 @@ class LoginUiV2Test {
         // action 重复（书源按钮无法区分）
         assertNull(
             LoginUiV2.parseRender(
-                """{"rows":[{"name":"a","type":"button","action":"x"},{"name":"b","type":"button","action":"x"}]}"""
-            )
+                """{"rows":[{"name":"a","type":"button","action":"x"},{"name":"b","type":"button","action":"x"}]}""",
+            ),
         )
         // 不是对象
         assertNull(LoginUiV2.parseRender("""[{"name":"a","type":"button","action":"x"}]"""))
@@ -98,7 +98,7 @@ class LoginUiV2Test {
         assertTrue(LoginUiV2.parseActionResult("""not json""").malformed)
 
         val unknown = LoginUiV2.parseActionResult(
-            """{"state":{},"toast":"hi"}"""
+            """{"state":{},"toast":"hi"}""",
         )
         assertEquals(listOf("toast"), unknown.unknownKeys)
         assertFalse(unknown.malformed)

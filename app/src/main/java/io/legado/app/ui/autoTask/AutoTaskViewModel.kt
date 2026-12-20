@@ -43,26 +43,24 @@ class AutoTaskViewModel(application: Application) : BaseViewModel(application) {
         @SerializedName("concurrentRate")
         val concurrentRate: String?,
         @SerializedName("enabledCookieJar")
-        val enabledCookieJar: Boolean
+        val enabledCookieJar: Boolean,
     )
 
-    private fun AutoTaskRule.toExport(): AutoTaskExport {
-        return AutoTaskExport(
-            id = id,
-            name = name,
-            enable = enable,
-            cron = cron,
-            loginUrl = loginUrl,
-            loginUi = loginUi,
-            loginCheckJs = loginCheckJs,
-            comment = comment,
-            script = script,
-            header = header,
-            jsLib = jsLib,
-            concurrentRate = concurrentRate,
-            enabledCookieJar = enabledCookieJar
-        )
-    }
+    private fun AutoTaskRule.toExport(): AutoTaskExport = AutoTaskExport(
+        id = id,
+        name = name,
+        enable = enable,
+        cron = cron,
+        loginUrl = loginUrl,
+        loginUi = loginUi,
+        loginCheckJs = loginCheckJs,
+        comment = comment,
+        script = script,
+        header = header,
+        jsLib = jsLib,
+        concurrentRate = concurrentRate,
+        enabledCookieJar = enabledCookieJar,
+    )
 
     private val _rulesFlow = MutableStateFlow<List<AutoTaskRule>>(emptyList())
     val rulesFlow = _rulesFlow.asStateFlow()

@@ -31,7 +31,7 @@ data class JsExecutionContext(
     val source: SourceContext? = null,
     val variables: Map<String, String> = emptyMap(),
     val nextChapterUrl: String? = null,
-    val fromBookInfo: Boolean = false
+    val fromBookInfo: Boolean = false,
 ) {
     fun toDisplayString(): String {
         val sb = StringBuilder()
@@ -70,7 +70,7 @@ data class BookContext(
     val coverUrl: String? = null,
     val intro: String? = null,
     val tocUrl: String? = null,
-    val variableMap: Map<String, String> = emptyMap()
+    val variableMap: Map<String, String> = emptyMap(),
 ) {
     override fun toString(): String {
         val parts = mutableListOf<String>()
@@ -88,7 +88,7 @@ data class ChapterContext(
     val title: String? = null,
     val url: String? = null,
     val index: Int? = null,
-    val variableMap: Map<String, String> = emptyMap()
+    val variableMap: Map<String, String> = emptyMap(),
 ) {
     override fun toString(): String {
         val parts = mutableListOf<String>()
@@ -105,7 +105,7 @@ data class ChapterContext(
 data class SourceContext(
     val name: String? = null,
     val url: String? = null,
-    val group: String? = null
+    val group: String? = null,
 ) {
     override fun toString(): String {
         val parts = mutableListOf<String>()
@@ -127,11 +127,9 @@ data class JsExecutionRecord(
     val result: String? = null,
     val duration: Long? = null,
     val error: Throwable? = null,
-    val startTime: Long = System.currentTimeMillis()
+    val startTime: Long = System.currentTimeMillis(),
 ) {
-    fun formatTime(): String {
-        return DebugLogUtils.formatShortTime(startTime)
-    }
+    fun formatTime(): String = DebugLogUtils.formatShortTime(startTime)
 
     fun isSuccess(): Boolean = error == null
 

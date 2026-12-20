@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.book.info.edit
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -102,21 +103,21 @@ fun BookInfoEditScreen(
         modifier = modifier,
         topBar = {
             TopAppBar(
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    ),
-                    title = { Text(text = stringResource(R.string.book_info_edit), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                    navigationIcon = {
-                                IconButton(onClick = onBackClick) {
-                                    Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                                }
-                            },
-                    actions = {
-                                IconButton(onClick = onSaveClick) {
-                                    Icon(imageVector = Icons.Outlined.Save, contentDescription = stringResource(R.string.action_save))
-                                }
-                            },
-                )
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                ),
+                title = { Text(text = stringResource(R.string.book_info_edit), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                navigationIcon = {
+                    IconButton(onClick = onBackClick) {
+                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                    }
+                },
+                actions = {
+                    IconButton(onClick = onSaveClick) {
+                        Icon(imageVector = Icons.Outlined.Save, contentDescription = stringResource(R.string.action_save))
+                    }
+                },
+            )
         },
     ) { paddingValues ->
         if (!state.loaded) {

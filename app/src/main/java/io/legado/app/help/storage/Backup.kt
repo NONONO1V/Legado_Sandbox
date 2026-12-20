@@ -356,9 +356,9 @@ object Backup {
             .format(Date(System.currentTimeMillis()))
         val deviceName = AppConfig.webDavDeviceName?.takeIf { it.isNotBlank() }
         return if (deviceName != null) {
-            "backup-${backupTime}-${deviceName}.zip"
+            "backup-$backupTime-$deviceName.zip"
         } else {
-            "backup-${backupTime}.zip"
+            "backup-$backupTime.zip"
         }.normalizeFileName()
     }
 
@@ -368,7 +368,7 @@ object Backup {
     private fun getLatestZipFileName(): String {
         val deviceName = AppConfig.webDavDeviceName?.takeIf { it.isNotBlank() }
         return if (deviceName != null) {
-            "backup-latest-${deviceName}.zip"
+            "backup-latest-$deviceName.zip"
         } else {
             "backup-latest.zip"
         }.normalizeFileName()
@@ -1107,15 +1107,21 @@ object Backup {
                 when {
                     file.isDirectory -> BackupManifest.dirEntry(file.name, file)
                     file.name.endsWith(".xml") -> BackupManifest.fileEntry(
-                        file.name, BackupManifest.KIND_PREFS, file
+                        file.name,
+                        BackupManifest.KIND_PREFS,
+                        file,
                     )
 
                     file.name.endsWith(".json") -> BackupManifest.fileEntry(
-                        file.name, BackupManifest.KIND_DB, file
+                        file.name,
+                        BackupManifest.KIND_DB,
+                        file,
                     )
 
                     else -> BackupManifest.fileEntry(
-                        file.name, BackupManifest.KIND_CONFIG, file
+                        file.name,
+                        BackupManifest.KIND_CONFIG,
+                        file,
                     )
                 }
             }

@@ -16,12 +16,10 @@ data class ToastContext(
     val sourceName: String? = null,
     val sourceType: ToastSourceType? = null,
     val ruleType: ToastRuleType? = null,
-    val ruleLine: Int? = null
+    val ruleLine: Int? = null,
 ) {
-    fun hasSourceContext(): Boolean {
-        return sourceName != null || sourceType != null || ruleType != null
-    }
-    
+    fun hasSourceContext(): Boolean = sourceName != null || sourceType != null || ruleType != null
+
     fun toTagsMap(): Map<String, String> {
         val tags = mutableMapOf<String, String>()
         activityName?.let { tags[KEY_ACTIVITY] = it }
@@ -31,33 +29,31 @@ data class ToastContext(
         ruleLine?.let { tags[KEY_RULE_LINE] = it.toString() }
         return tags
     }
-    
+
     companion object {
         const val KEY_ACTIVITY = "activity"
         const val KEY_SOURCE_NAME = "sourceName"
         const val KEY_SOURCE_TYPE = "sourceType"
         const val KEY_RULE_TYPE = "ruleType"
         const val KEY_RULE_LINE = "ruleLine"
-        
-        fun fromTagsMap(tags: Map<String, String>): ToastContext {
-            return ToastContext(
-                activityName = tags[KEY_ACTIVITY],
-                sourceName = tags[KEY_SOURCE_NAME],
-                sourceType = tags[KEY_SOURCE_TYPE]?.let { 
-                    ToastSourceType.entries.find { type -> type.displayName == it }
-                },
-                ruleType = tags[KEY_RULE_TYPE]?.let {
-                    ToastRuleType.entries.find { type -> type.displayName == it }
-                },
-                ruleLine = tags[KEY_RULE_LINE]?.toIntOrNull()
-            )
-        }
+
+        fun fromTagsMap(tags: Map<String, String>): ToastContext = ToastContext(
+            activityName = tags[KEY_ACTIVITY],
+            sourceName = tags[KEY_SOURCE_NAME],
+            sourceType = tags[KEY_SOURCE_TYPE]?.let {
+                ToastSourceType.entries.find { type -> type.displayName == it }
+            },
+            ruleType = tags[KEY_RULE_TYPE]?.let {
+                ToastRuleType.entries.find { type -> type.displayName == it }
+            },
+            ruleLine = tags[KEY_RULE_LINE]?.toIntOrNull(),
+        )
     }
 }
 
 enum class ToastSourceType(val displayName: String) {
     BOOK("书源"),
-    RSS("订阅源")
+    RSS("订阅源"),
 }
 
 enum class ToastRuleType(val displayName: String) {
@@ -69,5 +65,5 @@ enum class ToastRuleType(val displayName: String) {
     RSS_INFO("订阅源信息规则"),
     RSS_ARTICLE("文章规则"),
     RSS_CONTENT("内容规则"),
-    OTHER("其他规则")
+    OTHER("其他规则"),
 }

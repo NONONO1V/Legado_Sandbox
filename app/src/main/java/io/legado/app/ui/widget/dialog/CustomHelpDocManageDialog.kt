@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.widget.dialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 
@@ -246,7 +247,7 @@ private fun CustomHelpDocManageContent(
         )
     }
 
-        Surface(
+    Surface(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(max = 620.dp)
@@ -256,94 +257,98 @@ private fun CustomHelpDocManageContent(
         border = if (1.dp > 0.dp) BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant) else null,
     ) {
         Column(modifier = Modifier.padding(PaddingValues(0.dp))) {
-
-                    TopAppBar(
-                            title = { Text(text = selectedGroup?.displayName ?: stringResource(R.string.custom_help_groups), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                            navigationIcon = {
-                                    IconButton(onClick = {
-                                            if (selectedGroupPath == null) {
-                                                onDismiss()
-                                            } else {
-                                                selectedGroupPath = null
-                                            }
-                                        }) {
-                                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(
-                                                if (selectedGroupPath == null) R.string.close else R.string.back,
-                                            ))
-                                    }
-                                },
-                            actions = {
-                                    IconButton(onClick = {
-                                            selectedGroup?.let { group ->
-                                                onImportDoc(group)
-                                                showAddDocDialog = true
-                                            } ?: run {
-                                                inputDialog = CustomHelpDocInput(
-                                                    context.getString(R.string.custom_help_add_group),
-                                                ) { name ->
-                                                    CustomHelpDocManager.createGroup(context, name)
-                                                }
-                                            }
-                                        },) {
-                                        Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(
-                                                if (selectedGroup == null) {
-                                                    R.string.custom_help_add_group
-                                                } else {
-                                                    R.string.custom_help_add_doc
-                                                },
-                                            ))
-                                    }
-                                },
-                        )
-                    if (selectedGroup == null) {
-                        GroupList(
-                            groups = groups,
-                            onOpen = { selectedGroupPath = it.folderPath },
-                            onRename = { group ->
-                                inputDialog = CustomHelpDocInput(
-                                    context.getString(R.string.custom_help_rename_group),
-                                    group.displayName,
-                                ) { name ->
-                                    CustomHelpDocManager.renameGroup(group.folderPath, name)
-                                }
-                            },
-                            onDelete = { group ->
-                                deleteDialog = CustomHelpDocDelete(
-                                    title = context.getString(R.string.custom_help_delete_group_title),
-                                    message = context.getString(
-                                        R.string.custom_help_delete_group_message,
-                                        group.displayName,
-                                    ),
-                                ) {
-                                    CustomHelpDocManager.deleteGroup(group.folderPath)
-                                }
-                            },
-                        )
-                    } else {
-                        DocList(
-                            group = selectedGroup,
-                            onRename = { doc ->
-                                inputDialog = CustomHelpDocInput(
-                                    context.getString(R.string.custom_help_rename_doc),
-                                    doc.displayName,
-                                ) { name ->
-                                    CustomHelpDocManager.renameDoc(doc.filePath, name)
-                                }
-                            },
-                            onDelete = { doc ->
-                                deleteDialog = CustomHelpDocDelete(
-                                    title = context.getString(R.string.custom_help_delete_doc_title),
-                                    message = context.getString(
-                                        R.string.custom_help_delete_doc_message,
-                                        doc.getFullFileName(),
-                                    ),
-                                ) {
-                                    CustomHelpDocManager.deleteDoc(doc.filePath)
-                                }
-                            },
+            TopAppBar(
+                title = { Text(text = selectedGroup?.displayName ?: stringResource(R.string.custom_help_groups), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                navigationIcon = {
+                    IconButton(onClick = {
+                        if (selectedGroupPath == null) {
+                            onDismiss()
+                        } else {
+                            selectedGroupPath = null
+                        }
+                    }) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
+                            contentDescription = stringResource(
+                                if (selectedGroupPath == null) R.string.close else R.string.back,
+                            ),
                         )
                     }
-
+                },
+                actions = {
+                    IconButton(onClick = {
+                        selectedGroup?.let { group ->
+                            onImportDoc(group)
+                            showAddDocDialog = true
+                        } ?: run {
+                            inputDialog = CustomHelpDocInput(
+                                context.getString(R.string.custom_help_add_group),
+                            ) { name ->
+                                CustomHelpDocManager.createGroup(context, name)
+                            }
+                        }
+                    }) {
+                        Icon(
+                            imageVector = Icons.Outlined.Add,
+                            contentDescription = stringResource(
+                                if (selectedGroup == null) {
+                                    R.string.custom_help_add_group
+                                } else {
+                                    R.string.custom_help_add_doc
+                                },
+                            ),
+                        )
+                    }
+                },
+            )
+            if (selectedGroup == null) {
+                GroupList(
+                    groups = groups,
+                    onOpen = { selectedGroupPath = it.folderPath },
+                    onRename = { group ->
+                        inputDialog = CustomHelpDocInput(
+                            context.getString(R.string.custom_help_rename_group),
+                            group.displayName,
+                        ) { name ->
+                            CustomHelpDocManager.renameGroup(group.folderPath, name)
+                        }
+                    },
+                    onDelete = { group ->
+                        deleteDialog = CustomHelpDocDelete(
+                            title = context.getString(R.string.custom_help_delete_group_title),
+                            message = context.getString(
+                                R.string.custom_help_delete_group_message,
+                                group.displayName,
+                            ),
+                        ) {
+                            CustomHelpDocManager.deleteGroup(group.folderPath)
+                        }
+                    },
+                )
+            } else {
+                DocList(
+                    group = selectedGroup,
+                    onRename = { doc ->
+                        inputDialog = CustomHelpDocInput(
+                            context.getString(R.string.custom_help_rename_doc),
+                            doc.displayName,
+                        ) { name ->
+                            CustomHelpDocManager.renameDoc(doc.filePath, name)
+                        }
+                    },
+                    onDelete = { doc ->
+                        deleteDialog = CustomHelpDocDelete(
+                            title = context.getString(R.string.custom_help_delete_doc_title),
+                            message = context.getString(
+                                R.string.custom_help_delete_doc_message,
+                                doc.getFullFileName(),
+                            ),
+                        ) {
+                            CustomHelpDocManager.deleteDoc(doc.filePath)
+                        }
+                    },
+                )
+            }
         }
     }
 }
@@ -369,16 +374,18 @@ private fun GroupList(
                         overflow = TextOverflow.Ellipsis,
                     )
                 },
-                supportingContent = (stringResource(R.string.custom_help_doc_count, group.docs.size))?.takeIf { it.isNotBlank() }?.let { sub -> {
-                    Text(
-                        text = sub,
-                        style = MaterialTheme.typography.bodySmall.copy(
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        ),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                } },
+                supportingContent = (stringResource(R.string.custom_help_doc_count, group.docs.size))?.takeIf { it.isNotBlank() }?.let { sub ->
+                    {
+                        Text(
+                            text = sub,
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                },
                 leadingContent = { Icon(imageVector = Icons.Outlined.Folder, contentDescription = null) },
                 trailingContent = {
                     Row {
@@ -424,16 +431,18 @@ private fun DocList(
                         overflow = TextOverflow.Ellipsis,
                     )
                 },
-                supportingContent = (doc.getFullFileName())?.takeIf { it.isNotBlank() }?.let { sub -> {
-                    Text(
-                        text = sub,
-                        style = MaterialTheme.typography.bodySmall.copy(
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        ),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                } },
+                supportingContent = (doc.getFullFileName())?.takeIf { it.isNotBlank() }?.let { sub ->
+                    {
+                        Text(
+                            text = sub,
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                },
                 leadingContent = { Icon(imageVector = Icons.Outlined.Description, contentDescription = null) },
                 trailingContent = {
                     Row {
@@ -458,7 +467,6 @@ private fun DocList(
 
 @Composable
 private fun EmptyHint(text: String) {
-
     Text(
         text = text,
         modifier = Modifier.padding(AppSpacing.lg),
@@ -476,51 +484,25 @@ private fun AddDocDialog(
     onSelectFolder: () -> Unit,
 ) {
     AlertDialog(
-    onDismissRequest = onDismiss,
-    title = {
-        Text(text = stringResource(R.string.custom_help_add_doc), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.select_file),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
-                    supportingContent = (stringResource(R.string.custom_help_pick_files_hint))?.takeIf { it.isNotBlank() }?.let { sub -> {
-                        Text(
-                            text = sub,
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    } },
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clickable(onClick = onSelectFile),
-                )
-                HorizontalDivider()
-                ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.select_folder),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
-                    supportingContent = (stringResource(R.string.custom_help_pick_folder_hint))?.takeIf { it.isNotBlank() }?.let { sub -> {
+        onDismissRequest = onDismiss,
+        title = {
+            Text(text = stringResource(R.string.custom_help_add_doc), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            ListItem(
+                headlineContent = {
+                    Text(
+                        text = stringResource(R.string.select_file),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
+                supportingContent = (stringResource(R.string.custom_help_pick_files_hint))?.takeIf { it.isNotBlank() }?.let { sub ->
+                    {
                         Text(
                             text = sub,
                             style = MaterialTheme.typography.bodySmall.copy(
@@ -529,15 +511,44 @@ private fun AddDocDialog(
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
-                    } },
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clickable(onClick = onSelectFolder),
-                )
-    },
-    confirmButton = {
-        TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.cancel)) }
-    },
-)
+                    }
+                },
+                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                modifier = Modifier.clickable(onClick = onSelectFile),
+            )
+            HorizontalDivider()
+            ListItem(
+                headlineContent = {
+                    Text(
+                        text = stringResource(R.string.select_folder),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
+                supportingContent = (stringResource(R.string.custom_help_pick_folder_hint))?.takeIf { it.isNotBlank() }?.let { sub ->
+                    {
+                        Text(
+                            text = sub,
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                },
+                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                modifier = Modifier.clickable(onClick = onSelectFolder),
+            )
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.cancel)) }
+        },
+    )
 }
 
 @Composable
@@ -549,27 +560,27 @@ private fun NameInputDialog(
 ) {
     var name by remember(initialName) { mutableStateOf(initialName) }
     AlertDialog(
-    onDismissRequest = onDismiss,
-    title = {
-        Text(text = title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-                OutlinedTextField(value = name, onValueChange = { name = it }, modifier = Modifier.fillMaxWidth())
-    },
-    dismissButton = {
-        TextButton(onClick = onDismiss) {
+        onDismissRequest = onDismiss,
+        title = {
+            Text(text = title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            OutlinedTextField(value = name, onValueChange = { name = it }, modifier = Modifier.fillMaxWidth())
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
                 Text(text = stringResource(R.string.cancel))
             }
-    },
-    confirmButton = {
-        Button(
+        },
+        confirmButton = {
+            Button(
                 onClick = { onConfirm(name.trim()) },
                 enabled = name.isNotBlank(),
             ) {
                 Text(text = stringResource(R.string.confirm))
             }
-    },
-)
+        },
+    )
 }
 
 @Composable

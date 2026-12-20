@@ -28,17 +28,15 @@ object TtsScriptEngineClient {
     private val optionsCache = object : LinkedHashMap<String, List<TtsScriptOption>>(
         MAX_OPTIONS_CACHE_SIZE,
         0.75f,
-        true
+        true,
     ) {
         override fun removeEldestEntry(
-            eldest: MutableMap.MutableEntry<String, List<TtsScriptOption>>?
+            eldest: MutableMap.MutableEntry<String, List<TtsScriptOption>>?,
         ): Boolean = size > MAX_OPTIONS_CACHE_SIZE
     }
     private val optionsLoadLocks = ConcurrentHashMap<String, Any>()
 
-    fun sampleText(voice: TtsVoice?): String {
-        return voice?.previewText() ?: DEFAULT_TTS_PREVIEW_TEXT
-    }
+    fun sampleText(voice: TtsVoice?): String = voice?.previewText() ?: DEFAULT_TTS_PREVIEW_TEXT
 
     fun sampleText(engine: TtsEngineSetting, voice: TtsVoice?): String {
         voice?.sampleText?.takeIf { it.isNotBlank() }?.let { return it }
@@ -65,17 +63,11 @@ object TtsScriptEngineClient {
         }
     }
 
-    fun cachedOptions(engine: TtsEngineSetting): List<TtsScriptOption>? {
-        return cachedOptions(optionsCacheKey(engine))
-    }
+    fun cachedOptions(engine: TtsEngineSetting): List<TtsScriptOption>? = cachedOptions(optionsCacheKey(engine))
 
-    private fun cachedOptions(cacheKey: String): List<TtsScriptOption>? {
-        return synchronized(optionsCache) { optionsCache[cacheKey] }
-    }
+    private fun cachedOptions(cacheKey: String): List<TtsScriptOption>? = synchronized(optionsCache) { optionsCache[cacheKey] }
 
-    private fun optionsCacheKey(engine: TtsEngineSetting): String {
-        return "${engine.id}:${MD5Utils.md5Encode(engine.script)}"
-    }
+    private fun optionsCacheKey(engine: TtsEngineSetting): String = "${engine.id}:${MD5Utils.md5Encode(engine.script)}"
 
     internal fun parseOptionsResult(result: String?): List<TtsScriptOption> {
         val options = result?.let {
@@ -125,8 +117,8 @@ object TtsScriptEngineClient {
             functionName = "voices",
             arguments = listOf(
                 GSON.toJson(options),
-                GSON.toJson(extensionContext(engine))
-            )
+                GSON.toJson(extensionContext(engine)),
+            ),
         )
             ?: return emptyList()
         return TtsHttpForwarderClient.parseVoices(result)
@@ -141,21 +133,19 @@ object TtsScriptEngineClient {
         volume: Int = engine.effectiveVolume(),
         pitch: Int = engine.effectivePitch(),
         synthesisContext: TtsSynthesisContext? = null,
-        coroutineContext: CoroutineContext = EmptyCoroutineContext
-    ): Response {
-        return executeSynthesis(
-            engine = engine,
-            text = text,
-            voiceId = voiceId,
-            styleId = styleId,
-            speed = speed,
-            volume = volume,
-            pitch = pitch,
-            synthesisContext = synthesisContext,
-            coroutineContext = coroutineContext,
-            aggregateResponse = true
-        ).response
-    }
+        coroutineContext: CoroutineContext = EmptyCoroutineContext,
+    ): Response = executeSynthesis(
+        engine = engine,
+        text = text,
+        voiceId = voiceId,
+        styleId = styleId,
+        speed = speed,
+        volume = volume,
+        pitch = pitch,
+        synthesisContext = synthesisContext,
+        coroutineContext = coroutineContext,
+        aggregateResponse = true,
+    ).response
 
     private suspend fun executeSynthesis(
         engine: TtsEngineSetting,
@@ -167,7 +157,7 @@ object TtsScriptEngineClient {
         pitch: Int,
         synthesisContext: TtsSynthesisContext?,
         coroutineContext: CoroutineContext,
-        aggregateResponse: Boolean
+        aggregateResponse: Boolean,
     ): SynthesisExecution {
         val prepared = prepareSynthesisRequest(
             engine = engine,
@@ -177,7 +167,7 @@ object TtsScriptEngineClient {
             speed = speed,
             volume = volume,
             pitch = pitch,
-            synthesisContext = synthesisContext
+            synthesisContext = synthesisContext,
         )
         val request = prepared.request
         return SynthesisExecution(
@@ -191,9 +181,9 @@ object TtsScriptEngineClient {
                 voiceId = prepared.voiceId,
                 voiceName = prepared.voiceName,
                 coroutineContext = coroutineContext,
-                aggregateResponse = aggregateResponse
+                aggregateResponse = aggregateResponse,
             ),
-            audioContentType = request.audioContentType ?: engine.contentType
+            audioContentType = request.audioContentType ?: engine.contentType,
         )
     }
 
@@ -205,19 +195,17 @@ object TtsScriptEngineClient {
         speed: Int = engine.effectiveSpeed(),
         volume: Int = engine.effectiveVolume(),
         pitch: Int = engine.effectivePitch(),
-        synthesisContext: TtsSynthesisContext? = null
-    ): TtsScriptRequest {
-        return prepareSynthesisRequest(
-            engine = engine,
-            text = text,
-            voiceId = voiceId,
-            styleId = styleId,
-            speed = speed,
-            volume = volume,
-            pitch = pitch,
-            synthesisContext = synthesisContext
-        ).request
-    }
+        synthesisContext: TtsSynthesisContext? = null,
+    ): TtsScriptRequest = prepareSynthesisRequest(
+        engine = engine,
+        text = text,
+        voiceId = voiceId,
+        styleId = styleId,
+        speed = speed,
+        volume = volume,
+        pitch = pitch,
+        synthesisContext = synthesisContext,
+    ).request
 
     private fun prepareSynthesisRequest(
         engine: TtsEngineSetting,
@@ -227,7 +215,7 @@ object TtsScriptEngineClient {
         speed: Int,
         volume: Int,
         pitch: Int,
-        synthesisContext: TtsSynthesisContext?
+        synthesisContext: TtsSynthesisContext?,
     ): PreparedSynthesisRequest {
         val voice = engine.effectiveVoices().firstOrNull { it.id == voiceId }
         val resolvedVoiceId = voice?.id ?: voiceId
@@ -258,8 +246,8 @@ object TtsScriptEngineClient {
                 GSON.toJson(voice.toScriptVoiceArg(voice?.styleById(styleId))),
                 GSON.toJson(params),
                 GSON.toJson(options),
-                GSON.toJson(extensionContext(engine, synthesisContext))
-            )
+                GSON.toJson(extensionContext(engine, synthesisContext)),
+            ),
         ) ?: throw NoStackTraceException("脚本未实现 synthesize(text, voice, params, options, ctx)")
         val request = parseSynthesisRequest(synthesis, engine)
         return PreparedSynthesisRequest(
@@ -280,7 +268,7 @@ object TtsScriptEngineClient {
         voiceId: String?,
         voiceName: String?,
         coroutineContext: CoroutineContext,
-        aggregateResponse: Boolean
+        aggregateResponse: Boolean,
     ): Response {
         val attempts = request.retry.coerceIn(0, 3) + 1
         var lastError: Throwable? = null
@@ -295,7 +283,7 @@ object TtsScriptEngineClient {
                     pitch = pitch,
                     voiceId = voiceId,
                     voiceName = voiceName,
-                    coroutineContext = coroutineContext
+                    coroutineContext = coroutineContext,
                 )
                 if (!aggregateResponse || (!request.isWebSocket && !request.isSse)) {
                     return response
@@ -324,13 +312,13 @@ object TtsScriptEngineClient {
         pitch: Int,
         voiceId: String?,
         voiceName: String?,
-        coroutineContext: CoroutineContext
+        coroutineContext: CoroutineContext,
     ): Response {
         if (request.isWebSocket) {
             return TtsWebSocketEngineClient.execute(
                 engine = engine,
                 request = request,
-                coroutineContext = coroutineContext
+                coroutineContext = coroutineContext,
             )
         }
         val analyzeUrl = AnalyzeUrl(
@@ -343,7 +331,7 @@ object TtsScriptEngineClient {
             voiceName = voiceName,
             source = engine,
             readTimeout = request.timeoutMillis ?: 300 * 1000L,
-            coroutineContext = coroutineContext
+            coroutineContext = coroutineContext,
         )
         val response = analyzeUrl.getResponseAwait()
         if (request.isSse && response.isSuccessful) {
@@ -359,7 +347,7 @@ object TtsScriptEngineClient {
                 pitch,
                 voiceId,
                 voiceName,
-                coroutineContext
+                coroutineContext,
             )
         } else {
             response
@@ -375,7 +363,7 @@ object TtsScriptEngineClient {
         volume: Int = engine.effectiveVolume(),
         pitch: Int = engine.effectivePitch(),
         synthesisContext: TtsSynthesisContext? = null,
-        coroutineContext: CoroutineContext = EmptyCoroutineContext
+        coroutineContext: CoroutineContext = EmptyCoroutineContext,
     ): InputStream {
         val execution = executeSynthesis(
             engine = engine,
@@ -387,7 +375,7 @@ object TtsScriptEngineClient {
             pitch = pitch,
             synthesisContext = synthesisContext,
             coroutineContext = coroutineContext,
-            aggregateResponse = false
+            aggregateResponse = false,
         )
         return execution.response.requireAudioStream(execution.audioContentType)
     }
@@ -414,7 +402,7 @@ object TtsScriptEngineClient {
         speed: Int = engine.effectiveSpeed(),
         volume: Int = engine.effectiveVolume(),
         pitch: Int = engine.effectivePitch(),
-        synthesisContext: TtsSynthesisContext? = null
+        synthesisContext: TtsSynthesisContext? = null,
     ): String {
         val resolvedParams = engine.effectiveSynthesisParams(
             baseSpeed = speed,
@@ -431,14 +419,14 @@ object TtsScriptEngineClient {
             resolvedParams.volume.toString(),
             resolvedParams.pitch.toString(),
             GSON.toJson(synthesisContext),
-            text
+            text,
         ).joinToString("-|-")
     }
 
     private fun callEngineFunction(
         engine: TtsEngineSetting,
         functionName: String,
-        arguments: List<String> = emptyList()
+        arguments: List<String> = emptyList(),
     ): String? {
         if (engine.script.isBlank()) {
             return null
@@ -465,37 +453,33 @@ object TtsScriptEngineClient {
 
     private fun extensionContext(
         engine: TtsEngineSetting,
-        synthesisContext: TtsSynthesisContext? = null
-    ): Map<String, Any?> {
-        return mapOf(
-            "engine" to mapOf(
-                "id" to engine.id,
-                "name" to engine.name
-            ),
-            "app" to mapOf(
-                "packageName" to appCtx.packageName,
-                "versionName" to BuildConfig.VERSION_NAME
-            ),
-            "synthesis" to synthesisContext
-        )
-    }
+        synthesisContext: TtsSynthesisContext? = null,
+    ): Map<String, Any?> = mapOf(
+        "engine" to mapOf(
+            "id" to engine.id,
+            "name" to engine.name,
+        ),
+        "app" to mapOf(
+            "packageName" to appCtx.packageName,
+            "versionName" to BuildConfig.VERSION_NAME,
+        ),
+        "synthesis" to synthesisContext,
+    )
 
-    private fun TtsVoice?.toScriptVoiceArg(selectedStyle: TtsVoiceStyle?): Map<String, Any?> {
-        return mapOf(
-            "id" to this?.id.orEmpty(),
-            "name" to this?.name.orEmpty(),
-            "language" to this?.language,
-            "gender" to this?.gender,
-            "style" to (selectedStyle?.displayName ?: this?.style),
-            "style_id" to selectedStyle?.id,
-            "style_value" to selectedStyle?.scriptValue,
-            "style_tag" to selectedStyle?.tag,
-            "selected_style" to selectedStyle,
-            "tags" to this?.tags.orEmpty(),
-            "sample_text" to this?.sampleText,
-            "extra" to this?.extra
-        )
-    }
+    private fun TtsVoice?.toScriptVoiceArg(selectedStyle: TtsVoiceStyle?): Map<String, Any?> = mapOf(
+        "id" to this?.id.orEmpty(),
+        "name" to this?.name.orEmpty(),
+        "language" to this?.language,
+        "gender" to this?.gender,
+        "style" to (selectedStyle?.displayName ?: this?.style),
+        "style_id" to selectedStyle?.id,
+        "style_value" to selectedStyle?.scriptValue,
+        "style_tag" to selectedStyle?.tag,
+        "selected_style" to selectedStyle,
+        "tags" to this?.tags.orEmpty(),
+        "sample_text" to this?.sampleText,
+        "extra" to this?.extra,
+    )
 
     internal fun parseSynthesisRequest(result: String, engine: TtsEngineSetting): TtsScriptRequest {
         val trimmed = result.trim()
@@ -556,78 +540,68 @@ object TtsScriptEngineClient {
             sseConfig = obj.get("stream")
                 ?.takeIf { it.isJsonObject }
                 ?.asJsonObject
-                ?.toSseConfig()
+                ?.toSseConfig(),
         )
     }
 
-    private fun JsonObject.stringValue(name: String): String? {
-        return get(name)?.takeIf { it.isJsonPrimitive }?.asString?.takeIf { it.isNotBlank() }
+    private fun JsonObject.stringValue(name: String): String? = get(name)?.takeIf { it.isJsonPrimitive }?.asString?.takeIf { it.isNotBlank() }
+
+    private fun JsonObject.intValue(name: String): Int? = get(name)?.takeIf { it.isJsonPrimitive }?.let {
+        runCatching { it.asInt }.getOrNull()
     }
 
-    private fun JsonObject.intValue(name: String): Int? {
-        return get(name)?.takeIf { it.isJsonPrimitive }?.let {
-            runCatching { it.asInt }.getOrNull()
-        }
+    private fun JsonObject.booleanValue(name: String): Boolean? = get(name)?.takeIf { it.isJsonPrimitive }?.let {
+        runCatching { it.asBoolean }.getOrNull()
     }
 
-    private fun JsonObject.booleanValue(name: String): Boolean? {
-        return get(name)?.takeIf { it.isJsonPrimitive }?.let {
-            runCatching { it.asBoolean }.getOrNull()
-        }
-    }
+    private fun JsonObject.toWebSocketConfig(): TtsWebSocketConfig = TtsWebSocketConfig(
+        openMessages = get("openMessages").toMessageList(),
+        textRules = get("textRules")
+            ?.takeIf { it.isJsonArray }
+            ?.asJsonArray
+            ?.mapNotNull { element ->
+                element.takeIf { it.isJsonObject }?.asJsonObject?.toWebSocketTextRule()
+            }
+            .orEmpty(),
+        binaryAudio = booleanValue("binaryAudio") ?: true,
+        finishOnClose = booleanValue("finishOnClose") ?: false,
+        connectTimeoutSeconds = intValue("connectTimeout") ?: 15,
+        firstAudioTimeoutSeconds = intValue("firstAudioTimeout") ?: 15,
+        idleTimeoutSeconds = intValue("idleTimeout") ?: 15,
+        finishGraceMillis = intValue("finishGrace") ?: 0,
+        maxAudioBytes = intValue("maxAudioBytes")
+            ?: TtsWebSocketConfig.DEFAULT_MAX_AUDIO_BYTES,
+        pcm = get("pcm")
+            ?.takeIf { it.isJsonObject }
+            ?.asJsonObject
+            ?.toPcmConfig(),
+    )
 
-    private fun JsonObject.toWebSocketConfig(): TtsWebSocketConfig {
-        return TtsWebSocketConfig(
-            openMessages = get("openMessages").toMessageList(),
-            textRules = get("textRules")
-                ?.takeIf { it.isJsonArray }
-                ?.asJsonArray
-                ?.mapNotNull { element ->
-                    element.takeIf { it.isJsonObject }?.asJsonObject?.toWebSocketTextRule()
-                }
-                .orEmpty(),
-            binaryAudio = booleanValue("binaryAudio") ?: true,
-            finishOnClose = booleanValue("finishOnClose") ?: false,
-            connectTimeoutSeconds = intValue("connectTimeout") ?: 15,
-            firstAudioTimeoutSeconds = intValue("firstAudioTimeout") ?: 15,
-            idleTimeoutSeconds = intValue("idleTimeout") ?: 15,
-            finishGraceMillis = intValue("finishGrace") ?: 0,
-            maxAudioBytes = intValue("maxAudioBytes")
-                ?: TtsWebSocketConfig.DEFAULT_MAX_AUDIO_BYTES,
-            pcm = get("pcm")
-                ?.takeIf { it.isJsonObject }
-                ?.asJsonObject
-                ?.toPcmConfig()
-        )
-    }
-
-    private fun JsonObject.toSseConfig(): TtsSseConfig {
-        return TtsSseConfig(
-            dataPrefix = stringValue("dataPrefix") ?: "data:",
-            doneData = stringValue("doneData") ?: "[DONE]",
-            finishOnEof = booleanValue("finishOnEof") ?: true,
-            textRules = get("textRules")
-                ?.takeIf { it.isJsonArray }
-                ?.asJsonArray
-                ?.mapNotNull { element ->
-                    element.takeIf { it.isJsonObject }?.asJsonObject?.toWebSocketTextRule()
-                }
-                .orEmpty(),
-            maxAudioBytes = intValue("maxAudioBytes")
-                ?: TtsWebSocketConfig.DEFAULT_MAX_AUDIO_BYTES,
-            pcm = get("pcm")
-                ?.takeIf { it.isJsonObject }
-                ?.asJsonObject
-                ?.toPcmConfig()
-        )
-    }
+    private fun JsonObject.toSseConfig(): TtsSseConfig = TtsSseConfig(
+        dataPrefix = stringValue("dataPrefix") ?: "data:",
+        doneData = stringValue("doneData") ?: "[DONE]",
+        finishOnEof = booleanValue("finishOnEof") ?: true,
+        textRules = get("textRules")
+            ?.takeIf { it.isJsonArray }
+            ?.asJsonArray
+            ?.mapNotNull { element ->
+                element.takeIf { it.isJsonObject }?.asJsonObject?.toWebSocketTextRule()
+            }
+            .orEmpty(),
+        maxAudioBytes = intValue("maxAudioBytes")
+            ?: TtsWebSocketConfig.DEFAULT_MAX_AUDIO_BYTES,
+        pcm = get("pcm")
+            ?.takeIf { it.isJsonObject }
+            ?.asJsonObject
+            ?.toPcmConfig(),
+    )
 
     private fun JsonObject.toPcmConfig(): TtsPcmConfig? {
         val sampleRate = intValue("sampleRate") ?: intValue("sample_rate") ?: return null
         return TtsPcmConfig(
             sampleRate = sampleRate,
             channels = intValue("channels") ?: 1,
-            bitsPerSample = intValue("bitsPerSample") ?: intValue("bits_per_sample") ?: 16
+            bitsPerSample = intValue("bitsPerSample") ?: intValue("bits_per_sample") ?: 16,
         )
     }
 
@@ -641,23 +615,21 @@ object TtsScriptEngineClient {
             audioPath = stringValue("audioPath"),
             audioEncoding = stringValue("audioEncoding"),
             finish = booleanValue("finish") ?: false,
-            errorPath = stringValue("errorPath")
+            errorPath = stringValue("errorPath"),
         )
     }
 
-    private fun JsonElement?.toMessageList(): List<String> {
-        return this
-            ?.takeIf { it.isJsonArray }
-            ?.asJsonArray
-            ?.mapNotNull { element ->
-                when {
-                    element.isJsonPrimitive -> element.asString.takeIf { it.isNotBlank() }
-                    element.isJsonObject || element.isJsonArray -> GSON.toJson(element)
-                    else -> null
-                }
+    private fun JsonElement?.toMessageList(): List<String> = this
+        ?.takeIf { it.isJsonArray }
+        ?.asJsonArray
+        ?.mapNotNull { element ->
+            when {
+                element.isJsonPrimitive -> element.asString.takeIf { it.isNotBlank() }
+                element.isJsonObject || element.isJsonArray -> GSON.toJson(element)
+                else -> null
             }
-            .orEmpty()
-    }
+        }
+        .orEmpty()
 
     private suspend fun Response.toAudioResponse(
         request: TtsScriptRequest,
@@ -668,7 +640,7 @@ object TtsScriptEngineClient {
         pitch: Int,
         voiceId: String?,
         voiceName: String?,
-        coroutineContext: CoroutineContext
+        coroutineContext: CoroutineContext,
     ): Response {
         val bodyText = body.string()
         val audioValue = extractAudioValue(bodyText, request.audioExtract)
@@ -682,7 +654,7 @@ object TtsScriptEngineClient {
                     responseType = "audio",
                     audioExtract = null,
                     audioEncoding = null,
-                    retry = 0
+                    retry = 0,
                 )
                 executeRequest(
                     request = followRequest,
@@ -693,7 +665,7 @@ object TtsScriptEngineClient {
                     pitch = pitch,
                     voiceId = voiceId,
                     voiceName = voiceName,
-                    coroutineContext = coroutineContext
+                    coroutineContext = coroutineContext,
                 )
             }
             "base64", "" -> {
@@ -759,14 +731,12 @@ object TtsScriptEngineClient {
         return current.extractStringValue()
     }
 
-    private fun JsonElement.extractStringValue(): String? {
-        return when {
-            isJsonPrimitive -> asString.takeIf { it.isNotBlank() }
-            isJsonObject -> asJsonObject.get("value")?.extractStringValue()
-                ?: asJsonObject.get("audio")?.extractStringValue()
-                ?: asJsonObject.get("url")?.extractStringValue()
-            else -> null
-        }
+    private fun JsonElement.extractStringValue(): String? = when {
+        isJsonPrimitive -> asString.takeIf { it.isNotBlank() }
+        isJsonObject -> asJsonObject.get("value")?.extractStringValue()
+            ?: asJsonObject.get("audio")?.extractStringValue()
+            ?: asJsonObject.get("url")?.extractStringValue()
+        else -> null
     }
 
     internal data class TtsScriptRequest(
@@ -783,7 +753,7 @@ object TtsScriptEngineClient {
         val retry: Int = 0,
         val transport: String = "http",
         val webSocketConfig: TtsWebSocketConfig? = null,
-        val sseConfig: TtsSseConfig? = null
+        val sseConfig: TtsSseConfig? = null,
     ) {
         val isJsonResponse: Boolean
             get() = responseType.orEmpty().equals("json", ignoreCase = true)
@@ -793,12 +763,12 @@ object TtsScriptEngineClient {
 
         val isWebSocket: Boolean
             get() = transport.equals("websocket", ignoreCase = true) ||
-                    url.startsWith("ws://", ignoreCase = true) ||
-                    url.startsWith("wss://", ignoreCase = true)
+                url.startsWith("ws://", ignoreCase = true) ||
+                url.startsWith("wss://", ignoreCase = true)
 
         val isSse: Boolean
             get() = transport.equals("sse", ignoreCase = true) ||
-                    transport.equals("event-stream", ignoreCase = true)
+                transport.equals("event-stream", ignoreCase = true)
 
         val timeoutMillis: Long?
             get() = timeoutSeconds
@@ -829,7 +799,7 @@ object TtsScriptEngineClient {
 
     private data class SynthesisExecution(
         val response: Response,
-        val audioContentType: String?
+        val audioContentType: String?,
     )
 
     private data class PreparedSynthesisRequest(

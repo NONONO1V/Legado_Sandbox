@@ -16,7 +16,7 @@ import io.legado.app.utils.applyTint
  */
 class ThemeEditText @JvmOverloads constructor(
     context: Context,
-    attrs: AttributeSet? = null
+    attrs: AttributeSet? = null,
 ) : AppCompatEditText(context, attrs) {
 
     init {

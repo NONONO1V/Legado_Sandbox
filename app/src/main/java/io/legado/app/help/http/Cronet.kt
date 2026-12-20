@@ -23,7 +23,5 @@ object Cronet {
         fun install(): Boolean
 
         fun preDownload()
-
     }
-
 }

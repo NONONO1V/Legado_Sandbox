@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.browser
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -76,24 +77,26 @@ fun WebScreen(
             if (state.topBarVisible) {
                 Column {
                     TopAppBar(
-                            colors = TopAppBarDefaults.topAppBarColors(
-                                containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                            ),
-                            title = { Column {
-                                        Text(text = state.title.ifBlank { stringResource(R.string.loading) }, style = MaterialTheme.typography.titleLarge, maxLines = 1)
-                                        Text(text = state.subtitle.orEmpty(), style = MaterialTheme.typography.labelSmall, maxLines = 1)
-                                    } },
-                            navigationIcon = {
-                                                IconButton(onClick = actions.onBack) {
-                                                    Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                                                }
-                                            },
-                            actions = {
-                                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                                    WebTopBarActions(state = state, actions = actions)
-                                                }
-                                            },
-                        )
+                        colors = TopAppBarDefaults.topAppBarColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                        ),
+                        title = {
+                            Column {
+                                Text(text = state.title.ifBlank { stringResource(R.string.loading) }, style = MaterialTheme.typography.titleLarge, maxLines = 1)
+                                Text(text = state.subtitle.orEmpty(), style = MaterialTheme.typography.labelSmall, maxLines = 1)
+                            }
+                        },
+                        navigationIcon = {
+                            IconButton(onClick = actions.onBack) {
+                                Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                            }
+                        },
+                        actions = {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                WebTopBarActions(state = state, actions = actions)
+                            }
+                        },
+                    )
                     if (state.progressVisible) {
                         LinearProgressIndicator(
                             progress = { state.progress / 100f },
@@ -165,120 +168,116 @@ private fun WebDialogs(
             val focusRequester = remember { FocusRequester() }
             LaunchedEffect(Unit) { focusRequester.requestFocus() }
             AlertDialog(
-    onDismissRequest = actions.onDismissDialog,
-    title = {
-        Text(text = stringResource(R.string.query_content), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                        M3Input(
-                            value = query,
-                            onValueChange = { query = it },
-                            placeholder = stringResource(R.string.query_hint),
-                            focusRequester = focusRequester,
-                        )
-    },
-    dismissButton = {
-        TextButton(onClick = actions.onDismissDialog) {
-                Text(text = stringResource(R.string.cancel))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = { actions.onSearchInPage(query.trim()) },
-            ) {
-                Text(text = stringResource(R.string.confirm))
-            }
-    },
-)
+                onDismissRequest = actions.onDismissDialog,
+                title = {
+                    Text(text = stringResource(R.string.query_content), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+                },
+                text = {
+                    M3Input(
+                        value = query,
+                        onValueChange = { query = it },
+                        placeholder = stringResource(R.string.query_hint),
+                        focusRequester = focusRequester,
+                    )
+                },
+                dismissButton = {
+                    TextButton(onClick = actions.onDismissDialog) {
+                        Text(text = stringResource(R.string.cancel))
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = { actions.onSearchInPage(query.trim()) },
+                    ) {
+                        Text(text = stringResource(R.string.confirm))
+                    }
+                },
+            )
         }
 
         is WebDialog.DeleteSource -> {
             AlertDialog(
-    onDismissRequest = actions.onDismissDialog,
-    title = {
-        Text(text = stringResource(R.string.draw), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                        Text(
-                            text = stringResource(R.string.sure_del) + "\n" + state.sourceName,
-                            style = bodyStyle,
-                        )
-    },
-    dismissButton = {
-        TextButton(onClick = actions.onDismissDialog) {
-                Text(text = stringResource(R.string.cancel))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = actions.onDeleteSourceConfirm,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.error,
-                    contentColor = MaterialTheme.colorScheme.onError,
-                ),
-            ) {
-                Text(text = stringResource(R.string.delete))
-            }
-    },
-)
+                onDismissRequest = actions.onDismissDialog,
+                title = {
+                    Text(text = stringResource(R.string.draw), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+                },
+                text = {
+                    Text(
+                        text = stringResource(R.string.sure_del) + "\n" + state.sourceName,
+                        style = bodyStyle,
+                    )
+                },
+                dismissButton = {
+                    TextButton(onClick = actions.onDismissDialog) {
+                        Text(text = stringResource(R.string.cancel))
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = actions.onDeleteSourceConfirm,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.error,
+                            contentColor = MaterialTheme.colorScheme.onError,
+                        ),
+                    ) {
+                        Text(text = stringResource(R.string.delete))
+                    }
+                },
+            )
         }
 
         is WebDialog.OpenExternal -> {
             AlertDialog(
-    onDismissRequest = actions.onDismissDialog,
-    title = {
-        Text(text = stringResource(R.string.jump_to_another_app), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                        Text(text = dialog.url.toString(), style = bodyStyle)
-    },
-    dismissButton = {
-        TextButton(onClick = actions.onDismissDialog) {
-                Text(text = stringResource(R.string.cancel))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = { actions.onOpenExternal(dialog.url) },
-            ) {
-                Text(text = stringResource(R.string.confirm))
-            }
-    },
-)
+                onDismissRequest = actions.onDismissDialog,
+                title = {
+                    Text(text = stringResource(R.string.jump_to_another_app), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+                },
+                text = {
+                    Text(text = dialog.url.toString(), style = bodyStyle)
+                },
+                dismissButton = {
+                    TextButton(onClick = actions.onDismissDialog) {
+                        Text(text = stringResource(R.string.cancel))
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = { actions.onOpenExternal(dialog.url) },
+                    ) {
+                        Text(text = stringResource(R.string.confirm))
+                    }
+                },
+            )
         }
 
         is WebDialog.DownloadFile -> {
             AlertDialog(
-    onDismissRequest = actions.onDismissDialog,
-    title = {
-        Column {
-            Text(text = dialog.fileName, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-            Spacer(Modifier.height(AppSpacing.xxs))
-            Text(text = stringResource(R.string.action_download), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
-        }
-    },
-    text = {
-
-                        Text(text = dialog.url, style = bodyStyle)
-    },
-    dismissButton = {
-        TextButton(onClick = actions.onDismissDialog) {
-                Text(text = stringResource(R.string.cancel))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = {
-                                    actions.onDownloadFile(dialog.url, dialog.fileName)
-                                },
-            ) {
-                Text(text = stringResource(R.string.action_download))
-            }
-    },
-)
+                onDismissRequest = actions.onDismissDialog,
+                title = {
+                    Column {
+                        Text(text = dialog.fileName, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+                        Spacer(Modifier.height(AppSpacing.xxs))
+                        Text(text = stringResource(R.string.action_download), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
+                    }
+                },
+                text = {
+                    Text(text = dialog.url, style = bodyStyle)
+                },
+                dismissButton = {
+                    TextButton(onClick = actions.onDismissDialog) {
+                        Text(text = stringResource(R.string.cancel))
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            actions.onDownloadFile(dialog.url, dialog.fileName)
+                        },
+                    ) {
+                        Text(text = stringResource(R.string.action_download))
+                    }
+                },
+            )
         }
 
         is WebDialog.SaveImage -> {

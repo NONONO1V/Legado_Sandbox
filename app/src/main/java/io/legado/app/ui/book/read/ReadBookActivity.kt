@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.PopupMenu
 import androidx.core.view.get
 import androidx.lifecycle.lifecycleScope
@@ -939,8 +938,7 @@ class ReadBookActivity :
     }
 
     /** 其它 PopupMenu 仍会走 `onOptionsItemSelected`，转成 id 复用同一套动作 */
-    override fun onOptionsItemSelected(item: MenuItem): Boolean =
-        handleReadMenuAction(item.itemId) || super.onOptionsItemSelected(item)
+    override fun onOptionsItemSelected(item: MenuItem): Boolean = handleReadMenuAction(item.itemId) || super.onOptionsItemSelected(item)
 
     private fun refreshContentAll(book: Book) {
         ReadBook.clearTextChapter()

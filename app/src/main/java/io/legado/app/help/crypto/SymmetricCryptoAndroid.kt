@@ -15,25 +15,15 @@ class SymmetricCryptoAndroid(
     key: ByteArray?,
 ) : SymmetricCrypto(algorithm, key) {
 
-    override fun encryptBase64(data: ByteArray): String {
-        return EncoderUtils.base64Encode(encrypt(data))
-    }
+    override fun encryptBase64(data: ByteArray): String = EncoderUtils.base64Encode(encrypt(data))
 
-    override fun encryptBase64(data: String, charset: String?): String {
-        return EncoderUtils.base64Encode(encrypt(data, charset))
-    }
+    override fun encryptBase64(data: String, charset: String?): String = EncoderUtils.base64Encode(encrypt(data, charset))
 
-    override fun encryptBase64(data: String, charset: Charset?): String {
-        return EncoderUtils.base64Encode(encrypt(data, charset))
-    }
+    override fun encryptBase64(data: String, charset: Charset?): String = EncoderUtils.base64Encode(encrypt(data, charset))
 
-    override fun encryptBase64(data: String): String {
-        return EncoderUtils.base64Encode(encrypt(data))
-    }
+    override fun encryptBase64(data: String): String = EncoderUtils.base64Encode(encrypt(data))
 
-    override fun encryptBase64(data: InputStream): String {
-        return EncoderUtils.base64Encode(encrypt(data))
-    }
+    override fun encryptBase64(data: InputStream): String = EncoderUtils.base64Encode(encrypt(data))
 
     override fun decrypt(data: String): ByteArray {
         val bytes = if (data.isHex()) {
@@ -43,5 +33,4 @@ class SymmetricCryptoAndroid(
         }
         return decrypt(bytes)
     }
-
 }

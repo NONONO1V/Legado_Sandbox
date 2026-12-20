@@ -7,17 +7,14 @@ import android.os.Looper
 import androidx.annotation.OptIn
 import androidx.core.net.toUri
 import androidx.media3.common.C
-import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.common.Timeline
 import androidx.media3.common.util.UnstableApi
-import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.datasource.ResolvingDataSource
 import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.DefaultRenderersFactory.ExtensionRendererMode
 import androidx.media3.exoplayer.ExoPlayer
-import androidx.media3.exoplayer.dash.DashMediaSource
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import io.legado.app.help.exoplayer.ExoPlayerHelper
@@ -51,8 +48,8 @@ class Exo2MediaPlayer(context: Context) : IjkExo2MediaPlayer(context) {
             mHeaders ?: emptyMap(),
             mCacheDir,
             ExoPlayerHelper.mimeTypeOfExtension(overrideExtension),
-            //关闭边播放边缓存时只读缓存：已离线缓存的章节照常本地播，播放过程不再写新数据
-            writable = VideoPlay.playCacheEnabled
+            // 关闭边播放边缓存时只读缓存：已离线缓存的章节照常本地播，播放过程不再写新数据
+            writable = VideoPlay.playCacheEnabled,
         )
     }
 
@@ -96,9 +93,11 @@ class Exo2MediaPlayer(context: Context) : IjkExo2MediaPlayer(context) {
         val windowIndex: Int = mInternalPlayer.currentMediaItemIndex
         timeline.getWindow(windowIndex, window)
         val previousWindowIndex: Int = mInternalPlayer.previousMediaItemIndex
-        if (previousWindowIndex != C.INDEX_UNSET
-            && (mInternalPlayer.currentPosition <= MAX_POSITION_FOR_SEEK_TO_PREVIOUS
-                    || (window.isDynamic && !window.isSeekable))
+        if (previousWindowIndex != C.INDEX_UNSET &&
+            (
+                mInternalPlayer.currentPosition <= MAX_POSITION_FOR_SEEK_TO_PREVIOUS ||
+                    (window.isDynamic && !window.isSeekable)
+                )
         ) {
             mInternalPlayer.seekTo(previousWindowIndex, C.TIME_UNSET)
         } else {
@@ -114,7 +113,7 @@ class Exo2MediaPlayer(context: Context) : IjkExo2MediaPlayer(context) {
             }
             mEventLogger = EventLogger(mTrackSelector)
             val preferExtensionDecoders = true
-            val useExtensionRenderers = true //是否开启扩展
+            val useExtensionRenderers = true // 是否开启扩展
             val extensionRendererMode: @ExtensionRendererMode Int =
                 if (useExtensionRenderers) (if (preferExtensionDecoders) DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER else DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON) else DefaultRenderersFactory.EXTENSION_RENDERER_MODE_OFF
             if (mRendererFactory == null) {
@@ -129,9 +128,9 @@ class Exo2MediaPlayer(context: Context) : IjkExo2MediaPlayer(context) {
                     .setTrackSelector(mTrackSelector).setLoadControl(mLoadControl)
                     .setMediaSourceFactory(
                         DefaultMediaSourceFactory(
-                            ResolvingDataSource.Factory(ExoPlayerHelper.cacheDataSourceFactory){ it }
+                            ResolvingDataSource.Factory(ExoPlayerHelper.cacheDataSourceFactory) { it },
                         )
-                            .setLiveTargetOffsetMs(5000) //直播时延5秒
+                            .setLiveTargetOffsetMs(5000), // 直播时延5秒
                     )
                     .build()
             mInternalPlayer.addListener(this@Exo2MediaPlayer)
@@ -178,6 +177,4 @@ class Exo2MediaPlayer(context: Context) : IjkExo2MediaPlayer(context) {
             }
             return mInternalPlayer.currentMediaItemIndex
         }
-
-
 }

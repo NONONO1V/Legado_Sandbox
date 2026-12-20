@@ -24,7 +24,7 @@ object ReadTipConfig {
 
     val tipValues = arrayOf(
         none, bookName, chapterTitle, time, battery, batteryInside, batteryPercentage, page,
-        totalProgress, totalProgress1, pageAndTotal, timeBattery, timeBatteryIconOnly, timeBatteryPercentage
+        totalProgress, totalProgress1, pageAndTotal, timeBattery, timeBatteryIconOnly, timeBatteryPercentage,
     )
     val tipNames get() = appCtx.resources.getStringArray(R.array.read_tip).toList()
 
@@ -110,8 +110,7 @@ object ReadTipConfig {
     /**
      * 取实际生效的模板：自定义过就用模板，否则把旧枚举规则转成等价模板。
      */
-    fun effectiveTemplate(template: String?, legacyTip: Int): String =
-        template ?: ReaderInfoTemplate.fromLegacy(legacyTip)
+    fun effectiveTemplate(template: String?, legacyTip: Int): String = template ?: ReaderInfoTemplate.fromLegacy(legacyTip)
 
     var headerMode: Int
         get() = ReadBookConfig.config.headerMode
@@ -151,18 +150,14 @@ object ReadTipConfig {
             ReadBookConfig.config.footerFontSize = value
         }
 
-    fun getHeaderModes(context: Context): LinkedHashMap<Int, String> {
-        return linkedMapOf(
-            Pair(0, context.getString(R.string.hide_when_status_bar_show)),
-            Pair(1, context.getString(R.string.show)),
-            Pair(2, context.getString(R.string.hide))
-        )
-    }
+    fun getHeaderModes(context: Context): LinkedHashMap<Int, String> = linkedMapOf(
+        Pair(0, context.getString(R.string.hide_when_status_bar_show)),
+        Pair(1, context.getString(R.string.show)),
+        Pair(2, context.getString(R.string.hide)),
+    )
 
-    fun getFooterModes(context: Context): LinkedHashMap<Int, String> {
-        return linkedMapOf(
-            Pair(0, context.getString(R.string.show)),
-            Pair(1, context.getString(R.string.hide))
-        )
-    }
+    fun getFooterModes(context: Context): LinkedHashMap<Int, String> = linkedMapOf(
+        Pair(0, context.getString(R.string.show)),
+        Pair(1, context.getString(R.string.hide)),
+    )
 }

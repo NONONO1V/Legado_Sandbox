@@ -13,17 +13,11 @@ import kotlin.math.sqrt
 @Suppress("unused", "MemberVisibilityCanBePrivate")
 object ColorUtils {
 
-    fun isColorLight(@ColorInt color: Int): Boolean {
-        return ColorUtils.calculateLuminance(color) >= 0.5
-    }
+    fun isColorLight(@ColorInt color: Int): Boolean = ColorUtils.calculateLuminance(color) >= 0.5
 
-    fun intToString(intColor: Int): String {
-        return String.format("#%06X", 0xFFFFFF and intColor)
-    }
+    fun intToString(intColor: Int): String = String.format("#%06X", 0xFFFFFF and intColor)
 
-    fun stripAlpha(@ColorInt color: Int): Int {
-        return -0x1000000 or color
-    }
+    fun stripAlpha(@ColorInt color: Int): Int = -0x1000000 or color
 
     @ColorInt
     fun shiftColor(@ColorInt color: Int, @FloatRange(from = 0.0, to = 2.0) by: Float): Int {
@@ -36,14 +30,10 @@ object ColorUtils {
     }
 
     @ColorInt
-    fun darkenColor(@ColorInt color: Int): Int {
-        return shiftColor(color, 0.9f)
-    }
+    fun darkenColor(@ColorInt color: Int): Int = shiftColor(color, 0.9f)
 
     @ColorInt
-    fun lightenColor(@ColorInt color: Int): Int {
-        return shiftColor(color, 1.1f)
-    }
+    fun lightenColor(@ColorInt color: Int): Int = shiftColor(color, 1.1f)
 
     @ColorInt
     fun invertColor(@ColorInt color: Int): Int {
@@ -81,9 +71,7 @@ object ColorUtils {
         return Color.argb(a.toInt(), r.toInt(), g.toInt(), b.toInt())
     }
 
-    fun argb(r: Int, g: Int, b: Int): Int {
-        return argb(Byte.MAX_VALUE.toInt(), r, g, b)
-    }
+    fun argb(r: Int, g: Int, b: Int): Int = argb(Byte.MAX_VALUE.toInt(), r, g, b)
 
     fun argb(alpha: Int, r: Int, g: Int, b: Int): Int {
         val colorByteArr =
@@ -91,14 +79,12 @@ object ColorUtils {
         return byteArrToInt(colorByteArr)
     }
 
-    fun rgb(argb: Int): IntArray {
-        return intArrayOf(argb shr 16 and 0xFF, argb shr 8 and 0xFF, argb and 0xFF)
-    }
+    fun rgb(argb: Int): IntArray = intArrayOf(argb shr 16 and 0xFF, argb shr 8 and 0xFF, argb and 0xFF)
 
-    fun byteArrToInt(colorByteArr: ByteArray): Int {
-        return ((colorByteArr[0].toInt() shl 24) + (colorByteArr[1].toInt() and 0xFF shl 16)
-                + (colorByteArr[2].toInt() and 0xFF shl 8) + (colorByteArr[3].toInt() and 0xFF))
-    }
+    fun byteArrToInt(colorByteArr: ByteArray): Int = (
+        (colorByteArr[0].toInt() shl 24) + (colorByteArr[1].toInt() and 0xFF shl 16) +
+            (colorByteArr[2].toInt() and 0xFF shl 8) + (colorByteArr[3].toInt() and 0xFF)
+        )
 
     /**
      * Computes the difference between two RGB colors by converting them to the L*a*b scale and
@@ -113,7 +99,7 @@ object ColorUtils {
             (lab2[0] - lab1[0])
                 .pow(2.0) + (lab2[1] - lab1[1])
                 .pow(2.0) + (lab2[2] - lab1[2])
-                .pow(2.0)
+                .pow(2.0),
         )
     }
 }

@@ -26,7 +26,8 @@ import java.io.File
  * `RemoteBookAdapter`、`activity_import_book.xml`、`menu/book_remote.xml` 与
  * `permissionDenialLiveData` 一并退场。
  */
-class RemoteBookActivity : BaseImportBookActivity<RemoteBookViewModel>(),
+class RemoteBookActivity :
+    BaseImportBookActivity<RemoteBookViewModel>(),
     ServersDialog.Callback {
 
     override val viewModel by viewModels<RemoteBookViewModel>()

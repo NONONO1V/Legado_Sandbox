@@ -1,6 +1,5 @@
 package io.legado.app.api.controller
 
-
 import android.text.TextUtils
 import io.legado.app.api.ReturnData
 import io.legado.app.data.appDb
@@ -18,7 +17,9 @@ object RssSourceController {
             val returnData = ReturnData()
             return if (source.isEmpty()) {
                 returnData.setErrorMsg("源列表为空")
-            } else returnData.setData(source)
+            } else {
+                returnData.setData(source)
+            }
         }
 
     fun saveSource(postData: String?): ReturnData {
@@ -72,6 +73,6 @@ object RssSourceController {
         }.onSuccess {
             SourceHelp.deleteRssSources(it)
         }
-        return ReturnData().setData("已执行"/*okSources*/)
+        return ReturnData().setData("已执行")
     }
 }

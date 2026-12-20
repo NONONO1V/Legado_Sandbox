@@ -45,9 +45,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import io.legado.app.ui.theme.AppIcons
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.ui.Alignment
 
 /**
@@ -123,16 +121,18 @@ class MangaQuickSettingDialog : BaseComposeDialogFragment() {
                             overflow = TextOverflow.Ellipsis,
                         )
                     },
-                    supportingContent = (modeTitles.getOrNull(currentModeIndex) ?: readMode)?.takeIf { it.isNotBlank() }?.let { sub -> {
-                        Text(
-                            text = sub,
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            ),
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    } },
+                    supportingContent = (modeTitles.getOrNull(currentModeIndex) ?: readMode)?.takeIf { it.isNotBlank() }?.let { sub ->
+                        {
+                            Text(
+                                text = sub,
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                ),
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    },
                     trailingContent = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
@@ -161,16 +161,18 @@ class MangaQuickSettingDialog : BaseComposeDialogFragment() {
                             overflow = TextOverflow.Ellipsis,
                         )
                     },
-                    supportingContent = (stringResource(R.string.pre_download_m, preDownloadNum))?.takeIf { it.isNotBlank() }?.let { sub -> {
-                        Text(
-                            text = sub,
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            ),
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    } },
+                    supportingContent = (stringResource(R.string.pre_download_m, preDownloadNum))?.takeIf { it.isNotBlank() }?.let { sub ->
+                        {
+                            Text(
+                                text = sub,
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                ),
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    },
                     trailingContent = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
@@ -273,9 +275,8 @@ class MangaQuickSettingDialog : BaseComposeDialogFragment() {
             }
     }
 
-    private fun footerConfig(): MangaFooterConfig =
-        GSON.fromJsonObject<MangaFooterConfig>(AppConfig.mangaFooterConfig).getOrNull()
-            ?: MangaFooterConfig()
+    private fun footerConfig(): MangaFooterConfig = GSON.fromJsonObject<MangaFooterConfig>(AppConfig.mangaFooterConfig).getOrNull()
+        ?: MangaFooterConfig()
 
     @Composable
     private fun SwitchRow(title: String, checked: Boolean, onChange: (Boolean) -> Unit) {

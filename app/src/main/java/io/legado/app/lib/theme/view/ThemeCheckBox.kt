@@ -39,5 +39,4 @@ class ThemeCheckBox(context: Context, attrs: AttributeSet) : AppCompatCheckBox(c
             }
         }
     }
-
 }

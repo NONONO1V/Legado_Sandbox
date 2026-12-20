@@ -1,10 +1,10 @@
 @file:OptIn(ExperimentalFoundationApi::class)
+
 package io.legado.app.ui.book.read.config.highlight
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -25,7 +25,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import androidx.fragment.app.viewModels
 import io.legado.app.R
 import io.legado.app.base.BaseComposeDialogFragment
@@ -77,7 +76,7 @@ import androidx.compose.material3.CardDefaults
  * 按项目统一口径从 parentFragment 链 / Activity 解析，重建安全（宿主
  * `HighlightRuleConfigDialog` 用 `childFragmentManager` 启动本弹窗）。
  */
-class HighlightRuleGroupManageDialog() : BaseComposeDialogFragment() {
+class HighlightRuleGroupManageDialog : BaseComposeDialogFragment() {
 
     interface Callback {
         fun onGroupChanged(oldGroup: String?, newGroup: String?)
@@ -146,33 +145,32 @@ class HighlightRuleGroupManageDialog() : BaseComposeDialogFragment() {
         ) {
             Card(
                 modifier = Modifier.fillMaxWidth()
-        .clickable(onClick = {
-                    host.callback?.onSelectGroup(null)
-                    dismiss()
-                }),
+                    .clickable(onClick = {
+                        host.callback?.onSelectGroup(null)
+                        dismiss()
+                    }),
                 // Sheet 背景是 surfaceContainerLow，卡片提高一档到 surfaceContainer 才能拉开层级
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
             ) {
                 Column(modifier = Modifier.padding(AppSpacing.lg)) {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Text(
-                                            text = stringResource(R.string.highlight_rule_group_view_all),
-                                            style = MaterialTheme.typography.bodyMedium.copy(
-                                                color = MaterialTheme.colorScheme.onSurface,
-                                                fontFamily = LocalAppFonts.current.body,
-                                                fontWeight = FontWeight.Medium,
-                                            ),
-                                            modifier = Modifier.weight(1f),
-                                        )
-                                        Text(
-                                            text = stringResource(R.string.highlight_rule_count, totalRules),
-                                            style = MaterialTheme.typography.bodySmall.copy(
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                fontFamily = LocalAppFonts.current.body,
-                                            ),
-                                        )
-                                    }
-
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            text = stringResource(R.string.highlight_rule_group_view_all),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontFamily = LocalAppFonts.current.body,
+                                fontWeight = FontWeight.Medium,
+                            ),
+                            modifier = Modifier.weight(1f),
+                        )
+                        Text(
+                            text = stringResource(R.string.highlight_rule_count, totalRules),
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                fontFamily = LocalAppFonts.current.body,
+                            ),
+                        )
+                    }
                 }
             }
             Spacer(modifier = Modifier.height(AppSpacing.sm))
@@ -255,7 +253,7 @@ class HighlightRuleGroupManageDialog() : BaseComposeDialogFragment() {
                         R.string.highlight_rule_group_add
                     } else {
                         R.string.highlight_rule_group_rename
-                    }
+                    },
                 ),
                 initialValue = source.orEmpty(),
                 placeholder = stringResource(R.string.highlight_rule_group_name_hint),
@@ -326,62 +324,60 @@ private fun GroupRow(
     onMenuExport: () -> Unit,
     onMenuDelete: () -> Unit,
 ) {
-
     val fonts = LocalAppFonts.current
     val isDefault = group == HighlightRuleGroupStore.DEFAULT_GROUP
     Card(
         modifier = Modifier.fillMaxWidth()
-        .combinedClickable(
-            enabled = true,
-            onClick = { (onClick)?.invoke() },
-            onLongClick = onLongClick,
-        ),
+            .combinedClickable(
+                enabled = true,
+                onClick = { (onClick)?.invoke() },
+                onLongClick = onLongClick,
+            ),
         // Sheet 背景是 surfaceContainerLow，卡片提高一档到 surfaceContainer 才能拉开层级
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = group,
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontFamily = fonts.body,
-                                    fontWeight = FontWeight.Medium,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            Text(
-                                text = stringResource(R.string.highlight_rule_count, count),
-                                style = MaterialTheme.typography.bodySmall.copy(
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    fontFamily = fonts.body,
-                                ),
-                            )
-                        }
-                        IconButton(onClick = onRename) {
-                            Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.edit))
-                        }
-                        Box {
-                            IconButton(onClick = onMore) {
-                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
-                            }
-                            if (menuExpanded) {
-                                DropdownMenu(expanded = true, onDismissRequest = onMenuDismiss) {
-                                    DropdownMenuItem(onClick = onMenuRename, text = { Text(text = stringResource(R.string.edit)) })
-                                    DropdownMenuItem(onClick = onMenuExport, text = { Text(text = stringResource(R.string.export)) })
-                                    if (!isDefault) {
-                                        DropdownMenuItem(text = { Text(stringResource(R.string.delete)) }, onClick = onMenuDelete, colors = MenuDefaults.itemColors(textColor = MaterialTheme.colorScheme.error, leadingIconColor = MaterialTheme.colorScheme.error, trailingIconColor = MaterialTheme.colorScheme.error))
-                                    }
-                                }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = group,
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontFamily = fonts.body,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        text = stringResource(R.string.highlight_rule_count, count),
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontFamily = fonts.body,
+                        ),
+                    )
+                }
+                IconButton(onClick = onRename) {
+                    Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.edit))
+                }
+                Box {
+                    IconButton(onClick = onMore) {
+                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                    }
+                    if (menuExpanded) {
+                        DropdownMenu(expanded = true, onDismissRequest = onMenuDismiss) {
+                            DropdownMenuItem(onClick = onMenuRename, text = { Text(text = stringResource(R.string.edit)) })
+                            DropdownMenuItem(onClick = onMenuExport, text = { Text(text = stringResource(R.string.export)) })
+                            if (!isDefault) {
+                                DropdownMenuItem(text = { Text(stringResource(R.string.delete)) }, onClick = onMenuDelete, colors = MenuDefaults.itemColors(textColor = MaterialTheme.colorScheme.error, leadingIconColor = MaterialTheme.colorScheme.error, trailingIconColor = MaterialTheme.colorScheme.error))
                             }
                         }
                     }
-
+                }
+            }
         }
     }
 }

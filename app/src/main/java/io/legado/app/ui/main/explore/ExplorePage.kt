@@ -526,7 +526,7 @@ fun ExplorePage(
     }
     // 求值失败的单按钮提示（旧版是宿主弹出的 TextDialog("ERROR", …)）
     state.errorMessage?.let { message ->
-                AlertDialog(
+        AlertDialog(
             onDismissRequest = { state.errorMessage = null },
             title = { Text(text = stringResource(R.string.error)) },
             text = { Text(text = message) },

@@ -59,13 +59,11 @@ import io.noties.markwon.Markwon
 import io.legado.app.help.InnerBrowserUrlSpan
 import io.noties.markwon.image.AsyncDrawableSpan
 
-private tailrec fun getCompatActivity(context: Context?): AppCompatActivity? {
-    return when (context) {
-        is AppCompatActivity -> context
-        is androidx.appcompat.view.ContextThemeWrapper -> getCompatActivity(context.baseContext)
-        is android.view.ContextThemeWrapper -> getCompatActivity(context.baseContext)
-        else -> null
-    }
+private tailrec fun getCompatActivity(context: Context?): AppCompatActivity? = when (context) {
+    is AppCompatActivity -> context
+    is androidx.appcompat.view.ContextThemeWrapper -> getCompatActivity(context.baseContext)
+    is android.view.ContextThemeWrapper -> getCompatActivity(context.baseContext)
+    else -> null
 }
 
 val View.activity: AppCompatActivity?
@@ -88,14 +86,14 @@ fun View.disableAutoFill() = run {
 
 fun View.applyTint(
     @ColorInt color: Int,
-    isDark: Boolean = AppConfig.isNightTheme
+    isDark: Boolean = AppConfig.isNightTheme,
 ) {
     TintHelper.setTintAuto(this, color, false, isDark)
 }
 
 fun View.applyBackgroundTint(
     @ColorInt color: Int,
-    isDark: Boolean = AppConfig.isNightTheme
+    isDark: Boolean = AppConfig.isNightTheme,
 ) {
     if (background == null) {
         setBackgroundColor(color)
@@ -165,26 +163,24 @@ fun View.visible(visible: Boolean) {
     }
 }
 
-fun View.screenshot(bitmap: Bitmap? = null, canvas: Canvas? = null): Bitmap? {
-    return if (width > 0 && height > 0) {
-        val screenshot = if (bitmap != null && bitmap.width == width && bitmap.height == height) {
-            bitmap.eraseColor(Color.TRANSPARENT)
-            bitmap
-        } else {
-            bitmap?.recycle()
-            createBitmap(width, height)
-        }
-        val c = canvas ?: Canvas()
-        c.setBitmap(screenshot)
-        c.withTranslation(-scrollX.toFloat(), -scrollY.toFloat()) {
-            this@screenshot.draw(this)
-        }
-        c.setBitmap(null)
-        screenshot.prepareToDraw()
-        screenshot
+fun View.screenshot(bitmap: Bitmap? = null, canvas: Canvas? = null): Bitmap? = if (width > 0 && height > 0) {
+    val screenshot = if (bitmap != null && bitmap.width == width && bitmap.height == height) {
+        bitmap.eraseColor(Color.TRANSPARENT)
+        bitmap
     } else {
-        null
+        bitmap?.recycle()
+        createBitmap(width, height)
     }
+    val c = canvas ?: Canvas()
+    c.setBitmap(screenshot)
+    c.withTranslation(-scrollX.toFloat(), -scrollY.toFloat()) {
+        this@screenshot.draw(this)
+    }
+    c.setBitmap(null)
+    screenshot.prepareToDraw()
+    screenshot
+} else {
+    null
 }
 
 fun View.screenshot(picture: Picture) {
@@ -259,19 +255,19 @@ fun TextView.setHtml(html: String, imageGetter: GlideImageGetter? = null, textVi
                     click = it["click"]
                 }
             }
-            clickSpans.add(Triple((start to end),source, click))
+            clickSpans.add(Triple((start to end), source, click))
         }
     }
     text = spanned
     if (clickSpans.isNotEmpty()) {
         movementMethod = object : android.text.method.LinkMovementMethod() {
             private var lastClickTime = 0L
-            private var longClickRunnable: Runnable?= null
+            private var longClickRunnable: Runnable? = null
             private var isLongClick = false
             override fun onTouchEvent(
                 widget: TextView,
                 buffer: android.text.Spannable,
-                event: MotionEvent
+                event: MotionEvent,
             ): Boolean {
                 var x = event.x.toInt()
                 var y = event.y.toInt()
@@ -288,7 +284,7 @@ fun TextView.setHtml(html: String, imageGetter: GlideImageGetter? = null, textVi
                         break
                     }
                 }
-                when(event.action) {
+                when (event.action) {
                     MotionEvent.ACTION_DOWN -> {
                         cancelLongClick()
                         if (durSource != null) {
@@ -336,7 +332,6 @@ fun TextView.setHtml(html: String, imageGetter: GlideImageGetter? = null, textVi
                 }
                 isLongClick = false
             }
-
         }
     }
 }
@@ -374,12 +369,12 @@ fun TextView.setMarkdown(markwon: Markwon, spanned: Spanned, imgOnLongClickListe
     }
     if (clickSpans.isNotEmpty()) {
         movementMethod = object : android.text.method.LinkMovementMethod() {
-            private var longClickRunnable: Runnable?= null
+            private var longClickRunnable: Runnable? = null
             private var isLongClick = false
             override fun onTouchEvent(
                 widget: TextView,
                 buffer: android.text.Spannable,
-                event: MotionEvent
+                event: MotionEvent,
             ): Boolean {
                 isLongClickable = false
                 var x = event.x.toInt()
@@ -395,7 +390,7 @@ fun TextView.setMarkdown(markwon: Markwon, spanned: Spanned, imgOnLongClickListe
                         break
                     }
                 }
-                when(event.action) {
+                when (event.action) {
                     MotionEvent.ACTION_DOWN -> {
                         cancelLongClick()
                         if (durSource != null) {
@@ -506,12 +501,10 @@ fun View.setBackgroundKeepPadding(@DrawableRes backgroundResId: Int) {
     setPadding(paddingLeft, paddingTop, paddingRight, paddingBottom)
 }
 
-fun View.canScroll(direction: Int): Boolean {
-    return canScrollVertically(direction) || canScrollHorizontally(direction)
-}
+fun View.canScroll(direction: Int): Boolean = canScrollVertically(direction) || canScrollHorizontally(direction)
 
-private val requestLayoutBroken = Build.VERSION.SDK_INT <= Build.VERSION_CODES.M
-        || Build.VERSION.SDK_INT in Build.VERSION_CODES.O..Build.VERSION_CODES.Q
+private val requestLayoutBroken = Build.VERSION.SDK_INT <= Build.VERSION_CODES.M ||
+    Build.VERSION.SDK_INT in Build.VERSION_CODES.O..Build.VERSION_CODES.Q
 
 fun View.setOnApplyWindowInsetsListenerCompat(listener: (View, WindowInsetsCompat) -> WindowInsetsCompat) {
     ViewCompat.setOnApplyWindowInsetsListener(this) { view, insets ->
@@ -531,4 +524,3 @@ fun Spinner.setSelectionSafely(position: Int) {
         setSelection(position.coerceIn(0, count - 1))
     }
 }
-

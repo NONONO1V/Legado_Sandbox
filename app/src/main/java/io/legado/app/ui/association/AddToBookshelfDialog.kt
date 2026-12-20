@@ -120,7 +120,7 @@ class AddToBookshelfDialog() : BaseComposeDialogFragment() {
                     dialogName = "添加到书架",
                 )
                 host.toastOnUi(
-                    error.localizedMessage ?: host.getString(R.string.wrong_format)
+                    error.localizedMessage ?: host.getString(R.string.wrong_format),
                 )
                 dismiss()
             }
@@ -171,12 +171,12 @@ class AddToBookshelfDialog() : BaseComposeDialogFragment() {
     private suspend fun resolveBook(bookUrl: String): Book {
         val baseUrl = NetworkUtils.getBaseUrl(bookUrl)
             ?: throw NoStackTraceException(
-                getString(R.string.book_url_wrong_format)
+                getString(R.string.book_url_wrong_format),
             )
         val urlMatcher = AnalyzeUrl.paramPattern.matcher(bookUrl)
         if (urlMatcher.find()) {
             val origin = GSON.fromJsonObject<AnalyzeUrl.UrlOption>(
-                bookUrl.substring(urlMatcher.end())
+                bookUrl.substring(urlMatcher.end()),
             ).getOrNull()?.getOrigin()
             origin?.let { originUrl ->
                 appDb.bookSourceDao.getBookSource(originUrl)?.let { source ->
@@ -200,13 +200,12 @@ class AddToBookshelfDialog() : BaseComposeDialogFragment() {
         throw NoStackTraceException(getString(R.string.no_matching_book_source))
     }
 
-    private suspend fun getBookInfo(bookUrl: String, source: BookSource): Book? =
-        runCatching {
-            val book = Book(
-                bookUrl = bookUrl,
-                origin = source.bookSourceUrl,
-                originName = source.bookSourceName,
-            )
-            WebBook.getBookInfoAwait(source, book)
-        }.getOrNull()
+    private suspend fun getBookInfo(bookUrl: String, source: BookSource): Book? = runCatching {
+        val book = Book(
+            bookUrl = bookUrl,
+            origin = source.bookSourceUrl,
+            originName = source.bookSourceName,
+        )
+        WebBook.getBookInfoAwait(source, book)
+    }.getOrNull()
 }

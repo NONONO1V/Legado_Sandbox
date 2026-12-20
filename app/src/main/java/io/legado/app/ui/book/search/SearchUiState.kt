@@ -105,8 +105,7 @@ data class SearchUiState(
     val chipVisible: Boolean
         get() = showProgress && records.isNotEmpty()
 
-    fun shelfStateOf(book: SearchBook): BookShelfState =
-        shelfStates[book.identity()] ?: BookShelfState.NOT_IN_SHELF
+    fun shelfStateOf(book: SearchBook): BookShelfState = shelfStates[book.identity()] ?: BookShelfState.NOT_IN_SHELF
 }
 
 /**

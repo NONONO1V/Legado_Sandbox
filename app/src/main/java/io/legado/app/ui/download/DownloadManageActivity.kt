@@ -78,7 +78,7 @@ class DownloadManageActivity : AppCompatActivity() {
         }
     }
 
-private fun openFolder() {
+    private fun openFolder() {
         // MediaStore.Downloads 从 API 29 才有；低版本直接走下载管理器降级
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
             openDownloadsManager()
@@ -88,7 +88,7 @@ private fun openFolder() {
             val intent = Intent(Intent.ACTION_VIEW).apply {
                 setDataAndType(
                     android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI,
-                    "resource/folder"
+                    "resource/folder",
                 )
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }

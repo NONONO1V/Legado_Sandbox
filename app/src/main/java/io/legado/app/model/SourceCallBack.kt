@@ -49,7 +49,7 @@ object SourceCallBack {
         chapter: BookChapter?,
         bookType: Int = 0,
         result: String? = null,
-        noCall: (() -> Unit)? = null
+        noCall: (() -> Unit)? = null,
     ) {
         if (source == null || !source.eventListener) {
             noCall?.invoke()
@@ -61,7 +61,7 @@ object SourceCallBack {
             return
         }
         activity.lifecycleScope.launch(IO) {
-            val java = SourceLoginJsExtensions(activity, source,  bookType)
+            val java = SourceLoginJsExtensions(activity, source, bookType)
             kotlin.runCatching {
                 val result = runScriptWithContext {
                     source.evalJS(jsStr) {
@@ -88,7 +88,7 @@ object SourceCallBack {
         source: BookSource?,
         book: Book?,
         chapter: BookChapter? = null,
-        result: String? = null
+        result: String? = null,
     ) {
         if (source == null || book == null || !source.eventListener) return
         val jsStr = source.getContentRule().callBackJs
@@ -129,5 +129,4 @@ object SourceCallBack {
             }
         }
     }
-
 }

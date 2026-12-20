@@ -14,6 +14,7 @@
  * 添加动画效果和渐变色设计
  * 观察CheckSourceUIState并根据状态渲染UI
  */
+
 package io.legado.app.ui.book.source.check
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -451,34 +452,36 @@ fun CheckSourceTopBar(
     }
 
     TopAppBar(
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainer,
-            ),
-            title = { Column {
-                        Text(text = stringResource(R.string.check_book_source), style = MaterialTheme.typography.titleLarge, maxLines = 1)
-                        Text(text = subtitleText, style = MaterialTheme.typography.labelSmall, maxLines = 1)
-                    } },
-            navigationIcon = {
-                IconButton(onClick = onBackClick) {
-                    Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        ),
+        title = {
+            Column {
+                Text(text = stringResource(R.string.check_book_source), style = MaterialTheme.typography.titleLarge, maxLines = 1)
+                Text(text = subtitleText, style = MaterialTheme.typography.labelSmall, maxLines = 1)
+            }
+        },
+        navigationIcon = {
+            IconButton(onClick = onBackClick) {
+                Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+            }
+        },
+        actions = {
+            IconButton(onClick = onConfigClick) {
+                Icon(imageVector = Icons.Outlined.Settings, contentDescription = stringResource(R.string.setting))
+            }
+            if (uiState is CheckSourceUIState.Checking) {
+                IconButton(onClick = onStopClick) {
+                    Icon(imageVector = Icons.Outlined.CheckBoxOutlineBlank, contentDescription = stringResource(R.string.cancel))
                 }
-            },
-            actions = {
-                IconButton(onClick = onConfigClick) {
-                    Icon(imageVector = Icons.Outlined.Settings, contentDescription = stringResource(R.string.setting))
+            }
+            if (uiState is CheckSourceUIState.Completed) {
+                IconButton(onClick = onClearClick) {
+                    Icon(imageVector = Icons.Outlined.FormatClear, contentDescription = stringResource(R.string.clear))
                 }
-                if (uiState is CheckSourceUIState.Checking) {
-                    IconButton(onClick = onStopClick) {
-                        Icon(imageVector = Icons.Outlined.CheckBoxOutlineBlank, contentDescription = stringResource(R.string.cancel))
-                    }
-                }
-                if (uiState is CheckSourceUIState.Completed) {
-                    IconButton(onClick = onClearClick) {
-                        Icon(imageVector = Icons.Outlined.FormatClear, contentDescription = stringResource(R.string.clear))
-                    }
-                }
-            },
-        )
+            }
+        },
+    )
 }
 
 /**
@@ -526,220 +529,218 @@ fun ProgressCard(
         border = BorderStroke(1.dp, borderColor),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
-
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth(),
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth(),
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth(),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth(),
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
                         ) {
+                            StatusIcon(
+                                checkState = checkState,
+                                modifier = Modifier.size(32.dp),
+                            )
+
+                            Spacer(modifier = Modifier.width(12.dp))
+
+                            Text(
+                                text = when (checkState) {
+                                    CheckState.IDLE -> stringResource(R.string.check_source_status_idle)
+                                    CheckState.CHECKING ->
+                                        stringResource(R.string.check_source_status_checking)
+                                    CheckState.PAUSED -> stringResource(R.string.check_source_status_paused)
+                                    CheckState.COMPLETED ->
+                                        stringResource(R.string.check_source_status_completed)
+                                },
+                                style = MaterialTheme.typography.titleLarge.copy(
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    fontFamily = LocalAppFonts.current.body,
+                                    fontWeight = FontWeight.Medium,
+                                ),
+                            )
+                        }
+
+                        if (checkState == CheckState.CHECKING || checkState == CheckState.PAUSED) {
+                            Text(
+                                text = progress.progressText,
+                                style = MaterialTheme.typography.bodyLarge.copy(
+                                    color = MaterialTheme.colorScheme.primary,
+                                    fontFamily = LocalAppFonts.current.body,
+                                    fontWeight = FontWeight.Medium,
+                                ),
+                            )
+                        }
+                    }
+
+                    if (checkState == CheckState.CHECKING || checkState == CheckState.PAUSED) {
+                        Spacer(modifier = Modifier.height(16.dp))
+
+                        AnimatedProgressIndicator(
+                            progress = progress.progress,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(8.dp),
+                        )
+
+                        Spacer(modifier = Modifier.height(12.dp))
+
+                        if (progress.currentSourceName.isNotEmpty()) {
                             Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
-                                    StatusIcon(
-                                        checkState = checkState,
-                                        modifier = Modifier.size(32.dp),
-                                    )
-
-                                    Spacer(modifier = Modifier.width(12.dp))
-
-                                    Text(
-                                        text = when (checkState) {
-                                            CheckState.IDLE -> stringResource(R.string.check_source_status_idle)
-                                            CheckState.CHECKING ->
-                                                stringResource(R.string.check_source_status_checking)
-                                            CheckState.PAUSED -> stringResource(R.string.check_source_status_paused)
-                                            CheckState.COMPLETED ->
-                                                stringResource(R.string.check_source_status_completed)
-                                        },
-                                        style = MaterialTheme.typography.titleLarge.copy(
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            fontFamily = LocalAppFonts.current.body,
-                                            fontWeight = FontWeight.Medium,
-                                        ),
-                                    )
-                                }
-
-                                if (checkState == CheckState.CHECKING || checkState == CheckState.PAUSED) {
-                                    Text(
-                                        text = progress.progressText,
-                                        style = MaterialTheme.typography.bodyLarge.copy(
-                                            color = MaterialTheme.colorScheme.primary,
-                                            fontFamily = LocalAppFonts.current.body,
-                                            fontWeight = FontWeight.Medium,
-                                        ),
-                                    )
-                                }
-                            }
-
-                            if (checkState == CheckState.CHECKING || checkState == CheckState.PAUSED) {
-                                Spacer(modifier = Modifier.height(16.dp))
-
-                                AnimatedProgressIndicator(
-                                    progress = progress.progress,
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(8.dp),
+                                Icon(imageVector = Icons.Outlined.LibraryBooks, contentDescription = null, modifier = Modifier.size(AppIcons.sm), tint = pageMutedIconTint())
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                    text = progress.currentSourceName,
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        color = pageSecondaryTextColor(),
+                                        fontFamily = LocalAppFonts.current.body,
+                                    ),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.weight(1f),
                                 )
+                            }
+                        }
 
-                                Spacer(modifier = Modifier.height(12.dp))
+                        Spacer(modifier = Modifier.height(8.dp))
 
-                                if (progress.currentSourceName.isNotEmpty()) {
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                    ) {
-                                        Icon(imageVector = Icons.Outlined.LibraryBooks, contentDescription = null, modifier = Modifier.size(AppIcons.sm), tint = pageMutedIconTint())
-                                        Spacer(modifier = Modifier.width(8.dp))
-                                        Text(
-                                            text = progress.currentSourceName,
-                                            style = MaterialTheme.typography.bodyMedium.copy(
-                                                color = pageSecondaryTextColor(),
-                                                fontFamily = LocalAppFonts.current.body,
-                                            ),
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                            modifier = Modifier.weight(1f),
-                                        )
-                                    }
+                        if (currentMessage.isNotEmpty()) {
+                            Text(
+                                text = currentMessage,
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    color = pageSecondaryTextColor(),
+                                    fontFamily = LocalAppFonts.current.body,
+                                ),
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        when (checkState) {
+                            CheckState.IDLE -> {
+                                OutlinedButton(
+                                    onClick = onSelectSources,
+                                    modifier = Modifier.weight(1f),
+                                    colors = ButtonDefaults.outlinedButtonColors(
+                                        containerColor = outlinedButtonContainerColor,
+                                        contentColor = MaterialTheme.colorScheme.onSurface,
+                                    ),
+                                    border = BorderStroke(1.dp, outlinedButtonBorderColor),
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Outlined.List,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(AppIcons.md),
+                                        tint = LocalContentColor.current,
+                                    )
+                                    Spacer(modifier = Modifier.width(AppSpacing.xs))
+                                    Text(stringResource(R.string.check_source_select_book_source), maxLines = 1)
                                 }
 
-                                Spacer(modifier = Modifier.height(8.dp))
-
-                                if (currentMessage.isNotEmpty()) {
-                                    Text(
-                                        text = currentMessage,
-                                        style = MaterialTheme.typography.bodySmall.copy(
-                                            color = pageSecondaryTextColor(),
-                                            fontFamily = LocalAppFonts.current.body,
-                                        ),
-                                        maxLines = 2,
-                                        overflow = TextOverflow.Ellipsis,
+                                Button(
+                                    onClick = onStartCheck,
+                                    modifier = Modifier.weight(1f),
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Outlined.PlayArrow,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(AppIcons.md),
+                                        tint = LocalContentColor.current,
                                     )
+                                    Spacer(modifier = Modifier.width(AppSpacing.xs))
+                                    Text(stringResource(R.string.check_source_start), maxLines = 1)
                                 }
                             }
+                            CheckState.CHECKING -> {
+                                OutlinedButton(
+                                    onClick = onPauseCheck,
+                                    modifier = Modifier.weight(1f),
+                                    colors = ButtonDefaults.outlinedButtonColors(
+                                        containerColor = outlinedButtonContainerColor,
+                                        contentColor = MaterialTheme.colorScheme.onSurface,
+                                    ),
+                                    border = BorderStroke(1.dp, outlinedButtonBorderColor),
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Outlined.Pause,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(AppIcons.md),
+                                        tint = LocalContentColor.current,
+                                    )
+                                    Spacer(modifier = Modifier.width(AppSpacing.xs))
+                                    Text(stringResource(R.string.pause), maxLines = 1)
+                                }
+                            }
+                            CheckState.PAUSED -> {
+                                Button(
+                                    onClick = onResumeCheck,
+                                    modifier = Modifier.weight(1f),
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Outlined.PlayArrow,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(AppIcons.md),
+                                        tint = LocalContentColor.current,
+                                    )
+                                    Spacer(modifier = Modifier.width(AppSpacing.xs))
+                                    Text(stringResource(R.string.resume), maxLines = 1)
+                                }
+                            }
+                            CheckState.COMPLETED -> {
+                                OutlinedButton(
+                                    onClick = onReCheck,
+                                    modifier = Modifier.weight(1f),
+                                    colors = ButtonDefaults.outlinedButtonColors(
+                                        containerColor = outlinedButtonContainerColor,
+                                        contentColor = MaterialTheme.colorScheme.onSurface,
+                                    ),
+                                    border = BorderStroke(1.dp, outlinedButtonBorderColor),
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Outlined.Refresh,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(AppIcons.md),
+                                        tint = LocalContentColor.current,
+                                    )
+                                    Spacer(modifier = Modifier.width(AppSpacing.xs))
+                                    Text(stringResource(R.string.check_source_restart), maxLines = 1)
+                                }
 
-                            Spacer(modifier = Modifier.height(16.dp))
-
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            ) {
-                                when (checkState) {
-                                    CheckState.IDLE -> {
-                                        OutlinedButton(
-                                            onClick = onSelectSources,
-                                            modifier = Modifier.weight(1f),
-                                            colors = ButtonDefaults.outlinedButtonColors(
-                                                containerColor = outlinedButtonContainerColor,
-                                                contentColor = MaterialTheme.colorScheme.onSurface,
-                                            ),
-                                            border = BorderStroke(1.dp, outlinedButtonBorderColor),
-                                        ) {
-                                            Icon(
-                                                imageVector = Icons.Outlined.List,
-                                                contentDescription = null,
-                                                modifier = Modifier.size(AppIcons.md),
-                                                tint = LocalContentColor.current,
-                                            )
-                                            Spacer(modifier = Modifier.width(AppSpacing.xs))
-                                            Text(stringResource(R.string.check_source_select_book_source), maxLines = 1)
-                                        }
-
-                                        Button(
-                                            onClick = onStartCheck,
-                                            modifier = Modifier.weight(1f),
-                                        ) {
-                                            Icon(
-                                                imageVector = Icons.Outlined.PlayArrow,
-                                                contentDescription = null,
-                                                modifier = Modifier.size(AppIcons.md),
-                                                tint = LocalContentColor.current,
-                                            )
-                                            Spacer(modifier = Modifier.width(AppSpacing.xs))
-                                            Text(stringResource(R.string.check_source_start), maxLines = 1)
-                                        }
-                                    }
-                                    CheckState.CHECKING -> {
-                                        OutlinedButton(
-                                            onClick = onPauseCheck,
-                                            modifier = Modifier.weight(1f),
-                                            colors = ButtonDefaults.outlinedButtonColors(
-                                                containerColor = outlinedButtonContainerColor,
-                                                contentColor = MaterialTheme.colorScheme.onSurface,
-                                            ),
-                                            border = BorderStroke(1.dp, outlinedButtonBorderColor),
-                                        ) {
-                                            Icon(
-                                                imageVector = Icons.Outlined.Pause,
-                                                contentDescription = null,
-                                                modifier = Modifier.size(AppIcons.md),
-                                                tint = LocalContentColor.current,
-                                            )
-                                            Spacer(modifier = Modifier.width(AppSpacing.xs))
-                                            Text(stringResource(R.string.pause), maxLines = 1)
-                                        }
-                                    }
-                                    CheckState.PAUSED -> {
-                                        Button(
-                                            onClick = onResumeCheck,
-                                            modifier = Modifier.weight(1f),
-                                        ) {
-                                            Icon(
-                                                imageVector = Icons.Outlined.PlayArrow,
-                                                contentDescription = null,
-                                                modifier = Modifier.size(AppIcons.md),
-                                                tint = LocalContentColor.current,
-                                            )
-                                            Spacer(modifier = Modifier.width(AppSpacing.xs))
-                                            Text(stringResource(R.string.resume), maxLines = 1)
-                                        }
-                                    }
-                                    CheckState.COMPLETED -> {
-                                        OutlinedButton(
-                                            onClick = onReCheck,
-                                            modifier = Modifier.weight(1f),
-                                            colors = ButtonDefaults.outlinedButtonColors(
-                                                containerColor = outlinedButtonContainerColor,
-                                                contentColor = MaterialTheme.colorScheme.onSurface,
-                                            ),
-                                            border = BorderStroke(1.dp, outlinedButtonBorderColor),
-                                        ) {
-                                            Icon(
-                                                imageVector = Icons.Outlined.Refresh,
-                                                contentDescription = null,
-                                                modifier = Modifier.size(AppIcons.md),
-                                                tint = LocalContentColor.current,
-                                            )
-                                            Spacer(modifier = Modifier.width(AppSpacing.xs))
-                                            Text(stringResource(R.string.check_source_restart), maxLines = 1)
-                                        }
-
-                                        Button(
-                                            onClick = onStartCheck,
-                                            modifier = Modifier.weight(1f),
-                                        ) {
-                                            Icon(
-                                                imageVector = Icons.Outlined.PlayArrow,
-                                                contentDescription = null,
-                                                modifier = Modifier.size(AppIcons.md),
-                                                tint = LocalContentColor.current,
-                                            )
-                                            Spacer(modifier = Modifier.width(AppSpacing.xs))
-                                            Text(stringResource(R.string.check_source_new), maxLines = 1)
-                                        }
-                                    }
+                                Button(
+                                    onClick = onStartCheck,
+                                    modifier = Modifier.weight(1f),
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Outlined.PlayArrow,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(AppIcons.md),
+                                        tint = LocalContentColor.current,
+                                    )
+                                    Spacer(modifier = Modifier.width(AppSpacing.xs))
+                                    Text(stringResource(R.string.check_source_new), maxLines = 1)
                                 }
                             }
                         }
                     }
-
+                }
+            }
         }
     }
 }
@@ -790,14 +791,19 @@ fun StatusIcon(
             .background(tint.copy(alpha = 0.15f)),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(imageVector = icon, contentDescription = null, modifier = Modifier
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            modifier = Modifier
                 .then(
                     if (checkState == CheckState.CHECKING) {
                         Modifier.graphicsLayer { rotationZ = rotation }
                     } else {
                         Modifier
                     },
-                ).size(AppIcons.md), tint = tint)
+                ).size(AppIcons.md),
+            tint = tint,
+        )
     }
 }
 
@@ -847,41 +853,39 @@ fun StatisticsCard(
         border = BorderStroke(1.dp, borderColor),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+            ) {
+                StatisticItem(
+                    icon = Icons.Outlined.PlaylistAddCheck,
+                    label = stringResource(R.string.check_source_total),
+                    value = statistics.totalCount.toString(),
+                    color = MaterialTheme.colorScheme.primary,
+                )
 
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceEvenly,
-                    ) {
-                        StatisticItem(
-                            icon = Icons.Outlined.PlaylistAddCheck,
-                            label = stringResource(R.string.check_source_total),
-                            value = statistics.totalCount.toString(),
-                            color = MaterialTheme.colorScheme.primary,
-                        )
+                StatisticItem(
+                    icon = Icons.Outlined.CheckCircle,
+                    label = stringResource(R.string.success),
+                    value = statistics.successCount.toString(),
+                    color = pageAccentColor(),
+                )
 
-                        StatisticItem(
-                            icon = Icons.Outlined.CheckCircle,
-                            label = stringResource(R.string.success),
-                            value = statistics.successCount.toString(),
-                            color = pageAccentColor(),
-                        )
+                StatisticItem(
+                    icon = Icons.Outlined.ErrorOutline,
+                    label = stringResource(R.string.check_source_failed),
+                    value = statistics.failedCount.toString(),
+                    color = MaterialTheme.colorScheme.error,
+                )
 
-                        StatisticItem(
-                            icon = Icons.Outlined.ErrorOutline,
-                            label = stringResource(R.string.check_source_failed),
-                            value = statistics.failedCount.toString(),
-                            color = MaterialTheme.colorScheme.error,
-                        )
-
-                        StatisticItem(
-                            icon = Icons.Outlined.TrendingUp,
-                            label = stringResource(R.string.check_source_success_rate),
-                            value = statistics.successRateText,
-                            color = MaterialTheme.colorScheme.secondaryContainer,
-                        )
-                    }
-
+                StatisticItem(
+                    icon = Icons.Outlined.TrendingUp,
+                    label = stringResource(R.string.check_source_success_rate),
+                    value = statistics.successRateText,
+                    color = MaterialTheme.colorScheme.secondaryContainer,
+                )
+            }
         }
     }
 }
@@ -973,13 +977,15 @@ fun ResultFilterChips(
                 // 选中标记放行尾；用 trailingIcon 槽承载勾选图标
                 trailingIcon = if (currentFilter == filter) {
                     {
-                        Icon(imageVector = when (filter) {
+                        Icon(
+                            imageVector = when (filter) {
                                 ResultFilter.ALL -> Icons.Outlined.List
                                 ResultFilter.SUCCESS -> Icons.Outlined.CheckCircle
                                 ResultFilter.FAILED -> Icons.Outlined.Close
                             },
                             contentDescription = null,
-                            modifier = Modifier.size(AppIcons.sm))
+                            modifier = Modifier.size(AppIcons.sm),
+                        )
                     }
                 } else {
                     null
@@ -1077,11 +1083,16 @@ fun EmptyStateView() {
                 ),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(imageVector = Icons.Outlined.LibraryBooks, contentDescription = null, modifier = Modifier.size(40.dp), tint = if (isDarkBackground) {
+            Icon(
+                imageVector = Icons.Outlined.LibraryBooks,
+                contentDescription = null,
+                modifier = Modifier.size(40.dp),
+                tint = if (isDarkBackground) {
                     MaterialTheme.colorScheme.onSurface.copy(alpha = 0.82f)
                 } else {
                     MaterialTheme.colorScheme.primary.copy(alpha = 0.6f)
-                })
+                },
+            )
         }
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -1130,115 +1141,118 @@ fun ResultItem(
 
     Card(
         modifier = Modifier.fillMaxWidth()
-        .clickable(onClick = { (onClick)?.invoke() }),
+            .clickable(onClick = { (onClick)?.invoke() }),
         colors = CardDefaults.cardColors(containerColor = containerColor),
         border = BorderStroke(1.dp, borderColor),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(CircleShape)
+                        .background(
+                            if (result.isSuccess) {
+                                successColor.copy(alpha = 0.15f)
+                            } else {
+                                errorColor.copy(alpha = 0.15f)
+                            },
+                        ),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = if (result.isSuccess) {
+                            Icons.Outlined.CheckCircle
+                        } else {
+                            Icons.Outlined.Close
+                        },
+                        contentDescription = null,
+                        modifier = Modifier.size(AppIcons.md),
+                        tint = if (result.isSuccess) successColor else errorColor,
+                    )
+                }
 
+                Spacer(modifier = Modifier.width(12.dp))
+
+                Column(
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Text(
+                        text = result.sourceName,
+                        style = MaterialTheme.typography.bodyLarge.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontFamily = LocalAppFonts.current.body,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+
+                    Spacer(modifier = Modifier.height(4.dp))
+
+                    Text(
+                        text = statusText,
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            color = if (result.isSuccess) successColor else errorColor,
+                            fontFamily = LocalAppFonts.current.body,
+                        ),
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+
+                Spacer(modifier = Modifier.width(12.dp))
+
+                Column(
+                    horizontalAlignment = Alignment.End,
+                ) {
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Box(
                             modifier = Modifier
-                                .size(40.dp)
-                                .clip(CircleShape)
-                                .background(
-                                    if (result.isSuccess) {
-                                        successColor.copy(alpha = 0.15f)
-                                    } else {
-                                        errorColor.copy(alpha = 0.15f)
-                                    },
-                                ),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(imageVector = if (result.isSuccess) {
-                                    Icons.Outlined.CheckCircle
-                                } else {
-                                    Icons.Outlined.Close
-                                }, contentDescription = null, modifier = Modifier.size(AppIcons.md), tint = if (result.isSuccess) successColor else errorColor)
-                        }
-
-                        Spacer(modifier = Modifier.width(12.dp))
-
-                        Column(
-                            modifier = Modifier.weight(1f),
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(pageSurfaceVariantColor())
+                                .padding(horizontal = 8.dp, vertical = 4.dp),
                         ) {
                             Text(
-                                text = result.sourceName,
-                                style = MaterialTheme.typography.bodyLarge.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontFamily = LocalAppFonts.current.body,
-                                    fontWeight = FontWeight.Medium,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-
-                            Spacer(modifier = Modifier.height(4.dp))
-
-                            Text(
-                                text = statusText,
+                                text = result.getRespondTimeText(),
                                 style = MaterialTheme.typography.bodySmall.copy(
-                                    color = if (result.isSuccess) successColor else errorColor,
+                                    color = pageSecondaryTextColor(),
                                     fontFamily = LocalAppFonts.current.body,
                                 ),
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis,
                             )
                         }
 
-                        Spacer(modifier = Modifier.width(12.dp))
-
-                        Column(
-                            horizontalAlignment = Alignment.End,
-                        ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Box(
-                                    modifier = Modifier
-                                        .clip(RoundedCornerShape(8.dp))
-                                        .background(pageSurfaceVariantColor())
-                                        .padding(horizontal = 8.dp, vertical = 4.dp),
-                                ) {
-                                    Text(
-                                        text = result.getRespondTimeText(),
-                                        style = MaterialTheme.typography.bodySmall.copy(
-                                            color = pageSecondaryTextColor(),
-                                            fontFamily = LocalAppFonts.current.body,
-                                        ),
-                                    )
-                                }
-
-                                IconButton(onClick = onReCheck, modifier = Modifier.size(32.dp)) {
-                                    Icon(imageVector = Icons.Outlined.Refresh, contentDescription = stringResource(R.string.check_source_recheck), modifier = Modifier.size(AppIcons.sm), tint = pageMutedIconTint())
-                                }
-                            }
-
-                            if (result.errorType != ErrorType.NONE) {
-                                Spacer(modifier = Modifier.height(4.dp))
-                                Text(
-                                    text = getErrorTypeText(result.errorType),
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        color = errorColor.copy(alpha = 0.8f),
-                                        fontFamily = LocalAppFonts.current.body,
-                                    ),
-                                )
-                            }
-
-                            Row {
-                                IconButton(onClick = onDebug, modifier = Modifier.size(32.dp)) {
-                                    Icon(imageVector = Icons.Outlined.BugReport, contentDescription = stringResource(R.string.debug), modifier = Modifier.size(AppIcons.sm), tint = pageMutedIconTint())
-                                }
-                                IconButton(onClick = onEdit, modifier = Modifier.size(32.dp)) {
-                                    Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.edit), modifier = Modifier.size(AppIcons.sm), tint = pageMutedIconTint())
-                                }
-                            }
+                        IconButton(onClick = onReCheck, modifier = Modifier.size(32.dp)) {
+                            Icon(imageVector = Icons.Outlined.Refresh, contentDescription = stringResource(R.string.check_source_recheck), modifier = Modifier.size(AppIcons.sm), tint = pageMutedIconTint())
                         }
                     }
 
+                    if (result.errorType != ErrorType.NONE) {
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = getErrorTypeText(result.errorType),
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                color = errorColor.copy(alpha = 0.8f),
+                                fontFamily = LocalAppFonts.current.body,
+                            ),
+                        )
+                    }
+
+                    Row {
+                        IconButton(onClick = onDebug, modifier = Modifier.size(32.dp)) {
+                            Icon(imageVector = Icons.Outlined.BugReport, contentDescription = stringResource(R.string.debug), modifier = Modifier.size(AppIcons.sm), tint = pageMutedIconTint())
+                        }
+                        IconButton(onClick = onEdit, modifier = Modifier.size(32.dp)) {
+                            Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.edit), modifier = Modifier.size(AppIcons.sm), tint = pageMutedIconTint())
+                        }
+                    }
+                }
+            }
         }
     }
 }
@@ -1255,48 +1269,47 @@ fun ResultDetailDialog(
     val dialogContainerColor = checkSourceCardContainerColor()
     val statusText = result.getStatusText(LocalContext.current.resources)
     AlertDialog(
-    onDismissRequest = onDismiss,
-    title = {
-        Text(text = result.sourceName, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                Column {
-                    DetailLine(label = stringResource(R.string.check_source_status), value = statusText)
-                    DetailLine(label = stringResource(R.string.check_source_response), value = result.getRespondTimeText())
-                    if (result.errorType != ErrorType.NONE) {
-                        DetailLine(label = stringResource(R.string.check_source_type), value = getErrorTypeText(result.errorType))
-                    }
-                    DetailLine(label = stringResource(R.string.check_source_address), value = result.sourceUrl)
-
-                    Spacer(modifier = Modifier.height(AppSpacing.md))
-
-                    // 复制/调试/编辑三个次级动作放内容区：五个按钮并排塞不进窄屏的按钮行
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
-                    ) {
-                        TextButton(onClick = onCopy, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.copy)) }
-                        TextButton(onClick = onDebug, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.debug)) }
-                        TextButton(onClick = onEdit, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.edit)) }
-                    }
+        onDismissRequest = onDismiss,
+        title = {
+            Text(text = result.sourceName, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            Column {
+                DetailLine(label = stringResource(R.string.check_source_status), value = statusText)
+                DetailLine(label = stringResource(R.string.check_source_response), value = result.getRespondTimeText())
+                if (result.errorType != ErrorType.NONE) {
+                    DetailLine(label = stringResource(R.string.check_source_type), value = getErrorTypeText(result.errorType))
                 }
-    },
-    dismissButton = {
-        TextButton(onClick = onDismiss, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.close)) }
-    },
-    confirmButton = {
-        TextButton(
-                        onClick = onReCheck,
-                        colors = ButtonDefaults.textButtonColors(
-                            contentColor = pageAccentColor(),
-                        ),
-                    ) {
-                        Text(text = stringResource(R.string.check_source_recheck))
-                    }
-    },
-    containerColor = dialogContainerColor,
-)
+                DetailLine(label = stringResource(R.string.check_source_address), value = result.sourceUrl)
+
+                Spacer(modifier = Modifier.height(AppSpacing.md))
+
+                // 复制/调试/编辑三个次级动作放内容区：五个按钮并排塞不进窄屏的按钮行
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
+                ) {
+                    TextButton(onClick = onCopy, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.copy)) }
+                    TextButton(onClick = onDebug, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.debug)) }
+                    TextButton(onClick = onEdit, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.edit)) }
+                }
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.close)) }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = onReCheck,
+                colors = ButtonDefaults.textButtonColors(
+                    contentColor = pageAccentColor(),
+                ),
+            ) {
+                Text(text = stringResource(R.string.check_source_recheck))
+            }
+        },
+        containerColor = dialogContainerColor,
+    )
 }
 
 @Composable
@@ -1313,83 +1326,82 @@ fun SourcePickerDialog(
     val sourceDialogTextColor = MaterialTheme.colorScheme.onSurface
     val sourceDialogSecondaryTextColor = pageSecondaryTextColor()
     AlertDialog(
-    onDismissRequest = onDismiss,
-    title = {
-        Text(text = stringResource(R.string.check_source_select_source), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 420.dp),
+        onDismissRequest = onDismiss,
+        title = {
+            Text(text = stringResource(R.string.check_source_select_source), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = 420.dp),
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.check_source_selected_count, selectedUrls.size, sources.size),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = sourceDialogSecondaryTextColor,
-                                fontFamily = LocalAppFonts.current.body,
-                            ),
-                        )
-                        Row {
-                            TextButton(onClick = onSelectAll, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.select_all)) }
-                            Spacer(modifier = Modifier.width(AppSpacing.xs))
-                            TextButton(onClick = onClear, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.clear)) }
-                        }
+                    Text(
+                        text = stringResource(R.string.check_source_selected_count, selectedUrls.size, sources.size),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = sourceDialogSecondaryTextColor,
+                            fontFamily = LocalAppFonts.current.body,
+                        ),
+                    )
+                    Row {
+                        TextButton(onClick = onSelectAll, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.select_all)) }
+                        Spacer(modifier = Modifier.width(AppSpacing.xs))
+                        TextButton(onClick = onClear, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.clear)) }
                     }
+                }
 
-                    LazyColumn {
-                        items(
-                            items = sources,
-                            key = { "${it.bookSourceUrl}_${it.bookSourceName}" },
-                        ) { source ->
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clickable { onToggleSource(source.bookSourceUrl) }
-                                    .padding(vertical = 8.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Checkbox(checked = selectedUrls.contains(source.bookSourceUrl), onCheckedChange = { onToggleSource(source.bookSourceUrl) })
-                                Spacer(modifier = Modifier.width(8.dp))
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = source.bookSourceName,
-                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                            color = sourceDialogTextColor,
-                                            fontFamily = LocalAppFonts.current.body,
-                                        ),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                    Text(
-                                        text = source.bookSourceUrl,
-                                        style = MaterialTheme.typography.bodySmall.copy(
-                                            color = sourceDialogSecondaryTextColor,
-                                            fontFamily = LocalAppFonts.current.body,
-                                        ),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                }
+                LazyColumn {
+                    items(
+                        items = sources,
+                        key = { "${it.bookSourceUrl}_${it.bookSourceName}" },
+                    ) { source ->
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { onToggleSource(source.bookSourceUrl) }
+                                .padding(vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Checkbox(checked = selectedUrls.contains(source.bookSourceUrl), onCheckedChange = { onToggleSource(source.bookSourceUrl) })
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = source.bookSourceName,
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        color = sourceDialogTextColor,
+                                        fontFamily = LocalAppFonts.current.body,
+                                    ),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                                Text(
+                                    text = source.bookSourceUrl,
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        color = sourceDialogSecondaryTextColor,
+                                        fontFamily = LocalAppFonts.current.body,
+                                    ),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
                             }
                         }
                     }
                 }
-    },
-    dismissButton = {
-        TextButton(onClick = onDismiss, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.cancel)) }
-    },
-    confirmButton = {
-        Button(onClick = onStart, modifier = Modifier.height(32.dp), enabled = selectedUrls.isNotEmpty()) { Text(text = stringResource(R.string.check_source_check)) }
-    },
-    containerColor = sourceDialogContainerColor,
-)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.cancel)) }
+        },
+        confirmButton = {
+            Button(onClick = onStart, modifier = Modifier.height(32.dp), enabled = selectedUrls.isNotEmpty()) { Text(text = stringResource(R.string.check_source_check)) }
+        },
+        containerColor = sourceDialogContainerColor,
+    )
 }
 
 @Composable

@@ -18,8 +18,7 @@ interface DownloadTaskSource {
 
     companion object Default : DownloadTaskSource {
 
-        override fun queryAllTaskStatus(): List<DownloadTask> =
-            DownloadState.queryAllTaskStatus()
+        override fun queryAllTaskStatus(): List<DownloadTask> = DownloadState.queryAllTaskStatus()
 
         override fun getTask(id: Long): DownloadTask? = DownloadState.getTask(id)
 

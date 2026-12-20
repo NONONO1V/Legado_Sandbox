@@ -39,15 +39,10 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.draw.clip
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ChevronRight
-import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import io.legado.app.ui.theme.AppIcons
-import androidx.compose.foundation.layout.size
 
 private const val DialogWidthRatio = 0.9f
 private const val DialogMaxHeightRatio = 0.85f
@@ -84,7 +79,7 @@ private val RightThemes = listOf(
  * 换成单一 `selectedIndex` 状态后这层保护不再需要。回调从 `onAttach(context)` 取改成
  * `activity as? CallBack`，避免 Fragment 持有宿主引用跨重建。
  */
-class ChangeThemeDialog() : BaseComposeDialogFragment() {
+class ChangeThemeDialog : BaseComposeDialogFragment() {
 
     private val callback: CallBack? get() = activity as? CallBack
 
@@ -148,8 +143,7 @@ class ChangeThemeDialog() : BaseComposeDialogFragment() {
                     },
                     trailingContent = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                        Switch(checked = auto, onCheckedChange = { setAuto(it) })
-
+                            Switch(checked = auto, onCheckedChange = { setAuto(it) })
                         }
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
@@ -202,9 +196,9 @@ private fun ThemeOption(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 0.dp, vertical = AppSpacing.xs)
-        .clip(MaterialTheme.shapes.small)
-        .background(MaterialTheme.colorScheme.surfaceContainerLow)
-        .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.sm)
+            .clip(MaterialTheme.shapes.small)
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.sm)
             .clickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),

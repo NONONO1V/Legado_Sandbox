@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.book.toc.compose
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -77,52 +78,52 @@ fun TocScreen(
         topBar = {
             Column {
                 TopAppBar(
-                        colors = TopAppBarDefaults.topAppBarColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                        ),
-                        title = {
-                            // 「目录 / 书签」标签栏：M3 TopAppBar 无 contentLayout 槽，放 title 槽
-                            // 占满 navigationIcon 与 actions 之间的中间区。指示条走主题强调色，
-                            // matchContentSize 贴合文字宽（旧 ShLineTabs 的 indicatorFitText）。
-                            PrimaryTabRow(
-                                selectedTabIndex = pagerState.currentPage,
-                                containerColor = Color.Transparent,
-                                contentColor = MaterialTheme.colorScheme.onSurface,
-                                indicator = {
-                                    TabRowDefaults.PrimaryIndicator(
-                                        modifier = Modifier.tabIndicatorOffset(
-                                            pagerState.currentPage,
-                                            matchContentSize = true,
-                                        ),
-                                        color = pageAccentColor(),
-                                    )
-                                },
-                            ) {
-                                Tab(
-                                    selected = pagerState.currentPage == TocPageIndex,
-                                    onClick = { scope.launch { pagerState.animateScrollToPage(TocPageIndex) } },
-                                    text = { Text(text = stringResource(R.string.chapter_list)) },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    ),
+                    title = {
+                        // 「目录 / 书签」标签栏：M3 TopAppBar 无 contentLayout 槽，放 title 槽
+                        // 占满 navigationIcon 与 actions 之间的中间区。指示条走主题强调色，
+                        // matchContentSize 贴合文字宽（旧 ShLineTabs 的 indicatorFitText）。
+                        PrimaryTabRow(
+                            selectedTabIndex = pagerState.currentPage,
+                            containerColor = Color.Transparent,
+                            contentColor = MaterialTheme.colorScheme.onSurface,
+                            indicator = {
+                                TabRowDefaults.PrimaryIndicator(
+                                    modifier = Modifier.tabIndicatorOffset(
+                                        pagerState.currentPage,
+                                        matchContentSize = true,
+                                    ),
+                                    color = pageAccentColor(),
                                 )
-                                Tab(
-                                    selected = pagerState.currentPage == TocPageIndex + 1,
-                                    onClick = { scope.launch { pagerState.animateScrollToPage(TocPageIndex + 1) } },
-                                    text = { Text(text = stringResource(R.string.bookmark)) },
-                                )
-                            }
-                        },
-                        navigationIcon = {
-                            IconButton(onClick = actions.onBackClick) {
-                                Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                            }
-                        },
-                        actions = {
-                                        TocTopBarActions(
-                                            controller = controller,
-                                            actions = actions,
-                                            pageIndex = pagerState.currentPage,
-                                        )
-                                    },
-                    )
+                            },
+                        ) {
+                            Tab(
+                                selected = pagerState.currentPage == TocPageIndex,
+                                onClick = { scope.launch { pagerState.animateScrollToPage(TocPageIndex) } },
+                                text = { Text(text = stringResource(R.string.chapter_list)) },
+                            )
+                            Tab(
+                                selected = pagerState.currentPage == TocPageIndex + 1,
+                                onClick = { scope.launch { pagerState.animateScrollToPage(TocPageIndex + 1) } },
+                                text = { Text(text = stringResource(R.string.bookmark)) },
+                            )
+                        }
+                    },
+                    navigationIcon = {
+                        IconButton(onClick = actions.onBackClick) {
+                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        }
+                    },
+                    actions = {
+                        TocTopBarActions(
+                            controller = controller,
+                            actions = actions,
+                            pageIndex = pagerState.currentPage,
+                        )
+                    },
+                )
                 // 常驻搜索行。AppSearchBar 自带左右 16dp / 上下 8dp 外边距，
                 // 调用方不再补 padding
                 AppSearchBar(

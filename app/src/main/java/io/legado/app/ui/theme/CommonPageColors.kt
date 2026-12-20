@@ -205,8 +205,7 @@ fun pageInfoColor(): Color = semanticColor(InfoLight, InfoDark)
 fun pageSpecialColor(): Color = semanticColor(SpecialLight, SpecialDark)
 
 @Composable
-private fun semanticColor(light: Color, dark: Color): Color =
-    if (MaterialTheme.colorScheme.background.luminance() <= 0.5f) dark else light
+private fun semanticColor(light: Color, dark: Color): Color = if (MaterialTheme.colorScheme.background.luminance() <= 0.5f) dark else light
 
 private val SuccessLight = Color(0xFF15803D)
 private val SuccessDark = Color(0xFF22C55E)

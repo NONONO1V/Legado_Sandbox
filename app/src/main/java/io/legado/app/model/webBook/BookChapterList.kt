@@ -46,7 +46,7 @@ import kotlinx.coroutines.currentCoroutineContext
  */
 data class PartialChapterList(
     val chapters: List<BookChapter>,
-    val isComplete: Boolean
+    val isComplete: Boolean,
 )
 
 /**
@@ -86,13 +86,13 @@ object BookChapterList {
         baseUrl: String,
         redirectUrl: String,
         body: String?,
-        isFromBookInfo: Boolean = false
+        isFromBookInfo: Boolean = false,
     ): List<BookChapter> {
         body ?: throw NoStackTraceException(
-            appCtx.getString(R.string.error_get_web_content, baseUrl)
+            appCtx.getString(R.string.error_get_web_content, baseUrl),
         )
         val chapterList = ArrayList<BookChapter>()
-        Debug.log(bookSource.bookSourceUrl, "≡获取成功:${baseUrl}")
+        Debug.log(bookSource.bookSourceUrl, "≡获取成功:$baseUrl")
         Debug.log(bookSource.bookSourceUrl, body, state = 30)
         val tocRule = bookSource.getTocRule()
         val nextUrlList = arrayListOf(redirectUrl)
@@ -109,7 +109,7 @@ object BookChapterList {
             analyzeChapterList(
                 book, baseUrl, redirectUrl, body,
                 tocRule, listRule, bookSource, log = true,
-                isFromBookInfo = isFromBookInfo
+                isFromBookInfo = isFromBookInfo,
             )
         chapterList.addAll(chapterData.first)
         when (chapterData.second.size) {
@@ -123,14 +123,19 @@ object BookChapterList {
                         mUrl = nextUrl,
                         source = bookSource,
                         ruleData = book,
-                        coroutineContext = currentCoroutineContext()
+                        coroutineContext = currentCoroutineContext(),
                     )
-                    val res = analyzeUrl.getStrResponseAwait() //控制并发访问
+                    val res = analyzeUrl.getStrResponseAwait() // 控制并发访问
                     res.body?.let { nextBody ->
                         chapterData = analyzeChapterList(
-                            book, nextUrl, nextUrl,
-                            nextBody, tocRule, listRule, bookSource,
-                            isFromBookInfo = isFromBookInfo
+                            book,
+                            nextUrl,
+                            nextUrl,
+                            nextBody,
+                            tocRule,
+                            listRule,
+                            bookSource,
+                            isFromBookInfo = isFromBookInfo,
                         )
                         nextUrl = chapterData.second.firstOrNull() ?: ""
                         chapterList.addAll(chapterData.first)
@@ -142,7 +147,7 @@ object BookChapterList {
             else -> {
                 Debug.log(
                     bookSource.bookSourceUrl,
-                    "◇并发解析目录,总页数:${chapterData.second.size}"
+                    "◇并发解析目录,总页数:${chapterData.second.size}",
                 )
                 flow {
                     for (urlStr in chapterData.second) {
@@ -154,13 +159,13 @@ object BookChapterList {
                         mUrl = urlStr,
                         source = bookSource,
                         ruleData = book,
-                        coroutineContext = currentCoroutineContext()
+                        coroutineContext = currentCoroutineContext(),
                     )
-                    val res = analyzeUrl.getStrResponseAwait() //控制并发访问
+                    val res = analyzeUrl.getStrResponseAwait() // 控制并发访问
                     analyzeChapterList(
                         book, urlStr, res.url,
                         res.body!!, tocRule, listRule, bookSource, false,
-                        isFromBookInfo = isFromBookInfo
+                        isFromBookInfo = isFromBookInfo,
                     ).first
                 }.collect {
                     chapterList.addAll(it)
@@ -174,7 +179,7 @@ object BookChapterList {
             chapterList.reverse()
         }
         currentCoroutineContext().ensureActive()
-        //去重
+        // 去重
         val lh = LinkedHashSet(chapterList)
         val list = ArrayList(lh)
         if (!book.getReverseToc()) {
@@ -197,7 +202,7 @@ object BookChapterList {
                     RhinoScriptEngine.runCatching {
                         eval(formatJs, bindings)?.toString()?.let {
                             bookChapter.title = it
-                            //标题已变化, 重置标题MD5缓存, 避免getFileName使用旧标题
+                            // 标题已变化, 重置标题MD5缓存, 避免getFileName使用旧标题
                             bookChapter.titleMD5 = null
                         }
                     }.onFailure {
@@ -212,7 +217,7 @@ object BookChapterList {
             .getDisplayTitle(
                 replaceRules,
                 book.getUseReplaceRule(),
-                replaceBook = replaceBook
+                replaceBook = replaceBook,
             )
         if (book.totalChapterNum < list.size) {
             book.lastCheckCount = list.size - book.totalChapterNum
@@ -225,16 +230,16 @@ object BookChapterList {
                 .getDisplayTitle(
                     replaceRules,
                     book.getUseReplaceRule(),
-                    replaceBook = replaceBook
+                    replaceBook = replaceBook,
                 )
         currentCoroutineContext().ensureActive()
         upChapterInfo(list, book)
-        //此时尚未用新目录替换数据库中的旧章节, 按章节url迁移因标题/序号变化而改名的缓存文件
+        // 此时尚未用新目录替换数据库中的旧章节, 按章节url迁移因标题/序号变化而改名的缓存文件
         BookHelp.createChapterCacheMigrator(
             book,
-            appDb.bookChapterDao.getChapterList(book.bookUrl)
+            appDb.bookChapterDao.getChapterList(book.bookUrl),
         ).migrate(list)
-        
+
         val dataFlowFields = mutableListOf<FieldFillRecord>()
         dataFlowFields.recordField("totalChapterNum", result = list.size.toString())
         dataFlowFields.recordField("latestChapterTitle", result = book.latestChapterTitle)
@@ -249,7 +254,7 @@ object BookChapterList {
             bookName = book.name,
             author = book.author,
             book = book,
-            bookSource = bookSource
+            bookSource = bookSource,
         )
 
         return list
@@ -280,17 +285,17 @@ object BookChapterList {
         baseUrl: String,
         redirectUrl: String,
         body: String?,
-        isFromBookInfo: Boolean = false
+        isFromBookInfo: Boolean = false,
     ): Flow<PartialChapterList> = flow {
         body ?: throw NoStackTraceException(
-            appCtx.getString(R.string.error_get_web_content, baseUrl)
+            appCtx.getString(R.string.error_get_web_content, baseUrl),
         )
         AppLog.putReaderDebug(
             "[TOC] analyzeChapterListFlow进入 flow{}: baseUrl='$baseUrl', " +
-                    "redirectUrl='$redirectUrl', body.len=${body.length}"
+                "redirectUrl='$redirectUrl', body.len=${body.length}",
         )
         val chapterList = ArrayList<BookChapter>()
-        Debug.log(bookSource.bookSourceUrl, "≡获取成功:${baseUrl}")
+        Debug.log(bookSource.bookSourceUrl, "≡获取成功:$baseUrl")
         Debug.log(bookSource.bookSourceUrl, body, state = 30)
         val tocRule = bookSource.getTocRule()
         val nextUrlList = arrayListOf(redirectUrl)
@@ -308,17 +313,17 @@ object BookChapterList {
         var chapterData = analyzeChapterList(
             book, baseUrl, redirectUrl, body,
             tocRule, listRule, bookSource, log = true,
-            isFromBookInfo = isFromBookInfo
+            isFromBookInfo = isFromBookInfo,
         )
         AppLog.putReaderDebug(
             "[TOC] analyzeChapterListFlow 首页解析完成: 耗时${System.currentTimeMillis() - tParse}ms, " +
-                    "first.size=${chapterData.first.size}, second.size=${chapterData.second.size}"
+                "first.size=${chapterData.first.size}, second.size=${chapterData.second.size}",
         )
         chapterList.addAll(chapterData.first)
-        //渐进加载中旧章节会被中间结果逐批替换, 先取旧章节创建迁移器, 每次发射时接力迁移缓存文件
+        // 渐进加载中旧章节会被中间结果逐批替换, 先取旧章节创建迁移器, 每次发射时接力迁移缓存文件
         val cacheMigrator = BookHelp.createChapterCacheMigrator(
             book,
-            appDb.bookChapterDao.getChapterList(book.bookUrl)
+            appDb.bookChapterDao.getChapterList(book.bookUrl),
         )
         // 第一页解析完成后先排序编号；只有多页目录才发射中间结果
         val sortedFirstPage = sortAndIndex(chapterList, reverse, book, cacheMigrator)
@@ -344,14 +349,19 @@ object BookChapterList {
                         mUrl = nextUrl,
                         source = bookSource,
                         ruleData = book,
-                        coroutineContext = currentCoroutineContext()
+                        coroutineContext = currentCoroutineContext(),
                     )
                     val res = analyzeUrl.getStrResponseAwait()
                     res.body?.let { nextBody ->
                         chapterData = analyzeChapterList(
-                            book, nextUrl, nextUrl,
-                            nextBody, tocRule, listRule, bookSource,
-                            isFromBookInfo = isFromBookInfo
+                            book,
+                            nextUrl,
+                            nextUrl,
+                            nextBody,
+                            tocRule,
+                            listRule,
+                            bookSource,
+                            isFromBookInfo = isFromBookInfo,
                         )
                         nextUrl = chapterData.second.firstOrNull() ?: ""
                         chapterList.addAll(chapterData.first)
@@ -368,7 +378,7 @@ object BookChapterList {
                         }
                     } ?: run {
                         throw NoStackTraceException(
-                            appCtx.getString(R.string.error_get_web_content, nextUrl)
+                            appCtx.getString(R.string.error_get_web_content, nextUrl),
                         )
                     }
                 }
@@ -385,7 +395,7 @@ object BookChapterList {
                 // 并发多页目录，无法逐页发射，全部加载完后发射最终结果
                 Debug.log(
                     bookSource.bookSourceUrl,
-                    "◇并发解析目录,总页数:${chapterData.second.size}"
+                    "◇并发解析目录,总页数:${chapterData.second.size}",
                 )
                 flow {
                     for (urlStr in chapterData.second) {
@@ -397,13 +407,13 @@ object BookChapterList {
                         mUrl = urlStr,
                         source = bookSource,
                         ruleData = book,
-                        coroutineContext = currentCoroutineContext()
+                        coroutineContext = currentCoroutineContext(),
                     )
                     val res = analyzeUrl.getStrResponseAwait()
                     analyzeChapterList(
                         book, urlStr, res.url,
                         res.body!!, tocRule, listRule, bookSource, false,
-                        isFromBookInfo = isFromBookInfo
+                        isFromBookInfo = isFromBookInfo,
                     ).first
                 }.collect {
                     chapterList.addAll(it)
@@ -433,7 +443,7 @@ object BookChapterList {
             return
         }
         val interval = AppConfig.tocPartialLoadInterval.coerceIn(0, 60) * 1000L +
-                parseConcurrentRateInterval(bookSource.concurrentRate)
+            parseConcurrentRateInterval(bookSource.concurrentRate)
         if (interval > 0) {
             delay(interval)
         }
@@ -455,7 +465,7 @@ object BookChapterList {
         chapterList: ArrayList<BookChapter>,
         reverse: Boolean,
         book: Book,
-        cacheMigrator: ChapterCacheMigrator
+        cacheMigrator: ChapterCacheMigrator,
     ): ArrayList<BookChapter> {
         if (chapterList.isEmpty()) return chapterList
         val list = ArrayList(chapterList)
@@ -470,7 +480,7 @@ object BookChapterList {
         result.forEachIndexed { index, bookChapter ->
             bookChapter.index = index
         }
-        //中间结果的序号已确定, 先迁移一次, 保证渐进加载期间读取的章节能命中缓存
+        // 中间结果的序号已确定, 先迁移一次, 保证渐进加载期间读取的章节能命中缓存
         cacheMigrator.migrate(result)
         return result
     }
@@ -495,7 +505,7 @@ object BookChapterList {
         tocRule: TocRule,
         book: Book,
         bookSource: BookSource? = null,
-        cacheMigrator: ChapterCacheMigrator
+        cacheMigrator: ChapterCacheMigrator,
     ): ArrayList<BookChapter> {
         if (list.isEmpty()) return list
         val formatJs = tocRule.formatJs
@@ -510,7 +520,7 @@ object BookChapterList {
                     RhinoScriptEngine.runCatching {
                         eval(formatJs, bindings)?.toString()?.let {
                             bookChapter.title = it
-                            //标题已变化, 重置标题MD5缓存, 避免getFileName使用旧标题
+                            // 标题已变化, 重置标题MD5缓存, 避免getFileName使用旧标题
                             bookChapter.titleMD5 = null
                         }
                     }.onFailure {
@@ -525,7 +535,7 @@ object BookChapterList {
             .getDisplayTitle(
                 replaceRules,
                 book.getUseReplaceRule(),
-                replaceBook = replaceBook
+                replaceBook = replaceBook,
             )
         if (book.totalChapterNum < list.size) {
             book.lastCheckCount = list.size - book.totalChapterNum
@@ -538,10 +548,10 @@ object BookChapterList {
                 .getDisplayTitle(
                     replaceRules,
                     book.getUseReplaceRule(),
-                    replaceBook = replaceBook
+                    replaceBook = replaceBook,
                 )
         upChapterInfo(list, book)
-        //目录最终确定, 将缓存文件迁移到最终文件名
+        // 目录最终确定, 将缓存文件迁移到最终文件名
         cacheMigrator.migrate(list)
 
         val dataFlowFields = mutableListOf<FieldFillRecord>()
@@ -558,7 +568,7 @@ object BookChapterList {
             bookName = book.name,
             author = book.author,
             book = book,
-            bookSource = bookSource
+            bookSource = bookSource,
         )
 
         return list
@@ -589,19 +599,19 @@ object BookChapterList {
         bookSource: BookSource,
         getNextUrl: Boolean = true,
         log: Boolean = false,
-        isFromBookInfo:Boolean
+        isFromBookInfo: Boolean,
     ): Pair<List<BookChapter>, List<String>> {
         val analyzeRule = AnalyzeRule(book, bookSource, false, isFromBookInfo)
         analyzeRule.setContent(body).setBaseUrl(baseUrl)
         analyzeRule.setRedirectUrl(redirectUrl)
         analyzeRule.setCoroutineContext(currentCoroutineContext())
         analyzeRule.setToastRuleType("TOC")
-        //获取目录列表
+        // 获取目录列表
         val chapterList = arrayListOf<BookChapter>()
         Debug.log(bookSource.bookSourceUrl, "┌获取目录列表", log)
         val elements = analyzeRule.getElements(listRule)
         Debug.log(bookSource.bookSourceUrl, "└列表大小:${elements.size}", log)
-        //获取下一页链接
+        // 获取下一页链接
         val nextUrlList = arrayListOf<String>()
         val nextTocRule = tocRule.nextTocUrl
         if (getNextUrl && !nextTocRule.isNullOrEmpty()) {
@@ -616,20 +626,20 @@ object BookChapterList {
             Debug.log(
                 bookSource.bookSourceUrl,
                 "└" + TextUtils.join("，\n", nextUrlList),
-                log
+                log,
             )
         }
         currentCoroutineContext().ensureActive()
         if (elements.isNotEmpty()) {
             Debug.log(bookSource.bookSourceUrl, "┌解析目录列表", log)
-            
+
             FlowLogRecorder.logExtract(
                 source = bookSource,
                 message = "开始提取章节列表字段",
                 book = book,
-                bookSource = bookSource
+                bookSource = bookSource,
             )
-            
+
             val nameRule = analyzeRule.splitSourceRule(tocRule.chapterName)
             val urlRule = analyzeRule.splitSourceRule(tocRule.chapterUrl)
             val vipRule = analyzeRule.splitSourceRule(tocRule.isVip)
@@ -644,7 +654,7 @@ object BookChapterList {
                 analyzeRule.setChapter(bookChapter)
                 bookChapter.title = analyzeRule.getString(nameRule)
                 bookChapter.url = analyzeRule.getString(urlRule)
-                
+
                 if (index == 0) {
                     FlowLogRecorder.logExtract(
                         source = bookSource,
@@ -652,7 +662,7 @@ object BookChapterList {
                         rule = tocRule.chapterName,
                         result = bookChapter.title,
                         book = book,
-                        bookSource = bookSource
+                        bookSource = bookSource,
                     )
 
                     FlowLogRecorder.logExtract(
@@ -661,10 +671,10 @@ object BookChapterList {
                         rule = tocRule.chapterUrl,
                         result = bookChapter.url,
                         book = book,
-                        bookSource = bookSource
+                        bookSource = bookSource,
                     )
                 }
-                
+
                 val info = analyzeRule.getString(upTimeRule)
                 val isVolume = analyzeRule.getString(isVolumeRule)
                 bookChapter.isVolume = false
@@ -688,13 +698,13 @@ object BookChapterList {
                         bookChapter.url = bookChapter.title + index
                         Debug.log(
                             bookSource.bookSourceUrl,
-                            "⇒一级目录${index}未获取到url,使用标题替代"
+                            "⇒一级目录${index}未获取到url,使用标题替代",
                         )
                     } else {
                         bookChapter.url = baseUrl
                         Debug.log(
                             bookSource.bookSourceUrl,
-                            "⇒目录${index}未获取到url,使用baseUrl替代"
+                            "⇒目录${index}未获取到url,使用baseUrl替代",
                         )
                     }
                 }
@@ -717,9 +727,9 @@ object BookChapterList {
                 Debug.log(bookSource.bookSourceUrl, "≡首章信息", log)
                 Debug.log(bookSource.bookSourceUrl, "◇章节名称:${chapterList[0].title}", log)
                 Debug.log(bookSource.bookSourceUrl, "◇章节链接:${chapterList[0].url}", log)
-                chapterList[0].wordCount?.run{
+                chapterList[0].wordCount?.run {
                     Debug.log(bookSource.bookSourceUrl, "◇章节信息:${chapterList[0].tag} $this", log)
-                    Debug.log(bookSource.bookSourceUrl, "⇒已识别到章节信息中的字数",log)
+                    Debug.log(bookSource.bookSourceUrl, "⇒已识别到章节信息中的字数", log)
                 } ?: run {
                     Debug.log(bookSource.bookSourceUrl, "◇章节信息:${chapterList[0].tag}", log)
                 }
@@ -760,5 +770,4 @@ object BookChapterList {
             }
         }
     }
-
 }

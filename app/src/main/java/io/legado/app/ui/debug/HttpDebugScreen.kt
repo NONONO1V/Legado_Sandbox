@@ -21,6 +21,7 @@
  * - 响应头显示区
  * - 响应体显示区
  */
+
 package io.legado.app.ui.debug
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -153,34 +154,34 @@ fun HttpDebugScreen(
     if (showUaDialog) {
         var tempUa by remember { mutableStateOf(customUa.ifEmpty { AppConfig.userAgent }) }
         AlertDialog(
-    onDismissRequest = {
+            onDismissRequest = {
                 showUaDialog = false
                 uaIndex = 0
             },
-    title = {
-        Text(text = stringResource(R.string.debug_ua_custom), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-    },
-    dismissButton = {
-        TextButton(onClick = {
-                                showUaDialog = false
-                                uaIndex = 0
-                            }) {
-                Text(text = stringResource(R.string.cancel))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = {
-                                customUa = tempUa.trim()
-                                showUaDialog = false
-                            },
-            ) {
-                Text(text = stringResource(R.string.confirm))
-            }
-    },
-)
+            title = {
+                Text(text = stringResource(R.string.debug_ua_custom), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+            },
+            text = {
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    showUaDialog = false
+                    uaIndex = 0
+                }) {
+                    Text(text = stringResource(R.string.cancel))
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        customUa = tempUa.trim()
+                        showUaDialog = false
+                    },
+                ) {
+                    Text(text = stringResource(R.string.confirm))
+                }
+            },
+        )
     }
 
     // 请求源码查看对话框
@@ -191,31 +192,29 @@ fun HttpDebugScreen(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
             ) {
                 Column(modifier = Modifier.padding(AppSpacing.lg)) {
-
-                                    Column(modifier = Modifier.fillMaxWidth()) {
-                                        Text(
-                                            text = stringResource(R.string.debug_request_src),
-                                            style = MaterialTheme.typography.bodyLarge.copy(
-                                                fontWeight = FontWeight.Bold,
-                                                color = MaterialTheme.colorScheme.primary,
-                                                fontFamily = LocalAppFonts.current.body,
-                                            ),
-                                        )
-                                        Spacer(modifier = Modifier.height(12.dp))
-                                        Text(
-                                            text = lastRequestSrc!!,
-                                            style = MaterialTheme.typography.bodySmall.copy(
-                                                fontFamily = LocalAppFonts.current.body,
-                                            ),
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .weight(1f, fill = false)
-                                                .verticalScroll(rememberScrollState()),
-                                        )
-                                        Spacer(modifier = Modifier.height(16.dp))
-                                        Button(onClick = { showRequestSrcDialog = false }, modifier = Modifier.align(Alignment.End)) { Text(text = stringResource(R.string.confirm)) }
-                                    }
-
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        Text(
+                            text = stringResource(R.string.debug_request_src),
+                            style = MaterialTheme.typography.bodyLarge.copy(
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary,
+                                fontFamily = LocalAppFonts.current.body,
+                            ),
+                        )
+                        Spacer(modifier = Modifier.height(12.dp))
+                        Text(
+                            text = lastRequestSrc!!,
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                fontFamily = LocalAppFonts.current.body,
+                            ),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .weight(1f, fill = false)
+                                .verticalScroll(rememberScrollState()),
+                        )
+                        Spacer(modifier = Modifier.height(16.dp))
+                        Button(onClick = { showRequestSrcDialog = false }, modifier = Modifier.align(Alignment.End)) { Text(text = stringResource(R.string.confirm)) }
+                    }
                 }
             }
         }
@@ -226,84 +225,84 @@ fun HttpDebugScreen(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             TopAppBar(
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    ),
-                    title = { Text(text = stringResource(R.string.debug_http_request), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                    navigationIcon = {
-                        IconButton(onClick = onBackClick) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                ),
+                title = { Text(text = stringResource(R.string.debug_http_request), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                navigationIcon = {
+                    IconButton(onClick = onBackClick) {
+                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                    }
+                },
+                // 右侧菜单：迁移自旧 ShDropdownMenu，菜单项与状态沿用本页既有变量
+                actions = {
+                    Box {
+                        IconButton(onClick = { showMenu = true }) {
+                            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
                         }
-                    },
-                    // 右侧菜单：迁移自旧 ShDropdownMenu，菜单项与状态沿用本页既有变量
-                    actions = {
-                        Box {
-                            IconButton(onClick = { showMenu = true }) {
-                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
-                            }
-                            DropdownMenu(
-                                expanded = showMenu,
-                                onDismissRequest = { showMenu = false },
-                            ) {
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.debug_response_src)) },
-                                    leadingIcon = {
-                                        Icon(imageVector = Icons.Outlined.Public, contentDescription = null, tint = LocalContentColor.current)
-                                    },
-                                    enabled = lastResponse != null,
-                                    onClick = {
-                                        lastResponse?.let { response ->
-                                            val sb = StringBuilder()
-                                            sb.append("=== 响应行 ===\n")
-                                            sb.append("HTTP/1.1 ${response.code()} ${response.message()}\n\n")
-                                            sb.append("=== 响应头 ===\n")
-                                            response.raw.headers.forEach { (name, value) ->
-                                                sb.append("$name: $value\n")
-                                            }
-                                            sb.append("\n=== 响应体 ===\n")
-                                            sb.append(response.body)
-
-                                            val intent = android.content.Intent(context, io.legado.app.ui.code.CodeEditActivity::class.java).apply {
-                                                io.legado.app.ui.code.CodeEditLauncher.putText(this, sb.toString())
-                                                putExtra("title", context.getString(R.string.debug_response_src))
-                                            }
-                                            context.startActivity(intent)
+                        DropdownMenu(
+                            expanded = showMenu,
+                            onDismissRequest = { showMenu = false },
+                        ) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.debug_response_src)) },
+                                leadingIcon = {
+                                    Icon(imageVector = Icons.Outlined.Public, contentDescription = null, tint = LocalContentColor.current)
+                                },
+                                enabled = lastResponse != null,
+                                onClick = {
+                                    lastResponse?.let { response ->
+                                        val sb = StringBuilder()
+                                        sb.append("=== 响应行 ===\n")
+                                        sb.append("HTTP/1.1 ${response.code()} ${response.message()}\n\n")
+                                        sb.append("=== 响应头 ===\n")
+                                        response.raw.headers.forEach { (name, value) ->
+                                            sb.append("$name: $value\n")
                                         }
-                                        showMenu = false
-                                    },
-                                )
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.debug_request_src)) },
-                                    leadingIcon = {
-                                        Icon(imageVector = Icons.Outlined.Upload, contentDescription = null, tint = LocalContentColor.current)
-                                    },
-                                    enabled = lastRequestSrc != null,
-                                    onClick = {
-                                        showRequestSrcDialog = true
-                                        showMenu = false
-                                    },
-                                )
-                                HorizontalDivider()
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.clear)) },
-                                    leadingIcon = {
-                                        Icon(imageVector = Icons.Outlined.Close, contentDescription = null, tint = LocalContentColor.current)
-                                    },
-                                    onClick = {
-                                        url = ""
-                                        headers = ""
-                                        body = ""
-                                        responseHeaders = ""
-                                        responseBody = ""
-                                        lastResponse = null
-                                        lastRequestSrc = null
-                                        showMenu = false
-                                    },
-                                )
-                            }
+                                        sb.append("\n=== 响应体 ===\n")
+                                        sb.append(response.body)
+
+                                        val intent = android.content.Intent(context, io.legado.app.ui.code.CodeEditActivity::class.java).apply {
+                                            io.legado.app.ui.code.CodeEditLauncher.putText(this, sb.toString())
+                                            putExtra("title", context.getString(R.string.debug_response_src))
+                                        }
+                                        context.startActivity(intent)
+                                    }
+                                    showMenu = false
+                                },
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.debug_request_src)) },
+                                leadingIcon = {
+                                    Icon(imageVector = Icons.Outlined.Upload, contentDescription = null, tint = LocalContentColor.current)
+                                },
+                                enabled = lastRequestSrc != null,
+                                onClick = {
+                                    showRequestSrcDialog = true
+                                    showMenu = false
+                                },
+                            )
+                            HorizontalDivider()
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.clear)) },
+                                leadingIcon = {
+                                    Icon(imageVector = Icons.Outlined.Close, contentDescription = null, tint = LocalContentColor.current)
+                                },
+                                onClick = {
+                                    url = ""
+                                    headers = ""
+                                    body = ""
+                                    responseHeaders = ""
+                                    responseBody = ""
+                                    lastResponse = null
+                                    lastRequestSrc = null
+                                    showMenu = false
+                                },
+                            )
                         }
-                    },
-                )
+                    }
+                },
+            )
         },
     ) { paddingValues ->
         // 主内容区域
@@ -322,35 +321,33 @@ fun HttpDebugScreen(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
             ) {
                 Column(modifier = Modifier.padding(AppSpacing.lg)) {
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            var methodExpanded by remember { mutableStateOf(false) }
 
-                                    Column(modifier = Modifier.fillMaxWidth()) {
-                                        Row(
-                                            modifier = Modifier.fillMaxWidth(),
-                                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                            verticalAlignment = Alignment.CenterVertically,
-                                        ) {
-                                            var methodExpanded by remember { mutableStateOf(false) }
+                            // 请求方法选择器
+                            M3Select(
+                                value = methods[methodIndex],
+                                expanded = methodExpanded,
+                                onExpandedChange = { methodExpanded = it },
+                                modifier = Modifier.width(100.dp),
+                            ) { dismiss ->
+                                methods.forEachIndexed { index, method ->
+                                    DropdownMenuItem(onClick = {
+                                        methodIndex = index
+                                        dismiss()
+                                    }, text = { Text(text = method) })
+                                }
+                            }
 
-                                            // 请求方法选择器
-                                            M3Select(
-                                                value = methods[methodIndex],
-                                                expanded = methodExpanded,
-                                                onExpandedChange = { methodExpanded = it },
-                                                modifier = Modifier.width(100.dp),
-                                            ) { dismiss ->
-                                                methods.forEachIndexed { index, method ->
-                                                    DropdownMenuItem(onClick = {
-                                                            methodIndex = index
-                                                            dismiss()
-                                                        }, text = { Text(text = method) })
-                                                }
-                                            }
-
-                                            // URL输入框
-                                            OutlinedTextField(value = url, onValueChange = { url = it }, modifier = Modifier.weight(1f), placeholder = { Text(text = stringResource(R.string.debug_url_hint)) })
-                                        }
-                                    }
-
+                            // URL输入框
+                            OutlinedTextField(value = url, onValueChange = { url = it }, modifier = Modifier.weight(1f), placeholder = { Text(text = stringResource(R.string.debug_url_hint)) })
+                        }
+                    }
                 }
             }
 
@@ -360,40 +357,38 @@ fun HttpDebugScreen(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
             ) {
                 Column(modifier = Modifier.padding(AppSpacing.lg)) {
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        var uaExpanded by remember { mutableStateOf(false) }
 
-                                    Column(modifier = Modifier.fillMaxWidth()) {
-                                        var uaExpanded by remember { mutableStateOf(false) }
+                        Text(
+                            text = stringResource(R.string.debug_user_agent),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.primary,
+                                fontWeight = FontWeight.Bold,
+                                fontFamily = LocalAppFonts.current.body,
+                            ),
+                        )
 
-                                        Text(
-                                            text = stringResource(R.string.debug_user_agent),
-                                            style = MaterialTheme.typography.bodyMedium.copy(
-                                                color = MaterialTheme.colorScheme.primary,
-                                                fontWeight = FontWeight.Bold,
-                                                fontFamily = LocalAppFonts.current.body,
-                                            ),
-                                        )
+                        Spacer(modifier = Modifier.height(8.dp))
 
-                                        Spacer(modifier = Modifier.height(8.dp))
-
-                                        M3Select(
-                                            value = stringResource(uaNames[uaIndex]),
-                                            expanded = uaExpanded,
-                                            onExpandedChange = { uaExpanded = it },
-                                            modifier = Modifier.fillMaxWidth(),
-                                        ) { dismiss ->
-                                            uaNames.forEachIndexed { index, nameRes ->
-                                                DropdownMenuItem(onClick = {
-                                                        uaIndex = index
-                                                        dismiss()
-                                                        // 选择"自定义"时弹出输入对话框
-                                                        if (index == uaNames.size - 1) {
-                                                            showUaDialog = true
-                                                        }
-                                                    }, text = { Text(text = stringResource(nameRes)) })
-                                            }
-                                        }
+                        M3Select(
+                            value = stringResource(uaNames[uaIndex]),
+                            expanded = uaExpanded,
+                            onExpandedChange = { uaExpanded = it },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) { dismiss ->
+                            uaNames.forEachIndexed { index, nameRes ->
+                                DropdownMenuItem(onClick = {
+                                    uaIndex = index
+                                    dismiss()
+                                    // 选择"自定义"时弹出输入对话框
+                                    if (index == uaNames.size - 1) {
+                                        showUaDialog = true
                                     }
-
+                                }, text = { Text(text = stringResource(nameRes)) })
+                            }
+                        }
+                    }
                 }
             }
 
@@ -403,24 +398,27 @@ fun HttpDebugScreen(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
             ) {
                 Column(modifier = Modifier.padding(AppSpacing.lg)) {
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        Text(
+                            text = stringResource(R.string.debug_headers),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.primary,
+                                fontWeight = FontWeight.Bold,
+                                fontFamily = LocalAppFonts.current.body,
+                            ),
+                        )
 
-                                    Column(modifier = Modifier.fillMaxWidth()) {
-                                        Text(
-                                            text = stringResource(R.string.debug_headers),
-                                            style = MaterialTheme.typography.bodyMedium.copy(
-                                                color = MaterialTheme.colorScheme.primary,
-                                                fontWeight = FontWeight.Bold,
-                                                fontFamily = LocalAppFonts.current.body,
-                                            ),
-                                        )
+                        Spacer(modifier = Modifier.height(8.dp))
 
-                                        Spacer(modifier = Modifier.height(8.dp))
-
-                                        OutlinedTextField(value = headers, onValueChange = { headers = it }, modifier = Modifier
-                                                .fillMaxWidth()
-                                                .heightIn(min = 80.dp), placeholder = { Text(text = stringResource(R.string.debug_headers_hint)) })
-                                    }
-
+                        OutlinedTextField(
+                            value = headers,
+                            onValueChange = { headers = it },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 80.dp),
+                            placeholder = { Text(text = stringResource(R.string.debug_headers_hint)) },
+                        )
+                    }
                 }
             }
 
@@ -431,24 +429,26 @@ fun HttpDebugScreen(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
                 ) {
                     Column(modifier = Modifier.padding(AppSpacing.lg)) {
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            Text(
+                                text = stringResource(R.string.debug_body),
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    color = MaterialTheme.colorScheme.primary,
+                                    fontWeight = FontWeight.Bold,
+                                    fontFamily = LocalAppFonts.current.body,
+                                ),
+                            )
 
-                                            Column(modifier = Modifier.fillMaxWidth()) {
-                                                Text(
-                                                    text = stringResource(R.string.debug_body),
-                                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                                        color = MaterialTheme.colorScheme.primary,
-                                                        fontWeight = FontWeight.Bold,
-                                                        fontFamily = LocalAppFonts.current.body,
-                                                    ),
-                                                )
+                            Spacer(modifier = Modifier.height(8.dp))
 
-                                                Spacer(modifier = Modifier.height(8.dp))
-
-                                                OutlinedTextField(value = body, onValueChange = { body = it }, modifier = Modifier
-                                                        .fillMaxWidth()
-                                                        .heightIn(min = 80.dp))
-                                            }
-
+                            OutlinedTextField(
+                                value = body,
+                                onValueChange = { body = it },
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .heightIn(min = 80.dp),
+                            )
+                        }
                     }
                 }
             }
@@ -524,37 +524,35 @@ fun HttpDebugScreen(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
                 ) {
                     Column(modifier = Modifier.padding(AppSpacing.lg)) {
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.debug_response_headers),
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        color = MaterialTheme.colorScheme.primary,
+                                        fontWeight = FontWeight.Bold,
+                                        fontFamily = LocalAppFonts.current.body,
+                                    ),
+                                )
+                                // 复制按钮
+                                IconButton(onClick = { context.sendToClip(responseHeaders) }) {
+                                    Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
+                                }
+                            }
 
-                                            Column(modifier = Modifier.fillMaxWidth()) {
-                                                Row(
-                                                    modifier = Modifier.fillMaxWidth(),
-                                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                                    verticalAlignment = Alignment.CenterVertically,
-                                                ) {
-                                                    Text(
-                                                        text = stringResource(R.string.debug_response_headers),
-                                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                                            color = MaterialTheme.colorScheme.primary,
-                                                            fontWeight = FontWeight.Bold,
-                                                            fontFamily = LocalAppFonts.current.body,
-                                                        ),
-                                                    )
-                                                    // 复制按钮
-                                                    IconButton(onClick = { context.sendToClip(responseHeaders) }) {
-                                                        Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
-                                                    }
-                                                }
+                            Spacer(modifier = Modifier.height(8.dp))
 
-                                                Spacer(modifier = Modifier.height(8.dp))
-
-                                                Text(
-                                                    text = responseHeaders,
-                                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                                        fontFamily = LocalAppFonts.current.body,
-                                                    ),
-                                                )
-                                            }
-
+                            Text(
+                                text = responseHeaders,
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    fontFamily = LocalAppFonts.current.body,
+                                ),
+                            )
+                        }
                     }
                 }
             }
@@ -566,40 +564,38 @@ fun HttpDebugScreen(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
                 ) {
                     Column(modifier = Modifier.padding(AppSpacing.lg)) {
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.debug_response_body),
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        color = MaterialTheme.colorScheme.primary,
+                                        fontWeight = FontWeight.Bold,
+                                        fontFamily = LocalAppFonts.current.body,
+                                    ),
+                                )
+                                // 复制按钮
+                                IconButton(onClick = { context.sendToClip(responseBody) }) {
+                                    Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
+                                }
+                            }
 
-                                            Column(modifier = Modifier.fillMaxWidth()) {
-                                                Row(
-                                                    modifier = Modifier.fillMaxWidth(),
-                                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                                    verticalAlignment = Alignment.CenterVertically,
-                                                ) {
-                                                    Text(
-                                                        text = stringResource(R.string.debug_response_body),
-                                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                                            color = MaterialTheme.colorScheme.primary,
-                                                            fontWeight = FontWeight.Bold,
-                                                            fontFamily = LocalAppFonts.current.body,
-                                                        ),
-                                                    )
-                                                    // 复制按钮
-                                                    IconButton(onClick = { context.sendToClip(responseBody) }) {
-                                                        Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
-                                                    }
-                                                }
+                            Spacer(modifier = Modifier.height(8.dp))
 
-                                                Spacer(modifier = Modifier.height(8.dp))
-
-                                                Text(
-                                                    text = responseBody,
-                                                    style = MaterialTheme.typography.bodySmall.copy(
-                                                        fontFamily = LocalAppFonts.current.body,
-                                                    ),
-                                                    modifier = Modifier
-                                                        .fillMaxWidth()
-                                                        .heightIn(max = 300.dp),
-                                                )
-                                            }
-
+                            Text(
+                                text = responseBody,
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    fontFamily = LocalAppFonts.current.body,
+                                ),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .heightIn(max = 300.dp),
+                            )
+                        }
                     }
                 }
             }

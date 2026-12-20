@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.book.changesource
 
 import io.legado.app.ui.theme.pageInfoColor
@@ -7,7 +8,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -90,7 +90,6 @@ fun ChangeSourceTopBar(
     onMenuDismiss: () -> Unit,
     menuContent: @Composable ColumnScope.() -> Unit,
 ) {
-
     val fonts = LocalAppFonts.current
     Column(modifier = Modifier.fillMaxWidth()) {
         TopAppBar(
@@ -283,109 +282,118 @@ fun ChangeSourceItem(
     onMenuDismiss: () -> Unit,
     menuContent: @Composable ColumnScope.() -> Unit,
 ) {
-
     val fonts = LocalAppFonts.current
     Card(
         modifier = Modifier.fillMaxWidth()
-        .combinedClickable(
-            enabled = true,
-            onClick = { (onClick)?.invoke() },
-            onLongClick = onLongClick,
-        ),
+            .combinedClickable(
+                enabled = true,
+                onClick = { (onClick)?.invoke() },
+                onLongClick = onLongClick,
+            ),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
-
-                    Column {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = item.originName,
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontFamily = fonts.heading,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        modifier = Modifier.weight(1f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    if (showScoreButtons) {
+                        Spacer(modifier = Modifier.width(AppSpacing.xs))
+                        IconButton(
+                            onClick = { onScoreChange(if (score > 0) 0 else 1) },
+                            modifier = Modifier.size(24.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.ExpandLess,
+                                contentDescription = stringResource(R.string.like_source),
+                                tint = if (score > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(16.dp),
+                            )
+                        }
+                        IconButton(
+                            onClick = { onScoreChange(if (score < 0) 0 else -1) },
+                            modifier = Modifier.size(24.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.ExpandMore,
+                                contentDescription = stringResource(R.string.not_like_source),
+                                tint = if (score < 0) pageInfoColor() else MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(16.dp),
+                            )
+                        }
+                    }
+                    if (isCurrent) {
+                        Spacer(modifier = Modifier.width(AppSpacing.xs))
+                        Icon(imageVector = Icons.Outlined.Check, contentDescription = stringResource(R.string.change_source_current), modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
+                    } else {
+                        Spacer(modifier = Modifier.width(AppSpacing.xs))
+                        OutlinedButton(onClick = onClick, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.change_source_switch)) }
+                    }
+                    Spacer(modifier = Modifier.width(AppSpacing.xs))
+                    Box {
+                        IconButton(onClick = onMenuToggle, modifier = Modifier.size(28.dp)) {
+                            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more), modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        if (menuExpanded) {
+                            DropdownMenu(expanded = true, onDismissRequest = onMenuDismiss, content = menuContent)
+                        }
+                    }
+                }
+                val respondTimeText = if (showWordCount && item.respondTime >= 0) {
+                    stringResource(R.string.respondTime, item.respondTime)
+                } else {
+                    null
+                }
+                val chapterWordsText = if (showWordCount && item.chapterWordCount >= 0) {
+                    stringResource(R.string.change_source_chapter_words, item.chapterWordCount)
+                } else {
+                    null
+                }
+                val lastChapterText = item.getDisplayLastChapterTitle().takeIf { it.isNotBlank() }
+                val badges = buildList {
+                    chapterWordsText?.let { add(it) }
+                    respondTimeText?.let { add(it) }
+                }
+                if (lastChapterText != null || badges.isNotEmpty()) {
+                    Spacer(modifier = Modifier.height(AppSpacing.xxs))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (lastChapterText != null) {
+                            // 与当前源卡片同一口径：最新章用 xs / mutedForeground 裸文本
                             Text(
-                                text = item.originName,
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontFamily = fonts.heading,
-                                    fontWeight = FontWeight.Medium,
+                                text = lastChapterText,
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    fontFamily = fonts.body,
                                 ),
                                 modifier = Modifier.weight(1f),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
-                            if (showScoreButtons) {
+                        }
+                        badges.forEachIndexed { index, text ->
+                            if (index > 0 || lastChapterText != null) {
                                 Spacer(modifier = Modifier.width(AppSpacing.xs))
-                                IconButton(onClick = { onScoreChange(if (score > 0) 0 else 1) },
-                                    modifier = Modifier.size(24.dp)) {
-                                    Icon(imageVector = Icons.Outlined.ExpandLess, contentDescription = stringResource(R.string.like_source), tint = if (score > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.size(16.dp))
-                                }
-                                IconButton(onClick = { onScoreChange(if (score < 0) 0 else -1) },
-                                    modifier = Modifier.size(24.dp)) {
-                                    Icon(imageVector = Icons.Outlined.ExpandMore, contentDescription = stringResource(R.string.not_like_source), tint = if (score < 0) pageInfoColor() else MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.size(16.dp))
-                                }
                             }
-                            if (isCurrent) {
-                                Spacer(modifier = Modifier.width(AppSpacing.xs))
-                                Icon(imageVector = Icons.Outlined.Check, contentDescription = stringResource(R.string.change_source_current), modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
-                            } else {
-                                Spacer(modifier = Modifier.width(AppSpacing.xs))
-                                OutlinedButton(onClick = onClick, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.change_source_switch)) }
-                            }
-                            Spacer(modifier = Modifier.width(AppSpacing.xs))
-                            Box {
-                                IconButton(onClick = onMenuToggle, modifier = Modifier.size(28.dp)) {
-                                    Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more), modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                                }
-                                if (menuExpanded) {
-                                    DropdownMenu(expanded = true, onDismissRequest = onMenuDismiss, content = menuContent)
-                                }
-                            }
-                        }
-                        val respondTimeText = if (showWordCount && item.respondTime >= 0) {
-                            stringResource(R.string.respondTime, item.respondTime)
-                        } else {
-                            null
-                        }
-                        val chapterWordsText = if (showWordCount && item.chapterWordCount >= 0) {
-                            stringResource(R.string.change_source_chapter_words, item.chapterWordCount)
-                        } else {
-                            null
-                        }
-                        val lastChapterText = item.getDisplayLastChapterTitle().takeIf { it.isNotBlank() }
-                        val badges = buildList {
-                            chapterWordsText?.let { add(it) }
-                            respondTimeText?.let { add(it) }
-                        }
-                        if (lastChapterText != null || badges.isNotEmpty()) {
-                            Spacer(modifier = Modifier.height(AppSpacing.xxs))
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                if (lastChapterText != null) {
-                                    // 与当前源卡片同一口径：最新章用 xs / mutedForeground 裸文本
-                                    Text(
-                                        text = lastChapterText,
-                                        style = MaterialTheme.typography.bodySmall.copy(
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            fontFamily = fonts.body,
-                                        ),
-                                        modifier = Modifier.weight(1f),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                }
-                                badges.forEachIndexed { index, text ->
-                                    if (index > 0 || lastChapterText != null) {
-                                        Spacer(modifier = Modifier.width(AppSpacing.xs))
-                                    }
-                                    Badge(
-                                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                                        contentColor = MaterialTheme.colorScheme.onSurface,
-                                    ) {
-                                        Text(text = text)
-                                    }
-                                }
+                            Badge(
+                                containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                contentColor = MaterialTheme.colorScheme.onSurface,
+                            ) {
+                                Text(text = text)
                             }
                         }
                     }
-
+                }
+            }
         }
     }
 }
@@ -397,7 +405,6 @@ fun ChangeSourceBottomBar(
     onTop: () -> Unit,
     onBottom: () -> Unit,
 ) {
-
     val fonts = LocalAppFonts.current
     Row(
         modifier = Modifier

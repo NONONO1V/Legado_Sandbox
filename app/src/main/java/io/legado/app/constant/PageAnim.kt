@@ -19,5 +19,4 @@ object PageAnim {
     @Retention(AnnotationRetention.SOURCE)
     @IntDef(coverPageAnim, slidePageAnim, simulationPageAnim, scrollPageAnim, noAnim)
     annotation class Anim
-
 }

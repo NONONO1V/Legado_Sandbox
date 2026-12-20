@@ -23,5 +23,4 @@ interface CanvasRecorder {
     fun isLocked(): Boolean
 
     fun needRecord(): Boolean
-
 }

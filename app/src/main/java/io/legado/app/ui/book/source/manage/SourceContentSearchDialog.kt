@@ -9,7 +9,6 @@ import io.legado.app.ui.source.ContentSearchEngine
 import io.legado.app.ui.source.ContentSearchType
 import io.legado.app.ui.source.JsonSearchItem
 import io.legado.app.ui.source.SourceFieldItem
-import io.legado.app.utils.GSON
 import io.legado.app.utils.share
 import io.legado.app.utils.startActivity
 
@@ -30,7 +29,7 @@ class SourceContentSearchDialog : BaseContentSearchDialog() {
             "explore" to "发现",
             "info" to "详情",
             "toc" to "目录",
-            "content" to "正文"
+            "content" to "正文",
         )
 
         private val TAB_FIELDS = mapOf(
@@ -47,7 +46,7 @@ class SourceContentSearchDialog : BaseContentSearchDialog() {
                 "header" to "请求头",
                 "variableComment" to "变量说明",
                 "concurrentRate" to "并发率",
-                "jsLib" to "jsLib"
+                "jsLib" to "jsLib",
             ),
             "search" to listOf(
                 "searchUrl" to "搜索地址",
@@ -60,7 +59,7 @@ class SourceContentSearchDialog : BaseContentSearchDialog() {
                 "lastChapter" to "最新章节",
                 "intro" to "简介规则",
                 "coverUrl" to "封面规则",
-                "bookUrl" to "书籍URL"
+                "bookUrl" to "书籍URL",
             ),
             "explore" to listOf(
                 "exploreUrl" to "发现地址",
@@ -72,7 +71,7 @@ class SourceContentSearchDialog : BaseContentSearchDialog() {
                 "lastChapter" to "最新章节",
                 "intro" to "简介规则",
                 "coverUrl" to "封面规则",
-                "bookUrl" to "书籍URL"
+                "bookUrl" to "书籍URL",
             ),
             "info" to listOf(
                 "init" to "初始化",
@@ -85,7 +84,7 @@ class SourceContentSearchDialog : BaseContentSearchDialog() {
                 "coverUrl" to "封面规则",
                 "tocUrl" to "目录URL",
                 "canReName" to "允许修改书名作者",
-                "downloadUrls" to "下载地址"
+                "downloadUrls" to "下载地址",
             ),
             "toc" to listOf(
                 "preUpdateJs" to "更新之前JS",
@@ -97,7 +96,7 @@ class SourceContentSearchDialog : BaseContentSearchDialog() {
                 "updateTime" to "更新时间",
                 "isVip" to "是否VIP",
                 "isPay" to "购买标识",
-                "nextTocUrl" to "目录下一页规则"
+                "nextTocUrl" to "目录下一页规则",
             ),
             "content" to listOf(
                 "content" to "正文内容",
@@ -110,8 +109,8 @@ class SourceContentSearchDialog : BaseContentSearchDialog() {
                 "imageDecode" to "图片解密",
                 "webJs" to "WebView JS",
                 "payAction" to "购买操作",
-                "callBackJs" to "回调操作"
-            )
+                "callBackJs" to "回调操作",
+            ),
         )
     }
 
@@ -130,16 +129,18 @@ class SourceContentSearchDialog : BaseContentSearchDialog() {
                 for ((tabKey, fields) in TAB_FIELDS) {
                     for ((fieldKey, fieldName) in fields) {
                         val value = getFieldValue(jsonObj, tabKey, fieldKey) ?: continue
-                        items.add(SourceFieldItem(
-                            sourceName = sourceName,
-                            sourceUrl = sourceUrl,
-                            tabKey = tabKey,
-                            tabName = TAB_NAMES[tabKey] ?: tabKey,
-                            fieldKey = fieldKey,
-                            fieldName = fieldName,
-                            value = value,
-                            sourceGroup = sourceGroup
-                        ))
+                        items.add(
+                            SourceFieldItem(
+                                sourceName = sourceName,
+                                sourceUrl = sourceUrl,
+                                tabKey = tabKey,
+                                tabName = TAB_NAMES[tabKey] ?: tabKey,
+                                fieldKey = fieldKey,
+                                fieldName = fieldName,
+                                value = value,
+                                sourceGroup = sourceGroup,
+                            ),
+                        )
                     }
                 }
             }
@@ -147,18 +148,16 @@ class SourceContentSearchDialog : BaseContentSearchDialog() {
         }
     }
 
-    override suspend fun performSearch(query: String, allItems: List<SourceFieldItem>): List<SourceFieldItem> {
-        return if (searchByRuleField) {
-            ContentSearchEngine.searchFields(query, allItems)
-        } else {
-            ContentSearchEngine.searchJson(
-                query = query,
-                sourceItems = allItems,
-                jsonItems = allSources.map { (sourceName, sourceUrl, jsonObj) ->
-                    JsonSearchItem(sourceName, sourceUrl, jsonObj.toString())
-                }
-            )
-        }
+    override suspend fun performSearch(query: String, allItems: List<SourceFieldItem>): List<SourceFieldItem> = if (searchByRuleField) {
+        ContentSearchEngine.searchFields(query, allItems)
+    } else {
+        ContentSearchEngine.searchJson(
+            query = query,
+            sourceItems = allItems,
+            jsonItems = allSources.map { (sourceName, sourceUrl, jsonObj) ->
+                JsonSearchItem(sourceName, sourceUrl, jsonObj.toString())
+            },
+        )
     }
 
     override fun navigateToEdit(sourceUrl: String, tabKey: String?, fieldKey: String?) {

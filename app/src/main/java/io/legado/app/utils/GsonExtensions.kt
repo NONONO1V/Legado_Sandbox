@@ -30,7 +30,7 @@ val INITIAL_GSON: Gson by lazy {
     GsonBuilder()
         .registerTypeAdapter(
             object : TypeToken<Map<String?, Any?>?>() {}.type,
-            MapDeserializerDoubleAsIntFix()
+            MapDeserializerDoubleAsIntFix(),
         )
         .registerTypeAdapter(Int::class.java, IntJsonDeserializer())
         .registerTypeAdapter(String::class.java, StringJsonDeserializer())
@@ -60,58 +60,50 @@ val GSONStrict: Gson by lazy {
 
 inline fun <reified T> genericType(): Type = object : TypeToken<T>() {}.type
 
-inline fun <reified T> Gson.fromJsonObject(json: String?): Result<T> {
-    return kotlin.runCatching {
-        if (json == null) {
-            throw JsonSyntaxException("解析字符串为空")
-        }
-        fromJson(json, genericType<T>()) as T
+inline fun <reified T> Gson.fromJsonObject(json: String?): Result<T> = kotlin.runCatching {
+    if (json == null) {
+        throw JsonSyntaxException("解析字符串为空")
     }
+    fromJson(json, genericType<T>()) as T
 }
 
-inline fun <reified T> Gson.fromJsonArray(json: String?): Result<List<T>> {
-    return kotlin.runCatching {
-        if (json == null) {
-            throw JsonSyntaxException("解析字符串为空")
-        }
-        val type = TypeToken.getParameterized(List::class.java, T::class.java).type
-        val list = fromJson(json, type) as List<T?>
-        if (list.contains(null)) {
-            throw JsonSyntaxException(
-                "列表不能存在null元素，可能是json格式错误，通常为列表存在多余的逗号所致"
-            )
-        }
-        @Suppress("UNCHECKED_CAST")
-        list as List<T>
+inline fun <reified T> Gson.fromJsonArray(json: String?): Result<List<T>> = kotlin.runCatching {
+    if (json == null) {
+        throw JsonSyntaxException("解析字符串为空")
     }
+    val type = TypeToken.getParameterized(List::class.java, T::class.java).type
+    val list = fromJson(json, type) as List<T?>
+    if (list.contains(null)) {
+        throw JsonSyntaxException(
+            "列表不能存在null元素，可能是json格式错误，通常为列表存在多余的逗号所致",
+        )
+    }
+    @Suppress("UNCHECKED_CAST")
+    list as List<T>
 }
 
-inline fun <reified T> Gson.fromJsonObject(inputStream: InputStream?): Result<T> {
-    return kotlin.runCatching {
-        if (inputStream == null) {
-            throw JsonSyntaxException("解析流为空")
-        }
-        val reader = InputStreamReader(inputStream)
-        fromJson(reader, genericType<T>()) as T
+inline fun <reified T> Gson.fromJsonObject(inputStream: InputStream?): Result<T> = kotlin.runCatching {
+    if (inputStream == null) {
+        throw JsonSyntaxException("解析流为空")
     }
+    val reader = InputStreamReader(inputStream)
+    fromJson(reader, genericType<T>()) as T
 }
 
-inline fun <reified T> Gson.fromJsonArray(inputStream: InputStream?): Result<List<T>> {
-    return kotlin.runCatching {
-        if (inputStream == null) {
-            throw JsonSyntaxException("解析流为空")
-        }
-        val reader = InputStreamReader(inputStream)
-        val type = TypeToken.getParameterized(List::class.java, T::class.java).type
-        val list = fromJson(reader, type) as List<T?>
-        if (list.contains(null)) {
-            throw JsonSyntaxException(
-                "列表不能存在null元素，可能是json格式错误，通常为列表存在多余的逗号所致"
-            )
-        }
-        @Suppress("UNCHECKED_CAST")
-        list as List<T>
+inline fun <reified T> Gson.fromJsonArray(inputStream: InputStream?): Result<List<T>> = kotlin.runCatching {
+    if (inputStream == null) {
+        throw JsonSyntaxException("解析流为空")
     }
+    val reader = InputStreamReader(inputStream)
+    val type = TypeToken.getParameterized(List::class.java, T::class.java).type
+    val list = fromJson(reader, type) as List<T?>
+    if (list.contains(null)) {
+        throw JsonSyntaxException(
+            "列表不能存在null元素，可能是json格式错误，通常为列表存在多余的逗号所致",
+        )
+    }
+    @Suppress("UNCHECKED_CAST")
+    list as List<T>
 }
 
 /**
@@ -119,18 +111,16 @@ inline fun <reified T> Gson.fromJsonArray(inputStream: InputStream?): Result<Lis
  * 以 [ 开头的按数组解析返回全部元素，否则按单对象包装为单元素列表返回。
  * 供网络/本地导入、编辑页粘贴等"一份内容可能是一个源也可能是一批源"的场景统一使用。
  */
-inline fun <reified T> Gson.fromJsonArrayOrObject(json: String?): Result<List<T>> {
-    return kotlin.runCatching {
-        if (json == null) {
-            throw JsonSyntaxException("解析字符串为空")
-        }
-        // 先剥掉前导空白与 UTF-8 BOM，避免带 BOM 的数组被误判为单对象
-        val content = json.trimStart().removePrefix("\uFEFF")
-        if (content.isJsonArray()) {
-            fromJsonArray<T>(content).getOrThrow()
-        } else {
-            listOf(fromJsonObject<T>(content).getOrThrow())
-        }
+inline fun <reified T> Gson.fromJsonArrayOrObject(json: String?): Result<List<T>> = kotlin.runCatching {
+    if (json == null) {
+        throw JsonSyntaxException("解析字符串为空")
+    }
+    // 先剥掉前导空白与 UTF-8 BOM，避免带 BOM 的数组被误判为单对象
+    val content = json.trimStart().removePrefix("\uFEFF")
+    if (content.isJsonArray()) {
+        fromJsonArray<T>(content).getOrThrow()
+    } else {
+        listOf(fromJsonObject<T>(content).getOrThrow())
     }
 }
 
@@ -159,15 +149,12 @@ class StringJsonDeserializer : JsonDeserializer<String?> {
     override fun deserialize(
         json: JsonElement,
         typeOfT: Type,
-        context: JsonDeserializationContext?
-    ): String? {
-        return when {
-            json.isJsonPrimitive -> json.asString
-            json.isJsonNull -> null
-            else -> json.toString()
-        }
+        context: JsonDeserializationContext?,
+    ): String? = when {
+        json.isJsonPrimitive -> json.asString
+        json.isJsonNull -> null
+        else -> json.toString()
     }
-
 }
 
 /**
@@ -178,35 +165,31 @@ class IntJsonDeserializer : JsonDeserializer<Int?> {
     override fun deserialize(
         json: JsonElement,
         typeOfT: Type?,
-        context: JsonDeserializationContext?
-    ): Int? {
-        return when {
-            json.isJsonPrimitive -> {
-                val prim = json.asJsonPrimitive
-                if (prim.isNumber) {
-                    prim.asNumber.toInt()
-                } else {
-                    null
-                }
+        context: JsonDeserializationContext?,
+    ): Int? = when {
+        json.isJsonPrimitive -> {
+            val prim = json.asJsonPrimitive
+            if (prim.isNumber) {
+                prim.asNumber.toInt()
+            } else {
+                null
             }
-
-            else -> null
         }
-    }
 
+        else -> null
+    }
 }
 
 /**
  * 修复Int变为Double的问题
  */
-class MapDeserializerDoubleAsIntFix :
-    JsonDeserializer<Map<String, Any?>?> {
+class MapDeserializerDoubleAsIntFix : JsonDeserializer<Map<String, Any?>?> {
 
     @Throws(JsonParseException::class)
     override fun deserialize(
         jsonElement: JsonElement,
         type: Type,
-        jsonDeserializationContext: JsonDeserializationContext
+        jsonDeserializationContext: JsonDeserializationContext,
     ): Map<String, Any?>? {
         @Suppress("unchecked_cast")
         return read(jsonElement) as? Map<String, Any?>
@@ -262,5 +245,4 @@ class MapDeserializerDoubleAsIntFix :
         }
         return null
     }
-
 }

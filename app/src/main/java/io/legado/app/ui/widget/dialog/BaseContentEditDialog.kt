@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.widget.dialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 
@@ -283,7 +284,6 @@ abstract class BaseContentEditDialog : BaseComposeDialogFragment() {
 
     @Composable
     override fun ComposeDialogContent() {
-
         // 内容加载必须先跑：子类在 onContentReady 里写文本、挂加载态
         LaunchedEffect(Unit) { onContentReady() }
 
@@ -310,121 +310,119 @@ abstract class BaseContentEditDialog : BaseComposeDialogFragment() {
             shape = RectangleShape,
         ) {
             Column(modifier = Modifier.fillMaxSize()) {
+                TopAppBar(
+                    title = {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.clickable(enabled = onTitleClick != null) { onTitleClick?.invoke() },
+                        ) {
+                            Text(
+                                text = currentTitle(),
+                                style = MaterialTheme.typography.titleLarge,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f, fill = false),
+                            )
+                            Spacer(modifier = Modifier.width(AppSpacing.xs))
+                            Icon(
+                                imageVector = Icons.Outlined.ExpandMore,
+                                contentDescription = null,
+                                modifier = Modifier.size(AppIcons.md),
+                            )
+                        }
+                    },
+                    navigationIcon = {
+                        IconButton(onClick = { closeDialog() }) {
+                            Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                        }
+                    },
+                    actions = {
+                        IconButton(onClick = { searchVisible = !searchVisible }) {
+                            Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
+                        }
+                        if (showFullscreenEdit) {
+                            IconButton(onClick = { openCodeEditor() }) {
+                                Icon(imageVector = Icons.Outlined.Code, contentDescription = stringResource(R.string.edit_content))
+                            }
+                        }
+                        if (!isReadOnly) {
+                            IconButton(onClick = { saveFromUi() }) {
+                                Icon(imageVector = Icons.Outlined.Save, contentDescription = stringResource(R.string.action_save))
+                            }
+                        }
+                        IconButton(onClick = { moreExpanded = true }) {
+                            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                        }
+                        DropdownMenu(expanded = moreExpanded, onDismissRequest = { moreExpanded = false }) {
+                            if (!isReadOnly) {
+                                DropdownMenuItem(onClick = {
+                                    moreExpanded = false
+                                    onReset()
+                                }, text = { Text(text = stringResource(R.string.reset)) })
+                            }
+                            DropdownMenuItem(onClick = {
+                                moreExpanded = false
+                                copyAll()
+                            }, text = { Text(text = stringResource(R.string.copy_all)) })
+                        }
+                    },
+                )
 
-        TopAppBar(
-            title = {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.clickable(enabled = onTitleClick != null) { onTitleClick?.invoke() },
-                ) {
-                    Text(
-                        text = currentTitle(),
-                        style = MaterialTheme.typography.titleLarge,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false),
+                if (searchVisible) {
+                    SearchBar(
+                        query = searchInput,
+                        onQueryChange = { searchInput = it },
+                        activeIndex = activeMatch,
+                        total = matches.size,
+                        onPrev = { navigateMatch(-1) },
+                        onNext = { navigateMatch(1) },
+                        onClose = {
+                            searchVisible = false
+                            searchInput = ""
+                        },
                     )
-                    Spacer(modifier = Modifier.width(AppSpacing.xs))
-                    Icon(
-                        imageVector = Icons.Outlined.ExpandMore,
-                        contentDescription = null,
-                        modifier = Modifier.size(AppIcons.md),
+                }
+
+                Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
+                    M3CodeInput(
+                        value = editorText,
+                        onValueChange = { editorText = it },
+                        patterns = syntaxPatterns,
+                        modifier = Modifier.fillMaxSize(),
+                        minHeight = 0,
+                        enabled = !isReadOnly,
+                        scrollState = editorScroll,
+                        matchSpans = matches,
+                        activeMatchSpan = matches.getOrNull(activeMatch),
+                        revealOffset = revealRequest,
+                        // 正文紧贴顶栏：顶部不留白，与帮助弹窗「正文从顶栏下缘开始」一致；
+                        // 左右与底部仍留一档，正文不贴边、末行不被圆角压住
+                        contentPadding = PaddingValues(
+                            start = AppSpacing.sm,
+                            end = AppSpacing.sm,
+                            bottom = AppSpacing.sm,
+                        ),
+                        outlined = false,
+                    )
+                    if (loadingState) {
+                        CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+                    }
+                }
+
+                ContentOverlay()
+
+                errorMessage?.let { message ->
+                    AlertDialog(
+                        onDismissRequest = { errorMessage = null },
+                        title = { Text(text = stringResource(R.string.error)) },
+                        text = { Text(text = message) },
+                        confirmButton = {
+                            TextButton(onClick = { errorMessage = null }) {
+                                Text(text = stringResource(R.string.confirm))
+                            }
+                        },
                     )
                 }
-            },
-            navigationIcon = {
-                IconButton(onClick = { closeDialog() }) {
-                    Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
-                }
-            },
-            actions = {
-                IconButton(onClick = { searchVisible = !searchVisible }) {
-                    Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
-                }
-                if (showFullscreenEdit) {
-                    IconButton(onClick = { openCodeEditor() }) {
-                        Icon(imageVector = Icons.Outlined.Code, contentDescription = stringResource(R.string.edit_content))
-                    }
-                }
-                if (!isReadOnly) {
-                    IconButton(onClick = { saveFromUi() }) {
-                        Icon(imageVector = Icons.Outlined.Save, contentDescription = stringResource(R.string.action_save))
-                    }
-                }
-                IconButton(onClick = { moreExpanded = true }) {
-                    Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
-                }
-                DropdownMenu(expanded = moreExpanded, onDismissRequest = { moreExpanded = false }) {
-                    if (!isReadOnly) {
-                        DropdownMenuItem(onClick = {
-                            moreExpanded = false
-                            onReset()
-                        }, text = { Text(text = stringResource(R.string.reset)) })
-                    }
-                    DropdownMenuItem(onClick = {
-                        moreExpanded = false
-                        copyAll()
-                    }, text = { Text(text = stringResource(R.string.copy_all)) })
-                }
-            },
-        )
-
-                            if (searchVisible) {
-                                SearchBar(
-                                    query = searchInput,
-                                    onQueryChange = { searchInput = it },
-                                    activeIndex = activeMatch,
-                                    total = matches.size,
-                                    onPrev = { navigateMatch(-1) },
-                                    onNext = { navigateMatch(1) },
-                                    onClose = {
-                                        searchVisible = false
-                                        searchInput = ""
-                                    },
-                                )
-                            }
-
-                            Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
-                                M3CodeInput(
-                                    value = editorText,
-                                    onValueChange = { editorText = it },
-                                    patterns = syntaxPatterns,
-                                    modifier = Modifier.fillMaxSize(),
-                                    minHeight = 0,
-                                    enabled = !isReadOnly,
-                                    scrollState = editorScroll,
-                                    matchSpans = matches,
-                                    activeMatchSpan = matches.getOrNull(activeMatch),
-                                    revealOffset = revealRequest,
-                                    // 正文紧贴顶栏：顶部不留白，与帮助弹窗「正文从顶栏下缘开始」一致；
-                                    // 左右与底部仍留一档，正文不贴边、末行不被圆角压住
-                                    contentPadding = PaddingValues(
-                                        start = AppSpacing.sm,
-                                        end = AppSpacing.sm,
-                                        bottom = AppSpacing.sm,
-                                    ),
-                                    outlined = false,
-                                )
-                                if (loadingState) {
-                                    CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
-                                }
-                            }
-
-                            ContentOverlay()
-
-                            errorMessage?.let { message ->
-                                                AlertDialog(
-                                    onDismissRequest = { errorMessage = null },
-                                    title = { Text(text = stringResource(R.string.error)) },
-                                    text = { Text(text = message) },
-                                    confirmButton = {
-                                        TextButton(onClick = { errorMessage = null }) {
-                                            Text(text = stringResource(R.string.confirm))
-                                        }
-                                    },
-                                )
-                            }
-
             }
         }
     }
@@ -463,7 +461,9 @@ private fun SearchBar(
         )
         // 与旧版口径一致：没有命中且有关键词时显示 0，关键词为空时留白
         Text(
-            text = if (total == 0 && query.isNotEmpty()) "0" else if (total > 0) {
+            text = if (total == 0 && query.isNotEmpty()) {
+                "0"
+            } else if (total > 0) {
                 "${activeIndex + 1}/$total"
             } else {
                 ""

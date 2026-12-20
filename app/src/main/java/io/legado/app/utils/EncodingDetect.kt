@@ -60,9 +60,7 @@ object EncodingDetect {
     /**
      * 得到文件的编码
      */
-    fun getEncode(filePath: String): String {
-        return getEncode(File(filePath))
-    }
+    fun getEncode(filePath: String): String = getEncode(File(filePath))
 
     /**
      * 得到文件的编码

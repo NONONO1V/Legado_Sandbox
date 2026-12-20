@@ -24,7 +24,7 @@ class TxtTocRuleContentSearchDialog : BaseContentSearchDialog() {
     companion object {
         private val TAB_NAMES = mapOf(
             "base" to "基本",
-            "rule" to "规则"
+            "rule" to "规则",
         )
 
         private val TAB_FIELDS = mapOf(
@@ -32,13 +32,13 @@ class TxtTocRuleContentSearchDialog : BaseContentSearchDialog() {
                 "name" to "名称",
                 "enable" to "启用状态",
                 "id" to "ID",
-                "serialNumber" to "排序"
+                "serialNumber" to "排序",
             ),
             "rule" to listOf(
                 "rule" to "目录正则",
                 "replacement" to "替换规则",
-                "example" to "示例"
-            )
+                "example" to "示例",
+            ),
         )
     }
 
@@ -67,8 +67,8 @@ class TxtTocRuleContentSearchDialog : BaseContentSearchDialog() {
                                     tabName = TAB_NAMES[tabKey] ?: tabKey,
                                     fieldKey = fieldKey,
                                     fieldName = fieldName,
-                                    value = value
-                                )
+                                    value = value,
+                                ),
                             )
                         }
                     }
@@ -80,7 +80,7 @@ class TxtTocRuleContentSearchDialog : BaseContentSearchDialog() {
 
     override suspend fun performSearch(
         query: String,
-        allItems: List<SourceFieldItem>
+        allItems: List<SourceFieldItem>,
     ): List<SourceFieldItem> {
         return if (searchByRuleField) {
             ContentSearchEngine.searchFields(query, allItems)
@@ -94,9 +94,9 @@ class TxtTocRuleContentSearchDialog : BaseContentSearchDialog() {
                     JsonSearchItem(
                         sourceName = rule.name,
                         sourceUrl = ruleId,
-                        json = json
+                        json = json,
                     )
-                }
+                },
             )
         }
     }
@@ -116,16 +116,14 @@ class TxtTocRuleContentSearchDialog : BaseContentSearchDialog() {
         }
     }
 
-    private fun getFieldValue(rule: TxtTocRule, fieldKey: String): String? {
-        return when (fieldKey) {
-            "name" -> rule.name
-            "enable" -> if (rule.enable) "启用" else "禁用"
-            "id" -> rule.id.toString()
-            "serialNumber" -> rule.serialNumber.toString()
-            "rule" -> rule.rule
-            "replacement" -> rule.replacement
-            "example" -> rule.example
-            else -> null
-        }
+    private fun getFieldValue(rule: TxtTocRule, fieldKey: String): String? = when (fieldKey) {
+        "name" -> rule.name
+        "enable" -> if (rule.enable) "启用" else "禁用"
+        "id" -> rule.id.toString()
+        "serialNumber" -> rule.serialNumber.toString()
+        "rule" -> rule.rule
+        "replacement" -> rule.replacement
+        "example" -> rule.example
+        else -> null
     }
 }

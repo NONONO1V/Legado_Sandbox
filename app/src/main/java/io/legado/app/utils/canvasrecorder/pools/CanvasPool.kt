@@ -17,5 +17,4 @@ class CanvasPool(size: Int) {
         canvas.restoreToCount(1)
         pool.release(canvas)
     }
-
 }

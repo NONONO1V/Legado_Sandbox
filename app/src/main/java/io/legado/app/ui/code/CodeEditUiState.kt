@@ -114,8 +114,7 @@ data class CodeTabOption(
     @StringRes val labelRes: Int,
     val literalLabel: String = "",
 ) {
-    fun label(context: Context): String =
-        if (labelRes != 0) context.getString(labelRes) else literalLabel
+    fun label(context: Context): String = if (labelRes != 0) context.getString(labelRes) else literalLabel
 }
 
 /** 一个规则字段：值与 [CodeTabOption] 同构。 */
@@ -124,8 +123,7 @@ data class CodeFieldOption(
     @StringRes val labelRes: Int,
     val literalLabel: String = "",
 ) {
-    fun label(context: Context): String =
-        if (labelRes != 0) context.getString(labelRes) else literalLabel
+    fun label(context: Context): String = if (labelRes != 0) context.getString(labelRes) else literalLabel
 }
 
 /**
@@ -137,8 +135,7 @@ data class CodeOption(
     val value: String,
     val literalLabel: String = "",
 ) {
-    fun label(context: Context): String =
-        if (labelRes != 0) context.getString(labelRes) else literalLabel
+    fun label(context: Context): String = if (labelRes != 0) context.getString(labelRes) else literalLabel
 }
 
 /**
@@ -171,8 +168,7 @@ object CodeFieldCatalog {
         CodeOption(R.string.help_rule_regex, "regexHelp"),
     )
 
-    fun helpActions(context: Context): List<SelectItem<String>> =
-        helps.map { SelectItem(it.label(context), it.value) }
+    fun helpActions(context: Context): List<SelectItem<String>> = helps.map { SelectItem(it.label(context), it.value) }
 
     fun tabs(sourceType: String?): List<CodeTabOption> = when (sourceType) {
         BOOK_SOURCE -> BookEditTab.entries.map { CodeTabOption(it.key, it.labelRes) }

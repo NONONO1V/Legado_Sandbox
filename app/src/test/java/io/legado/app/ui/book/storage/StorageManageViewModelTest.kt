@@ -59,7 +59,7 @@ class StorageManageViewModelTest {
         viewModel.requestClear(CacheType.BOOK_CACHE, detailId = "book-1")
         assertEquals(
             StorageDialogState.ClearConfirm(CacheType.BOOK_CACHE, "book-1"),
-            viewModel.dialog.value
+            viewModel.dialog.value,
         )
 
         viewModel.requestClearAll()
@@ -96,7 +96,7 @@ class StorageManageViewModelTest {
 
         assertEquals(
             listOf(FakeStorageDataProvider.Cleared(CacheType.TTS_CACHE, "engine-9")),
-            dataProvider.cleared
+            dataProvider.cleared,
         )
         viewModel.uiState.test {
             assertEquals(StorageUiState.Idle, awaitItem())
@@ -113,7 +113,7 @@ class StorageManageViewModelTest {
 
         assertEquals(
             listOf(FakeStorageDataProvider.Cleared(CacheType.LOG_CACHE, null)),
-            dataProvider.cleared
+            dataProvider.cleared,
         )
     }
 
@@ -182,8 +182,8 @@ private class FakeStorageDataProvider : StorageDataProvider {
             name = "测试书籍",
             meta = "12 章",
             size = 100L,
-            formattedSize = "100 b"
-        )
+            formattedSize = "100 b",
+        ),
     )
 
     override suspend fun clear(type: CacheType, detailId: String?) {

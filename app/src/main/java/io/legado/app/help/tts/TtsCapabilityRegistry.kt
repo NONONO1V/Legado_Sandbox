@@ -3,7 +3,7 @@ package io.legado.app.help.tts
 internal data class TtsCapabilitySpec(
     val id: String,
     val version: Int,
-    val dependencies: Set<String> = emptySet()
+    val dependencies: Set<String> = emptySet(),
 ) {
     val versionedId: String get() = "$id@$version"
 }
@@ -20,19 +20,19 @@ object TtsCapabilityRegistry {
         TtsCapabilitySpec(
             TtsEngineCapability.PERFORMANCE_INSTRUCTION,
             1,
-            setOf(TtsEngineCapability.SCENE_CONTEXT)
+            setOf(TtsEngineCapability.SCENE_CONTEXT),
         ),
         TtsCapabilitySpec(TtsEngineCapability.STYLE_TAGS, 1),
         TtsCapabilitySpec(TtsEngineCapability.EMOTION, 1),
         TtsCapabilitySpec(
             TtsEngineCapability.EMOTION_INTENSITY,
             1,
-            setOf(TtsEngineCapability.EMOTION)
+            setOf(TtsEngineCapability.EMOTION),
         ),
         TtsCapabilitySpec(TtsEngineCapability.CASTING_METADATA, 1),
         TtsCapabilitySpec(TtsEngineCapability.SYNTHESIS_SPEED, 1),
         TtsCapabilitySpec(TtsEngineCapability.SYNTHESIS_VOLUME, 1),
-        TtsCapabilitySpec(TtsEngineCapability.SYNTHESIS_PITCH, 1)
+        TtsCapabilitySpec(TtsEngineCapability.SYNTHESIS_PITCH, 1),
     ).associateBy { it.id }
 
     fun canonicalId(raw: String): String = raw
@@ -57,8 +57,7 @@ object TtsCapabilityRegistry {
         return specs.keys.filterTo(linkedSetOf()) { it in resolved }
     }
 
-    fun supports(declared: Iterable<String>, capability: String): Boolean =
-        canonicalId(capability) in normalize(declared)
+    fun supports(declared: Iterable<String>, capability: String): Boolean = canonicalId(capability) in normalize(declared)
 
     fun versioned(declared: Iterable<String>): List<String> = normalize(declared)
         .map { specs.getValue(it).versionedId }

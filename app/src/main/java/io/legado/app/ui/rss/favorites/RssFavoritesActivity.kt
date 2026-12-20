@@ -1,4 +1,5 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.rss.favorites
 
 import androidx.compose.foundation.layout.Arrangement
@@ -157,32 +158,32 @@ private fun RssFavoritesScreen(
         topBar = {
             Column {
                 TopAppBar(
-                        colors = TopAppBarDefaults.topAppBarColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                        ),
-                        title = { Text(text = stringResource(R.string.favorites), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                        navigationIcon = {
-                                        IconButton(onClick = onBackClick) {
-                                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                                        }
-                                    },
-                        actions = {
-                                        Box {
-                                            IconButton(onClick = { menuExpanded = true }, enabled = groups.isNotEmpty()) {
-                                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
-                                            }
-                                            FavoritesOverflowMenu(
-                                                expanded = menuExpanded,
-                                                onDismissRequest = { menuExpanded = false },
-                                                groups = groups,
-                                                selectedIndex = selectedIndex,
-                                                onSelectGroup = { selectedIndex = it },
-                                                onDeleteGroup = { pendingDelete = PendingDelete.Group },
-                                                onDeleteAll = { pendingDelete = PendingDelete.All },
-                                            )
-                                        }
-                                    },
-                    )
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    ),
+                    title = { Text(text = stringResource(R.string.favorites), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                    navigationIcon = {
+                        IconButton(onClick = onBackClick) {
+                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        }
+                    },
+                    actions = {
+                        Box {
+                            IconButton(onClick = { menuExpanded = true }, enabled = groups.isNotEmpty()) {
+                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                            }
+                            FavoritesOverflowMenu(
+                                expanded = menuExpanded,
+                                onDismissRequest = { menuExpanded = false },
+                                groups = groups,
+                                selectedIndex = selectedIndex,
+                                onSelectGroup = { selectedIndex = it },
+                                onDeleteGroup = { pendingDelete = PendingDelete.Group },
+                                onDeleteAll = { pendingDelete = PendingDelete.All },
+                            )
+                        }
+                    },
+                )
                 // 只有一个分组时没有可切的，旧版同样是 gone
                 if (groups.size > 1) {
                     PrimaryScrollableTabRow(

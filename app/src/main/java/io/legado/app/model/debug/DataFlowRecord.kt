@@ -14,7 +14,8 @@ enum class DataFlowStage(val displayName: String, val icon: String, val order: I
     EXPLORE("发现阶段", "📚", 2),
     BOOK_INFO("详情阶段", "📖", 3),
     TOC("目录阶段", "📑", 4),
-    CONTENT("正文阶段", "📄", 5);
+    CONTENT("正文阶段", "📄", 5),
+    ;
 
     companion object {
         fun fromOrder(order: Int): DataFlowStage? = entries.find { it.order == order }
@@ -39,17 +40,13 @@ data class FieldFillRecord(
     val originalValue: String? = null,
     val time: Long = System.currentTimeMillis(),
     val isError: Boolean = false,
-    val errorMessage: String? = null
+    val errorMessage: String? = null,
 ) {
     fun hasChange(): Boolean = result != originalValue
 
-    fun getResultPreview(maxLength: Int = 50): String? {
-        return result?.take(maxLength)?.let { if (result.length > maxLength) "$it..." else it }
-    }
+    fun getResultPreview(maxLength: Int = 50): String? = result?.take(maxLength)?.let { if (result.length > maxLength) "$it..." else it }
 
-    fun getRulePreview(maxLength: Int = 30): String? {
-        return rule?.take(maxLength)?.let { if (rule.length > maxLength) "$it..." else it }
-    }
+    fun getRulePreview(maxLength: Int = 30): String? = rule?.take(maxLength)?.let { if (rule.length > maxLength) "$it..." else it }
 }
 
 /**
@@ -62,7 +59,7 @@ data class StageDataFlow(
     val stage: DataFlowStage,
     val fields: List<FieldFillRecord> = emptyList(),
     val startTime: Long = System.currentTimeMillis(),
-    val endTime: Long? = null
+    val endTime: Long? = null,
 ) {
     val duration: Long? get() = endTime?.let { it - startTime }
 
@@ -92,28 +89,22 @@ data class BookDataFlow(
     val sourceName: String? = null,
     val stages: List<StageDataFlow> = emptyList(),
     val startTime: Long = System.currentTimeMillis(),
-    val endTime: Long? = null
+    val endTime: Long? = null,
 ) {
     val duration: Long? get() = endTime?.let { it - startTime }
 
     fun getStage(stage: DataFlowStage): StageDataFlow? = stages.find { it.stage == stage }
 
-    fun getAllFields(): List<Pair<DataFlowStage, FieldFillRecord>> {
-        return stages.flatMap { stage ->
-            stage.fields.map { field -> Pair(stage.stage, field) }
-        }
+    fun getAllFields(): List<Pair<DataFlowStage, FieldFillRecord>> = stages.flatMap { stage ->
+        stage.fields.map { field -> Pair(stage.stage, field) }
     }
 
-    fun getAllChangedFields(): List<Pair<DataFlowStage, FieldFillRecord>> {
-        return stages.flatMap { stage ->
-            stage.getChangedFields().map { field -> Pair(stage.stage, field) }
-        }
+    fun getAllChangedFields(): List<Pair<DataFlowStage, FieldFillRecord>> = stages.flatMap { stage ->
+        stage.getChangedFields().map { field -> Pair(stage.stage, field) }
     }
 
-    fun getAllErrors(): List<Pair<DataFlowStage, FieldFillRecord>> {
-        return stages.flatMap { stage ->
-            stage.getErrorFields().map { field -> Pair(stage.stage, field) }
-        }
+    fun getAllErrors(): List<Pair<DataFlowStage, FieldFillRecord>> = stages.flatMap { stage ->
+        stage.getErrorFields().map { field -> Pair(stage.stage, field) }
     }
 
     fun hasAnyError(): Boolean = stages.any { it.hasAnyError() }
@@ -122,30 +113,28 @@ data class BookDataFlow(
         val changedCount = getAllChangedFields().size
         val errorCount = getAllErrors().size
         return "共${stages.size}个阶段，${changedCount}个字段变更" +
-               if (errorCount > 0) "，${errorCount}个错误" else ""
+            if (errorCount > 0) "，${errorCount}个错误" else ""
     }
 
-    fun formatDisplay(): String {
-        return buildString {
-            appendLine("┌─────────────────────────────────────────────────────┐")
-            appendLine("│                    Book 对象填充过程                  │")
-            appendLine("├─────────────────────────────────────────────────────┤")
-            appendLine("│                                                     │")
+    fun formatDisplay(): String = buildString {
+        appendLine("┌─────────────────────────────────────────────────────┐")
+        appendLine("│                    Book 对象填充过程                  │")
+        appendLine("├─────────────────────────────────────────────────────┤")
+        appendLine("│                                                     │")
 
-            stages.sortedBy { it.stage.order }.forEach { stage ->
-                appendLine("│  [${stage.stage.icon}${stage.stage.displayName}]")
-                stage.fields.forEach { field ->
-                    val changeIndicator = if (field.hasChange()) "←" else "="
-                    val ruleStr = field.getRulePreview()?.let { " rule: $it" } ?: ""
-                    val resultStr = field.getResultPreview() ?: "(空)"
-                    val errorStr = if (field.isError) " ❌" else ""
-                    appendLine("│  ├── ${field.fieldName}: \"$resultStr\" $changeIndicator$ruleStr$errorStr")
-                }
-                appendLine("│                                                     │")
+        stages.sortedBy { it.stage.order }.forEach { stage ->
+            appendLine("│  [${stage.stage.icon}${stage.stage.displayName}]")
+            stage.fields.forEach { field ->
+                val changeIndicator = if (field.hasChange()) "←" else "="
+                val ruleStr = field.getRulePreview()?.let { " rule: $it" } ?: ""
+                val resultStr = field.getResultPreview() ?: "(空)"
+                val errorStr = if (field.isError) " ❌" else ""
+                appendLine("│  ├── ${field.fieldName}: \"$resultStr\" $changeIndicator$ruleStr$errorStr")
             }
-
-            appendLine("└─────────────────────────────────────────────────────┘")
+            appendLine("│                                                     │")
         }
+
+        appendLine("└─────────────────────────────────────────────────────┘")
     }
 }
 
@@ -157,16 +146,17 @@ fun MutableList<FieldFillRecord>.recordField(
     original: String? = null,
     truncate: Boolean = false,
     isError: Boolean = false,
-    errorMessage: String? = null
+    errorMessage: String? = null,
 ) {
     val truncateFn: (String?) -> String? = if (truncate) { v -> v?.take(100) } else { v -> v }
-    add(FieldFillRecord(
-        fieldName = fieldName,
-        rule = rule,
-        result = truncateFn(result),
-        originalValue = truncateFn(original?.ifEmpty { null }),
-        isError = isError,
-        errorMessage = errorMessage
-    ))
+    add(
+        FieldFillRecord(
+            fieldName = fieldName,
+            rule = rule,
+            result = truncateFn(result),
+            originalValue = truncateFn(original?.ifEmpty { null }),
+            isError = isError,
+            errorMessage = errorMessage,
+        ),
+    )
 }
-

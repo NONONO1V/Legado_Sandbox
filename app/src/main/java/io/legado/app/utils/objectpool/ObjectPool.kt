@@ -7,5 +7,4 @@ interface ObjectPool<T> {
     fun recycle(target: T)
 
     fun create(): T
-
 }

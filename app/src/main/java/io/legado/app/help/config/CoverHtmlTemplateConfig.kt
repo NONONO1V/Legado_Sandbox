@@ -10,7 +10,7 @@ import java.io.File
 
 /**
  * HTML封面模板配置管理类
- * 
+ *
  * 负责管理HTML封面模板的增删改查和持久化存储
  * 支持多个模板存储，用户可选择当前使用的模板
  */
@@ -32,16 +32,14 @@ object CoverHtmlTemplateConfig {
     /**
      * 获取默认模板列表
      */
-    private fun getDefaultTemplates(): List<Template> {
-        return listOf(
-            Template(
-                id = "default",
-                name = "默认模板",
-                htmlCode = DefaultData.coverHtmlTemplate,
-                isSelected = true
-            )
-        )
-    }
+    private fun getDefaultTemplates(): List<Template> = listOf(
+        Template(
+            id = "default",
+            name = "默认模板",
+            htmlCode = DefaultData.coverHtmlTemplate,
+            isSelected = true,
+        ),
+    )
 
     /**
      * 从文件加载模板列表
@@ -68,7 +66,7 @@ object CoverHtmlTemplateConfig {
 
     /**
      * 添加模板
-     * 
+     *
      * @param template 模板对象
      */
     fun addTemplate(template: Template) {
@@ -81,7 +79,7 @@ object CoverHtmlTemplateConfig {
 
     /**
      * 更新模板
-     * 
+     *
      * @param template 更新后的模板对象
      */
     fun updateTemplate(template: Template) {
@@ -94,7 +92,7 @@ object CoverHtmlTemplateConfig {
 
     /**
      * 删除模板
-     * 
+     *
      * @param index 模板索引
      */
     fun deleteTemplate(index: Int) {
@@ -110,7 +108,7 @@ object CoverHtmlTemplateConfig {
 
     /**
      * 删除模板
-     * 
+     *
      * @param id 模板ID
      */
     fun deleteTemplateById(id: String) {
@@ -122,7 +120,7 @@ object CoverHtmlTemplateConfig {
 
     /**
      * 设置当前使用的模板
-     * 
+     *
      * @param id 模板ID
      */
     fun setSelectedTemplate(id: String) {
@@ -132,34 +130,28 @@ object CoverHtmlTemplateConfig {
 
     /**
      * 获取当前选中的模板
-     * 
+     *
      * @return 当前选中的模板，若无则返回第一个模板
      */
-    fun getSelectedTemplate(): Template {
-        return templateList.find { it.isSelected } ?: templateList.firstOrNull()
+    fun getSelectedTemplate(): Template = templateList.find { it.isSelected } ?: templateList.firstOrNull()
         ?: getDefaultTemplates().first()
-    }
 
     /**
      * 根据ID获取模板
-     * 
+     *
      * @param id 模板ID
      * @return 模板对象，若不存在则返回null
      */
-    fun getTemplateById(id: String): Template? {
-        return templateList.find { it.id == id }
-    }
+    fun getTemplateById(id: String): Template? = templateList.find { it.id == id }
 
     /**
      * 生成新模板ID
      */
-    fun generateId(): String {
-        return System.currentTimeMillis().toString()
-    }
+    fun generateId(): String = System.currentTimeMillis().toString()
 
     /**
      * HTML封面模板数据类
-     * 
+     *
      * @property id 唯一标识
      * @property name 模板名称
      * @property htmlCode HTML代码模板，支持 {{bookName}} 和 {{author}} 变量
@@ -170,12 +162,10 @@ object CoverHtmlTemplateConfig {
         var id: String = "",
         var name: String = "",
         var htmlCode: String = "",
-        var isSelected: Boolean = false
+        var isSelected: Boolean = false,
     ) {
 
-        override fun hashCode(): Int {
-            return GSON.toJson(this).hashCode()
-        }
+        override fun hashCode(): Int = GSON.toJson(this).hashCode()
 
         override fun equals(other: Any?): Boolean {
             if (other is Template) {
@@ -183,7 +173,5 @@ object CoverHtmlTemplateConfig {
             }
             return false
         }
-
     }
-
 }

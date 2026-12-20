@@ -32,7 +32,9 @@ import io.legado.app.utils.toastOnUi
  * 2. ViewModel LiveData → [ExploreShowController] 的状态桥接；
  * 3. [GroupSelectDialog] 回调。
  */
-class ExploreShowActivity : BaseComposeActivity(), GroupSelectDialog.CallBack {
+class ExploreShowActivity :
+    BaseComposeActivity(),
+    GroupSelectDialog.CallBack {
 
     companion object {
         private const val REQUEST_CODE_ADD_ALL_TO_SHELF = 1001
@@ -48,7 +50,7 @@ class ExploreShowActivity : BaseComposeActivity(), GroupSelectDialog.CallBack {
             viewModel = viewModel,
             actions = actions,
             initialArgs = buildInitArgs(),
-            scope = viewModel.viewModelScope
+            scope = viewModel.viewModelScope,
         )
     }
 
@@ -83,7 +85,7 @@ class ExploreShowActivity : BaseComposeActivity(), GroupSelectDialog.CallBack {
         columnWaterfall = getPrefInt("${PreferKey.exploreShowColumnWaterfall}_$sourceUrl", 2),
         showCategoryTab = getPrefBoolean("${PreferKey.exploreShowCategoryTab}_$sourceUrl", false),
         preloadMode = getPrefInt("${PreferKey.exploreShowPreload}_$sourceUrl", 0),
-        showBlockProgress = getPrefBoolean(PreferKey.blockRuleShowProgress, false)
+        showBlockProgress = getPrefBoolean(PreferKey.blockRuleShowProgress, false),
     )
 
     private fun buildActions() = ExploreShowActions(
@@ -119,7 +121,7 @@ class ExploreShowActivity : BaseComposeActivity(), GroupSelectDialog.CallBack {
             putPrefBoolean("${PreferKey.exploreShowCategoryTab}_$sourceUrl", it)
         },
         persistPreloadMode = { putPrefInt("${PreferKey.exploreShowPreload}_$sourceUrl", it) },
-        persistShowBlockProgress = { putPrefBoolean(PreferKey.blockRuleShowProgress, it) }
+        persistShowBlockProgress = { putPrefBoolean(PreferKey.blockRuleShowProgress, it) },
     )
 
     private fun showBookInfo(book: SearchBook) {

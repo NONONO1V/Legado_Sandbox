@@ -52,12 +52,12 @@ object ShortCuts {
 
     fun buildShortCuts(context: Context) {
         ShortcutManagerCompat.setDynamicShortcuts(
-            context, listOf(
+            context,
+            listOf(
                 buildReadBookShortCutInfo(context),
                 buildReadAloudShortCutInfo(context),
-                buildBookShelfShortCutInfo(context)
-            )
+                buildBookShelfShortCutInfo(context),
+            ),
         )
     }
-
 }

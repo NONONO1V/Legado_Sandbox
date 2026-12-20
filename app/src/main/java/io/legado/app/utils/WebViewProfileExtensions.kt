@@ -10,13 +10,9 @@ private const val TASK_WEBVIEW_PROFILE_PREFIX = "legado_task_"
 /**
  * 是否是定时任务的虚拟源（key 形如 `auto_task:{任务id}`）
  */
-fun isTaskSourceKey(key: String?): Boolean {
-    return key?.startsWith("${AutoTask.SOURCE_KEY}:") == true
-}
+fun isTaskSourceKey(key: String?): Boolean = key?.startsWith("${AutoTask.SOURCE_KEY}:") == true
 
-fun taskWebViewProfileName(sourceKey: String): String {
-    return "$TASK_WEBVIEW_PROFILE_PREFIX${sourceKey.substringAfter(':')}"
-}
+fun taskWebViewProfileName(sourceKey: String): String = "$TASK_WEBVIEW_PROFILE_PREFIX${sourceKey.substringAfter(':')}"
 
 /**
  * 删除定时任务的专属 WebView profile（任务删除时调用）。

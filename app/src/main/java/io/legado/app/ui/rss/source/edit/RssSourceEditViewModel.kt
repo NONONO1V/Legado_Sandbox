@@ -173,8 +173,7 @@ class RssSourceEditViewModel(application: Application) : BaseViewModel(applicati
         source.type = state.typeIndex
         source.articleStyle = state.articleStyleIndex
 
-        fun text(field: RssEditField): String? =
-            state.values[field].takeIf { !it.isNullOrBlank() }
+        fun text(field: RssEditField): String? = state.values[field].takeIf { !it.isNullOrBlank() }
 
         fun complete(field: RssEditField, preRule: String?, type: Int = 1): String? {
             val value = text(field)

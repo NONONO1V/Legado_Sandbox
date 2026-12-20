@@ -2,7 +2,6 @@ package io.legado.app.ui.source.recycle.components
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -59,64 +58,63 @@ fun SourceRecycleBinItem(
             .fillMaxWidth()
             // 无障碍：合并卡片内文本节点（accessibility.md §15.2）
             .semantics(mergeDescendants = true) {}
-        .clickable(onClick = { (onToggleSelected)?.invoke() }),
+            .clickable(onClick = { (onToggleSelected)?.invoke() }),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(start = 14.dp, top = 12.dp, bottom = 12.dp, end = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Checkbox(checked = selected, onCheckedChange = { onToggleSelected() })
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = item.name.ifBlank { item.key },
-                                // titleMedium 是 Medium 字重，base 档是 Normal，不补会变细
-                                style = MaterialTheme.typography.bodyLarge.copy(
-                                    fontWeight = FontWeight.Medium,
-                                    fontFamily = LocalAppFonts.current.body,
-                                ),
-                            )
-                            Text(
-                                text = stringResource(
-                                    R.string.source_recycle_bin_type_group,
-                                    typeLabel(item.type),
-                                    item.groupName.orEmpty().ifBlank { stringResource(R.string.no_group) },
-                                ),
-                                style = MaterialTheme.typography.bodySmall.copy(
-                                    color = secondaryTextColor,
-                                    fontFamily = LocalAppFonts.current.body,
-                                ),
-                            )
-                            Text(
-                                text = stringResource(
-                                    R.string.source_recycle_bin_time_left,
-                                    formatTime(item.deletedAt),
-                                    remainingDays(item.expireAt),
-                                ),
-                                style = MaterialTheme.typography.bodySmall.copy(
-                                    color = secondaryTextColor,
-                                    fontFamily = LocalAppFonts.current.body,
-                                ),
-                            )
-                        }
-                        Box {
-                            IconButton(onClick = onMenuOpen) {
-                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
-                            }
-                            DropdownMenu(expanded = menuExpanded, onDismissRequest = onMenuDismiss) {
-                                DropdownMenuItem(text = { Text(stringResource(R.string.restore)) }, leadingIcon = {
-                                        Icon(imageVector = Icons.Outlined.Restore, contentDescription = null)
-                                    }, onClick = onRestoreClick)
-                                DropdownMenuItem(text = { Text(stringResource(R.string.delete_forever)) }, leadingIcon = {
-                                        Icon(imageVector = Icons.Outlined.Delete, contentDescription = null)
-                                    }, onClick = onDeleteClick, colors = MenuDefaults.itemColors(textColor = MaterialTheme.colorScheme.error, leadingIconColor = MaterialTheme.colorScheme.error, trailingIconColor = MaterialTheme.colorScheme.error))
-                            }
-                        }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = 14.dp, top = 12.dp, bottom = 12.dp, end = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Checkbox(checked = selected, onCheckedChange = { onToggleSelected() })
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = item.name.ifBlank { item.key },
+                        // titleMedium 是 Medium 字重，base 档是 Normal，不补会变细
+                        style = MaterialTheme.typography.bodyLarge.copy(
+                            fontWeight = FontWeight.Medium,
+                            fontFamily = LocalAppFonts.current.body,
+                        ),
+                    )
+                    Text(
+                        text = stringResource(
+                            R.string.source_recycle_bin_type_group,
+                            typeLabel(item.type),
+                            item.groupName.orEmpty().ifBlank { stringResource(R.string.no_group) },
+                        ),
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            color = secondaryTextColor,
+                            fontFamily = LocalAppFonts.current.body,
+                        ),
+                    )
+                    Text(
+                        text = stringResource(
+                            R.string.source_recycle_bin_time_left,
+                            formatTime(item.deletedAt),
+                            remainingDays(item.expireAt),
+                        ),
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            color = secondaryTextColor,
+                            fontFamily = LocalAppFonts.current.body,
+                        ),
+                    )
+                }
+                Box {
+                    IconButton(onClick = onMenuOpen) {
+                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
                     }
-
+                    DropdownMenu(expanded = menuExpanded, onDismissRequest = onMenuDismiss) {
+                        DropdownMenuItem(text = { Text(stringResource(R.string.restore)) }, leadingIcon = {
+                            Icon(imageVector = Icons.Outlined.Restore, contentDescription = null)
+                        }, onClick = onRestoreClick)
+                        DropdownMenuItem(text = { Text(stringResource(R.string.delete_forever)) }, leadingIcon = {
+                            Icon(imageVector = Icons.Outlined.Delete, contentDescription = null)
+                        }, onClick = onDeleteClick, colors = MenuDefaults.itemColors(textColor = MaterialTheme.colorScheme.error, leadingIconColor = MaterialTheme.colorScheme.error, trailingIconColor = MaterialTheme.colorScheme.error))
+                    }
+                }
+            }
         }
     }
 }

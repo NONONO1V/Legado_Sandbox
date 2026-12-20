@@ -87,7 +87,6 @@ fun MultiSelectDialogContent(
     headerContent: (@Composable () -> Unit)? = null,
     onConfirm: (() -> Unit)? = null, // 确定按钮回调, 为空时确定按钮仅关闭弹窗
 ) {
-
     val bodyFont = LocalAppFonts.current.body
     val topBarColor = pageTopBarColors().containerColor
     val cardColor = pageCardContainerColor()
@@ -261,17 +260,26 @@ fun MultiSelectDialogContent(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            OutlinedButton(onClick = onSelectAll, modifier = Modifier
+            OutlinedButton(
+                onClick = onSelectAll,
+                modifier = Modifier
                     .weight(1f)
-                    .defaultMinSize(minWidth = 96.dp)) { Text(text = stringResource(R.string.select_all)) }
+                    .defaultMinSize(minWidth = 96.dp),
+            ) { Text(text = stringResource(R.string.select_all)) }
 
-            OutlinedButton(onClick = onDeselectAll, modifier = Modifier
+            OutlinedButton(
+                onClick = onDeselectAll,
+                modifier = Modifier
                     .weight(1f)
-                    .defaultMinSize(minWidth = 96.dp)) { Text(text = stringResource(R.string.un_select_all)) }
+                    .defaultMinSize(minWidth = 96.dp),
+            ) { Text(text = stringResource(R.string.un_select_all)) }
 
-            Button(onClick = onConfirm ?: onDismiss, modifier = Modifier
+            Button(
+                onClick = onConfirm ?: onDismiss,
+                modifier = Modifier
                     .weight(1f)
-                    .defaultMinSize(minWidth = 96.dp)) { Text(text = stringResource(R.string.confirm)) }
+                    .defaultMinSize(minWidth = 96.dp),
+            ) { Text(text = stringResource(R.string.confirm)) }
         }
     }
 }
@@ -284,7 +292,6 @@ private fun GroupHeader(
     groupName: String,
     iconEmoji: String?,
 ) {
-
     val bodyFont = LocalAppFonts.current.body
     Row(
         modifier = Modifier
@@ -312,9 +319,12 @@ private fun GroupHeader(
             modifier = Modifier.weight(1f, fill = false),
         )
 
-        HorizontalDivider(modifier = Modifier
+        HorizontalDivider(
+            modifier = Modifier
                 .weight(1f)
-                .padding(start = 8.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+                .padding(start = 8.dp),
+            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f),
+        )
     }
 }
 
@@ -328,7 +338,6 @@ private fun MultiSelectItemRow(
     onSelectionChange: (Boolean) -> Unit,
     trailing: (@Composable (MultiSelectItem) -> Unit)? = null,
 ) {
-
     val bodyFont = LocalAppFonts.current.body
     Row(
         modifier = Modifier

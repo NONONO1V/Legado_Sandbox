@@ -11,7 +11,7 @@ import java.io.File
 
 /**
  * 书籍缓存选择配置
- * 
+ *
  * 用于存储用户选择要备份缓存的具体书籍
  */
 object BookCacheSelectorConfig {
@@ -46,9 +46,7 @@ object BookCacheSelectorConfig {
         }
     }
 
-    fun hasBooksWithCache(): Boolean {
-        return getCacheFolderNames().isNotEmpty()
-    }
+    fun hasBooksWithCache(): Boolean = getCacheFolderNames().isNotEmpty()
 
     private fun getCacheFolderNames(): Set<String> {
         val cacheDir = File(BookHelp.cachePath)
@@ -66,9 +64,7 @@ object BookCacheSelectorConfig {
     /**
      * 判断书籍是否被选中
      */
-    fun isSelected(book: Book): Boolean {
-        return selectedBookUrls.contains(book.bookUrl)
-    }
+    fun isSelected(book: Book): Boolean = selectedBookUrls.contains(book.bookUrl)
 
     /**
      * 设置书籍选中状态
@@ -108,9 +104,7 @@ object BookCacheSelectorConfig {
     /**
      * 是否有选中的书籍
      */
-    fun hasSelection(): Boolean {
-        return selectedBookUrls.isNotEmpty()
-    }
+    fun hasSelection(): Boolean = selectedBookUrls.isNotEmpty()
 
     /**
      * 是否全选

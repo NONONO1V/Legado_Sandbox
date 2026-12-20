@@ -97,8 +97,8 @@ fun BrowseRssSourcesPage(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             OutlinedTextField(value = searchQuery, onValueChange = { searchQuery = it }, modifier = Modifier.weight(1f), singleLine = true, leadingIcon = {
-                    Icon(imageVector = Icons.Outlined.Search, contentDescription = null)
-                }, placeholder = { Text(text = stringResource(R.string.search_rss_source)) })
+                Icon(imageVector = Icons.Outlined.Search, contentDescription = null)
+            }, placeholder = { Text(text = stringResource(R.string.search_rss_source)) })
             Spacer(modifier = Modifier.size(8.dp))
             Box {
                 IconButton(onClick = { showGroupMenu = true }) {

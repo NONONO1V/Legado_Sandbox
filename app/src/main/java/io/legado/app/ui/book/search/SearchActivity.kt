@@ -29,7 +29,9 @@ import kotlinx.coroutines.withContext
  * 分发 Fragment 弹窗（范围 / 书源状态 / 屏蔽规则 / 日志）、跳详情页、页面生命周期里
  * 暂停恢复搜索。菜单从 AppCompat Menu 换成 Compose 下拉，不再有 `onMenuOpened` 手改勾选态。
  */
-class SearchActivity : BaseComposeActivity(), SearchScopeDialog.Callback {
+class SearchActivity :
+    BaseComposeActivity(),
+    SearchScopeDialog.Callback {
 
     private val viewModel by viewModels<SearchViewModel>()
 

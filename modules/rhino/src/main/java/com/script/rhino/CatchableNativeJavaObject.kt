@@ -29,10 +29,8 @@ open class CatchableNativeJavaObject(
 
     private val methodCache = CatchableJavaMethodCache(this)
 
-    override fun get(name: String, start: Scriptable): Any? {
-        return catchJavaInvocation {
-            methodCache.wrap(name, super.get(name, start))
-        }
+    override fun get(name: String, start: Scriptable): Any? = catchJavaInvocation {
+        methodCache.wrap(name, super.get(name, start))
     }
 
     override fun put(name: String, start: Scriptable, value: Any?) {
@@ -54,10 +52,8 @@ internal class CatchableNativeJavaList(
     @Suppress("UNCHECKED_CAST")
     private val mutableList = javaObject as MutableList<Any?>
 
-    override fun get(name: String, start: Scriptable): Any? {
-        return catchJavaInvocation {
-            methodCache.wrap(name, super.get(name, start))
-        }
+    override fun get(name: String, start: Scriptable): Any? = catchJavaInvocation {
+        methodCache.wrap(name, super.get(name, start))
     }
 
     override fun put(name: String, start: Scriptable, value: Any?) {
@@ -102,10 +98,8 @@ internal class CatchableNativeJavaMap(
 
     private val methodCache = CatchableJavaMethodCache(this)
 
-    override fun get(name: String, start: Scriptable): Any? {
-        return catchJavaInvocation {
-            methodCache.wrap(name, super.get(name, start))
-        }
+    override fun get(name: String, start: Scriptable): Any? = catchJavaInvocation {
+        methodCache.wrap(name, super.get(name, start))
     }
 
     override fun put(name: String, start: Scriptable, value: Any?) {
@@ -123,10 +117,8 @@ internal class CatchableNativeJavaArray(
 
     private val methodCache = CatchableJavaMethodCache(this)
 
-    override fun get(name: String, start: Scriptable): Any? {
-        return catchJavaInvocation {
-            methodCache.wrap(name, super.get(name, start))
-        }
+    override fun get(name: String, start: Scriptable): Any? = catchJavaInvocation {
+        methodCache.wrap(name, super.get(name, start))
     }
 
     override fun put(name: String, start: Scriptable, value: Any?) {
@@ -165,21 +157,17 @@ private class CatchableJavaFunction(
         scope: VarScope,
         thisObject: Scriptable,
         arguments: Array<Any>,
-    ): Any? {
-        return catchJavaInvocation {
-            val target = if (thisObject.hasJavaReceiver()) thisObject else receiver
-            function.call(context, scope, target, arguments)
-        }
+    ): Any? = catchJavaInvocation {
+        val target = if (thisObject.hasJavaReceiver()) thisObject else receiver
+        function.call(context, scope, target, arguments)
     }
 
     override fun construct(
         context: Context,
         scope: VarScope,
         arguments: Array<Any>,
-    ): Scriptable {
-        return catchJavaInvocation {
-            function.construct(context, scope, arguments)
-        }
+    ): Scriptable = catchJavaInvocation {
+        function.construct(context, scope, arguments)
     }
 }
 

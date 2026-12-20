@@ -101,7 +101,7 @@ class AnalyzeUrl(
     private val speakVolume: Int? = null,
     private val speakPitch: Int? = null,
     private val voiceId: String? = null,
-    private val voiceName: String? = null
+    private val voiceName: String? = null,
 ) : JsExtensions {
     constructor(mUrl: String) : this(mUrl, null)
 
@@ -145,9 +145,11 @@ class AnalyzeUrl(
         coroutineContext = coroutineContext.minusKey(ContinuationInterceptor)
         val urlMatcher = paramPattern.matcher(baseUrl)
         if (urlMatcher.find()) baseUrl = baseUrl.substring(0, urlMatcher.start())
-        (headerMapF ?: runScriptWithContext(coroutineContext) {
-            source?.getHeaderMap(hasLoginHeader)
-        })?.let {
+        (
+            headerMapF ?: runScriptWithContext(coroutineContext) {
+                source?.getHeaderMap(hasLoginHeader)
+            }
+            )?.let {
             headerMap.putAll(it)
             if (it.containsKey("proxy")) {
                 proxy = it["proxy"]
@@ -163,11 +165,11 @@ class AnalyzeUrl(
      */
     fun initUrl() {
         ruleUrl = mUrl
-        //执行@js,<js></js>
+        // 执行@js,<js></js>
         analyzeJs()
-        //替换参数
+        // 替换参数
         replaceKeyPageJs()
-        //处理URL
+        // 处理URL
         analyzeUrl()
     }
 
@@ -202,11 +204,11 @@ class AnalyzeUrl(
     /**
      * 替换关键字,页数,JS
      */
-    private fun replaceKeyPageJs() { //先替换内嵌规则再替换页数规则，避免内嵌规则中存在大于小于号时，规则被切错
-        //js
+    private fun replaceKeyPageJs() { // 先替换内嵌规则再替换页数规则，避免内嵌规则中存在大于小于号时，规则被切错
+        // js
         if (ruleUrl.contains("{{") && ruleUrl.contains("}}")) {
-            val analyze = RuleAnalyzer(ruleUrl) //创建解析
-            //替换所有内嵌{{js}}
+            val analyze = RuleAnalyzer(ruleUrl) // 创建解析
+            // 替换所有内嵌{{js}}
             val url = analyze.innerRule("{{", "}}") {
                 val jsEval = evalJS(it) ?: ""
                 when (jsEval) {
@@ -217,12 +219,12 @@ class AnalyzeUrl(
             }
             if (url.isNotEmpty()) ruleUrl = url
         }
-        //page
+        // page
         page?.let {
             val matcher = pagePattern.matcher(ruleUrl)
             while (matcher.find()) {
                 val pages = matcher.group(1)!!.split(",")
-                ruleUrl = if (page < pages.size) { //pages[pages.size - 1]等同于pages.last()
+                ruleUrl = if (page < pages.size) { // pages[pages.size - 1]等同于pages.last()
                     ruleUrl.replace(matcher.group(), pages[page - 1].trim { it <= ' ' })
                 } else {
                     ruleUrl.replace(matcher.group(), pages.last().trim { it <= ' ' })
@@ -235,7 +237,7 @@ class AnalyzeUrl(
      * 解析Url
      */
     private fun analyzeUrl() {
-        //replaceKeyPageJs已经替换掉额外内容，此处url是基础形式，可以直接切首个‘,’之前字符串。
+        // replaceKeyPageJs已经替换掉额外内容，此处url是基础形式，可以直接切首个‘,’之前字符串。
         val urlMatcher = paramPattern.matcher(ruleUrl)
         val urlNoOption =
             if (urlMatcher.find()) ruleUrl.substring(0, urlMatcher.start()) else ruleUrl
@@ -361,7 +363,7 @@ class AnalyzeUrl(
     private fun StringBuilder.appendEncoded(
         value: String,
         checkEncoded: Boolean,
-        charset: Charset?
+        charset: Charset?,
     ) {
         if (checkEncoded && NetworkUtils.encodedForm(value)) {
             append(value)
@@ -371,7 +373,6 @@ class AnalyzeUrl(
             append(URLEncoder.encode(value, charset))
         }
     }
-
 
     /**
      * 执行JS
@@ -438,7 +439,7 @@ class AnalyzeUrl(
         sourceRegex: String? = null,
         useWebView: Boolean = true,
         isTest: Boolean = false,
-        skipRateLimit: Boolean = false
+        skipRateLimit: Boolean = false,
     ): StrResponse {
         // Data URL 短路：解码后返回 hex 编码的字符串，不走 OkHttp / WebView。
         // 必须返回 hex 编码以与 type 路径（HexUtil.encodeHexStr(getByteArrayAwait())）保持一致，
@@ -543,21 +544,19 @@ class AnalyzeUrl(
         }
     }
 
-    fun isSimpleGetRequest(): Boolean {
-        return method == RequestMethod.GET &&
-            encodedForm.isNullOrEmpty() &&
-            body.isNullOrEmpty()
-    }
+    fun isSimpleGetRequest(): Boolean = method == RequestMethod.GET &&
+        encodedForm.isNullOrEmpty() &&
+        body.isNullOrEmpty()
 
     private suspend fun executeStrRequest(
         jsStr: String? = null,
         sourceRegex: String? = null,
         useWebView: Boolean = true,
-        isTest: Boolean = false
+        isTest: Boolean = false,
     ): StrResponse {
         setCookie()
         val startTime = System.currentTimeMillis()
-        
+
         FlowLogRecorder.logNetwork(
             source = source,
             message = "发起网络请求",
@@ -565,9 +564,9 @@ class AnalyzeUrl(
             method = method.name,
             // 传递请求头和 Cookie 用于调试日志展示，Cookie 单独提取便于独立显示
             requestHeaders = headerMap,
-            cookies = headerMap["Cookie"]
+            cookies = headerMap["Cookie"],
         )
-        
+
         val strResponse: StrResponse
         try {
             if (this.useWebView && useWebView) {
@@ -589,7 +588,7 @@ class AnalyzeUrl(
                             javaScript = webJs ?: jsStr,
                             sourceRegex = sourceRegex,
                             headerMap = headerMap,
-                            delayTime = webViewDelayTime
+                            delayTime = webViewDelayTime,
                         ).getStrResponse()
                     }
 
@@ -599,7 +598,7 @@ class AnalyzeUrl(
                         javaScript = webJs ?: jsStr,
                         sourceRegex = sourceRegex,
                         headerMap = headerMap,
-                        delayTime = webViewDelayTime
+                        delayTime = webViewDelayTime,
                     ).getStrResponse()
                 }
             } else {
@@ -635,21 +634,23 @@ class AnalyzeUrl(
                     } else if (bodyJs != null) {
                         val body = evalJS(bodyJs!!, it.body).toString()
                         StrResponse(it.raw, body)
-                    } else it
+                    } else {
+                        it
+                    }
                 }
             }
             val connectionTime = System.currentTimeMillis() - startTime
             strResponse.putCallTime(connectionTime.toInt())
-            
+
             FlowLogRecorder.logNetwork(
                 source = source,
                 message = "网络请求成功",
                 url = url,
                 method = method.name,
                 statusCode = strResponse.code(),
-                duration = connectionTime
+                duration = connectionTime,
             )
-            
+
             return strResponse
         } catch (e: Exception) {
             FlowLogRecorder.logNetwork(
@@ -657,24 +658,26 @@ class AnalyzeUrl(
                 message = "网络请求失败: ${e.message}",
                 url = url,
                 method = method.name,
-                error = e
+                error = e,
             )
-            
+
             if (!isTest) {
                 throw e
             }
             val errorCode = when (e) {
-                is java.net.SocketTimeoutException -> -2  // 超时错误
-                is java.net.UnknownHostException -> -3   // 未找到域名
-                is java.net.ConnectException -> -4       // 连接被拒绝
-                is java.net.SocketException -> -5        // Socket错误（包括连接重置）
-                is javax.net.ssl.SSLException -> -6      // SSL证书或握手错误
+                is java.net.SocketTimeoutException -> -2 // 超时错误
+                is java.net.UnknownHostException -> -3 // 未找到域名
+                is java.net.ConnectException -> -4 // 连接被拒绝
+                is java.net.SocketException -> -5 // Socket错误（包括连接重置）
+                is javax.net.ssl.SSLException -> -6 // SSL证书或握手错误
                 is java.io.InterruptedIOException -> {
                     if (e.message?.contains("timeout") == true) {
-                        -1  // 超过设定时间
-                    } else -7
+                        -1 // 超过设定时间
+                    } else {
+                        -7
+                    }
                 }
-                else -> -7  // 其它错误
+                else -> -7 // 其它错误
             }
             return StrResponse(url, e.message).apply {
                 putCallTime(errorCode)
@@ -687,10 +690,8 @@ class AnalyzeUrl(
         jsStr: String? = null,
         sourceRegex: String? = null,
         useWebView: Boolean = true,
-    ): StrResponse {
-        return runBlocking(coroutineContext) {
-            getStrResponseAwait(jsStr, sourceRegex, useWebView)
-        }
+    ): StrResponse = runBlocking(coroutineContext) {
+        getStrResponseAwait(jsStr, sourceRegex, useWebView)
     }
 
     /**
@@ -737,8 +738,7 @@ class AnalyzeUrl(
     /**
      * 返回一个errStrResponse
      */
-    fun getErrStrResponse(e: Throwable): StrResponse =
-        StrResponse(getErrResponse(e), e.stackTraceStr)
+    fun getErrStrResponse(e: Throwable): StrResponse = StrResponse(getErrResponse(e), e.stackTraceStr)
 
     private fun getClient(): OkHttpClient {
         val client = getProxyClient(proxy)
@@ -766,15 +766,10 @@ class AnalyzeUrl(
         }
     }
 
-    private fun extractHostFromUrl(url: String): String? {
-        return AppPattern.domainRegex.find(url)?.groupValues?.getOrNull(1)
-    }
+    private fun extractHostFromUrl(url: String): String? = AppPattern.domainRegex.find(url)?.groupValues?.getOrNull(1)
 
-
-    fun getResponse(): Response {
-        return runBlocking(coroutineContext) {
-            getResponseAwait()
-        }
+    fun getResponse(): Response = runBlocking(coroutineContext) {
+        getResponseAwait()
     }
 
     private fun getByteArrayIfDataUri(): ByteArray? {
@@ -800,10 +795,8 @@ class AnalyzeUrl(
         return getResponseAwait().body.bytes()
     }
 
-    fun getByteArray(): ByteArray {
-        return runBlocking(coroutineContext) {
-            getByteArrayAwait()
-        }
+    fun getByteArray(): ByteArray = runBlocking(coroutineContext) {
+        getByteArrayAwait()
     }
 
     /**
@@ -816,10 +809,8 @@ class AnalyzeUrl(
         return getResponseAwait().body.byteStream()
     }
 
-    fun getInputStream(): InputStream {
-        return runBlocking(coroutineContext) {
-            getInputStreamAwait()
-        }
+    fun getInputStream(): InputStream = runBlocking(coroutineContext) {
+        getInputStreamAwait()
     }
 
     /**
@@ -833,27 +824,25 @@ class AnalyzeUrl(
         Request,
 
         /** 结果是网页/接口内容，可直接交给解析规则 */
-        Content
+        Content,
     }
 
     /**
      * 上传文件
      */
-    suspend fun upload(fileName: String, file: Any, contentType: String): StrResponse {
-        return getProxyClient(proxy).newCallStrResponse(retry) {
-            url(urlNoQuery)
-            val bodyMap = GSON.fromJsonObject<HashMap<String, Any>>(body).getOrNull()!!
-            bodyMap.forEach { entry ->
-                if (entry.value.toString() == "fileRequest") {
-                    bodyMap[entry.key] = mapOf(
-                        Pair("fileName", fileName),
-                        Pair("file", file),
-                        Pair("contentType", contentType)
-                    )
-                }
+    suspend fun upload(fileName: String, file: Any, contentType: String): StrResponse = getProxyClient(proxy).newCallStrResponse(retry) {
+        url(urlNoQuery)
+        val bodyMap = GSON.fromJsonObject<HashMap<String, Any>>(body).getOrNull()!!
+        bodyMap.forEach { entry ->
+            if (entry.value.toString() == "fileRequest") {
+                bodyMap[entry.key] = mapOf(
+                    Pair("fileName", fileName),
+                    Pair("file", file),
+                    Pair("contentType", contentType),
+                )
             }
-            postMultipart(type, bodyMap)
         }
+        postMultipart(type, bodyMap)
     }
 
     /**
@@ -869,7 +858,7 @@ class AnalyzeUrl(
                     return@run it
                 }
             }
-            */
+             */
             CookieStore.getCookie(domain)
         }
         if (cookie.isNotEmpty()) {
@@ -888,7 +877,7 @@ class AnalyzeUrl(
      * 保存cookieJar中的cookie在访问结束时就保存,不等到下次访问
      */
     private fun saveCookie() {
-        //书源启用保存cookie时 添加内存中的cookie到数据库
+        // 书源启用保存cookie时 添加内存中的cookie到数据库
         if (enabledCookieJar) {
             val key = "${domain}_cookieJar"
             CacheManager.getFromMemory(key)?.let {
@@ -908,21 +897,13 @@ class AnalyzeUrl(
         return GlideUrl(url, GlideHeaders(headerMap))
     }
 
-    fun getUserAgent(): String {
-        return headerMap.get(UA_NAME, true) ?: AppConfig.userAgent
-    }
+    fun getUserAgent(): String = headerMap.get(UA_NAME, true) ?: AppConfig.userAgent
 
-    fun isPost(): Boolean {
-        return method == RequestMethod.POST
-    }
+    fun isPost(): Boolean = method == RequestMethod.POST
 
-    override fun getSource(): BaseSource? {
-        return source
-    }
+    override fun getSource(): BaseSource? = source
 
-    override fun getTag(): String? {
-        return source?.getTag()
-    }
+    override fun getTag(): String? = source?.getTag()
 
     companion object {
         val paramPattern: Pattern = Pattern.compile("\\s*,\\s*(?=\\{)")
@@ -966,12 +947,11 @@ class AnalyzeUrl(
         fun AnalyzeUrl.getMediaSource(
             context: Context,
             book: Book?,
-            writable: Boolean
+            writable: Boolean,
         ): MediaSource {
             setCookie()
             return ExoPlayerHelper.getMediaSource(context, url, book, headerMap, writable)
         }
-
     }
 
     @Keep
@@ -1027,47 +1007,35 @@ class AnalyzeUrl(
             method = if (value.isNullOrBlank()) null else value
         }
 
-        fun getMethod(): String? {
-            return method
-        }
+        fun getMethod(): String? = method
 
         fun setCharset(value: String?) {
             charset = if (value.isNullOrBlank()) null else value
         }
 
-        fun getCharset(): String? {
-            return charset
-        }
+        fun getCharset(): String? = charset
 
         fun setOrigin(value: String?) {
             origin = if (value.isNullOrBlank()) null else value
         }
 
-        fun getOrigin(): String? {
-            return origin
-        }
+        fun getOrigin(): String? = origin
 
         fun setRetry(value: String?) {
             retry = if (value.isNullOrEmpty()) null else value.toIntOrNull()
         }
 
-        fun getRetry(): Int {
-            return retry ?: 0
-        }
+        fun getRetry(): Int = retry ?: 0
 
         fun setType(value: String?) {
             type = if (value.isNullOrBlank()) null else value
         }
 
-        fun getType(): String? {
-            return type
-        }
+        fun getType(): String? = type
 
-        fun useWebView(): Boolean {
-            return when (webView) {
-                null, "", false, "false" -> false
-                else -> true
-            }
+        fun useWebView(): Boolean = when (webView) {
+            null, "", false, "false" -> false
+            else -> true
         }
 
         fun useWebView(boolean: Boolean) {
@@ -1082,12 +1050,10 @@ class AnalyzeUrl(
             }
         }
 
-        fun getHeaderMap(): Map<*, *>? {
-            return when (val value = headers) {
-                is Map<*, *> -> value
-                is String -> GSON.fromJsonObject<Map<String, Any>>(value).getOrNull()
-                else -> null
-            }
+        fun getHeaderMap(): Map<*, *>? = when (val value = headers) {
+            is Map<*, *> -> value
+            is String -> GSON.fromJsonObject<Map<String, Any>>(value).getOrNull()
+            else -> null
         }
 
         fun setBody(value: String?) {
@@ -1099,58 +1065,44 @@ class AnalyzeUrl(
             }
         }
 
-        fun getBody(): String? {
-            return body?.let {
-                it as? String ?: GSON.toJson(it)
-            }
+        fun getBody(): String? = body?.let {
+            it as? String ?: GSON.toJson(it)
         }
 
         fun setWebJs(value: String?) {
             webJs = if (value.isNullOrBlank()) null else value
         }
 
-        fun getWebJs(): String? {
-            return webJs
-        }
+        fun getWebJs(): String? = webJs
         fun setDnsIp(value: String?) {
             dnsIp = if (value.isNullOrBlank()) null else value
         }
 
-        fun getDnsIp(): String? {
-            return dnsIp
-        }
+        fun getDnsIp(): String? = dnsIp
 
         fun setJs(value: String?) {
             js = if (value.isNullOrBlank()) null else value
         }
 
-        fun getJs(): String? {
-            return js
-        }
+        fun getJs(): String? = js
 
         fun setBodyJs(value: String?) {
             bodyJs = if (value.isNullOrBlank()) null else value
         }
 
-        fun getBodyJs(): String? {
-            return bodyJs
-        }
+        fun getBodyJs(): String? = bodyJs
 
         fun setServerID(value: String?) {
             serverID = if (value.isNullOrBlank()) null else value.toLong()
         }
 
-        fun getServerID(): Long? {
-            return serverID
-        }
+        fun getServerID(): Long? = serverID
 
         fun setWebViewDelayTime(value: String?) {
             webViewDelayTime = if (value.isNullOrBlank()) null else value.toLong()
         }
 
-        fun getWebViewDelayTime(): Long? {
-            return webViewDelayTime
-        }
+        fun getWebViewDelayTime(): Long? = webViewDelayTime
     }
 
     data class ConcurrentRecord(
@@ -1161,15 +1113,14 @@ class AnalyzeUrl(
         /**
          * 限制次数
          */
-        var accessLimit : Int,
+        var accessLimit: Int,
         /**
          * 间隔时间
          */
-        var interval : Int,
+        var interval: Int,
         /**
          * 正在访问的个数
          */
-        var frequency: Int
+        var frequency: Int,
     )
-
 }

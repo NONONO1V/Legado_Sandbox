@@ -10,7 +10,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -73,6 +72,7 @@ data class NavBarPreset(
 ) {
     val hidden: Boolean get() = layoutMode == NavigationBarConfig.LAYOUT_HIDE
     val floating: Boolean get() = layoutMode == NavigationBarConfig.LAYOUT_FLOATING
+
     /** 与 [NavigationBarConfig.hasBackground] 同源：决定预览画实底还是半透明材质底 */
     val hasBackground: Boolean
         get() = layoutMode == NavigationBarConfig.LAYOUT_STANDARD ||

@@ -72,424 +72,420 @@ object BookshelfMcpTools {
     private val snippetHtmlTagRegex = Regex("<[^>]{0,300}>")
     private val snippetWhitespaceRegex = Regex("\\s+")
 
-    fun tools(): List<Map<String, Any>> {
-        return listOf(
-            tool(
-                name = "bookshelf_group_list",
-                description = "List bookshelf groups, including built-in group ids and current book counts.",
-                properties = emptyMap()
+    fun tools(): List<Map<String, Any>> = listOf(
+        tool(
+            name = "bookshelf_group_list",
+            description = "List bookshelf groups, including built-in group ids and current book counts.",
+            properties = emptyMap(),
+        ),
+        tool(
+            name = "bookshelf_group_get",
+            description = "Get one bookshelf group by group_id or group_name.",
+            properties = mapOf(
+                "group_id" to numberSchema("Optional BookGroup.groupId"),
+                "group_name" to stringSchema("Optional BookGroup.groupName"),
             ),
-            tool(
-                name = "bookshelf_group_get",
-                description = "Get one bookshelf group by group_id or group_name.",
-                properties = mapOf(
-                    "group_id" to numberSchema("Optional BookGroup.groupId"),
-                    "group_name" to stringSchema("Optional BookGroup.groupName")
-                )
+        ),
+        tool(
+            name = "bookshelf_group_upsert",
+            description = "Create or update one custom bookshelf group. Built-in groups cannot be changed through MCP.",
+            properties = mapOf(
+                "group" to mapOf("type" to "object", "description" to "BookGroup fields"),
             ),
-            tool(
-                name = "bookshelf_group_upsert",
-                description = "Create or update one custom bookshelf group. Built-in groups cannot be changed through MCP.",
-                properties = mapOf(
-                    "group" to mapOf("type" to "object", "description" to "BookGroup fields")
+            required = listOf("group"),
+        ),
+        tool(
+            name = "bookshelf_group_delete",
+            description = "Delete custom bookshelf groups by id or name. Default only deletes empty groups.",
+            properties = mapOf(
+                "group_ids" to arraySchema("BookGroup.groupId list"),
+                "group_names" to arraySchema("BookGroup.groupName list"),
+                "only_empty" to booleanSchema("Default true. When false, remove group bits from books before deleting."),
+            ),
+        ),
+        tool(
+            name = "bookshelf_stats_get",
+            description = "Return lightweight bookshelf book counts and group counts without listing books.",
+            properties = mapOf(
+                "include_not_shelf" to booleanSchema("Include temporary books not formally added to shelf"),
+            ),
+        ),
+        tool(
+            name = "bookshelf_book_list",
+            description = "List bookshelf books with optional group and keyword filters.",
+            properties = mapOf(
+                "group_id" to numberSchema("Optional BookGroup.groupId filter"),
+                "keyword" to stringSchema("Optional keyword matched against name, author, originName, origin, kind, or intro"),
+                "offset" to numberSchema("Default 0"),
+                "limit" to numberSchema("Default 50, max 200"),
+                "include_not_shelf" to booleanSchema("Include temporary books not formally added to shelf"),
+            ),
+        ),
+        tool(
+            name = "bookshelf_book_get",
+            description = "Get one bookshelf book by stable work_key, by name and author, or by current source-specific book_url.",
+            properties = mapOf(
+                "work_key" to stringSchema("Stable work identity, usually 'book name + newline + author'. Prefer this over book_url for AI workflows."),
+                "book_url" to stringSchema("Current Book.bookUrl. Source-specific and may change after changing source."),
+                "name" to stringSchema("Book.name"),
+                "author" to stringSchema("Book.author"),
+            ),
+        ),
+        tool(
+            name = "bookshelf_book_upsert",
+            description = "Create or replace one bookshelf book from a complete Book JSON object. Book.bookUrl is still required as the current source instance address; existing books are detected by bookUrl or by name+author.",
+            properties = mapOf(
+                "book" to mapOf("type" to "object", "description" to "Complete Book fields. Must include current source-specific bookUrl, name, and author."),
+            ),
+            required = listOf("book"),
+        ),
+        tool(
+            name = "bookshelf_book_delete",
+            description = "Delete bookshelf books by book_url.",
+            properties = mapOf("book_urls" to arraySchema("Book.bookUrl list")),
+            required = listOf("book_urls"),
+        ),
+        tool(
+            name = "bookshelf_book_group_update",
+            description = "Batch add, remove, or replace custom bookshelf group membership for books.",
+            properties = mapOf(
+                "book_urls" to arraySchema("Book.bookUrl list"),
+                "group_ids" to arraySchema("BookGroup.groupId list"),
+                "group_names" to arraySchema("BookGroup.groupName list"),
+                "mode" to mapOf(
+                    "type" to "string",
+                    "enum" to listOf("add", "remove", "replace"),
+                    "default" to "add",
                 ),
-                required = listOf("group")
+                "create_missing_groups" to booleanSchema("Default true when group_names are supplied"),
             ),
-            tool(
-                name = "bookshelf_group_delete",
-                description = "Delete custom bookshelf groups by id or name. Default only deletes empty groups.",
-                properties = mapOf(
-                    "group_ids" to arraySchema("BookGroup.groupId list"),
-                    "group_names" to arraySchema("BookGroup.groupName list"),
-                    "only_empty" to booleanSchema("Default true. When false, remove group bits from books before deleting.")
-                )
+            required = listOf("book_urls"),
+        ),
+        tool(
+            name = "bookshelf_current_book_get",
+            description = "Return the active reading book when available, otherwise the most recently read text book.",
+            properties = emptyMap(),
+        ),
+        tool(
+            name = "bookshelf_chapter_list",
+            description = "List chapters for one book. Default returns a paged compact list only; pass start/limit/end and include_detail=true only when full chapter fields are needed. This only reads local toc/cache state and never fetches remote content.",
+            properties = mapOf(
+                "work_key" to stringSchema("Stable work identity. Prefer this when available."),
+                "book_url" to stringSchema("Current Book.bookUrl. Source-specific and may change after changing source."),
+                "name" to stringSchema("Book.name"),
+                "author" to stringSchema("Book.author"),
+                "start" to numberSchema("Optional inclusive chapter index"),
+                "end" to numberSchema("Optional exclusive chapter index. Output is still capped by limit/max 300 unless include_all=true"),
+                "limit" to numberSchema("Default 100, max 300. Prefer paging for long books"),
+                "keyword" to stringSchema("Optional chapter title keyword"),
+                "include_cache_status" to booleanSchema("Include per-chapter cached/local availability"),
+                "include_detail" to booleanSchema("Default false. When true includes url/base_url/resource_url/start/end/variable/tag fields for the returned page"),
+                "include_all" to booleanSchema("Default false. Avoid in AI chat; allows returning the whole requested range"),
             ),
-            tool(
-                name = "bookshelf_stats_get",
-                description = "Return lightweight bookshelf book counts and group counts without listing books.",
-                properties = mapOf(
-                    "include_not_shelf" to booleanSchema("Include temporary books not formally added to shelf")
-                )
+        ),
+        tool(
+            name = "bookshelf_chapter_content_get",
+            description = "Read cached or local chapter content for one chapter. This never triggers network fetching.",
+            properties = mapOf(
+                "work_key" to stringSchema("Stable work identity. Prefer this when available."),
+                "book_url" to stringSchema("Current Book.bookUrl. Source-specific and may change after changing source."),
+                "name" to stringSchema("Book.name"),
+                "author" to stringSchema("Book.author"),
+                "chapter_index" to numberSchema("BookChapter.index"),
+                "include_title" to booleanSchema("Prefix title before content, default true"),
+                "char_limit" to numberSchema("Default 20000, max 120000; use 0 to return full content"),
             ),
-            tool(
-                name = "bookshelf_book_list",
-                description = "List bookshelf books with optional group and keyword filters.",
-                properties = mapOf(
-                    "group_id" to numberSchema("Optional BookGroup.groupId filter"),
-                    "keyword" to stringSchema("Optional keyword matched against name, author, originName, origin, kind, or intro"),
-                    "offset" to numberSchema("Default 0"),
-                    "limit" to numberSchema("Default 50, max 200"),
-                    "include_not_shelf" to booleanSchema("Include temporary books not formally added to shelf")
-                )
+            required = listOf("chapter_index"),
+        ),
+        tool(
+            name = "bookshelf_text_window_get",
+            description = "Read a cached/local text window across adjacent chapters for AI context.",
+            properties = mapOf(
+                "work_key" to stringSchema("Stable work identity. Prefer this when available."),
+                "book_url" to stringSchema("Current Book.bookUrl. Source-specific and may change after changing source."),
+                "name" to stringSchema("Book.name"),
+                "author" to stringSchema("Book.author"),
+                "start_chapter_index" to numberSchema("Inclusive chapter index"),
+                "chapter_count" to numberSchema("Default 1, max 20"),
+                "char_limit" to numberSchema("Default 20000, max 120000; use 0 to return full content"),
             ),
-            tool(
-                name = "bookshelf_book_get",
-                description = "Get one bookshelf book by stable work_key, by name and author, or by current source-specific book_url.",
-                properties = mapOf(
-                    "work_key" to stringSchema("Stable work identity, usually 'book name + newline + author'. Prefer this over book_url for AI workflows."),
-                    "book_url" to stringSchema("Current Book.bookUrl. Source-specific and may change after changing source."),
-                    "name" to stringSchema("Book.name"),
-                    "author" to stringSchema("Book.author")
-                )
+            required = listOf("start_chapter_index"),
+        ),
+        tool(
+            name = "bookshelf_chapter_snippets_get",
+            description = "Read head/tail snippets for selected cached or local chapters. This never triggers network fetching.",
+            properties = mapOf(
+                "work_key" to stringSchema("Stable work identity. Prefer this when available."),
+                "book_url" to stringSchema("Current Book.bookUrl. Source-specific and may change after changing source."),
+                "name" to stringSchema("Book.name"),
+                "author" to stringSchema("Book.author"),
+                "chapter_indexes" to arraySchema("BookChapter.index list returned by bookshelf_chapter_list. Zero-based indexes."),
+                "ranges" to arraySchema("Array of {start,end}; start inclusive, end exclusive, using BookChapter.index"),
+                "start" to numberSchema("Optional inclusive chapter index for one range"),
+                "end" to numberSchema("Optional exclusive chapter index for one range"),
+                "head_chars" to numberSchema("Default 200, max 2000. Characters from chapter start after AI sanitization."),
+                "tail_chars" to numberSchema("Default 200, max 2000. Characters from chapter end after AI sanitization."),
+                "include_title" to booleanSchema("Include chapter titles in the aggregate text, default true"),
+                "max_total_chars" to numberSchema("Default 20000, max 120000. Caps aggregate snippet text and per-item included snippet fields."),
             ),
-            tool(
-                name = "bookshelf_book_upsert",
-                description = "Create or replace one bookshelf book from a complete Book JSON object. Book.bookUrl is still required as the current source instance address; existing books are detected by bookUrl or by name+author.",
-                properties = mapOf(
-                    "book" to mapOf("type" to "object", "description" to "Complete Book fields. Must include current source-specific bookUrl, name, and author.")
+        ),
+        tool(
+            name = "bookshelf_text_search",
+            description = "Locate literal keywords inside one book's cached/local chapter text and return a compact chapter hit list. " +
+                "Use this before reading a whole book: pass a character name plus all aliases in one call, then read only the chapters that matched. " +
+                "This never triggers network fetching and returns no chapter body unless include_snippets=true.",
+            properties = mapOf(
+                "work_key" to stringSchema("Stable work identity. Prefer this when available."),
+                "book_url" to stringSchema("Current Book.bookUrl. Source-specific and may change after changing source."),
+                "name" to stringSchema("Book.name"),
+                "author" to stringSchema("Book.author"),
+                "query" to stringSchema("Single literal keyword. Prefer queries when a character has aliases."),
+                "queries" to mapOf(
+                    "type" to "array",
+                    "description" to "Up to 10 literal keywords. A character name plus aliases is the intended use.",
+                    "items" to mapOf("type" to "string"),
+                    "maxItems" to 10,
                 ),
-                required = listOf("book")
+                "ignore_case" to booleanSchema("Default true."),
+                "start_chapter_index" to numberSchema("Inclusive scan start, default 0"),
+                "end_chapter_index" to numberSchema("Inclusive scan end. Omit to scan to the last chapter."),
+                "max_matched_chapters" to numberSchema("Default 200, max 500. Stop scanning once this many chapters matched."),
+                "include_snippets" to booleanSchema("Default false. Keep false to save tokens; enable only to verify a hit is a person rather than a word collision."),
+                "snippet_chars" to numberSchema("Context characters on each side, default 30, max 200. One snippet is capped at 600 chars."),
+                "snippets_per_chapter" to numberSchema("Default 2, max 5, per query."),
+                "max_total_snippet_chars" to numberSchema("Default 20000, max 60000. Caps all snippet text in one response."),
+                "time_budget_ms" to numberSchema("Default 15000, max 60000. Returns partial results when exceeded."),
+                "apply_replace" to booleanSchema("Default false. Apply this book's replace/purify rules before matching."),
             ),
-            tool(
-                name = "bookshelf_book_delete",
-                description = "Delete bookshelf books by book_url.",
-                properties = mapOf("book_urls" to arraySchema("Book.bookUrl list")),
-                required = listOf("book_urls")
+        ),
+        tool(
+            name = "bookshelf_cache_status_get",
+            description = "Return cached/local availability for a chapter range. Audio books report complete offline audio rather than saved resource URLs.",
+            properties = mapOf(
+                "work_key" to stringSchema("Stable work identity. Prefer this when available."),
+                "book_url" to stringSchema("Current Book.bookUrl. Source-specific and may change after changing source."),
+                "name" to stringSchema("Book.name"),
+                "author" to stringSchema("Book.author"),
+                "start" to numberSchema("Optional inclusive chapter index"),
+                "end" to numberSchema("Optional exclusive chapter index"),
             ),
-            tool(
-                name = "bookshelf_book_group_update",
-                description = "Batch add, remove, or replace custom bookshelf group membership for books.",
-                properties = mapOf(
-                    "book_urls" to arraySchema("Book.bookUrl list"),
-                    "group_ids" to arraySchema("BookGroup.groupId list"),
-                    "group_names" to arraySchema("BookGroup.groupName list"),
-                    "mode" to mapOf(
-                        "type" to "string",
-                        "enum" to listOf("add", "remove", "replace"),
-                        "default" to "add"
-                    ),
-                    "create_missing_groups" to booleanSchema("Default true when group_names are supplied")
+        ),
+        tool(
+            name = "bookshelf_cache_download",
+            description = "Start offline caching for selected chapters. Audio books download complete media; other books cache chapter content. This may perform network requests. Use chapter_indexes or ranges; ranges use start inclusive and end exclusive.",
+            properties = mapOf(
+                "work_key" to stringSchema("Stable work identity. Prefer this when available."),
+                "book_url" to stringSchema("Current Book.bookUrl. Source-specific and may change after changing source."),
+                "name" to stringSchema("Book.name"),
+                "author" to stringSchema("Book.author"),
+                "chapter_indexes" to arraySchema("BookChapter.index list returned by bookshelf_chapter_list. Zero-based indexes."),
+                "ranges" to arraySchema("Array of {start,end}; start inclusive, end exclusive, using BookChapter.index"),
+                "start" to numberSchema("Optional inclusive chapter index for one range"),
+                "end" to numberSchema("Optional exclusive chapter index for one range"),
+                "refresh_existing" to booleanSchema("Default false. When true, delete the selected content or audio cache before enqueuing the download."),
+            ),
+        ),
+        tool(
+            name = "bookshelf_cache_clear",
+            description = "Clear cached chapter content and downloaded audio. Pass chapter_indexes/ranges/start/end to clear selected chapters, or clear_book=true to clear the whole book cache.",
+            properties = mapOf(
+                "work_key" to stringSchema("Stable work identity. Prefer this when available."),
+                "book_url" to stringSchema("Current Book.bookUrl. Source-specific and may change after changing source."),
+                "name" to stringSchema("Book.name"),
+                "author" to stringSchema("Book.author"),
+                "chapter_indexes" to arraySchema("BookChapter.index list returned by bookshelf_chapter_list. Zero-based indexes."),
+                "ranges" to arraySchema("Array of {start,end}; start inclusive, end exclusive, using BookChapter.index"),
+                "start" to numberSchema("Optional inclusive chapter index for one range"),
+                "end" to numberSchema("Optional exclusive chapter index for one range"),
+                "clear_book" to booleanSchema("Required true when no chapter selection is supplied. Clears the whole book cache folder."),
+            ),
+        ),
+        tool(
+            name = "bookshelf_bookmark_list",
+            description = "List bookmarks globally or for one book.",
+            properties = mapOf(
+                "work_key" to stringSchema("Optional stable work identity used to resolve name/author"),
+                "book_url" to stringSchema("Optional current Book.bookUrl used to resolve name/author"),
+                "name" to stringSchema("Optional Book.name filter"),
+                "author" to stringSchema("Optional Book.author filter"),
+                "keyword" to stringSchema("Optional keyword matched against chapterName, bookText, or content"),
+                "offset" to numberSchema("Default 0"),
+                "limit" to numberSchema("Default 50, max 200"),
+            ),
+        ),
+        tool(
+            name = "bookshelf_bookmark_get",
+            description = "Get one bookmark by primary time.",
+            properties = mapOf("time" to numberSchema("Bookmark.time")),
+            required = listOf("time"),
+        ),
+        tool(
+            name = "bookshelf_bookmark_upsert",
+            description = "Create or update one bookmark. Supplying work_key, name/author, or book_url fills bookName/bookAuthor when omitted.",
+            properties = mapOf(
+                "work_key" to stringSchema("Optional stable work identity"),
+                "book_url" to stringSchema("Optional current Book.bookUrl"),
+                "name" to stringSchema("Optional Book.name"),
+                "author" to stringSchema("Optional Book.author"),
+                "bookmark" to mapOf("type" to "object"),
+            ),
+            required = listOf("bookmark"),
+        ),
+        tool(
+            name = "bookshelf_bookmark_delete",
+            description = "Delete bookmarks by primary time.",
+            properties = mapOf("times" to arraySchema("Bookmark.time list")),
+            required = listOf("times"),
+        ),
+        tool(
+            name = "bookshelf_read_record_list",
+            description = "List aggregated read records grouped by book name.",
+            properties = mapOf(
+                "keyword" to stringSchema("Optional keyword matched against book name"),
+                "sort" to mapOf(
+                    "type" to "string",
+                    "enum" to listOf("name", "read_time", "last_read"),
+                    "default" to "name",
                 ),
-                required = listOf("book_urls")
+                "offset" to numberSchema("Default 0"),
+                "limit" to numberSchema("Default 50, max 200"),
             ),
-            tool(
-                name = "bookshelf_current_book_get",
-                description = "Return the active reading book when available, otherwise the most recently read text book.",
-                properties = emptyMap()
+        ),
+        tool(
+            name = "bookshelf_read_record_get",
+            description = "Get read record aggregate and per-device rows by book name.",
+            properties = mapOf("book_name" to stringSchema("ReadRecord.bookName")),
+            required = listOf("book_name"),
+        ),
+        tool(
+            name = "bookshelf_read_record_upsert",
+            description = "Create or update one read record row. Defaults device_id to current device id.",
+            properties = mapOf("record" to mapOf("type" to "object")),
+            required = listOf("record"),
+        ),
+        tool(
+            name = "bookshelf_read_record_delete",
+            description = "Delete all read record rows for one book name.",
+            properties = mapOf("book_name" to stringSchema("ReadRecord.bookName")),
+            required = listOf("book_name"),
+        ),
+        tool(
+            name = "bookshelf_search",
+            description = "Alias of book_search, kept under the bookshelf module namespace.",
+            properties = mapOf(
+                "key" to stringSchema("Book name, author, or keyword"),
+                "scope" to stringSchema("Optional Legado SearchScope string. Empty means all enabled sources."),
+                "wait_for_finish" to booleanSchema("Default false"),
+                "min_results" to numberSchema("Default 1"),
+                "timeout_seconds" to numberSchema("Default 30"),
             ),
-            tool(
-                name = "bookshelf_chapter_list",
-                description = "List chapters for one book. Default returns a paged compact list only; pass start/limit/end and include_detail=true only when full chapter fields are needed. This only reads local toc/cache state and never fetches remote content.",
-                properties = mapOf(
-                    "work_key" to stringSchema("Stable work identity. Prefer this when available."),
-                    "book_url" to stringSchema("Current Book.bookUrl. Source-specific and may change after changing source."),
-                    "name" to stringSchema("Book.name"),
-                    "author" to stringSchema("Book.author"),
-                    "start" to numberSchema("Optional inclusive chapter index"),
-                    "end" to numberSchema("Optional exclusive chapter index. Output is still capped by limit/max 300 unless include_all=true"),
-                    "limit" to numberSchema("Default 100, max 300. Prefer paging for long books"),
-                    "keyword" to stringSchema("Optional chapter title keyword"),
-                    "include_cache_status" to booleanSchema("Include per-chapter cached/local availability"),
-                    "include_detail" to booleanSchema("Default false. When true includes url/base_url/resource_url/start/end/variable/tag fields for the returned page"),
-                    "include_all" to booleanSchema("Default false. Avoid in AI chat; allows returning the whole requested range")
-                )
+            required = listOf("key"),
+        ),
+        tool(
+            name = "bookshelf_book_sources_get",
+            description = "List cached enabled source candidates for a book, usually produced by search/change-source flows.",
+            properties = mapOf(
+                "work_key" to stringSchema("Stable work identity. Prefer this when available."),
+                "book_url" to stringSchema("Current Book.bookUrl. Source-specific and may change after changing source."),
+                "name" to stringSchema("Book.name"),
+                "author" to stringSchema("Book.author"),
             ),
-            tool(
-                name = "bookshelf_chapter_content_get",
-                description = "Read cached or local chapter content for one chapter. This never triggers network fetching.",
-                properties = mapOf(
-                    "work_key" to stringSchema("Stable work identity. Prefer this when available."),
-                    "book_url" to stringSchema("Current Book.bookUrl. Source-specific and may change after changing source."),
-                    "name" to stringSchema("Book.name"),
-                    "author" to stringSchema("Book.author"),
-                    "chapter_index" to numberSchema("BookChapter.index"),
-                    "include_title" to booleanSchema("Prefix title before content, default true"),
-                    "char_limit" to numberSchema("Default 20000, max 120000; use 0 to return full content")
-                ),
-                required = listOf("chapter_index")
+        ),
+        tool(
+            name = "bookshelf_change_source_preview",
+            description = "Preview cached source candidates for a book. This does not apply source changes.",
+            properties = mapOf(
+                "work_key" to stringSchema("Stable work identity. Prefer this when available."),
+                "book_url" to stringSchema("Current Book.bookUrl. Source-specific and may change after changing source."),
+                "name" to stringSchema("Book.name"),
+                "author" to stringSchema("Book.author"),
             ),
-            tool(
-                name = "bookshelf_text_window_get",
-                description = "Read a cached/local text window across adjacent chapters for AI context.",
-                properties = mapOf(
-                    "work_key" to stringSchema("Stable work identity. Prefer this when available."),
-                    "book_url" to stringSchema("Current Book.bookUrl. Source-specific and may change after changing source."),
-                    "name" to stringSchema("Book.name"),
-                    "author" to stringSchema("Book.author"),
-                    "start_chapter_index" to numberSchema("Inclusive chapter index"),
-                    "chapter_count" to numberSchema("Default 1, max 20"),
-                    "char_limit" to numberSchema("Default 20000, max 120000; use 0 to return full content")
-                ),
-                required = listOf("start_chapter_index")
+        ),
+        tool(
+            name = "bookshelf_replace_rule_list",
+            description = "List replace rules, optionally filtered by book scope, group, enabled state, or text scope.",
+            properties = mapOf(
+                "work_key" to stringSchema("Optional stable work identity used to resolve a book scope"),
+                "book_url" to stringSchema("Optional current Book.bookUrl used to resolve a book scope"),
+                "name" to stringSchema("Optional Book.name used with author to resolve a book scope"),
+                "author" to stringSchema("Optional Book.author used with name to resolve a book scope"),
+                "group" to stringSchema("Optional group keyword"),
+                "scope" to stringSchema("Optional scope keyword"),
+                "enabled" to booleanSchema("Optional enabled filter"),
+                "offset" to numberSchema("Default 0"),
+                "limit" to numberSchema("Default 50, max 200"),
             ),
-            tool(
-                name = "bookshelf_chapter_snippets_get",
-                description = "Read head/tail snippets for selected cached or local chapters. This never triggers network fetching.",
-                properties = mapOf(
-                    "work_key" to stringSchema("Stable work identity. Prefer this when available."),
-                    "book_url" to stringSchema("Current Book.bookUrl. Source-specific and may change after changing source."),
-                    "name" to stringSchema("Book.name"),
-                    "author" to stringSchema("Book.author"),
-                    "chapter_indexes" to arraySchema("BookChapter.index list returned by bookshelf_chapter_list. Zero-based indexes."),
-                    "ranges" to arraySchema("Array of {start,end}; start inclusive, end exclusive, using BookChapter.index"),
-                    "start" to numberSchema("Optional inclusive chapter index for one range"),
-                    "end" to numberSchema("Optional exclusive chapter index for one range"),
-                    "head_chars" to numberSchema("Default 200, max 2000. Characters from chapter start after AI sanitization."),
-                    "tail_chars" to numberSchema("Default 200, max 2000. Characters from chapter end after AI sanitization."),
-                    "include_title" to booleanSchema("Include chapter titles in the aggregate text, default true"),
-                    "max_total_chars" to numberSchema("Default 20000, max 120000. Caps aggregate snippet text and per-item included snippet fields.")
-                )
+        ),
+        tool(
+            name = "bookshelf_replace_rule_get",
+            description = "Get one replacement rule by id.",
+            properties = mapOf("id" to numberSchema("ReplaceRule.id")),
+            required = listOf("id"),
+        ),
+        tool(
+            name = "bookshelf_replace_rule_upsert",
+            description = "Create or update replacement rules, optionally scoped to one book.",
+            properties = mapOf(
+                "work_key" to stringSchema("Optional stable work identity used to resolve the book name scope"),
+                "book_url" to stringSchema("Optional current Book.bookUrl used to resolve the book name scope"),
+                "name" to stringSchema("Optional Book.name used with author to resolve the book name scope"),
+                "author" to stringSchema("Optional Book.author used with name to resolve the book name scope"),
+                "rule" to mapOf("type" to "object"),
+                "rules" to arraySchema("ReplaceRule objects"),
             ),
-            tool(
-                name = "bookshelf_text_search",
-                description = "Locate literal keywords inside one book's cached/local chapter text and return a compact chapter hit list. " +
-                    "Use this before reading a whole book: pass a character name plus all aliases in one call, then read only the chapters that matched. " +
-                    "This never triggers network fetching and returns no chapter body unless include_snippets=true.",
-                properties = mapOf(
-                    "work_key" to stringSchema("Stable work identity. Prefer this when available."),
-                    "book_url" to stringSchema("Current Book.bookUrl. Source-specific and may change after changing source."),
-                    "name" to stringSchema("Book.name"),
-                    "author" to stringSchema("Book.author"),
-                    "query" to stringSchema("Single literal keyword. Prefer queries when a character has aliases."),
-                    "queries" to mapOf(
-                        "type" to "array",
-                        "description" to "Up to 10 literal keywords. A character name plus aliases is the intended use.",
-                        "items" to mapOf("type" to "string"),
-                        "maxItems" to 10
-                    ),
-                    "ignore_case" to booleanSchema("Default true."),
-                    "start_chapter_index" to numberSchema("Inclusive scan start, default 0"),
-                    "end_chapter_index" to numberSchema("Inclusive scan end. Omit to scan to the last chapter."),
-                    "max_matched_chapters" to numberSchema("Default 200, max 500. Stop scanning once this many chapters matched."),
-                    "include_snippets" to booleanSchema("Default false. Keep false to save tokens; enable only to verify a hit is a person rather than a word collision."),
-                    "snippet_chars" to numberSchema("Context characters on each side, default 30, max 200. One snippet is capped at 600 chars."),
-                    "snippets_per_chapter" to numberSchema("Default 2, max 5, per query."),
-                    "max_total_snippet_chars" to numberSchema("Default 20000, max 60000. Caps all snippet text in one response."),
-                    "time_budget_ms" to numberSchema("Default 15000, max 60000. Returns partial results when exceeded."),
-                    "apply_replace" to booleanSchema("Default false. Apply this book's replace/purify rules before matching.")
-                )
+        ),
+        tool(
+            name = "bookshelf_replace_rule_delete",
+            description = "Delete replacement rules by id.",
+            properties = mapOf("ids" to arraySchema("ReplaceRule.id list")),
+            required = listOf("ids"),
+        ),
+        tool(
+            name = "bookshelf_replace_rule_set_enabled",
+            description = "Enable or disable replacement rules by id.",
+            properties = mapOf(
+                "ids" to arraySchema("ReplaceRule.id list"),
+                "enabled" to booleanSchema("Default true"),
             ),
-            tool(
-                name = "bookshelf_cache_status_get",
-                description = "Return cached/local availability for a chapter range. Audio books report complete offline audio rather than saved resource URLs.",
-                properties = mapOf(
-                    "work_key" to stringSchema("Stable work identity. Prefer this when available."),
-                    "book_url" to stringSchema("Current Book.bookUrl. Source-specific and may change after changing source."),
-                    "name" to stringSchema("Book.name"),
-                    "author" to stringSchema("Book.author"),
-                    "start" to numberSchema("Optional inclusive chapter index"),
-                    "end" to numberSchema("Optional exclusive chapter index")
-                )
+            required = listOf("ids"),
+        ),
+        tool(
+            name = "bookshelf_replace_rule_draft_upsert",
+            description = "Write replacement rule records in draft group. This persists data and is not a chat preview cache. When book_url is supplied and scope is omitted, the book name is used as scope.",
+            properties = mapOf(
+                "work_key" to stringSchema("Optional stable work identity used to resolve the book name scope"),
+                "book_url" to stringSchema("Optional current Book.bookUrl used to resolve the book name scope"),
+                "name" to stringSchema("Optional Book.name used with author to resolve the book name scope"),
+                "author" to stringSchema("Optional Book.author used with name to resolve the book name scope"),
+                "rule" to mapOf("type" to "object"),
+                "rules" to arraySchema("ReplaceRule objects"),
             ),
-            tool(
-                name = "bookshelf_cache_download",
-                description = "Start offline caching for selected chapters. Audio books download complete media; other books cache chapter content. This may perform network requests. Use chapter_indexes or ranges; ranges use start inclusive and end exclusive.",
-                properties = mapOf(
-                    "work_key" to stringSchema("Stable work identity. Prefer this when available."),
-                    "book_url" to stringSchema("Current Book.bookUrl. Source-specific and may change after changing source."),
-                    "name" to stringSchema("Book.name"),
-                    "author" to stringSchema("Book.author"),
-                    "chapter_indexes" to arraySchema("BookChapter.index list returned by bookshelf_chapter_list. Zero-based indexes."),
-                    "ranges" to arraySchema("Array of {start,end}; start inclusive, end exclusive, using BookChapter.index"),
-                    "start" to numberSchema("Optional inclusive chapter index for one range"),
-                    "end" to numberSchema("Optional exclusive chapter index for one range"),
-                    "refresh_existing" to booleanSchema("Default false. When true, delete the selected content or audio cache before enqueuing the download.")
-                )
+        ),
+        tool(
+            name = "bookshelf_replace_rule_draft_apply",
+            description = "Enable or disable existing replacement rule draft records by id. This is a write operation.",
+            properties = mapOf(
+                "ids" to arraySchema("ReplaceRule.id list"),
+                "enabled" to booleanSchema("Default true"),
             ),
-            tool(
-                name = "bookshelf_cache_clear",
-                description = "Clear cached chapter content and downloaded audio. Pass chapter_indexes/ranges/start/end to clear selected chapters, or clear_book=true to clear the whole book cache.",
-                properties = mapOf(
-                    "work_key" to stringSchema("Stable work identity. Prefer this when available."),
-                    "book_url" to stringSchema("Current Book.bookUrl. Source-specific and may change after changing source."),
-                    "name" to stringSchema("Book.name"),
-                    "author" to stringSchema("Book.author"),
-                    "chapter_indexes" to arraySchema("BookChapter.index list returned by bookshelf_chapter_list. Zero-based indexes."),
-                    "ranges" to arraySchema("Array of {start,end}; start inclusive, end exclusive, using BookChapter.index"),
-                    "start" to numberSchema("Optional inclusive chapter index for one range"),
-                    "end" to numberSchema("Optional exclusive chapter index for one range"),
-                    "clear_book" to booleanSchema("Required true when no chapter selection is supplied. Clears the whole book cache folder.")
-                )
-            ),
-            tool(
-                name = "bookshelf_bookmark_list",
-                description = "List bookmarks globally or for one book.",
-                properties = mapOf(
-                    "work_key" to stringSchema("Optional stable work identity used to resolve name/author"),
-                    "book_url" to stringSchema("Optional current Book.bookUrl used to resolve name/author"),
-                    "name" to stringSchema("Optional Book.name filter"),
-                    "author" to stringSchema("Optional Book.author filter"),
-                    "keyword" to stringSchema("Optional keyword matched against chapterName, bookText, or content"),
-                    "offset" to numberSchema("Default 0"),
-                    "limit" to numberSchema("Default 50, max 200")
-                )
-            ),
-            tool(
-                name = "bookshelf_bookmark_get",
-                description = "Get one bookmark by primary time.",
-                properties = mapOf("time" to numberSchema("Bookmark.time")),
-                required = listOf("time")
-            ),
-            tool(
-                name = "bookshelf_bookmark_upsert",
-                description = "Create or update one bookmark. Supplying work_key, name/author, or book_url fills bookName/bookAuthor when omitted.",
-                properties = mapOf(
-                    "work_key" to stringSchema("Optional stable work identity"),
-                    "book_url" to stringSchema("Optional current Book.bookUrl"),
-                    "name" to stringSchema("Optional Book.name"),
-                    "author" to stringSchema("Optional Book.author"),
-                    "bookmark" to mapOf("type" to "object")
-                ),
-                required = listOf("bookmark")
-            ),
-            tool(
-                name = "bookshelf_bookmark_delete",
-                description = "Delete bookmarks by primary time.",
-                properties = mapOf("times" to arraySchema("Bookmark.time list")),
-                required = listOf("times")
-            ),
-            tool(
-                name = "bookshelf_read_record_list",
-                description = "List aggregated read records grouped by book name.",
-                properties = mapOf(
-                    "keyword" to stringSchema("Optional keyword matched against book name"),
-                    "sort" to mapOf(
-                        "type" to "string",
-                        "enum" to listOf("name", "read_time", "last_read"),
-                        "default" to "name"
-                    ),
-                    "offset" to numberSchema("Default 0"),
-                    "limit" to numberSchema("Default 50, max 200")
-                )
-            ),
-            tool(
-                name = "bookshelf_read_record_get",
-                description = "Get read record aggregate and per-device rows by book name.",
-                properties = mapOf("book_name" to stringSchema("ReadRecord.bookName")),
-                required = listOf("book_name")
-            ),
-            tool(
-                name = "bookshelf_read_record_upsert",
-                description = "Create or update one read record row. Defaults device_id to current device id.",
-                properties = mapOf("record" to mapOf("type" to "object")),
-                required = listOf("record")
-            ),
-            tool(
-                name = "bookshelf_read_record_delete",
-                description = "Delete all read record rows for one book name.",
-                properties = mapOf("book_name" to stringSchema("ReadRecord.bookName")),
-                required = listOf("book_name")
-            ),
-            tool(
-                name = "bookshelf_search",
-                description = "Alias of book_search, kept under the bookshelf module namespace.",
-                properties = mapOf(
-                    "key" to stringSchema("Book name, author, or keyword"),
-                    "scope" to stringSchema("Optional Legado SearchScope string. Empty means all enabled sources."),
-                    "wait_for_finish" to booleanSchema("Default false"),
-                    "min_results" to numberSchema("Default 1"),
-                    "timeout_seconds" to numberSchema("Default 30")
-                ),
-                required = listOf("key")
-            ),
-            tool(
-                name = "bookshelf_book_sources_get",
-                description = "List cached enabled source candidates for a book, usually produced by search/change-source flows.",
-                properties = mapOf(
-                    "work_key" to stringSchema("Stable work identity. Prefer this when available."),
-                    "book_url" to stringSchema("Current Book.bookUrl. Source-specific and may change after changing source."),
-                    "name" to stringSchema("Book.name"),
-                    "author" to stringSchema("Book.author")
-                )
-            ),
-            tool(
-                name = "bookshelf_change_source_preview",
-                description = "Preview cached source candidates for a book. This does not apply source changes.",
-                properties = mapOf(
-                    "work_key" to stringSchema("Stable work identity. Prefer this when available."),
-                    "book_url" to stringSchema("Current Book.bookUrl. Source-specific and may change after changing source."),
-                    "name" to stringSchema("Book.name"),
-                    "author" to stringSchema("Book.author")
-                )
-            ),
-            tool(
-                name = "bookshelf_replace_rule_list",
-                description = "List replace rules, optionally filtered by book scope, group, enabled state, or text scope.",
-                properties = mapOf(
-                    "work_key" to stringSchema("Optional stable work identity used to resolve a book scope"),
-                    "book_url" to stringSchema("Optional current Book.bookUrl used to resolve a book scope"),
-                    "name" to stringSchema("Optional Book.name used with author to resolve a book scope"),
-                    "author" to stringSchema("Optional Book.author used with name to resolve a book scope"),
-                    "group" to stringSchema("Optional group keyword"),
-                    "scope" to stringSchema("Optional scope keyword"),
-                    "enabled" to booleanSchema("Optional enabled filter"),
-                    "offset" to numberSchema("Default 0"),
-                    "limit" to numberSchema("Default 50, max 200")
-                )
-            ),
-            tool(
-                name = "bookshelf_replace_rule_get",
-                description = "Get one replacement rule by id.",
-                properties = mapOf("id" to numberSchema("ReplaceRule.id")),
-                required = listOf("id")
-            ),
-            tool(
-                name = "bookshelf_replace_rule_upsert",
-                description = "Create or update replacement rules, optionally scoped to one book.",
-                properties = mapOf(
-                    "work_key" to stringSchema("Optional stable work identity used to resolve the book name scope"),
-                    "book_url" to stringSchema("Optional current Book.bookUrl used to resolve the book name scope"),
-                    "name" to stringSchema("Optional Book.name used with author to resolve the book name scope"),
-                    "author" to stringSchema("Optional Book.author used with name to resolve the book name scope"),
-                    "rule" to mapOf("type" to "object"),
-                    "rules" to arraySchema("ReplaceRule objects")
-                )
-            ),
-            tool(
-                name = "bookshelf_replace_rule_delete",
-                description = "Delete replacement rules by id.",
-                properties = mapOf("ids" to arraySchema("ReplaceRule.id list")),
-                required = listOf("ids")
-            ),
-            tool(
-                name = "bookshelf_replace_rule_set_enabled",
-                description = "Enable or disable replacement rules by id.",
-                properties = mapOf(
-                    "ids" to arraySchema("ReplaceRule.id list"),
-                    "enabled" to booleanSchema("Default true")
-                ),
-                required = listOf("ids")
-            ),
-            tool(
-                name = "bookshelf_replace_rule_draft_upsert",
-                description = "Write replacement rule records in draft group. This persists data and is not a chat preview cache. When book_url is supplied and scope is omitted, the book name is used as scope.",
-                properties = mapOf(
-                    "work_key" to stringSchema("Optional stable work identity used to resolve the book name scope"),
-                    "book_url" to stringSchema("Optional current Book.bookUrl used to resolve the book name scope"),
-                    "name" to stringSchema("Optional Book.name used with author to resolve the book name scope"),
-                    "author" to stringSchema("Optional Book.author used with name to resolve the book name scope"),
-                    "rule" to mapOf("type" to "object"),
-                    "rules" to arraySchema("ReplaceRule objects")
-                )
-            ),
-            tool(
-                name = "bookshelf_replace_rule_draft_apply",
-                description = "Enable or disable existing replacement rule draft records by id. This is a write operation.",
-                properties = mapOf(
-                    "ids" to arraySchema("ReplaceRule.id list"),
-                    "enabled" to booleanSchema("Default true")
-                ),
-                required = listOf("ids")
-            ),
-            tool(
-                name = "bookshelf_replace_rule_rollback",
-                description = "Delete replacement rule draft records by id. This is a write operation intended for rollback after explicit user request.",
-                properties = mapOf("ids" to arraySchema("ReplaceRule.id list")),
-                required = listOf("ids")
-            )
-        )
-    }
+            required = listOf("ids"),
+        ),
+        tool(
+            name = "bookshelf_replace_rule_rollback",
+            description = "Delete replacement rule draft records by id. This is a write operation intended for rollback after explicit user request.",
+            properties = mapOf("ids" to arraySchema("ReplaceRule.id list")),
+            required = listOf("ids"),
+        ),
+    )
 
-    fun resources(): List<Map<String, String>> {
-        return listOf(
-            mapOf(
-                "uri" to "legado://schema/bookshelf",
-                "name" to "bookshelf-mcp-schema",
-                "description" to "Bookshelf MCP module interface summary",
-                "mimeType" to "application/json"
-            )
-        )
-    }
+    fun resources(): List<Map<String, String>> = listOf(
+        mapOf(
+            "uri" to "legado://schema/bookshelf",
+            "name" to "bookshelf-mcp-schema",
+            "description" to "Bookshelf MCP module interface summary",
+            "mimeType" to "application/json",
+        ),
+    )
 
     fun readResource(uri: String): String? {
         if (uri != "legado://schema/bookshelf") return null
@@ -502,16 +498,16 @@ object BookshelfMcpTools {
                     "bookmarks",
                     "read_records",
                     "search_and_source_preview",
-                    "replace_rules"
+                    "replace_rules",
                 ),
                 "notes" to listOf(
                     "Chapter content tools only read cached or local book content.",
                     "Source change preview does not apply a source migration.",
                     "Draft tools are still write tools: they persist rows in the existing Legado tables and are not chat preview storage.",
-                    "work_key is 'book name + newline + author'; it survives a source change, book_url does not."
+                    "work_key is 'book name + newline + author'; it survives a source change, book_url does not.",
                 ),
-                "tools" to tools().mapNotNull { it["name"] }
-            )
+                "tools" to tools().mapNotNull { it["name"] },
+            ),
         )
     }
 
@@ -521,47 +517,45 @@ object BookshelfMcpTools {
      * `bookshelf_search` 与参考分支一样不在这里实现：它只是 `book_search` 的书架命名空间别名，
      * 由 `McpServer` 在进入本对象之前路由到搜索实现（本对象没有搜索会话状态）。
      */
-    fun call(name: String, arguments: JsonObject): Map<String, Any?>? {
-        return when (name) {
-            "bookshelf_group_list" -> listGroups()
-            "bookshelf_group_get" -> getGroup(arguments)
-            "bookshelf_group_upsert" -> upsertGroup(arguments)
-            "bookshelf_group_delete" -> deleteGroups(arguments)
-            "bookshelf_stats_get" -> getStats(arguments)
-            "bookshelf_book_list" -> listBooks(arguments)
-            "bookshelf_book_get" -> getBook(arguments)
-            "bookshelf_book_upsert" -> upsertBook(arguments)
-            "bookshelf_book_delete" -> deleteBooks(arguments)
-            "bookshelf_book_group_update" -> updateBookGroups(arguments)
-            "bookshelf_current_book_get" -> getCurrentBook()
-            "bookshelf_chapter_list" -> listChapters(arguments)
-            "bookshelf_chapter_content_get" -> getChapterContent(arguments)
-            "bookshelf_text_window_get" -> getTextWindow(arguments)
-            "bookshelf_chapter_snippets_get" -> getChapterSnippets(arguments)
-            "bookshelf_text_search" -> searchText(arguments)
-            "bookshelf_cache_status_get" -> getCacheStatus(arguments)
-            "bookshelf_cache_download" -> downloadCache(arguments)
-            "bookshelf_cache_clear" -> clearCache(arguments)
-            "bookshelf_bookmark_list" -> listBookmarks(arguments)
-            "bookshelf_bookmark_get" -> getBookmark(arguments)
-            "bookshelf_bookmark_upsert" -> upsertBookmark(arguments)
-            "bookshelf_bookmark_delete" -> deleteBookmarks(arguments)
-            "bookshelf_read_record_list" -> listReadRecords(arguments)
-            "bookshelf_read_record_get" -> getReadRecord(arguments)
-            "bookshelf_read_record_upsert" -> upsertReadRecord(arguments)
-            "bookshelf_read_record_delete" -> deleteReadRecord(arguments)
-            "bookshelf_book_sources_get" -> getBookSources(arguments)
-            "bookshelf_change_source_preview" -> getSourcePreview(arguments)
-            "bookshelf_replace_rule_list" -> listReplaceRules(arguments)
-            "bookshelf_replace_rule_get" -> getReplaceRule(arguments)
-            "bookshelf_replace_rule_upsert" -> upsertReplaceRule(arguments)
-            "bookshelf_replace_rule_delete" -> deleteReplaceRules(arguments)
-            "bookshelf_replace_rule_set_enabled" -> setReplaceRulesEnabled(arguments)
-            "bookshelf_replace_rule_draft_upsert" -> upsertReplaceRuleDraft(arguments)
-            "bookshelf_replace_rule_draft_apply" -> applyReplaceRuleDraft(arguments)
-            "bookshelf_replace_rule_rollback" -> rollbackReplaceRuleDraft(arguments)
-            else -> null
-        }
+    fun call(name: String, arguments: JsonObject): Map<String, Any?>? = when (name) {
+        "bookshelf_group_list" -> listGroups()
+        "bookshelf_group_get" -> getGroup(arguments)
+        "bookshelf_group_upsert" -> upsertGroup(arguments)
+        "bookshelf_group_delete" -> deleteGroups(arguments)
+        "bookshelf_stats_get" -> getStats(arguments)
+        "bookshelf_book_list" -> listBooks(arguments)
+        "bookshelf_book_get" -> getBook(arguments)
+        "bookshelf_book_upsert" -> upsertBook(arguments)
+        "bookshelf_book_delete" -> deleteBooks(arguments)
+        "bookshelf_book_group_update" -> updateBookGroups(arguments)
+        "bookshelf_current_book_get" -> getCurrentBook()
+        "bookshelf_chapter_list" -> listChapters(arguments)
+        "bookshelf_chapter_content_get" -> getChapterContent(arguments)
+        "bookshelf_text_window_get" -> getTextWindow(arguments)
+        "bookshelf_chapter_snippets_get" -> getChapterSnippets(arguments)
+        "bookshelf_text_search" -> searchText(arguments)
+        "bookshelf_cache_status_get" -> getCacheStatus(arguments)
+        "bookshelf_cache_download" -> downloadCache(arguments)
+        "bookshelf_cache_clear" -> clearCache(arguments)
+        "bookshelf_bookmark_list" -> listBookmarks(arguments)
+        "bookshelf_bookmark_get" -> getBookmark(arguments)
+        "bookshelf_bookmark_upsert" -> upsertBookmark(arguments)
+        "bookshelf_bookmark_delete" -> deleteBookmarks(arguments)
+        "bookshelf_read_record_list" -> listReadRecords(arguments)
+        "bookshelf_read_record_get" -> getReadRecord(arguments)
+        "bookshelf_read_record_upsert" -> upsertReadRecord(arguments)
+        "bookshelf_read_record_delete" -> deleteReadRecord(arguments)
+        "bookshelf_book_sources_get" -> getBookSources(arguments)
+        "bookshelf_change_source_preview" -> getSourcePreview(arguments)
+        "bookshelf_replace_rule_list" -> listReplaceRules(arguments)
+        "bookshelf_replace_rule_get" -> getReplaceRule(arguments)
+        "bookshelf_replace_rule_upsert" -> upsertReplaceRule(arguments)
+        "bookshelf_replace_rule_delete" -> deleteReplaceRules(arguments)
+        "bookshelf_replace_rule_set_enabled" -> setReplaceRulesEnabled(arguments)
+        "bookshelf_replace_rule_draft_upsert" -> upsertReplaceRuleDraft(arguments)
+        "bookshelf_replace_rule_draft_apply" -> applyReplaceRuleDraft(arguments)
+        "bookshelf_replace_rule_rollback" -> rollbackReplaceRuleDraft(arguments)
+        else -> null
     }
 
     private fun listGroups(): Map<String, Any?> {
@@ -573,8 +567,8 @@ object BookshelfMcpTools {
             upstreamEndpoint = "native://bookshelf/groups",
             normalizedData = mapOf(
                 "groups" to groups,
-                "total" to groups.size
-            )
+                "total" to groups.size,
+            ),
         )
     }
 
@@ -586,7 +580,7 @@ object BookshelfMcpTools {
         return toolResult(
             ok = true,
             upstreamEndpoint = "native://bookshelf/group",
-            normalizedData = group.toMcpMap(bookCount = booksForGroup(group.groupId, includeNotShelf = false).size)
+            normalizedData = group.toMcpMap(bookCount = booksForGroup(group.groupId, includeNotShelf = false).size),
         )
     }
 
@@ -615,14 +609,14 @@ object BookshelfMcpTools {
             order = input.get("order").asIntOrNull() ?: order.takeIf { existing != null } ?: (appDb.bookGroupDao.maxOrder + 1)
             enableRefresh = input.get("enable_refresh").asBooleanOrNull()
                 ?: input.get("enableRefresh").asBooleanOrNull()
-                        ?: enableRefresh
+                ?: enableRefresh
             show = input.get("show").asBooleanOrNull() ?: show
             bookSort = input.get("book_sort").asIntOrNull()
                 ?: input.get("bookSort").asIntOrNull()
-                        ?: bookSort
+                ?: bookSort
             onlyUpdateRead = input.get("only_update_read").asBooleanOrNull()
                 ?: input.get("onlyUpdateRead").asBooleanOrNull()
-                        ?: onlyUpdateRead
+                ?: onlyUpdateRead
         }
         appDb.bookGroupDao.insert(group)
         return toolResult(
@@ -630,8 +624,8 @@ object BookshelfMcpTools {
             upstreamEndpoint = "native://bookshelf/groupUpsert",
             normalizedData = mapOf(
                 "group" to group.toMcpMap(bookCount = booksForGroup(group.groupId, includeNotShelf = false).size),
-                "created" to (existing == null)
-            )
+                "created" to (existing == null),
+            ),
         )
     }
 
@@ -642,8 +636,10 @@ object BookshelfMcpTools {
             throw IllegalArgumentException("group_ids or group_names is required")
         }
         val onlyEmpty = arguments.get("only_empty").asBooleanOrNull() ?: true
-        val groups = (ids.mapNotNull { appDb.bookGroupDao.getByID(it) } +
-                names.mapNotNull { appDb.bookGroupDao.getByName(it) })
+        val groups = (
+            ids.mapNotNull { appDb.bookGroupDao.getByID(it) } +
+                names.mapNotNull { appDb.bookGroupDao.getByName(it) }
+            )
             .distinctBy { it.groupId }
         val deleted = mutableListOf<BookGroup>()
         val skipped = mutableListOf<Map<String, Any?>>()
@@ -666,8 +662,8 @@ object BookshelfMcpTools {
                 "requested" to (ids.size + names.size),
                 "deleted_count" to deleted.size,
                 "deleted" to deleted.map { it.toMcpMap(bookCount = 0) },
-                "skipped" to skipped
-            )
+                "skipped" to skipped,
+            ),
         )
     }
 
@@ -696,11 +692,11 @@ object BookshelfMcpTools {
                     "video" to books.count { it.isVideo },
                     "local" to books.count { it.isLocal },
                     "network_text" to books.count { !it.isLocal && !it.isAudio && !it.isVideo },
-                    "update_error" to books.count { it.isUpError }
+                    "update_error" to books.count { it.isUpError },
                 ),
                 "group_total" to groups.size,
-                "groups" to groups
-            )
+                "groups" to groups,
+            ),
         )
     }
 
@@ -723,8 +719,8 @@ object BookshelfMcpTools {
                 "offset" to offset,
                 "limit" to limit,
                 "total" to filtered.size,
-                "has_more" to (offset + page.size < filtered.size)
-            )
+                "has_more" to (offset + page.size < filtered.size),
+            ),
         )
     }
 
@@ -734,7 +730,7 @@ object BookshelfMcpTools {
         return toolResult(
             ok = true,
             upstreamEndpoint = "native://bookshelf/book",
-            normalizedData = book.toMcpDetail()
+            normalizedData = book.toMcpDetail(),
         )
     }
 
@@ -755,8 +751,8 @@ object BookshelfMcpTools {
             normalizedData = mapOf(
                 "book" to appDb.bookDao.getBook(book.bookUrl)?.toMcpDetail(),
                 "created" to (existing == null),
-                "replaced_book_url" to existing?.bookUrl?.takeIf { it != book.bookUrl }
-            )
+                "replaced_book_url" to existing?.bookUrl?.takeIf { it != book.bookUrl },
+            ),
         )
     }
 
@@ -773,9 +769,9 @@ object BookshelfMcpTools {
             normalizedData = mapOf(
                 "requested" to urls.size,
                 "deleted_count" to books.size,
-                "deleted" to books.map { it.toMcpSummary() }
+                "deleted" to books.map { it.toMcpSummary() },
             ),
-            warnings = if (books.size == urls.size) emptyList() else listOf("部分 book_url 未找到")
+            warnings = if (books.size == urls.size) emptyList() else listOf("部分 book_url 未找到"),
         )
     }
 
@@ -796,7 +792,7 @@ object BookshelfMcpTools {
                 val created = BookGroup(
                     groupId = appDb.bookGroupDao.getUnusedId(),
                     groupName = name,
-                    order = appDb.bookGroupDao.maxOrder + 1
+                    order = appDb.bookGroupDao.maxOrder + 1,
                 )
                 appDb.bookGroupDao.insert(created)
                 created
@@ -823,7 +819,7 @@ object BookshelfMcpTools {
                 "name" to book.name,
                 "old_group" to oldGroup,
                 "new_group" to book.group,
-                "group_names" to appDb.bookGroupDao.getGroupNames(book.group)
+                "group_names" to appDb.bookGroupDao.getGroupNames(book.group),
             )
         }
         return toolResult(
@@ -834,9 +830,9 @@ object BookshelfMcpTools {
                 "group_ids" to groupIds.toList(),
                 "requested_books" to urls.size,
                 "updated_count" to updated.size,
-                "updated" to updated
+                "updated" to updated,
             ),
-            warnings = if (books.size == urls.size) emptyList() else listOf("部分 book_url 未找到")
+            warnings = if (books.size == urls.size) emptyList() else listOf("部分 book_url 未找到"),
         )
     }
 
@@ -858,12 +854,12 @@ object BookshelfMcpTools {
                         "dur_chapter_index" to ReadBook.durChapterIndex,
                         "dur_chapter_pos" to ReadBook.durChapterPos,
                         "chapter_size" to ReadBook.chapterSize,
-                        "simulated_chapter_size" to ReadBook.simulatedChapterSize
+                        "simulated_chapter_size" to ReadBook.simulatedChapterSize,
                     )
                 } else {
                     null
-                }
-            )
+                },
+            ),
         )
     }
 
@@ -903,13 +899,13 @@ object BookshelfMcpTools {
                 "filtered_total" to filtered.size,
                 "has_more" to (end < all.size),
                 "compact" to !includeDetail,
-                "truncated_by_mcp" to (!includeAll && requestedEnd > end)
+                "truncated_by_mcp" to (!includeAll && requestedEnd > end),
             ),
             warnings = if (!includeAll && (requestedEnd > end || end < all.size)) {
                 listOf("章节列表默认分页并使用精简字段；需要更多章节请用 start/limit 继续分页，确需完整字段再传 include_detail=true")
             } else {
                 emptyList()
-            }
+            },
         )
     }
 
@@ -945,13 +941,13 @@ object BookshelfMcpTools {
                 "raw_content_chars" to (rawContent?.length ?: 0),
                 "removed_non_text_chars" to maxOf(0, (rawContent?.length ?: 0) - (modelContent?.length ?: 0)),
                 "sanitized_for_ai" to true,
-                "truncated_by_mcp" to limited.truncated
+                "truncated_by_mcp" to limited.truncated,
             ),
             warnings = if (hasContent) {
                 emptyList()
             } else {
                 listOf("章节正文未缓存且不是可直接读取的本地书籍；MCP 不会主动联网抓取正文")
-            }
+            },
         )
     }
 
@@ -967,7 +963,7 @@ object BookshelfMcpTools {
         val chapters = appDb.bookChapterDao.getChapterList(
             book.bookUrl,
             start.coerceAtLeast(0),
-            mcpInclusiveChapterEnd(start, chapterCount)
+            mcpInclusiveChapterEnd(start, chapterCount),
         )
         var remaining = charLimit
         val items = mutableListOf<Map<String, Any?>>()
@@ -996,11 +992,11 @@ object BookshelfMcpTools {
                     "raw_content_chars" to (rawContent?.length ?: 0),
                     "removed_non_text_chars" to maxOf(
                         0,
-                        (rawContent?.length ?: 0) - (modelContent?.length ?: 0)
+                        (rawContent?.length ?: 0) - (modelContent?.length ?: 0),
                     ),
                     "included_chars" to (limited.text?.length ?: 0),
-                    "truncated_by_mcp" to limited.truncated
-                )
+                    "truncated_by_mcp" to limited.truncated,
+                ),
             )
         }
         val missing = items.filter { it["has_content"] != true }.map { it["index"] }
@@ -1018,13 +1014,13 @@ object BookshelfMcpTools {
                 "text_sha256" to windowText.sha256Hex(),
                 "char_limit" to charLimit,
                 "sanitized_for_ai" to true,
-                "truncated_by_mcp" to items.any { it["truncated_by_mcp"] == true }
+                "truncated_by_mcp" to items.any { it["truncated_by_mcp"] == true },
             ),
             warnings = if (missing.isEmpty()) {
                 emptyList()
             } else {
                 listOf("部分章节未缓存且不是可直接读取的本地书籍；MCP 不会主动联网抓取正文")
-            }
+            },
         )
     }
 
@@ -1090,13 +1086,13 @@ object BookshelfMcpTools {
                     "raw_content_chars" to (rawContent?.length ?: 0),
                     "removed_non_text_chars" to maxOf(
                         0,
-                        (rawContent?.length ?: 0) - contentChars
+                        (rawContent?.length ?: 0) - contentChars,
                     ),
                     "included_chars" to includedChars,
                     "middle_omitted" to (contentChars > includedChars),
                     "omitted_by_total_limit" to (hasContent && includedChars == 0 && remaining <= 0),
-                    "sanitized_for_ai" to true
-                )
+                    "sanitized_for_ai" to true,
+                ),
             )
         }
         val missing = items.filter { it["has_content"] != true }.map { it["index"] }
@@ -1124,9 +1120,9 @@ object BookshelfMcpTools {
                 "text_sha256" to aggregateText.sha256Hex(),
                 "total_included_chars" to aggregateText.length,
                 "sanitized_for_ai" to true,
-                "truncated_by_mcp" to (selection.chapters.size > MAX_SNIPPET_CHAPTERS || remaining <= 0)
+                "truncated_by_mcp" to (selection.chapters.size > MAX_SNIPPET_CHAPTERS || remaining <= 0),
             ),
-            warnings = warnings
+            warnings = warnings,
         )
     }
 
@@ -1134,7 +1130,7 @@ object BookshelfMcpTools {
         val book = resolveBook(arguments)
             ?: return notFound(
                 "native://bookshelf/textSearch",
-                "未找到书籍，请检查 work_key、book_url 或 name/author"
+                "未找到书籍，请检查 work_key、book_url 或 name/author",
             )
         val queries = linkedSetOf<String>().apply {
             arguments.get("query").asStringOrNull()
@@ -1153,21 +1149,31 @@ object BookshelfMcpTools {
         val startIndex = (arguments.get("start_chapter_index").asIntOrNull() ?: 0)
             .coerceAtLeast(0)
         val endIndex = arguments.get("end_chapter_index").asIntOrNull()
-        val maxMatchedChapters = (arguments.get("max_matched_chapters").asIntOrNull()
-            ?: DEFAULT_TEXT_SEARCH_MATCHED_CHAPTERS)
+        val maxMatchedChapters = (
+            arguments.get("max_matched_chapters").asIntOrNull()
+                ?: DEFAULT_TEXT_SEARCH_MATCHED_CHAPTERS
+            )
             .coerceIn(1, MAX_TEXT_SEARCH_MATCHED_CHAPTERS)
         val includeSnippets = arguments.get("include_snippets").asBooleanOrNull() ?: false
-        val snippetChars = (arguments.get("snippet_chars").asIntOrNull()
-            ?: DEFAULT_TEXT_SEARCH_CONTEXT_CHARS)
+        val snippetChars = (
+            arguments.get("snippet_chars").asIntOrNull()
+                ?: DEFAULT_TEXT_SEARCH_CONTEXT_CHARS
+            )
             .coerceIn(0, MAX_TEXT_SEARCH_CONTEXT_CHARS)
-        val snippetsPerChapter = (arguments.get("snippets_per_chapter").asIntOrNull()
-            ?: DEFAULT_TEXT_SEARCH_SNIPPETS_PER_CHAPTER)
+        val snippetsPerChapter = (
+            arguments.get("snippets_per_chapter").asIntOrNull()
+                ?: DEFAULT_TEXT_SEARCH_SNIPPETS_PER_CHAPTER
+            )
             .coerceIn(1, MAX_TEXT_SEARCH_SNIPPETS_PER_CHAPTER)
-        val maxTotalSnippetChars = (arguments.get("max_total_snippet_chars").asIntOrNull()
-            ?: DEFAULT_TEXT_SEARCH_SNIPPET_BUDGET_CHARS)
+        val maxTotalSnippetChars = (
+            arguments.get("max_total_snippet_chars").asIntOrNull()
+                ?: DEFAULT_TEXT_SEARCH_SNIPPET_BUDGET_CHARS
+            )
             .coerceIn(0, MAX_TEXT_SEARCH_SNIPPET_BUDGET_CHARS)
-        val timeBudgetMs = (arguments.get("time_budget_ms").asIntOrNull()
-            ?: DEFAULT_TEXT_SEARCH_TIME_BUDGET_MS)
+        val timeBudgetMs = (
+            arguments.get("time_budget_ms").asIntOrNull()
+                ?: DEFAULT_TEXT_SEARCH_TIME_BUDGET_MS
+            )
             .coerceIn(1_000, MAX_TEXT_SEARCH_TIME_BUDGET_MS)
         val applyReplace = arguments.get("apply_replace").asBooleanOrNull() ?: false
 
@@ -1218,7 +1224,7 @@ object BookshelfMcpTools {
                         includeTitle = false,
                         useReplace = true,
                         chineseConvert = false,
-                        reSegment = false
+                        reSegment = false,
                     ).toString()
                 } else {
                     McpTextSanitizer.forModel(rawContent)
@@ -1262,8 +1268,8 @@ object BookshelfMcpTools {
                                 snippets.add(
                                     mapOf(
                                         "query" to query.text,
-                                        "text" to text
-                                    )
+                                        "text" to text,
+                                    ),
                                 )
                             }
                         }
@@ -1271,7 +1277,7 @@ object BookshelfMcpTools {
                             put("snippets", snippets)
                         }
                     }
-                }
+                },
             )
         }
 
@@ -1295,7 +1301,7 @@ object BookshelfMcpTools {
                 add("使用 next_start_chapter_index=${lastScannedIndex + 1} 继续扫描")
             }
             if (stoppedBySnippetBudget) {
-                add("片段总字符已达到上限 ${maxTotalSnippetChars}，后续片段已截断；可减少查询词或调大 max_total_snippet_chars")
+                add("片段总字符已达到上限 $maxTotalSnippetChars，后续片段已截断；可减少查询词或调大 max_total_snippet_chars")
             }
             if (totalMatches == 0) {
                 add("未找到匹配；请确认相关章节已缓存，或尝试别名或更短的词")
@@ -1318,7 +1324,7 @@ object BookshelfMcpTools {
                         "chapter_indexes" to chapterHits.mapNotNull { hit ->
                             val hits = hit["hits"] as? Map<*, *>
                             if (hits?.containsKey(query.text) == true) hit["index"] else null
-                        }
+                        },
                     )
                 },
                 "ignore_case" to ignoreCase,
@@ -1341,9 +1347,9 @@ object BookshelfMcpTools {
                 "snippet_total_chars" to snippetCharsUsed,
                 "snippet_budget_chars" to if (includeSnippets) maxTotalSnippetChars else null,
                 "truncated_by_snippet_budget" to stoppedBySnippetBudget,
-                "sanitized_for_ai" to true
+                "sanitized_for_ai" to true,
             ),
-            warnings = warnings
+            warnings = warnings,
         )
     }
 
@@ -1356,7 +1362,7 @@ object BookshelfMcpTools {
             allIndexes = all.map { it.index },
             start = start,
             end = arguments.get("end").asIntOrNull(),
-            limit = MAX_CACHE_STATUS_CHAPTERS
+            limit = MAX_CACHE_STATUS_CHAPTERS,
         )
         val pageIndexes = pageInfo.indexes.toSet()
         val page = all.filter { it.index in pageIndexes }
@@ -1366,7 +1372,7 @@ object BookshelfMcpTools {
                 "chapter_number" to (chapter.index + 1),
                 "title" to chapter.title,
                 "has_content" to chapterHasCache(book, chapter),
-                "is_volume" to chapter.isVolume
+                "is_volume" to chapter.isVolume,
             )
         }
         val cachedCount = statuses.count { it["has_content"] == true }
@@ -1384,8 +1390,8 @@ object BookshelfMcpTools {
                 "truncated_by_mcp" to pageInfo.hasMore,
                 "next_start" to pageInfo.nextStart,
                 "remaining" to pageInfo.remaining,
-                "chapters" to statuses
-            )
+                "chapters" to statuses,
+            ),
         )
     }
 
@@ -1397,7 +1403,7 @@ object BookshelfMcpTools {
                 ok = false,
                 upstreamEndpoint = "native://bookshelf/cacheDownload",
                 normalizedData = mapOf("book" to book.toMcpSummary()),
-                warnings = listOf("本地书籍正文由本地文件读取，不支持触发离线章节缓存")
+                warnings = listOf("本地书籍正文由本地文件读取，不支持触发离线章节缓存"),
             )
         }
         val selection = selectChapters(arguments, book, allowWholeBook = false)
@@ -1435,9 +1441,9 @@ object BookshelfMcpTools {
                 "refresh_existing" to refreshExisting,
                 "clear_failure_count" to clearFailures,
                 "chapter_indexes" to selection.chapters.map { it.index }.take(MAX_CACHE_STATUS_CHAPTERS),
-                "truncated_by_mcp" to (selection.chapters.size > MAX_CACHE_STATUS_CHAPTERS)
+                "truncated_by_mcp" to (selection.chapters.size > MAX_CACHE_STATUS_CHAPTERS),
             ),
-            warnings = warnings
+            warnings = warnings,
         )
     }
 
@@ -1449,7 +1455,7 @@ object BookshelfMcpTools {
                 ok = false,
                 upstreamEndpoint = "native://bookshelf/cacheClear",
                 normalizedData = mapOf("book" to book.toMcpSummary()),
-                warnings = listOf("本地书籍正文来自本地文件，不能通过章节缓存清理删除")
+                warnings = listOf("本地书籍正文来自本地文件，不能通过章节缓存清理删除"),
             )
         }
         val clearBook = arguments.get("clear_book").asBooleanOrNull() ?: false
@@ -1462,7 +1468,7 @@ object BookshelfMcpTools {
         var clearFailures = 0
         if (clearWholeBook) {
             // 整本清理只需要 BookHelp.clearCache：它先停该书的缓存任务、释放 media3 缓存实例
-            //（media3 持有目录锁，不释放就删不掉目录），再删 book_cache/<书> 整个目录（含 cache_manifest.json）。
+            // （media3 持有目录锁，不释放就删不掉目录），再删 book_cache/<书> 整个目录（含 cache_manifest.json）。
             // 所以这里刻意不调 refreshAsync —— 目录已不存在，重建清单只会造出一个空的缓存目录。
             BookHelp.clearCache(book)
         } else {
@@ -1483,9 +1489,9 @@ object BookshelfMcpTools {
                 "cleared_chapter_count" to selection.chapters.size,
                 "clear_failure_count" to clearFailures,
                 "chapter_indexes" to selection.chapters.map { it.index }.take(MAX_CACHE_STATUS_CHAPTERS),
-                "truncated_by_mcp" to (selection.chapters.size > MAX_CACHE_STATUS_CHAPTERS)
+                "truncated_by_mcp" to (selection.chapters.size > MAX_CACHE_STATUS_CHAPTERS),
             ),
-            warnings = warnings
+            warnings = warnings,
         )
     }
 
@@ -1557,8 +1563,8 @@ object BookshelfMcpTools {
                 "offset" to offset,
                 "limit" to limit,
                 "total" to filtered.size,
-                "has_more" to (offset + page.size < filtered.size)
-            )
+                "has_more" to (offset + page.size < filtered.size),
+            ),
         )
     }
 
@@ -1569,7 +1575,7 @@ object BookshelfMcpTools {
         return toolResult(
             ok = true,
             upstreamEndpoint = "native://bookshelf/bookmark",
-            normalizedData = bookmark.toMcpMap()
+            normalizedData = bookmark.toMcpMap(),
         )
     }
 
@@ -1612,7 +1618,7 @@ object BookshelfMcpTools {
                 ?: input.get("bookText").asStringOrNull()
                 ?: existing?.bookText
                 ?: "",
-            content = input.get("content").asStringOrNull() ?: existing?.content ?: ""
+            content = input.get("content").asStringOrNull() ?: existing?.content ?: "",
         )
         if (bookmark.bookName.isBlank()) throw IllegalArgumentException("bookmark.book_name is required")
         appDb.bookmarkDao.insert(bookmark)
@@ -1621,8 +1627,8 @@ object BookshelfMcpTools {
             upstreamEndpoint = "native://bookshelf/bookmarkUpsert",
             normalizedData = mapOf(
                 "bookmark" to appDb.bookmarkDao.all.firstOrNull { it.time == bookmark.time }?.toMcpMap(),
-                "created" to (existing == null)
-            )
+                "created" to (existing == null),
+            ),
         )
     }
 
@@ -1638,8 +1644,8 @@ object BookshelfMcpTools {
             normalizedData = mapOf(
                 "requested" to times.size,
                 "deleted" to bookmarks.size,
-                "times" to bookmarks.map { it.time }
-            )
+                "times" to bookmarks.map { it.time },
+            ),
         )
     }
 
@@ -1661,7 +1667,7 @@ object BookshelfMcpTools {
                     bookName = bookName,
                     readTime = rows.sumOf { it.readTime },
                     lastRead = rows.maxOfOrNull { it.lastRead } ?: 0L,
-                    firstRead = rows.minOfOrNull { it.lastRead } ?: 0L
+                    firstRead = rows.minOfOrNull { it.lastRead } ?: 0L,
                 )
             }
         val filtered = when (sort) {
@@ -1678,8 +1684,8 @@ object BookshelfMcpTools {
                 "offset" to offset,
                 "limit" to limit,
                 "total" to filtered.size,
-                "has_more" to (offset + page.size < filtered.size)
-            )
+                "has_more" to (offset + page.size < filtered.size),
+            ),
         )
     }
 
@@ -1698,8 +1704,8 @@ object BookshelfMcpTools {
                 "book_name" to bookName,
                 "read_time" to rows.sumOf { it.readTime },
                 "last_read" to (rows.maxOfOrNull { it.lastRead } ?: 0L),
-                "rows" to rows.map { it.toMcpMap() }
-            )
+                "rows" to rows.map { it.toMcpMap() },
+            ),
         )
     }
 
@@ -1737,7 +1743,7 @@ object BookshelfMcpTools {
             durChapterIndex = input.get("dur_chapter_index").asIntOrNull()
                 ?: input.get("durChapterIndex").asIntOrNull()
                 ?: existing?.durChapterIndex
-                ?: 0
+                ?: 0,
         )
         // 本分支 ReadRecordDao.insert 是 suspend（主键含 bookAuthor，写入逻辑与参考分支不同）；
         // MCP 调用链在 HTTP 工作线程上同步执行，没有可用的协程作用域，这里只包一次短写。
@@ -1747,8 +1753,8 @@ object BookshelfMcpTools {
             upstreamEndpoint = "native://bookshelf/readRecordUpsert",
             normalizedData = mapOf(
                 "record" to record.toMcpMap(),
-                "created" to (existing == null)
-            )
+                "created" to (existing == null),
+            ),
         )
     }
 
@@ -1767,8 +1773,8 @@ object BookshelfMcpTools {
             upstreamEndpoint = "native://bookshelf/readRecordDelete",
             normalizedData = mapOf(
                 "book_name" to bookName,
-                "deleted" to rows.size
-            )
+                "deleted" to rows.size,
+            ),
         )
     }
 
@@ -1792,13 +1798,13 @@ object BookshelfMcpTools {
             normalizedData = mapOf(
                 "book" to book.toMcpSummary(),
                 "sources" to sources,
-                "total" to sources.size
+                "total" to sources.size,
             ),
             warnings = if (sources.isEmpty()) {
                 listOf("未找到缓存的可换源候选；请先通过 bookshelf_search/book_search 搜索或在换源页刷新候选")
             } else {
                 emptyList()
-            }
+            },
         )
     }
 
@@ -1806,7 +1812,7 @@ object BookshelfMcpTools {
         val result = getBookSources(arguments).toMutableMap()
         result["upstream_endpoint"] = "native://bookshelf/changeSourcePreview"
         result["warnings"] = ((result["warnings"] as? List<*>)?.filterIsInstance<String>() ?: emptyList()) +
-                "当前接口只返回换源候选预览，不执行书籍迁移或应用换源"
+            "当前接口只返回换源候选预览，不执行书籍迁移或应用换源"
         return result
     }
 
@@ -1837,8 +1843,8 @@ object BookshelfMcpTools {
                 "limit" to limit,
                 "total" to filtered.size,
                 "has_more" to (offset + page.size < filtered.size),
-                "compact" to !includeDetail
-            )
+                "compact" to !includeDetail,
+            ),
         )
     }
 
@@ -1850,17 +1856,13 @@ object BookshelfMcpTools {
         return toolResult(
             ok = true,
             upstreamEndpoint = "native://bookshelf/replaceRule",
-            normalizedData = rule.toMcpMap()
+            normalizedData = rule.toMcpMap(),
         )
     }
 
-    private fun upsertReplaceRule(arguments: JsonObject): Map<String, Any?> {
-        return upsertReplaceRules(arguments, draft = false)
-    }
+    private fun upsertReplaceRule(arguments: JsonObject): Map<String, Any?> = upsertReplaceRules(arguments, draft = false)
 
-    private fun upsertReplaceRuleDraft(arguments: JsonObject): Map<String, Any?> {
-        return upsertReplaceRules(arguments, draft = true)
-    }
+    private fun upsertReplaceRuleDraft(arguments: JsonObject): Map<String, Any?> = upsertReplaceRules(arguments, draft = true)
 
     private fun upsertReplaceRules(arguments: JsonObject, draft: Boolean): Map<String, Any?> {
         val book = resolveBook(arguments)
@@ -1886,26 +1888,26 @@ object BookshelfMcpTools {
                 scope = json.get("scope").asStringOrNull() ?: scope ?: book?.name
                 scopeTitle = json.get("scope_title").asBooleanOrNull()
                     ?: json.get("scopeTitle").asBooleanOrNull()
-                            ?: scopeTitle
+                    ?: scopeTitle
                 scopeContent = json.get("scope_content").asBooleanOrNull()
                     ?: json.get("scopeContent").asBooleanOrNull()
-                            ?: scopeContent
+                    ?: scopeContent
                 excludeScope = json.get("exclude_scope").asStringOrNull()
                     ?: json.get("excludeScope").asStringOrNull()
-                            ?: excludeScope
+                    ?: excludeScope
                 isEnabled = json.get("enabled").asBooleanOrNull()
                     ?: json.get("isEnabled").asBooleanOrNull()
-                            ?: isEnabled
+                    ?: isEnabled
                 isRegex = json.get("is_regex").asBooleanOrNull()
                     ?: json.get("isRegex").asBooleanOrNull()
-                            ?: isRegex
+                    ?: isRegex
                 timeoutMillisecond = json.get("timeout_millisecond").asLongOrNull()
                     ?: json.get("timeoutMillisecond").asLongOrNull()
-                            ?: timeoutMillisecond
+                    ?: timeoutMillisecond
                 order = json.get("order").asIntOrNull()
                     ?: json.get("sort_order").asIntOrNull()
-                            ?: json.get("sortOrder").asIntOrNull()
-                            ?: order
+                    ?: json.get("sortOrder").asIntOrNull()
+                    ?: order
             }
             if (rule.name.isBlank()) {
                 rule.name = rule.pattern.take(40).ifBlank { "MCP替换规则" }
@@ -1931,15 +1933,13 @@ object BookshelfMcpTools {
             normalizedData = mapOf(
                 "ids" to insertedIds,
                 "rules" to insertedIds.mapNotNull { appDb.replaceRuleDao.findById(it) }.map { it.toMcpMap() },
-                "invalid_count" to (rules.size - validRules.size)
+                "invalid_count" to (rules.size - validRules.size),
             ),
-            warnings = warnings
+            warnings = warnings,
         )
     }
 
-    private fun setReplaceRulesEnabled(arguments: JsonObject): Map<String, Any?> {
-        return withEndpoint(applyReplaceRuleDraft(arguments), "native://bookshelf/replaceRuleSetEnabled")
-    }
+    private fun setReplaceRulesEnabled(arguments: JsonObject): Map<String, Any?> = withEndpoint(applyReplaceRuleDraft(arguments), "native://bookshelf/replaceRuleSetEnabled")
 
     private fun applyReplaceRuleDraft(arguments: JsonObject): Map<String, Any?> {
         val ids = arguments.get("ids").asLongList()
@@ -1955,15 +1955,13 @@ object BookshelfMcpTools {
             normalizedData = mapOf(
                 "requested_ids" to ids,
                 "updated" to rules.map { it.toMcpMap() },
-                "updated_count" to rules.size
+                "updated_count" to rules.size,
             ),
-            warnings = if (rules.size == ids.size) emptyList() else listOf("部分替换规则 id 未找到")
+            warnings = if (rules.size == ids.size) emptyList() else listOf("部分替换规则 id 未找到"),
         )
     }
 
-    private fun deleteReplaceRules(arguments: JsonObject): Map<String, Any?> {
-        return withEndpoint(rollbackReplaceRuleDraft(arguments), "native://bookshelf/replaceRuleDelete")
-    }
+    private fun deleteReplaceRules(arguments: JsonObject): Map<String, Any?> = withEndpoint(rollbackReplaceRuleDraft(arguments), "native://bookshelf/replaceRuleDelete")
 
     private fun rollbackReplaceRuleDraft(arguments: JsonObject): Map<String, Any?> {
         val ids = arguments.get("ids").asLongList()
@@ -1977,9 +1975,9 @@ object BookshelfMcpTools {
             normalizedData = mapOf(
                 "requested_ids" to ids,
                 "deleted_count" to rules.size,
-                "deleted" to rules.map { it.toMcpMap() }
+                "deleted" to rules.map { it.toMcpMap() },
             ),
-            warnings = if (rules.size == ids.size) emptyList() else listOf("部分替换规则 id 未找到")
+            warnings = if (rules.size == ids.size) emptyList() else listOf("部分替换规则 id 未找到"),
         )
     }
 
@@ -1994,21 +1992,29 @@ object BookshelfMcpTools {
     private fun booksForGroup(groupId: Long?, includeNotShelf: Boolean): List<Book> {
         val customGroupSum = appDb.bookGroupDao.idsSum
         return appDb.bookDao.all.filter { book ->
-            (includeNotShelf || !book.isNotShelf) && when (groupId) {
-                null, BookGroup.IdAll -> true
-                BookGroup.IdRoot -> book.type and BookType.text > 0 && !book.isLocal &&
-                    !book.isAudio && !book.isVideo &&
-                    (customGroupSum == 0L || (customGroupSum and book.group) == 0L)
-                BookGroup.IdLocal -> book.isLocal
-                BookGroup.IdAudio -> book.isAudio
-                BookGroup.IdNetNone -> !book.isLocal && !book.isAudio && !book.isVideo &&
-                    (customGroupSum == 0L || (customGroupSum and book.group) == 0L)
-                BookGroup.IdLocalNone -> book.isLocal &&
-                    (customGroupSum == 0L || (customGroupSum and book.group) == 0L)
-                BookGroup.IdVideo -> book.isVideo
-                BookGroup.IdError -> book.isUpError
-                else -> groupId > 0 && (book.group and groupId) > 0
-            }
+            (includeNotShelf || !book.isNotShelf) &&
+                when (groupId) {
+                    null, BookGroup.IdAll -> true
+                    BookGroup.IdRoot ->
+                        book.type and BookType.text > 0 &&
+                            !book.isLocal &&
+                            !book.isAudio &&
+                            !book.isVideo &&
+                            (customGroupSum == 0L || (customGroupSum and book.group) == 0L)
+                    BookGroup.IdLocal -> book.isLocal
+                    BookGroup.IdAudio -> book.isAudio
+                    BookGroup.IdNetNone ->
+                        !book.isLocal &&
+                            !book.isAudio &&
+                            !book.isVideo &&
+                            (customGroupSum == 0L || (customGroupSum and book.group) == 0L)
+                    BookGroup.IdLocalNone ->
+                        book.isLocal &&
+                            (customGroupSum == 0L || (customGroupSum and book.group) == 0L)
+                    BookGroup.IdVideo -> book.isVideo
+                    BookGroup.IdError -> book.isUpError
+                    else -> groupId > 0 && (book.group and groupId) > 0
+                }
         }
     }
 
@@ -2036,7 +2042,7 @@ object BookshelfMcpTools {
             return appDb.bookDao.getBook(name, author)
                 ?: appDb.bookDao.all.firstOrNull { book ->
                     book.matchesWorkKey(workKeyOf(name, author)) ||
-                            (book.name.sameIdentity(name) && book.author.sameIdentity(author))
+                        (book.name.sameIdentity(name) && book.author.sameIdentity(author))
                 }
         }
         return null
@@ -2065,38 +2071,30 @@ object BookshelfMcpTools {
      * 忽略大小写：中文书名无大小写，但英文书名/作者在不同书源里大小写经常不一致，
      * 而大小写差异几乎不会让两本不同的书算出同一个 key。
      */
-    internal fun Book.matchesWorkKey(workKey: String): Boolean {
-        return workKeyOf(name, author).normalizeIdentityInput().lowercase(Locale.ROOT) ==
-            workKey.normalizeIdentityInput().lowercase(Locale.ROOT)
-    }
+    internal fun Book.matchesWorkKey(workKey: String): Boolean = workKeyOf(name, author).normalizeIdentityInput().lowercase(Locale.ROOT) ==
+        workKey.normalizeIdentityInput().lowercase(Locale.ROOT)
 
-    internal fun JsonObject.identityString(vararg names: String): String? {
-        return names.asSequence()
-            .mapNotNull { get(it).asStringOrNull()?.normalizeIdentityInput() }
-            .firstOrNull { it.isNotBlank() }
-    }
+    internal fun JsonObject.identityString(vararg names: String): String? = names.asSequence()
+        .mapNotNull { get(it).asStringOrNull()?.normalizeIdentityInput() }
+        .firstOrNull { it.isNotBlank() }
 
-    private fun String.sameIdentity(other: String): Boolean {
-        return normalizeIdentityInput() == other.normalizeIdentityInput()
-    }
+    private fun String.sameIdentity(other: String): Boolean = normalizeIdentityInput() == other.normalizeIdentityInput()
 
     /**
      * 调用方经常把 `\n` 按字面量传进 JSON（"书名\\n作者"），这里把两种写法都归一成真实换行，
      * 否则同一个 work_key 的两种转义形式会定位不到同一本书。
      */
-    private fun String.normalizeIdentityInput(): String {
-        return trim()
-            .replace("\\r\\n", "\n")
-            .replace("\\n", "\n")
-            .replace("\\r", "\n")
-            .replace("\r\n", "\n")
-            .replace('\r', '\n')
-    }
+    private fun String.normalizeIdentityInput(): String = trim()
+        .replace("\\r\\n", "\n")
+        .replace("\\n", "\n")
+        .replace("\\r", "\n")
+        .replace("\r\n", "\n")
+        .replace('\r', '\n')
 
     private fun selectChapters(
         arguments: JsonObject,
         book: Book,
-        allowWholeBook: Boolean
+        allowWholeBook: Boolean,
     ): ChapterSelection {
         val all = appDb.bookChapterDao.getChapterList(book.bookUrl)
         val allByIndex = all.associateBy { it.index }
@@ -2167,8 +2165,8 @@ object BookshelfMcpTools {
         if (missingIndexes.isNotEmpty()) {
             warnings.add(
                 "忽略不存在的章节 index: " +
-                        missingIndexes.take(10).joinToString(",") +
-                        if (missingIndexes.size > 10) " 等 ${missingIndexes.size} 项" else ""
+                    missingIndexes.take(10).joinToString(",") +
+                    if (missingIndexes.size > 10) " 等 ${missingIndexes.size} 项" else "",
             )
         }
 
@@ -2178,7 +2176,7 @@ object BookshelfMcpTools {
             chapters = chapters,
             requestedCount = if (hasExplicitSelection) explicitIndexes.size else chapters.size,
             hasExplicitSelection = hasExplicitSelection,
-            warnings = warnings
+            warnings = warnings,
         )
     }
 
@@ -2204,98 +2202,91 @@ object BookshelfMcpTools {
         val chapters: List<BookChapter>,
         val requestedCount: Int,
         val hasExplicitSelection: Boolean,
-        val warnings: List<String>
+        val warnings: List<String>,
     )
 
     private data class LimitedText(
         val text: String?,
-        val truncated: Boolean
+        val truncated: Boolean,
     )
 
-    private fun Book.matchesBookKeyword(keyword: String): Boolean {
-        return sequenceOf(name, author, originName, origin, kind, intro, customTag, latestChapterTitle)
-            .filterNotNull()
-            .any { it.contains(keyword, ignoreCase = true) }
-    }
+    private fun Book.matchesBookKeyword(keyword: String): Boolean = sequenceOf(name, author, originName, origin, kind, intro, customTag, latestChapterTitle)
+        .filterNotNull()
+        .any { it.contains(keyword, ignoreCase = true) }
 
     private fun ReplaceRule.matchesBookScope(book: Book): Boolean {
         val scopeValue = scope
         val excludeValue = excludeScope
         val included = scopeValue.isNullOrBlank() ||
-                scopeValue.contains(book.name, ignoreCase = true) ||
-                scopeValue.contains(book.origin, ignoreCase = true) ||
-                scopeValue.contains(book.originName, ignoreCase = true)
-        val excluded = !excludeValue.isNullOrBlank() && (
+            scopeValue.contains(book.name, ignoreCase = true) ||
+            scopeValue.contains(book.origin, ignoreCase = true) ||
+            scopeValue.contains(book.originName, ignoreCase = true)
+        val excluded = !excludeValue.isNullOrBlank() &&
+            (
                 excludeValue.contains(book.name, ignoreCase = true) ||
-                        excludeValue.contains(book.origin, ignoreCase = true) ||
-                        excludeValue.contains(book.originName, ignoreCase = true)
+                    excludeValue.contains(book.origin, ignoreCase = true) ||
+                    excludeValue.contains(book.originName, ignoreCase = true)
                 )
         return included && !excluded
     }
 
-    private fun Book.toMcpSummary(): Map<String, Any?> {
-        return mapOf(
-            "book_url" to bookUrl,
-            "name" to name,
-            "author" to author,
-            "origin" to origin,
-            "origin_name" to originName,
-            "type" to type,
-            "type_flags" to typeFlags(),
-            "group" to group,
-            "group_names" to appDb.bookGroupDao.getGroupNames(group),
-            "kind" to kind,
-            "latest_chapter_title" to latestChapterTitle,
-            "total_chapter_num" to totalChapterNum,
-            "dur_chapter_index" to durChapterIndex,
-            "dur_chapter_title" to durChapterTitle,
-            "dur_chapter_pos" to durChapterPos,
-            "dur_chapter_time" to durChapterTime,
-            "word_count" to wordCount,
-            "can_update" to canUpdate,
-            "is_not_shelf" to isNotShelf,
-            "work_key" to workKeyOf(name, author)
-        )
-    }
+    private fun Book.toMcpSummary(): Map<String, Any?> = mapOf(
+        "book_url" to bookUrl,
+        "name" to name,
+        "author" to author,
+        "origin" to origin,
+        "origin_name" to originName,
+        "type" to type,
+        "type_flags" to typeFlags(),
+        "group" to group,
+        "group_names" to appDb.bookGroupDao.getGroupNames(group),
+        "kind" to kind,
+        "latest_chapter_title" to latestChapterTitle,
+        "total_chapter_num" to totalChapterNum,
+        "dur_chapter_index" to durChapterIndex,
+        "dur_chapter_title" to durChapterTitle,
+        "dur_chapter_pos" to durChapterPos,
+        "dur_chapter_time" to durChapterTime,
+        "word_count" to wordCount,
+        "can_update" to canUpdate,
+        "is_not_shelf" to isNotShelf,
+        "work_key" to workKeyOf(name, author),
+    )
 
     private fun Book.toMcpDetail(
         includeIntro: Boolean = true,
-        includeReadConfig: Boolean = false
-    ): Map<String, Any?> {
-        return toMcpSummary() + mapOf(
-            "toc_url" to tocUrl,
-            "cover_url" to coverUrl,
-            "custom_cover_url" to customCoverUrl,
-            "intro" to intro.takeIf { includeIntro },
-            "custom_intro" to customIntro.takeIf { includeIntro },
-            "custom_tag" to customTag,
-            "latest_chapter_time" to latestChapterTime,
-            "last_check_time" to lastCheckTime,
-            "last_check_count" to lastCheckCount,
-            "order" to order,
-            "origin_order" to originOrder,
-            "sync_time" to syncTime,
-            "read_config" to readConfig.takeIf { includeReadConfig }
-        )
-    }
+        includeReadConfig: Boolean = false,
+    ): Map<String, Any?> = toMcpSummary() + mapOf(
+        "toc_url" to tocUrl,
+        "cover_url" to coverUrl,
+        "custom_cover_url" to customCoverUrl,
+        "intro" to intro.takeIf { includeIntro },
+        "custom_intro" to customIntro.takeIf { includeIntro },
+        "custom_tag" to customTag,
+        "latest_chapter_time" to latestChapterTime,
+        "last_check_time" to lastCheckTime,
+        "last_check_count" to lastCheckCount,
+        "order" to order,
+        "origin_order" to originOrder,
+        "sync_time" to syncTime,
+        "read_config" to readConfig.takeIf { includeReadConfig },
+    )
 
-    private fun Book.typeFlags(): List<String> {
-        return buildList {
-            if (type and BookType.text > 0) add("text")
-            if (isImage) add("image")
-            if (isAudio) add("audio")
-            if (isVideo) add("video")
-            if (type and BookType.webFile > 0) add("web_file")
-            if (isLocal) add("local")
-            if (isUpError) add("update_error")
-            if (isNotShelf) add("not_shelf")
-        }
+    private fun Book.typeFlags(): List<String> = buildList {
+        if (type and BookType.text > 0) add("text")
+        if (isImage) add("image")
+        if (isAudio) add("audio")
+        if (isVideo) add("video")
+        if (type and BookType.webFile > 0) add("web_file")
+        if (isLocal) add("local")
+        if (isUpError) add("update_error")
+        if (isNotShelf) add("not_shelf")
     }
 
     private fun BookChapter.toMcpMap(
         book: Book,
         includeCacheStatus: Boolean,
-        includeDetail: Boolean
+        includeDetail: Boolean,
     ): Map<String, Any?> {
         val map = linkedMapOf<String, Any?>(
             "index" to index,
@@ -2303,7 +2294,7 @@ object BookshelfMcpTools {
             "title" to title,
             "is_volume" to isVolume,
             "is_vip" to isVip,
-            "word_count" to wordCount
+            "word_count" to wordCount,
         )
         if (includeDetail) {
             map["url"] = url
@@ -2321,124 +2312,106 @@ object BookshelfMcpTools {
         return map
     }
 
-    private fun BookGroup.toMcpMap(bookCount: Int): Map<String, Any?> {
-        return mapOf(
-            "group_id" to groupId,
-            "group_name" to groupName,
-            "cover" to cover,
-            "order" to order,
-            "enable_refresh" to enableRefresh,
-            "show" to show,
-            "book_sort" to bookSort,
-            "only_update_read" to onlyUpdateRead,
-            "book_count" to bookCount,
-            "is_builtin" to (groupId < 0)
-        )
-    }
+    private fun BookGroup.toMcpMap(bookCount: Int): Map<String, Any?> = mapOf(
+        "group_id" to groupId,
+        "group_name" to groupName,
+        "cover" to cover,
+        "order" to order,
+        "enable_refresh" to enableRefresh,
+        "show" to show,
+        "book_sort" to bookSort,
+        "only_update_read" to onlyUpdateRead,
+        "book_count" to bookCount,
+        "is_builtin" to (groupId < 0),
+    )
 
-    private fun Bookmark.matchesBookmarkKeyword(keyword: String): Boolean {
-        return sequenceOf(bookName, bookAuthor, chapterName, bookText, content)
-            .any { it.contains(keyword, ignoreCase = true) }
-    }
+    private fun Bookmark.matchesBookmarkKeyword(keyword: String): Boolean = sequenceOf(bookName, bookAuthor, chapterName, bookText, content)
+        .any { it.contains(keyword, ignoreCase = true) }
 
-    private fun Bookmark.toMcpMap(): Map<String, Any?> {
-        return mapOf(
-            "time" to time,
-            "book_name" to bookName,
-            "book_author" to bookAuthor,
-            "chapter_index" to chapterIndex,
-            "chapter_pos" to chapterPos,
-            "chapter_name" to chapterName,
-            "book_text" to bookText,
-            "content" to content
-        )
-    }
+    private fun Bookmark.toMcpMap(): Map<String, Any?> = mapOf(
+        "time" to time,
+        "book_name" to bookName,
+        "book_author" to bookAuthor,
+        "chapter_index" to chapterIndex,
+        "chapter_pos" to chapterPos,
+        "chapter_name" to chapterName,
+        "book_text" to bookText,
+        "content" to content,
+    )
 
-    private fun ReadRecordShow.toMcpMap(): Map<String, Any?> {
-        return mapOf(
-            "book_name" to bookName,
-            "read_time" to readTime,
-            "last_read" to lastRead,
-            "first_read" to firstRead
-        )
-    }
+    private fun ReadRecordShow.toMcpMap(): Map<String, Any?> = mapOf(
+        "book_name" to bookName,
+        "read_time" to readTime,
+        "last_read" to lastRead,
+        "first_read" to firstRead,
+    )
 
-    private fun ReadRecord.toMcpMap(): Map<String, Any?> {
-        return mapOf(
-            "device_id" to deviceId,
-            "book_name" to bookName,
-            "book_author" to bookAuthor,
-            "read_time" to readTime,
-            "last_read" to lastRead,
-            "dur_chapter_title" to durChapterTitle,
-            "dur_chapter_index" to durChapterIndex
-        )
-    }
+    private fun ReadRecord.toMcpMap(): Map<String, Any?> = mapOf(
+        "device_id" to deviceId,
+        "book_name" to bookName,
+        "book_author" to bookAuthor,
+        "read_time" to readTime,
+        "last_read" to lastRead,
+        "dur_chapter_title" to durChapterTitle,
+        "dur_chapter_index" to durChapterIndex,
+    )
 
-    private fun SearchBook.toMcpSourceCandidate(currentBook: Book): Map<String, Any?> {
-        return mapOf(
-            "book_url" to bookUrl,
-            "name" to name,
-            "author" to author,
-            "origin" to origin,
-            "origin_name" to originName,
-            "type" to type,
-            "cover_url" to coverUrl,
-            "kind" to kind,
-            "intro" to intro,
-            "word_count" to wordCount,
-            "latest_chapter_title" to latestChapterTitle,
-            "toc_url" to tocUrl,
-            "origin_order" to originOrder,
-            "respond_time" to respondTime,
-            "chapter_word_count" to chapterWordCount,
-            "chapter_word_count_text" to chapterWordCountText,
-            "is_current_source" to (bookUrl == currentBook.bookUrl || origin == currentBook.origin)
-        )
-    }
+    private fun SearchBook.toMcpSourceCandidate(currentBook: Book): Map<String, Any?> = mapOf(
+        "book_url" to bookUrl,
+        "name" to name,
+        "author" to author,
+        "origin" to origin,
+        "origin_name" to originName,
+        "type" to type,
+        "cover_url" to coverUrl,
+        "kind" to kind,
+        "intro" to intro,
+        "word_count" to wordCount,
+        "latest_chapter_title" to latestChapterTitle,
+        "toc_url" to tocUrl,
+        "origin_order" to originOrder,
+        "respond_time" to respondTime,
+        "chapter_word_count" to chapterWordCount,
+        "chapter_word_count_text" to chapterWordCountText,
+        "is_current_source" to (bookUrl == currentBook.bookUrl || origin == currentBook.origin),
+    )
 
-    private fun ReplaceRule.toMcpMap(): Map<String, Any?> {
-        return mapOf(
-            "id" to id,
-            "name" to name,
-            "group" to group,
-            "pattern" to pattern,
-            "replacement" to replacement,
-            "scope" to scope,
-            "scope_title" to scopeTitle,
-            "scope_content" to scopeContent,
-            "exclude_scope" to excludeScope,
-            "enabled" to isEnabled,
-            "is_regex" to isRegex,
-            "timeout_millisecond" to timeoutMillisecond,
-            "order" to order,
-            "is_valid" to isValid()
-        )
-    }
+    private fun ReplaceRule.toMcpMap(): Map<String, Any?> = mapOf(
+        "id" to id,
+        "name" to name,
+        "group" to group,
+        "pattern" to pattern,
+        "replacement" to replacement,
+        "scope" to scope,
+        "scope_title" to scopeTitle,
+        "scope_content" to scopeContent,
+        "exclude_scope" to excludeScope,
+        "enabled" to isEnabled,
+        "is_regex" to isRegex,
+        "timeout_millisecond" to timeoutMillisecond,
+        "order" to order,
+        "is_valid" to isValid(),
+    )
 
-    private fun ReplaceRule.toMcpSummary(): Map<String, Any?> {
-        return mapOf(
-            "id" to id,
-            "name" to name,
-            "group" to group,
-            "scope" to scope,
-            "scope_title" to scopeTitle,
-            "scope_content" to scopeContent,
-            "exclude_scope" to excludeScope,
-            "enabled" to isEnabled,
-            "is_regex" to isRegex,
-            "order" to order,
-            "is_valid" to isValid(),
-            "pattern_preview" to pattern.limitText(120).text,
-            "replacement_preview" to replacement.limitText(120).text
-        )
-    }
+    private fun ReplaceRule.toMcpSummary(): Map<String, Any?> = mapOf(
+        "id" to id,
+        "name" to name,
+        "group" to group,
+        "scope" to scope,
+        "scope_title" to scopeTitle,
+        "scope_content" to scopeContent,
+        "exclude_scope" to excludeScope,
+        "enabled" to isEnabled,
+        "is_regex" to isRegex,
+        "order" to order,
+        "is_valid" to isValid(),
+        "pattern_preview" to pattern.limitText(120).text,
+        "replacement_preview" to replacement.limitText(120).text,
+    )
 
-    private fun String.stripSnippetMarkup(): String {
-        return snippetHtmlTagRegex.replace(this, "")
-            .replace(snippetWhitespaceRegex, " ")
-            .trim()
-    }
+    private fun String.stripSnippetMarkup(): String = snippetHtmlTagRegex.replace(this, "")
+        .replace(snippetWhitespaceRegex, " ")
+        .trim()
 
     private fun String?.limitText(maxChars: Int): LimitedText {
         val value = this ?: return LimitedText(null, truncated = false)
@@ -2451,14 +2424,12 @@ object BookshelfMcpTools {
         return LimitedText(value.take(maxChars) + "\n[truncated by MCP at $maxChars chars]", true)
     }
 
-    private fun notFound(upstreamEndpoint: String, warning: String): Map<String, Any?> {
-        return toolResult(
-            ok = false,
-            upstreamEndpoint = upstreamEndpoint,
-            normalizedData = null,
-            warnings = listOf(warning)
-        )
-    }
+    private fun notFound(upstreamEndpoint: String, warning: String): Map<String, Any?> = toolResult(
+        ok = false,
+        upstreamEndpoint = upstreamEndpoint,
+        normalizedData = null,
+        warnings = listOf(warning),
+    )
 
     private fun toolResult(
         ok: Boolean,
@@ -2466,72 +2437,50 @@ object BookshelfMcpTools {
         normalizedData: Any?,
         rawUpstream: Any? = null,
         warnings: List<String> = emptyList(),
-        sessionId: String? = null
-    ): Map<String, Any?> {
-        return mapOf(
-            "ok" to ok,
-            "upstream_endpoint" to upstreamEndpoint,
-            "normalized_data" to normalizedData,
-            "raw_upstream" to rawUpstream,
-            "warnings" to warnings,
-            "session_id" to sessionId
-        )
-    }
+        sessionId: String? = null,
+    ): Map<String, Any?> = mapOf(
+        "ok" to ok,
+        "upstream_endpoint" to upstreamEndpoint,
+        "normalized_data" to normalizedData,
+        "raw_upstream" to rawUpstream,
+        "warnings" to warnings,
+        "session_id" to sessionId,
+    )
 
-    private fun withEndpoint(result: Map<String, Any?>, upstreamEndpoint: String): Map<String, Any?> {
-        return result.toMutableMap().apply {
-            put("upstream_endpoint", upstreamEndpoint)
-        }
+    private fun withEndpoint(result: Map<String, Any?>, upstreamEndpoint: String): Map<String, Any?> = result.toMutableMap().apply {
+        put("upstream_endpoint", upstreamEndpoint)
     }
 
     private fun tool(
         name: String,
         description: String,
         properties: Map<String, Any>,
-        required: List<String> = emptyList()
-    ): Map<String, Any> {
-        return mapOf(
-            "name" to name,
-            "description" to description,
-            "inputSchema" to mapOf(
-                "type" to "object",
-                "properties" to properties,
-                "required" to required
-            )
-        )
-    }
+        required: List<String> = emptyList(),
+    ): Map<String, Any> = mapOf(
+        "name" to name,
+        "description" to description,
+        "inputSchema" to mapOf(
+            "type" to "object",
+            "properties" to properties,
+            "required" to required,
+        ),
+    )
 
-    private fun stringSchema(description: String): Map<String, String> {
-        return mapOf("type" to "string", "description" to description)
-    }
+    private fun stringSchema(description: String): Map<String, String> = mapOf("type" to "string", "description" to description)
 
-    private fun numberSchema(description: String): Map<String, String> {
-        return mapOf("type" to "number", "description" to description)
-    }
+    private fun numberSchema(description: String): Map<String, String> = mapOf("type" to "number", "description" to description)
 
-    private fun booleanSchema(description: String): Map<String, Any> {
-        return mapOf("type" to "boolean", "description" to description)
-    }
+    private fun booleanSchema(description: String): Map<String, Any> = mapOf("type" to "boolean", "description" to description)
 
-    private fun arraySchema(description: String): Map<String, Any> {
-        return mapOf("type" to "array", "description" to description)
-    }
+    private fun arraySchema(description: String): Map<String, Any> = mapOf("type" to "array", "description" to description)
 
-    private fun JsonElement?.asStringOrNull(): String? {
-        return this?.takeIf { it.isJsonPrimitive }?.asString
-    }
+    private fun JsonElement?.asStringOrNull(): String? = this?.takeIf { it.isJsonPrimitive }?.asString
 
-    private fun JsonElement?.asIntOrNull(): Int? {
-        return runCatching { this?.takeIf { it.isJsonPrimitive }?.asInt }.getOrNull()
-    }
+    private fun JsonElement?.asIntOrNull(): Int? = runCatching { this?.takeIf { it.isJsonPrimitive }?.asInt }.getOrNull()
 
-    private fun JsonElement?.asLongOrNull(): Long? {
-        return runCatching { this?.takeIf { it.isJsonPrimitive }?.asLong }.getOrNull()
-    }
+    private fun JsonElement?.asLongOrNull(): Long? = runCatching { this?.takeIf { it.isJsonPrimitive }?.asLong }.getOrNull()
 
-    private fun JsonElement?.asBooleanOrNull(): Boolean? {
-        return runCatching { this?.takeIf { it.isJsonPrimitive }?.asBoolean }.getOrNull()
-    }
+    private fun JsonElement?.asBooleanOrNull(): Boolean? = runCatching { this?.takeIf { it.isJsonPrimitive }?.asBoolean }.getOrNull()
 
     private fun JsonElement?.asStringListOrNull(): List<String>? {
         val element = this ?: return null
@@ -2576,9 +2525,7 @@ object BookshelfMcpTools {
         }
     }
 
-    private fun String.sha256Hex(): String {
-        return MessageDigest.getInstance("SHA-256")
-            .digest(toByteArray(Charsets.UTF_8))
-            .joinToString("") { byte -> "%02x".format(byte) }
-    }
+    private fun String.sha256Hex(): String = MessageDigest.getInstance("SHA-256")
+        .digest(toByteArray(Charsets.UTF_8))
+        .joinToString("") { byte -> "%02x".format(byte) }
 }

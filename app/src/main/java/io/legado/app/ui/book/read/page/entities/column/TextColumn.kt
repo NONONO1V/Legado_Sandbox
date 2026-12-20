@@ -97,7 +97,7 @@ data class TextColumn(
             ReadBookConfig.textAccentColor
         } else if (textLine.isTitle) {
             // 高亮规则自带颜色时用它的；否则用本行画笔的颜色——三桶 CSS
-            //（整体 / 章节序号 / 章名）已把颜色分别写进各自画笔，不能再按整体色覆盖
+            // （整体 / 章节序号 / 章名）已把颜色分别写进各自画笔，不能再按整体色覆盖
             textColor ?: srcPaint.color
         } else {
             textColor ?: ReadBookConfig.textColor
@@ -181,10 +181,12 @@ data class TextColumn(
             HighlightRuleCss.TRANSFORM_SCALE -> canvas.scale(transform.x, transform.y, anchorX, anchorY)
             HighlightRuleCss.TRANSFORM_TRANSLATE -> canvas.translate(transform.x, transform.y)
             HighlightRuleCss.TRANSFORM_SKEW_X -> canvas.skew(
-                kotlin.math.tan(Math.toRadians(transform.x.toDouble())).toFloat(), 0f,
+                kotlin.math.tan(Math.toRadians(transform.x.toDouble())).toFloat(),
+                0f,
             )
             HighlightRuleCss.TRANSFORM_SKEW_Y -> canvas.skew(
-                0f, kotlin.math.tan(Math.toRadians(transform.y.toDouble())).toFloat(),
+                0f,
+                kotlin.math.tan(Math.toRadians(transform.y.toDouble())).toFloat(),
             )
         }
     }

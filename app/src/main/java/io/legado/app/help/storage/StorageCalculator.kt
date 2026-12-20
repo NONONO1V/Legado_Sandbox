@@ -7,7 +7,6 @@ import io.legado.app.help.book.BookHelp
 import io.legado.app.help.book.CacheManifestHelper
 import io.legado.app.help.book.isAudio
 import io.legado.app.help.book.isVideo
-import io.legado.app.help.exoplayer.ExoPlayerHelper
 import io.legado.app.utils.ACache
 import io.legado.app.utils.ConvertUtils
 import io.legado.app.utils.FileUtils
@@ -15,8 +14,6 @@ import io.legado.app.utils.externalCache
 import io.legado.app.utils.externalFiles
 import io.legado.app.utils.getFile
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.withContext
 import splitties.init.appCtx
 import java.io.File
@@ -38,7 +35,7 @@ data class CacheDetail(
     val size: Long,
     val formattedSize: String,
     val path: String? = null,
-    val openPath: String? = path
+    val openPath: String? = path,
 )
 
 object StorageCalculator {
@@ -58,15 +55,15 @@ object StorageCalculator {
         "userInfo_" to "用户信息缓存",
         "loginHeader_" to "登录Header缓存",
         "sourceVariable_" to "书源扩展缓存",
-        "infoMap_" to "信息映射缓存"
+        "infoMap_" to "信息映射缓存",
     )
 
     // 缓存有效期：30秒内复用计算结果，避免频繁遍历目录
     private const val CACHE_EXPIRE_MS = 30_000L
-    
+
     // 使用 AtomicLong 保证线程安全的缓存时间戳
     private var lastCacheTime = AtomicLong(0L)
-    
+
     // 各类缓存大小的内存缓存，-1 表示未计算
     private var cachedBookSize = AtomicLong(-1L)
     private var cachedEpubSize = AtomicLong(-1L)
@@ -77,16 +74,16 @@ object StorageCalculator {
     private var cachedDbSize = AtomicLong(-1L)
     private var cachedLogSize = AtomicLong(-1L)
     private var cachedWebViewSize = AtomicLong(-1L)
-    
+
     // 缓存数量统计
     private var cachedBookCount = -1
     private var cachedTtsCount = -1
     private var cachedACacheCount = -1
-    
+
     // 书籍文件夹名到Book对象的映射缓存，避免每次都查询数据库
     private var bookFolderMap: Map<String, Book>? = null
     private var bookFolderMapTime = 0L
-    
+
     /**
      * 失效所有缓存，在清理缓存后调用
      */
@@ -107,7 +104,7 @@ object StorageCalculator {
         bookFolderMap = null
         bookFolderMapTime = 0L
     }
-    
+
     /**
      * 检查缓存是否在有效期内
      */
@@ -115,7 +112,7 @@ object StorageCalculator {
         val now = System.currentTimeMillis()
         return now - lastCacheTime.get() < CACHE_EXPIRE_MS
     }
-    
+
     /**
      * 更新缓存时间戳
      */
@@ -147,7 +144,7 @@ object StorageCalculator {
         val details = mutableListOf<CacheDetail>()
         // 使用Map索引，O(1)查找替代O(n)遍历
         val folderMap = getBookFolderMap()
-        
+
         cacheDir.listFiles()?.forEach { bookDir ->
             if (bookDir.isDirectory) {
                 val book = folderMap[bookDir.name]
@@ -160,18 +157,20 @@ object StorageCalculator {
                     } else {
                         "${chapterCount}章"
                     }
-                    details.add(CacheDetail(
-                        id = book?.bookUrl ?: bookDir.name,
-                        name = name,
-                        meta = meta,
-                        size = size,
-                        formattedSize = ConvertUtils.formatFileSize(size),
-                        path = bookDir.absolutePath
-                    ))
+                    details.add(
+                        CacheDetail(
+                            id = book?.bookUrl ?: bookDir.name,
+                            name = name,
+                            meta = meta,
+                            size = size,
+                            formattedSize = ConvertUtils.formatFileSize(size),
+                            path = bookDir.absolutePath,
+                        ),
+                    )
                 }
             }
         }
-        
+
         details.sortedByDescending { it.size }
     }
 
@@ -201,7 +200,7 @@ object StorageCalculator {
             // 音视频书缓存的是一章一个媒体文件，按各自的媒体缓存判定
             val useVideoCache = book.isVideo
             return runCatching {
-                //按"确实有缓存的地址"统计：章节表里的地址过期后不该被算成没缓存
+                // 按"确实有缓存的地址"统计：章节表里的地址过期后不该被算成没缓存
                 val manifest = CacheManifestHelper.read(book)
                 appDb.bookChapterDao.getChapterList(book.bookUrl)
                     .count { CacheManifestHelper.cachedMediaUrl(book, it, manifest) != null }
@@ -259,34 +258,34 @@ object StorageCalculator {
     suspend fun calculateTtsCacheDetails(): List<CacheDetail> = withContext(Dispatchers.IO) {
         val ttsDir = appCtx.cacheDir.getFile(TTS_CACHE_DIR_NAME)
         val details = mutableListOf<CacheDetail>()
-        
+
         ttsDir.listFiles()?.forEach { engineDir ->
             if (engineDir.isDirectory) {
                 val sizeAndLastModified = calculateDirSizeAndLastModified(engineDir)
                 if (sizeAndLastModified.first > 0) {
-                    details.add(CacheDetail(
-                        id = engineDir.name,
-                        name = getTtsEngineName(engineDir.name),
-                        meta = "最后使用: ${formatLastModified(sizeAndLastModified.second)}",
-                        size = sizeAndLastModified.first,
-                        formattedSize = ConvertUtils.formatFileSize(sizeAndLastModified.first),
-                        path = engineDir.absolutePath
-                    ))
+                    details.add(
+                        CacheDetail(
+                            id = engineDir.name,
+                            name = getTtsEngineName(engineDir.name),
+                            meta = "最后使用: ${formatLastModified(sizeAndLastModified.second)}",
+                            size = sizeAndLastModified.first,
+                            formattedSize = ConvertUtils.formatFileSize(sizeAndLastModified.first),
+                            path = engineDir.absolutePath,
+                        ),
+                    )
                 }
             }
         }
-        
+
         details.sortedByDescending { it.size }
     }
 
-    private fun getTtsEngineName(engineId: String): String {
-        return when (engineId) {
-            "baidu" -> "百度TTS"
-            "xunfei" -> "讯飞TTS"
-            "azure" -> "Azure TTS"
-            "google" -> "Google TTS"
-            else -> engineId
-        }
+    private fun getTtsEngineName(engineId: String): String = when (engineId) {
+        "baidu" -> "百度TTS"
+        "xunfei" -> "讯飞TTS"
+        "azure" -> "Azure TTS"
+        "google" -> "Google TTS"
+        else -> engineId
     }
 
     private fun formatLastModified(lastModified: Long): String {
@@ -329,21 +328,21 @@ object StorageCalculator {
     suspend fun calculateACacheDetails(): List<CacheDetail> = withContext(Dispatchers.IO) {
         val aCacheDir = File(appCtx.cacheDir, ACACHE_DIR_NAME)
         if (!aCacheDir.exists()) return@withContext emptyList()
-        
+
         val prefixes = listOf(
             "v_" to "书源变量缓存",
             "userInfo_" to "用户信息缓存",
             "loginHeader_" to "登录Header缓存",
             "sourceVariable_" to "书源扩展缓存",
-            "infoMap_" to "信息映射缓存"
+            "infoMap_" to "信息映射缓存",
         )
-        
+
         // 初始化各前缀的统计累加器
         val prefixStats = mutableMapOf<String, Pair<Long, Int>>()
         prefixes.forEach { (prefix, _) ->
             prefixStats[prefix] = Pair(0L, 0)
         }
-        
+
         // 单次遍历统计所有前缀，避免每个前缀都遍历一次目录
         aCacheDir.listFiles()?.forEach { file ->
             if (file.isFile) {
@@ -356,21 +355,23 @@ object StorageCalculator {
                 }
             }
         }
-        
+
         val details = mutableListOf<CacheDetail>()
         prefixes.forEach { (prefix, name) ->
             val (size, count) = prefixStats[prefix] ?: Pair(0L, 0)
             if (count > 0) {
-                details.add(CacheDetail(
-                    id = prefix,
-                    name = name,
-                    meta = "${prefix}前缀 · ${count}条",
-                    size = size,
-                    formattedSize = ConvertUtils.formatFileSize(size)
-                ))
+                details.add(
+                    CacheDetail(
+                        id = prefix,
+                        name = name,
+                        meta = "${prefix}前缀 · ${count}条",
+                        size = size,
+                        formattedSize = ConvertUtils.formatFileSize(size),
+                    ),
+                )
             }
         }
-        
+
         details.sortedByDescending { it.size }
     }
 
@@ -421,25 +422,29 @@ object StorageCalculator {
         runtimeCachePrefixes.forEach { (prefix, name) ->
             val (size, count) = prefixStats[prefix] ?: Pair(0L, 0)
             if (count > 0) {
-                details.add(CacheDetail(
-                    id = prefix,
-                    name = name,
-                    meta = "${prefix}前缀 · ${count}项",
-                    size = size,
-                    formattedSize = ConvertUtils.formatFileSize(size),
-                    path = aCacheDir.absolutePath
-                ))
+                details.add(
+                    CacheDetail(
+                        id = prefix,
+                        name = name,
+                        meta = "${prefix}前缀 · ${count}项",
+                        size = size,
+                        formattedSize = ConvertUtils.formatFileSize(size),
+                        path = aCacheDir.absolutePath,
+                    ),
+                )
             }
         }
         if (otherCount > 0) {
-            details.add(CacheDetail(
-                id = ACACHE_OTHER_ID,
-                name = "其他 ACache 缓存",
-                meta = "${otherCount}项",
-                size = otherSize,
-                formattedSize = ConvertUtils.formatFileSize(otherSize),
-                path = aCacheDir.absolutePath
-            ))
+            details.add(
+                CacheDetail(
+                    id = ACACHE_OTHER_ID,
+                    name = "其他 ACache 缓存",
+                    meta = "${otherCount}项",
+                    size = otherSize,
+                    formattedSize = ConvertUtils.formatFileSize(otherSize),
+                    path = aCacheDir.absolutePath,
+                ),
+            )
         }
 
         details.sortedByDescending { it.size }
@@ -454,9 +459,10 @@ object StorageCalculator {
         val aCacheDir = File(appCtx.cacheDir, ACACHE_DIR_NAME)
         aCacheDir.listFiles()?.forEach { file ->
             val shouldDelete = if (prefix == ACACHE_OTHER_ID) {
-                file.isFile && runtimeCachePrefixes.none { (knownPrefix, _) ->
-                    file.name.startsWith(knownPrefix)
-                }
+                file.isFile &&
+                    runtimeCachePrefixes.none { (knownPrefix, _) ->
+                        file.name.startsWith(knownPrefix)
+                    }
             } else {
                 file.isFile && file.name.startsWith(prefix)
             }
@@ -484,49 +490,55 @@ object StorageCalculator {
 
     suspend fun calculateDbCacheDetails(): List<CacheDetail> = withContext(Dispatchers.IO) {
         val details = mutableListOf<CacheDetail>()
-        
+
         try {
             val dbFile = appCtx.getDatabasePath("legado.db")
             if (dbFile.exists()) {
                 val walFile = File(dbFile.parent, "legado.db-wal")
                 val shmFile = File(dbFile.parent, "legado.db-shm")
-                
+
                 val mainSize = dbFile.length()
                 val walSize = if (walFile.exists()) walFile.length() else 0L
                 val shmSize = if (shmFile.exists()) shmFile.length() else 0L
-                
-                details.add(CacheDetail(
-                    id = "main",
-                    name = "主数据库",
-                    meta = "legado.db",
-                    size = mainSize,
-                    formattedSize = ConvertUtils.formatFileSize(mainSize)
-                ))
-                
+
+                details.add(
+                    CacheDetail(
+                        id = "main",
+                        name = "主数据库",
+                        meta = "legado.db",
+                        size = mainSize,
+                        formattedSize = ConvertUtils.formatFileSize(mainSize),
+                    ),
+                )
+
                 if (walSize > 0) {
-                    details.add(CacheDetail(
-                        id = "wal",
-                        name = "WAL日志",
-                        meta = "legado.db-wal",
-                        size = walSize,
-                        formattedSize = ConvertUtils.formatFileSize(walSize)
-                    ))
+                    details.add(
+                        CacheDetail(
+                            id = "wal",
+                            name = "WAL日志",
+                            meta = "legado.db-wal",
+                            size = walSize,
+                            formattedSize = ConvertUtils.formatFileSize(walSize),
+                        ),
+                    )
                 }
-                
+
                 if (shmSize > 0) {
-                    details.add(CacheDetail(
-                        id = "shm",
-                        name = "共享内存",
-                        meta = "legado.db-shm",
-                        size = shmSize,
-                        formattedSize = ConvertUtils.formatFileSize(shmSize)
-                    ))
+                    details.add(
+                        CacheDetail(
+                            id = "shm",
+                            name = "共享内存",
+                            meta = "legado.db-shm",
+                            size = shmSize,
+                            formattedSize = ConvertUtils.formatFileSize(shmSize),
+                        ),
+                    )
                 }
             }
         } catch (e: Exception) {
             e.printStackTrace()
         }
-        
+
         details.sortedByDescending { it.size }
     }
 
@@ -549,14 +561,16 @@ object StorageCalculator {
                     val size = matchedCaches.sumOf { cache ->
                         cache.key.toByteArray().size + (cache.value?.toByteArray()?.size ?: 0) + Long.SIZE_BYTES
                     }.toLong()
-                    details.add(CacheDetail(
-                        id = prefix,
-                        name = name,
-                        meta = "${matchedCaches.size}项",
-                        size = size,
-                        formattedSize = ConvertUtils.formatFileSize(size),
-                        path = appCtx.getDatabasePath("legado.db").absolutePath
-                    ))
+                    details.add(
+                        CacheDetail(
+                            id = prefix,
+                            name = name,
+                            meta = "${matchedCaches.size}项",
+                            size = size,
+                            formattedSize = ConvertUtils.formatFileSize(size),
+                            path = appCtx.getDatabasePath("legado.db").absolutePath,
+                        ),
+                    )
                 }
             }
         } catch (e: Exception) {
@@ -682,7 +696,7 @@ object StorageCalculator {
                 meta = dir.absolutePath,
                 size = size,
                 formattedSize = ConvertUtils.formatFileSize(size),
-                path = dir.absolutePath
+                path = dir.absolutePath,
             )
         }.sortedByDescending { it.size }
     }
@@ -702,12 +716,10 @@ object StorageCalculator {
         getWebViewCacheDirs().count { it.exists() && calculateDirSizeFast(it) > 0L }
     }
 
-    private fun getWebViewCacheDirs(): List<File> {
-        return listOf(
-            appCtx.getDir("webview", android.content.Context.MODE_PRIVATE),
-            appCtx.getDir("hws_webview", android.content.Context.MODE_PRIVATE)
-        )
-    }
+    private fun getWebViewCacheDirs(): List<File> = listOf(
+        appCtx.getDir("webview", android.content.Context.MODE_PRIVATE),
+        appCtx.getDir("hws_webview", android.content.Context.MODE_PRIVATE),
+    )
 
     /**
      * 快速计算目录大小
@@ -716,7 +728,7 @@ object StorageCalculator {
      */
     private fun calculateDirSizeFast(
         dir: File,
-        excludedRootNames: Set<String> = emptySet()
+        excludedRootNames: Set<String> = emptySet(),
     ): Long {
         if (!dir.exists()) return 0L
         var size = 0L

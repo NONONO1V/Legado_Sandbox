@@ -19,8 +19,6 @@ val exploreInfoMapList = LruCache<String, InfoMap>(99)
  *
  * 容量上限由 [exploreInfoMapList] 兜底，调用方不需要自己判断是否已存在。
  */
-fun obtainExploreInfoMap(sourceUrl: String): InfoMap {
-    return exploreInfoMapList[sourceUrl] ?: InfoMap(sourceUrl).also {
-        exploreInfoMapList.put(sourceUrl, it)
-    }
+fun obtainExploreInfoMap(sourceUrl: String): InfoMap = exploreInfoMapList[sourceUrl] ?: InfoMap(sourceUrl).also {
+    exploreInfoMapList.put(sourceUrl, it)
 }

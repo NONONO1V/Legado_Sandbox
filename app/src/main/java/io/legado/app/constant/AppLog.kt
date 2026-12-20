@@ -28,7 +28,7 @@ object AppLog {
         throwable: Throwable? = null,
         toast: Boolean = false,
         dialogName: String? = null,
-        category: DebugCategory = DebugCategory.APP
+        category: DebugCategory = DebugCategory.APP,
     ) {
         message ?: return
         if (toast) {
@@ -59,8 +59,8 @@ object AppLog {
                     message = message,
                     detail = throwable?.stackTraceToString(),
                     throwable = throwable,
-                    dialogName = dialogName
-                )
+                    dialogName = dialogName,
+                ),
             )
         }
     }
@@ -71,7 +71,7 @@ object AppLog {
         throwable: Throwable? = null,
         subCategory: SourceSubCategory = SourceSubCategory.UPDATE,
         dialogName: String? = null,
-        category: DebugCategory = DebugCategory.SOURCE
+        category: DebugCategory = DebugCategory.SOURCE,
     ) {
         message ?: return
 
@@ -100,8 +100,8 @@ object AppLog {
                     message = message,
                     detail = throwable?.stackTraceToString(),
                     throwable = throwable,
-                    dialogName = dialogName
-                )
+                    dialogName = dialogName,
+                ),
             )
         }
     }
@@ -112,7 +112,7 @@ object AppLog {
         throwable: Throwable? = null,
         toast: Boolean = false,
         dialogName: String? = null,
-        category: DebugCategory = DebugCategory.APP
+        category: DebugCategory = DebugCategory.APP,
     ) {
         message ?: return
         if (toast) {
@@ -139,8 +139,8 @@ object AppLog {
                     message = message,
                     detail = throwable?.stackTraceToString(),
                     throwable = throwable,
-                    dialogName = dialogName
-                )
+                    dialogName = dialogName,
+                ),
             )
         }
     }
@@ -155,7 +155,7 @@ object AppLog {
         message: String?,
         throwable: Throwable? = null,
         dialogName: String? = null,
-        category: DebugCategory = DebugCategory.APP
+        category: DebugCategory = DebugCategory.APP,
     ) {
         if (AppConfig.recordLog) {
             put(message, throwable, dialogName = dialogName, category = category)
@@ -170,8 +170,8 @@ object AppLog {
                     message = message ?: "",
                     detail = throwable?.stackTraceToString(),
                     throwable = throwable,
-                    dialogName = dialogName
-                )
+                    dialogName = dialogName,
+                ),
             )
         }
     }
@@ -186,7 +186,7 @@ object AppLog {
     fun putReaderDebug(
         message: String?,
         throwable: Throwable? = null,
-        dialogName: String? = null
+        dialogName: String? = null,
     ) {
         message ?: return
 
@@ -208,14 +208,11 @@ object AppLog {
                     message = message,
                     detail = throwable?.stackTraceToString(),
                     throwable = throwable,
-                    dialogName = dialogName
-                )
+                    dialogName = dialogName,
+                ),
             )
         }
     }
 
-    private fun shouldRouteToDebugOnly(category: DebugCategory): Boolean {
-        return AppConfig.debugLogOnlyEnabled && category in AppConfig.debugLogOnlyCategories
-    }
-
+    private fun shouldRouteToDebugOnly(category: DebugCategory): Boolean = AppConfig.debugLogOnlyEnabled && category in AppConfig.debugLogOnlyCategories
 }

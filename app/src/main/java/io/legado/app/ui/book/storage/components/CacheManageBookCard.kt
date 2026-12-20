@@ -53,97 +53,96 @@ fun CacheManageBookCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.Top,
-                    ) {
-                        AppBookCover(
-                            modifier = Modifier.size(AppDimens.manageCoverWidth, AppDimens.manageCoverHeight),
-                            name = book.name,
-                            author = book.author,
-                            coverPath = book.coverUrl,
-                            galleryIdentity = book.bookUrl,
-                            contentDescription = book.name,
-                            sourceOrigin = book.origin,
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.Top,
+            ) {
+                AppBookCover(
+                    modifier = Modifier.size(AppDimens.manageCoverWidth, AppDimens.manageCoverHeight),
+                    name = book.name,
+                    author = book.author,
+                    coverPath = book.coverUrl,
+                    galleryIdentity = book.bookUrl,
+                    contentDescription = book.name,
+                    sourceOrigin = book.origin,
+                )
+                Spacer(Modifier.width(AppDimens.shelfCoverNameSpacing))
+                Column(modifier = Modifier.weight(1f)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            text = book.name,
+                            style = MaterialTheme.typography.bodyLarge.copy(
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontFamily = LocalAppFonts.current.body,
+                                fontWeight = FontWeight.SemiBold,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false),
                         )
-                        Spacer(Modifier.width(AppDimens.shelfCoverNameSpacing))
-                        Column(modifier = Modifier.weight(1f)) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(
-                                    text = book.name,
-                                    style = MaterialTheme.typography.bodyLarge.copy(
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        fontFamily = LocalAppFonts.current.body,
-                                        fontWeight = FontWeight.SemiBold,
-                                    ),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.weight(1f, fill = false),
-                                )
-                                if (book.originName.isNotBlank()) {
-                                    Spacer(Modifier.width(AppDimens.manageRowSpacing))
-                                    Text(
-                                        text = book.originName,
-                                        style = MaterialTheme.typography.bodySmall.copy(
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            fontFamily = LocalAppFonts.current.body,
-                                        ),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                }
-                            }
-                            Spacer(Modifier.height(AppDimens.manageRowSpacing))
+                        if (book.originName.isNotBlank()) {
+                            Spacer(Modifier.width(AppDimens.manageRowSpacing))
                             Text(
-                                text = if (item.storageCalculated) {
-                                    stringResource(
-                                        R.string.cache_manage_cached_count_with_size,
-                                        item.cachedCount,
-                                        item.totalChapterCount,
-                                        item.storageSizeBytes.toCacheSizeText(),
-                                    )
-                                } else {
-                                    // 缓存明细还在后台逐本算：先只显示书名与"计算中"，不显示会被误读的 0
-                                    stringResource(R.string.cache_manage_size_calculating)
-                                },
-                                style = MaterialTheme.typography.bodyMedium.copy(
+                                text = book.originName,
+                                style = MaterialTheme.typography.bodySmall.copy(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     fontFamily = LocalAppFonts.current.body,
                                 ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
                             )
-                            Spacer(Modifier.height(AppDimens.manageRowSpacing))
-                            Row(modifier = Modifier.horizontalScroll(rememberScrollState())) {
-                                ManageActionButton(
-                                    text = stringResource(R.string.chapter_list),
-                                    onClick = onOpenChapters,
-                                )
-                                Spacer(Modifier.width(AppDimens.manageActionSpacing))
-                                ManageActionButton(
-                                    text = stringResource(R.string.cache_manage_upload),
-                                    onClick = onUpload,
-                                    enabled = hasCache,
-                                )
-                                Spacer(Modifier.width(AppDimens.manageActionSpacing))
-                                ManageActionButton(
-                                    text = stringResource(
-                                        if (item.inBookshelf) {
-                                            R.string.cache_manage_use_cache
-                                        } else {
-                                            R.string.cache_manage_add_bookshelf
-                                        },
-                                    ),
-                                    onClick = onUseCache,
-                                )
-                                Spacer(Modifier.width(AppDimens.manageActionSpacing))
-                                ManageActionButton(
-                                    text = stringResource(R.string.delete),
-                                    onClick = onDelete,
-                                    enabled = hasCache,
-                                )
-                            }
                         }
                     }
-
+                    Spacer(Modifier.height(AppDimens.manageRowSpacing))
+                    Text(
+                        text = if (item.storageCalculated) {
+                            stringResource(
+                                R.string.cache_manage_cached_count_with_size,
+                                item.cachedCount,
+                                item.totalChapterCount,
+                                item.storageSizeBytes.toCacheSizeText(),
+                            )
+                        } else {
+                            // 缓存明细还在后台逐本算：先只显示书名与"计算中"，不显示会被误读的 0
+                            stringResource(R.string.cache_manage_size_calculating)
+                        },
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontFamily = LocalAppFonts.current.body,
+                        ),
+                    )
+                    Spacer(Modifier.height(AppDimens.manageRowSpacing))
+                    Row(modifier = Modifier.horizontalScroll(rememberScrollState())) {
+                        ManageActionButton(
+                            text = stringResource(R.string.chapter_list),
+                            onClick = onOpenChapters,
+                        )
+                        Spacer(Modifier.width(AppDimens.manageActionSpacing))
+                        ManageActionButton(
+                            text = stringResource(R.string.cache_manage_upload),
+                            onClick = onUpload,
+                            enabled = hasCache,
+                        )
+                        Spacer(Modifier.width(AppDimens.manageActionSpacing))
+                        ManageActionButton(
+                            text = stringResource(
+                                if (item.inBookshelf) {
+                                    R.string.cache_manage_use_cache
+                                } else {
+                                    R.string.cache_manage_add_bookshelf
+                                },
+                            ),
+                            onClick = onUseCache,
+                        )
+                        Spacer(Modifier.width(AppDimens.manageActionSpacing))
+                        ManageActionButton(
+                            text = stringResource(R.string.delete),
+                            onClick = onDelete,
+                            enabled = hasCache,
+                        )
+                    }
+                }
+            }
         }
     }
 }

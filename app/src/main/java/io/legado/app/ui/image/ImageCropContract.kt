@@ -15,16 +15,14 @@ import androidx.activity.result.contract.ActivityResultContract
  */
 class ImageCropContract : ActivityResultContract<ImageCropContract.Params, String?>() {
 
-    override fun createIntent(context: Context, input: Params): Intent {
-        return Intent(context, ImageCropActivity::class.java).apply {
-            putExtra(ImageCropActivity.EXTRA_URI, input.uri.toString())
-            putExtra(ImageCropActivity.EXTRA_ASPECT_WIDTH, input.aspectWidth)
-            putExtra(ImageCropActivity.EXTRA_ASPECT_HEIGHT, input.aspectHeight)
-            putExtra(ImageCropActivity.EXTRA_DIR_NAME, input.dirName)
-            putExtra(ImageCropActivity.EXTRA_PREFIX, input.prefix)
-            putExtra(ImageCropActivity.EXTRA_TARGET_WIDTH, input.targetWidth)
-            putExtra(ImageCropActivity.EXTRA_OUTPUT_PATH, input.outputPath)
-        }
+    override fun createIntent(context: Context, input: Params): Intent = Intent(context, ImageCropActivity::class.java).apply {
+        putExtra(ImageCropActivity.EXTRA_URI, input.uri.toString())
+        putExtra(ImageCropActivity.EXTRA_ASPECT_WIDTH, input.aspectWidth)
+        putExtra(ImageCropActivity.EXTRA_ASPECT_HEIGHT, input.aspectHeight)
+        putExtra(ImageCropActivity.EXTRA_DIR_NAME, input.dirName)
+        putExtra(ImageCropActivity.EXTRA_PREFIX, input.prefix)
+        putExtra(ImageCropActivity.EXTRA_TARGET_WIDTH, input.targetWidth)
+        putExtra(ImageCropActivity.EXTRA_OUTPUT_PATH, input.outputPath)
     }
 
     override fun parseResult(resultCode: Int, intent: Intent?): String? {
@@ -39,6 +37,6 @@ class ImageCropContract : ActivityResultContract<ImageCropContract.Params, Strin
         val dirName: String,
         val prefix: String,
         val targetWidth: Int = 1600,
-        val outputPath: String? = null
+        val outputPath: String? = null,
     )
 }

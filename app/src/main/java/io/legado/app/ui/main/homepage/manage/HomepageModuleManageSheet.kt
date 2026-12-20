@@ -326,141 +326,139 @@ fun HomepageModuleManageSheet(
         if (showCreateSetDialog) {
             var newSetName by remember { mutableStateOf("") }
             AlertDialog(
-    onDismissRequest = {
+                onDismissRequest = {
                     showCreateSetDialog = false
                     newSetName = ""
                 },
-    title = {
-        Text(text = stringResource(R.string.homepage_new_custom_set), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-                        OutlinedTextField(value = newSetName, onValueChange = { newSetName = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.homepage_set_name)) })
-    },
-    dismissButton = {
-        TextButton(onClick = {
-                                    showCreateSetDialog = false
-                                    newSetName = ""
-                                }) {
-                Text(text = stringResource(R.string.homepage_cancel))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = {
-                                    if (newSetName.isNotBlank()) {
-                                        actions.onCreateCustomSet(newSetName)
-                                    }
-                                    showCreateSetDialog = false
-                                    newSetName = ""
-                                },
-            ) {
-                Text(text = stringResource(R.string.homepage_create))
-            }
-    },
-)
+                title = {
+                    Text(text = stringResource(R.string.homepage_new_custom_set), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+                },
+                text = {
+                    OutlinedTextField(value = newSetName, onValueChange = { newSetName = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.homepage_set_name)) })
+                },
+                dismissButton = {
+                    TextButton(onClick = {
+                        showCreateSetDialog = false
+                        newSetName = ""
+                    }) {
+                        Text(text = stringResource(R.string.homepage_cancel))
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            if (newSetName.isNotBlank()) {
+                                actions.onCreateCustomSet(newSetName)
+                            }
+                            showCreateSetDialog = false
+                            newSetName = ""
+                        },
+                    ) {
+                        Text(text = stringResource(R.string.homepage_create))
+                    }
+                },
+            )
         }
 
         // 重命名集对话框
         if (renameSetId != null) {
             var newName by remember(renameSetId) { mutableStateOf("") }
             AlertDialog(
-    onDismissRequest = { renameSetId = null },
-    title = {
-        Text(text = stringResource(R.string.homepage_rename_set), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-                        OutlinedTextField(value = newName, onValueChange = { newName = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.homepage_new_name)) })
-    },
-    dismissButton = {
-        TextButton(onClick = { renameSetId = null }) {
-                Text(text = stringResource(R.string.homepage_cancel))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = {
-                                    if (newName.isNotBlank()) {
-                                        actions.onRenameCustomSet(renameSetId!!, newName)
-                                    }
-                                    renameSetId = null
-                                },
-            ) {
-                Text(text = stringResource(R.string.homepage_confirm))
-            }
-    },
-)
+                onDismissRequest = { renameSetId = null },
+                title = {
+                    Text(text = stringResource(R.string.homepage_rename_set), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+                },
+                text = {
+                    OutlinedTextField(value = newName, onValueChange = { newName = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.homepage_new_name)) })
+                },
+                dismissButton = {
+                    TextButton(onClick = { renameSetId = null }) {
+                        Text(text = stringResource(R.string.homepage_cancel))
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            if (newName.isNotBlank()) {
+                                actions.onRenameCustomSet(renameSetId!!, newName)
+                            }
+                            renameSetId = null
+                        },
+                    ) {
+                        Text(text = stringResource(R.string.homepage_confirm))
+                    }
+                },
+            )
         }
 
         // 删除集确认对话框
         if (deleteSetConfirmId != null) {
             AlertDialog(
-    onDismissRequest = { deleteSetConfirmId = null },
-    title = {
-        Text(text = stringResource(R.string.homepage_delete_set), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                        Text(
-                            text = stringResource(R.string.homepage_delete_set_msg),
-                            style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
-                        )
-    },
-    dismissButton = {
-        TextButton(onClick = { deleteSetConfirmId = null }) {
-                Text(text = stringResource(R.string.homepage_cancel))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = {
-                                    actions.onDeleteCustomSet(deleteSetConfirmId!!)
-                                    deleteSetConfirmId = null
-                                },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.error,
-                    contentColor = MaterialTheme.colorScheme.onError,
-                ),
-            ) {
-                Text(text = stringResource(R.string.homepage_delete))
-            }
-    },
-)
+                onDismissRequest = { deleteSetConfirmId = null },
+                title = {
+                    Text(text = stringResource(R.string.homepage_delete_set), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+                },
+                text = {
+                    Text(
+                        text = stringResource(R.string.homepage_delete_set_msg),
+                        style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
+                    )
+                },
+                dismissButton = {
+                    TextButton(onClick = { deleteSetConfirmId = null }) {
+                        Text(text = stringResource(R.string.homepage_cancel))
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            actions.onDeleteCustomSet(deleteSetConfirmId!!)
+                            deleteSetConfirmId = null
+                        },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.error,
+                            contentColor = MaterialTheme.colorScheme.onError,
+                        ),
+                    ) {
+                        Text(text = stringResource(R.string.homepage_delete))
+                    }
+                },
+            )
         }
 
         // 删除模块确认对话框
         if (deleteModuleConfirmId != null) {
             AlertDialog(
-    onDismissRequest = { deleteModuleConfirmId = null },
-    title = {
-        Text(text = stringResource(R.string.homepage_delete_module), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                        Text(
-                            text = stringResource(R.string.homepage_delete_module_msg),
-                            style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
-                        )
-    },
-    dismissButton = {
-        TextButton(onClick = { deleteModuleConfirmId = null }) {
-                Text(text = stringResource(R.string.homepage_cancel))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = {
-                                    actions.onDeleteModule(deleteModuleConfirmId!!)
-                                    deleteModuleConfirmId = null
-                                },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.error,
-                    contentColor = MaterialTheme.colorScheme.onError,
-                ),
-            ) {
-                Text(text = stringResource(R.string.homepage_delete))
-            }
-    },
-)
+                onDismissRequest = { deleteModuleConfirmId = null },
+                title = {
+                    Text(text = stringResource(R.string.homepage_delete_module), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+                },
+                text = {
+                    Text(
+                        text = stringResource(R.string.homepage_delete_module_msg),
+                        style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
+                    )
+                },
+                dismissButton = {
+                    TextButton(onClick = { deleteModuleConfirmId = null }) {
+                        Text(text = stringResource(R.string.homepage_cancel))
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            actions.onDeleteModule(deleteModuleConfirmId!!)
+                            deleteModuleConfirmId = null
+                        },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.error,
+                            contentColor = MaterialTheme.colorScheme.onError,
+                        ),
+                    ) {
+                        Text(text = stringResource(R.string.homepage_delete))
+                    }
+                },
+            )
         }
 
         // 添加模块对话框（新建模式）
@@ -497,32 +495,32 @@ fun HomepageModuleManageSheet(
         if (customSetTitleEdit != null) {
             var customTitle by remember(customSetTitleEdit) { mutableStateOf("") }
             AlertDialog(
-    onDismissRequest = { customSetTitleEdit = null },
-    title = {
-        Text(text = stringResource(R.string.homepage_custom_title), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-                        OutlinedTextField(value = customTitle, onValueChange = { customTitle = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.homepage_custom_title_hint)) })
-    },
-    dismissButton = {
-        TextButton(onClick = { customSetTitleEdit = null }) {
-                Text(text = stringResource(R.string.homepage_cancel))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = {
-                                    actions.onSetCustomSetTitle(
-                                        customSetTitleEdit!!,
-                                        customTitle.ifBlank { null },
-                                    )
-                                    customSetTitleEdit = null
-                                },
-            ) {
-                Text(text = stringResource(R.string.homepage_confirm))
-            }
-    },
-)
+                onDismissRequest = { customSetTitleEdit = null },
+                title = {
+                    Text(text = stringResource(R.string.homepage_custom_title), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+                },
+                text = {
+                    OutlinedTextField(value = customTitle, onValueChange = { customTitle = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.homepage_custom_title_hint)) })
+                },
+                dismissButton = {
+                    TextButton(onClick = { customSetTitleEdit = null }) {
+                        Text(text = stringResource(R.string.homepage_cancel))
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            actions.onSetCustomSetTitle(
+                                customSetTitleEdit!!,
+                                customTitle.ifBlank { null },
+                            )
+                            customSetTitleEdit = null
+                        },
+                    ) {
+                        Text(text = stringResource(R.string.homepage_confirm))
+                    }
+                },
+            )
         }
     }
 }

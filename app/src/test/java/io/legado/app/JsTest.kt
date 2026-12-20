@@ -26,11 +26,11 @@ class JsTest {
                 str = 'undefined';
             } else if (str == null) {
                 str = 'null';
-            } 
+            }
             java.lang.System.out.print(String(str));
             if (newline) java.lang.System.out.print("\n");
         }
-        function println(str) { 
+        function println(str) {
             print(str, true);
         }
     """.trimIndent()
@@ -103,7 +103,6 @@ class JsTest {
         Assert.assertEquals("第七百一十四章 人头树", x)
     }
 
-
     @Test
     fun chapterText() {
         val chapter = BookChapter(title = "xxxyyy")
@@ -133,6 +132,7 @@ class JsTest {
     @Test
     fun typeofString() {
         val bindings = ScriptBindings()
+
         @Language("js")
         val js = """
             s = "" + String()
@@ -141,5 +141,4 @@ class JsTest {
         val result = RhinoScriptEngine.eval(js, bindings)
         Assert.assertEquals("string", result)
     }
-
 }

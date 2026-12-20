@@ -37,13 +37,12 @@ class JsSourceSandbox(
      * 兼容带数据入口：数据以字符串字面量作为唯一参数传入，
      * 沙箱内不额外注入宿主对象，脚本用形参 `__data` 接收。
      */
-    fun evalStringWithData(script: String, data: String): String =
-        eval("(function(__data){$script})(" + JSONObject.quote(data) + ")")
+    fun evalStringWithData(script: String, data: String): String = eval("(function(__data){$script})(" + JSONObject.quote(data) + ")")
 
     private fun eval(script: String): String {
         if (script.isBlank() || script.length > MAX_SCRIPT_CHARS) {
             throw NoStackTraceException(
-                appCtx.getString(R.string.js_source_sandbox_script_invalid)
+                appCtx.getString(R.string.js_source_sandbox_script_invalid),
             )
         }
         val scope = RhinoScriptEngine.getRuntimeScope(buildScriptBindings { })
@@ -56,7 +55,7 @@ class JsSourceSandbox(
         val string = JsSourceEngine.normalizeJsResult(result, coroutineContext) ?: "null"
         if (string.length > MAX_OUTPUT_CHARS) {
             throw NoStackTraceException(
-                appCtx.getString(R.string.js_source_sandbox_output_too_large)
+                appCtx.getString(R.string.js_source_sandbox_output_too_large),
             )
         }
         return string

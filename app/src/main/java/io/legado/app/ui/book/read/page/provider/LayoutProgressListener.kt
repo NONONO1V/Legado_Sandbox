@@ -18,5 +18,4 @@ interface LayoutProgressListener {
      * 排版出现异常
      */
     fun onLayoutException(e: Throwable) {}
-
 }

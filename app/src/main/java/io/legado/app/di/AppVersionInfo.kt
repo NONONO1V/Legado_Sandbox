@@ -8,7 +8,7 @@ data class AppVersionInfo(
     val versionName: String,
     val versionCode: Long,
     val debug: Boolean,
-    val channel: String
+    val channel: String,
 ) {
     /** 格式化的版本描述 */
     val displayVersion: String

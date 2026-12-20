@@ -89,7 +89,7 @@ private const val DirParent = ".."
  * 对外契约零改动：[show] 的重载参数、`CallBack.onResult(Intent)` 同时回传
  * parentFragment 与 Activity、关闭时 `activity?.finish()` 都保留。
  */
-class FilePickerDialog() : BaseComposeDialogFragment() {
+class FilePickerDialog : BaseComposeDialogFragment() {
 
     companion object {
         const val tag = "FileChooserDialog"
@@ -172,27 +172,27 @@ class FilePickerDialog() : BaseComposeDialogFragment() {
                 }
             },
             buttons = {
-                                TextButton(onClick = dismiss) {
+                TextButton(onClick = dismiss) {
                     Text(text = stringResource(R.string.cancel))
                 }
                 Spacer(modifier = Modifier.width(AppSpacing.sm))
                 Button(onClick = {
-                        if (vm.isSelectDir) {
-                            val dir = vm.lastDir
-                            if (dir != null) {
-                                host.setResultData(dir.path)
-                                dismiss()
-                            }
-                        } else {
-                            val file = selectedFile
-                            if (file == null) {
-                                context.toastOnUi(R.string.file_select_file)
-                            } else {
-                                host.setResultData(file.path)
-                                dismiss()
-                            }
+                    if (vm.isSelectDir) {
+                        val dir = vm.lastDir
+                        if (dir != null) {
+                            host.setResultData(dir.path)
+                            dismiss()
                         }
-                    }) {
+                    } else {
+                        val file = selectedFile
+                        if (file == null) {
+                            context.toastOnUi(R.string.file_select_file)
+                        } else {
+                            host.setResultData(file.path)
+                            dismiss()
+                        }
+                    }
+                }) {
                     Text(text = stringResource(R.string.confirm))
                 }
             },
@@ -319,7 +319,6 @@ private fun PathRow(
     onRootClick: () -> Unit,
     onCrumbClick: (Int, File) -> Unit,
 ) {
-
     val fonts = LocalAppFonts.current
     val labelStyle = MaterialTheme.typography.bodyMedium.copy(
         color = MaterialTheme.colorScheme.onSurface,
@@ -366,7 +365,6 @@ private fun FileRow(
     selected: Boolean,
     onClick: () -> Unit,
 ) {
-
     val fonts = LocalAppFonts.current
     val enabled = isParent || file.isDirectory || (!isSelectDir && allowed)
     val textColor = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant

@@ -51,8 +51,11 @@ object JsSourceUpsert {
         validatePayload(text)?.let {
             throw IllegalArgumentException(
                 appCtx.getString(
-                    if (it == PayloadIssue.EMPTY) R.string.js_source_error_empty
-                    else R.string.js_source_error_too_large
+                    if (it == PayloadIssue.EMPTY) {
+                        R.string.js_source_error_empty
+                    } else {
+                        R.string.js_source_error_too_large
+                    },
                 ),
             )
         }
@@ -62,7 +65,7 @@ object JsSourceUpsert {
                 val openedSource = oldUrl?.let(appDb.bookSourceDao::getBookSource)
                 if (oldUrl != null && openedSource == null) {
                     throw IllegalArgumentException(
-                        appCtx.getString(R.string.js_source_error_not_found)
+                        appCtx.getString(R.string.js_source_error_not_found),
                     )
                 }
                 val source = if (timeoutMillis == null) {
@@ -75,7 +78,7 @@ object JsSourceUpsert {
                 val targetSource = appDb.bookSourceDao.getBookSource(source.bookSourceUrl)
                 if (hasTargetConflict(openedSource, targetSource, source.bookSourceUrl)) {
                     throw IllegalArgumentException(
-                        appCtx.getString(R.string.js_source_error_url_conflict)
+                        appCtx.getString(R.string.js_source_error_url_conflict),
                     )
                 }
                 val old = openedSource ?: targetSource

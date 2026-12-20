@@ -14,7 +14,7 @@ internal data class McpChapterPage(
     val hasMore: Boolean,
     val nextStart: Int?,
     /** Number of chapters inside the query range that were not returned. */
-    val remaining: Int
+    val remaining: Int,
 )
 
 internal object McpChapterPaging {
@@ -23,7 +23,7 @@ internal object McpChapterPaging {
         allIndexes: List<Int>,
         start: Int,
         end: Int?,
-        limit: Int
+        limit: Int,
     ): McpChapterPage {
         require(limit > 0) { "limit must be positive" }
         val rangeStart = start.coerceAtLeast(0)
@@ -35,7 +35,7 @@ internal object McpChapterPaging {
                 rangeEnd = rangeEnd,
                 hasMore = false,
                 nextStart = null,
-                remaining = 0
+                remaining = 0,
             )
         }
         val candidates = allIndexes.filter { it >= rangeStart && it < rangeEnd }
@@ -46,7 +46,7 @@ internal object McpChapterPaging {
             rangeEnd = rangeEnd,
             hasMore = hasMore,
             nextStart = if (hasMore) returned.lastOrNull()?.plus(1) else null,
-            remaining = candidates.size - returned.size
+            remaining = candidates.size - returned.size,
         )
     }
 }

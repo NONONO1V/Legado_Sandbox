@@ -22,7 +22,7 @@ object DatabaseMigrations {
             migration_39_40, migration_40_41, migration_41_42, migration_42_43,
             migration_95_96, migration_96_97, migration_97_98, migration_98_99,
             migration_99_100, migration_101_102,
-            migration_103_104, migration_104_105
+            migration_103_104, migration_104_105,
         )
     }
 
@@ -30,9 +30,9 @@ object DatabaseMigrations {
         override fun migrate(db: SupportSQLiteDatabase) {
             db.execSQL("DROP TABLE txtTocRules")
             db.execSQL(
-                """CREATE TABLE txtTocRules(id INTEGER NOT NULL, 
-                    name TEXT NOT NULL, rule TEXT NOT NULL, serialNumber INTEGER NOT NULL, 
-                    enable INTEGER NOT NULL, PRIMARY KEY (id))"""
+                """CREATE TABLE txtTocRules(id INTEGER NOT NULL,
+                    name TEXT NOT NULL, rule TEXT NOT NULL, serialNumber INTEGER NOT NULL,
+                    enable INTEGER NOT NULL, PRIMARY KEY (id))""",
             )
         }
     }
@@ -53,12 +53,12 @@ object DatabaseMigrations {
         override fun migrate(db: SupportSQLiteDatabase) {
             db.execSQL(
                 """CREATE TABLE IF NOT EXISTS `books_new` (`bookUrl` TEXT NOT NULL, `tocUrl` TEXT NOT NULL, `origin` TEXT NOT NULL,
-                    `originName` TEXT NOT NULL, `name` TEXT NOT NULL, `author` TEXT NOT NULL, `kind` TEXT, `customTag` TEXT, `coverUrl` TEXT, 
-                    `customCoverUrl` TEXT, `intro` TEXT, `customIntro` TEXT, `charset` TEXT, `type` INTEGER NOT NULL, `group` INTEGER NOT NULL, 
-                    `latestChapterTitle` TEXT, `latestChapterTime` INTEGER NOT NULL, `lastCheckTime` INTEGER NOT NULL, `lastCheckCount` INTEGER NOT NULL, 
-                    `totalChapterNum` INTEGER NOT NULL, `durChapterTitle` TEXT, `durChapterIndex` INTEGER NOT NULL, `durChapterPos` INTEGER NOT NULL, 
-                    `durChapterTime` INTEGER NOT NULL, `wordCount` TEXT, `canUpdate` INTEGER NOT NULL, `order` INTEGER NOT NULL, 
-                    `originOrder` INTEGER NOT NULL, `useReplaceRule` INTEGER NOT NULL, `variable` TEXT, PRIMARY KEY(`bookUrl`))"""
+                    `originName` TEXT NOT NULL, `name` TEXT NOT NULL, `author` TEXT NOT NULL, `kind` TEXT, `customTag` TEXT, `coverUrl` TEXT,
+                    `customCoverUrl` TEXT, `intro` TEXT, `customIntro` TEXT, `charset` TEXT, `type` INTEGER NOT NULL, `group` INTEGER NOT NULL,
+                    `latestChapterTitle` TEXT, `latestChapterTime` INTEGER NOT NULL, `lastCheckTime` INTEGER NOT NULL, `lastCheckCount` INTEGER NOT NULL,
+                    `totalChapterNum` INTEGER NOT NULL, `durChapterTitle` TEXT, `durChapterIndex` INTEGER NOT NULL, `durChapterPos` INTEGER NOT NULL,
+                    `durChapterTime` INTEGER NOT NULL, `wordCount` TEXT, `canUpdate` INTEGER NOT NULL, `order` INTEGER NOT NULL,
+                    `originOrder` INTEGER NOT NULL, `useReplaceRule` INTEGER NOT NULL, `variable` TEXT, PRIMARY KEY(`bookUrl`))""",
             )
             db.execSQL("INSERT INTO books_new select * from books ")
             db.execSQL("DROP TABLE books")
@@ -88,8 +88,8 @@ object DatabaseMigrations {
     private val migration_18_19 = object : Migration(18, 19) {
         override fun migrate(db: SupportSQLiteDatabase) {
             db.execSQL(
-                """CREATE TABLE IF NOT EXISTS `readRecordNew` (`androidId` TEXT NOT NULL, `bookName` TEXT NOT NULL, `readTime` INTEGER NOT NULL, 
-                    PRIMARY KEY(`androidId`, `bookName`))"""
+                """CREATE TABLE IF NOT EXISTS `readRecordNew` (`androidId` TEXT NOT NULL, `bookName` TEXT NOT NULL, `readTime` INTEGER NOT NULL,
+                    PRIMARY KEY(`androidId`, `bookName`))""",
             )
             db.execSQL("INSERT INTO readRecordNew(androidId, bookName, readTime) select '${AppConst.androidId}' as androidId, bookName, readTime from readRecord")
             db.execSQL("DROP TABLE readRecord")
@@ -111,20 +111,20 @@ object DatabaseMigrations {
     private val migration_21_22 = object : Migration(21, 22) {
         override fun migrate(db: SupportSQLiteDatabase) {
             db.execSQL(
-                """CREATE TABLE IF NOT EXISTS `books_new` (`bookUrl` TEXT NOT NULL, `tocUrl` TEXT NOT NULL, `origin` TEXT NOT NULL, 
-                    `originName` TEXT NOT NULL, `name` TEXT NOT NULL, `author` TEXT NOT NULL, `kind` TEXT, `customTag` TEXT, 
-                    `coverUrl` TEXT, `customCoverUrl` TEXT, `intro` TEXT, `customIntro` TEXT, `charset` TEXT, `type` INTEGER NOT NULL, 
-                    `group` INTEGER NOT NULL, `latestChapterTitle` TEXT, `latestChapterTime` INTEGER NOT NULL, `lastCheckTime` INTEGER NOT NULL, 
-                    `lastCheckCount` INTEGER NOT NULL, `totalChapterNum` INTEGER NOT NULL, `durChapterTitle` TEXT, `durChapterIndex` INTEGER NOT NULL, 
-                    `durChapterPos` INTEGER NOT NULL, `durChapterTime` INTEGER NOT NULL, `wordCount` TEXT, `canUpdate` INTEGER NOT NULL, 
-                    `order` INTEGER NOT NULL, `originOrder` INTEGER NOT NULL, `variable` TEXT, `readConfig` TEXT, PRIMARY KEY(`bookUrl`))"""
+                """CREATE TABLE IF NOT EXISTS `books_new` (`bookUrl` TEXT NOT NULL, `tocUrl` TEXT NOT NULL, `origin` TEXT NOT NULL,
+                    `originName` TEXT NOT NULL, `name` TEXT NOT NULL, `author` TEXT NOT NULL, `kind` TEXT, `customTag` TEXT,
+                    `coverUrl` TEXT, `customCoverUrl` TEXT, `intro` TEXT, `customIntro` TEXT, `charset` TEXT, `type` INTEGER NOT NULL,
+                    `group` INTEGER NOT NULL, `latestChapterTitle` TEXT, `latestChapterTime` INTEGER NOT NULL, `lastCheckTime` INTEGER NOT NULL,
+                    `lastCheckCount` INTEGER NOT NULL, `totalChapterNum` INTEGER NOT NULL, `durChapterTitle` TEXT, `durChapterIndex` INTEGER NOT NULL,
+                    `durChapterPos` INTEGER NOT NULL, `durChapterTime` INTEGER NOT NULL, `wordCount` TEXT, `canUpdate` INTEGER NOT NULL,
+                    `order` INTEGER NOT NULL, `originOrder` INTEGER NOT NULL, `variable` TEXT, `readConfig` TEXT, PRIMARY KEY(`bookUrl`))""",
             )
             db.execSQL(
-                """INSERT INTO books_new select `bookUrl`, `tocUrl`, `origin`, `originName`, `name`, `author`, `kind`, `customTag`, `coverUrl`, 
-                    `customCoverUrl`, `intro`, `customIntro`, `charset`, `type`, `group`, `latestChapterTitle`, `latestChapterTime`, `lastCheckTime`, 
-                    `lastCheckCount`, `totalChapterNum`, `durChapterTitle`, `durChapterIndex`, `durChapterPos`, `durChapterTime`, `wordCount`, `canUpdate`, 
+                """INSERT INTO books_new select `bookUrl`, `tocUrl`, `origin`, `originName`, `name`, `author`, `kind`, `customTag`, `coverUrl`,
+                    `customCoverUrl`, `intro`, `customIntro`, `charset`, `type`, `group`, `latestChapterTitle`, `latestChapterTime`, `lastCheckTime`,
+                    `lastCheckCount`, `totalChapterNum`, `durChapterTitle`, `durChapterIndex`, `durChapterPos`, `durChapterTime`, `wordCount`, `canUpdate`,
                     `order`, `originOrder`, `variable`, null
-                    from books"""
+                    from books""",
             )
             db.execSQL("DROP TABLE books")
             db.execSQL("ALTER TABLE books_new RENAME TO books")
@@ -148,9 +148,9 @@ object DatabaseMigrations {
     private val migration_24_25 = object : Migration(24, 25) {
         override fun migrate(db: SupportSQLiteDatabase) {
             db.execSQL(
-                """CREATE TABLE IF NOT EXISTS `sourceSubs` 
-                    (`id` INTEGER NOT NULL, `name` TEXT NOT NULL, `url` TEXT NOT NULL, `type` INTEGER NOT NULL, `customOrder` INTEGER NOT NULL, 
-                    PRIMARY KEY(`id`))"""
+                """CREATE TABLE IF NOT EXISTS `sourceSubs`
+                    (`id` INTEGER NOT NULL, `name` TEXT NOT NULL, `url` TEXT NOT NULL, `type` INTEGER NOT NULL, `customOrder` INTEGER NOT NULL,
+                    PRIMARY KEY(`id`))""",
             )
         }
     }
@@ -158,8 +158,8 @@ object DatabaseMigrations {
     private val migration_25_26 = object : Migration(25, 26) {
         override fun migrate(db: SupportSQLiteDatabase) {
             db.execSQL(
-                """CREATE TABLE IF NOT EXISTS `ruleSubs` (`id` INTEGER NOT NULL, `name` TEXT NOT NULL, `url` TEXT NOT NULL, `type` INTEGER NOT NULL, 
-                    `customOrder` INTEGER NOT NULL, `autoUpdate` INTEGER NOT NULL, `update` INTEGER NOT NULL, PRIMARY KEY(`id`))"""
+                """CREATE TABLE IF NOT EXISTS `ruleSubs` (`id` INTEGER NOT NULL, `name` TEXT NOT NULL, `url` TEXT NOT NULL, `type` INTEGER NOT NULL,
+                    `customOrder` INTEGER NOT NULL, `autoUpdate` INTEGER NOT NULL, `update` INTEGER NOT NULL, PRIMARY KEY(`id`))""",
             )
             db.execSQL(" insert into `ruleSubs` select *, 0, 0 from `sourceSubs` ")
             db.execSQL("DROP TABLE `sourceSubs`")
@@ -170,14 +170,14 @@ object DatabaseMigrations {
         override fun migrate(db: SupportSQLiteDatabase) {
             db.execSQL(" ALTER TABLE rssSources ADD singleUrl INTEGER NOT NULL DEFAULT 0 ")
             db.execSQL(
-                """CREATE TABLE IF NOT EXISTS `bookmarks1` (`time` INTEGER NOT NULL, `bookUrl` TEXT NOT NULL, `bookName` TEXT NOT NULL, 
-                        `bookAuthor` TEXT NOT NULL, `chapterIndex` INTEGER NOT NULL, `chapterPos` INTEGER NOT NULL, `chapterName` TEXT NOT NULL, 
-                        `bookText` TEXT NOT NULL, `content` TEXT NOT NULL, PRIMARY KEY(`time`))"""
+                """CREATE TABLE IF NOT EXISTS `bookmarks1` (`time` INTEGER NOT NULL, `bookUrl` TEXT NOT NULL, `bookName` TEXT NOT NULL,
+                        `bookAuthor` TEXT NOT NULL, `chapterIndex` INTEGER NOT NULL, `chapterPos` INTEGER NOT NULL, `chapterName` TEXT NOT NULL,
+                        `bookText` TEXT NOT NULL, `content` TEXT NOT NULL, PRIMARY KEY(`time`))""",
             )
             db.execSQL(
-                """insert into `bookmarks1` 
-                        select `time`, `bookUrl`, `bookName`, `bookAuthor`, `chapterIndex`, `pageIndex`, `chapterName`, '', `content` 
-                        from bookmarks"""
+                """insert into `bookmarks1`
+                        select `time`, `bookUrl`, `bookName`, `bookAuthor`, `chapterIndex`, `pageIndex`, `chapterName`, '', `content`
+                        from bookmarks""",
             )
             db.execSQL(" DROP TABLE `bookmarks` ")
             db.execSQL(" ALTER TABLE bookmarks1 RENAME TO bookmarks ")
@@ -204,10 +204,10 @@ object DatabaseMigrations {
             db.execSQL("ALTER TABLE chapters ADD `endFragmentId` TEXT")
             db.execSQL(
                 """
-                    CREATE TABLE IF NOT EXISTS `epubChapters` 
-                    (`bookUrl` TEXT NOT NULL, `href` TEXT NOT NULL, `parentHref` TEXT, 
+                    CREATE TABLE IF NOT EXISTS `epubChapters`
+                    (`bookUrl` TEXT NOT NULL, `href` TEXT NOT NULL, `parentHref` TEXT,
                     PRIMARY KEY(`bookUrl`, `href`), FOREIGN KEY(`bookUrl`) REFERENCES `books`(`bookUrl`) ON UPDATE NO ACTION ON DELETE CASCADE )
-                """
+                """,
             )
             db.execSQL("CREATE INDEX IF NOT EXISTS `index_epubChapters_bookUrl` ON `epubChapters` (`bookUrl`)")
             db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_epubChapters_bookUrl_href` ON `epubChapters` (`bookUrl`, `href`)")
@@ -220,7 +220,7 @@ object DatabaseMigrations {
             db.execSQL(
                 """
                     CREATE TABLE IF NOT EXISTS `readRecord` (`deviceId` TEXT NOT NULL, `bookName` TEXT NOT NULL, `readTime` INTEGER NOT NULL, PRIMARY KEY(`deviceId`, `bookName`))
-                """
+                """,
             )
             db.execSQL("insert into readRecord (deviceId, bookName, readTime) select androidId, bookName, readTime from readRecord1")
         }
@@ -238,23 +238,23 @@ object DatabaseMigrations {
             db.execSQL(
                 """
                     CREATE TABLE IF NOT EXISTS `bookmarks` (`time` INTEGER NOT NULL,
-                    `bookName` TEXT NOT NULL, `bookAuthor` TEXT NOT NULL, `chapterIndex` INTEGER NOT NULL, 
-                    `chapterPos` INTEGER NOT NULL, `chapterName` TEXT NOT NULL, `bookText` TEXT NOT NULL, 
+                    `bookName` TEXT NOT NULL, `bookAuthor` TEXT NOT NULL, `chapterIndex` INTEGER NOT NULL,
+                    `chapterPos` INTEGER NOT NULL, `chapterName` TEXT NOT NULL, `bookText` TEXT NOT NULL,
                     `content` TEXT NOT NULL, PRIMARY KEY(`time`))
-                """
+                """,
             )
             db.execSQL(
                 """
                     CREATE INDEX IF NOT EXISTS `index_bookmarks_bookName_bookAuthor` ON `bookmarks` (`bookName`, `bookAuthor`)
-                """
+                """,
             )
             db.execSQL(
                 """
                     insert into bookmarks (time, bookName, bookAuthor, chapterIndex, chapterPos, chapterName, bookText, content)
-                    select time, ifNull(b.name, bookName) bookName, ifNull(b.author, bookAuthor) bookAuthor, 
+                    select time, ifNull(b.name, bookName) bookName, ifNull(b.author, bookAuthor) bookAuthor,
                     chapterIndex, chapterPos, chapterName, bookText, content from bookmarks_old o
                     left join books b on o.bookUrl = b.bookUrl
-                """
+                """,
             )
         }
     }
@@ -327,7 +327,6 @@ object DatabaseMigrations {
         }
     }
 
-
     @Suppress("ClassName")
     class Migration_54_55 : AutoMigrationSpec {
 
@@ -336,48 +335,47 @@ object DatabaseMigrations {
                 """
                 update books set type = ${BookType.audio}
                 where type = ${BookSourceType.audio}
-            """.trimIndent()
+                """.trimIndent(),
             )
             db.execSQL(
                 """
                 update books set type = ${BookType.image}
                 where type = ${BookSourceType.image}
-            """.trimIndent()
+                """.trimIndent(),
             )
             db.execSQL(
                 """
                 update books set type = ${BookType.webFile}
                 where type = ${BookSourceType.file}
-            """.trimIndent()
+                """.trimIndent(),
             )
             db.execSQL(
                 """
                 update books set type = ${BookType.text}
                 where type = ${BookSourceType.default}
-            """.trimIndent()
+                """.trimIndent(),
             )
             db.execSQL(
                 """
                 update books set type = type | ${BookType.local}
                 where origin like '${BookType.localTag}%' or origin like '${BookType.webDavTag}%'
-            """.trimIndent()
+                """.trimIndent(),
             )
         }
-
     }
-
 
     @Suppress("ClassName")
     @DeleteColumn(
         tableName = "book_sources",
-        columnName = "enabledReview"
+        columnName = "enabledReview",
     )
     class Migration_64_65 : AutoMigrationSpec
 
     @Suppress("ClassName")
     class Migration_80_81 : AutoMigrationSpec {
         override fun onPostMigrate(db: SupportSQLiteDatabase) {
-            db.execSQL("""
+            db.execSQL(
+                """
             CREATE TABLE rssArticles_new (
                 origin TEXT NOT NULL DEFAULT '',
                 sort TEXT NOT NULL DEFAULT '',
@@ -393,11 +391,14 @@ object DatabaseMigrations {
                 variable TEXT,
                 PRIMARY KEY (origin, link, sort)
             )
-        """.trimIndent())
-            db.execSQL("""
+                """.trimIndent(),
+            )
+            db.execSQL(
+                """
             INSERT INTO rssArticles_new (origin, sort, title, `order`, link, pubDate, description, content, image, `group`, read, variable)
             SELECT origin, sort, title, `order`, link, pubDate, description, content, image, `group`, read, variable FROM rssArticles
-        """.trimIndent())
+                """.trimIndent(),
+            )
             db.execSQL("DROP TABLE rssArticles")
             db.execSQL("ALTER TABLE rssArticles_new RENAME TO rssArticles")
         }
@@ -406,18 +407,18 @@ object DatabaseMigrations {
     @Suppress("ClassName")
     @DeleteColumn(
         tableName = "rssArticles",
-        columnName = "ratio"
+        columnName = "ratio",
     )
     class Migration_83_84 : AutoMigrationSpec
 
     @Suppress("ClassName")
     @DeleteColumn(
         tableName = "chapters",
-        columnName = "lyric"
+        columnName = "lyric",
     )
     @DeleteColumn(
         tableName = "chapters",
-        columnName = "reviewImg"
+        columnName = "reviewImg",
     )
     class Migration_84_85 : AutoMigrationSpec
 
@@ -425,14 +426,15 @@ object DatabaseMigrations {
     @DeleteColumn.Entries(
         DeleteColumn(
             tableName = "readRecord",
-            columnName = "firstRead"
-        )
+            columnName = "firstRead",
+        ),
     )
     class Migration_90_91 : AutoMigrationSpec {
         override fun onPostMigrate(db: SupportSQLiteDatabase) {
             db.beginTransaction()
             try {
-                db.execSQL("""
+                db.execSQL(
+                    """
                     CREATE TABLE IF NOT EXISTS readRecord_new (
                         deviceId TEXT NOT NULL,
                         bookName TEXT NOT NULL,
@@ -441,16 +443,20 @@ object DatabaseMigrations {
                         lastRead INTEGER NOT NULL DEFAULT 0,
                         PRIMARY KEY(deviceId, bookName, bookAuthor)
                     )
-                """.trimIndent())
-                db.execSQL("""
+                    """.trimIndent(),
+                )
+                db.execSQL(
+                    """
                     INSERT OR IGNORE INTO readRecord_new (deviceId, bookName, bookAuthor, readTime, lastRead)
                     SELECT deviceId, bookName, '', SUM(readTime), MAX(COALESCE(lastRead, 0))
                     FROM readRecord
                     GROUP BY deviceId, bookName
-                """.trimIndent())
+                    """.trimIndent(),
+                )
                 db.execSQL("DROP TABLE IF EXISTS readRecord")
                 db.execSQL("ALTER TABLE readRecord_new RENAME TO readRecord")
-                db.execSQL("""
+                db.execSQL(
+                    """
                     CREATE TABLE IF NOT EXISTS readRecordDetail (
                         deviceId TEXT NOT NULL,
                         bookName TEXT NOT NULL,
@@ -462,8 +468,10 @@ object DatabaseMigrations {
                         lastReadTime INTEGER NOT NULL DEFAULT 0,
                         PRIMARY KEY(deviceId, bookName, bookAuthor, date)
                     )
-                """.trimIndent())
-                db.execSQL("""
+                    """.trimIndent(),
+                )
+                db.execSQL(
+                    """
                     CREATE TABLE IF NOT EXISTS readRecordSession (
                         id INTEGER PRIMARY KEY AUTOINCREMENT,
                         deviceId TEXT NOT NULL,
@@ -473,7 +481,8 @@ object DatabaseMigrations {
                         endTime INTEGER NOT NULL,
                         words INTEGER NOT NULL DEFAULT 0
                     )
-                """.trimIndent())
+                    """.trimIndent(),
+                )
                 db.setTransactionSuccessful()
             } finally {
                 db.endTransaction()
@@ -499,7 +508,8 @@ object DatabaseMigrations {
                 hasNextPagePreload && !hasNextPageLazyLoad -> {
                     db.beginTransaction()
                     try {
-                        db.execSQL("""
+                        db.execSQL(
+                            """
                             CREATE TABLE IF NOT EXISTS `book_sources_new` (
                                 `bookSourceUrl` TEXT NOT NULL, `bookSourceName` TEXT NOT NULL, `bookSourceGroup` TEXT,
                                 `bookSourceType` INTEGER NOT NULL, `bookUrlPattern` TEXT, `customOrder` INTEGER NOT NULL DEFAULT 0,
@@ -512,8 +522,10 @@ object DatabaseMigrations {
                                 `ruleReview` TEXT, `eventListener` INTEGER NOT NULL DEFAULT 0, `customButton` INTEGER NOT NULL DEFAULT 0,
                                 `nextPageLazyLoad` INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(`bookSourceUrl`)
                             )
-                        """.trimIndent())
-                        db.execSQL("""
+                            """.trimIndent(),
+                        )
+                        db.execSQL(
+                            """
                             INSERT INTO `book_sources_new` SELECT
                                 `bookSourceUrl`, `bookSourceName`, `bookSourceGroup`, `bookSourceType`, `bookUrlPattern`,
                                 `customOrder`, `enabled`, `enabledExplore`, `jsLib`, `enabledCookieJar`, `concurrentRate`,
@@ -522,7 +534,8 @@ object DatabaseMigrations {
                                 `ruleExplore`, `searchUrl`, `ruleSearch`, `ruleBookInfo`, `ruleToc`, `ruleContent`,
                                 `ruleReview`, `eventListener`, `customButton`, `nextPagePreload`
                             FROM `book_sources`
-                        """.trimIndent())
+                            """.trimIndent(),
+                        )
                         db.execSQL("DROP TABLE `book_sources`")
                         db.execSQL("ALTER TABLE `book_sources_new` RENAME TO `book_sources`")
                         db.execSQL("CREATE INDEX IF NOT EXISTS `index_book_sources_bookSourceUrl` ON `book_sources` (`bookSourceUrl`)")
@@ -568,7 +581,7 @@ object DatabaseMigrations {
                     `createdAt` INTEGER NOT NULL,
                     `updatedAt` INTEGER NOT NULL
                 )
-                """.trimIndent()
+                """.trimIndent(),
             )
             db.execSQL(
                 """
@@ -581,10 +594,10 @@ object DatabaseMigrations {
                     FOREIGN KEY(`groupId`) REFERENCES `cover_gallery_groups`(`id`)
                     ON UPDATE NO ACTION ON DELETE CASCADE
                 )
-                """.trimIndent()
+                """.trimIndent(),
             )
             db.execSQL(
-                "CREATE INDEX IF NOT EXISTS `index_cover_gallery_images_groupId` ON `cover_gallery_images` (`groupId`)"
+                "CREATE INDEX IF NOT EXISTS `index_cover_gallery_images_groupId` ON `cover_gallery_images` (`groupId`)",
             )
         }
     }
@@ -603,16 +616,16 @@ object DatabaseMigrations {
                     `deletedAt` INTEGER NOT NULL,
                     `expireAt` INTEGER NOT NULL
                 )
-                """.trimIndent()
+                """.trimIndent(),
             )
             db.execSQL(
-                "CREATE INDEX IF NOT EXISTS `index_source_recycle_bin_type` ON `source_recycle_bin` (`type`)"
+                "CREATE INDEX IF NOT EXISTS `index_source_recycle_bin_type` ON `source_recycle_bin` (`type`)",
             )
             db.execSQL(
-                "CREATE INDEX IF NOT EXISTS `index_source_recycle_bin_key` ON `source_recycle_bin` (`key`)"
+                "CREATE INDEX IF NOT EXISTS `index_source_recycle_bin_key` ON `source_recycle_bin` (`key`)",
             )
             db.execSQL(
-                "CREATE INDEX IF NOT EXISTS `index_source_recycle_bin_expireAt` ON `source_recycle_bin` (`expireAt`)"
+                "CREATE INDEX IF NOT EXISTS `index_source_recycle_bin_expireAt` ON `source_recycle_bin` (`expireAt`)",
             )
         }
     }
@@ -646,7 +659,7 @@ object DatabaseMigrations {
                     `sourceJsonHash` TEXT,
                     `syncedAt` INTEGER NOT NULL DEFAULT 0
                 )
-                """.trimIndent()
+                """.trimIndent(),
             )
             // 创建首页自定义集表
             db.execSQL(
@@ -656,7 +669,7 @@ object DatabaseMigrations {
                     `name` TEXT NOT NULL,
                     `sortOrder` INTEGER NOT NULL DEFAULT 0
                 )
-                """.trimIndent()
+                """.trimIndent(),
             )
             // book_sources 表新增 homepageModules 列
             // 使用 PRAGMA table_info 检查列是否已存在，避免在旧版本 SQLite 上因重复添加导致迁移失败
@@ -697,7 +710,7 @@ object DatabaseMigrations {
                     `updatedAt` INTEGER NOT NULL DEFAULT 0,
                     PRIMARY KEY(`engineId`)
                 )
-                """.trimIndent()
+                """.trimIndent(),
             )
             db.execSQL(
                 """
@@ -714,10 +727,10 @@ object DatabaseMigrations {
                     `updatedAt` INTEGER NOT NULL DEFAULT 0,
                     PRIMARY KEY(`engineId`, `id`)
                 )
-                """.trimIndent()
+                """.trimIndent(),
             )
             db.execSQL(
-                "CREATE INDEX IF NOT EXISTS `index_ttsVoices_engineId` ON `ttsVoices` (`engineId`)"
+                "CREATE INDEX IF NOT EXISTS `index_ttsVoices_engineId` ON `ttsVoices` (`engineId`)",
             )
         }
     }
@@ -750,9 +763,8 @@ object DatabaseMigrations {
         hasLoginUrl,
     lastUpdateTime, respondTime, weight,
     (exploreUrl is not null and trim(exploreUrl) <> '') hasExploreUrl, eventListener, bookSourceType
-    from book_sources"""
+    from book_sources""",
             )
         }
     }
-
 }

@@ -9,8 +9,7 @@ import io.legado.app.exception.NoStackTraceException
 import io.legado.app.model.webBook.WebBook
 
 @Suppress("MemberVisibilityCanBePrivate")
-class ChangeChapterSourceViewModel(application: Application) :
-    ChangeBookSourceViewModel(application) {
+class ChangeChapterSourceViewModel(application: Application) : ChangeBookSourceViewModel(application) {
 
     var chapterIndex: Int = 0
     var chapterTitle: String = ""
@@ -30,7 +29,7 @@ class ChangeChapterSourceViewModel(application: Application) :
         chapter: BookChapter,
         nextChapterUrl: String?,
         success: (content: String) -> Unit,
-        error: (msg: String) -> Unit
+        error: (msg: String) -> Unit,
     ) {
         execute {
             val bookSource = appDb.bookSourceDao.getBookSource(book.origin)
@@ -42,5 +41,4 @@ class ChangeChapterSourceViewModel(application: Application) :
             error.invoke(it.localizedMessage ?: "获取正文出错")
         }
     }
-
 }

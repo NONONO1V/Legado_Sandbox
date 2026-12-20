@@ -42,7 +42,7 @@ interface ReadAloudMiniBarHost {
 class ReadAloudMiniBarController(
     private val activity: AppCompatActivity,
     private val host: ReadAloudMiniBarHost,
-    parent: ViewGroup
+    parent: ViewGroup,
 ) {
     companion object {
         private var sharedTranslationX = 0f
@@ -52,7 +52,7 @@ class ReadAloudMiniBarController(
     private val binding = ViewReadAloudMiniBarBinding.inflate(
         LayoutInflater.from(activity),
         parent,
-        false
+        false,
     )
     private var miniCoverAnimator: ObjectAnimator? = null
     private var miniBarVisible = false
@@ -62,9 +62,7 @@ class ReadAloudMiniBarController(
     private var downY = 0f
     private var dragging = false
 
-    private fun isPositionLocked(): Boolean {
-        return host.lockReadAloudMiniBarPosition()
-    }
+    private fun isPositionLocked(): Boolean = host.lockReadAloudMiniBarPosition()
 
     private fun resetToDefaultPosition(view: View = binding.readAloudMiniBar) {
         sharedTranslationX = 0f
@@ -81,75 +79,75 @@ class ReadAloudMiniBarController(
 
     fun refresh() {
         binding.run {
-        if (!host.showReadAloudMiniBar() || !BaseReadAloudService.isRun) {
-            readAloudMiniBar.invisible()
-            stopAnimation(reset = true)
-            miniBarVisible = false
-            return
-        }
-        updateBottomMargin()
-        ivReadAloudMiniPlay.setImageResource(
-            if (BaseReadAloudService.pause) R.drawable.ic_play_24dp else R.drawable.ic_pause_24dp
-        )
-        val activeBookUrl = BaseReadAloudService.activeBookUrl
-        if (lastActiveBookUrl != activeBookUrl) {
-            lastActiveBookUrl = activeBookUrl
-            miniBarThemeInitialized = false
-        }
-        val locked = isPositionLocked()
-        if (locked) {
-            resetToDefaultPosition()
-        }
-        readAloudMiniBar.visible()
-        if (!miniBarVisible) {
-            miniBarVisible = true
-            readAloudMiniBar.alpha = 0f
-            val startX = if (locked) 0f else sharedTranslationX
-            val startY = if (locked) 12.dpToPx().toFloat() else sharedTranslationY + 12.dpToPx().toFloat()
-            val targetX = if (locked) 0f else sharedTranslationX
-            val targetY = if (locked) 0f else sharedTranslationY
-            readAloudMiniBar.translationX = startX
-            readAloudMiniBar.translationY = startY
-            readAloudMiniBar.animate()
-                .alpha(1f)
-                .translationX(targetX)
-                .translationY(targetY)
-                .setDuration(180L)
-                .start()
-        } else {
+            if (!host.showReadAloudMiniBar() || !BaseReadAloudService.isRun) {
+                readAloudMiniBar.invisible()
+                stopAnimation(reset = true)
+                miniBarVisible = false
+                return
+            }
+            updateBottomMargin()
+            ivReadAloudMiniPlay.setImageResource(
+                if (BaseReadAloudService.pause) R.drawable.ic_play_24dp else R.drawable.ic_pause_24dp,
+            )
+            val activeBookUrl = BaseReadAloudService.activeBookUrl
+            if (lastActiveBookUrl != activeBookUrl) {
+                lastActiveBookUrl = activeBookUrl
+                miniBarThemeInitialized = false
+            }
+            val locked = isPositionLocked()
             if (locked) {
                 resetToDefaultPosition()
-            } else {
-                readAloudMiniBar.translationX = sharedTranslationX
-                readAloudMiniBar.translationY = sharedTranslationY
             }
-        }
-        if (BaseReadAloudService.pause) {
-            pauseAnimation()
-        } else {
-            startAnimation()
-        }
-        if (miniBarThemeInitialized) return
-        miniBarThemeInitialized = true
-        applyTheme(host.defaultReadAloudMiniBarColor())
-        val cover = BaseReadAloudService.activeBookCover
-            ?: ReadBook.book?.let { BookCover.getDisplayCover(it) }
-        if (cover != null) {
-            ImageLoader.load(activity, cover)
-                .circleCrop()
-                .into(ivReadAloudMiniCover)
-            activity.lifecycleScope.launch(IO) {
-                val bitmap = runCatching {
-                    ImageLoader.loadBitmap(activity, cover).submit().get()
-                }.getOrNull()
-                bitmap?.let {
-                    val dominant = extractDominantColor(it)
-                    withContext(Main) {
-                        applyTheme(dominant)
+            readAloudMiniBar.visible()
+            if (!miniBarVisible) {
+                miniBarVisible = true
+                readAloudMiniBar.alpha = 0f
+                val startX = if (locked) 0f else sharedTranslationX
+                val startY = if (locked) 12.dpToPx().toFloat() else sharedTranslationY + 12.dpToPx().toFloat()
+                val targetX = if (locked) 0f else sharedTranslationX
+                val targetY = if (locked) 0f else sharedTranslationY
+                readAloudMiniBar.translationX = startX
+                readAloudMiniBar.translationY = startY
+                readAloudMiniBar.animate()
+                    .alpha(1f)
+                    .translationX(targetX)
+                    .translationY(targetY)
+                    .setDuration(180L)
+                    .start()
+            } else {
+                if (locked) {
+                    resetToDefaultPosition()
+                } else {
+                    readAloudMiniBar.translationX = sharedTranslationX
+                    readAloudMiniBar.translationY = sharedTranslationY
+                }
+            }
+            if (BaseReadAloudService.pause) {
+                pauseAnimation()
+            } else {
+                startAnimation()
+            }
+            if (miniBarThemeInitialized) return
+            miniBarThemeInitialized = true
+            applyTheme(host.defaultReadAloudMiniBarColor())
+            val cover = BaseReadAloudService.activeBookCover
+                ?: ReadBook.book?.let { BookCover.getDisplayCover(it) }
+            if (cover != null) {
+                ImageLoader.load(activity, cover)
+                    .circleCrop()
+                    .into(ivReadAloudMiniCover)
+                activity.lifecycleScope.launch(IO) {
+                    val bitmap = runCatching {
+                        ImageLoader.loadBitmap(activity, cover).submit().get()
+                    }.getOrNull()
+                    bitmap?.let {
+                        val dominant = extractDominantColor(it)
+                        withContext(Main) {
+                            applyTheme(dominant)
+                        }
                     }
                 }
             }
-        }
         }
     }
 
@@ -163,59 +161,62 @@ class ReadAloudMiniBarController(
 
     private fun bindEvents() {
         binding.run {
-        readAloudMiniBar.setOnTouchListener { v, event ->
-            when (event.action) {
-                MotionEvent.ACTION_DOWN -> {
-                    downX = event.rawX
-                    downY = event.rawY
-                    dragging = false
-                    true
-                }
-
-                MotionEvent.ACTION_MOVE -> {
-                    if (isPositionLocked()) {
-                        dragging = false
-                        true
-                    } else {
-                    val dx = event.rawX - downX
-                    val dy = event.rawY - downY
-                    if (kotlin.math.abs(dx) > 10 || kotlin.math.abs(dy) > 10) {
-                        dragging = true
-                    }
-                    if (dragging) {
-                        v.translationX += dx
-                        v.translationY += dy
-                        sharedTranslationX = v.translationX
-                        sharedTranslationY = v.translationY
+            readAloudMiniBar.setOnTouchListener { v, event ->
+                when (event.action) {
+                    MotionEvent.ACTION_DOWN -> {
                         downX = event.rawX
                         downY = event.rawY
+                        dragging = false
+                        true
                     }
-                    true
-                    }
-                }
 
-                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
-                    if (!dragging) {
-                        host.onReadAloudMiniBarClick()
+                    MotionEvent.ACTION_MOVE -> {
+                        if (isPositionLocked()) {
+                            dragging = false
+                            true
+                        } else {
+                            val dx = event.rawX - downX
+                            val dy = event.rawY - downY
+                            if (kotlin.math.abs(dx) > 10 || kotlin.math.abs(dy) > 10) {
+                                dragging = true
+                            }
+                            if (dragging) {
+                                v.translationX += dx
+                                v.translationY += dy
+                                sharedTranslationX = v.translationX
+                                sharedTranslationY = v.translationY
+                                downX = event.rawX
+                                downY = event.rawY
+                            }
+                            true
+                        }
                     }
-                    true
-                }
 
-                else -> false
+                    MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                        if (!dragging) {
+                            host.onReadAloudMiniBarClick()
+                        }
+                        true
+                    }
+
+                    else -> false
+                }
+            }
+            readAloudMiniBar.setOnLongClickListener {
+                host.onReadAloudMiniBarLongClick()
+            }
+            ivReadAloudMiniPlay.setOnClickListener {
+                if (BaseReadAloudService.pause) {
+                    ReadAloud.resume(activity)
+                } else {
+                    ReadAloud.pause(activity)
+                }
+            }
+            ivReadAloudMiniClose.setOnClickListener {
+                ReadAloud.stop(activity)
+                readAloudMiniBar.invisible()
             }
         }
-        readAloudMiniBar.setOnLongClickListener {
-            host.onReadAloudMiniBarLongClick()
-        }
-        ivReadAloudMiniPlay.setOnClickListener {
-            if (BaseReadAloudService.pause) ReadAloud.resume(activity)
-            else ReadAloud.pause(activity)
-        }
-        ivReadAloudMiniClose.setOnClickListener {
-            ReadAloud.stop(activity)
-            readAloudMiniBar.invisible()
-        }
-    }
     }
 
     private fun updateBottomMargin() {
@@ -239,7 +240,7 @@ class ReadAloudMiniBarController(
             setColor(AndroidXColorUtils.setAlphaComponent(0xFFFFFFFF.toInt(), 18))
             setStroke(
                 1.dpToPx(),
-                AndroidXColorUtils.setAlphaComponent(0xFFFFFFFF.toInt(), 58)
+                AndroidXColorUtils.setAlphaComponent(0xFFFFFFFF.toInt(), 58),
             )
         }
         ivReadAloudMiniPlay.background = GradientDrawable().apply {
@@ -247,7 +248,7 @@ class ReadAloudMiniBarController(
             setColor(AndroidXColorUtils.setAlphaComponent(0xFFFFFFFF.toInt(), 8))
             setStroke(
                 2.dpToPx(),
-                AndroidXColorUtils.setAlphaComponent(0xFFFFFFFF.toInt(), 84)
+                AndroidXColorUtils.setAlphaComponent(0xFFFFFFFF.toInt(), 84),
             )
         }
         ivReadAloudMiniClose.background = GradientDrawable().apply {
@@ -255,7 +256,7 @@ class ReadAloudMiniBarController(
             setColor(AndroidXColorUtils.setAlphaComponent(0xFFFFFFFF.toInt(), 8))
             setStroke(
                 2.dpToPx(),
-                AndroidXColorUtils.setAlphaComponent(0xFFFFFFFF.toInt(), 84)
+                AndroidXColorUtils.setAlphaComponent(0xFFFFFFFF.toInt(), 84),
             )
         }
         ivReadAloudMiniPlay.setColorFilter(textColor)
@@ -267,7 +268,7 @@ class ReadAloudMiniBarController(
             binding.ivReadAloudMiniCover,
             View.ROTATION,
             0f,
-            360f
+            360f,
         ).apply {
             duration = 9000L
             repeatCount = ObjectAnimator.INFINITE

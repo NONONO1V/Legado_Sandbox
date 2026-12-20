@@ -78,6 +78,7 @@ class AudioPlayActivity :
 
     private var lyricOn = false
     private var oldLyric: String? = null
+
     /** 退出询问只弹一次，避免返回键连按重复入栈。 */
     private var exitPrompted = false
 

@@ -6,9 +6,8 @@ import androidx.appcompat.widget.AppCompatImageView
 
 class ImageButton @JvmOverloads constructor(
     context: Context,
-    attrs: AttributeSet? = null
+    attrs: AttributeSet? = null,
 ) : AppCompatImageView(context, attrs) {
-
 
     override fun setEnabled(enabled: Boolean) {
         if (isEnabled != enabled) {
@@ -16,5 +15,4 @@ class ImageButton @JvmOverloads constructor(
         }
         super.setEnabled(enabled)
     }
-
 }

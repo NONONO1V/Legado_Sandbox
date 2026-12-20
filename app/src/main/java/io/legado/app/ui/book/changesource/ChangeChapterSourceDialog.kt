@@ -268,33 +268,37 @@ class ChangeChapterSourceDialog() : BaseComposeDialogFragment() {
                 onMenuDismiss = { optionsMenuExpanded = false },
             ) {
                 DropdownMenuItem(onClick = {
-                        vm.startOrStopSearch()
-                        optionsMenuExpanded = false
-                    }, text = { Text(text = stringResource(
-                        if (isLoading) R.string.stop else R.string.refresh
-                    )) })
+                    vm.startOrStopSearch()
+                    optionsMenuExpanded = false
+                }, text = {
+                    Text(
+                        text = stringResource(
+                            if (isLoading) R.string.stop else R.string.refresh,
+                        ),
+                    )
+                })
                 DropdownMenuItem(onClick = {
-                        host.startActivity<BookSourceActivity>()
-                        optionsMenuExpanded = false
-                    }, text = { Text(text = stringResource(R.string.book_source_manage)) })
+                    host.startActivity<BookSourceActivity>()
+                    optionsMenuExpanded = false
+                }, text = { Text(text = stringResource(R.string.book_source_manage)) })
                 DropdownMenuItem(text = { Text(stringResource(R.string.checkAuthor)) }, leadingIcon = { Checkbox(checked = checkAuthor, onCheckedChange = null) }, onClick = {
-                        checkAuthor = (!checkAuthor)
-                        AppConfig.changeSourceCheckAuthor = (!checkAuthor)
-                        vm.refresh()
-                    })
+                    checkAuthor = (!checkAuthor)
+                    AppConfig.changeSourceCheckAuthor = (!checkAuthor)
+                    vm.refresh()
+                })
                 DropdownMenuItem(text = { Text(stringResource(R.string.load_info)) }, leadingIcon = { Checkbox(checked = loadInfo, onCheckedChange = null) }, onClick = {
-                        loadInfo = (!loadInfo)
-                        AppConfig.changeSourceLoadInfo = (!loadInfo)
-                    })
+                    loadInfo = (!loadInfo)
+                    AppConfig.changeSourceLoadInfo = (!loadInfo)
+                })
                 DropdownMenuItem(text = { Text(stringResource(R.string.load_toc)) }, leadingIcon = { Checkbox(checked = loadToc, onCheckedChange = null) }, onClick = {
-                        loadToc = (!loadToc)
-                        AppConfig.changeSourceLoadToc = (!loadToc)
-                    })
+                    loadToc = (!loadToc)
+                    AppConfig.changeSourceLoadToc = (!loadToc)
+                })
                 DropdownMenuItem(text = { Text(stringResource(R.string.load_word_count)) }, leadingIcon = { Checkbox(checked = loadWordCount, onCheckedChange = null) }, onClick = {
-                        loadWordCount = (!loadWordCount)
-                        AppConfig.changeSourceLoadWordCount = (!loadWordCount)
-                        vm.onLoadWordCountChecked((!loadWordCount))
-                    })
+                    loadWordCount = (!loadWordCount)
+                    AppConfig.changeSourceLoadWordCount = (!loadWordCount)
+                    vm.onLoadWordCountChecked((!loadWordCount))
+                })
                 DropdownMenuItem(text = { Text(stringResource(R.string.group)) }, enabled = false, onClick = {})
                 Column {
                     DropdownMenuItem(text = { Text(stringResource(R.string.all_source)) }, leadingIcon = { RadioButton(selected = searchGroup.isEmpty(), onClick = {}) }, onClick = { selectGroup("") })
@@ -303,9 +307,9 @@ class ChangeChapterSourceDialog() : BaseComposeDialogFragment() {
                     }
                 }
                 DropdownMenuItem(onClick = {
-                        optionsMenuExpanded = false
-                        dismiss()
-                    }, text = { Text(text = stringResource(R.string.close)) })
+                    optionsMenuExpanded = false
+                    dismiss()
+                }, text = { Text(text = stringResource(R.string.close)) })
             }
 
             Box(modifier = Modifier.weight(1f)) {
@@ -592,45 +596,43 @@ private fun ChapterRow(
     isCurrent: Boolean,
     onClick: () -> Unit,
 ) {
-
     val fonts = LocalAppFonts.current
     Card(
         modifier = Modifier.fillMaxWidth()
-        .clickable(onClick = { (onClick)?.invoke() }),
+            .clickable(onClick = { (onClick)?.invoke() }),
         colors = CardDefaults.cardColors(containerColor = if (chapter.isVolume) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent),
         border = BorderStroke(0.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = chapter.title,
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = if (isCurrent) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                                    fontFamily = fonts.body,
-                                    fontWeight = if (chapter.isVolume) FontWeight.Medium else FontWeight.Normal,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            if (!chapter.tag.isNullOrEmpty() && !chapter.isVolume) {
-                                Text(
-                                    text = chapter.tag.orEmpty(),
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        fontFamily = fonts.body,
-                                    ),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            }
-                        }
-                        if (isCurrent) {
-                            Spacer(modifier = Modifier.width(AppSpacing.xs))
-                            Icon(imageVector = Icons.Outlined.Check, contentDescription = stringResource(R.string.success), modifier = Modifier.size(20.dp), tint = pageSuccessColor())
-                        }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = chapter.title,
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = if (isCurrent) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                            fontFamily = fonts.body,
+                            fontWeight = if (chapter.isVolume) FontWeight.Medium else FontWeight.Normal,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    if (!chapter.tag.isNullOrEmpty() && !chapter.isVolume) {
+                        Text(
+                            text = chapter.tag.orEmpty(),
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                fontFamily = fonts.body,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
-
+                }
+                if (isCurrent) {
+                    Spacer(modifier = Modifier.width(AppSpacing.xs))
+                    Icon(imageVector = Icons.Outlined.Check, contentDescription = stringResource(R.string.success), modifier = Modifier.size(20.dp), tint = pageSuccessColor())
+                }
+            }
         }
     }
 }

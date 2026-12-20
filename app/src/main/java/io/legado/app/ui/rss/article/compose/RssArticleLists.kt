@@ -63,7 +63,7 @@ import androidx.compose.material3.HorizontalDivider
  */
 
 /** 列表条目 key：同源同链接同分类的三元组，库里有重复批次时也不撞 key */
-private fun RssArticle.itemKey(): String = "${origin}_${link}_${sort}"
+private fun RssArticle.itemKey(): String = "${origin}_${link}_$sort"
 
 /** articleStyle 0：单列文字列表（对齐旧版 `item_rss_article`） */
 @Composable
@@ -408,7 +408,6 @@ private fun RssArticleLargeCardItem(
     article: RssArticle,
     onReadArticle: () -> Unit,
 ) {
-
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -459,7 +458,6 @@ private fun RssArticleGridItem(
     article: RssArticle,
     onReadArticle: () -> Unit,
 ) {
-
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -510,7 +508,6 @@ private fun RssArticleCompactItem(
     article: RssArticle,
     onReadArticle: () -> Unit,
 ) {
-
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -571,7 +568,6 @@ private fun RssArticleStaggeredItem(
     article: RssArticle,
     onReadArticle: () -> Unit,
 ) {
-
     Column(
         modifier = Modifier
             .fillMaxWidth()

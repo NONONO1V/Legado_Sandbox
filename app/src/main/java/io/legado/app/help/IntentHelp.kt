@@ -9,9 +9,7 @@ import splitties.init.appCtx
 @Suppress("unused")
 object IntentHelp {
 
-    fun getBrowserIntent(url: String): Intent {
-        return getBrowserIntent(Uri.parse(url))
-    }
+    fun getBrowserIntent(url: String): Intent = getBrowserIntent(Uri.parse(url))
 
     fun getBrowserIntent(uri: Uri): Intent {
         val intent = Intent(Intent.ACTION_VIEW)
@@ -33,5 +31,4 @@ object IntentHelp {
             context.toastOnUi("无法打开设置")
         }
     }
-
 }

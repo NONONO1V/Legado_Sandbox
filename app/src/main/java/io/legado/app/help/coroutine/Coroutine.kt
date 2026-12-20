@@ -29,7 +29,7 @@ class Coroutine<T>(
     private val startOption: CoroutineStart = CoroutineStart.DEFAULT,
     private val executeContext: CoroutineContext = Dispatchers.Main,
     private val semaphore: Semaphore? = null,
-    block: suspend CoroutineScope.() -> T
+    block: suspend CoroutineScope.() -> T,
 ) {
 
     companion object {
@@ -42,11 +42,8 @@ class Coroutine<T>(
             start: CoroutineStart = CoroutineStart.DEFAULT,
             executeContext: CoroutineContext = Dispatchers.Main,
             semaphore: Semaphore? = null,
-            block: suspend CoroutineScope.() -> T
-        ): Coroutine<T> {
-            return Coroutine(scope, context, start, executeContext, semaphore, block)
-        }
-
+            block: suspend CoroutineScope.() -> T,
+        ): Coroutine<T> = Coroutine(scope, context, start, executeContext, semaphore, block)
     }
 
     private val job: Job
@@ -95,7 +92,7 @@ class Coroutine<T>(
 
     fun onStart(
         context: CoroutineContext? = null,
-        block: (suspend CoroutineScope.() -> Unit)
+        block: (suspend CoroutineScope.() -> Unit),
     ): Coroutine<T> {
         this.start = VoidCallback(context, block)
         return this@Coroutine
@@ -103,7 +100,7 @@ class Coroutine<T>(
 
     fun onSuccess(
         context: CoroutineContext? = null,
-        block: suspend CoroutineScope.(T) -> Unit
+        block: suspend CoroutineScope.(T) -> Unit,
     ): Coroutine<T> {
         this.success = Callback(context, block)
         return this@Coroutine
@@ -111,7 +108,7 @@ class Coroutine<T>(
 
     fun onError(
         context: CoroutineContext? = null,
-        block: suspend CoroutineScope.(Throwable) -> Unit
+        block: suspend CoroutineScope.(Throwable) -> Unit,
     ): Coroutine<T> {
         this.error = Callback(context, block)
         return this@Coroutine
@@ -122,7 +119,7 @@ class Coroutine<T>(
      */
     fun onFinally(
         context: CoroutineContext? = null,
-        block: suspend CoroutineScope.() -> Unit
+        block: suspend CoroutineScope.() -> Unit,
     ): Coroutine<T> {
         this.finally = VoidCallback(context, block)
         return this@Coroutine
@@ -130,7 +127,7 @@ class Coroutine<T>(
 
     fun onCancel(
         context: CoroutineContext? = null,
-        block: suspend CoroutineScope.() -> Unit
+        block: suspend CoroutineScope.() -> Unit,
     ): Coroutine<T> {
         this.cancel = VoidCallback(context, block)
         job.invokeOnCompletion {
@@ -141,7 +138,7 @@ class Coroutine<T>(
         return this@Coroutine
     }
 
-    //取消当前任务
+    // 取消当前任务
     fun cancel(cause: ActivelyCancelException = ActivelyCancelException()) {
         if (!job.isCancelled) {
             job.cancel(cause)
@@ -159,9 +156,7 @@ class Coroutine<T>(
         }
     }
 
-    fun invokeOnCompletion(handler: CompletionHandler): DisposableHandle {
-        return job.invokeOnCompletion(handler)
-    }
+    fun invokeOnCompletion(handler: CompletionHandler): DisposableHandle = job.invokeOnCompletion(handler)
 
     fun start() {
         job.start()
@@ -169,33 +164,31 @@ class Coroutine<T>(
 
     private fun executeInternal(
         context: CoroutineContext,
-        block: suspend CoroutineScope.() -> T
-    ): Job {
-        return (scope.plus(executeContext)).launch(start = startOption) {
-            semaphore?.acquire()
-            try {
-                start?.let { dispatchVoidCallback(this, it) }
-                ensureActive()
-                val value = executeBlock(this, context, timeMillis ?: 0L, block)
-                ensureActive()
+        block: suspend CoroutineScope.() -> T,
+    ): Job = (scope.plus(executeContext)).launch(start = startOption) {
+        semaphore?.acquire()
+        try {
+            start?.let { dispatchVoidCallback(this, it) }
+            ensureActive()
+            val value = executeBlock(this, context, timeMillis ?: 0L, block)
+            ensureActive()
+            success?.let { dispatchCallback(this, value, it) }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Throwable) {
+            e.printOnDebug()
+            val consume: Boolean = errorReturn?.value?.let { value ->
                 success?.let { dispatchCallback(this, value, it) }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Throwable) {
-                e.printOnDebug()
-                val consume: Boolean = errorReturn?.value?.let { value ->
-                    success?.let { dispatchCallback(this, value, it) }
-                    true
-                } ?: false
-                if (!consume) {
-                    error?.let { dispatchCallback(this, e, it) }
-                }
+                true
+            } ?: false
+            if (!consume) {
+                error?.let { dispatchCallback(this, e, it) }
+            }
+        } finally {
+            try {
+                finally?.let { dispatchVoidCallback(this, it) }
             } finally {
-                try {
-                    finally?.let { dispatchVoidCallback(this, it) }
-                } finally {
-                    semaphore?.release()
-                }
+                semaphore?.release()
             }
         }
     }
@@ -213,7 +206,7 @@ class Coroutine<T>(
     private suspend inline fun <R> dispatchCallback(
         scope: CoroutineScope,
         value: R,
-        callback: Callback<R>
+        callback: Callback<R>,
     ) {
         if (!scope.isActive) return
         if (null == callback.context) {
@@ -229,14 +222,14 @@ class Coroutine<T>(
         scope: CoroutineScope,
         context: CoroutineContext,
         timeMillis: Long,
-        noinline block: suspend CoroutineScope.() -> T
-    ): T {
-        return withContext(context) {
-            if (timeMillis > 0L) withTimeout(timeMillis) {
-                block()
-            } else {
+        noinline block: suspend CoroutineScope.() -> T,
+    ): T = withContext(context) {
+        if (timeMillis > 0L) {
+            withTimeout(timeMillis) {
                 block()
             }
+        } else {
+            block()
         }
     }
 
@@ -244,11 +237,11 @@ class Coroutine<T>(
 
     private class VoidCallback(
         val context: CoroutineContext?,
-        val block: suspend CoroutineScope.() -> Unit
+        val block: suspend CoroutineScope.() -> Unit,
     )
 
     private class Callback<VALUE>(
         val context: CoroutineContext?,
-        val block: suspend CoroutineScope.(VALUE) -> Unit
+        val block: suspend CoroutineScope.(VALUE) -> Unit,
     )
 }

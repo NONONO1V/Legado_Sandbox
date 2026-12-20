@@ -219,7 +219,7 @@ class ImportBookActivity : BaseImportBookActivity<ImportBookViewModel>() {
         },
         onImportFileName = {
             viewModel.showDialog(
-                ImportBookDialog.ImportFileName(AppConfig.bookImportFileName.orEmpty())
+                ImportBookDialog.ImportFileName(AppConfig.bookImportFileName.orEmpty()),
             )
         },
         onSelectFolder = { selectFolder.launch() },

@@ -41,21 +41,18 @@ class RhinoContext(factory: ContextFactory) : Context(factory) {
     var coroutineContext: CoroutineContext? = null
     var allowScriptRun = false
     var recursiveCount = 0
+
     /** 由 [RhinoDebugAdapter] 在 onLineChange 时更新的当前执行行号，供 toast/log 等 JS 扩展取脚本行号。-1 表示不可用。 */
     var currentScriptLine: Int = -1
     private var compatibilityScope: VarScope? = null
     private var compatibilityScopeSpecified = false
 
-    override fun initStandardObjects(scope: TopLevel?, sealedScope: Boolean): TopLevel {
-        return super.initStandardObjects(scope, sealedScope).also {
-            XMLLoaderImpl().load(it, sealedScope)
-        }
+    override fun initStandardObjects(scope: TopLevel?, sealedScope: Boolean): TopLevel = super.initStandardObjects(scope, sealedScope).also {
+        XMLLoaderImpl().load(it, sealedScope)
     }
 
     @Suppress("OVERRIDE_DEPRECATION")
-    override fun getE4xImplementationFactory(): XMLLib.Factory {
-        return XMLLoaderImpl().factory
-    }
+    override fun getE4xImplementationFactory(): XMLLib.Factory = XMLLoaderImpl().factory
 
     override fun compileString(
         source: String,
@@ -113,7 +110,7 @@ class RhinoContext(factory: ContextFactory) : Context(factory) {
                 .compiler(compiler)
                 .compilationErrorReporter(compilationErrorReporter)
                 .compilerEnvironsProcessor(compatibilityProcessor(null))
-                .build()
+                .build(),
         )
     }
 
@@ -223,7 +220,9 @@ class RhinoContext(factory: ContextFactory) : Context(factory) {
                     }
                     if (
                         inOuterScope ||
-                        runtimeScope != null && hasLegacyWithConst && function != null
+                        runtimeScope != null &&
+                        hasLegacyWithConst &&
+                        function != null
                     ) {
                         references += node
                     }
@@ -243,7 +242,7 @@ class RhinoContext(factory: ContextFactory) : Context(factory) {
                 declaration.function === reference.enclosingFunction &&
                     reference.identifier in declaration.names &&
                     reference.absolutePosition >
-                        declaration.scope.absolutePosition + declaration.scope.length
+                    declaration.scope.absolutePosition + declaration.scope.length
             }
             if (matches.size == 1) {
                 val declaration = matches.single()
@@ -259,9 +258,7 @@ class RhinoContext(factory: ContextFactory) : Context(factory) {
         return result.concatToString()
     }
 
-    private fun currentRuntimeScope(): VarScope? {
-        return if (ScriptRuntime.hasTopCall(this)) ScriptRuntime.getTopCallScope(this) else null
-    }
+    private fun currentRuntimeScope(): VarScope? = if (ScriptRuntime.hasTopCall(this)) ScriptRuntime.getTopCallScope(this) else null
 
     private data class LegacyBlockDeclaration(
         val position: Int,
@@ -350,5 +347,4 @@ class RhinoContext(factory: ContextFactory) : Context(factory) {
             throw RhinoRecursionError()
         }
     }
-
 }

@@ -179,8 +179,7 @@ class ExploreShowController(
     val canSwitchNextCategory: Boolean get() = currentCategoryIndex < kinds.size - 1
 
     /** 当前布局模式的列数 */
-    fun effectiveColumnCount(): Int =
-        if (layoutMode == EXPLORE_LAYOUT_WATERFALL) columnWaterfall else columnGrid
+    fun effectiveColumnCount(): Int = if (layoutMode == EXPLORE_LAYOUT_WATERFALL) columnWaterfall else columnGrid
 
     fun getBookShelfState(book: SearchBook) = viewModel.getBookShelfState(book)
 
@@ -198,8 +197,7 @@ class ExploreShowController(
     fun bookKey(index: Int): String = bookKeys.getOrElse(index) { "b_$index" }
 
     /** 读取指定分类缓存中的滚动位置快照 */
-    fun cachedScrollSnapshot(url: String?): ExploreScrollSnapshot? =
-        url?.let { scrollPositionCache[it] }
+    fun cachedScrollSnapshot(url: String?): ExploreScrollSnapshot? = url?.let { scrollPositionCache[it] }
 
     /**
      * 重新解析当前书源的分类并重载当前分类（新版发现三点菜单的"刷新"用）。
@@ -414,7 +412,11 @@ class ExploreShowController(
     private fun requestLoadPrev(forceLoad: Boolean = false) {
         if ((oldPage > 1 && !footer.isLoading && !topFooter.isLoading) || forceLoad) {
             topFooter = topFooter.copy(
-                visible = true, isLoading = true, hasMore = true, isError = false, message = null
+                visible = true,
+                isLoading = true,
+                hasMore = true,
+                isError = false,
+                message = null,
             )
             oldPage--
             viewModel.explore(oldPage)
@@ -460,8 +462,7 @@ class ExploreShowController(
         scrollPositionCache.clear()
     }
 
-    private fun currentKindUrl(): String? =
-        kinds.getOrNull(currentCategoryIndex)?.url?.takeIf { it.isNotBlank() }
+    private fun currentKindUrl(): String? = kinds.getOrNull(currentCategoryIndex)?.url?.takeIf { it.isNotBlank() }
 
     private fun saveCurrentScrollPosition() {
         if (!showCategoryTab || kinds.isEmpty()) return
@@ -490,7 +491,7 @@ class ExploreShowController(
             newUrl = url,
             exploreName = kind.title,
             preload = preloadMode == 1,
-            allKinds = kinds
+            allKinds = kinds,
         )
         pageTitle = kind.title
         return kind
@@ -514,7 +515,7 @@ class ExploreShowController(
             newUrl = url,
             exploreName = title,
             preload = preloadMode == 1,
-            allKinds = kinds
+            allKinds = kinds,
         )
         pageTitle = title
     }

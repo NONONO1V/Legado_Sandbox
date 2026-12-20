@@ -28,6 +28,7 @@ import io.legado.app.ui.main.rss.RssPageState
 interface MainHost {
     val navState: MainNavState
     val mainActions: MainActions
+
     /** 宿主启动流程弹窗的声明式状态；null 表示当前无弹窗，渲染见 `MainHostDialogs`。 */
     val hostDialog: MainHostDialog?
     val mainViewModel: MainViewModel

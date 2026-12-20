@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.book.import
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.WindowInsets
@@ -96,7 +97,6 @@ fun ImportBookScreen(
     actions: ImportBookActions,
     modifier: Modifier = Modifier,
 ) {
-
     val listState = rememberLazyListState()
 
     BackHandler(enabled = state.canGoBack, onBack = actions.onGoBackDir)
@@ -113,24 +113,24 @@ fun ImportBookScreen(
         topBar = {
             Column {
                 TopAppBar(
-                        colors = TopAppBarDefaults.topAppBarColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                        ),
-                        title = { Text(text = stringResource(state.titleRes), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                        navigationIcon = {
-                                        IconButton(onClick = actions.onBack) {
-                                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                                        }
-                                    },
-                        actions = {
-                                        Row(verticalAlignment = Alignment.CenterVertically) {
-                                            when (state.origin) {
-                                                ImportBookOrigin.Local -> LocalTopBarActions(state, actions)
-                                                ImportBookOrigin.Remote -> RemoteTopBarActions(state, actions)
-                                            }
-                                        }
-                                    },
-                    )
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    ),
+                    title = { Text(text = stringResource(state.titleRes), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                    navigationIcon = {
+                        IconButton(onClick = actions.onBack) {
+                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        }
+                    },
+                    actions = {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            when (state.origin) {
+                                ImportBookOrigin.Local -> LocalTopBarActions(state, actions)
+                                ImportBookOrigin.Remote -> RemoteTopBarActions(state, actions)
+                            }
+                        }
+                    },
+                )
                 AppSearchBar(
                     query = state.query,
                     onQueryChange = actions.onQueryChange,
@@ -301,7 +301,6 @@ private fun PathRow(
     state: ImportBookUiState,
     actions: ImportBookActions,
 ) {
-
     val fonts = LocalAppFonts.current
     Column {
         Row(
@@ -339,7 +338,6 @@ private fun ImportBookRowItem(
     onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-
     val fonts = LocalAppFonts.current
     Column(modifier = modifier.fillMaxWidth()) {
         Row(
@@ -417,207 +415,200 @@ private fun ImportBookDialogs(
     state: ImportBookUiState,
     actions: ImportBookActions,
 ) {
-
     val fonts = LocalAppFonts.current
     when (val dialog = state.dialog) {
         null -> Unit
 
         is ImportBookDialog.StorageHelp -> {
             AlertDialog(
-    onDismissRequest = actions.onStorageCancel,
-    title = {
-        Text(text = stringResource(R.string.select_book_folder), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                        ScrollArea(
-                            modifier = Modifier.heightIn(max = 320.dp),
-                            // 面板内边距 16dp：滚动条顶到面板边缘，不再压正文右端
-                            scrollbarOutset = AppSpacing.lg,
-                        ) {
-                            Text(
-                                text = state.storageHelp,
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontFamily = fonts.body,
-                                ),
-                            )
-                        }
-    },
-    dismissButton = {
-        TextButton(onClick = actions.onStorageCancel) {
-                Text(text = stringResource(R.string.cancel))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = actions.onStorageConfirm,
-            ) {
-                Text(text = stringResource(R.string.confirm))
-            }
-    },
-)
-        }
-
-        is ImportBookDialog.ArchiveImport -> {
-            AlertDialog(
-    onDismissRequest = actions.onDismissDialog,
-    title = {
-        Text(text = stringResource(R.string.draw), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
+                onDismissRequest = actions.onStorageCancel,
+                title = {
+                    Text(text = stringResource(R.string.select_book_folder), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+                },
+                text = {
+                    ScrollArea(
+                        modifier = Modifier.heightIn(max = 320.dp),
+                        // 面板内边距 16dp：滚动条顶到面板边缘，不再压正文右端
+                        scrollbarOutset = AppSpacing.lg,
+                    ) {
                         Text(
-                            text = stringResource(R.string.no_book_found_bookshelf),
+                            text = state.storageHelp,
                             style = MaterialTheme.typography.bodyMedium.copy(
                                 color = MaterialTheme.colorScheme.onSurface,
                                 fontFamily = fonts.body,
                             ),
                         )
-    },
-    dismissButton = {
-        TextButton(onClick = actions.onDismissDialog) {
-                Text(text = stringResource(R.string.no))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = { actions.onArchiveImportConfirm(dialog) },
-            ) {
-                Text(text = stringResource(R.string.yes))
-            }
-    },
-)
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = actions.onStorageCancel) {
+                        Text(text = stringResource(R.string.cancel))
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = actions.onStorageConfirm,
+                    ) {
+                        Text(text = stringResource(R.string.confirm))
+                    }
+                },
+            )
+        }
+
+        is ImportBookDialog.ArchiveImport -> {
+            AlertDialog(
+                onDismissRequest = actions.onDismissDialog,
+                title = {
+                    Text(text = stringResource(R.string.draw), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+                },
+                text = {
+                    Text(
+                        text = stringResource(R.string.no_book_found_bookshelf),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontFamily = fonts.body,
+                        ),
+                    )
+                },
+                dismissButton = {
+                    TextButton(onClick = actions.onDismissDialog) {
+                        Text(text = stringResource(R.string.no))
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = { actions.onArchiveImportConfirm(dialog) },
+                    ) {
+                        Text(text = stringResource(R.string.yes))
+                    }
+                },
+            )
         }
 
         is ImportBookDialog.ArchiveFileSelect -> {
             // 不用选择对话框：它内部是普通 Column，压缩包里书目多时会被面板高度裁掉。
             // 这里套 ScrollArea 保持旧 selector 的可滚口径。
             AlertDialog(
-    onDismissRequest = actions.onDismissDialog,
-    title = {
-        Text(text = stringResource(R.string.start_read), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                        ScrollArea(
-                            modifier = Modifier.heightIn(max = 320.dp),
-                            // 面板内边距 16dp：滚动条顶到面板边缘，不再压正文右端
-                            scrollbarOutset = AppSpacing.lg,
-                        ) {
-                            M3RadioGroup(
-                                options = dialog.names,
-                                selectedIndex = -1,
-                                onSelect = { index ->
-                                    actions.onDismissDialog()
-                                    actions.onArchiveFileSelect(dialog, index)
-                                },
-                            )
-                        }
-    },
-    confirmButton = {
-        TextButton(onClick = actions.onDismissDialog) { Text(text = stringResource(R.string.cancel)) }
-    },
-)
+                onDismissRequest = actions.onDismissDialog,
+                title = {
+                    Text(text = stringResource(R.string.start_read), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+                },
+                text = {
+                    ScrollArea(
+                        modifier = Modifier.heightIn(max = 320.dp),
+                        // 面板内边距 16dp：滚动条顶到面板边缘，不再压正文右端
+                        scrollbarOutset = AppSpacing.lg,
+                    ) {
+                        M3RadioGroup(
+                            options = dialog.names,
+                            selectedIndex = -1,
+                            onSelect = { index ->
+                                actions.onDismissDialog()
+                                actions.onArchiveFileSelect(dialog, index)
+                            },
+                        )
+                    }
+                },
+                confirmButton = {
+                    TextButton(onClick = actions.onDismissDialog) { Text(text = stringResource(R.string.cancel)) }
+                },
+            )
         }
 
         is ImportBookDialog.ImportFileName -> {
             var jsText by remember(dialog) { mutableStateOf(dialog.js) }
             AlertDialog(
-    onDismissRequest = actions.onDismissDialog,
-    title = {
-        Text(text = stringResource(R.string.import_file_name), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                        Text(
-                            text = stringResource(R.string.import_file_name_tip),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                fontFamily = fonts.body,
-                            ),
-                        )
-                        Spacer(modifier = Modifier.height(AppSpacing.md))
-                        OutlinedTextField(value = jsText, onValueChange = { jsText = it }, placeholder = { Text(text = "js") })
-    },
-    dismissButton = {
-        TextButton(onClick = actions.onDismissDialog) {
-                Text(text = stringResource(R.string.cancel))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = {
-                                    actions.onImportFileNameConfirm(jsText)
-                                    actions.onDismissDialog()
-                                },
-            ) {
-                Text(text = stringResource(R.string.confirm))
-            }
-    },
-)
+                onDismissRequest = actions.onDismissDialog,
+                title = {
+                    Text(text = stringResource(R.string.import_file_name), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+                },
+                text = {
+                    Text(
+                        text = stringResource(R.string.import_file_name_tip),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontFamily = fonts.body,
+                        ),
+                    )
+                    Spacer(modifier = Modifier.height(AppSpacing.md))
+                    OutlinedTextField(value = jsText, onValueChange = { jsText = it }, placeholder = { Text(text = "js") })
+                },
+                dismissButton = {
+                    TextButton(onClick = actions.onDismissDialog) {
+                        Text(text = stringResource(R.string.cancel))
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            actions.onImportFileNameConfirm(jsText)
+                            actions.onDismissDialog()
+                        },
+                    ) {
+                        Text(text = stringResource(R.string.confirm))
+                    }
+                },
+            )
         }
 
         is ImportBookDialog.RemoteDownload -> {
             AlertDialog(
-    onDismissRequest = actions.onDismissDialog,
-    title = {
-        Text(text = stringResource(R.string.draw), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                        Text(
-                            text = stringResource(R.string.archive_not_found),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontFamily = fonts.body,
-                            ),
-                        )
-    },
-    dismissButton = {
-        TextButton(onClick = actions.onDismissDialog) {
-                Text(text = stringResource(R.string.no))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = { actions.onRemoteDownloadConfirm(dialog) },
-            ) {
-                Text(text = stringResource(R.string.yes))
-            }
-    },
-)
+                onDismissRequest = actions.onDismissDialog,
+                title = {
+                    Text(text = stringResource(R.string.draw), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+                },
+                text = {
+                    Text(
+                        text = stringResource(R.string.archive_not_found),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontFamily = fonts.body,
+                        ),
+                    )
+                },
+                dismissButton = {
+                    TextButton(onClick = actions.onDismissDialog) {
+                        Text(text = stringResource(R.string.no))
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = { actions.onRemoteDownloadConfirm(dialog) },
+                    ) {
+                        Text(text = stringResource(R.string.yes))
+                    }
+                },
+            )
         }
 
         is ImportBookDialog.AddAgain -> {
             AlertDialog(
-    onDismissRequest = actions.onDismissDialog,
-    title = {
-        Text(text = stringResource(R.string.sure), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                        Text(
-                            text = stringResource(R.string.add_to_bookshelf_again),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontFamily = fonts.body,
-                            ),
-                        )
-    },
-    dismissButton = {
-        TextButton(onClick = actions.onDismissDialog) {
-                Text(text = stringResource(R.string.no))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = { actions.onAddAgainConfirm(dialog) },
-            ) {
-                Text(text = stringResource(R.string.yes))
-            }
-    },
-)
+                onDismissRequest = actions.onDismissDialog,
+                title = {
+                    Text(text = stringResource(R.string.sure), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+                },
+                text = {
+                    Text(
+                        text = stringResource(R.string.add_to_bookshelf_again),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontFamily = fonts.body,
+                        ),
+                    )
+                },
+                dismissButton = {
+                    TextButton(onClick = actions.onDismissDialog) {
+                        Text(text = stringResource(R.string.no))
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = { actions.onAddAgainConfirm(dialog) },
+                    ) {
+                        Text(text = stringResource(R.string.yes))
+                    }
+                },
+            )
         }
     }
 }

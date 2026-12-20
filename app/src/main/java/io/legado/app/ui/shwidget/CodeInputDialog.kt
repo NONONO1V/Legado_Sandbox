@@ -14,7 +14,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import io.legado.app.R
 import io.legado.app.ui.widget.components.M3CodeInput
 import io.legado.app.ui.widget.code.htmlAttrPattern
@@ -61,33 +60,32 @@ fun CodeInputDialog(
     var value by remember { mutableStateOf(initialValue) }
 
     AlertDialog(
-    onDismissRequest = onDismissRequest,
-    title = {
-        Text(text = title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                M3CodeInput(
-                    value = value,
-                    onValueChange = { value = it },
-                    patterns = patterns,
-                    minHeight = CodeDialogMinHeight,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-    },
-    dismissButton = {
-        TextButton(onClick = onDismissRequest) {
+        onDismissRequest = onDismissRequest,
+        title = {
+            Text(text = title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            M3CodeInput(
+                value = value,
+                onValueChange = { value = it },
+                patterns = patterns,
+                minHeight = CodeDialogMinHeight,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        },
+        dismissButton = {
+            TextButton(onClick = onDismissRequest) {
                 Text(text = stringResource(R.string.cancel))
             }
-    },
-    confirmButton = {
-        Button(
+        },
+        confirmButton = {
+            Button(
                 onClick = { onConfirm(value) },
             ) {
                 Text(text = stringResource(R.string.confirm))
             }
-    },
-)
+        },
+    )
 }
 
 /**
@@ -147,5 +145,4 @@ fun jsSyntaxPatterns(): Map<Pattern, Int> = jsonSyntaxPatterns() + mapOf(
  * 对应旧 `CodeView.addLegadoPattern()` + `addJsonPattern()` + `addJsPattern()`，
  * 用于字典规则的显示规则等混写 Legado 语法的字段。
  */
-fun legadoJsSyntaxPatterns(): Map<Pattern, Int> =
-    jsSyntaxPatterns() + legadoSyntaxPatterns()
+fun legadoJsSyntaxPatterns(): Map<Pattern, Int> = jsSyntaxPatterns() + legadoSyntaxPatterns()

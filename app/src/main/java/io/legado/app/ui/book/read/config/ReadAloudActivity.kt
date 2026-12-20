@@ -52,7 +52,9 @@ private val DeepTint = 0xFF140E1C.toInt()
  *
  * 本页自己就是朗读页，[showReadAloudMiniBar] 必须返回 false，否则迷你栏会盖住底栏。
  */
-class ReadAloudActivity : BaseComposeActivity(), ScriptTtsEngineDialog.CallBack {
+class ReadAloudActivity :
+    BaseComposeActivity(),
+    ScriptTtsEngineDialog.CallBack {
 
     private val viewModel by viewModels<ReadAloudViewModel>()
 
@@ -130,8 +132,11 @@ class ReadAloudActivity : BaseComposeActivity(), ScriptTtsEngineDialog.CallBack 
         onOpenSettings = { showDialogFragment<ReadAloudConfigDialog>() },
         onOpenSpeakEngine = { showDialogFragment(ScriptTtsEngineDialog()) },
         onPlayPause = {
-            if (BaseReadAloudService.pause) ReadAloud.resume(this)
-            else ReadAloud.pause(this)
+            if (BaseReadAloudService.pause) {
+                ReadAloud.resume(this)
+            } else {
+                ReadAloud.pause(this)
+            }
         },
         onPrev = {
             if (getPrefBoolean(PreferKey.mediaButtonPerNext, false)) {

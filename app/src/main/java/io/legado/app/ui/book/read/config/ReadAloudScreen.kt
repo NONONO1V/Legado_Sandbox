@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.book.read.config
 import androidx.compose.material3.ExperimentalMaterial3Api
 
@@ -216,21 +217,21 @@ private fun ReadAloudContent(
 @Composable
 private fun ReadAloudTopBar(actions: ReadAloudActions) {
     TopAppBar(
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainer,
-            ),
-            title = { Text(text = stringResource(R.string.read_aloud), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-            navigationIcon = {
-                IconButton(onClick = actions.onBack) {
-                    Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                }
-            },
-            actions = {
-                IconButton(onClick = actions.onOpenSettings) {
-                    Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.setting))
-                }
-            },
-        )
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        ),
+        title = { Text(text = stringResource(R.string.read_aloud), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+        navigationIcon = {
+            IconButton(onClick = actions.onBack) {
+                Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+            }
+        },
+        actions = {
+            IconButton(onClick = actions.onOpenSettings) {
+                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.setting))
+            }
+        },
+    )
 }
 
 /** 引擎胶囊：整行可点，行尾箭头跟随前景色 */
@@ -384,15 +385,22 @@ private fun TimerRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(text = stringResource(R.string.set_timer), style = labelStyle, maxLines = 1)
-        Slider(value = value.coerceIn(0, ReadAloudTimerMax).toFloat(), onValueChange = {
+        Slider(
+            value = value.coerceIn(0, ReadAloudTimerMax).toFloat(),
+            onValueChange = {
                 dragging = true
                 value = it.roundToInt()
-            }, modifier = Modifier
+            },
+            modifier = Modifier
                 .weight(1f)
-                .padding(horizontal = AppSpacing.sm), valueRange = 0f..ReadAloudTimerMax.toFloat(), enabled = state.timerSliderEnabled, onValueChangeFinished = {
+                .padding(horizontal = AppSpacing.sm),
+            valueRange = 0f..ReadAloudTimerMax.toFloat(),
+            enabled = state.timerSliderEnabled,
+            onValueChangeFinished = {
                 dragging = false
                 actions.onTimerCommit(value)
-            })
+            },
+        )
         Text(
             text = timerText,
             style = labelStyle.copy(textAlign = TextAlign.End),
@@ -434,10 +442,10 @@ private fun BadgeRow(
                 .clip(RoundedCornerShape(18.dp))
                 .background(MaterialTheme.colorScheme.onSurface.copy(alpha = BadgeAlpha))
                 .clickable(
-                interactionSource = null,
-                indication = ripple(color = MaterialTheme.colorScheme.onSurface),
-                onClick = actions.onOpenTimerMode,
-            )
+                    interactionSource = null,
+                    indication = ripple(color = MaterialTheme.colorScheme.onSurface),
+                    onClick = actions.onOpenTimerMode,
+                )
                 .padding(vertical = AppSpacing.sm),
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
@@ -501,9 +509,14 @@ private fun TransportRow(
         }
         TransportSlot(weight = 1.45f) {
             IconButton(onClick = actions.onPlayPause, modifier = Modifier.size(PlayButtonSize)) {
-                Icon(imageVector = state.playIcon, contentDescription = stringResource(
+                Icon(
+                    imageVector = state.playIcon,
+                    contentDescription = stringResource(
                         if (state.paused) R.string.audio_play else R.string.pause,
-                    ), modifier = Modifier.size(38.dp), tint = MaterialTheme.colorScheme.onSurface)
+                    ),
+                    modifier = Modifier.size(38.dp),
+                    tint = MaterialTheme.colorScheme.onSurface,
+                )
             }
         }
         TransportSlot(weight = 0.95f) {
@@ -660,8 +673,11 @@ private fun ReadAloudDialogs(
             // 标签要在组合外用 Context 拼，`stringResource` 进不了 map
             val context = LocalContext.current
             val labels = ReadAloudTimerMinutes.map {
-                if (it == 0) context.getString(R.string.cancel)
-                else context.getString(R.string.timer_m, it)
+                if (it == 0) {
+                    context.getString(R.string.cancel)
+                } else {
+                    context.getString(R.string.timer_m, it)
+                }
             }
             M3ChoiceDialog(
                 title = stringResource(R.string.set_timer_by_time),
@@ -701,52 +717,52 @@ private fun SpeedDialog(
     var followSystem by remember { mutableStateOf(state.followSystem) }
     var value by remember { mutableIntStateOf(if (state.followSystem) state.defaultSpeed else state.speed) }
     AlertDialog(
-    onDismissRequest = actions.onDismissDialog,
-    title = {
-        Text(text = stringResource(R.string.read_aloud_speed), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Checkbox(checked = followSystem, onCheckedChange = {
-                            followSystem = it
-                            if (it) value = state.defaultSpeed
-                        })
-                    Text(
-                        text = stringResource(R.string.flow_sys),
-                        style = MaterialTheme.typography.bodyMedium.copy(
-                            color = MaterialTheme.colorScheme.onSurface,
-                            fontFamily = LocalAppFonts.current.body,
-                        ),
-                        modifier = Modifier.padding(start = AppSpacing.sm),
-                    )
-                }
+        onDismissRequest = actions.onDismissDialog,
+        title = {
+            Text(text = stringResource(R.string.read_aloud_speed), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Checkbox(checked = followSystem, onCheckedChange = {
+                    followSystem = it
+                    if (it) value = state.defaultSpeed
+                })
                 Text(
-                    text = "${(value + 5) / 10f}x",
-                    style = MaterialTheme.typography.titleMedium.copy(
+                    text = stringResource(R.string.flow_sys),
+                    style = MaterialTheme.typography.bodyMedium.copy(
                         color = MaterialTheme.colorScheme.onSurface,
                         fontFamily = LocalAppFonts.current.body,
-                        textAlign = TextAlign.Center,
                     ),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = AppSpacing.md),
+                    modifier = Modifier.padding(start = AppSpacing.sm),
                 )
-                Slider(value = value.coerceIn(0, ReadAloudSpeedMax).toFloat(), onValueChange = { value = it.roundToInt() }, valueRange = 0f..ReadAloudSpeedMax.toFloat(), enabled = !followSystem)
-    },
-    dismissButton = {
-        TextButton(onClick = actions.onDismissDialog) {
+            }
+            Text(
+                text = "${(value + 5) / 10f}x",
+                style = MaterialTheme.typography.titleMedium.copy(
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontFamily = LocalAppFonts.current.body,
+                    textAlign = TextAlign.Center,
+                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = AppSpacing.md),
+            )
+            Slider(value = value.coerceIn(0, ReadAloudSpeedMax).toFloat(), onValueChange = { value = it.roundToInt() }, valueRange = 0f..ReadAloudSpeedMax.toFloat(), enabled = !followSystem)
+        },
+        dismissButton = {
+            TextButton(onClick = actions.onDismissDialog) {
                 Text(text = stringResource(R.string.cancel))
             }
-    },
-    confirmButton = {
-        Button(
+        },
+        confirmButton = {
+            Button(
                 onClick = { actions.onSpeedConfirm(followSystem, value) },
             ) {
                 Text(text = stringResource(R.string.confirm))
             }
-    },
-)
+        },
+    )
 }

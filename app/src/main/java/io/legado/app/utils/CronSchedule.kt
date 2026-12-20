@@ -11,7 +11,7 @@ class CronSchedule private constructor(
     private val months: BooleanArray,
     private val daysOfWeek: BooleanArray,
     private val domAny: Boolean,
-    private val dowAny: Boolean
+    private val dowAny: Boolean,
 ) {
 
     fun nextTimeAfter(fromEpochMs: Long, zoneId: ZoneId = ZoneId.systemDefault()): Long? {
@@ -63,7 +63,7 @@ class CronSchedule private constructor(
                 month.allowed,
                 dow.allowed,
                 dom.any,
-                dow.any
+                dow.any,
             )
         }
 
@@ -73,7 +73,7 @@ class CronSchedule private constructor(
             field: String,
             min: Int,
             max: Int,
-            mapSundayToZero: Boolean = false
+            mapSundayToZero: Boolean = false,
         ): Field? {
             val text = field.trim()
             if (text.isEmpty()) return null

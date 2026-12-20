@@ -14,7 +14,6 @@ import io.legado.app.data.repository.debug.FlowLogRecorder
 import io.legado.app.data.repository.debug.RssExecutionRecorder
 import io.legado.app.model.debug.DebugCategory
 import io.legado.app.model.debug.DebugEvent
-import io.legado.app.model.debug.DebugLevel
 import io.legado.app.model.debug.DebugLogUtils
 import io.legado.app.model.debug.FlowLogItem
 import io.legado.app.model.debug.FlowStage
@@ -32,11 +31,9 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import splitties.init.appCtx
@@ -72,7 +69,7 @@ class DebugLogViewModel(application: Application) : BaseViewModel(application) {
         val selectedFlowLog: FlowLogItem? = null,
         val isLoading: Boolean = false,
         val isEmpty: Boolean = false,
-        val isPaused: Boolean = false
+        val isPaused: Boolean = false,
     )
 
     /** UI 状态 */
@@ -171,9 +168,9 @@ class DebugLogViewModel(application: Application) : BaseViewModel(application) {
             if (q.isNotBlank()) {
                 result = result.filter { log ->
                     log.message.contains(q, ignoreCase = true) ||
-                    log.detail?.contains(q, ignoreCase = true) == true ||
-                    log.url?.contains(q, ignoreCase = true) == true ||
-                    log.sourceName?.contains(q, ignoreCase = true) == true
+                        log.detail?.contains(q, ignoreCase = true) == true ||
+                        log.url?.contains(q, ignoreCase = true) == true ||
+                        log.sourceName?.contains(q, ignoreCase = true) == true
                 }
             }
         }
@@ -182,7 +179,7 @@ class DebugLogViewModel(application: Application) : BaseViewModel(application) {
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Lazily,
-        initialValue = emptyList()
+        initialValue = emptyList(),
     )
 
     /**
@@ -203,12 +200,12 @@ class DebugLogViewModel(application: Application) : BaseViewModel(application) {
             DebugCategory.CHECK to logs.count { it.category == DebugCategory.CHECK },
             DebugCategory.CRASH to logs.count { it.category == DebugCategory.CRASH },
             DebugCategory.RULE to logs.count { it.category == DebugCategory.RULE },
-            DebugCategory.READER to logs.count { it.category == DebugCategory.READER }
+            DebugCategory.READER to logs.count { it.category == DebugCategory.READER },
         )
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Lazily,
-        initialValue = emptyMap()
+        initialValue = emptyMap(),
     )
 
     /**
@@ -238,11 +235,11 @@ class DebugLogViewModel(application: Application) : BaseViewModel(application) {
             if (q.isNotBlank()) {
                 result = result.filter { log ->
                     log.message.contains(q, ignoreCase = true) ||
-                    log.detail?.contains(q, ignoreCase = true) == true ||
-                    log.url?.contains(q, ignoreCase = true) == true ||
-                    log.sourceName?.contains(q, ignoreCase = true) == true ||
-                    log.rule?.contains(q, ignoreCase = true) == true ||
-                    log.result?.contains(q, ignoreCase = true) == true
+                        log.detail?.contains(q, ignoreCase = true) == true ||
+                        log.url?.contains(q, ignoreCase = true) == true ||
+                        log.sourceName?.contains(q, ignoreCase = true) == true ||
+                        log.rule?.contains(q, ignoreCase = true) == true ||
+                        log.result?.contains(q, ignoreCase = true) == true
                 }
             }
         }
@@ -251,7 +248,7 @@ class DebugLogViewModel(application: Application) : BaseViewModel(application) {
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Lazily,
-        initialValue = emptyList()
+        initialValue = emptyList(),
     )
 
     /** 单次事件流（用于 Toast 等一次性事件） */
@@ -351,7 +348,7 @@ class DebugLogViewModel(application: Application) : BaseViewModel(application) {
         }
         _uiState.value = _uiState.value.copy(
             logs = newLogs,
-            isEmpty = newLogs.isEmpty()
+            isEmpty = newLogs.isEmpty(),
         )
     }
 
@@ -568,7 +565,7 @@ class DebugLogViewModel(application: Application) : BaseViewModel(application) {
             _uiState.value = UiState(
                 logs = emptyList(),
                 isEmpty = true,
-                isPaused = _isPaused.value
+                isPaused = _isPaused.value,
             )
         }.onSuccess {
             showToast("已清空所有日志")
@@ -604,7 +601,7 @@ class DebugLogViewModel(application: Application) : BaseViewModel(application) {
             appendLine("[${log.level.displayName}] ${log.category.displayName}")
             appendLine("时间: ${formatTime(log.time)}")
             appendLine("消息: ${log.message}")
-            
+
             if (log.category == DebugCategory.TOAST) {
                 val toastContext = ToastContext.fromTagsMap(log.tags)
                 toastContext.activityName?.let { appendLine("界面: $it") }
@@ -619,7 +616,7 @@ class DebugLogViewModel(application: Application) : BaseViewModel(application) {
                 log.duration?.let { appendLine("耗时: ${it}ms") }
                 log.sourceName?.let { appendLine("书源: $it") }
             }
-            
+
             log.detail?.let { appendLine("\n详情:\n$it") }
             log.throwable?.let { appendLine("\n异常:\n${it.stackTraceToString()}") }
         }
@@ -685,9 +682,7 @@ class DebugLogViewModel(application: Application) : BaseViewModel(application) {
      *
      * @return 导出的日志文本
      */
-    fun exportAllLogs(): String {
-        return DebugEventCenter.exportToText()
-    }
+    fun exportAllLogs(): String = DebugEventCenter.exportToText()
 
     /**
      * 加载历史日志
@@ -712,7 +707,7 @@ class DebugLogViewModel(application: Application) : BaseViewModel(application) {
                 logs = deduplicated,
                 isEmpty = deduplicated.isEmpty(),
                 isLoading = false,
-                isPaused = _isPaused.value
+                isPaused = _isPaused.value,
             )
         }.onError { e ->
             e.printStackTrace()
@@ -757,7 +752,7 @@ class DebugLogViewModel(application: Application) : BaseViewModel(application) {
                 _uiState.value = _uiState.value.copy(
                     logs = newLogs,
                     isEmpty = false,
-                    isPaused = _isPaused.value
+                    isPaused = _isPaused.value,
                 )
             }
             .catch { e ->
@@ -793,9 +788,7 @@ class DebugLogViewModel(application: Application) : BaseViewModel(application) {
      * @param timestamp 时间戳（毫秒）
      * @return 格式化的日期时间字符串 yyyy-MM-dd HH:mm:ss.SSS
      */
-    private fun formatTime(timestamp: Long): String {
-        return DebugLogUtils.formatFullTime(timestamp)
-    }
+    private fun formatTime(timestamp: Long): String = DebugLogUtils.formatFullTime(timestamp)
 
     companion object {
         /** 最大显示日志数量 */

@@ -70,7 +70,7 @@ object CacheBook {
         updateBookSource(bookSource)
         var cacheBook = cacheBookMap[bookUrl]
         if (cacheBook != null) {
-            //存在时更新,书源可能会变化,必须更新
+            // 存在时更新,书源可能会变化,必须更新
             cacheBook.bookSource = bookSource
             cacheBook.book = book
             return cacheBook
@@ -91,7 +91,7 @@ object CacheBook {
         updateBookSource(bookSource)
         var cacheBook = cacheBookMap[book.bookUrl]
         if (cacheBook != null) {
-            //存在时更新,书源可能会变化,必须更新
+            // 存在时更新,书源可能会变化,必须更新
             cacheBook.bookSource = bookSource
             cacheBook.book = book
             return cacheBook
@@ -116,7 +116,7 @@ object CacheBook {
                 if (userRate != null) {
                     val effectiveRate = ConcurrentRateLimiter.effectiveRate(
                         userRate,
-                        newBookSource.concurrentRate
+                        newBookSource.concurrentRate,
                     )
                     if (effectiveRate != null && effectiveRate != newBookSource.concurrentRate) {
                         model.bookSource.concurrentRate = effectiveRate
@@ -226,10 +226,9 @@ object CacheBook {
         }.collect()
     }
 
-
     val downloadSummary: String
         get() {
-            return "正在下载:${onDownloadCount}|等待中:${waitCount}|失败:${errorDownloadMap.count()}|成功:${successDownloadSet.size}"
+            return "正在下载:$onDownloadCount|等待中:$waitCount|失败:${errorDownloadMap.count()}|成功:${successDownloadSet.size}"
         }
 
     val isRun: Boolean
@@ -268,6 +267,7 @@ object CacheBook {
         private val waitDownloadSet = linkedSetOf<Int>()
         private val onDownloadSet = linkedSetOf<Int>()
         private val tasks = CompositeCoroutine()
+
         @Volatile
         private var isStopped = false
         private var waitingRetry = false
@@ -288,27 +288,21 @@ object CacheBook {
          * @return 是否正在运行
          */
         @Synchronized
-        fun isRun(): Boolean {
-            return waitDownloadSet.isNotEmpty() || onDownloadSet.isNotEmpty() || isLoading
-        }
+        fun isRun(): Boolean = waitDownloadSet.isNotEmpty() || onDownloadSet.isNotEmpty() || isLoading
 
         /**
          * 判断是否已停止
          * @return 是否已停止
          */
         @Synchronized
-        fun isStop(): Boolean {
-            return isStopped || (!isRun() && !waitingRetry)
-        }
+        fun isStop(): Boolean = isStopped || (!isRun() && !waitingRetry)
 
         /**
          * 判断是否正在加载
          * @return 是否正在加载
          */
         @Synchronized
-        fun isLoading(): Boolean {
-            return isLoading
-        }
+        fun isLoading(): Boolean = isLoading
 
         /**
          * 设置加载状态为true
@@ -383,14 +377,14 @@ object CacheBook {
          */
         @Synchronized
         private fun onPostError(chapter: BookChapter, error: Throwable) {
-            //重试3次
+            // 重试3次
             if ((errorDownloadMap[chapter.primaryStr()] ?: 0) < 3 && !isStopped) {
                 waitDownloadSet.add(chapter.index)
                 AppLog.putReaderDebug("《${book.name}》章节《${chapter.title}》缓存失败，准备重试\n${error.localizedMessage}")
             } else {
                 AppLog.put(
                     "❌《${book.name}》章节《${chapter.title}》缓存失败\n${error.localizedMessage}",
-                    error
+                    error,
                 )
             }
             waitingRetry = false
@@ -425,7 +419,7 @@ object CacheBook {
             if (waitDownloadSet.isEmpty() && onDownloadSet.isEmpty()) {
                 cacheBookMap.remove(book.bookUrl)
                 downloadingBySource.remove(bookSource.bookSourceUrl)
-                //缓存任务收尾时统一刷新清单：中途可能成功/失败了很多章
+                // 缓存任务收尾时统一刷新清单：中途可能成功/失败了很多章
                 CacheManifestHelper.refreshAsync(book)
             }
             postEvent(EventBus.UP_DOWNLOAD, book.bookUrl)
@@ -481,8 +475,8 @@ object CacheBook {
                         activityName = "CacheBook",
                         sourceName = bookSource.bookSourceName,
                         sourceType = ToastSourceType.BOOK,
-                        ruleType = ToastRuleType.CONTENT
-                    )
+                        ruleType = ToastRuleType.CONTENT,
+                    ),
                 )
                 stop()
                 return
@@ -502,7 +496,7 @@ object CacheBook {
                     onSuccess(chapter)
                 }.onError {
                     onPreError(chapter, it)
-                    //出现错误等待一秒后重新加入待下载列表
+                    // 出现错误等待一秒后重新加入待下载列表
                     delay(1000)
                     onPostError(chapter, it)
                 }.onCancel {
@@ -523,13 +517,13 @@ object CacheBook {
                 chapter,
                 context = context,
                 start = CoroutineStart.LAZY,
-                executeContext = context
+                executeContext = context,
             ).onSuccess { content ->
                 onSuccess(chapter)
                 downloadFinish(chapter, content)
             }.onError {
                 onPreError(chapter, it)
-                //出现错误等待一秒后重新加入待下载列表
+                // 出现错误等待一秒后重新加入待下载列表
                 delay(1000)
                 onPostError(chapter, it)
                 downloadFinish(chapter, "获取正文失败\n${it.localizedMessage}")
@@ -561,7 +555,7 @@ object CacheBook {
             chapter: BookChapter,
             useVideoCache: Boolean,
             scope: CoroutineScope,
-            context: CoroutineContext
+            context: CoroutineContext,
         ) {
             val task = Coroutine.async(scope, context, executeContext = context) {
                 val request = ExoPlayerHelper.resolveMediaRequest(bookSource, book, chapter)
@@ -569,7 +563,7 @@ object CacheBook {
                     chapter.resourceUrl = request.url
                     appDb.bookChapterDao.upResourceUrl(chapter.bookUrl, chapter.url, request.url)
                 }
-                //进度回调很密集，节流后再刷新界面
+                // 进度回调很密集，节流后再刷新界面
                 var lastPostTime = 0L
                 ExoPlayerHelper.cacheMedia(
                     request = request,
@@ -580,17 +574,17 @@ object CacheBook {
                         if (now - lastPostTime > 500) {
                             lastPostTime = now
                             postEvent(EventBus.UP_DOWNLOAD_STATE, book.bookUrl)
-                            //媒体缓存进度靠事件刷新（界面要重新扫缓存文件算占用）
+                            // 媒体缓存进度靠事件刷新（界面要重新扫缓存文件算占用）
                             postEvent(EventBus.UP_DOWNLOAD, book.bookUrl)
                         }
                     },
-                    shouldCancel = { isStopped }
+                    shouldCancel = { isStopped },
                 )
             }.onSuccess {
                 onSuccess(chapter)
             }.onError {
                 onPreError(chapter, it)
-                //出现错误等待一秒后重新加入待下载列表
+                // 出现错误等待一秒后重新加入待下载列表
                 delay(1000)
                 onPostError(chapter, it)
             }.onCancel {
@@ -646,7 +640,7 @@ object CacheBook {
             scope: CoroutineScope,
             chapter: BookChapter,
             semaphore: Semaphore?,
-            resetPageOffset: Boolean = false
+            resetPageOffset: Boolean = false,
         ) {
             if (onDownloadSet.contains(chapter.index)) {
                 return
@@ -660,7 +654,7 @@ object CacheBook {
                 chapter,
                 start = CoroutineStart.LAZY,
                 executeContext = IO,
-                semaphore = semaphore
+                semaphore = semaphore,
             ).onSuccess { content ->
                 onSuccess(chapter)
                 ReadBook.downloadedChapters.add(chapter.index)
@@ -690,17 +684,17 @@ object CacheBook {
             chapter: BookChapter,
             content: String,
             resetPageOffset: Boolean = false,
-            canceled: Boolean = false
+            canceled: Boolean = false,
         ) {
             if (ReadBook.book?.bookUrl == book.bookUrl) {
                 ReadBook.contentLoadFinish(
-                    book, chapter, content,
+                    book,
+                    chapter,
+                    content,
                     resetPageOffset = resetPageOffset,
-                    canceled = canceled
+                    canceled = canceled,
                 )
             }
         }
-
     }
-
 }

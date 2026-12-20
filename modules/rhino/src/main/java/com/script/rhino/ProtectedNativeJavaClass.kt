@@ -7,14 +7,14 @@ import org.htmlunit.corejs.javascript.VarScope
 class ProtectedNativeJavaClass(
     scope: VarScope,
     javaClass: Class<*>,
-    private val protectedName: Set<String> = emptySet()
+    private val protectedName: Set<String> = emptySet(),
 ) : NativeJavaClass(scope, javaClass) {
 
     private val methodCache = CatchableJavaMethodCache(this)
 
     override fun has(
         name: String,
-        start: Scriptable?
+        start: Scriptable?,
     ): Boolean {
         if (protectedName.contains(name)) {
             return false
@@ -34,7 +34,7 @@ class ProtectedNativeJavaClass(
     override fun put(
         name: String,
         start: Scriptable?,
-        value: Any?
+        value: Any?,
     ) {
         if (protectedName.contains(name)) {
             return
@@ -44,8 +44,5 @@ class ProtectedNativeJavaClass(
         }
     }
 
-    override fun unwrap(): Any? {
-        return javaObject.toString()
-    }
-
+    override fun unwrap(): Any? = javaObject.toString()
 }

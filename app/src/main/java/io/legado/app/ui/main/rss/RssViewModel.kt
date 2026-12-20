@@ -49,8 +49,8 @@ class RssViewModel(application: Application) : BaseViewModel(application) {
         execute {
             var sortUrl = rssSource.sortUrl
             if (!sortUrl.isNullOrBlank()) {
-                if (sortUrl.startsWith("<js>", false)
-                    || sortUrl.startsWith("@js:", false)
+                if (sortUrl.startsWith("<js>", false) ||
+                    sortUrl.startsWith("@js:", false)
                 ) {
                     val jsStr = if (sortUrl.startsWith("@")) {
                         sortUrl.substring(4)
@@ -79,7 +79,7 @@ class RssViewModel(application: Application) : BaseViewModel(application) {
             }
     }
 
-    fun  launchRssWithHtml(rssSource: RssSource, noStartHtml: () -> Unit, isStartHtml: (html: String) -> Unit) {
+    fun launchRssWithHtml(rssSource: RssSource, noStartHtml: () -> Unit, isStartHtml: (html: String) -> Unit) {
         execute {
             val startHtml = rssSource.startHtml ?: return@execute null
             return@execute when {
@@ -104,6 +104,4 @@ class RssViewModel(application: Application) : BaseViewModel(application) {
                 context.toastOnUi(it.localizedMessage)
             }
     }
-
-
 }

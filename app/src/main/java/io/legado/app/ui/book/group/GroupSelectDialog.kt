@@ -137,17 +137,17 @@ class GroupSelectDialog() : BaseComposeDialogFragment() {
                 }
             },
             buttons = {
-                                TextButton(onClick = { this@GroupSelectDialog.dismissAllowingStateLoss() }) {
+                TextButton(onClick = { this@GroupSelectDialog.dismissAllowingStateLoss() }) {
                     Text(text = stringResource(R.string.cancel))
                 }
                 Spacer(modifier = Modifier.width(AppSpacing.sm))
                 Button(onClick = {
-                        this@GroupSelectDialog.callBack?.upGroup(
-                            this@GroupSelectDialog.requestCode,
-                            this@GroupSelectDialog.selectedGroupId,
-                        )
-                        this@GroupSelectDialog.dismissAllowingStateLoss()
-                    }) {
+                    this@GroupSelectDialog.callBack?.upGroup(
+                        this@GroupSelectDialog.requestCode,
+                        this@GroupSelectDialog.selectedGroupId,
+                    )
+                    this@GroupSelectDialog.dismissAllowingStateLoss()
+                }) {
                     Text(text = stringResource(R.string.confirm))
                 }
             },
@@ -298,9 +298,9 @@ private fun GroupSelectRow(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 0.dp, vertical = AppSpacing.xs)
-        .clip(MaterialTheme.shapes.small)
-        .background(MaterialTheme.colorScheme.surfaceContainerLow)
-        .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.sm),
+            .clip(MaterialTheme.shapes.small)
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.sm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(imageVector = Icons.Outlined.DragIndicator, contentDescription = null, modifier = dragModifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)

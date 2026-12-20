@@ -14,7 +14,7 @@ package io.legado.app.web.mcp
  */
 internal class McpTextQuery private constructor(
     val text: String,
-    private val ignoreCase: Boolean
+    private val ignoreCase: Boolean,
 ) {
 
     companion object {
@@ -63,7 +63,7 @@ internal class McpTextQuery private constructor(
         content: String,
         matchStart: Int,
         matchLength: Int,
-        contextChars: Int
+        contextChars: Int,
     ): String {
         val matchEnd = matchStart + matchLength
         var start = (matchStart - contextChars).coerceAtLeast(0)

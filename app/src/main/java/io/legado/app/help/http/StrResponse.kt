@@ -64,26 +64,15 @@ class StrResponse {
 
     fun body() = body
 
-    fun code(): Int {
-        return raw.code
-    }
+    fun code(): Int = raw.code
 
-    fun message(): String {
-        return raw.message
-    }
+    fun message(): String = raw.message
 
-    fun headers(): Headers {
-        return raw.headers
-    }
+    fun headers(): Headers = raw.headers
 
     fun isSuccessful(): Boolean = raw.isSuccessful
 
-    fun errorBody(): ResponseBody? {
-        return errorBody
-    }
+    fun errorBody(): ResponseBody? = errorBody
 
-    override fun toString(): String {
-        return raw.toString()
-    }
-
+    override fun toString(): String = raw.toString()
 }

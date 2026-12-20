@@ -35,7 +35,7 @@ enum class RssExecutionStep(val displayName: String, val isConfigCheck: Boolean)
     EXTRACT_PUB_DATE("提取发布日期", false),
     EXTRACT_DESCRIPTION("提取描述", false),
     EXTRACT_IMAGE("提取图片", false),
-    EXTRACT_LINK("提取链接", false);
+    EXTRACT_LINK("提取链接", false),
 }
 
 /**
@@ -45,7 +45,7 @@ enum class RssExecutionStatus(val icon: String, val displayName: String) {
     SUCCESS("✔", "执行正确"),
     FAILED("✘", "执行失败"),
     SKIPPED("⊘", "跳过执行"),
-    EMPTY_SKIP("⊘", "为空跳过执行")
+    EMPTY_SKIP("⊘", "为空跳过执行"),
 }
 
 /**
@@ -62,7 +62,7 @@ data class RssExecutionRecord(
     val sourceName: String = "",
     val executionId: String = "",
     val isSessionStart: Boolean = false,
-    val isSessionEnd: Boolean = false
+    val isSessionEnd: Boolean = false,
 )
 
 /**
@@ -96,5 +96,5 @@ data class RssRuleExecutionRecord(
     val time: Long = System.currentTimeMillis(),
     val sourceUrl: String = "",
     val sourceName: String = "",
-    val executionId: String = ""
+    val executionId: String = "",
 )

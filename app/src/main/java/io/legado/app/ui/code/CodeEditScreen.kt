@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.code
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -106,78 +107,78 @@ fun CodeEditScreen(
         modifier = modifier,
         topBar = {
             TopAppBar(
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    ),
-                    title = { Text(text = state.title ?: stringResource(R.string.edit_code), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                    navigationIcon = {
-                                IconButton(onClick = actions.onBack) {
-                                    Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                                }
-                            },
-                    actions = {
-                                IconButton(onClick = actions.onOpenSearch) {
-                                    Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
-                                }
-                                if (state.isJsSource) {
-                                    IconButton(onClick = actions.onDebug) {
-                                        Icon(imageVector = Icons.Outlined.BugReport, contentDescription = stringResource(R.string.debug))
-                                    }
-                                }
-                                if (state.writable) {
-                                    IconButton(onClick = actions.onSave) {
-                                        Icon(imageVector = Icons.Outlined.Save, contentDescription = stringResource(R.string.action_save))
-                                    }
-                                }
-                                Box {
-                                    IconButton(onClick = { menuExpanded = true }) {
-                                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
-                                    }
-                                    DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
-                                        // 普通菜单项不会自己关菜单，统一手动关
-                                        DropdownMenuItem(onClick = {
-                                                menuExpanded = false
-                                                actions.onChangeTheme()
-                                            }, text = { Text(text = stringResource(R.string.change_theme)) })
-                                        DropdownMenuItem(onClick = {
-                                                menuExpanded = false
-                                                actions.onGrammar()
-                                            }, text = { Text(text = stringResource(R.string.grammar_select)) })
-                                        DropdownMenuItem(onClick = {
-                                                menuExpanded = false
-                                                actions.onFormatCode()
-                                            }, text = { Text(text = stringResource(R.string.format_code)) })
-                                        DropdownMenuItem(onClick = {
-                                                menuExpanded = false
-                                                actions.onSettings()
-                                            }, text = { Text(text = stringResource(R.string.config_settings)) })
-                                        DropdownMenuItem(text = { Text(stringResource(R.string.auto_wrap)) }, leadingIcon = { Checkbox(checked = state.autoWrap, onCheckedChange = null) }, onClick = { actions.onAutoWrapChange(!state.autoWrap) })
-                                        HorizontalDivider()
-                                        DropdownMenuItem(onClick = {
-                                                menuExpanded = false
-                                                actions.onSwitchRule()
-                                            }, enabled = state.hasSourceJson, text = { Text(text = stringResource(R.string.switch_rule)) })
-                                        DropdownMenuItem(onClick = {
-                                                menuExpanded = false
-                                                actions.onSearchRule()
-                                            }, enabled = state.hasSourceJson, text = { Text(text = stringResource(R.string.query_rule)) })
-                                        DropdownMenuItem(onClick = {
-                                                menuExpanded = false
-                                                actions.onSourceContentQuery()
-                                            }, text = { Text(text = stringResource(R.string.source_content_query)) })
-                                        HorizontalDivider()
-                                        DropdownMenuItem(onClick = {
-                                                menuExpanded = false
-                                                actions.onHelp()
-                                            }, text = { Text(text = stringResource(R.string.help)) })
-                                        DropdownMenuItem(onClick = {
-                                                menuExpanded = false
-                                                actions.onLog()
-                                            }, text = { Text(text = stringResource(R.string.log)) })
-                                    }
-                                }
-                            },
-                )
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                ),
+                title = { Text(text = state.title ?: stringResource(R.string.edit_code), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                navigationIcon = {
+                    IconButton(onClick = actions.onBack) {
+                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                    }
+                },
+                actions = {
+                    IconButton(onClick = actions.onOpenSearch) {
+                        Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
+                    }
+                    if (state.isJsSource) {
+                        IconButton(onClick = actions.onDebug) {
+                            Icon(imageVector = Icons.Outlined.BugReport, contentDescription = stringResource(R.string.debug))
+                        }
+                    }
+                    if (state.writable) {
+                        IconButton(onClick = actions.onSave) {
+                            Icon(imageVector = Icons.Outlined.Save, contentDescription = stringResource(R.string.action_save))
+                        }
+                    }
+                    Box {
+                        IconButton(onClick = { menuExpanded = true }) {
+                            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                        }
+                        DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
+                            // 普通菜单项不会自己关菜单，统一手动关
+                            DropdownMenuItem(onClick = {
+                                menuExpanded = false
+                                actions.onChangeTheme()
+                            }, text = { Text(text = stringResource(R.string.change_theme)) })
+                            DropdownMenuItem(onClick = {
+                                menuExpanded = false
+                                actions.onGrammar()
+                            }, text = { Text(text = stringResource(R.string.grammar_select)) })
+                            DropdownMenuItem(onClick = {
+                                menuExpanded = false
+                                actions.onFormatCode()
+                            }, text = { Text(text = stringResource(R.string.format_code)) })
+                            DropdownMenuItem(onClick = {
+                                menuExpanded = false
+                                actions.onSettings()
+                            }, text = { Text(text = stringResource(R.string.config_settings)) })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.auto_wrap)) }, leadingIcon = { Checkbox(checked = state.autoWrap, onCheckedChange = null) }, onClick = { actions.onAutoWrapChange(!state.autoWrap) })
+                            HorizontalDivider()
+                            DropdownMenuItem(onClick = {
+                                menuExpanded = false
+                                actions.onSwitchRule()
+                            }, enabled = state.hasSourceJson, text = { Text(text = stringResource(R.string.switch_rule)) })
+                            DropdownMenuItem(onClick = {
+                                menuExpanded = false
+                                actions.onSearchRule()
+                            }, enabled = state.hasSourceJson, text = { Text(text = stringResource(R.string.query_rule)) })
+                            DropdownMenuItem(onClick = {
+                                menuExpanded = false
+                                actions.onSourceContentQuery()
+                            }, text = { Text(text = stringResource(R.string.source_content_query)) })
+                            HorizontalDivider()
+                            DropdownMenuItem(onClick = {
+                                menuExpanded = false
+                                actions.onHelp()
+                            }, text = { Text(text = stringResource(R.string.help)) })
+                            DropdownMenuItem(onClick = {
+                                menuExpanded = false
+                                actions.onLog()
+                            }, text = { Text(text = stringResource(R.string.log)) })
+                        }
+                    }
+                },
+            )
         },
         bottomBar = {
             if (state.searchVisible) {
@@ -203,37 +204,36 @@ fun CodeEditScreen(
 
     when (state.dialog) {
         is CodeEditDialog.ExitConfirm -> AlertDialog(
-    onDismissRequest = actions.onDismissDialog,
-    title = {
-        Text(text = stringResource(R.string.exit), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                    Text(
-                        text = stringResource(R.string.exit_no_save),
-                        style = MaterialTheme.typography.bodyMedium.copy(
-                            color = MaterialTheme.colorScheme.onSurface,
-                            fontFamily = LocalAppFonts.current.body,
-                        ),
-                    )
-    },
-    dismissButton = {
-        TextButton(onClick = actions.onDismissDialog) {
-                Text(text = stringResource(R.string.cancel))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = actions.onExitConfirm,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.error,
-                    contentColor = MaterialTheme.colorScheme.onError,
-                ),
-            ) {
-                Text(text = stringResource(R.string.yes))
-            }
-    },
-)
+            onDismissRequest = actions.onDismissDialog,
+            title = {
+                Text(text = stringResource(R.string.exit), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+            },
+            text = {
+                Text(
+                    text = stringResource(R.string.exit_no_save),
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        color = MaterialTheme.colorScheme.onSurface,
+                        fontFamily = LocalAppFonts.current.body,
+                    ),
+                )
+            },
+            dismissButton = {
+                TextButton(onClick = actions.onDismissDialog) {
+                    Text(text = stringResource(R.string.cancel))
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = actions.onExitConfirm,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError,
+                    ),
+                ) {
+                    Text(text = stringResource(R.string.yes))
+                }
+            },
+        )
 
         is CodeEditDialog.Grammar -> {
             val context = LocalContext.current
@@ -278,7 +278,6 @@ private fun CodeSearchPanel(
     actions: CodeEditActions,
     editTarget: ComposeEditTarget<CodeEditInputField>,
 ) {
-
     val findFocus = remember { FocusRequester() }
     val replaceFocus = remember { FocusRequester() }
     val findState = remember { TextFieldState(state.findText) }
@@ -481,78 +480,78 @@ private fun SwitchRuleDialog(state: CodeEditUiState, actions: CodeEditActions) {
     val fields = CodeFieldCatalog.fields(state.sourceType, state.switchTabKey)
 
     AlertDialog(
-    onDismissRequest = actions.onDismissDialog,
-    title = {
-        Text(text = stringResource(R.string.switch_rule), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
-                ) {
-                    for (tab in tabs) {
-                        FilterChip(
-                            selected = tab.key == state.switchTabKey,
-                            onClick = { actions.onSwitchTab(tab.key) },
-                            border = null,
-                            label = { Text(text = tab.label(context), style = MaterialTheme.typography.labelMedium, maxLines = 1) },
-                        )
-                    }
+        onDismissRequest = actions.onDismissDialog,
+        title = {
+            Text(text = stringResource(R.string.switch_rule), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
+            ) {
+                for (tab in tabs) {
+                    FilterChip(
+                        selected = tab.key == state.switchTabKey,
+                        onClick = { actions.onSwitchTab(tab.key) },
+                        border = null,
+                        label = { Text(text = tab.label(context), style = MaterialTheme.typography.labelMedium, maxLines = 1) },
+                    )
                 }
-                Spacer(modifier = Modifier.height(AppSpacing.md))
-                Text(
-                    text = stringResource(R.string.select_field),
-                    style = MaterialTheme.typography.bodySmall.copy(
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontFamily = LocalAppFonts.current.body,
-                    ),
-                )
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 320.dp)
-                        .verticalScroll(rememberScrollState()),
-                ) {
-                    // 普通 for 而不是 forEach：后者的 inline lambda 不是 composable，里面调
-                    // @Composable 组件会编译不过
-                    for (field in fields) {
-                        ListItem(
-                            headlineContent = {
-                                Text(
-                                    text = field.label(context),
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        fontWeight = FontWeight.Medium,
-                                    ),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
+            }
+            Spacer(modifier = Modifier.height(AppSpacing.md))
+            Text(
+                text = stringResource(R.string.select_field),
+                style = MaterialTheme.typography.bodySmall.copy(
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontFamily = LocalAppFonts.current.body,
+                ),
+            )
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = 320.dp)
+                    .verticalScroll(rememberScrollState()),
+            ) {
+                // 普通 for 而不是 forEach：后者的 inline lambda 不是 composable，里面调
+                // @Composable 组件会编译不过
+                for (field in fields) {
+                    ListItem(
+                        headlineContent = {
+                            Text(
+                                text = field.label(context),
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    fontWeight = FontWeight.Medium,
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
+                        trailingContent = {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(
+                                    imageVector = Icons.Outlined.ChevronRight,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(AppIcons.sm),
                                 )
-                            },
-                            trailingContent = {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Icon(
-                                        imageVector = Icons.Outlined.ChevronRight,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.size(AppIcons.sm),
-                                    )
-                                }
-                            },
-                            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            modifier = Modifier.clickable(
-                                enabled = true,
-                                onClick = { actions.onSwitchField(state.switchTabKey, field.key) },
-                            ),
-                        )
-                    }
+                            }
+                        },
+                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                        modifier = Modifier.clickable(
+                            enabled = true,
+                            onClick = { actions.onSwitchField(state.switchTabKey, field.key) },
+                        ),
+                    )
                 }
-    },
-    confirmButton = {
-        TextButton(onClick = actions.onDismissDialog) { Text(text = stringResource(R.string.cancel)) }
-    },
-)
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = actions.onDismissDialog) { Text(text = stringResource(R.string.cancel)) }
+        },
+    )
 }
 
 @Preview(showBackground = true)

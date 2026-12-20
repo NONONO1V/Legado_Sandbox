@@ -108,36 +108,35 @@ fun LoadMoreFooter(
 
     if (showErrorDialog) {
         AlertDialog(
-    onDismissRequest = { showErrorDialog = false },
-    title = {
-        Text(text = stringResource(R.string.error), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                    Text(
-                        text = message.orEmpty(),
-                        style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
-                    )
-    },
-    dismissButton = {
-        TextButton(
-                            onClick = { showErrorDialog = false },
-                        ) {
-                            Text(text = stringResource(R.string.cancel))
-                        }
-    },
-    confirmButton = {
-        if (onClick != null) {
-                            TextButton(
-                                onClick = {
-                                    showErrorDialog = false
-                                    onClick()
-                                },
-                            ) {
-                                Text(text = stringResource(R.string.retry))
-                            }
-                        }
-    },
-)
+            onDismissRequest = { showErrorDialog = false },
+            title = {
+                Text(text = stringResource(R.string.error), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+            },
+            text = {
+                Text(
+                    text = message.orEmpty(),
+                    style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                )
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = { showErrorDialog = false },
+                ) {
+                    Text(text = stringResource(R.string.cancel))
+                }
+            },
+            confirmButton = {
+                if (onClick != null) {
+                    TextButton(
+                        onClick = {
+                            showErrorDialog = false
+                            onClick()
+                        },
+                    ) {
+                        Text(text = stringResource(R.string.retry))
+                    }
+                }
+            },
+        )
     }
 }

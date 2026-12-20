@@ -162,14 +162,14 @@ class FontSelectDialog : BaseComposeDialogFragment() {
             title = stringResource(R.string.select_font),
             titleActions = {
                 IconButton(onClick = {
-                        if (host.forRule) {
-                            // 规则字体场景下「系统字体」意为恢复默认（清空），不能误改全局设置
-                            host.onDefaultFontChange()
-                            host.dismissAllowingStateLoss()
-                        } else {
-                            showSystemFontPicker = true
-                        }
-                    }) {
+                    if (host.forRule) {
+                        // 规则字体场景下「系统字体」意为恢复默认（清空），不能误改全局设置
+                        host.onDefaultFontChange()
+                        host.dismissAllowingStateLoss()
+                    } else {
+                        showSystemFontPicker = true
+                    }
+                }) {
                     Icon(imageVector = Icons.Outlined.TextFields, contentDescription = stringResource(R.string.default_font), tint = MaterialTheme.colorScheme.onSurface)
                 }
                 IconButton(onClick = { host.openFolder() }) {

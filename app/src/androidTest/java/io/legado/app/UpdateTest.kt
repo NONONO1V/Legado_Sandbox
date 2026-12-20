@@ -53,5 +53,4 @@ class UpdateTest {
         assertTrue(releaseList.all { it.downloadUrl.isNotBlank() })
         assertTrue(releaseList.all { it.versionName.isNotBlank() })
     }
-
 }

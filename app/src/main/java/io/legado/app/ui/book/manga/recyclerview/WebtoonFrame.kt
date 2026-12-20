@@ -16,7 +16,7 @@ class WebtoonFrame : FrameLayout {
     constructor(context: Context, attrs: AttributeSet, defStyle: Int) : super(
         context,
         attrs,
-        defStyle
+        defStyle,
     )
 
     private val scaleDetector = ScaleGestureDetector(context, ScaleListener())
@@ -110,17 +110,13 @@ class WebtoonFrame : FrameLayout {
     }
 
     inner class FlingListener : GestureDetector.SimpleOnGestureListener() {
-        override fun onDown(e: MotionEvent): Boolean {
-            return true
-        }
+        override fun onDown(e: MotionEvent): Boolean = true
 
         override fun onFling(
             e1: MotionEvent?,
             e2: MotionEvent,
             velocityX: Float,
             velocityY: Float,
-        ): Boolean {
-            return recycler?.zoomFling(velocityX.toInt(), velocityY.toInt()) ?: false
-        }
+        ): Boolean = recycler?.zoomFling(velocityX.toInt(), velocityY.toInt()) ?: false
     }
 }

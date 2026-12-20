@@ -64,7 +64,7 @@ internal object MySettingsCatalog {
                     key = "rssSourceManage",
                     icon = Icons.Outlined.RssFeed,
                     titleRes = R.string.rss_source_manage,
-                    summaryRes = R.string.rss_source_manage_desc
+                    summaryRes = R.string.rss_source_manage_desc,
                 ),
                 MySettingsRow(
                     key = "txtTocRuleManage",

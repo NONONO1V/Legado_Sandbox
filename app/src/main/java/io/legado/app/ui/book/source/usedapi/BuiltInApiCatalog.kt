@@ -48,7 +48,7 @@ object BuiltInApiCatalog {
         "speakSpeed",
         "speakText",
         "src",
-        "title"
+        "title",
     )
 
     /**
@@ -149,7 +149,7 @@ object BuiltInApiCatalog {
         "unzipFile",
         "webView",
         "webViewGetOverrideUrl",
-        "webViewGetSource"
+        "webViewGetSource",
     )
 
     /**
@@ -175,6 +175,6 @@ object BuiltInApiCatalog {
         "refreshJSLib",
         "removeLoginHeader",
         "removeLoginInfo",
-        "setVariable"
+        "setVariable",
     )
 }

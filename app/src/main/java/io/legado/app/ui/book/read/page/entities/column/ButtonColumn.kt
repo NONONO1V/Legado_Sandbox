@@ -6,7 +6,6 @@ import io.legado.app.ui.book.read.page.ContentTextView
 import io.legado.app.ui.book.read.page.entities.TextLine
 import io.legado.app.ui.book.read.page.entities.TextLine.Companion.emptyTextLine
 
-
 /**
  * 按钮列
  */
@@ -17,6 +16,5 @@ data class ButtonColumn(
 ) : BaseColumn {
     override var textLine: TextLine = emptyTextLine
     override fun draw(view: ContentTextView, canvas: Canvas) {
-
     }
 }

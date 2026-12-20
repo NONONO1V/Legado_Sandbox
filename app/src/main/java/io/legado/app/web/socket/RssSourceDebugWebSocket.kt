@@ -1,6 +1,5 @@
 package io.legado.app.web.socket
 
-
 import fi.iki.elonen.NanoHTTPD
 import fi.iki.elonen.NanoWSD
 import io.legado.app.R
@@ -37,7 +36,7 @@ class RssSourceDebugWebSocket(handshakeRequest: NanoHTTPD.IHTTPSession) :
     override fun onClose(
         code: NanoWSD.WebSocketFrame.CloseCode,
         reason: String,
-        initiatedByRemote: Boolean
+        initiatedByRemote: Boolean,
     ) {
         cancel()
         Debug.cancelDebug(true)
@@ -79,7 +78,6 @@ class RssSourceDebugWebSocket(handshakeRequest: NanoHTTPD.IHTTPSession) :
     }
 
     override fun onPong(pong: NanoWSD.WebSocketFrame) {
-
     }
 
     override fun onException(exception: IOException) {
@@ -102,5 +100,4 @@ class RssSourceDebugWebSocket(handshakeRequest: NanoHTTPD.IHTTPSession) :
             }
         }
     }
-
 }

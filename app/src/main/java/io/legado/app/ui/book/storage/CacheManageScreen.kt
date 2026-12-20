@@ -1,4 +1,5 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.book.storage
 
 import androidx.activity.OnBackPressedCallback
@@ -220,46 +221,49 @@ fun CacheManageScreen(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             TopAppBar(
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    ),
-                    title = { Text(text = stringResource(R.string.cache_manage_title), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                    navigationIcon = {
-                        IconButton(onClick = onBackClick) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                ),
+                title = { Text(text = stringResource(R.string.cache_manage_title), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                navigationIcon = {
+                    IconButton(onClick = onBackClick) {
+                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                    }
+                },
+                actions = {
+                    if (state.working) {
+                        CircularProgressIndicator(modifier = Modifier.padding(end = AppDimens.manageRowSpacing).size(AppIcons.md))
+                    }
+                    if (!showStats) {
+                        // 搜索当前分类的书籍：命中条件是书名/作者/书源
+                        IconButton(onClick = { cacheViewModel.switchSearching(!state.searching) }) {
+                            Icon(
+                                imageVector = if (state.searching) {
+                                    Icons.Outlined.Close
+                                } else {
+                                    Icons.Outlined.Search
+                                },
+                                contentDescription = stringResource(R.string.action_search),
+                            )
                         }
-                    },
-                    actions = {
-                                if (state.working) {
-                                    CircularProgressIndicator(modifier = Modifier.padding(end = AppDimens.manageRowSpacing).size(AppIcons.md))
-                                }
-                                if (!showStats) {
-                                    // 搜索当前分类的书籍：命中条件是书名/作者/书源
-                                    IconButton(onClick = { cacheViewModel.switchSearching(!state.searching) }) {
-                                        Icon(imageVector = if (state.searching) {
-                                                Icons.Outlined.Close
-                                            } else {
-                                                Icons.Outlined.Search
-                                            }, contentDescription = stringResource(R.string.action_search))
-                                    }
-                                }
-                                IconButton(onClick = {
-                                        if (showStats) {
-                                            storageViewModel.loadCacheInfo()
-                                        } else {
-                                            cacheViewModel.load()
-                                        }
-                                    }) {
-                                    Icon(imageVector = Icons.Outlined.Refresh, contentDescription = stringResource(R.string.refresh))
-                                }
-                                if (!showStats) {
-                                    // 与底部批量栏同门槛：明细还没算完时 cachedCount 还是 0，点了只会提示"没有可删的"
-                                    IconButton(onClick = cacheViewModel::requestDeleteAll, enabled = state.items.any { it.cachedCount > 0 } && !state.working,) {
-                                        Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.cache_manage_delete_all))
-                                    }
-                                }
-                            },
-                )
+                    }
+                    IconButton(onClick = {
+                        if (showStats) {
+                            storageViewModel.loadCacheInfo()
+                        } else {
+                            cacheViewModel.load()
+                        }
+                    }) {
+                        Icon(imageVector = Icons.Outlined.Refresh, contentDescription = stringResource(R.string.refresh))
+                    }
+                    if (!showStats) {
+                        // 与底部批量栏同门槛：明细还没算完时 cachedCount 还是 0，点了只会提示"没有可删的"
+                        IconButton(onClick = cacheViewModel::requestDeleteAll, enabled = state.items.any { it.cachedCount > 0 } && !state.working) {
+                            Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.cache_manage_delete_all))
+                        }
+                    }
+                },
+            )
         },
         bottomBar = {
             if (!showStats) {
@@ -360,7 +364,6 @@ private fun CacheBookList(
     onDelete: (CacheBookItem) -> Unit,
     onRetry: () -> Unit,
 ) {
-
     when {
         state.error != null -> Box(
             modifier = Modifier.fillMaxSize(),
@@ -516,7 +519,6 @@ private fun StorageStatsTab(
     onRetry: () -> Unit,
     onClearAll: () -> Unit,
 ) {
-
     when (state) {
         is StorageUiState.Clearing -> Box(
             modifier = Modifier.fillMaxSize(),

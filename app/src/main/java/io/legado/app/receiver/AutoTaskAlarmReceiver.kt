@@ -16,7 +16,10 @@ class AutoTaskAlarmReceiver : BroadcastReceiver() {
                 Intent.ACTION_TIME_CHANGED,
                 Intent.ACTION_TIMEZONE_CHANGED,
                 "android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED",
-            )) return
+            )
+        ) {
+            return
+        }
         val pending = goAsync()
         AutoTaskScheduler.receive(context, intent) { pending.finish() }
     }

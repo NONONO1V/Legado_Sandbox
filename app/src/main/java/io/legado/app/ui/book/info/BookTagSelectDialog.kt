@@ -149,17 +149,16 @@ class BookTagSelectDialog() : BaseComposeDialogFragment() {
             maxWidth = DialogMaxWidth,
             title = stringResource(R.string.set_book_tag),
             buttons = {
-                                TextButton(onClick = dismiss) {
+                TextButton(onClick = dismiss) {
                     Text(text = stringResource(R.string.cancel))
                 }
                 Spacer(modifier = Modifier.width(AppSpacing.sm))
                 Button(onClick = {
-
-                        val selected = allTags.filter { it in selectedTags }
-                        val newTags = BookTagHelper.parse(newTagInput)
-                        host.callback?.setTags(BookTagManagement.mergeTags(selected, newTags))
-                        dismiss()
-                    }) {
+                    val selected = allTags.filter { it in selectedTags }
+                    val newTags = BookTagHelper.parse(newTagInput)
+                    host.callback?.setTags(BookTagManagement.mergeTags(selected, newTags))
+                    dismiss()
+                }) {
                     Text(text = stringResource(R.string.confirm))
                 }
             },
@@ -213,12 +212,12 @@ class BookTagSelectDialog() : BaseComposeDialogFragment() {
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Checkbox(checked = checked, onCheckedChange = {
-                                        selectedTags = if (checked) {
-                                            selectedTags - tag
-                                        } else {
-                                            selectedTags + tag
-                                        }
-                                    })
+                                    selectedTags = if (checked) {
+                                        selectedTags - tag
+                                    } else {
+                                        selectedTags + tag
+                                    }
+                                })
                                 Spacer(modifier = Modifier.width(AppSpacing.sm))
                                 Text(
                                     text = tag,

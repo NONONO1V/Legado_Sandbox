@@ -63,7 +63,7 @@ private fun Context.findTitleBar(): TitleBar? {
 fun Menu.applyTint(
     context: Context,
     theme: Theme = Theme.Auto,
-    tintColor: Int? = null
+    tintColor: Int? = null,
 ): Menu = this.let { menu ->
     if (menu is MenuBuilder) {
         menu.setOptionalIconsVisible(true)
@@ -72,9 +72,9 @@ fun Menu.applyTint(
     val tint = tintColor ?: MenuExtensions.getMenuColor(context, theme)
     menu.forEach { item ->
         (item as? MenuItemImpl)?.let { impl ->
-            //overflow：展开的item
+            // overflow：展开的item
             impl.icon?.setTintMutate(
-                if (impl.requiresOverflow()) defaultTextColor else tint
+                if (impl.requiresOverflow()) defaultTextColor else tint,
             )
             // actionView 形式的项（iconItemOnLongClick 把图标塞进 ImageButton）不吃 icon 上的 tint：
             // setTintMutate 内部会 mutate 出新的 Drawable，而 ImageButton 还拿着旧实例，
@@ -87,7 +87,7 @@ fun Menu.applyTint(
 
 @SuppressLint("RestrictedApi")
 fun Menu.applyOpenTint(context: Context, showIcon: Boolean = true) {
-    //展开菜单显示图标
+    // 展开菜单显示图标
     if (this.javaClass.simpleName.equals("MenuBuilder", ignoreCase = true)) {
         val defaultTextColor = context.getCompatColor(R.color.primaryText)
         kotlin.runCatching {
@@ -147,7 +147,7 @@ object MenuExtensions {
 
     fun getMenuColor(
         context: Context,
-        theme: Theme = Theme.Auto
+        theme: Theme = Theme.Auto,
     ): Int {
         if (context.transparentNavBar) {
             val isBackgroundLight = ColorUtils.calculateLuminance(context.backgroundColor) > 0.5
@@ -160,5 +160,4 @@ object MenuExtensions {
             else -> primaryTextColor
         }
     }
-
 }

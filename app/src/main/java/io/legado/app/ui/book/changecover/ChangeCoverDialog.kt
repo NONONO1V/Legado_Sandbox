@@ -59,7 +59,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.CheckBoxOutlineBlank
 import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.PlayArrow
@@ -161,21 +160,22 @@ class ChangeCoverDialog() : BaseComposeDialogFragment() {
                     }
                     DropdownMenu(expanded = groupMenuExpanded, onDismissRequest = { groupMenuExpanded = false }) {
                         DropdownMenuItem(text = { Text(stringResource(R.string.all_source)) }, leadingIcon = { RadioButton(selected = searchGroup.isEmpty(), onClick = {}) }, onClick = {
-                                searchGroup = ""
-                                AppConfig.searchGroup = ""
-                                viewModel.changeGroupSearch()
-                            })
+                            searchGroup = ""
+                            AppConfig.searchGroup = ""
+                            viewModel.changeGroupSearch()
+                        })
                         groups.forEach { group ->
                             DropdownMenuItem(text = { Text(group) }, leadingIcon = { RadioButton(selected = group == searchGroup, onClick = {}) }, onClick = {
-                                    searchGroup = group
-                                    AppConfig.searchGroup = group
-                                    viewModel.changeGroupSearch()
-                                })
+                                searchGroup = group
+                                AppConfig.searchGroup = group
+                                viewModel.changeGroupSearch()
+                            })
                         }
                     }
                 }
                 IconButton(onClick = { viewModel.startOrStopSearch() }) {
-                    Icon(imageVector = when (searchState) {
+                    Icon(
+                        imageVector = when (searchState) {
                             1 -> Icons.Outlined.CheckBoxOutlineBlank
                             2 -> Icons.Outlined.PlayArrow
                             else -> Icons.Outlined.Refresh
@@ -186,7 +186,8 @@ class ChangeCoverDialog() : BaseComposeDialogFragment() {
                                 2 -> R.string.resume
                                 else -> R.string.refresh
                             },
-                        ),)
+                        ),
+                    )
                 }
             },
         ) {
@@ -222,7 +223,6 @@ class ChangeCoverDialog() : BaseComposeDialogFragment() {
 
 @Composable
 private fun CoverItem(book: SearchBook, onClick: () -> Unit) {
-
     Column(
         modifier = Modifier
             .fillMaxWidth()

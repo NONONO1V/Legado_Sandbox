@@ -41,7 +41,7 @@ object AppConst {
 
     val menuViewNames = arrayOf(
         "com.android.internal.view.menu.ListMenuItemView",
-        "androidx.appcompat.view.menu.ListMenuItemView"
+        "androidx.appcompat.view.menu.ListMenuItemView",
     )
 
     val androidId: String by lazy {
@@ -77,12 +77,11 @@ object AppConst {
         // 归为 OFFICIAL，两边天然一致，AppUpdateGitHub.check() 的 filter 才筛得到资产。
         // 不按上游包名或签名哈希分流；getPackageInfo 取不到信息时也保持这个值，
         // 否则 filter 会筛空、把「查不到更新」误报成「已是最新」。
-        var appVariant: AppVariant = AppVariant.OFFICIAL
+        var appVariant: AppVariant = AppVariant.OFFICIAL,
     )
 
     /**
      * The authority of a FileProvider defined in a <provider> element in your app's manifest.
      */
     const val authority = BuildConfig.APPLICATION_ID + ".fileProvider"
-
 }

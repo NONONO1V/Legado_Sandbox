@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.rss.subscription
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.WindowInsets
@@ -250,21 +251,21 @@ private fun RuleSubScreen(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             TopAppBar(
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    ),
-                    title = { Text(text = stringResource(R.string.rule_subscription), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                    navigationIcon = {
-                                IconButton(onClick = onBackClick) {
-                                    Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                                }
-                            },
-                    actions = {
-                                IconButton(onClick = onAddClick) {
-                                    Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.add))
-                                }
-                            },
-                )
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                ),
+                title = { Text(text = stringResource(R.string.rule_subscription), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                navigationIcon = {
+                    IconButton(onClick = onBackClick) {
+                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                    }
+                },
+                actions = {
+                    IconButton(onClick = onAddClick) {
+                        Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.add))
+                    }
+                },
+            )
         },
     ) { paddingValues ->
         Box(
@@ -363,9 +364,9 @@ private fun RuleSubItem(
             // 两行内容（名称 + 徽标/地址）比单行条目需要更多上下留白，走 shListCard 的参数
             // 而不是在外面再补一层 padding，否则点击涟漪画不到卡片留白上
             .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.xs)
-        .clip(MaterialTheme.shapes.small)
-        .background(MaterialTheme.colorScheme.surfaceContainerLow)
-        .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.sm)
+            .clip(MaterialTheme.shapes.small)
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.sm)
             .clickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),
@@ -417,9 +418,9 @@ private fun RuleSubItem(
             }
             DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
                 DropdownMenuItem(text = { Text(stringResource(R.string.delete)) }, onClick = {
-                        menuExpanded = false
-                        onDelete()
-                    }, colors = MenuDefaults.itemColors(textColor = MaterialTheme.colorScheme.error, leadingIconColor = MaterialTheme.colorScheme.error, trailingIconColor = MaterialTheme.colorScheme.error))
+                    menuExpanded = false
+                    onDelete()
+                }, colors = MenuDefaults.itemColors(textColor = MaterialTheme.colorScheme.error, leadingIconColor = MaterialTheme.colorScheme.error, trailingIconColor = MaterialTheme.colorScheme.error))
             }
         }
     }

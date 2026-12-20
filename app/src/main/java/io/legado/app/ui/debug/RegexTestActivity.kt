@@ -24,7 +24,7 @@ class RegexTestActivity : BaseComposeActivity() {
             onBackClick = { finish() },
             initialPattern = pattern,
             initialReplacement = replacement,
-            initialIsRegex = isRegex
+            initialIsRegex = isRegex,
         )
     }
 
@@ -33,13 +33,11 @@ class RegexTestActivity : BaseComposeActivity() {
             context: Context,
             pattern: String = "",
             replacement: String = "",
-            isRegex: Boolean = true
-        ): Intent {
-            return Intent(context, RegexTestActivity::class.java).apply {
-                putExtra("pattern", pattern)
-                putExtra("replacement", replacement)
-                putExtra("isRegex", isRegex)
-            }
+            isRegex: Boolean = true,
+        ): Intent = Intent(context, RegexTestActivity::class.java).apply {
+            putExtra("pattern", pattern)
+            putExtra("replacement", replacement)
+            putExtra("isRegex", isRegex)
         }
     }
 }

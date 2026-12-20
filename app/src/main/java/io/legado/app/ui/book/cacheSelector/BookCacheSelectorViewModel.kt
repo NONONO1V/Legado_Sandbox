@@ -33,7 +33,7 @@ data class BookCacheItem(
     val book: Book,
     val cacheSize: Long,
     val formattedSize: String,
-    val isSelected: Boolean
+    val isSelected: Boolean,
 )
 
 // 缓存索引数据类（BookCacheIndex / ChapterCacheInfo）统一在 io.legado.app.help.storage 中定义，
@@ -79,7 +79,7 @@ class BookCacheSelectorViewModel(application: Application) : BaseViewModel(appli
                             book = book,
                             cacheSize = size,
                             formattedSize = ConvertUtils.formatFileSize(size),
-                            isSelected = BookCacheSelectorConfig.isSelected(book)
+                            isSelected = BookCacheSelectorConfig.isSelected(book),
                         )
                     }
                 }.awaitAll()
@@ -154,13 +154,9 @@ class BookCacheSelectorViewModel(application: Application) : BaseViewModel(appli
         updateSelectionSummary()
     }
 
-    fun isAllSelected(): Boolean {
-        return _bookItems.value.isNotEmpty() && _bookItems.value.all { it.isSelected }
-    }
+    fun isAllSelected(): Boolean = _bookItems.value.isNotEmpty() && _bookItems.value.all { it.isSelected }
 
-    fun isAllSelected(items: List<BookCacheItem>): Boolean {
-        return items.isNotEmpty() && items.all { it.isSelected }
-    }
+    fun isAllSelected(items: List<BookCacheItem>): Boolean = items.isNotEmpty() && items.all { it.isSelected }
 
     fun saveSelection() {
         BookCacheSelectorConfig.save()
@@ -183,9 +179,9 @@ class BookCacheSelectorViewModel(application: Application) : BaseViewModel(appli
             }
 
             val timestamp = LocalDateTime.now().format(
-                DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss")
+                DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss"),
             )
-            val zipName = "书籍缓存${timestamp}.zip"
+            val zipName = "书籍缓存$timestamp.zip"
 
             // 临时目录：先拷贝缓存文件 + 索引，再打包
             val tempDir = File(appCtx.cacheDir, "book_cache_export")
@@ -201,7 +197,7 @@ class BookCacheSelectorViewModel(application: Application) : BaseViewModel(appli
 
                 selectedBooks.forEachIndexed { index, book ->
                     _uiState.value = BookCacheSelectorUiState.Exporting(
-                        "导出中 (${index + 1}/${selectedBooks.size}): ${book.name}"
+                        "导出中 (${index + 1}/${selectedBooks.size}): ${book.name}",
                     )
 
                     try {
@@ -228,8 +224,8 @@ class BookCacheSelectorViewModel(application: Application) : BaseViewModel(appli
                                 bookName = book.name,
                                 author = book.author ?: "",
                                 folderName = folderName,
-                                chapters = chapterCacheInfos.sortedBy { it.index }
-                            )
+                                chapters = chapterCacheInfos.sortedBy { it.index },
+                            ),
                         )
 
                         // 拷贝到临时目录
@@ -278,7 +274,10 @@ class BookCacheSelectorViewModel(application: Application) : BaseViewModel(appli
     }
 
     private fun writeZipToTarget(
-        context: Context, targetUri: Uri, zipFile: File, zipName: String
+        context: Context,
+        targetUri: Uri,
+        zipFile: File,
+        zipName: String,
     ) {
         if (targetUri.isContentScheme()) {
             val targetDir = DocumentFile.fromTreeUri(context, targetUri)!!
@@ -297,7 +296,7 @@ class BookCacheSelectorViewModel(application: Application) : BaseViewModel(appli
 
     private fun parseChapterFileName(
         fileName: String,
-        chapterMap: Map<Int, BookChapter>
+        chapterMap: Map<Int, BookChapter>,
     ): ChapterCacheInfo? {
         if (!fileName.endsWith(".nb")) return null
 
@@ -313,7 +312,7 @@ class BookCacheSelectorViewModel(application: Application) : BaseViewModel(appli
             index = index,
             title = chapter.title,
             titleMD5 = titleMD5,
-            fileName = fileName
+            fileName = fileName,
         )
     }
 

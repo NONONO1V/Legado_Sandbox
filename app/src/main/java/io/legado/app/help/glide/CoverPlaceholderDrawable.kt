@@ -45,7 +45,9 @@ object CoverPlaceholderDrawable {
         stroke.strokeWidth = 2f
         canvas.drawRoundRect(
             RectF(2f, 2f, WIDTH - 2f, HEIGHT - 2f),
-            12f, 12f, stroke,
+            12f,
+            12f,
+            stroke,
         )
 
         val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = accent }
@@ -53,7 +55,9 @@ object CoverPlaceholderDrawable {
         val top = HEIGHT * 0.10f
         canvas.drawRoundRect(
             RectF(left, top, left + WIDTH * 0.02f, top + HEIGHT * 0.055f),
-            3f, 3f, fill,
+            3f,
+            3f,
+            fill,
         )
 
         stroke.color = line
@@ -64,14 +68,18 @@ object CoverPlaceholderDrawable {
         val bookTop = HEIGHT * 0.36f
         canvas.drawRoundRect(
             RectF(bookLeft, bookTop, bookLeft + bookWidth, bookTop + bookHeight),
-            8f, 8f, stroke,
+            8f,
+            8f,
+            stroke,
         )
         val spine = bookLeft + bookWidth * 0.16f
         canvas.drawLine(spine, bookTop + 6f, spine, bookTop + bookHeight - 6f, stroke)
 
         canvas.drawRoundRect(
             RectF(left, HEIGHT * 0.82f, left + WIDTH * 0.14f, HEIGHT * 0.82f + 3f),
-            1.5f, 1.5f, fill,
+            1.5f,
+            1.5f,
+            fill,
         )
         return BitmapDrawable(appCtx.resources, bitmap)
     }

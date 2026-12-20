@@ -22,17 +22,11 @@ import androidx.core.content.ContextCompat
  */
 @Suppress("unused")
 object Selector {
-    fun shapeBuild(): ShapeSelector {
-        return ShapeSelector()
-    }
+    fun shapeBuild(): ShapeSelector = ShapeSelector()
 
-    fun colorBuild(): ColorSelector {
-        return ColorSelector()
-    }
+    fun colorBuild(): ColorSelector = ColorSelector()
 
-    fun drawableBuild(): DrawableSelector {
-        return DrawableSelector()
-    }
+    fun drawableBuild(): DrawableSelector = DrawableSelector()
 
     /**
      * 形状ShapeSelector
@@ -42,21 +36,21 @@ object Selector {
      */
     class ShapeSelector {
 
-        private var mShape: Int = 0               //the shape of background
-        private var mDefaultBgColor: Int = 0      //default background color
-        private var mDisabledBgColor: Int = 0     //state_enabled = false
-        private var mPressedBgColor: Int = 0      //state_pressed = true
-        private var mSelectedBgColor: Int = 0     //state_selected = true
-        private var mFocusedBgColor: Int = 0      //state_focused = true
-        private var mCheckedBgColor: Int = 0      //state_checked = true
-        private var mStrokeWidth: Int = 0         //stroke width in pixel
-        private var mDefaultStrokeColor: Int = 0  //default stroke color
-        private var mDisabledStrokeColor: Int = 0 //state_enabled = false
-        private var mPressedStrokeColor: Int = 0  //state_pressed = true
-        private var mSelectedStrokeColor: Int = 0 //state_selected = true
-        private var mFocusedStrokeColor: Int = 0  //state_focused = true
-        private var mCheckedStrokeColor: Int = 0  //state_checked = true
-        private var mCornerRadius: Int = 0        //corner radius
+        private var mShape: Int = 0 // the shape of background
+        private var mDefaultBgColor: Int = 0 // default background color
+        private var mDisabledBgColor: Int = 0 // state_enabled = false
+        private var mPressedBgColor: Int = 0 // state_pressed = true
+        private var mSelectedBgColor: Int = 0 // state_selected = true
+        private var mFocusedBgColor: Int = 0 // state_focused = true
+        private var mCheckedBgColor: Int = 0 // state_checked = true
+        private var mStrokeWidth: Int = 0 // stroke width in pixel
+        private var mDefaultStrokeColor: Int = 0 // default stroke color
+        private var mDisabledStrokeColor: Int = 0 // state_enabled = false
+        private var mPressedStrokeColor: Int = 0 // state_pressed = true
+        private var mSelectedStrokeColor: Int = 0 // state_selected = true
+        private var mFocusedStrokeColor: Int = 0 // state_focused = true
+        private var mCheckedStrokeColor: Int = 0 // state_checked = true
+        private var mCornerRadius: Int = 0 // corner radius
 
         private var hasSetDisabledBgColor = false
         private var hasSetPressedBgColor = false
@@ -74,12 +68,12 @@ object Selector {
             GradientDrawable.RECTANGLE,
             GradientDrawable.OVAL,
             GradientDrawable.LINE,
-            GradientDrawable.RING
+            GradientDrawable.RING,
         )
         private annotation class Shape
 
         init {
-            //initialize default values
+            // initialize default values
             mShape = GradientDrawable.RECTANGLE
             mDefaultBgColor = Color.TRANSPARENT
             mDisabledBgColor = Color.TRANSPARENT
@@ -102,14 +96,18 @@ object Selector {
 
         fun setDefaultBgColor(@ColorInt color: Int): ShapeSelector {
             mDefaultBgColor = color
-            if (!hasSetDisabledBgColor)
+            if (!hasSetDisabledBgColor) {
                 mDisabledBgColor = color
-            if (!hasSetPressedBgColor)
+            }
+            if (!hasSetPressedBgColor) {
                 mPressedBgColor = color
-            if (!hasSetSelectedBgColor)
+            }
+            if (!hasSetSelectedBgColor) {
                 mSelectedBgColor = color
-            if (!hasSetFocusedBgColor)
+            }
+            if (!hasSetFocusedBgColor) {
                 mFocusedBgColor = color
+            }
             return this
         }
 
@@ -150,14 +148,18 @@ object Selector {
 
         fun setDefaultStrokeColor(@ColorInt color: Int): ShapeSelector {
             mDefaultStrokeColor = color
-            if (!hasSetDisabledStrokeColor)
+            if (!hasSetDisabledStrokeColor) {
                 mDisabledStrokeColor = color
-            if (!hasSetPressedStrokeColor)
+            }
+            if (!hasSetPressedStrokeColor) {
                 mPressedStrokeColor = color
-            if (!hasSetSelectedStrokeColor)
+            }
+            if (!hasSetSelectedStrokeColor) {
                 mSelectedStrokeColor = color
-            if (!hasSetFocusedStrokeColor)
+            }
+            if (!hasSetFocusedStrokeColor) {
                 mFocusedStrokeColor = color
+            }
             return this
         }
 
@@ -199,55 +201,73 @@ object Selector {
         fun create(): StateListDrawable {
             val selector = StateListDrawable()
 
-            //enabled = false
+            // enabled = false
             if (hasSetDisabledBgColor || hasSetDisabledStrokeColor) {
                 val disabledShape = getItemShape(
-                    mShape, mCornerRadius,
-                    mDisabledBgColor, mStrokeWidth, mDisabledStrokeColor
+                    mShape,
+                    mCornerRadius,
+                    mDisabledBgColor,
+                    mStrokeWidth,
+                    mDisabledStrokeColor,
                 )
                 selector.addState(intArrayOf(-android.R.attr.state_enabled), disabledShape)
             }
 
-            //pressed = true
+            // pressed = true
             if (hasSetPressedBgColor || hasSetPressedStrokeColor) {
                 val pressedShape = getItemShape(
-                    mShape, mCornerRadius,
-                    mPressedBgColor, mStrokeWidth, mPressedStrokeColor
+                    mShape,
+                    mCornerRadius,
+                    mPressedBgColor,
+                    mStrokeWidth,
+                    mPressedStrokeColor,
                 )
                 selector.addState(intArrayOf(android.R.attr.state_pressed), pressedShape)
             }
 
-            //selected = true
+            // selected = true
             if (hasSetSelectedBgColor || hasSetSelectedStrokeColor) {
                 val selectedShape = getItemShape(
-                    mShape, mCornerRadius,
-                    mSelectedBgColor, mStrokeWidth, mSelectedStrokeColor
+                    mShape,
+                    mCornerRadius,
+                    mSelectedBgColor,
+                    mStrokeWidth,
+                    mSelectedStrokeColor,
                 )
                 selector.addState(intArrayOf(android.R.attr.state_selected), selectedShape)
             }
 
-            //focused = true
+            // focused = true
             if (hasSetFocusedBgColor || hasSetFocusedStrokeColor) {
                 val focusedShape = getItemShape(
-                    mShape, mCornerRadius,
-                    mFocusedBgColor, mStrokeWidth, mFocusedStrokeColor
+                    mShape,
+                    mCornerRadius,
+                    mFocusedBgColor,
+                    mStrokeWidth,
+                    mFocusedStrokeColor,
                 )
                 selector.addState(intArrayOf(android.R.attr.state_focused), focusedShape)
             }
 
-            //checked = true
+            // checked = true
             if (hasSetCheckedBgColor || hasSetCheckedStrokeColor) {
                 val checkedShape = getItemShape(
-                    mShape, mCornerRadius,
-                    mCheckedBgColor, mStrokeWidth, mCheckedStrokeColor
+                    mShape,
+                    mCornerRadius,
+                    mCheckedBgColor,
+                    mStrokeWidth,
+                    mCheckedStrokeColor,
                 )
                 selector.addState(intArrayOf(android.R.attr.state_checked), checkedShape)
             }
 
-            //default
+            // default
             val defaultShape = getItemShape(
-                mShape, mCornerRadius,
-                mDefaultBgColor, mStrokeWidth, mDefaultStrokeColor
+                mShape,
+                mCornerRadius,
+                mDefaultBgColor,
+                mStrokeWidth,
+                mDefaultStrokeColor,
             )
             selector.addState(intArrayOf(), defaultShape)
 
@@ -255,8 +275,11 @@ object Selector {
         }
 
         private fun getItemShape(
-            shape: Int, cornerRadius: Int,
-            solidColor: Int, strokeWidth: Int, strokeColor: Int
+            shape: Int,
+            cornerRadius: Int,
+            solidColor: Int,
+            strokeWidth: Int,
+            strokeColor: Int,
         ): GradientDrawable {
             val drawable = GradientDrawable()
             drawable.shape = shape
@@ -293,14 +316,18 @@ object Selector {
 
         fun setDefaultDrawable(drawable: Drawable?): DrawableSelector {
             mDefaultDrawable = drawable
-            if (!hasSetDisabledDrawable)
+            if (!hasSetDisabledDrawable) {
                 mDisabledDrawable = drawable
-            if (!hasSetPressedDrawable)
+            }
+            if (!hasSetPressedDrawable) {
                 mPressedDrawable = drawable
-            if (!hasSetSelectedDrawable)
+            }
+            if (!hasSetSelectedDrawable) {
                 mSelectedDrawable = drawable
-            if (!hasSetFocusedDrawable)
+            }
+            if (!hasSetFocusedDrawable) {
                 mFocusedDrawable = drawable
+            }
             return this
         }
 
@@ -330,37 +357,31 @@ object Selector {
 
         fun create(): StateListDrawable {
             val selector = StateListDrawable()
-            if (hasSetDisabledDrawable)
+            if (hasSetDisabledDrawable) {
                 selector.addState(intArrayOf(-android.R.attr.state_enabled), mDisabledDrawable)
-            if (hasSetPressedDrawable)
+            }
+            if (hasSetPressedDrawable) {
                 selector.addState(intArrayOf(android.R.attr.state_pressed), mPressedDrawable)
-            if (hasSetSelectedDrawable)
+            }
+            if (hasSetSelectedDrawable) {
                 selector.addState(intArrayOf(android.R.attr.state_selected), mSelectedDrawable)
-            if (hasSetFocusedDrawable)
+            }
+            if (hasSetFocusedDrawable) {
                 selector.addState(intArrayOf(android.R.attr.state_focused), mFocusedDrawable)
+            }
             selector.addState(intArrayOf(), mDefaultDrawable)
             return selector
         }
 
-        fun setDefaultDrawable(context: Context, @DrawableRes drawableRes: Int): DrawableSelector {
-            return setDefaultDrawable(ContextCompat.getDrawable(context, drawableRes))
-        }
+        fun setDefaultDrawable(context: Context, @DrawableRes drawableRes: Int): DrawableSelector = setDefaultDrawable(ContextCompat.getDrawable(context, drawableRes))
 
-        fun setDisabledDrawable(context: Context, @DrawableRes drawableRes: Int): DrawableSelector {
-            return setDisabledDrawable(ContextCompat.getDrawable(context, drawableRes))
-        }
+        fun setDisabledDrawable(context: Context, @DrawableRes drawableRes: Int): DrawableSelector = setDisabledDrawable(ContextCompat.getDrawable(context, drawableRes))
 
-        fun setPressedDrawable(context: Context, @DrawableRes drawableRes: Int): DrawableSelector {
-            return setPressedDrawable(ContextCompat.getDrawable(context, drawableRes))
-        }
+        fun setPressedDrawable(context: Context, @DrawableRes drawableRes: Int): DrawableSelector = setPressedDrawable(ContextCompat.getDrawable(context, drawableRes))
 
-        fun setSelectedDrawable(context: Context, @DrawableRes drawableRes: Int): DrawableSelector {
-            return setSelectedDrawable(ContextCompat.getDrawable(context, drawableRes))
-        }
+        fun setSelectedDrawable(context: Context, @DrawableRes drawableRes: Int): DrawableSelector = setSelectedDrawable(ContextCompat.getDrawable(context, drawableRes))
 
-        fun setFocusedDrawable(context: Context, @DrawableRes drawableRes: Int): DrawableSelector {
-            return setFocusedDrawable(ContextCompat.getDrawable(context, drawableRes))
-        }
+        fun setFocusedDrawable(context: Context, @DrawableRes drawableRes: Int): DrawableSelector = setFocusedDrawable(ContextCompat.getDrawable(context, drawableRes))
     }
 
     /**
@@ -394,14 +415,18 @@ object Selector {
 
         fun setDefaultColor(@ColorInt color: Int): ColorSelector {
             mDefaultColor = color
-            if (!hasSetDisabledColor)
+            if (!hasSetDisabledColor) {
                 mDisabledColor = color
-            if (!hasSetPressedColor)
+            }
+            if (!hasSetPressedColor) {
                 mPressedColor = color
-            if (!hasSetSelectedColor)
+            }
+            if (!hasSetSelectedColor) {
                 mSelectedColor = color
-            if (!hasSetFocusedColor)
+            }
+            if (!hasSetFocusedColor) {
                 mFocusedColor = color
+            }
             return this
         }
 
@@ -442,7 +467,7 @@ object Selector {
                 if (hasSetSelectedColor) mSelectedColor else mDefaultColor,
                 if (hasSetFocusedColor) mFocusedColor else mDefaultColor,
                 if (hasSetCheckedColor) mCheckedColor else mDefaultColor,
-                mDefaultColor
+                mDefaultColor,
             )
             val states = arrayOfNulls<IntArray>(6)
             states[0] = intArrayOf(-android.R.attr.state_enabled)

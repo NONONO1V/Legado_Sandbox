@@ -37,7 +37,7 @@ object ReadAloud {
         context: Context,
         play: Boolean = true,
         pageIndex: Int = ReadBook.durPageIndex,
-        startPos: Int = 0
+        startPos: Int = 0,
     ) {
         val intent = Intent(context, aloudClass)
         intent.action = IntentAction.play
@@ -63,7 +63,7 @@ object ReadAloud {
     fun playByEventBus(
         play: Boolean = true,
         pageIndex: Int = ReadBook.durPageIndex,
-        startPos: Int = 0
+        startPos: Int = 0,
     ) {
         val bundle = Bundle().apply {
             putBoolean("play", play)
@@ -188,5 +188,4 @@ object ReadAloud {
             context.startForegroundServiceCompat(intent)
         }
     }
-
 }

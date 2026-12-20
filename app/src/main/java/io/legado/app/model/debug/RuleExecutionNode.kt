@@ -51,17 +51,13 @@ data class RuleExecutionNode(
     val regexGroups: List<String>? = null,
     val children: List<RuleExecutionNode> = emptyList(),
     val error: Throwable? = null,
-    val startTime: Long = System.currentTimeMillis()
+    val startTime: Long = System.currentTimeMillis(),
 ) {
-    fun formatTime(): String {
-        return DebugLogUtils.formatShortTime(startTime)
-    }
+    fun formatTime(): String = DebugLogUtils.formatShortTime(startTime)
 
     fun isSuccess(): Boolean = error == null && children.all { it.isSuccess() }
 
-    fun totalDuration(): Long {
-        return (duration ?: 0) + children.sumOf { it.totalDuration() }
-    }
+    fun totalDuration(): Long = (duration ?: 0) + children.sumOf { it.totalDuration() }
 }
 
 /**
@@ -78,19 +74,18 @@ enum class RuleType(val displayName: String, val icon: String) {
     GET("变量读取", "📥"),
     PUT("变量写入", "📤"),
     DEFAULT("默认规则", "⚙️"),
-    ROOT("根节点", "🌳");
+    ROOT("根节点", "🌳"),
+    ;
 
     companion object {
-        fun fromMode(mode: String): RuleType {
-            return when (mode.uppercase()) {
-                "CSS", "DEFAULT" -> CSS
-                "XPATH" -> XPATH
-                "JSONPATH", "JSON" -> JSONPATH
-                "JS" -> JS
-                "WEBJS", "WEB_JS" -> WEB_JS
-                "REGEX" -> REGEX
-                else -> DEFAULT
-            }
+        fun fromMode(mode: String): RuleType = when (mode.uppercase()) {
+            "CSS", "DEFAULT" -> CSS
+            "XPATH" -> XPATH
+            "JSONPATH", "JSON" -> JSONPATH
+            "JS" -> JS
+            "WEBJS", "WEB_JS" -> WEB_JS
+            "REGEX" -> REGEX
+            else -> DEFAULT
         }
     }
 }
@@ -109,19 +104,17 @@ data class RuleExecutionTree(
     val fullRule: String,
     val root: RuleExecutionNode,
     val startTime: Long = System.currentTimeMillis(),
-    val totalDuration: Long = root.totalDuration()
+    val totalDuration: Long = root.totalDuration(),
 ) {
     fun formatTime(): String {
         val sdf = java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.getDefault())
         return sdf.format(java.util.Date(startTime))
     }
 
-    fun formatTotalDuration(): String {
-        return when {
-            totalDuration < 1000 -> "${totalDuration}ms"
-            totalDuration < 60000 -> "${totalDuration / 1000.0}s"
-            else -> "${totalDuration / 60000}m ${totalDuration % 60000 / 1000}s"
-        }
+    fun formatTotalDuration(): String = when {
+        totalDuration < 1000 -> "${totalDuration}ms"
+        totalDuration < 60000 -> "${totalDuration / 1000.0}s"
+        else -> "${totalDuration / 60000}m ${totalDuration % 60000 / 1000}s"
     }
 
     fun isSuccess(): Boolean = root.isSuccess()

@@ -28,8 +28,8 @@ class SourceRecycleBinViewModelTest {
     private val allItems = MutableStateFlow(
         listOf(
             item(id = 1L, name = "书源A"),
-            item(id = 2L, name = "书源B")
-        )
+            item(id = 2L, name = "书源B"),
+        ),
     )
 
     private val repository = FakeRecycleBinRepository(allItems)
@@ -38,7 +38,7 @@ class SourceRecycleBinViewModelTest {
         id = id,
         type = SourceRecycleBinHelp.TYPE_BOOK_SOURCE,
         key = "key$id",
-        name = name
+        name = name,
     )
 
     @Test
@@ -181,7 +181,7 @@ class SourceRecycleBinViewModelTest {
  * 手写 Fake：只实现被测路径用到的方法，行为为真实数据迁移（照 FakeReadRecordDao 模式）
  */
 private class FakeRecycleBinRepository(
-    private val allItemsFlow: MutableStateFlow<List<SourceRecycleBin>>
+    private val allItemsFlow: MutableStateFlow<List<SourceRecycleBin>>,
 ) : RecycleBinRepository {
 
     data class Restored(val key: String, val overwrite: Boolean)

@@ -180,7 +180,6 @@ fun AppBookCover(
     }
 }
 
-
 /**
  * 加载真实封面图片为 [Drawable]。
  *

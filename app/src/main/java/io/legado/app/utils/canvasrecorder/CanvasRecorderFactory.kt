@@ -23,5 +23,4 @@ object CanvasRecorderFactory {
             impl
         }
     }
-
 }

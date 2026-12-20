@@ -4,5 +4,5 @@ data class ReadRecordShow(
     var bookName: String,
     var readTime: Long,
     var lastRead: Long,
-    var firstRead: Long
+    var firstRead: Long,
 )

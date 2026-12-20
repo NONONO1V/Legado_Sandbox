@@ -24,11 +24,9 @@ class HighlightRuleConfigViewModel(application: Application) : BaseViewModel(app
         currentGroup = HighlightRuleRepository.loadCurrentGroup(context)
     }
 
-    fun filteredRules(): List<HighlightRule> {
-        return currentGroup?.let { group ->
-            rules.filter { it.group == group }
-        } ?: rules.toList()
-    }
+    fun filteredRules(): List<HighlightRule> = currentGroup?.let { group ->
+        rules.filter { it.group == group }
+    } ?: rules.toList()
 
     fun switchToGroup(group: String?) {
         currentGroup = group

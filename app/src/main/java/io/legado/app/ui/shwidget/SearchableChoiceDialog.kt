@@ -75,72 +75,72 @@ fun SearchableChoiceDialog(
     }
 
     AlertDialog(
-    onDismissRequest = onDismissRequest,
-    modifier = modifier,
-    title = {
-        Text(text = title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-        // M3 AlertDialog 的 text 槽位是 Box 语义：不套 Column 时搜索框与列表会叠在同一处
-        Column {
-            // 搜索框统一走 AppSearchBar：底色/描边跟随主题的搜索框槽位
-            AppSearchBar(
-                query = query,
-                onQueryChange = { query = it },
-                hint = stringResource(R.string.search),
-            )
-            Box(
-                Modifier
-                    .fillMaxWidth()
-                    .heightIn(max = AppDimens.dialogOptionsMaxHeight)
-                    .padding(top = AppSpacing.sm),
-            ) {
-                val listState = rememberLazyListState()
-                LazyColumn(
-                    state = listState,
-                    modifier = Modifier
+        onDismissRequest = onDismissRequest,
+        modifier = modifier,
+        title = {
+            Text(text = title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            // M3 AlertDialog 的 text 槽位是 Box 语义：不套 Column 时搜索框与列表会叠在同一处
+            Column {
+                // 搜索框统一走 AppSearchBar：底色/描边跟随主题的搜索框槽位
+                AppSearchBar(
+                    query = query,
+                    onQueryChange = { query = it },
+                    hint = stringResource(R.string.search),
+                )
+                Box(
+                    Modifier
                         .fillMaxWidth()
-                        .padding(end = AppDimens.scrollbarRailWidth / 2),
-                    contentPadding = PaddingValues(bottom = AppSpacing.sm),
+                        .heightIn(max = AppDimens.dialogOptionsMaxHeight)
+                        .padding(top = AppSpacing.sm),
                 ) {
-                    itemsIndexed(filtered, key = { _, index -> index }) { _, originalIndex ->
-                        DialogOptionRow(
-                            label = options[originalIndex],
-                            selected = originalIndex == selectedIndex,
-                            onClick = { onSelect(originalIndex) },
-                        )
-                    }
-                    if (filtered.isEmpty()) {
-                        item {
-                            Text(
-                                text = stringResource(R.string.search_empty_title),
-                                modifier = Modifier.padding(
-                                    horizontal = AppSpacing.sm,
-                                    vertical = AppSpacing.sm,
-                                ),
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    fontFamily = LocalAppFonts.current.body,
-                                ),
+                    val listState = rememberLazyListState()
+                    LazyColumn(
+                        state = listState,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(end = AppDimens.scrollbarRailWidth / 2),
+                        contentPadding = PaddingValues(bottom = AppSpacing.sm),
+                    ) {
+                        itemsIndexed(filtered, key = { _, index -> index }) { _, originalIndex ->
+                            DialogOptionRow(
+                                label = options[originalIndex],
+                                selected = originalIndex == selectedIndex,
+                                onClick = { onSelect(originalIndex) },
                             )
                         }
+                        if (filtered.isEmpty()) {
+                            item {
+                                Text(
+                                    text = stringResource(R.string.search_empty_title),
+                                    modifier = Modifier.padding(
+                                        horizontal = AppSpacing.sm,
+                                        vertical = AppSpacing.sm,
+                                    ),
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        fontFamily = LocalAppFonts.current.body,
+                                    ),
+                                )
+                            }
+                        }
                     }
+                    VerticalScrollbar(
+                        state = listState,
+                        modifier = Modifier.align(Alignment.CenterEnd),
+                    )
                 }
-                VerticalScrollbar(
-                    state = listState,
-                    modifier = Modifier.align(Alignment.CenterEnd),
-                )
             }
-        }
-    },
-    confirmButton = {
-        TextButton(
-                        onClick = onDismissRequest,
-                    ) {
-                        Text(text = stringResource(R.string.cancel))
-                    }
-    },
-)
+        },
+        confirmButton = {
+            TextButton(
+                onClick = onDismissRequest,
+            ) {
+                Text(text = stringResource(R.string.cancel))
+            }
+        },
+    )
 }
 
 @Composable

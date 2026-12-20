@@ -45,5 +45,5 @@ data class AutoTaskRule(
     var lastLog: String? = null,
     @ColumnInfo(defaultValue = "0")
     @SerializedName("sortOrder")
-    var sortOrder: Int = 0
+    var sortOrder: Int = 0,
 )

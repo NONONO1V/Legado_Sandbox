@@ -24,24 +24,21 @@ object BookSourceEditLauncher {
      *
      * 注意：主线程可调用（单条主键查询，只取一个 int）。书源不存在时按普通书源处理。
      */
-    fun isJsSource(sourceUrl: String): Boolean =
-        appDb.bookSourceDao.hasMainJs(sourceUrl) == 1
+    fun isJsSource(sourceUrl: String): Boolean = appDb.bookSourceDao.hasMainJs(sourceUrl) == 1
 
-    fun jsEditIntent(context: Context, sourceUrl: String): Intent =
-        Intent(context, CodeEditActivity::class.java).apply {
-            putExtra(CodeEditActivity.EXTRA_JS_SOURCE_URL, sourceUrl)
-        }
+    fun jsEditIntent(context: Context, sourceUrl: String): Intent = Intent(context, CodeEditActivity::class.java).apply {
+        putExtra(CodeEditActivity.EXTRA_JS_SOURCE_URL, sourceUrl)
+    }
 
-    fun sourceEditIntent(context: Context, sourceUrl: String): Intent =
-        Intent(context, BookSourceEditActivity::class.java).apply {
-            putExtra(EXTRA_SOURCE_URL, sourceUrl)
-        }
+    fun sourceEditIntent(context: Context, sourceUrl: String): Intent = Intent(context, BookSourceEditActivity::class.java).apply {
+        putExtra(EXTRA_SOURCE_URL, sourceUrl)
+    }
 
     /** 给不依赖 ActivityResult 的入口用：异步判类型后打开对应编辑页 */
     suspend fun open(context: Context, sourceUrl: String) {
         val js = withContext(Dispatchers.IO) { isJsSource(sourceUrl) }
         context.startActivity(
-            if (js) jsEditIntent(context, sourceUrl) else sourceEditIntent(context, sourceUrl)
+            if (js) jsEditIntent(context, sourceUrl) else sourceEditIntent(context, sourceUrl),
         )
     }
 }

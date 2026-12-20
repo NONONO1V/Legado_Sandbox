@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.sourcedebug
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -166,43 +167,43 @@ fun SourceDebugScreen(
         topBar = {
             Column {
                 TopAppBar(
-                        colors = TopAppBarDefaults.topAppBarColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                        ),
-                        title = { Text(text = title, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                        navigationIcon = {
-                                        IconButton(onClick = onBackClick) {
-                                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                                        }
-                                    },
-                        actions = {
-                                        IconButton(onClick = { model.toggleFindBar() }) {
-                                            Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.find_text))
-                                        }
-                                        if (state.loading) {
-                                            IconButton(onClick = { model.stopDebug() }) {
-                                                Icon(imageVector = Icons.Outlined.CheckBoxOutlineBlank, contentDescription = stringResource(R.string.stop_debug))
-                                            }
-                                        }
-                                        Box {
-                                            IconButton(onClick = { menuExpanded = true }) {
-                                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
-                                            }
-                                            DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
-                                                // 用 for 而不是 forEach：仓内踩过下拉菜单内容里
-                                                // forEachIndexed 的 lambda 被判成非 composable 上下文
-                                                for (action in actions) {
-                                                    DropdownMenuItem(onClick = action.onClick, text = { Text(text = action.label) })
-                                                }
-                                                DropdownMenuItem(text = { Text(stringResource(R.string.local_debug)) }, leadingIcon = { Checkbox(checked = state.localDebug, onCheckedChange = null) }, onClick = {  model.toggleLocalDebug() })
-                                                val helpCallback = onHelpClick
-                                                if (helpCallback != null) {
-                                                    DropdownMenuItem(onClick = helpCallback, text = { Text(text = stringResource(R.string.help)) })
-                                                }
-                                            }
-                                        }
-                                    },
-                    )
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    ),
+                    title = { Text(text = title, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                    navigationIcon = {
+                        IconButton(onClick = onBackClick) {
+                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        }
+                    },
+                    actions = {
+                        IconButton(onClick = { model.toggleFindBar() }) {
+                            Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.find_text))
+                        }
+                        if (state.loading) {
+                            IconButton(onClick = { model.stopDebug() }) {
+                                Icon(imageVector = Icons.Outlined.CheckBoxOutlineBlank, contentDescription = stringResource(R.string.stop_debug))
+                            }
+                        }
+                        Box {
+                            IconButton(onClick = { menuExpanded = true }) {
+                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                            }
+                            DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
+                                // 用 for 而不是 forEach：仓内踩过下拉菜单内容里
+                                // forEachIndexed 的 lambda 被判成非 composable 上下文
+                                for (action in actions) {
+                                    DropdownMenuItem(onClick = action.onClick, text = { Text(text = action.label) })
+                                }
+                                DropdownMenuItem(text = { Text(stringResource(R.string.local_debug)) }, leadingIcon = { Checkbox(checked = state.localDebug, onCheckedChange = null) }, onClick = { model.toggleLocalDebug() })
+                                val helpCallback = onHelpClick
+                                if (helpCallback != null) {
+                                    DropdownMenuItem(onClick = helpCallback, text = { Text(text = stringResource(R.string.help)) })
+                                }
+                            }
+                        }
+                    },
+                )
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -210,10 +211,10 @@ fun SourceDebugScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     OutlinedTextField(value = state.query, onValueChange = { model.setQuery(it) }, modifier = Modifier.weight(1f), keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { onSubmit(state.query) }), trailingIcon = {
-                            IconButton(onClick = { onSubmit(state.query) }) {
-                                Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
-                            }
-                        }, placeholder = { Text(text = searchHint) })
+                        IconButton(onClick = { onSubmit(state.query) }) {
+                            Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
+                        }
+                    }, placeholder = { Text(text = searchHint) })
                     IconButton(onClick = { model.toggleHelp() }) {
                         Icon(imageVector = Icons.Outlined.Info, contentDescription = stringResource(R.string.source_debug_tips))
                     }
@@ -320,9 +321,11 @@ fun SourceDebugScreen(
                 }
             }
             if (state.loading) {
-                CircularProgressIndicator(modifier = Modifier
+                CircularProgressIndicator(
+                    modifier = Modifier
                         .align(Alignment.TopCenter)
-                        .padding(AppSpacing.sm).size(36.dp))
+                        .padding(AppSpacing.sm).size(36.dp),
+                )
             }
         }
     }
@@ -348,7 +351,6 @@ private fun SourceDebugFindBar(
     state: SourceDebugUiState,
     model: SourceDebugModel,
 ) {
-
     val fonts = LocalAppFonts.current
     Row(
         modifier = Modifier
@@ -384,7 +386,6 @@ fun SourceDebugHelpSection(
     label: String,
     chips: List<SourceDebugHelpChip>,
 ) {
-
     val fonts = LocalAppFonts.current
     Text(
         text = label,

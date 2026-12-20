@@ -14,7 +14,8 @@ class CoverPageDelegate(readView: ReadView) : HorizontalPageDelegate(readView) {
     init {
         val shadowColors = intArrayOf(0x66111111, 0x00000000)
         shadowDrawableR = GradientDrawable(
-            GradientDrawable.Orientation.LEFT_RIGHT, shadowColors
+            GradientDrawable.Orientation.LEFT_RIGHT,
+            shadowColors,
         )
         shadowDrawableR.gradientType = GradientDrawable.LINEAR_GRADIENT
     }
@@ -23,8 +24,8 @@ class CoverPageDelegate(readView: ReadView) : HorizontalPageDelegate(readView) {
         if (!isRunning) return
         val offsetX = touchX - startX
 
-        if ((mDirection == PageDirection.NEXT && offsetX > 0)
-            || (mDirection == PageDirection.PREV && offsetX < 0)
+        if ((mDirection == PageDirection.NEXT && offsetX > 0) ||
+            (mDirection == PageDirection.PREV && offsetX < 0)
         ) {
             return
         }
@@ -93,25 +94,26 @@ class CoverPageDelegate(readView: ReadView) : HorizontalPageDelegate(readView) {
     override fun onAnimStart(animationSpeed: Int) {
         val distanceX: Float
         when (mDirection) {
-            PageDirection.NEXT -> distanceX =
-                if (isCancel) {
-                    var dis = viewWidth - startX + touchX
-                    if (dis > viewWidth) {
-                        dis = viewWidth.toFloat()
+            PageDirection.NEXT ->
+                distanceX =
+                    if (isCancel) {
+                        var dis = viewWidth - startX + touchX
+                        if (dis > viewWidth) {
+                            dis = viewWidth.toFloat()
+                        }
+                        viewWidth - dis
+                    } else {
+                        -(touchX + (viewWidth - startX))
                     }
-                    viewWidth - dis
-                } else {
-                    -(touchX + (viewWidth - startX))
-                }
 
-            else -> distanceX =
-                if (isCancel) {
-                    -(touchX - startX)
-                } else {
-                    viewWidth - (touchX - startX)
-                }
+            else ->
+                distanceX =
+                    if (isCancel) {
+                        -(touchX - startX)
+                    } else {
+                        viewWidth - (touchX - startX)
+                    }
         }
         startScroll(touchX.toInt(), 0, distanceX.toInt(), 0, animationSpeed)
     }
-
 }

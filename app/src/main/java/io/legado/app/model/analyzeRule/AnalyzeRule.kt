@@ -41,7 +41,6 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.apache.commons.text.StringEscapeUtils
 import org.htmlunit.corejs.javascript.NativeObject
-import org.htmlunit.corejs.javascript.Scriptable
 import org.htmlunit.corejs.javascript.TopLevel
 import org.jsoup.nodes.Node
 import java.lang.ref.WeakReference
@@ -61,7 +60,7 @@ class AnalyzeRule(
     private var ruleData: RuleDataInterface? = null,
     private val source: BaseSource? = null,
     private val preUpdateJs: Boolean = false,
-    private var isFromBookInfo : Boolean = false
+    private var isFromBookInfo: Boolean = false,
 ) : JsExtensions {
 
     private val book get() = ruleData as? BaseBook
@@ -89,6 +88,7 @@ class AnalyzeRule(
 
     private var loggedNonStandardJSON = false
     private var ruleName: String? = null
+
     /** 当前规则类型标识（如 SEARCH/EXPLORE/TOC/CONTENT），由 setToastRuleType 设置，
      *  在 evalJS 执行时写入 [currentRuleTypeThreadLocal]，供 JsExtensions.toast 提取使用 */
     private var toastRuleType: String? = null
@@ -135,43 +135,37 @@ class AnalyzeRule(
     /**
      * 获取XPath解析类
      */
-    private fun getAnalyzeByXPath(o: Any): AnalyzeByXPath {
-        return if (o != content) {
-            AnalyzeByXPath(o)
-        } else {
-            if (analyzeByXPath == null) {
-                analyzeByXPath = AnalyzeByXPath(content!!)
-            }
-            analyzeByXPath!!
+    private fun getAnalyzeByXPath(o: Any): AnalyzeByXPath = if (o != content) {
+        AnalyzeByXPath(o)
+    } else {
+        if (analyzeByXPath == null) {
+            analyzeByXPath = AnalyzeByXPath(content!!)
         }
+        analyzeByXPath!!
     }
 
     /**
      * 获取JSOUP解析类
      */
-    private fun getAnalyzeByJSoup(o: Any): AnalyzeByJSoup {
-        return if (o != content) {
-            AnalyzeByJSoup(o)
-        } else {
-            if (analyzeByJSoup == null) {
-                analyzeByJSoup = AnalyzeByJSoup(content!!)
-            }
-            analyzeByJSoup!!
+    private fun getAnalyzeByJSoup(o: Any): AnalyzeByJSoup = if (o != content) {
+        AnalyzeByJSoup(o)
+    } else {
+        if (analyzeByJSoup == null) {
+            analyzeByJSoup = AnalyzeByJSoup(content!!)
         }
+        analyzeByJSoup!!
     }
 
     /**
      * 获取JSON解析类
      */
-    private fun getAnalyzeByJSonPath(o: Any): AnalyzeByJSonPath {
-        return if (o != content) {
-            AnalyzeByJSonPath(o)
-        } else {
-            if (analyzeByJSonPath == null) {
-                analyzeByJSonPath = AnalyzeByJSonPath(content!!)
-            }
-            analyzeByJSonPath!!
+    private fun getAnalyzeByJSonPath(o: Any): AnalyzeByJSonPath = if (o != content) {
+        AnalyzeByJSonPath(o)
+    } else {
+        if (analyzeByJSonPath == null) {
+            analyzeByJSonPath = AnalyzeByJSonPath(content!!)
         }
+        analyzeByJSonPath!!
     }
 
     /**
@@ -186,20 +180,18 @@ class AnalyzeRule(
      * @param item 对象型条目，NativeObject 与 LinkedTreeMap 都实现了 Map
      * @param asList 是否取列表，决定 Json/键值两条路径的返回形态
      */
-    private fun getObjectItemResult(item: Map<*, *>, sourceRule: SourceRule, asList: Boolean): Any? {
-        return when (sourceRule.mode) {
-            Mode.Js -> evalJS(sourceRule.rule, item)
-            Mode.Json -> if (asList) {
-                getAnalyzeByJSonPath(item).getStringList(sourceRule.rule)
-            } else {
-                getAnalyzeByJSonPath(item).getString(sourceRule.rule)
-            }
-            // @get、{{}} 组合规则已在 makeUpRule 中拼成字面量，不能再当键名或选择器用
-            else -> if (sourceRule.getParamSize() > 1) {
-                sourceRule.rule
-            } else {
-                if (asList) item[sourceRule.rule] else item[sourceRule.rule]?.toString()
-            }
+    private fun getObjectItemResult(item: Map<*, *>, sourceRule: SourceRule, asList: Boolean): Any? = when (sourceRule.mode) {
+        Mode.Js -> evalJS(sourceRule.rule, item)
+        Mode.Json -> if (asList) {
+            getAnalyzeByJSonPath(item).getStringList(sourceRule.rule)
+        } else {
+            getAnalyzeByJSonPath(item).getString(sourceRule.rule)
+        }
+        // @get、{{}} 组合规则已在 makeUpRule 中拼成字面量，不能再当键名或选择器用
+        else -> if (sourceRule.getParamSize() > 1) {
+            sourceRule.rule
+        } else {
+            if (asList) item[sourceRule.rule] else item[sourceRule.rule]?.toString()
         }
     }
 
@@ -220,7 +212,7 @@ class AnalyzeRule(
                 cacheFirst = true,
                 timeout = 10000,
                 result = GSON.toJson(result),
-                isRule = true
+                isRule = true,
             ).getStrResponse().body.toString()
         }
     }
@@ -239,7 +231,7 @@ class AnalyzeRule(
     fun getStringList(
         ruleList: List<SourceRule>,
         mContent: Any? = null,
-        isUrl: Boolean = false
+        isUrl: Boolean = false,
     ): List<String>? {
         var result: Any? = null
         val content = mContent ?: this.content
@@ -268,7 +260,7 @@ class AnalyzeRule(
                     val rule = sourceRule.rule
                     if (rule.isNotEmpty()) {
                         result = when (sourceRule.mode) {
-                            Mode.WebJs -> getWebJsResult(rule, result).let{
+                            Mode.WebJs -> getWebJsResult(rule, result).let {
                                 GSON.fromJsonArray<String>(it).getOrNull() ?: it
                             }
                             Mode.Js -> evalJS(rule, result)
@@ -331,13 +323,13 @@ class AnalyzeRule(
         ruleList: List<SourceRule>,
         mContent: Any? = null,
         isUrl: Boolean = false,
-        unescape: Boolean = true
+        unescape: Boolean = true,
     ): String {
         val startTime = System.currentTimeMillis()
         val ruleStr = ruleList.joinToString("&&") { it.rule }
-        
+
         val tracker = io.legado.app.model.debug.RuleExecutionTracker(source, ruleStr)
-        
+
         val str = try {
             var result: Any? = null
             val content = mContent ?: this.content
@@ -367,9 +359,9 @@ class AnalyzeRule(
                                 Mode.Default -> io.legado.app.model.debug.RuleType.CSS
                                 else -> io.legado.app.model.debug.RuleType.DEFAULT
                             }
-                            
+
                             tracker.startStep(ruleType, rule, result)
-                            
+
                             result = when (sourceRule.mode) {
                                 Mode.WebJs -> getWebJsResult(rule, result)
                                 Mode.Js -> evalJS(rule, result)
@@ -383,7 +375,7 @@ class AnalyzeRule(
 
                                 else -> rule
                             }
-                            
+
                             tracker.endStep(result)
                             stepIndex++
                         }
@@ -414,12 +406,12 @@ class AnalyzeRule(
                     error = e,
                     book = book as? Book,
                     bookChapter = chapter,
-                    bookSource = source as? BookSource
+                    bookSource = source as? BookSource,
                 )
             }
             throw e
         }
-        
+
         val duration = System.currentTimeMillis() - startTime
         if (tracker.hasSteps()) {
             val tree = tracker.buildTree()
@@ -429,10 +421,10 @@ class AnalyzeRule(
                 message = "规则解析成功",
                 book = book as? Book,
                 bookChapter = chapter,
-                bookSource = source as? BookSource
+                bookSource = source as? BookSource,
             )
         }
-        
+
         if (isUrl) {
             return if (str.isBlank()) {
                 baseUrl ?: ""
@@ -450,7 +442,7 @@ class AnalyzeRule(
         if (TextUtils.isEmpty(ruleStr)) return null
         val startTime = System.currentTimeMillis()
         val tracker = io.legado.app.model.debug.RuleExecutionTracker(source, ruleStr)
-        
+
         var result: Any? = null
         val content = this.content
         val ruleList = splitSourceRule(ruleStr, true)
@@ -469,13 +461,13 @@ class AnalyzeRule(
                     Mode.XPath -> io.legado.app.model.debug.RuleType.XPATH
                     else -> io.legado.app.model.debug.RuleType.CSS
                 }
-                
+
                 tracker.startStep(ruleType, rule, result)
-                
+
                 result = when (sourceRule.mode) {
                     Mode.Regex -> AnalyzeByRegex.getElement(
                         result.toString(),
-                        rule.splitNotBlank("&&")
+                        rule.splitNotBlank("&&"),
                     )
 
                     Mode.WebJs -> GSON.fromJsonObject<Map<String, Any?>>(getWebJsResult(rule, result)).getOrNull()
@@ -488,9 +480,9 @@ class AnalyzeRule(
                 // 将正则捕获组传递给日志追踪器，用于调试时展示匹配的分组内容
                 tracker.endStep(
                     result,
-                    regexGroups = (result as? List<*>)?.filterIsInstance<String>()
+                    regexGroups = (result as? List<*>)?.filterIsInstance<String>(),
                 )
-                
+
                 if (sourceRule.replaceRegex.isNotEmpty()) {
                     tracker.startStep(io.legado.app.model.debug.RuleType.REPLACE, "${sourceRule.replaceRegex} -> ${sourceRule.replacement}", result)
                     result = replaceRegex(result.toString(), sourceRule)
@@ -498,7 +490,7 @@ class AnalyzeRule(
                 }
             }
         }
-        
+
         if (tracker.hasSteps()) {
             val tree = tracker.buildTree()
             FlowLogRecorder.logRuleExecution(
@@ -507,10 +499,10 @@ class AnalyzeRule(
                 message = "获取Element完成",
                 book = book as? Book,
                 bookChapter = chapter,
-                bookSource = source as? BookSource
+                bookSource = source as? BookSource,
             )
         }
-        
+
         return result
     }
 
@@ -521,7 +513,7 @@ class AnalyzeRule(
     fun getElements(ruleStr: String): List<Any> {
         val startTime = System.currentTimeMillis()
         val tracker = io.legado.app.model.debug.RuleExecutionTracker(source, ruleStr)
-        
+
         var result: Any? = null
         val content = this.content
         val ruleList = splitSourceRule(ruleStr, true)
@@ -539,13 +531,13 @@ class AnalyzeRule(
                     Mode.XPath -> io.legado.app.model.debug.RuleType.XPATH
                     else -> io.legado.app.model.debug.RuleType.CSS
                 }
-                
+
                 tracker.startStep(ruleType, rule, result)
-                
+
                 result = when (sourceRule.mode) {
                     Mode.Regex -> AnalyzeByRegex.getElements(
                         result.toString(),
-                        rule.splitNotBlank("&&")
+                        rule.splitNotBlank("&&"),
                     )
 
                     Mode.WebJs -> GSON.fromJsonArray<Map<String, Any?>>(getWebJsResult(rule, result)).getOrNull()
@@ -554,7 +546,7 @@ class AnalyzeRule(
                     Mode.XPath -> getAnalyzeByXPath(result).getElements(rule)
                     else -> getAnalyzeByJSoup(result).getElements(rule)
                 }
-                
+
                 val matchCount = (result as? List<*>)?.size
                 // 提取第一条匹配的正则捕获组，供日志调试展示
                 val firstMatchGroups = (result as? List<*>)?.firstOrNull()
@@ -562,9 +554,9 @@ class AnalyzeRule(
                 tracker.endStep(result, matchCount = matchCount, regexGroups = firstMatchGroups)
             }
         }
-        
+
         val resultList = result?.let { it as List<Any> } ?: ArrayList()
-        
+
         if (tracker.hasSteps()) {
             val tree = tracker.buildTree()
             FlowLogRecorder.logRuleExecution(
@@ -573,10 +565,10 @@ class AnalyzeRule(
                 message = "获取列表完成，共${resultList.size}个元素",
                 book = book as? Book,
                 bookChapter = chapter,
-                bookSource = source as? BookSource
+                bookSource = source as? BookSource,
             )
         }
-        
+
         return resultList
     }
 
@@ -622,62 +614,68 @@ class AnalyzeRule(
      */
     private fun replaceRegex(result: String, rule: SourceRule): String {
         if (rule.replaceRegex.isEmpty()) return result
-        
+
         val startTime = System.currentTimeMillis()
         val replaceRegex = rule.replaceRegex
         val replacement = rule.replacement
-        
+
         FlowLogRecorder.logReplace(
             source = source,
             message = "开始数据替换",
             rule = "$replaceRegex -> $replacement",
             book = book as? Book,
             bookChapter = chapter,
-            bookSource = source as? BookSource
+            bookSource = source as? BookSource,
         )
-        
+
         val regex = compileRegexCache(replaceRegex)
         val replacedResult = if (rule.replaceFirst) {
             /* ##match##replace### 获取第一个匹配到的结果并进行替换 */
-            if (regex != null) kotlin.runCatching {
-                val pattern = regex.toPattern()
-                val matcher = pattern.matcher(result)
-                if (matcher.find()) {
-                    matcher.group(0)!!.replaceFirst(regex, replacement)
-                } else {
-                    ""
-                }
-            }.getOrDefault(replacement) else replacement
+            if (regex != null) {
+                kotlin.runCatching {
+                    val pattern = regex.toPattern()
+                    val matcher = pattern.matcher(result)
+                    if (matcher.find()) {
+                        matcher.group(0)!!.replaceFirst(regex, replacement)
+                    } else {
+                        ""
+                    }
+                }.getOrDefault(replacement)
+            } else {
+                replacement
+            }
         } else {
             /* ##match##replace 替换*/
-            if (regex != null) kotlin.runCatching {
-                result.replace(regex, replacement)
-            }.getOrDefault(result) else result.replace(replaceRegex, replacement)
+            if (regex != null) {
+                kotlin.runCatching {
+                    result.replace(regex, replacement)
+                }.getOrDefault(result)
+            } else {
+                result.replace(replaceRegex, replacement)
+            }
         }
-        
+
         val duration = System.currentTimeMillis() - startTime
         FlowLogRecorder.logReplace(
             source = source,
             message = "数据替换完成",
             rule = "$replaceRegex -> $replacement",
-            result = replacedResult.take(100),  // 只记录前100个字符
-            originalValue = result.take(100),  // 只记录前100个字符
+            result = replacedResult.take(100), // 只记录前100个字符
+            originalValue = result.take(100), // 只记录前100个字符
             duration = duration,
             book = book as? Book,
             bookChapter = chapter,
-            bookSource = source as? BookSource
+            bookSource = source as? BookSource,
         )
-        
+
         return replacedResult
     }
 
-    private fun compileRegexCache(regex: String): Regex? {
-        return regexCache.getOrPutLimit(regex, 16) {
-            try {
-                regex.toRegex()
-            } catch (e: Exception) {
-                null
-            }
+    private fun compileRegexCache(regex: String): Regex? = regexCache.getOrPutLimit(regex, 16) {
+        try {
+            regex.toRegex()
+        } catch (e: Exception) {
+            null
         }
     }
 
@@ -699,7 +697,7 @@ class AnalyzeRule(
         val ruleList = ArrayList<SourceRule>()
         var mMode: Mode = Mode.Default
         var start = 0
-        //仅首字符为:时为AllInOne，其实:与伪类选择器冲突，建议改成?更合理
+        // 仅首字符为:时为AllInOne，其实:与伪类选择器冲突，建议改成?更合理
         if (allInOne && ruleStr.startsWith(":")) {
             mMode = Mode.Regex
             isRegex = true
@@ -739,10 +737,8 @@ class AnalyzeRule(
         return ruleList
     }
 
-    private fun getOrCreateSingleSourceRule(rule: String): List<SourceRule> {
-        return stringRuleCache.getOrPutLimit(rule, 16) {
-            listOf(SourceRule(rule))
-        }
+    private fun getOrCreateSingleSourceRule(rule: String): List<SourceRule> = stringRuleCache.getOrPutLimit(rule, 16) {
+        listOf(SourceRule(rule))
     }
 
     /**
@@ -750,7 +746,7 @@ class AnalyzeRule(
      */
     inner class SourceRule internal constructor(
         ruleStr: String,
-        internal var mode: Mode = Mode.Default
+        internal var mode: Mode = Mode.Default,
     ) {
         internal var rule: String
         internal var replaceRegex = ""
@@ -791,23 +787,24 @@ class AnalyzeRule(
                     ruleStr
                 }
 
-                ruleStr.startsWith("/") -> {//XPath特征很明显,无需配置单独的识别标头
+                ruleStr.startsWith("/") -> { // XPath特征很明显,无需配置单独的识别标头
                     mode = Mode.XPath
                     ruleStr
                 }
 
                 else -> ruleStr
             }
-            //分离put
+            // 分离put
             rule = splitPutRule(rule, putMap)
-            //@get,{{ }}, 拆分
+            // @get,{{ }}, 拆分
             var start = 0
             var tmp: String
             val evalMatcher = evalPattern.matcher(rule)
 
             if (evalMatcher.find()) {
                 tmp = rule.substring(start, evalMatcher.start())
-                if (mode != Mode.Js && mode != Mode.Regex &&
+                if (mode != Mode.Js &&
+                    mode != Mode.Regex &&
                     (evalMatcher.start() == 0 || !tmp.contains("##"))
                 ) {
                     mode = Mode.Regex
@@ -907,7 +904,7 @@ class AnalyzeRule(
                                     is String -> infoVal.insert(0, jsEval)
                                     is Double if jsEval % 1.0 == 0.0 -> infoVal.insert(
                                         0,
-                                        String.format(Locale.ROOT, "%.0f", jsEval)
+                                        String.format(Locale.ROOT, "%.0f", jsEval),
                                     )
 
                                     else -> infoVal.insert(0, jsEval.toString())
@@ -924,7 +921,7 @@ class AnalyzeRule(
                 }
                 rule = infoVal.toString()
             }
-            //分离正则表达式
+            // 分离正则表达式
             val ruleStrS = rule.split("##")
             rule = ruleStrS[0].trim()
             if (ruleStrS.size > 1) {
@@ -938,20 +935,22 @@ class AnalyzeRule(
             }
         }
 
-        private fun isRule(ruleStr: String): Boolean {
-            return ruleStr.startsWith('@') //js首个字符不可能是@，除非是装饰器，所以@开头规定为规则
-                    || ruleStr.startsWith("$.")
-                    || ruleStr.startsWith("$[")
-                    || ruleStr.startsWith("//")
-        }
+        private fun isRule(ruleStr: String): Boolean = ruleStr.startsWith('@') ||
+            // js首个字符不可能是@，除非是装饰器，所以@开头规定为规则
+            ruleStr.startsWith("$.") ||
+            ruleStr.startsWith("$[") ||
+            ruleStr.startsWith("//")
 
-        fun getParamSize(): Int {
-            return ruleParam.size
-        }
+        fun getParamSize(): Int = ruleParam.size
     }
 
     enum class Mode {
-        XPath, Json, Default, Js, Regex, WebJs
+        XPath,
+        Json,
+        Default,
+        Js,
+        Regex,
+        WebJs,
     }
 
     /**
@@ -961,7 +960,7 @@ class AnalyzeRule(
         if (key == "bookName" || key == "title") {
             Debug.log("≡变量 $key 在特定情况下会被覆盖，建议使用其他键名")
         }
-        
+
         val storage = when {
             chapter != null -> io.legado.app.model.debug.VariableStorage.CHAPTER
             book != null -> io.legado.app.model.debug.VariableStorage.BOOK
@@ -969,25 +968,25 @@ class AnalyzeRule(
             source != null -> io.legado.app.model.debug.VariableStorage.SOURCE
             else -> io.legado.app.model.debug.VariableStorage.UNKNOWN
         }
-        
+
         val oldValue = chapter?.getVariable(key)
             ?: book?.getVariable(key)
             ?: ruleData?.getVariable(key)
             ?: source?.get(key)
-        
+
         chapter?.putVariable(key, value)
             ?: book?.putVariable(key, value)
             ?: ruleData?.putVariable(key, value)
             ?: source?.put(key, value)
-        
+
         FlowLogRecorder.logVariableWrite(
             source = source,
             key = key,
             value = value,
             oldValue = oldValue,
-            storage = storage
+            storage = storage,
         )
-        
+
         return value
     }
 
@@ -1001,7 +1000,7 @@ class AnalyzeRule(
                     source = source,
                     key = key,
                     value = it.name,
-                    storage = io.legado.app.model.debug.VariableStorage.BOOK
+                    storage = io.legado.app.model.debug.VariableStorage.BOOK,
                 )
                 return it.name
             }
@@ -1011,12 +1010,12 @@ class AnalyzeRule(
                     source = source,
                     key = key,
                     value = it.title,
-                    storage = io.legado.app.model.debug.VariableStorage.CHAPTER
+                    storage = io.legado.app.model.debug.VariableStorage.CHAPTER,
                 )
                 return it.title
             }
         }
-        
+
         val (result, storage) = chapter?.getVariable(key)?.takeIf { it.isNotEmpty() }?.let {
             it to io.legado.app.model.debug.VariableStorage.CHAPTER
         } ?: book?.getVariable(key)?.takeIf { it.isNotEmpty() }?.let {
@@ -1026,16 +1025,16 @@ class AnalyzeRule(
         } ?: source?.get(key)?.takeIf { it.isNotEmpty() }?.let {
             it to io.legado.app.model.debug.VariableStorage.SOURCE
         } ?: ("" to io.legado.app.model.debug.VariableStorage.UNKNOWN)
-        
+
         if (result.isNotEmpty()) {
             FlowLogRecorder.logVariableRead(
                 source = source,
                 key = key,
                 value = result,
-                storage = storage
+                storage = storage,
             )
         }
-        
+
         return result
     }
 
@@ -1046,7 +1045,7 @@ class AnalyzeRule(
         val startTime = System.currentTimeMillis()
         val containsReplace = jsStr.contains("replace")
         val isLoggingEnabled = FlowLogRecorder.isEnabled
-        
+
         if (containsReplace && isLoggingEnabled) {
             FlowLogRecorder.logReplace(
                 source = source,
@@ -1054,13 +1053,13 @@ class AnalyzeRule(
                 rule = jsStr.take(200),
                 book = book as? Book,
                 bookChapter = chapter,
-                bookSource = source as? BookSource
+                bookSource = source as? BookSource,
             )
         }
-        
+
         // 只在需要记录日志时才构建 jsContext，避免不必要的内存开销
         val jsContext = if (isLoggingEnabled) buildJsExecutionContext(result) else null
-        
+
         val bindings = buildScriptBindings { bindings ->
             bindings["java"] = this
             bindings["cookie"] = CookieStore
@@ -1093,7 +1092,7 @@ class AnalyzeRule(
                 chainTo(topScope)
             }
         }
-        
+
         val jsResult = try {
             val script = compileScriptCache(jsStr)
             // 保存并设置 ThreadLocal 规则类型，供 JS 中的 toast/log 方法提取规则来源
@@ -1118,12 +1117,12 @@ class AnalyzeRule(
                     error = e,
                     book = book as? Book,
                     bookChapter = chapter,
-                    bookSource = source as? BookSource
+                    bookSource = source as? BookSource,
                 )
             }
             throw e
         }
-        
+
         if (isLoggingEnabled) {
             val duration = System.currentTimeMillis() - startTime
             FlowLogRecorder.logJsContext(
@@ -1134,9 +1133,9 @@ class AnalyzeRule(
                 duration = duration,
                 book = book as? Book,
                 bookChapter = chapter,
-                bookSource = source as? BookSource
+                bookSource = source as? BookSource,
             )
-            
+
             if (containsReplace) {
                 FlowLogRecorder.logReplace(
                     source = source,
@@ -1147,65 +1146,57 @@ class AnalyzeRule(
                     duration = duration,
                     book = book as? Book,
                     bookChapter = chapter,
-                    bookSource = source as? BookSource
+                    bookSource = source as? BookSource,
                 )
             }
         }
-        
+
         return jsResult
     }
-    
-    private fun buildJsExecutionContext(result: Any?): io.legado.app.model.debug.JsExecutionContext {
-        return io.legado.app.model.debug.JsExecutionContext(
-            result = result.toDebugString(200),
-            src = content.toDebugString(200),
-            baseUrl = baseUrl,
-            book = book?.let { baseBook ->
-                val bookEntity = baseBook as? io.legado.app.data.entities.Book
-                io.legado.app.model.debug.BookContext(
-                    name = baseBook.name,
-                    author = baseBook.author,
-                    bookUrl = baseBook.bookUrl,
-                    coverUrl = bookEntity?.coverUrl,
-                    intro = bookEntity?.intro?.take(100),
-                    tocUrl = bookEntity?.tocUrl,
-                    variableMap = baseBook.variableMap.takeIf { it.isNotEmpty() }?.mapValues { (_, v) -> v.take(50) } ?: emptyMap()
-                )
-            },
-            chapter = chapter?.let {
-                io.legado.app.model.debug.ChapterContext(
-                    title = it.title,
-                    url = it.url,
-                    index = it.index,
-                    variableMap = it.variableMap.takeIf { it.isNotEmpty() }?.mapValues { (_, v) -> v.take(50) } ?: emptyMap()
-                )
-            },
-            source = source?.let {
-                io.legado.app.model.debug.SourceContext(
-                    name = it.getTag(),
-                    url = it.getKey(),
-                    group = (it as? io.legado.app.data.entities.BookSource)?.bookSourceGroup
-                )
-            },
-            variables = emptyMap(),
-            nextChapterUrl = nextChapterUrl,
-            fromBookInfo = isFromBookInfo
-        )
+
+    private fun buildJsExecutionContext(result: Any?): io.legado.app.model.debug.JsExecutionContext = io.legado.app.model.debug.JsExecutionContext(
+        result = result.toDebugString(200),
+        src = content.toDebugString(200),
+        baseUrl = baseUrl,
+        book = book?.let { baseBook ->
+            val bookEntity = baseBook as? io.legado.app.data.entities.Book
+            io.legado.app.model.debug.BookContext(
+                name = baseBook.name,
+                author = baseBook.author,
+                bookUrl = baseBook.bookUrl,
+                coverUrl = bookEntity?.coverUrl,
+                intro = bookEntity?.intro?.take(100),
+                tocUrl = bookEntity?.tocUrl,
+                variableMap = baseBook.variableMap.takeIf { it.isNotEmpty() }?.mapValues { (_, v) -> v.take(50) } ?: emptyMap(),
+            )
+        },
+        chapter = chapter?.let {
+            io.legado.app.model.debug.ChapterContext(
+                title = it.title,
+                url = it.url,
+                index = it.index,
+                variableMap = it.variableMap.takeIf { it.isNotEmpty() }?.mapValues { (_, v) -> v.take(50) } ?: emptyMap(),
+            )
+        },
+        source = source?.let {
+            io.legado.app.model.debug.SourceContext(
+                name = it.getTag(),
+                url = it.getKey(),
+                group = (it as? io.legado.app.data.entities.BookSource)?.bookSourceGroup,
+            )
+        },
+        variables = emptyMap(),
+        nextChapterUrl = nextChapterUrl,
+        fromBookInfo = isFromBookInfo,
+    )
+
+    private fun compileScriptCache(jsStr: String): CompiledScript = scriptCache.getOrPutLimit(jsStr, 16) {
+        RhinoScriptEngine.compile(jsStr)
     }
 
-    private fun compileScriptCache(jsStr: String): CompiledScript {
-        return scriptCache.getOrPutLimit(jsStr, 16) {
-            RhinoScriptEngine.compile(jsStr)
-        }
-    }
+    override fun getSource(): BaseSource? = source
 
-    override fun getSource(): BaseSource? {
-        return source
-    }
-
-    override fun getTag(): String? {
-        return source?.getTag() ?: ruleName
-    }
+    override fun getTag(): String? = source?.getTag() ?: ruleName
 
     /**
      * js实现跨域访问,不能删
@@ -1220,13 +1211,13 @@ class AnalyzeRule(
             urlStr,
             source = source,
             ruleData = book,
-            coroutineContext = coroutineContext
+            coroutineContext = coroutineContext,
         )
         return kotlin.runCatching {
             analyzeUrl.getStrResponse().body
         }.onFailure {
             coroutineContext.ensureActive()
-            log("ajax(${urlStr}) error\n${it.stackTraceToString()}")
+            log("ajax($urlStr) error\n${it.stackTraceToString()}")
             it.printOnDebug()
         }.getOrElse {
             it.stackTraceStr
@@ -1282,6 +1273,7 @@ class AnalyzeRule(
         private val evalPattern =
             Pattern.compile("@get:\\{[^}]+?\\}|\\{\\{[\\w\\W]*?\\}\\}", Pattern.CASE_INSENSITIVE)
         private val regexPattern = Pattern.compile("\\$\\d{1,2}")
+
         /** 跨线程传递当前规则类型标识，供 JsExtensions.toast 提取规则来源显示。
          *  ThreadLocal 方案：rhinoContextOrNull 在 Context.enter() 前为 null，无法直接写入。 */
         val currentRuleTypeThreadLocal = ThreadLocal<String?>()
@@ -1312,7 +1304,5 @@ class AnalyzeRule(
             this.toastRuleType = type
             return this
         }
-
     }
-
 }

@@ -455,11 +455,11 @@ fun CoverConfigScreen(onBack: () -> Unit) {
                     ) {
                         entries.forEachIndexed { index, label ->
                             DropdownMenuItem(text = { Text(label) }, leadingIcon = { RadioButton(selected = values.getOrNull(index) == current, onClick = {}) }, onClick = {
-                                    context.putPrefString(
-                                        key,
-                                        values.getOrNull(index).orEmpty(),
-                                    )
-                                })
+                                context.putPrefString(
+                                    key,
+                                    values.getOrNull(index).orEmpty(),
+                                )
+                            })
                         }
                     }
                 }

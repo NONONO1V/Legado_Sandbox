@@ -146,7 +146,6 @@ private fun QuickJumpButton(
  */
 @Composable
 private fun DoubleArrowLeft() {
-
     Box(contentAlignment = Alignment.Center) {
         Icon(imageVector = Icons.Outlined.ChevronLeft, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
         Icon(imageVector = Icons.Outlined.ChevronLeft, contentDescription = null, modifier = Modifier.offset(x = (-4).dp), tint = MaterialTheme.colorScheme.primary)
@@ -158,7 +157,6 @@ private fun DoubleArrowLeft() {
  */
 @Composable
 private fun DoubleArrowRight() {
-
     Box(contentAlignment = Alignment.Center) {
         Icon(imageVector = Icons.Outlined.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
         Icon(imageVector = Icons.Outlined.ChevronRight, contentDescription = null, modifier = Modifier.offset(x = 4.dp), tint = MaterialTheme.colorScheme.primary)

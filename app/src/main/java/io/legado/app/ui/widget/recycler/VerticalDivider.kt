@@ -12,5 +12,4 @@ class VerticalDivider(context: Context) : DividerItemDecoration(context, VERTICA
             this.setDrawable(it)
         }
     }
-
 }

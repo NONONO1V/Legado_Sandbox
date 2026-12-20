@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.main.explore.compose
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -90,50 +91,50 @@ internal fun LegacyExploreContent(
             Column {
                 val topBarColors = pageTopBarColors(transparentWhenWallpaper = true, elevated = true)
                 TopAppBar(
-                        colors = TopAppBarDefaults.topAppBarColors(
-                            containerColor = topBarColors.containerColor,
-                            scrolledContainerColor = topBarColors.containerColor,
-                            navigationIconContentColor = topBarColors.contentColor,
-                            titleContentColor = topBarColors.contentColor,
-                            actionIconContentColor = topBarColors.contentColor,
-                        ),
-                        title = { Text(text = stringResource(R.string.discovery), style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), maxLines = 1) },
-                        navigationIcon = mainTopBarNavIcon(),
-                        actions = {
-                                        // 一级：三点菜单。二级（排序 / 分组）错开状态后锚在同一个 Box 上，
-                                        // 收起一级、展开二级，菜单原地替换——与首页的布局子菜单同一做法
-                                        Box {
-                                            IconButton(onClick = { menu = LegacyExploreMenu.More }) {
-                                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more), modifier = Modifier.size(AppIcons.lg))
-                                            }
-                                            DropdownMenu(expanded = menu == LegacyExploreMenu.More, onDismissRequest = { menu = LegacyExploreMenu.None }) {
-                                                DropdownMenuItem(onClick = { menu = LegacyExploreMenu.Sort }, text = { Text(text = stringResource(R.string.sort)) })
-                                                if (groupNames.isNotEmpty()) {
-                                                    DropdownMenuItem(onClick = { menu = LegacyExploreMenu.Group }, text = { Text(text = stringResource(R.string.group)) })
-                                                }
-                                                HorizontalDivider()
-                                                DropdownMenuItem(onClick = {
-                                                        menu = LegacyExploreMenu.None
-                                                        onSwitchModern()
-                                                    }, text = { Text(text = stringResource(R.string.switch_to_new_explore)) })
-                                            }
-                                            DropdownMenu(expanded = menu == LegacyExploreMenu.Sort, onDismissRequest = { menu = LegacyExploreMenu.None }) {
-                                                DropdownMenuItem(text = { Text(stringResource(R.string.sort_desc)) }, leadingIcon = { RadioButton(selected = !sortAscending, onClick = {}) }, onClick = onToggleSortAscending)
-                                                HorizontalDivider()
-                                                DropdownMenuItem(text = { Text(stringResource(R.string.sort_manual)) }, leadingIcon = { RadioButton(selected = sort == BookSourceSort.Default, onClick = {}) }, onClick = { onSortChange(BookSourceSort.Default) })
-                                                DropdownMenuItem(text = { Text(stringResource(R.string.sort_by_name)) }, leadingIcon = { RadioButton(selected = sort == BookSourceSort.Name, onClick = {}) }, onClick = { onSortChange(BookSourceSort.Name) })
-                                                DropdownMenuItem(text = { Text(stringResource(R.string.sort_by_url)) }, leadingIcon = { RadioButton(selected = sort == BookSourceSort.Url, onClick = {}) }, onClick = { onSortChange(BookSourceSort.Url) })
-                                                DropdownMenuItem(text = { Text(stringResource(R.string.sort_by_lastUpdateTime)) }, leadingIcon = { RadioButton(selected = sort == BookSourceSort.Update, onClick = {}) }, onClick = { onSortChange(BookSourceSort.Update) })
-                                                DropdownMenuItem(text = { Text(stringResource(R.string.sort_by_respondTime)) }, leadingIcon = { RadioButton(selected = sort == BookSourceSort.Respond, onClick = {}) }, onClick = { onSortChange(BookSourceSort.Respond) })
-                                            }
-                                            DropdownMenu(expanded = menu == LegacyExploreMenu.Group, onDismissRequest = { menu = LegacyExploreMenu.None }) {
-                                                groupNames.forEach { name ->
-                                                    DropdownMenuItem(text = { Text(name) }, leadingIcon = { RadioButton(selected = name == selectedGroup, onClick = {}) }, onClick = { onGroupSelect(name) })
-                                                }
-                                            }
-                                        }
-                                    },
-                    )
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = topBarColors.containerColor,
+                        scrolledContainerColor = topBarColors.containerColor,
+                        navigationIconContentColor = topBarColors.contentColor,
+                        titleContentColor = topBarColors.contentColor,
+                        actionIconContentColor = topBarColors.contentColor,
+                    ),
+                    title = { Text(text = stringResource(R.string.discovery), style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), maxLines = 1) },
+                    navigationIcon = mainTopBarNavIcon(),
+                    actions = {
+                        // 一级：三点菜单。二级（排序 / 分组）错开状态后锚在同一个 Box 上，
+                        // 收起一级、展开二级，菜单原地替换——与首页的布局子菜单同一做法
+                        Box {
+                            IconButton(onClick = { menu = LegacyExploreMenu.More }) {
+                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more), modifier = Modifier.size(AppIcons.lg))
+                            }
+                            DropdownMenu(expanded = menu == LegacyExploreMenu.More, onDismissRequest = { menu = LegacyExploreMenu.None }) {
+                                DropdownMenuItem(onClick = { menu = LegacyExploreMenu.Sort }, text = { Text(text = stringResource(R.string.sort)) })
+                                if (groupNames.isNotEmpty()) {
+                                    DropdownMenuItem(onClick = { menu = LegacyExploreMenu.Group }, text = { Text(text = stringResource(R.string.group)) })
+                                }
+                                HorizontalDivider()
+                                DropdownMenuItem(onClick = {
+                                    menu = LegacyExploreMenu.None
+                                    onSwitchModern()
+                                }, text = { Text(text = stringResource(R.string.switch_to_new_explore)) })
+                            }
+                            DropdownMenu(expanded = menu == LegacyExploreMenu.Sort, onDismissRequest = { menu = LegacyExploreMenu.None }) {
+                                DropdownMenuItem(text = { Text(stringResource(R.string.sort_desc)) }, leadingIcon = { RadioButton(selected = !sortAscending, onClick = {}) }, onClick = onToggleSortAscending)
+                                HorizontalDivider()
+                                DropdownMenuItem(text = { Text(stringResource(R.string.sort_manual)) }, leadingIcon = { RadioButton(selected = sort == BookSourceSort.Default, onClick = {}) }, onClick = { onSortChange(BookSourceSort.Default) })
+                                DropdownMenuItem(text = { Text(stringResource(R.string.sort_by_name)) }, leadingIcon = { RadioButton(selected = sort == BookSourceSort.Name, onClick = {}) }, onClick = { onSortChange(BookSourceSort.Name) })
+                                DropdownMenuItem(text = { Text(stringResource(R.string.sort_by_url)) }, leadingIcon = { RadioButton(selected = sort == BookSourceSort.Url, onClick = {}) }, onClick = { onSortChange(BookSourceSort.Url) })
+                                DropdownMenuItem(text = { Text(stringResource(R.string.sort_by_lastUpdateTime)) }, leadingIcon = { RadioButton(selected = sort == BookSourceSort.Update, onClick = {}) }, onClick = { onSortChange(BookSourceSort.Update) })
+                                DropdownMenuItem(text = { Text(stringResource(R.string.sort_by_respondTime)) }, leadingIcon = { RadioButton(selected = sort == BookSourceSort.Respond, onClick = {}) }, onClick = { onSortChange(BookSourceSort.Respond) })
+                            }
+                            DropdownMenu(expanded = menu == LegacyExploreMenu.Group, onDismissRequest = { menu = LegacyExploreMenu.None }) {
+                                groupNames.forEach { name ->
+                                    DropdownMenuItem(text = { Text(name) }, leadingIcon = { RadioButton(selected = name == selectedGroup, onClick = {}) }, onClick = { onGroupSelect(name) })
+                                }
+                            }
+                        }
+                    },
+                )
                 // 外面一律不补内边距：AppSearchBar 自带「左右 16dp、上下 8dp」，
                 // 再套一层会让搜索框比下面的书源条目（左右各 16dp）窄一圈，看着别扭
                 AppSearchBar(

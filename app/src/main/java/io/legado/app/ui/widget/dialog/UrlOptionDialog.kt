@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.widget.dialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 
@@ -141,98 +142,95 @@ private fun UrlOptionContent(
     onDismiss: () -> Unit,
     onConfirm: () -> Unit,
 ) {
-
-        Surface(
+    Surface(
         modifier = Modifier.fillMaxSize(),
         color = MaterialTheme.colorScheme.background,
         shape = RectangleShape,
         border = if (1.dp > 0.dp) BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant) else null,
     ) {
         Column(modifier = Modifier.padding(PaddingValues(0.dp))) {
-
-                    TopAppBar(
-                            title = { Text(text = stringResource(R.string.url_option), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                            navigationIcon = {
-                                    IconButton(onClick = onDismiss) {
-                                        Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
-                                    }
-                                },
-                            actions = {
-                                    Button(onClick = onConfirm, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.confirm)) }
-                                },
-                        )
-                    ScrollArea(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .weight(1f),
-                        contentPadding = PaddingValues(
-                            horizontal = AppSpacing.lg,
-                            vertical = AppSpacing.md,
-                        ),
-                    ) {
-                        Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
-                            UseWebViewRow(
-                                checked = form.useWebView,
-                                onCheckedChange = { onFormChange(form.copy(useWebView = it)) },
-                            )
-                            OptionDropdown(
-                                value = form.method,
-                                options = listOf("POST", "GET"),
-                                onSelect = { onFormChange(form.copy(method = it)) },
-                                modifier = Modifier.fillMaxWidth(),
-                                label = "method",
-                            )
-                            OptionDropdown(
-                                value = form.charset,
-                                options = AppConst.charsets.toList(),
-                                onSelect = { onFormChange(form.copy(charset = it)) },
-                                modifier = Modifier.fillMaxWidth(),
-                                label = "charset",
-                            )
-                            Field(
-                                value = form.headers,
-                                placeholder = "headers",
-                                onValueChange = { onFormChange(form.copy(headers = it)) },
-                            )
-                            Field(
-                                value = form.body,
-                                placeholder = "body",
-                                onValueChange = { onFormChange(form.copy(body = it)) },
-                            )
-                            Field(
-                                value = form.type,
-                                placeholder = "type",
-                                onValueChange = { onFormChange(form.copy(type = it)) },
-                            )
-                            Field(
-                                value = form.retry,
-                                placeholder = "retry",
-                                keyboardType = KeyboardType.Number,
-                                onValueChange = { onFormChange(form.copy(retry = it)) },
-                            )
-                            Field(
-                                value = form.webJs,
-                                placeholder = "webJs",
-                                onValueChange = { onFormChange(form.copy(webJs = it)) },
-                            )
-                            Field(
-                                value = form.js,
-                                placeholder = "js",
-                                onValueChange = { onFormChange(form.copy(js = it)) },
-                            )
-                            Field(
-                                value = form.bodyJs,
-                                placeholder = "bodyJs",
-                                onValueChange = { onFormChange(form.copy(bodyJs = it)) },
-                            )
-                            Field(
-                                value = form.dnsIp,
-                                placeholder = "dnsIp",
-                                onValueChange = { onFormChange(form.copy(dnsIp = it)) },
-                            )
-                        }
+            TopAppBar(
+                title = { Text(text = stringResource(R.string.url_option), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                navigationIcon = {
+                    IconButton(onClick = onDismiss) {
+                        Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
                     }
-
+                },
+                actions = {
+                    Button(onClick = onConfirm, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.confirm)) }
+                },
+            )
+            ScrollArea(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f),
+                contentPadding = PaddingValues(
+                    horizontal = AppSpacing.lg,
+                    vertical = AppSpacing.md,
+                ),
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
+                    UseWebViewRow(
+                        checked = form.useWebView,
+                        onCheckedChange = { onFormChange(form.copy(useWebView = it)) },
+                    )
+                    OptionDropdown(
+                        value = form.method,
+                        options = listOf("POST", "GET"),
+                        onSelect = { onFormChange(form.copy(method = it)) },
+                        modifier = Modifier.fillMaxWidth(),
+                        label = "method",
+                    )
+                    OptionDropdown(
+                        value = form.charset,
+                        options = AppConst.charsets.toList(),
+                        onSelect = { onFormChange(form.copy(charset = it)) },
+                        modifier = Modifier.fillMaxWidth(),
+                        label = "charset",
+                    )
+                    Field(
+                        value = form.headers,
+                        placeholder = "headers",
+                        onValueChange = { onFormChange(form.copy(headers = it)) },
+                    )
+                    Field(
+                        value = form.body,
+                        placeholder = "body",
+                        onValueChange = { onFormChange(form.copy(body = it)) },
+                    )
+                    Field(
+                        value = form.type,
+                        placeholder = "type",
+                        onValueChange = { onFormChange(form.copy(type = it)) },
+                    )
+                    Field(
+                        value = form.retry,
+                        placeholder = "retry",
+                        keyboardType = KeyboardType.Number,
+                        onValueChange = { onFormChange(form.copy(retry = it)) },
+                    )
+                    Field(
+                        value = form.webJs,
+                        placeholder = "webJs",
+                        onValueChange = { onFormChange(form.copy(webJs = it)) },
+                    )
+                    Field(
+                        value = form.js,
+                        placeholder = "js",
+                        onValueChange = { onFormChange(form.copy(js = it)) },
+                    )
+                    Field(
+                        value = form.bodyJs,
+                        placeholder = "bodyJs",
+                        onValueChange = { onFormChange(form.copy(bodyJs = it)) },
+                    )
+                    Field(
+                        value = form.dnsIp,
+                        placeholder = "dnsIp",
+                        onValueChange = { onFormChange(form.copy(dnsIp = it)) },
+                    )
+                }
+            }
         }
     }
 }
@@ -271,7 +269,6 @@ private fun UseWebViewRow(checked: Boolean, onCheckedChange: (Boolean) -> Unit) 
     }
 }
 
-
 /**
  * 固定选项下拉：只读输入框展示当前值，点开从 [options] 里选一项。
  *
@@ -293,7 +290,11 @@ private fun OptionDropdown(
             onValueChange = {},
             readOnly = true,
             singleLine = true,
-            label = if (label != null) { { Text(text = label) } } else null,
+            label = if (label != null) {
+                { Text(text = label) }
+            } else {
+                null
+            },
             trailingIcon = {
                 IconButton(onClick = { expanded = true }) {
                     Icon(imageVector = Icons.Outlined.ExpandMore, contentDescription = null)

@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.help
 import androidx.compose.material3.ExperimentalMaterial3Api
 
@@ -251,30 +252,30 @@ private fun HelpDocContent(
             .background(MaterialTheme.colorScheme.background),
     ) {
         TopAppBar(
-                title = { Text(text = if (showDocSelector) stringResource(R.string.help) else title, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                navigationIcon = {
-                        IconButton(onClick = onDismiss) {
-                            Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
-                        }
-                    },
-                actions = {
-                        IconButton(onClick = onOpenSearch) {
-                            Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search_help))
-                        }
-                        Box {
-                            IconButton(onClick = { showMenu = true }) {
-                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
-                            }
-                            DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
-                                // 「帮助」菜单项去掉了：切文档现在走标题下方同一行的两个下拉选择框
-                                DropdownMenuItem(text = { Text(text = stringResource(R.string.edit)) }, onClick = {
-                                    showMenu = false
-                                    onFullscreenEdit(title, content)
-                                })
-                            }
-                        }
-                    },
-            )
+            title = { Text(text = if (showDocSelector) stringResource(R.string.help) else title, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+            navigationIcon = {
+                IconButton(onClick = onDismiss) {
+                    Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                }
+            },
+            actions = {
+                IconButton(onClick = onOpenSearch) {
+                    Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search_help))
+                }
+                Box {
+                    IconButton(onClick = { showMenu = true }) {
+                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                    }
+                    DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
+                        // 「帮助」菜单项去掉了：切文档现在走标题下方同一行的两个下拉选择框
+                        DropdownMenuItem(text = { Text(text = stringResource(R.string.edit)) }, onClick = {
+                            showMenu = false
+                            onFullscreenEdit(title, content)
+                        })
+                    }
+                }
+            },
+        )
         // 文档选择器：取代旧版「分组 Spinner + 文档 Spinner」，两个选择框同一行
         // （与旧版布局一致）。显示条件同旧版：当前文档在选择器目录里才给切换；
         // 目录外文档（隐私政策 / webDavBookHelp 等）不显示，正文照常

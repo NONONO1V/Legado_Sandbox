@@ -198,32 +198,32 @@ private fun BlockRuleConfigContent(
     // Delete confirm dialog
     deletingRule?.let { rule ->
         AlertDialog(
-    onDismissRequest = { deletingRule = null },
-    title = {
-        Text(text = stringResource(R.string.explore_block_rule_delete_confirm, rule.name.ifBlank { rule.pattern }), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-    },
-    dismissButton = {
-        TextButton(onClick = { deletingRule = null }) {
-                Text(text = stringResource(R.string.cancel))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = {
-                                saveRules(rules.filterNot { it.id == rule.id })
-                                deletingRule = null
-                            },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.error,
-                    contentColor = MaterialTheme.colorScheme.onError,
-                ),
-            ) {
-                Text(text = stringResource(R.string.confirm))
-            }
-    },
-)
+            onDismissRequest = { deletingRule = null },
+            title = {
+                Text(text = stringResource(R.string.explore_block_rule_delete_confirm, rule.name.ifBlank { rule.pattern }), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+            },
+            text = {
+            },
+            dismissButton = {
+                TextButton(onClick = { deletingRule = null }) {
+                    Text(text = stringResource(R.string.cancel))
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        saveRules(rules.filterNot { it.id == rule.id })
+                        deletingRule = null
+                    },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError,
+                    ),
+                ) {
+                    Text(text = stringResource(R.string.confirm))
+                }
+            },
+        )
     }
 
     // Edit dialog
@@ -371,11 +371,11 @@ private fun BlockRuleConfigContent(
                     ),
                 )
                 Switch(checked = masterEnabled, onCheckedChange = { enabled ->
-                        masterEnabled = enabled
-                        context.putPrefBoolean(PreferKey.blockRuleEnabled, enabled)
-                        BlockRuleStore.invalidateCache()
-                        onRulesChanged()
-                    },)
+                    masterEnabled = enabled
+                    context.putPrefBoolean(PreferKey.blockRuleEnabled, enabled)
+                    BlockRuleStore.invalidateCache()
+                    onRulesChanged()
+                })
             }
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -394,10 +394,10 @@ private fun BlockRuleConfigContent(
                     ),
                 )
                 Switch(checked = showProgress, onCheckedChange = {
-                        showProgress = it
-                        context.putPrefBoolean(PreferKey.blockRuleShowProgress, it)
-                        onShowProgressChanged(it)
-                    })
+                    showProgress = it
+                    context.putPrefBoolean(PreferKey.blockRuleShowProgress, it)
+                    onShowProgressChanged(it)
+                })
             }
             Row(
                 modifier = Modifier
@@ -473,44 +473,43 @@ private fun BlockRuleConfigContent(
             BlockRuleStore.getMatchedRules(context, allBooks, sourceUrl)
         }
         AlertDialog(
-    onDismissRequest = { showActiveRules = false },
-    title = {
-        Text(text = stringResource(R.string.explore_block_rule_active_rules), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                    if (activeMatchedRules.isEmpty()) {
-                        Text(
-                            text = stringResource(R.string.explore_block_rule_active_rules_empty),
-                            style = MaterialTheme.typography.bodyLarge.copy(
-                                fontFamily = LocalAppFonts.current.body,
-                                color = pageSecondaryTextColor(),
-                            ),
-                        )
-                    } else if (allRssArticles.isNotEmpty()) {
-                        LazyColumn(modifier = Modifier.heightIn(max = 400.dp)) {
-                            items(activeMatchedRules, key = { it.id }) { rule ->
-                                val compiled = rule.compile()
-                                val matchedArticles = allRssArticles.filter { compiled.matchesRssArticle(it) }
-                                ActiveRssRuleItem(rule = rule, matchedArticles = matchedArticles)
-                                HorizontalDivider()
-                            }
-                        }
-                    } else {
-                        LazyColumn(modifier = Modifier.heightIn(max = 400.dp)) {
-                            items(activeMatchedRules, key = { it.id }) { rule ->
-                                val compiled = rule.compile()
-                                val matchedBooks = allBooks.filter { compiled.matches(it) }
-                                ActiveRuleItem(rule = rule, matchedBooks = matchedBooks)
-                                HorizontalDivider()
-                            }
+            onDismissRequest = { showActiveRules = false },
+            title = {
+                Text(text = stringResource(R.string.explore_block_rule_active_rules), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+            },
+            text = {
+                if (activeMatchedRules.isEmpty()) {
+                    Text(
+                        text = stringResource(R.string.explore_block_rule_active_rules_empty),
+                        style = MaterialTheme.typography.bodyLarge.copy(
+                            fontFamily = LocalAppFonts.current.body,
+                            color = pageSecondaryTextColor(),
+                        ),
+                    )
+                } else if (allRssArticles.isNotEmpty()) {
+                    LazyColumn(modifier = Modifier.heightIn(max = 400.dp)) {
+                        items(activeMatchedRules, key = { it.id }) { rule ->
+                            val compiled = rule.compile()
+                            val matchedArticles = allRssArticles.filter { compiled.matchesRssArticle(it) }
+                            ActiveRssRuleItem(rule = rule, matchedArticles = matchedArticles)
+                            HorizontalDivider()
                         }
                     }
-    },
-    confirmButton = {
-        TextButton(onClick = { showActiveRules = false }) { Text(text = stringResource(R.string.confirm)) }
-    },
-)
+                } else {
+                    LazyColumn(modifier = Modifier.heightIn(max = 400.dp)) {
+                        items(activeMatchedRules, key = { it.id }) { rule ->
+                            val compiled = rule.compile()
+                            val matchedBooks = allBooks.filter { compiled.matches(it) }
+                            ActiveRuleItem(rule = rule, matchedBooks = matchedBooks)
+                            HorizontalDivider()
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showActiveRules = false }) { Text(text = stringResource(R.string.confirm)) }
+            },
+        )
     }
 }
 
@@ -553,11 +552,16 @@ private fun ActiveRuleItem(
                     ),
                 )
             }
-            Icon(imageVector = if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, contentDescription = if (expanded) {
+            Icon(
+                imageVector = if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
+                contentDescription = if (expanded) {
                     stringResource(R.string.collapse)
                 } else {
                     stringResource(R.string.expand)
-                }, modifier = Modifier.size(20.dp), tint = pageSecondaryTextColor())
+                },
+                modifier = Modifier.size(20.dp),
+                tint = pageSecondaryTextColor(),
+            )
         }
 
         // 展开后显示匹配的书籍列表
@@ -637,11 +641,16 @@ private fun ActiveRssRuleItem(
                     ),
                 )
             }
-            Icon(imageVector = if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, contentDescription = if (expanded) {
+            Icon(
+                imageVector = if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
+                contentDescription = if (expanded) {
                     stringResource(R.string.collapse)
                 } else {
                     stringResource(R.string.expand)
-                }, modifier = Modifier.size(20.dp), tint = pageSecondaryTextColor())
+                },
+                modifier = Modifier.size(20.dp),
+                tint = pageSecondaryTextColor(),
+            )
         }
 
         // 展开后显示匹配的文章列表
@@ -818,360 +827,364 @@ private fun BlockRuleEditContent(
     val rssScopeErrorText = stringResource(R.string.explore_block_rule_error_rss_scope)
 
     AlertDialog(
-    onDismissRequest = onDismiss,
-    title = {
-        Text(text = if (sourceRule.id.isBlank() || sourceRule.name.isBlank() && sourceRule.pattern.isBlank()) {
-            stringResource(R.string.explore_block_rule_add)
-        } else {
-            stringResource(R.string.explore_block_rule_edit)
-        }, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
+        onDismissRequest = onDismiss,
+        title = {
+            Text(
+                text = if (sourceRule.id.isBlank() || sourceRule.name.isBlank() && sourceRule.pattern.isBlank()) {
+                    stringResource(R.string.explore_block_rule_add)
+                } else {
+                    stringResource(R.string.explore_block_rule_edit)
+                },
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.primary,
+                maxLines = 2,
+            )
+        },
+        text = {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                // Rule name
+                OutlinedTextField(value = name, onValueChange = { name = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(text = stringResource(R.string.explore_block_rule_name_hint)) })
 
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                // Pattern + regex toggle
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    // Rule name
-                    OutlinedTextField(value = name, onValueChange = { name = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(text = stringResource(R.string.explore_block_rule_name_hint)) })
-
-                    // Pattern + regex toggle
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        OutlinedTextField(value = pattern, onValueChange = {
-                                pattern = it
-                                patternError = if (it.isNotBlank() && isRegex) {
-                                    runCatching { Regex(it) }.exceptionOrNull()?.localizedMessage
-                                } else {
-                                    null
-                                }
-                            }, modifier = Modifier.weight(1f), singleLine = true, isError = patternError != null, placeholder = { Text(text = stringResource(R.string.explore_block_rule_pattern_hint)) })
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Switch(checked = isRegex, onCheckedChange = {
-                                isRegex = it
-                                patternError = if (pattern.isNotBlank() && it) {
-                                    runCatching { Regex(pattern) }.exceptionOrNull()?.localizedMessage
-                                } else {
-                                    null
-                                }
-                            })
-                            Text(
-                                text = if (isRegex) {
-                                    stringResource(R.string.explore_block_rule_regex_mode)
-                                } else {
-                                    stringResource(R.string.explore_block_rule_keyword_mode)
-                                },
-                                style = MaterialTheme.typography.bodySmall.copy(
-                                    fontFamily = LocalAppFonts.current.body,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                ),
-                            )
+                    OutlinedTextField(value = pattern, onValueChange = {
+                        pattern = it
+                        patternError = if (it.isNotBlank() && isRegex) {
+                            runCatching { Regex(it) }.exceptionOrNull()?.localizedMessage
+                        } else {
+                            null
                         }
-                    }
-                    patternError?.let {
+                    }, modifier = Modifier.weight(1f), singleLine = true, isError = patternError != null, placeholder = { Text(text = stringResource(R.string.explore_block_rule_pattern_hint)) })
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Switch(checked = isRegex, onCheckedChange = {
+                            isRegex = it
+                            patternError = if (pattern.isNotBlank() && it) {
+                                runCatching { Regex(pattern) }.exceptionOrNull()?.localizedMessage
+                            } else {
+                                null
+                            }
+                        })
                         Text(
-                            text = it,
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                fontFamily = LocalAppFonts.current.body,
-                                color = MaterialTheme.colorScheme.error,
-                            ),
-                        )
-                    }
-
-                    // Group selection
-                    var groupExpanded by remember { mutableStateOf(false) }
-                    M3Select(
-                        value = selectedGroup,
-                        expanded = groupExpanded,
-                        onExpandedChange = { groupExpanded = it },
-                        modifier = Modifier.fillMaxWidth(),
-                        label = {
-                            Text(
-                                text = stringResource(R.string.explore_block_rule_group_default),
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    fontFamily = LocalAppFonts.current.body,
-                                ),
-                            )
-                        },
-                    ) { dismiss ->
-                        groups.forEach { group ->
-                            DropdownMenuItem(onClick = {
-                                    selectedGroup = group
-                                    dismiss()
-                                }, text = { Text(text = group) })
-                        }
-                    }
-
-                    // ===== 作用范围主开关 =====
-                    Text(
-                        text = stringResource(R.string.explore_block_rule_target_scope),
-                        style = MaterialTheme.typography.bodyLarge.copy(
-                            fontFamily = LocalAppFonts.current.body,
-                            fontWeight = FontWeight.Medium,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        ),
-                    )
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        FilterChip(
-                            selected = showBookScope,
-                            onClick = {
-                                showBookScope = !showBookScope
-                                if (showBookScope) {
-                                    noScopeError = null
-                                } else {
-                                    targetScope = 0
-                                    scope = ""
-                                    bookScopeError = null
-                                }
+                            text = if (isRegex) {
+                                stringResource(R.string.explore_block_rule_regex_mode)
+                            } else {
+                                stringResource(R.string.explore_block_rule_keyword_mode)
                             },
-                            border = null,
-                            label = { Text(text = stringResource(R.string.book_source), style = MaterialTheme.typography.labelMedium, maxLines = 1) },
-                        )
-                        FilterChip(
-                            selected = showRssScope,
-                            onClick = {
-                                showRssScope = !showRssScope
-                                if (showRssScope) {
-                                    noScopeError = null
-                                } else {
-                                    rssTargetScope = 0
-                                    rssScope = ""
-                                    rssScopeError = null
-                                }
-                            },
-                            border = null,
-                            label = { Text(text = stringResource(R.string.rss_source), style = MaterialTheme.typography.labelMedium, maxLines = 1) },
-                        )
-                    }
-
-                    noScopeError?.let {
-                        Text(
-                            text = it,
                             style = MaterialTheme.typography.bodySmall.copy(
-                                fontFamily = LocalAppFonts.current.body,
-                                color = MaterialTheme.colorScheme.error,
-                            ),
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.height(4.dp))
-                    HorizontalDivider()
-
-                    // ===== 书源作用范围子区域 =====
-                    AnimatedVisibility(visible = showBookScope) {
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text(
-                                text = stringResource(R.string.explore_block_rule_book_target_scope),
-                                style = MaterialTheme.typography.bodyLarge.copy(
-                                    fontFamily = LocalAppFonts.current.body,
-                                    fontWeight = FontWeight.Medium,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                ),
-                            )
-                            Row(
-                                modifier = Modifier.horizontalScroll(rememberScrollState()),
-                                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                            ) {
-                                val bookScopeOptions = listOf(
-                                    BlockRule.SCOPE_TITLE to stringResource(R.string.explore_block_rule_scope_title),
-                                    BlockRule.SCOPE_AUTHOR to stringResource(R.string.explore_block_rule_scope_author),
-                                    BlockRule.SCOPE_KIND to stringResource(R.string.explore_block_rule_scope_kind),
-                                    BlockRule.SCOPE_INTRO to stringResource(R.string.explore_block_rule_scope_intro),
-                                    BlockRule.SCOPE_WORD_COUNT to stringResource(R.string.explore_block_rule_scope_word_count),
-                                )
-                                bookScopeOptions.forEach { (flag, label) ->
-                                    FilterChip(
-                                        selected = (targetScope and flag) != 0,
-                                        onClick = {
-                                            targetScope = targetScope xor flag
-                                            bookScopeError = null
-                                        },
-                                        border = null,
-                                        label = { Text(text = label, style = MaterialTheme.typography.labelMedium, maxLines = 1) },
-                                    )
-                                }
-                            }
-                            bookScopeError?.let {
-                                Text(
-                                    text = it,
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        fontFamily = LocalAppFonts.current.body,
-                                        color = MaterialTheme.colorScheme.error,
-                                    ),
-                                )
-                            }
-
-                            // 作用的指定书源选择器
-                            M3Select(
-                                value = if (scope.isBlank()) {
-                                    stringResource(R.string.explore_block_rule_all_book_sources)
-                                } else {
-                                    val count = scope.split(";").map { it.trim() }.filter { it.isNotBlank() }.size
-                                    stringResource(R.string.explore_block_rule_selected_book_sources, count)
-                                },
-                                expanded = false,
-                                onExpandedChange = { if (it) showScopeSelector = true },
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clickable { showScopeSelector = true },
-                                label = {
-                                    Text(
-                                        text = stringResource(R.string.explore_block_rule_source_scope),
-                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            fontFamily = LocalAppFonts.current.body,
-                                        ),
-                                    )
-                                },
-                                content = {},
-                            )
-                        }
-                    }
-
-                    // ===== 订阅源作用范围子区域 =====
-                    AnimatedVisibility(visible = showRssScope) {
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            HorizontalDivider(modifier = Modifier.padding(top = 4.dp))
-
-                            Text(
-                                text = stringResource(R.string.explore_block_rule_rss_target_scope),
-                                style = MaterialTheme.typography.bodyLarge.copy(
-                                    fontFamily = LocalAppFonts.current.body,
-                                    fontWeight = FontWeight.Medium,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                ),
-                            )
-                            Row(
-                                modifier = Modifier.horizontalScroll(rememberScrollState()),
-                                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                            ) {
-                                val rssScopeOptions = listOf(
-                                    BlockRule.SCOPE_RSS_TITLE to stringResource(R.string.explore_block_rule_scope_rss_title),
-                                    BlockRule.SCOPE_RSS_TIME to stringResource(R.string.explore_block_rule_scope_rss_time),
-                                )
-                                rssScopeOptions.forEach { (flag, label) ->
-                                    FilterChip(
-                                        selected = (rssTargetScope and flag) != 0,
-                                        onClick = {
-                                            rssTargetScope = rssTargetScope xor flag
-                                            rssScopeError = null
-                                        },
-                                        border = null,
-                                        label = { Text(text = label, style = MaterialTheme.typography.labelMedium, maxLines = 1) },
-                                    )
-                                }
-                            }
-                            rssScopeError?.let {
-                                Text(
-                                    text = it,
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        fontFamily = LocalAppFonts.current.body,
-                                        color = MaterialTheme.colorScheme.error,
-                                    ),
-                                )
-                            }
-
-                            // 作用的指定订阅源选择器
-                            M3Select(
-                                value = if (rssScope.isBlank()) {
-                                    stringResource(R.string.explore_block_rule_all_rss_sources)
-                                } else {
-                                    val count = rssScope.split(";").map { it.trim() }.filter { it.isNotBlank() }.size
-                                    stringResource(R.string.explore_block_rule_selected_rss_sources, count)
-                                },
-                                expanded = false,
-                                onExpandedChange = { if (it) showRssScopeSelector = true },
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clickable { showRssScopeSelector = true },
-                                label = {
-                                    Text(
-                                        text = stringResource(R.string.explore_block_rule_rss_source_scope),
-                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            fontFamily = LocalAppFonts.current.body,
-                                        ),
-                                    )
-                                },
-                                content = {},
-                            )
-                        }
-                    }
-
-                    // Enabled
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.explore_block_rule_enabled),
-                            modifier = Modifier.weight(1f),
-                            style = MaterialTheme.typography.bodyLarge.copy(
                                 fontFamily = LocalAppFonts.current.body,
                                 color = MaterialTheme.colorScheme.onSurface,
                             ),
                         )
-                        Switch(checked = enabled, onCheckedChange = { enabled = it })
                     }
                 }
-    },
-    dismissButton = {
-        TextButton(onClick = onDismiss) {
-                Text(text = stringResource(R.string.cancel))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = {
-                            // 前端安全验证：必须至少选择书源或订阅源之一
-                            var hasError = false
-                            if (!showBookScope && !showRssScope) {
-                                noScopeError = noScopeErrorText
-                                hasError = true
-                            }
-                            // 已启用的作用范围必须至少选择一个子字段
-                            if (showBookScope && targetScope == 0) {
-                                bookScopeError = bookScopeErrorText
-                                hasError = true
-                            }
-                            if (showRssScope && rssTargetScope == 0) {
-                                rssScopeError = rssScopeErrorText
-                                hasError = true
-                            }
-                            if (hasError) {
-                                return@Button
-                            }
+                patternError?.let {
+                    Text(
+                        text = it,
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            fontFamily = LocalAppFonts.current.body,
+                            color = MaterialTheme.colorScheme.error,
+                        ),
+                    )
+                }
 
-                            onSave(
-                                sourceRule.copy(
-                                    id = sourceRule.id.ifBlank { UUID.randomUUID().toString() },
-                                    name = name.ifBlank { pattern },
-                                    pattern = pattern,
-                                    isRegex = isRegex,
-                                    group = selectedGroup.ifBlank { BlockRuleGroupStore.DEFAULT_GROUP },
-                                    targetScope = targetScope,
-                                    rssTargetScope = rssTargetScope,
-                                    enabled = enabled,
-                                    scope = scope.takeIf { it.isNotBlank() },
-                                    rssScope = rssScope.takeIf { it.isNotBlank() },
+                // Group selection
+                var groupExpanded by remember { mutableStateOf(false) }
+                M3Select(
+                    value = selectedGroup,
+                    expanded = groupExpanded,
+                    onExpandedChange = { groupExpanded = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    label = {
+                        Text(
+                            text = stringResource(R.string.explore_block_rule_group_default),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                fontFamily = LocalAppFonts.current.body,
+                            ),
+                        )
+                    },
+                ) { dismiss ->
+                    groups.forEach { group ->
+                        DropdownMenuItem(onClick = {
+                            selectedGroup = group
+                            dismiss()
+                        }, text = { Text(text = group) })
+                    }
+                }
+
+                // ===== 作用范围主开关 =====
+                Text(
+                    text = stringResource(R.string.explore_block_rule_target_scope),
+                    style = MaterialTheme.typography.bodyLarge.copy(
+                        fontFamily = LocalAppFonts.current.body,
+                        fontWeight = FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    ),
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    FilterChip(
+                        selected = showBookScope,
+                        onClick = {
+                            showBookScope = !showBookScope
+                            if (showBookScope) {
+                                noScopeError = null
+                            } else {
+                                targetScope = 0
+                                scope = ""
+                                bookScopeError = null
+                            }
+                        },
+                        border = null,
+                        label = { Text(text = stringResource(R.string.book_source), style = MaterialTheme.typography.labelMedium, maxLines = 1) },
+                    )
+                    FilterChip(
+                        selected = showRssScope,
+                        onClick = {
+                            showRssScope = !showRssScope
+                            if (showRssScope) {
+                                noScopeError = null
+                            } else {
+                                rssTargetScope = 0
+                                rssScope = ""
+                                rssScopeError = null
+                            }
+                        },
+                        border = null,
+                        label = { Text(text = stringResource(R.string.rss_source), style = MaterialTheme.typography.labelMedium, maxLines = 1) },
+                    )
+                }
+
+                noScopeError?.let {
+                    Text(
+                        text = it,
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            fontFamily = LocalAppFonts.current.body,
+                            color = MaterialTheme.colorScheme.error,
+                        ),
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(4.dp))
+                HorizontalDivider()
+
+                // ===== 书源作用范围子区域 =====
+                AnimatedVisibility(visible = showBookScope) {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(
+                            text = stringResource(R.string.explore_block_rule_book_target_scope),
+                            style = MaterialTheme.typography.bodyLarge.copy(
+                                fontFamily = LocalAppFonts.current.body,
+                                fontWeight = FontWeight.Medium,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            ),
+                        )
+                        Row(
+                            modifier = Modifier.horizontalScroll(rememberScrollState()),
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            val bookScopeOptions = listOf(
+                                BlockRule.SCOPE_TITLE to stringResource(R.string.explore_block_rule_scope_title),
+                                BlockRule.SCOPE_AUTHOR to stringResource(R.string.explore_block_rule_scope_author),
+                                BlockRule.SCOPE_KIND to stringResource(R.string.explore_block_rule_scope_kind),
+                                BlockRule.SCOPE_INTRO to stringResource(R.string.explore_block_rule_scope_intro),
+                                BlockRule.SCOPE_WORD_COUNT to stringResource(R.string.explore_block_rule_scope_word_count),
+                            )
+                            bookScopeOptions.forEach { (flag, label) ->
+                                FilterChip(
+                                    selected = (targetScope and flag) != 0,
+                                    onClick = {
+                                        targetScope = targetScope xor flag
+                                        bookScopeError = null
+                                    },
+                                    border = null,
+                                    label = { Text(text = label, style = MaterialTheme.typography.labelMedium, maxLines = 1) },
+                                )
+                            }
+                        }
+                        bookScopeError?.let {
+                            Text(
+                                text = it,
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    fontFamily = LocalAppFonts.current.body,
+                                    color = MaterialTheme.colorScheme.error,
                                 ),
                             )
-                        },
+                        }
+
+                        // 作用的指定书源选择器
+                        M3Select(
+                            value = if (scope.isBlank()) {
+                                stringResource(R.string.explore_block_rule_all_book_sources)
+                            } else {
+                                val count = scope.split(";").map { it.trim() }.filter { it.isNotBlank() }.size
+                                stringResource(R.string.explore_block_rule_selected_book_sources, count)
+                            },
+                            expanded = false,
+                            onExpandedChange = { if (it) showScopeSelector = true },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { showScopeSelector = true },
+                            label = {
+                                Text(
+                                    text = stringResource(R.string.explore_block_rule_source_scope),
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        fontFamily = LocalAppFonts.current.body,
+                                    ),
+                                )
+                            },
+                            content = {},
+                        )
+                    }
+                }
+
+                // ===== 订阅源作用范围子区域 =====
+                AnimatedVisibility(visible = showRssScope) {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        HorizontalDivider(modifier = Modifier.padding(top = 4.dp))
+
+                        Text(
+                            text = stringResource(R.string.explore_block_rule_rss_target_scope),
+                            style = MaterialTheme.typography.bodyLarge.copy(
+                                fontFamily = LocalAppFonts.current.body,
+                                fontWeight = FontWeight.Medium,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            ),
+                        )
+                        Row(
+                            modifier = Modifier.horizontalScroll(rememberScrollState()),
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            val rssScopeOptions = listOf(
+                                BlockRule.SCOPE_RSS_TITLE to stringResource(R.string.explore_block_rule_scope_rss_title),
+                                BlockRule.SCOPE_RSS_TIME to stringResource(R.string.explore_block_rule_scope_rss_time),
+                            )
+                            rssScopeOptions.forEach { (flag, label) ->
+                                FilterChip(
+                                    selected = (rssTargetScope and flag) != 0,
+                                    onClick = {
+                                        rssTargetScope = rssTargetScope xor flag
+                                        rssScopeError = null
+                                    },
+                                    border = null,
+                                    label = { Text(text = label, style = MaterialTheme.typography.labelMedium, maxLines = 1) },
+                                )
+                            }
+                        }
+                        rssScopeError?.let {
+                            Text(
+                                text = it,
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    fontFamily = LocalAppFonts.current.body,
+                                    color = MaterialTheme.colorScheme.error,
+                                ),
+                            )
+                        }
+
+                        // 作用的指定订阅源选择器
+                        M3Select(
+                            value = if (rssScope.isBlank()) {
+                                stringResource(R.string.explore_block_rule_all_rss_sources)
+                            } else {
+                                val count = rssScope.split(";").map { it.trim() }.filter { it.isNotBlank() }.size
+                                stringResource(R.string.explore_block_rule_selected_rss_sources, count)
+                            },
+                            expanded = false,
+                            onExpandedChange = { if (it) showRssScopeSelector = true },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { showRssScopeSelector = true },
+                            label = {
+                                Text(
+                                    text = stringResource(R.string.explore_block_rule_rss_source_scope),
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        fontFamily = LocalAppFonts.current.body,
+                                    ),
+                                )
+                            },
+                            content = {},
+                        )
+                    }
+                }
+
+                // Enabled
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = stringResource(R.string.explore_block_rule_enabled),
+                        modifier = Modifier.weight(1f),
+                        style = MaterialTheme.typography.bodyLarge.copy(
+                            fontFamily = LocalAppFonts.current.body,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        ),
+                    )
+                    Switch(checked = enabled, onCheckedChange = { enabled = it })
+                }
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(text = stringResource(R.string.cancel))
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = {
+                    // 前端安全验证：必须至少选择书源或订阅源之一
+                    var hasError = false
+                    if (!showBookScope && !showRssScope) {
+                        noScopeError = noScopeErrorText
+                        hasError = true
+                    }
+                    // 已启用的作用范围必须至少选择一个子字段
+                    if (showBookScope && targetScope == 0) {
+                        bookScopeError = bookScopeErrorText
+                        hasError = true
+                    }
+                    if (showRssScope && rssTargetScope == 0) {
+                        rssScopeError = rssScopeErrorText
+                        hasError = true
+                    }
+                    if (hasError) {
+                        return@Button
+                    }
+
+                    onSave(
+                        sourceRule.copy(
+                            id = sourceRule.id.ifBlank { UUID.randomUUID().toString() },
+                            name = name.ifBlank { pattern },
+                            pattern = pattern,
+                            isRegex = isRegex,
+                            group = selectedGroup.ifBlank { BlockRuleGroupStore.DEFAULT_GROUP },
+                            targetScope = targetScope,
+                            rssTargetScope = rssTargetScope,
+                            enabled = enabled,
+                            scope = scope.takeIf { it.isNotBlank() },
+                            rssScope = rssScope.takeIf { it.isNotBlank() },
+                        ),
+                    )
+                },
                 enabled = pattern.isNotBlank() && patternError == null,
             ) {
                 Text(text = stringResource(R.string.confirm))
             }
-    },
-)
+        },
+    )
 
     // 作用的书源选择器弹窗
     if (showScopeSelector) {
@@ -1243,30 +1256,30 @@ private fun BlockRuleGroupManageContent(
     inputDialog?.let { dialog ->
         var inputName by remember { mutableStateOf(dialog.initialName) }
         AlertDialog(
-    onDismissRequest = { inputDialog = null },
-    title = {
-        Text(text = dialog.title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-                    OutlinedTextField(value = inputName, onValueChange = { inputName = it }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-    },
-    dismissButton = {
-        TextButton(onClick = { inputDialog = null }) {
-                Text(text = stringResource(R.string.cancel))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = {
-                                dialog.onConfirm(inputName.trim())
-                                inputDialog = null
-                            },
-                enabled = inputName.isNotBlank(),
-            ) {
-                Text(text = stringResource(R.string.confirm))
-            }
-    },
-)
+            onDismissRequest = { inputDialog = null },
+            title = {
+                Text(text = dialog.title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+            },
+            text = {
+                OutlinedTextField(value = inputName, onValueChange = { inputName = it }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+            },
+            dismissButton = {
+                TextButton(onClick = { inputDialog = null }) {
+                    Text(text = stringResource(R.string.cancel))
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        dialog.onConfirm(inputName.trim())
+                        inputDialog = null
+                    },
+                    enabled = inputName.isNotBlank(),
+                ) {
+                    Text(text = stringResource(R.string.confirm))
+                }
+            },
+        )
     }
 
     // Delete confirm dialog
@@ -1286,63 +1299,62 @@ private fun BlockRuleGroupManageContent(
     }
 
     AlertDialog(
-    onDismissRequest = onDismiss,
-    title = {
-        Text(text = stringResource(R.string.explore_block_rule_group_manage), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                LazyColumn(modifier = Modifier.heightIn(max = 400.dp)) {
-                    items(localGroups, key = { it }) { group ->
-                        val isReserved = BlockRuleGroupStore.isReservedGroup(group)
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 4.dp, vertical = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Icon(imageVector = Icons.Outlined.Folder, contentDescription = null, tint = if (isReserved) pageSecondaryTextColor() else MaterialTheme.colorScheme.primary)
-                            Spacer(modifier = Modifier.width(12.dp))
-                            Text(
-                                text = group,
-                                modifier = Modifier.weight(1f),
-                                style = MaterialTheme.typography.bodyLarge.copy(
-                                    fontFamily = LocalAppFonts.current.body,
-                                    color = if (isReserved) pageSecondaryTextColor() else MaterialTheme.colorScheme.onSurface,
-                                ),
-                            )
-                            if (!isReserved) {
-                                Row {
-                                    IconButton(onClick = {
-                                        inputDialog = GroupInput(renameGroupTitle, group) { newName ->
-                                            onRenameGroup(group, newName)
-                                            localGroups = localGroups.map { if (it == group) newName else it }
-                                        }
-                                    }) {
-                                        Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.explore_block_rule_rename))
+        onDismissRequest = onDismiss,
+        title = {
+            Text(text = stringResource(R.string.explore_block_rule_group_manage), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            LazyColumn(modifier = Modifier.heightIn(max = 400.dp)) {
+                items(localGroups, key = { it }) { group ->
+                    val isReserved = BlockRuleGroupStore.isReservedGroup(group)
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 4.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(imageVector = Icons.Outlined.Folder, contentDescription = null, tint = if (isReserved) pageSecondaryTextColor() else MaterialTheme.colorScheme.primary)
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Text(
+                            text = group,
+                            modifier = Modifier.weight(1f),
+                            style = MaterialTheme.typography.bodyLarge.copy(
+                                fontFamily = LocalAppFonts.current.body,
+                                color = if (isReserved) pageSecondaryTextColor() else MaterialTheme.colorScheme.onSurface,
+                            ),
+                        )
+                        if (!isReserved) {
+                            Row {
+                                IconButton(onClick = {
+                                    inputDialog = GroupInput(renameGroupTitle, group) { newName ->
+                                        onRenameGroup(group, newName)
+                                        localGroups = localGroups.map { if (it == group) newName else it }
                                     }
-                                    IconButton(onClick = { deleteDialog = group }) {
-                                        Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.delete))
-                                    }
+                                }) {
+                                    Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.explore_block_rule_rename))
+                                }
+                                IconButton(onClick = { deleteDialog = group }) {
+                                    Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.delete))
                                 }
                             }
                         }
-                        HorizontalDivider()
                     }
+                    HorizontalDivider()
                 }
-    },
-    dismissButton = {
-        TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.cancel)) }
-    },
-    confirmButton = {
-        TextButton(onClick = {
-                            inputDialog = GroupInput(addGroupTitle) { name ->
-                                onAddGroup(name)
-                                localGroups = (localGroups + name).distinct()
-                            }
-                        }) { Text(text = stringResource(R.string.add)) }
-    },
-)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.cancel)) }
+        },
+        confirmButton = {
+            TextButton(onClick = {
+                inputDialog = GroupInput(addGroupTitle) { name ->
+                    onAddGroup(name)
+                    localGroups = (localGroups + name).distinct()
+                }
+            }) { Text(text = stringResource(R.string.add)) }
+        },
+    )
 }
 
 /**
@@ -1397,145 +1409,144 @@ private fun BookSourceSelectorDialog(
     }
 
     AlertDialog(
-    onDismissRequest = onDismiss,
-    title = {
-        Text(text = title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
+        onDismissRequest = onDismiss,
+        title = {
+            Text(text = title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            if (isLoading) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(120.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    CircularProgressIndicator()
+                }
+            } else if (allSources.isEmpty()) {
+                Text(
+                    text = stringResource(R.string.explore_block_rule_no_book_sources),
+                    style = MaterialTheme.typography.bodyLarge.copy(
+                        fontFamily = LocalAppFonts.current.body,
+                        color = pageSecondaryTextColor(),
+                    ),
+                )
+            } else {
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    // 搜索框
+                    OutlinedTextField(value = searchQuery, onValueChange = { searchQuery = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(text = stringResource(R.string.explore_block_rule_search_book_source_hint)) })
 
-                if (isLoading) {
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    // 全选 / 反选按钮 + 已选计数
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        TextButton(onClick = {
+                            selectedUrls = filteredSources.map { it.bookSourceUrl }.toSet()
+                        }, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.select_all)) }
+                        TextButton(onClick = {
+                            val filteredUrls = filteredSources.map { it.bookSourceUrl }.toSet()
+                            val newSelected = selectedUrls.toMutableSet()
+                            filteredUrls.forEach { url ->
+                                if (url in newSelected) newSelected.remove(url) else newSelected.add(url)
+                            }
+                            selectedUrls = newSelected
+                        }) { Text(text = stringResource(R.string.explore_block_rule_invert_select)) }
+                        Spacer(modifier = Modifier.weight(1f))
+                        Text(
+                            text = "${selectedUrls.size}/${allSources.size}",
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                fontFamily = LocalAppFonts.current.body,
+                                color = pageSecondaryTextColor(),
+                            ),
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(4.dp))
+
+                    // 书源列表 + 滚动条
+                    val listState = rememberLazyListState()
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(120.dp),
-                        contentAlignment = Alignment.Center,
+                            .heightIn(max = 400.dp),
                     ) {
-                        CircularProgressIndicator()
-                    }
-                } else if (allSources.isEmpty()) {
-                    Text(
-                        text = stringResource(R.string.explore_block_rule_no_book_sources),
-                        style = MaterialTheme.typography.bodyLarge.copy(
-                            fontFamily = LocalAppFonts.current.body,
-                            color = pageSecondaryTextColor(),
-                        ),
-                    )
-                } else {
-                    Column(modifier = Modifier.fillMaxWidth()) {
-                        // 搜索框
-                        OutlinedTextField(value = searchQuery, onValueChange = { searchQuery = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(text = stringResource(R.string.explore_block_rule_search_book_source_hint)) })
-
-                        Spacer(modifier = Modifier.height(8.dp))
-
-                        // 全选 / 反选按钮 + 已选计数
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            TextButton(onClick = {
-                                    selectedUrls = filteredSources.map { it.bookSourceUrl }.toSet()
-                                }, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.select_all)) }
-                            TextButton(onClick = {
-                                    val filteredUrls = filteredSources.map { it.bookSourceUrl }.toSet()
-                                    val newSelected = selectedUrls.toMutableSet()
-                                    filteredUrls.forEach { url ->
-                                        if (url in newSelected) newSelected.remove(url) else newSelected.add(url)
-                                    }
-                                    selectedUrls = newSelected
-                                }) { Text(text = stringResource(R.string.explore_block_rule_invert_select)) }
-                            Spacer(modifier = Modifier.weight(1f))
-                            Text(
-                                text = "${selectedUrls.size}/${allSources.size}",
-                                style = MaterialTheme.typography.bodySmall.copy(
-                                    fontFamily = LocalAppFonts.current.body,
-                                    color = pageSecondaryTextColor(),
-                                ),
-                            )
-                        }
-
-                        Spacer(modifier = Modifier.height(4.dp))
-
-                        // 书源列表 + 滚动条
-                        val listState = rememberLazyListState()
-                        Box(
+                        LazyColumn(
+                            state = listState,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .heightIn(max = 400.dp),
+                                .align(Alignment.CenterStart),
                         ) {
-                            LazyColumn(
-                                state = listState,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .align(Alignment.CenterStart),
-                            ) {
-                                items(filteredSources, key = { it.bookSourceUrl }) { source ->
-                                    Row(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .clickable {
-                                                selectedUrls = if (source.bookSourceUrl in selectedUrls) {
-                                                    selectedUrls - source.bookSourceUrl
-                                                } else {
-                                                    selectedUrls + source.bookSourceUrl
-                                                }
+                            items(filteredSources, key = { it.bookSourceUrl }) { source ->
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clickable {
+                                            selectedUrls = if (source.bookSourceUrl in selectedUrls) {
+                                                selectedUrls - source.bookSourceUrl
+                                            } else {
+                                                selectedUrls + source.bookSourceUrl
                                             }
-                                            .padding(vertical = 2.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                    ) {
-                                        Checkbox(checked = source.bookSourceUrl in selectedUrls, onCheckedChange = { checked ->
-                                                selectedUrls = if (checked) {
-                                                    selectedUrls + source.bookSourceUrl
-                                                } else {
-                                                    selectedUrls - source.bookSourceUrl
-                                                }
-                                            },)
-                                        Spacer(modifier = Modifier.width(AppSpacing.sm))
-                                        Column(modifier = Modifier.weight(1f)) {
+                                        }
+                                        .padding(vertical = 2.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Checkbox(checked = source.bookSourceUrl in selectedUrls, onCheckedChange = { checked ->
+                                        selectedUrls = if (checked) {
+                                            selectedUrls + source.bookSourceUrl
+                                        } else {
+                                            selectedUrls - source.bookSourceUrl
+                                        }
+                                    })
+                                    Spacer(modifier = Modifier.width(AppSpacing.sm))
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(
+                                            text = source.bookSourceName.ifBlank { source.bookSourceUrl },
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                            style = MaterialTheme.typography.bodyLarge.copy(
+                                                fontFamily = LocalAppFonts.current.body,
+                                                color = MaterialTheme.colorScheme.onSurface,
+                                            ),
+                                        )
+                                        if (source.bookSourceName.isNotBlank()) {
                                             Text(
-                                                text = source.bookSourceName.ifBlank { source.bookSourceUrl },
+                                                text = source.bookSourceUrl,
                                                 maxLines = 1,
                                                 overflow = TextOverflow.Ellipsis,
-                                                style = MaterialTheme.typography.bodyLarge.copy(
+                                                style = MaterialTheme.typography.bodySmall.copy(
                                                     fontFamily = LocalAppFonts.current.body,
-                                                    color = MaterialTheme.colorScheme.onSurface,
+                                                    color = pageSecondaryTextColor(),
                                                 ),
                                             )
-                                            if (source.bookSourceName.isNotBlank()) {
-                                                Text(
-                                                    text = source.bookSourceUrl,
-                                                    maxLines = 1,
-                                                    overflow = TextOverflow.Ellipsis,
-                                                    style = MaterialTheme.typography.bodySmall.copy(
-                                                        fontFamily = LocalAppFonts.current.body,
-                                                        color = pageSecondaryTextColor(),
-                                                    ),
-                                                )
-                                            }
                                         }
                                     }
                                 }
                             }
-                            VerticalScrollbar(
-                                state = listState,
-                                modifier = Modifier.align(Alignment.CenterEnd),
-                            )
                         }
+                        VerticalScrollbar(
+                            state = listState,
+                            modifier = Modifier.align(Alignment.CenterEnd),
+                        )
                     }
                 }
-    },
-    dismissButton = {
-        TextButton(onClick = onDismiss) {
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
                 Text(text = stringResource(R.string.cancel))
             }
-    },
-    confirmButton = {
-        Button(
+        },
+        confirmButton = {
+            Button(
                 onClick = { onConfirm(selectedUrls) },
             ) {
                 Text(text = stringResource(R.string.confirm))
             }
-    },
-)
+        },
+    )
 }
 
 /**
@@ -1590,145 +1601,144 @@ private fun RssSourceSelectorDialog(
     }
 
     AlertDialog(
-    onDismissRequest = onDismiss,
-    title = {
-        Text(text = title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
+        onDismissRequest = onDismiss,
+        title = {
+            Text(text = title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            if (isLoading) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(120.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    CircularProgressIndicator()
+                }
+            } else if (allSources.isEmpty()) {
+                Text(
+                    text = stringResource(R.string.explore_block_rule_no_rss_sources),
+                    style = MaterialTheme.typography.bodyLarge.copy(
+                        fontFamily = LocalAppFonts.current.body,
+                        color = pageSecondaryTextColor(),
+                    ),
+                )
+            } else {
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    // 搜索框
+                    OutlinedTextField(value = searchQuery, onValueChange = { searchQuery = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(text = stringResource(R.string.explore_block_rule_search_rss_source_hint)) })
 
-                if (isLoading) {
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    // 全选 / 反选按钮 + 已选计数
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        TextButton(onClick = {
+                            selectedUrls = filteredSources.map { it.sourceUrl }.toSet()
+                        }, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.select_all)) }
+                        TextButton(onClick = {
+                            val filteredUrls = filteredSources.map { it.sourceUrl }.toSet()
+                            val newSelected = selectedUrls.toMutableSet()
+                            filteredUrls.forEach { url ->
+                                if (url in newSelected) newSelected.remove(url) else newSelected.add(url)
+                            }
+                            selectedUrls = newSelected
+                        }) { Text(text = stringResource(R.string.explore_block_rule_invert_select)) }
+                        Spacer(modifier = Modifier.weight(1f))
+                        Text(
+                            text = "${selectedUrls.size}/${allSources.size}",
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                fontFamily = LocalAppFonts.current.body,
+                                color = pageSecondaryTextColor(),
+                            ),
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(4.dp))
+
+                    // 订阅源列表 + 滚动条
+                    val listState = rememberLazyListState()
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(120.dp),
-                        contentAlignment = Alignment.Center,
+                            .heightIn(max = 400.dp),
                     ) {
-                        CircularProgressIndicator()
-                    }
-                } else if (allSources.isEmpty()) {
-                    Text(
-                        text = stringResource(R.string.explore_block_rule_no_rss_sources),
-                        style = MaterialTheme.typography.bodyLarge.copy(
-                            fontFamily = LocalAppFonts.current.body,
-                            color = pageSecondaryTextColor(),
-                        ),
-                    )
-                } else {
-                    Column(modifier = Modifier.fillMaxWidth()) {
-                        // 搜索框
-                        OutlinedTextField(value = searchQuery, onValueChange = { searchQuery = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(text = stringResource(R.string.explore_block_rule_search_rss_source_hint)) })
-
-                        Spacer(modifier = Modifier.height(8.dp))
-
-                        // 全选 / 反选按钮 + 已选计数
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            TextButton(onClick = {
-                                    selectedUrls = filteredSources.map { it.sourceUrl }.toSet()
-                                }, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.select_all)) }
-                            TextButton(onClick = {
-                                    val filteredUrls = filteredSources.map { it.sourceUrl }.toSet()
-                                    val newSelected = selectedUrls.toMutableSet()
-                                    filteredUrls.forEach { url ->
-                                        if (url in newSelected) newSelected.remove(url) else newSelected.add(url)
-                                    }
-                                    selectedUrls = newSelected
-                                }) { Text(text = stringResource(R.string.explore_block_rule_invert_select)) }
-                            Spacer(modifier = Modifier.weight(1f))
-                            Text(
-                                text = "${selectedUrls.size}/${allSources.size}",
-                                style = MaterialTheme.typography.bodySmall.copy(
-                                    fontFamily = LocalAppFonts.current.body,
-                                    color = pageSecondaryTextColor(),
-                                ),
-                            )
-                        }
-
-                        Spacer(modifier = Modifier.height(4.dp))
-
-                        // 订阅源列表 + 滚动条
-                        val listState = rememberLazyListState()
-                        Box(
+                        LazyColumn(
+                            state = listState,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .heightIn(max = 400.dp),
+                                .align(Alignment.CenterStart),
                         ) {
-                            LazyColumn(
-                                state = listState,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .align(Alignment.CenterStart),
-                            ) {
-                                items(filteredSources, key = { it.sourceUrl }) { source ->
-                                    Row(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .clickable {
-                                                selectedUrls = if (source.sourceUrl in selectedUrls) {
-                                                    selectedUrls - source.sourceUrl
-                                                } else {
-                                                    selectedUrls + source.sourceUrl
-                                                }
+                            items(filteredSources, key = { it.sourceUrl }) { source ->
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clickable {
+                                            selectedUrls = if (source.sourceUrl in selectedUrls) {
+                                                selectedUrls - source.sourceUrl
+                                            } else {
+                                                selectedUrls + source.sourceUrl
                                             }
-                                            .padding(vertical = 2.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                    ) {
-                                        Checkbox(checked = source.sourceUrl in selectedUrls, onCheckedChange = { checked ->
-                                                selectedUrls = if (checked) {
-                                                    selectedUrls + source.sourceUrl
-                                                } else {
-                                                    selectedUrls - source.sourceUrl
-                                                }
-                                            },)
-                                        Spacer(modifier = Modifier.width(AppSpacing.sm))
-                                        Column(modifier = Modifier.weight(1f)) {
+                                        }
+                                        .padding(vertical = 2.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Checkbox(checked = source.sourceUrl in selectedUrls, onCheckedChange = { checked ->
+                                        selectedUrls = if (checked) {
+                                            selectedUrls + source.sourceUrl
+                                        } else {
+                                            selectedUrls - source.sourceUrl
+                                        }
+                                    })
+                                    Spacer(modifier = Modifier.width(AppSpacing.sm))
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(
+                                            text = source.sourceName.ifBlank { source.sourceUrl },
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                            style = MaterialTheme.typography.bodyLarge.copy(
+                                                fontFamily = LocalAppFonts.current.body,
+                                                color = MaterialTheme.colorScheme.onSurface,
+                                            ),
+                                        )
+                                        if (source.sourceName.isNotBlank()) {
                                             Text(
-                                                text = source.sourceName.ifBlank { source.sourceUrl },
+                                                text = source.sourceUrl,
                                                 maxLines = 1,
                                                 overflow = TextOverflow.Ellipsis,
-                                                style = MaterialTheme.typography.bodyLarge.copy(
+                                                style = MaterialTheme.typography.bodySmall.copy(
                                                     fontFamily = LocalAppFonts.current.body,
-                                                    color = MaterialTheme.colorScheme.onSurface,
+                                                    color = pageSecondaryTextColor(),
                                                 ),
                                             )
-                                            if (source.sourceName.isNotBlank()) {
-                                                Text(
-                                                    text = source.sourceUrl,
-                                                    maxLines = 1,
-                                                    overflow = TextOverflow.Ellipsis,
-                                                    style = MaterialTheme.typography.bodySmall.copy(
-                                                        fontFamily = LocalAppFonts.current.body,
-                                                        color = pageSecondaryTextColor(),
-                                                    ),
-                                                )
-                                            }
                                         }
                                     }
                                 }
                             }
-                            VerticalScrollbar(
-                                state = listState,
-                                modifier = Modifier.align(Alignment.CenterEnd),
-                            )
                         }
+                        VerticalScrollbar(
+                            state = listState,
+                            modifier = Modifier.align(Alignment.CenterEnd),
+                        )
                     }
                 }
-    },
-    dismissButton = {
-        TextButton(onClick = onDismiss) {
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
                 Text(text = stringResource(R.string.cancel))
             }
-    },
-    confirmButton = {
-        Button(
+        },
+        confirmButton = {
+            Button(
                 onClick = { onConfirm(selectedUrls) },
             ) {
                 Text(text = stringResource(R.string.confirm))
             }
-    },
-)
+        },
+    )
 }
 
 /**

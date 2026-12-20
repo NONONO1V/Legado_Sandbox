@@ -58,11 +58,9 @@ object Rss {
         rssSource: RssSource,
         page: Int,
         key: String? = null,
-        context: CoroutineContext = Dispatchers.IO
-    ): Coroutine<Pair<MutableList<RssArticle>, String?>> {
-        return Coroutine.async(scope, context) {
-            getArticlesAwait(sortName, sortUrl, rssSource, page, key)
-        }
+        context: CoroutineContext = Dispatchers.IO,
+    ): Coroutine<Pair<MutableList<RssArticle>, String?>> = Coroutine.async(scope, context) {
+        getArticlesAwait(sortName, sortUrl, rssSource, page, key)
     }
 
     /**
@@ -83,7 +81,7 @@ object Rss {
         sortUrl: String,
         rssSource: RssSource,
         page: Int,
-        key: String? = null
+        key: String? = null,
     ): Pair<MutableList<RssArticle>, String?> {
         val recorder = RssExecutionRecorder
 
@@ -95,8 +93,11 @@ object Rss {
         recorder.checkWithValidation(
             RssExecutionStep.SOURCE_URL,
             rssSource.sourceUrl,
-            if (rssSource.sourceUrl.isAbsUrl()) true to ""
-            else false to "不是合法的 URL（缺少 http:// 或 https://）"
+            if (rssSource.sourceUrl.isAbsUrl()) {
+                true to ""
+            } else {
+                false to "不是合法的 URL（缺少 http:// 或 https://）"
+            },
         )
         recorder.check(RssExecutionStep.SOURCE_ICON, rssSource.sourceIcon)
         recorder.check(RssExecutionStep.SOURCE_GROUP, rssSource.sourceGroup)
@@ -122,13 +123,13 @@ object Rss {
             source = rssSource,
             ruleData = ruleData,
             coroutineContext = currentCoroutineContext(),
-            hasLoginHeader = false
+            hasLoginHeader = false,
         )
         analyzeUrl.localDebug = Debug.isLocalDebug(rssSource.sourceUrl)
         val checkJs = rssSource.loginCheckJs
         val res = kotlin.runCatching {
             analyzeUrl.getStrResponseAwait().let {
-                if (!checkJs.isNullOrBlank()) { //检测源是否已登录
+                if (!checkJs.isNullOrBlank()) { // 检测源是否已登录
                     analyzeUrl.evalJS(checkJs, it) as StrResponse
                 } else {
                     it
@@ -140,27 +141,39 @@ object Rss {
                 try {
                     (analyzeUrl.evalJS(checkJs, errResponse) as StrResponse).also {
                         if (it.code() == 500) {
-                            recorder.failed(RssExecutionStep.NETWORK_REQUEST, throwable.message ?: "网络请求失败",
-                                System.currentTimeMillis() - netStart)
+                            recorder.failed(
+                                RssExecutionStep.NETWORK_REQUEST,
+                                throwable.message ?: "网络请求失败",
+                                System.currentTimeMillis() - netStart,
+                            )
                             recorder.endSession()
                             throw throwable
                         }
                     }
                 } catch (e: Throwable) {
-                    recorder.failed(RssExecutionStep.NETWORK_REQUEST, e.message ?: "登录检测异常",
-                        System.currentTimeMillis() - netStart)
+                    recorder.failed(
+                        RssExecutionStep.NETWORK_REQUEST,
+                        e.message ?: "登录检测异常",
+                        System.currentTimeMillis() - netStart,
+                    )
                     recorder.endSession()
                     throw throwable
                 }
             } else {
-                recorder.failed(RssExecutionStep.NETWORK_REQUEST, throwable.message ?: "网络请求失败",
-                    System.currentTimeMillis() - netStart)
+                recorder.failed(
+                    RssExecutionStep.NETWORK_REQUEST,
+                    throwable.message ?: "网络请求失败",
+                    System.currentTimeMillis() - netStart,
+                )
                 recorder.endSession()
                 throw throwable
             }
         }
-        recorder.success(RssExecutionStep.NETWORK_REQUEST,
-            detail = analyzeUrl.ruleUrl, duration = System.currentTimeMillis() - netStart)
+        recorder.success(
+            RssExecutionStep.NETWORK_REQUEST,
+            detail = analyzeUrl.ruleUrl,
+            duration = System.currentTimeMillis() - netStart,
+        )
         val netDuration = System.currentTimeMillis() - netStart
         // 记录网络请求详情到 FlowLogRecorder，用于调试日志展示
         FlowLogRecorder.logNetwork(
@@ -172,7 +185,7 @@ object Rss {
             duration = netDuration,
             detail = "响应大小: ${res.body?.length ?: 0} 字节",
             requestHeaders = analyzeUrl.headerMap,
-            cookies = analyzeUrl.headerMap["Cookie"]
+            cookies = analyzeUrl.headerMap["Cookie"],
         )
         checkRedirect(rssSource, res)
         Debug.log(rssSource.sourceUrl, "≡获取成功:${analyzeUrl.ruleUrl}", category = DebugCategory.RSS)
@@ -201,11 +214,9 @@ object Rss {
         rssArticle: RssArticle,
         ruleContent: String,
         rssSource: RssSource,
-        context: CoroutineContext = Dispatchers.IO
-    ): Coroutine<String> {
-        return Coroutine.async(scope, context) {
-            getContentAwait(rssArticle, ruleContent, rssSource)
-        }
+        context: CoroutineContext = Dispatchers.IO,
+    ): Coroutine<String> = Coroutine.async(scope, context) {
+        getContentAwait(rssArticle, ruleContent, rssSource)
     }
 
     /**
@@ -230,7 +241,7 @@ object Rss {
             source = rssSource,
             ruleData = rssArticle,
             coroutineContext = currentCoroutineContext(),
-            hasLoginHeader = false
+            hasLoginHeader = false,
         )
         analyzeUrl.localDebug = Debug.isLocalDebug(rssSource.sourceUrl)
         val checkJs = rssSource.loginCheckJs
@@ -253,7 +264,7 @@ object Rss {
                 duration = netDuration,
                 error = throwable,
                 requestHeaders = analyzeUrl.headerMap,
-                cookies = analyzeUrl.headerMap["Cookie"]
+                cookies = analyzeUrl.headerMap["Cookie"],
             )
             if (!checkJs.isNullOrBlank()) {
                 val errResponse = analyzeUrl.getErrStrResponse(throwable)
@@ -281,7 +292,7 @@ object Rss {
             duration = netDuration,
             detail = "响应大小: ${res.body?.length ?: 0} 字节",
             requestHeaders = analyzeUrl.headerMap,
-            cookies = analyzeUrl.headerMap["Cookie"]
+            cookies = analyzeUrl.headerMap["Cookie"],
         )
         checkRedirect(rssSource, res)
         Debug.log(rssSource.sourceUrl, "≡获取成功:${rssSource.sourceUrl}", category = DebugCategory.RSS)

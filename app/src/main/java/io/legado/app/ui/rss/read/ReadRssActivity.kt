@@ -801,9 +801,7 @@ class ReadRssActivity :
             webView: WebView?,
             filePathCallback: ValueCallback<Array<Uri>>?,
             fileChooserParams: FileChooserParams?,
-        ): Boolean {
-            return fileChooserHelper.onShowFileChooser(filePathCallback, fileChooserParams)
-        }
+        ): Boolean = fileChooserHelper.onShowFileChooser(filePathCallback, fileChooserParams)
 
         /* 覆盖window.close() */
         override fun onCloseWindow(window: WebView?) {

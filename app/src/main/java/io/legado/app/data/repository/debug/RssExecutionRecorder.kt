@@ -29,14 +29,15 @@ object RssExecutionRecorder {
 
     private val _recordsFlow = MutableSharedFlow<List<RssExecutionRecord>>(
         replay = 1,
-        extraBufferCapacity = 16
+        extraBufferCapacity = 16,
     )
     val recordsFlow: SharedFlow<List<RssExecutionRecord>> = _recordsFlow.asSharedFlow()
 
     private val _ruleRecordsFlow = MutableSharedFlow<List<RssRuleExecutionRecord>>(
         replay = 1,
-        extraBufferCapacity = 16
+        extraBufferCapacity = 16,
     )
+
     /**
      * 规则执行记录的响应式流
      * 用于 UI 层实时订阅最新记录
@@ -127,13 +128,15 @@ object RssExecutionRecorder {
     fun endSession() {
         if (currentExecutionId.isEmpty()) return
         val totalDuration = System.currentTimeMillis() - currentStartTime
-        record(makeRecord(
-            RssExecutionStep.SOURCE_NAME,
-            RssExecutionStatus.SUCCESS,
-            detail = "本次执行共耗时 ${formatDuration(totalDuration)}",
-            duration = totalDuration,
-            isSessionEnd = true
-        ))
+        record(
+            makeRecord(
+                RssExecutionStep.SOURCE_NAME,
+                RssExecutionStatus.SUCCESS,
+                detail = "本次执行共耗时 ${formatDuration(totalDuration)}",
+                duration = totalDuration,
+                isSessionEnd = true,
+            ),
+        )
         currentSourceUrl = ""
         currentSourceName = ""
         currentExecutionId = ""
@@ -206,20 +209,22 @@ object RssExecutionRecorder {
         input: String? = null,
         output: String? = null,
         matchCount: Int? = null,
-        duration: Long? = null
+        duration: Long? = null,
     ) {
-        recordRuleExecution(RssRuleExecutionRecord(
-            step = step,
-            ruleContent = ruleContent,
-            executionTree = executionTree,
-            input = input?.take(200),
-            output = output?.take(200),
-            matchCount = matchCount,
-            duration = duration,
-            sourceUrl = currentSourceUrl,
-            sourceName = currentSourceName,
-            executionId = currentExecutionId
-        ))
+        recordRuleExecution(
+            RssRuleExecutionRecord(
+                step = step,
+                ruleContent = ruleContent,
+                executionTree = executionTree,
+                input = input?.take(200),
+                output = output?.take(200),
+                matchCount = matchCount,
+                duration = duration,
+                sourceUrl = currentSourceUrl,
+                sourceName = currentSourceName,
+                executionId = currentExecutionId,
+            ),
+        )
     }
 
     /**
@@ -234,17 +239,19 @@ object RssExecutionRecorder {
         step: RssExecutionStep,
         ruleContent: String? = null,
         error: Throwable,
-        duration: Long? = null
+        duration: Long? = null,
     ) {
-        recordRuleExecution(RssRuleExecutionRecord(
-            step = step,
-            ruleContent = ruleContent,
-            error = error,
-            duration = duration,
-            sourceUrl = currentSourceUrl,
-            sourceName = currentSourceName,
-            executionId = currentExecutionId
-        ))
+        recordRuleExecution(
+            RssRuleExecutionRecord(
+                step = step,
+                ruleContent = ruleContent,
+                error = error,
+                duration = duration,
+                sourceUrl = currentSourceUrl,
+                sourceName = currentSourceName,
+                executionId = currentExecutionId,
+            ),
+        )
     }
 
     /**
@@ -267,21 +274,19 @@ object RssExecutionRecorder {
         error: String? = null,
         duration: Long? = null,
         isSessionStart: Boolean = false,
-        isSessionEnd: Boolean = false
-    ): RssExecutionRecord {
-        return RssExecutionRecord(
-            step = step,
-            status = status,
-            detail = detail,
-            error = error,
-            duration = duration,
-            sourceUrl = currentSourceUrl,
-            sourceName = currentSourceName,
-            executionId = currentExecutionId,
-            isSessionStart = isSessionStart,
-            isSessionEnd = isSessionEnd
-        )
-    }
+        isSessionEnd: Boolean = false,
+    ): RssExecutionRecord = RssExecutionRecord(
+        step = step,
+        status = status,
+        detail = detail,
+        error = error,
+        duration = duration,
+        sourceUrl = currentSourceUrl,
+        sourceName = currentSourceName,
+        executionId = currentExecutionId,
+        isSessionStart = isSessionStart,
+        isSessionEnd = isSessionEnd,
+    )
 
     private fun emitUpdate() {
         try {

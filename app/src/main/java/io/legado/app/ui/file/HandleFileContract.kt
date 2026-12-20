@@ -1,7 +1,6 @@
 package io.legado.app.ui.file
 
 import android.app.Activity.RESULT_OK
-import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -14,8 +13,7 @@ import io.legado.app.utils.putJson
 import splitties.init.appCtx
 
 @Suppress("unused")
-class HandleFileContract :
-    ActivityResultContract<(HandleFileContract.HandleFileParam.() -> Unit)?, HandleFileContract.Result>() {
+class HandleFileContract : ActivityResultContract<(HandleFileContract.HandleFileParam.() -> Unit)?, HandleFileContract.Result>() {
 
     private var requestCode: Int = 0
 
@@ -54,7 +52,8 @@ class HandleFileContract :
      * 调用方应优先检查 [Result.uris]，为空时回退到 [Result.uri]。
      */
     override fun parseResult(resultCode: Int, intent: Intent?): Result {
-        val uri = if (resultCode != RESULT_OK || intent?.data == null ||
+        val uri = if (resultCode != RESULT_OK ||
+            intent?.data == null ||
             RealPathUtil.getTreePath(intent.data!!)
                 ?.startsWith(appCtx.externalFiles.parent!!) == true
         ) {
@@ -85,7 +84,7 @@ class HandleFileContract :
             requestCode,
             intent?.getStringExtra("value"),
             intent?.getStringExtra("clipboard_json"),
-            uris
+            uris,
         )
     }
 
@@ -106,7 +105,7 @@ class HandleFileContract :
         var onlyOtherActions: Boolean = false,
         var fileData: FileData? = null,
         var requestCode: Int = 0,
-        var value: String? = null
+        var value: String? = null,
     )
 
     /**
@@ -120,13 +119,12 @@ class HandleFileContract :
         val requestCode: Int,
         val value: String?,
         val clipboardJson: String? = null,
-        val uris: List<Uri> = emptyList()
+        val uris: List<Uri> = emptyList(),
     )
 
     data class FileData(
         val name: String,
         val data: Any,
-        val type: String
+        val type: String,
     )
-
 }

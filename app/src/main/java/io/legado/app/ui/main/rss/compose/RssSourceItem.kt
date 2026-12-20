@@ -18,13 +18,11 @@ data class RssSourceItem(
     val hasLoginUrl: Boolean,
 )
 
-internal fun List<RssSource>.toRssSourceItems(): List<RssSourceItem> {
-    return map { source ->
-        RssSourceItem(
-            sourceUrl = source.sourceUrl,
-            sourceName = source.sourceName,
-            sourceIcon = source.sourceIcon,
-            hasLoginUrl = !source.loginUrl.isNullOrBlank(),
-        )
-    }
+internal fun List<RssSource>.toRssSourceItems(): List<RssSourceItem> = map { source ->
+    RssSourceItem(
+        sourceUrl = source.sourceUrl,
+        sourceName = source.sourceName,
+        sourceIcon = source.sourceIcon,
+        hasLoginUrl = !source.loginUrl.isNullOrBlank(),
+    )
 }

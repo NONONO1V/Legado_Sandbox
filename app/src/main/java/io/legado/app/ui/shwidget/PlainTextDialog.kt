@@ -41,7 +41,6 @@ fun PlainTextDialog(
     monospace: Boolean = false,
     maxLength: Int = 32 * 1024,
 ) {
-
     val fonts = LocalAppFonts.current
     val text = if (content.length > maxLength) {
         content.take(maxLength) + "\n\n数据太大，无法全部显示…"
@@ -49,41 +48,38 @@ fun PlainTextDialog(
         content
     }
     AlertDialog(
-    onDismissRequest = onDismiss,
-    modifier = modifier,
-    title = {
-        Text(text = title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                // 正文放在弱背景卡片里（代码块的观感），内边距跟主题的卡片刻度走
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-                ) {
-                    Column(modifier = Modifier.padding(AppSpacing.lg)) {
-
-                                            ScrollArea(modifier = Modifier.heightIn(max = 420.dp)) {
-                                                SelectionContainer {
-                                                    Text(
-                                                        text = text,
-                                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                                            color = MaterialTheme.colorScheme.onBackground,
-                                                            fontFamily = if (monospace) fonts.mono else fonts.body,
-                                                        ),
-                                                    )
-                                                }
-                                            }
-
+        onDismissRequest = onDismiss,
+        modifier = modifier,
+        title = {
+            Text(text = title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            // 正文放在弱背景卡片里（代码块的观感），内边距跟主题的卡片刻度走
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+            ) {
+                Column(modifier = Modifier.padding(AppSpacing.lg)) {
+                    ScrollArea(modifier = Modifier.heightIn(max = 420.dp)) {
+                        SelectionContainer {
+                            Text(
+                                text = text,
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    color = MaterialTheme.colorScheme.onBackground,
+                                    fontFamily = if (monospace) fonts.mono else fonts.body,
+                                ),
+                            )
+                        }
                     }
                 }
-    },
-    confirmButton = {
-        TextButton(
-                        onClick = onDismiss,
-                    ) {
-                        Text(text = stringResource(R.string.confirm))
-                    }
-    },
-)
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = onDismiss,
+            ) {
+                Text(text = stringResource(R.string.confirm))
+            }
+        },
+    )
 }

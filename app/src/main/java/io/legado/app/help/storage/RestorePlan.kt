@@ -10,11 +10,11 @@ import java.io.File
  */
 enum class RestorePolicy(val key: String) {
     Merge(BackupManifest.POLICY_MERGE),
-    Replace(BackupManifest.POLICY_REPLACE);
+    Replace(BackupManifest.POLICY_REPLACE),
+    ;
 
     companion object {
-        fun fromKey(key: String?): RestorePolicy =
-            values().firstOrNull { it.key == key } ?: Merge
+        fun fromKey(key: String?): RestorePolicy = values().firstOrNull { it.key == key } ?: Merge
     }
 }
 

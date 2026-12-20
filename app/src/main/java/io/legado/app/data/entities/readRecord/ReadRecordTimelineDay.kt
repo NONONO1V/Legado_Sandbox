@@ -10,5 +10,5 @@ package io.legado.app.data.entities.readRecord
 data class ReadRecordTimelineDay(
     val date: String,
     val sessions: List<ReadRecordSessionDisplay>,
-    val readTime: Long = 0
+    val readTime: Long = 0,
 )

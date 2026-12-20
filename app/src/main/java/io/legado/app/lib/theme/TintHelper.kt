@@ -46,37 +46,38 @@ object TintHelper {
     private fun getDefaultRippleColor(context: Context, useDarkRipple: Boolean): Int {
         // Light ripple is actually translucent black, and vice versa
         return ContextCompat.getColor(
-            context, if (useDarkRipple)
+            context,
+            if (useDarkRipple) {
                 androidx.appcompat.R.color.ripple_material_light
-            else
+            } else {
                 androidx.appcompat.R.color.ripple_material_dark
+            },
         )
     }
 
     private fun getDisabledColorStateList(
         @ColorInt normal: Int,
-        @ColorInt disabled: Int
-    ): ColorStateList {
-        return ColorStateList(
-            arrayOf(
-                intArrayOf(-android.R.attr.state_enabled),
-                intArrayOf(android.R.attr.state_enabled)
-            ), intArrayOf(disabled, normal)
-        )
-    }
+        @ColorInt disabled: Int,
+    ): ColorStateList = ColorStateList(
+        arrayOf(
+            intArrayOf(-android.R.attr.state_enabled),
+            intArrayOf(android.R.attr.state_enabled),
+        ),
+        intArrayOf(disabled, normal),
+    )
 
     fun setTintSelector(view: View, @ColorInt color: Int, darker: Boolean, useDarkTheme: Boolean) {
         val isColorLight = ColorUtils.isColorLight(color)
         val disabled = ContextCompat.getColor(
             view.context,
-            if (useDarkTheme) R.color.ate_button_disabled_dark else R.color.ate_button_disabled_light
+            if (useDarkTheme) R.color.ate_button_disabled_dark else R.color.ate_button_disabled_light,
         )
         val pressed = ColorUtils.shiftColor(color, if (darker) 0.9f else 1.1f)
         val activated = ColorUtils.shiftColor(color, if (darker) 1.1f else 0.9f)
         val rippleColor = getDefaultRippleColor(view.context, isColorLight)
         val textColor = ContextCompat.getColor(
             view.context,
-            if (isColorLight) R.color.ate_primary_text_light else R.color.ate_primary_text_dark
+            if (isColorLight) R.color.ate_primary_text_light else R.color.ate_primary_text_dark,
         )
 
         val sl: ColorStateList
@@ -93,9 +94,9 @@ object TintHelper {
                         textColor,
                         ContextCompat.getColor(
                             view.getContext(),
-                            if (useDarkTheme) R.color.ate_button_text_disabled_dark else R.color.ate_button_text_disabled_light
-                        )
-                    )
+                            if (useDarkTheme) R.color.ate_button_text_disabled_dark else R.color.ate_button_text_disabled_light,
+                        ),
+                    ),
                 )
             }
             is FloatingActionButton -> {
@@ -103,14 +104,16 @@ object TintHelper {
                 sl = ColorStateList(
                     arrayOf(
                         intArrayOf(-android.R.attr.state_pressed),
-                        intArrayOf(android.R.attr.state_pressed)
-                    ), intArrayOf(color, pressed)
+                        intArrayOf(android.R.attr.state_pressed),
+                    ),
+                    intArrayOf(color, pressed),
                 )
 
                 view.rippleColor = rippleColor
                 view.backgroundTintList = sl
-                if (view.drawable != null)
+                if (view.drawable != null) {
                     view.setImageDrawable(createTintedDrawable(view.drawable, textColor))
+                }
                 return
             }
             else -> {
@@ -120,9 +123,9 @@ object TintHelper {
                         intArrayOf(android.R.attr.state_enabled),
                         intArrayOf(android.R.attr.state_enabled, android.R.attr.state_pressed),
                         intArrayOf(android.R.attr.state_enabled, android.R.attr.state_activated),
-                        intArrayOf(android.R.attr.state_enabled, android.R.attr.state_checked)
+                        intArrayOf(android.R.attr.state_enabled, android.R.attr.state_checked),
                     ),
-                    intArrayOf(disabled, color, pressed, activated, activated)
+                    intArrayOf(disabled, color, pressed, activated, activated),
                 )
             }
         }
@@ -139,9 +142,9 @@ object TintHelper {
                     textColor,
                     ContextCompat.getColor(
                         view.getContext(),
-                        if (isColorLight) R.color.ate_text_disabled_light else R.color.ate_text_disabled_dark
-                    )
-                )
+                        if (isColorLight) R.color.ate_text_disabled_light else R.color.ate_text_disabled_dark,
+                    ),
+                ),
             )
         }
     }
@@ -150,7 +153,7 @@ object TintHelper {
         view: View,
         @ColorInt color: Int,
         isBackground: Boolean,
-        isDark: Boolean
+        isDark: Boolean,
     ) {
         var isBg = isBackground
         if (!isBg) {
@@ -171,7 +174,7 @@ object TintHelper {
                             androidx.appcompat.R.id.search_close_btn,
                             androidx.appcompat.R.id.search_go_btn,
                             androidx.appcompat.R.id.search_voice_btn,
-                            androidx.appcompat.R.id.search_mag_icon
+                            androidx.appcompat.R.id.search_mag_icon,
                         )
                     for (iconId in iconIdS) {
                         val icon = view.findViewById<ImageView>(iconId)
@@ -185,18 +188,20 @@ object TintHelper {
             if (!isBg && view.background is RippleDrawable) {
                 // Ripples for the above views (e.g. when you tap and hold a switch or checkbox)
                 val rd = view.background as RippleDrawable
-                @SuppressLint("PrivateResource") val unchecked = ContextCompat.getColor(
+
+                @SuppressLint("PrivateResource")
+                val unchecked = ContextCompat.getColor(
                     view.context,
-                    if (isDark) androidx.appcompat.R.color.ripple_material_dark else androidx.appcompat.R.color.ripple_material_light
+                    if (isDark) androidx.appcompat.R.color.ripple_material_dark else androidx.appcompat.R.color.ripple_material_light,
                 )
                 val checked = ColorUtils.adjustAlpha(color, 0.4f)
                 val sl = ColorStateList(
                     arrayOf(
                         intArrayOf(-android.R.attr.state_activated, -android.R.attr.state_checked),
                         intArrayOf(android.R.attr.state_activated),
-                        intArrayOf(android.R.attr.state_checked)
+                        intArrayOf(android.R.attr.state_checked),
                     ),
-                    intArrayOf(unchecked, checked, checked)
+                    intArrayOf(unchecked, checked, checked),
                 )
                 rd.setColor(sl)
             }
@@ -221,21 +226,22 @@ object TintHelper {
             arrayOf(
                 intArrayOf(-android.R.attr.state_enabled),
                 intArrayOf(android.R.attr.state_enabled, -android.R.attr.state_checked),
-                intArrayOf(android.R.attr.state_enabled, android.R.attr.state_checked)
-            ), intArrayOf(
+                intArrayOf(android.R.attr.state_enabled, android.R.attr.state_checked),
+            ),
+            intArrayOf(
                 // Radio button includes own alpha for disabled state
                 ColorUtils.stripAlpha(
                     ContextCompat.getColor(
                         radioButton.context,
-                        if (useDarker) R.color.ate_control_disabled_dark else R.color.ate_control_disabled_light
-                    )
+                        if (useDarker) R.color.ate_control_disabled_dark else R.color.ate_control_disabled_light,
+                    ),
                 ),
                 ContextCompat.getColor(
                     radioButton.context,
-                    if (useDarker) R.color.ate_control_normal_dark else R.color.ate_control_normal_light
+                    if (useDarker) R.color.ate_control_normal_dark else R.color.ate_control_normal_light,
                 ),
-                color
-            )
+                color,
+            ),
         )
         radioButton.buttonTintList = sl
     }
@@ -245,8 +251,8 @@ object TintHelper {
             color,
             ContextCompat.getColor(
                 seekBar.context,
-                if (useDarker) R.color.ate_control_disabled_dark else R.color.ate_control_disabled_light
-            )
+                if (useDarker) R.color.ate_control_disabled_dark else R.color.ate_control_disabled_light,
+            ),
         )
         seekBar.thumbTintList = s1
         seekBar.progressTintList = s1
@@ -254,16 +260,17 @@ object TintHelper {
 
     @JvmOverloads
     fun setTint(
-        progressBar: ProgressBar, @ColorInt color: Int,
-        skipIndeterminate: Boolean = false
+        progressBar: ProgressBar,
+        @ColorInt color: Int,
+        skipIndeterminate: Boolean = false,
     ) {
         val sl = ColorStateList.valueOf(color)
         progressBar.progressTintList = sl
         progressBar.secondaryProgressTintList = sl
-        if (!skipIndeterminate)
+        if (!skipIndeterminate) {
             progressBar.indeterminateTintList = sl
+        }
     }
-
 
     @SuppressLint("RestrictedApi")
     fun setTint(editText: AppCompatEditText, @ColorInt color: Int, useDarker: Boolean) {
@@ -273,21 +280,21 @@ object TintHelper {
                 intArrayOf(
                     android.R.attr.state_enabled,
                     -android.R.attr.state_pressed,
-                    -android.R.attr.state_focused
+                    -android.R.attr.state_focused,
                 ),
-                intArrayOf()
+                intArrayOf(),
             ),
             intArrayOf(
                 ContextCompat.getColor(
                     editText.context,
-                    if (useDarker) R.color.ate_text_disabled_dark else R.color.ate_text_disabled_light
+                    if (useDarker) R.color.ate_text_disabled_dark else R.color.ate_text_disabled_light,
                 ),
                 ContextCompat.getColor(
                     editText.context,
-                    if (useDarker) R.color.ate_control_normal_dark else R.color.ate_control_normal_light
+                    if (useDarker) R.color.ate_control_normal_dark else R.color.ate_control_normal_light,
                 ),
-                color
-            )
+                color,
+            ),
         )
         editText.supportBackgroundTintList = editTextColorStateList
         setCursorTint(editText, color)
@@ -299,19 +306,19 @@ object TintHelper {
             arrayOf(
                 intArrayOf(-android.R.attr.state_enabled),
                 intArrayOf(android.R.attr.state_enabled, -android.R.attr.state_checked),
-                intArrayOf(android.R.attr.state_enabled, android.R.attr.state_checked)
+                intArrayOf(android.R.attr.state_enabled, android.R.attr.state_checked),
             ),
             intArrayOf(
                 ContextCompat.getColor(
                     box.context,
-                    if (useDarker) R.color.ate_control_disabled_dark else R.color.ate_control_disabled_light
+                    if (useDarker) R.color.ate_control_disabled_dark else R.color.ate_control_disabled_light,
                 ),
                 ContextCompat.getColor(
                     box.context,
-                    if (useDarker) R.color.ate_control_normal_dark else R.color.ate_control_normal_light
+                    if (useDarker) R.color.ate_control_normal_dark else R.color.ate_control_normal_light,
                 ),
-                color
-            )
+                color,
+            ),
         )
         box.buttonTintList = sl
     }
@@ -322,18 +329,19 @@ object TintHelper {
             arrayOf(
                 intArrayOf(-android.R.attr.state_enabled),
                 intArrayOf(android.R.attr.state_enabled, -android.R.attr.state_checked),
-                intArrayOf(android.R.attr.state_enabled, android.R.attr.state_checked)
-            ), intArrayOf(
+                intArrayOf(android.R.attr.state_enabled, android.R.attr.state_checked),
+            ),
+            intArrayOf(
                 ContextCompat.getColor(
                     checkedTextView.context,
-                    if (useDarker) R.color.ate_control_disabled_dark else R.color.ate_control_disabled_light
+                    if (useDarker) R.color.ate_control_disabled_dark else R.color.ate_control_disabled_light,
                 ),
                 ContextCompat.getColor(
                     checkedTextView.context,
-                    if (useDarker) R.color.ate_control_normal_dark else R.color.ate_control_normal_light
+                    if (useDarker) R.color.ate_control_normal_dark else R.color.ate_control_normal_light,
                 ),
-                color
-            )
+                color,
+            ),
         )
         checkedTextView.checkMarkTintList = sl
         TextViewCompat.setCompoundDrawableTintList(checkedTextView, sl)
@@ -349,7 +357,7 @@ object TintHelper {
         @ColorInt tint: Int,
         thumb: Boolean,
         compatSwitch: Boolean,
-        useDarker: Boolean
+        useDarker: Boolean,
     ): Drawable? {
         var tint1 = tint
         if (useDarker) {
@@ -361,20 +369,20 @@ object TintHelper {
         if (thumb) {
             disabled = ContextCompat.getColor(
                 context,
-                if (useDarker) R.color.ate_switch_thumb_disabled_dark else R.color.ate_switch_thumb_disabled_light
+                if (useDarker) R.color.ate_switch_thumb_disabled_dark else R.color.ate_switch_thumb_disabled_light,
             )
             normal = ContextCompat.getColor(
                 context,
-                if (useDarker) R.color.ate_switch_thumb_normal_dark else R.color.ate_switch_thumb_normal_light
+                if (useDarker) R.color.ate_switch_thumb_normal_dark else R.color.ate_switch_thumb_normal_light,
             )
         } else {
             disabled = ContextCompat.getColor(
                 context,
-                if (useDarker) R.color.ate_switch_track_disabled_dark else R.color.ate_switch_track_disabled_light
+                if (useDarker) R.color.ate_switch_track_disabled_dark else R.color.ate_switch_track_disabled_light,
             )
             normal = ContextCompat.getColor(
                 context,
-                if (useDarker) R.color.ate_switch_track_normal_dark else R.color.ate_switch_track_normal_light
+                if (useDarker) R.color.ate_switch_track_normal_dark else R.color.ate_switch_track_normal_light,
             )
         }
 
@@ -389,12 +397,12 @@ object TintHelper {
                 intArrayOf(
                     android.R.attr.state_enabled,
                     -android.R.attr.state_activated,
-                    -android.R.attr.state_checked
+                    -android.R.attr.state_checked,
                 ),
                 intArrayOf(android.R.attr.state_enabled, android.R.attr.state_activated),
-                intArrayOf(android.R.attr.state_enabled, android.R.attr.state_checked)
+                intArrayOf(android.R.attr.state_enabled, android.R.attr.state_checked),
             ),
-            intArrayOf(disabled, normal, tint1, tint1)
+            intArrayOf(disabled, normal, tint1, tint1),
         )
         return createTintedDrawable(from, sl)
     }
@@ -402,7 +410,7 @@ object TintHelper {
     fun setTint(
         @SuppressLint("UseSwitchCompatOrMaterialCode") switchView: Switch,
         @ColorInt color: Int,
-        useDarker: Boolean
+        useDarker: Boolean,
     ) {
         if (switchView.trackDrawable != null) {
             switchView.trackDrawable = modifySwitchDrawable(
@@ -411,7 +419,7 @@ object TintHelper {
                 color,
                 thumb = false,
                 compatSwitch = false,
-                useDarker = useDarker
+                useDarker = useDarker,
             )
         }
         if (switchView.thumbDrawable != null) {
@@ -421,7 +429,7 @@ object TintHelper {
                 color,
                 thumb = true,
                 compatSwitch = false,
-                useDarker = useDarker
+                useDarker = useDarker,
             )
         }
     }
@@ -434,7 +442,7 @@ object TintHelper {
                 color,
                 thumb = false,
                 compatSwitch = true,
-                useDarker = useDarker
+                useDarker = useDarker,
             )
         }
         if (switchView.thumbDrawable != null) {
@@ -444,7 +452,7 @@ object TintHelper {
                 color,
                 thumb = true,
                 compatSwitch = true,
-                useDarker = useDarker
+                useDarker = useDarker,
             )
         }
     }
@@ -488,6 +496,5 @@ object TintHelper {
             fCursorDrawable.set(editor, drawables)
         } catch (_: Exception) {
         }
-
     }
 }

@@ -21,7 +21,6 @@ import io.legado.app.R
 import io.legado.app.base.BaseComposeActivity
 import io.legado.app.constant.PreferKey
 import io.legado.app.help.DirectLinkUpload
-import io.legado.app.model.AutoTask
 import io.legado.app.model.AutoTaskRule
 import io.legado.app.service.AutoTaskService
 import io.legado.app.ui.about.AppLogDialog
@@ -193,16 +192,16 @@ class AutoTaskActivity : BaseComposeActivity() {
         )
 
         deleteConfirm?.let { task ->
-                        AlertDialog(
+            AlertDialog(
                 onDismissRequest = { deleteConfirm = null },
                 title = { Text(text = stringResource(R.string.draw)) },
                 text = { Text(text = stringResource(R.string.auto_task_delete) + "\n" + task.name) },
                 confirmButton = {
                     TextButton(
                         onClick = {
-                                viewModel.delete(task)
-                                deleteConfirm = null
-                                },
+                            viewModel.delete(task)
+                            deleteConfirm = null
+                        },
                         colors = ButtonDefaults.textButtonColors(
                             contentColor = MaterialTheme.colorScheme.error,
                         ),
@@ -241,32 +240,32 @@ class AutoTaskActivity : BaseComposeActivity() {
     private fun BatchCronDialog(onDismiss: () -> Unit, onConfirm: (String) -> Unit) {
         var cron by remember { mutableStateOf("") }
         AlertDialog(
-    onDismissRequest = onDismiss,
-    title = {
-        Text(text = stringResource(R.string.auto_task_batch_cron), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-                    OutlinedTextField(value = cron, onValueChange = { cron = it }, modifier = Modifier.fillMaxWidth().padding(horizontal = AppSpacing.md), singleLine = true, placeholder = { Text(text = stringResource(R.string.auto_task_cron)) })
-    },
-    dismissButton = {
-        TextButton(onClick = onDismiss) {
-                Text(text = stringResource(R.string.cancel))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = {
-                                if (CronSchedule.parse(cron.trim()) != null) {
-                                    onConfirm(cron.trim())
-                                } else {
-                                    toastOnUi(R.string.auto_task_cron_invalid)
-                                }
-                            },
-            ) {
-                Text(text = stringResource(R.string.sure))
-            }
-    },
-)
+            onDismissRequest = onDismiss,
+            title = {
+                Text(text = stringResource(R.string.auto_task_batch_cron), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+            },
+            text = {
+                OutlinedTextField(value = cron, onValueChange = { cron = it }, modifier = Modifier.fillMaxWidth().padding(horizontal = AppSpacing.md), singleLine = true, placeholder = { Text(text = stringResource(R.string.auto_task_cron)) })
+            },
+            dismissButton = {
+                TextButton(onClick = onDismiss) {
+                    Text(text = stringResource(R.string.cancel))
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        if (CronSchedule.parse(cron.trim()) != null) {
+                            onConfirm(cron.trim())
+                        } else {
+                            toastOnUi(R.string.auto_task_cron_invalid)
+                        }
+                    },
+                ) {
+                    Text(text = stringResource(R.string.sure))
+                }
+            },
+        )
     }
 
     @Composable
@@ -279,39 +278,38 @@ class AutoTaskActivity : BaseComposeActivity() {
         }
         var url by remember { mutableStateOf("") }
         AlertDialog(
-    onDismissRequest = onDismiss,
-    title = {
-        Text(text = stringResource(R.string.import_on_line), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                    Column(modifier = Modifier.padding(horizontal = AppSpacing.md)) {
-                        OutlinedTextField(value = url, onValueChange = { url = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(text = "url") })
-                    }
-    },
-    dismissButton = {
-        TextButton(onClick = onDismiss) {
-                Text(text = stringResource(R.string.cancel))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = {
-                                val text = url.trim()
-                                if (text.isAbsUrl()) {
-                                    if (!cacheUrls.contains(text)) {
-                                        cacheUrls.add(0, text)
-                                        aCache.put(importRecordKey, cacheUrls.joinToString(","))
-                                    }
-                                    onConfirm(text)
-                                } else {
-                                    toastOnUi(R.string.wrong_format)
-                                }
-                            },
-            ) {
-                Text(text = stringResource(R.string.sure))
-            }
-    },
-)
+            onDismissRequest = onDismiss,
+            title = {
+                Text(text = stringResource(R.string.import_on_line), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+            },
+            text = {
+                Column(modifier = Modifier.padding(horizontal = AppSpacing.md)) {
+                    OutlinedTextField(value = url, onValueChange = { url = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(text = "url") })
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = onDismiss) {
+                    Text(text = stringResource(R.string.cancel))
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        val text = url.trim()
+                        if (text.isAbsUrl()) {
+                            if (!cacheUrls.contains(text)) {
+                                cacheUrls.add(0, text)
+                                aCache.put(importRecordKey, cacheUrls.joinToString(","))
+                            }
+                            onConfirm(text)
+                        } else {
+                            toastOnUi(R.string.wrong_format)
+                        }
+                    },
+                ) {
+                    Text(text = stringResource(R.string.sure))
+                }
+            },
+        )
     }
 }

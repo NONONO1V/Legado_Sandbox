@@ -29,14 +29,10 @@ class EventMessage {
     var obj: Any? = null
 
     /** 判断事件是否来自指定 tag */
-    fun isFrom(tag: String): Boolean {
-        return TextUtils.equals(this.tag, tag)
-    }
+    fun isFrom(tag: String): Boolean = TextUtils.equals(this.tag, tag)
 
     /** 判断事件是否来自 tags 中的任意一个 */
-    fun maybeFrom(vararg tags: String): Boolean {
-        return listOf(*tags).contains(tag)
-    }
+    fun maybeFrom(vararg tags: String): Boolean = listOf(*tags).contains(tag)
 
     companion object {
 
@@ -70,5 +66,4 @@ class EventMessage {
             return message
         }
     }
-
 }

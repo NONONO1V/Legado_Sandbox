@@ -10,8 +10,7 @@ import org.json.JSONObject
  */
 object OpenUrlConfirmMemory {
 
-    private fun getPrefs(context: Context) =
-        context.getSharedPreferences("openUrlConfirm", Context.MODE_PRIVATE)
+    private fun getPrefs(context: Context) = context.getSharedPreferences("openUrlConfirm", Context.MODE_PRIVATE)
 
     /** 记住选择 */
     fun remember(context: Context, sourceUrl: String, allow: Boolean) {
@@ -57,5 +56,4 @@ object OpenUrlConfirmMemory {
     fun clearAll(context: Context) {
         getPrefs(context).edit().remove(PreferKey.openUrlConfirmMemory).apply()
     }
-
 }

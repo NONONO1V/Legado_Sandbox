@@ -155,59 +155,59 @@ internal fun BookInfoOverflowMenu(
         // 上传：仅本地书可见（旧 menu_upload.isVisible = isLocal）
         if (menuState.isLocal) {
             DropdownMenuItem(text = { Text(stringResource(R.string.upload_to_remote)) }, leadingIcon = {
-                    Icon(imageVector = Icons.Outlined.Upload, contentDescription = null, tint = iconTintForeground())
-                }, onClick = actions.onUploadClick)
+                Icon(imageVector = Icons.Outlined.Upload, contentDescription = null, tint = iconTintForeground())
+            }, onClick = actions.onUploadClick)
         }
         DropdownMenuItem(text = { Text(stringResource(R.string.refresh)) }, leadingIcon = {
-                Icon(imageVector = Icons.Outlined.Refresh, contentDescription = null, tint = iconTintForeground())
-            }, onClick = actions.onRefreshMenuClick)
+            Icon(imageVector = Icons.Outlined.Refresh, contentDescription = null, tint = iconTintForeground())
+        }, onClick = actions.onRefreshMenuClick)
         // 登录：仅书源配了 loginUrl 可见（旧 menu_login.isVisible）
         if (menuState.hasLoginUrl) {
             DropdownMenuItem(text = { Text(stringResource(R.string.login)) }, leadingIcon = {
-                    Icon(imageVector = Icons.Outlined.Login, contentDescription = null, tint = iconTintForeground())
-                }, onClick = actions.onLoginClick)
+                Icon(imageVector = Icons.Outlined.Login, contentDescription = null, tint = iconTintForeground())
+            }, onClick = actions.onLoginClick)
         }
         DropdownMenuItem(text = { Text(stringResource(R.string.to_top)) }, leadingIcon = {
-                Icon(imageVector = Icons.Outlined.Upload, contentDescription = null, tint = iconTintForeground())
-            }, onClick = actions.onTopBookClick)
+            Icon(imageVector = Icons.Outlined.Upload, contentDescription = null, tint = iconTintForeground())
+        }, onClick = actions.onTopBookClick)
         // 源变量 / 书变量：仅有书源可见（旧两条 isVisible = bookSource != null）
         if (menuState.hasBookSource) {
             DropdownMenuItem(text = { Text(stringResource(R.string.set_source_variable)) }, leadingIcon = {
-                    Icon(imageVector = Icons.Outlined.Code, contentDescription = null, tint = iconTintForeground())
-                }, onClick = actions.onSetSourceVariableClick)
+                Icon(imageVector = Icons.Outlined.Code, contentDescription = null, tint = iconTintForeground())
+            }, onClick = actions.onSetSourceVariableClick)
             DropdownMenuItem(text = { Text(stringResource(R.string.set_book_variable)) }, leadingIcon = {
-                    Icon(imageVector = Icons.Outlined.Code, contentDescription = null, tint = iconTintForeground())
-                }, onClick = actions.onSetBookVariableClick)
+                Icon(imageVector = Icons.Outlined.Code, contentDescription = null, tint = iconTintForeground())
+            }, onClick = actions.onSetBookVariableClick)
         }
         DropdownMenuItem(text = { Text(stringResource(R.string.copy_book_url)) }, leadingIcon = {
-                Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = null, tint = iconTintForeground())
-            }, onClick = actions.onCopyBookUrlClick)
+            Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = null, tint = iconTintForeground())
+        }, onClick = actions.onCopyBookUrlClick)
         DropdownMenuItem(text = { Text(stringResource(R.string.copy_toc_url)) }, leadingIcon = {
-                Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = null, tint = iconTintForeground())
-            }, onClick = actions.onCopyTocUrlClick)
+            Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = null, tint = iconTintForeground())
+        }, onClick = actions.onCopyTocUrlClick)
         // 允许更新：仅非本地书（有书源）可见；勾态 = book.canUpdate
         if (menuState.hasBookSource) {
-            DropdownMenuItem(text = { Text(stringResource(R.string.allow_update)) }, leadingIcon = { Checkbox(checked = menuState.canUpdateChecked, onCheckedChange = null) }, onClick = {  actions.onCanUpdateToggle() })
+            DropdownMenuItem(text = { Text(stringResource(R.string.allow_update)) }, leadingIcon = { Checkbox(checked = menuState.canUpdateChecked, onCheckedChange = null) }, onClick = { actions.onCanUpdateToggle() })
         }
         // 拆分长章节：仅本地 txt 可见；勾态 = book.getSplitLongChapter()
         if (menuState.isLocalTxt) {
-            DropdownMenuItem(text = { Text(stringResource(R.string.split_long_chapter)) }, leadingIcon = { Checkbox(checked = menuState.splitLongChapterChecked, onCheckedChange = null) }, onClick = {  actions.onSplitLongChapterToggle() })
+            DropdownMenuItem(text = { Text(stringResource(R.string.split_long_chapter)) }, leadingIcon = { Checkbox(checked = menuState.splitLongChapterChecked, onCheckedChange = null) }, onClick = { actions.onSplitLongChapterToggle() })
         }
         // 删除提醒：恒可见；勾态 = LocalConfig.bookInfoDeleteAlert
-        DropdownMenuItem(text = { Text(stringResource(R.string.delete_alert)) }, leadingIcon = { Checkbox(checked = menuState.deleteAlertChecked, onCheckedChange = null) }, onClick = {  actions.onDeleteAlertToggle() })
+        DropdownMenuItem(text = { Text(stringResource(R.string.delete_alert)) }, leadingIcon = { Checkbox(checked = menuState.deleteAlertChecked, onCheckedChange = null) }, onClick = { actions.onDeleteAlertToggle() })
         // ── 旧 menu_more_settings 子菜单平铺：3 个显示开关 ──
         HorizontalDivider()
         DropdownMenuItem(text = { Text(stringResource(R.string.more_settings)) }, enabled = false, onClick = {})
-        DropdownMenuItem(text = { Text(stringResource(R.string.show_read_record_in_book_info)) }, leadingIcon = { Checkbox(checked = menuState.showReadRecordChecked, onCheckedChange = null) }, onClick = {  actions.onShowReadRecordToggle() })
-        DropdownMenuItem(text = { Text(stringResource(R.string.show_author_other_works_in_book_info)) }, leadingIcon = { Checkbox(checked = menuState.showAuthorOtherWorksChecked, onCheckedChange = null) }, onClick = {  actions.onShowAuthorOtherWorksToggle() })
-        DropdownMenuItem(text = { Text(stringResource(R.string.show_book_tag_in_book_info)) }, leadingIcon = { Checkbox(checked = menuState.showBookTagChecked, onCheckedChange = null) }, onClick = {  actions.onShowBookTagToggle() })
+        DropdownMenuItem(text = { Text(stringResource(R.string.show_read_record_in_book_info)) }, leadingIcon = { Checkbox(checked = menuState.showReadRecordChecked, onCheckedChange = null) }, onClick = { actions.onShowReadRecordToggle() })
+        DropdownMenuItem(text = { Text(stringResource(R.string.show_author_other_works_in_book_info)) }, leadingIcon = { Checkbox(checked = menuState.showAuthorOtherWorksChecked, onCheckedChange = null) }, onClick = { actions.onShowAuthorOtherWorksToggle() })
+        DropdownMenuItem(text = { Text(stringResource(R.string.show_book_tag_in_book_info)) }, leadingIcon = { Checkbox(checked = menuState.showBookTagChecked, onCheckedChange = null) }, onClick = { actions.onShowBookTagToggle() })
         // ── 收尾：清除缓存 / 日志 ──
         HorizontalDivider()
         DropdownMenuItem(text = { Text(stringResource(R.string.clear_cache)) }, leadingIcon = {
-                Icon(imageVector = Icons.Outlined.Delete, contentDescription = null, tint = iconTintForeground())
-            }, onClick = actions.onClearCacheClick)
+            Icon(imageVector = Icons.Outlined.Delete, contentDescription = null, tint = iconTintForeground())
+        }, onClick = actions.onClearCacheClick)
         DropdownMenuItem(text = { Text(stringResource(R.string.log)) }, leadingIcon = {
-                Icon(imageVector = Icons.Outlined.Info, contentDescription = null, tint = iconTintForeground())
-            }, onClick = actions.onLogClick)
+            Icon(imageVector = Icons.Outlined.Info, contentDescription = null, tint = iconTintForeground())
+        }, onClick = actions.onLogClick)
     }
 }

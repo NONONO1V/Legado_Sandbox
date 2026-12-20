@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.source
 import androidx.compose.material3.ExperimentalMaterial3Api
 
@@ -76,9 +77,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.Button
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.DropdownMenu
@@ -177,7 +176,6 @@ abstract class BaseContentSearchDialog : BaseComposeDialogFragment() {
 
     @Composable
     override fun ComposeDialogContent() {
-
         val title = remember { getDialogTitle() }
         val hint = remember { getSearchHint() }
         val tabNames = remember { getTabNames() }
@@ -267,49 +265,56 @@ abstract class BaseContentSearchDialog : BaseComposeDialogFragment() {
                 .background(MaterialTheme.colorScheme.background),
         ) {
             TopAppBar(
-                    title = { Text(text = title, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                    navigationIcon = {
-                                IconButton(onClick = { dismissAllowingStateLoss() }) {
-                                    Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
-                                }
-                            },
-                    actions = {
-                                Box {
-                                    IconButton(onClick = { menuExpanded = true }) {
-                                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
-                                    }
-                                    DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
-                                        DropdownMenuItem(onClick = { expanded = grouped.keys.toSet() }, text = { Text(text = stringResource(R.string.expand_all)) })
-                                        DropdownMenuItem(onClick = { expanded = emptySet() }, text = { Text(text = stringResource(R.string.collapse_all)) })
-                                        DropdownMenuItem(onClick = { copyMatchedSourceUrls() }, enabled = lastResults.isNotEmpty(), text = { Text(text = stringResource(R.string.copy_matched_source_urls)) })
-                                        DropdownMenuItem(onClick = { exportMatchedSources() }, enabled = lastResults.isNotEmpty(), text = { Text(text = stringResource(R.string.export_matched_sources)) })
-                                        DropdownMenuItem(onClick = { typeSwitcherVisible = true }, text = { Text(text = stringResource(R.string.switch_rule)) })
-                                    }
-                                }
-                            },
-                )
+                title = { Text(text = title, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                navigationIcon = {
+                    IconButton(onClick = { dismissAllowingStateLoss() }) {
+                        Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                    }
+                },
+                actions = {
+                    Box {
+                        IconButton(onClick = { menuExpanded = true }) {
+                            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                        }
+                        DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
+                            DropdownMenuItem(onClick = { expanded = grouped.keys.toSet() }, text = { Text(text = stringResource(R.string.expand_all)) })
+                            DropdownMenuItem(onClick = { expanded = emptySet() }, text = { Text(text = stringResource(R.string.collapse_all)) })
+                            DropdownMenuItem(onClick = { copyMatchedSourceUrls() }, enabled = lastResults.isNotEmpty(), text = { Text(text = stringResource(R.string.copy_matched_source_urls)) })
+                            DropdownMenuItem(onClick = { exportMatchedSources() }, enabled = lastResults.isNotEmpty(), text = { Text(text = stringResource(R.string.export_matched_sources)) })
+                            DropdownMenuItem(onClick = { typeSwitcherVisible = true }, text = { Text(text = stringResource(R.string.switch_rule)) })
+                        }
+                    }
+                },
+            )
             OutlinedTextField(
                 value = query,
                 // 键盘上的「搜索」键：把关键词记进历史（旧版就是只在这一步落历史）
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), onValueChange = { query = it }, modifier = Modifier
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                onValueChange = { query = it },
+                modifier = Modifier
                     .fillMaxWidth()
                     .padding(
                         start = AppSpacing.md,
                         end = AppSpacing.md,
                         top = AppSpacing.xs,
                         bottom = AppSpacing.xs,
-                    ), keyboardActions = KeyboardActions(
+                    ),
+                keyboardActions = KeyboardActions(
                     onSearch = { recordSearchHistory(query) },
-                ), leadingIcon = {
+                ),
+                leadingIcon = {
                     Icon(imageVector = Icons.Outlined.Search, contentDescription = null, modifier = Modifier.size(16.dp))
-                }, trailingIcon = {
+                },
+                trailingIcon = {
                     // 槽位恒定，只在有输入时画清除按钮，避免输入框宽度跳动
                     if (query.isNotEmpty()) {
                         IconButton(onClick = { query = "" }) {
                             Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close), modifier = Modifier.size(14.dp))
                         }
                     }
-                }, placeholder = { Text(text = hint) })
+                },
+                placeholder = { Text(text = hint) },
+            )
 
             FilterRow(label = stringResource(R.string.content_search_mode)) {
                 FilterChip(
@@ -692,7 +697,6 @@ private fun HistoryCard(
     onDelete: (String) -> Unit,
     onClear: () -> Unit,
 ) {
-
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -748,7 +752,6 @@ private fun GroupHeader(
     expanded: Boolean,
     onClick: () -> Unit,
 ) {
-
     ListItem(
         headlineContent = {
             Text(
@@ -761,16 +764,18 @@ private fun GroupHeader(
                 overflow = TextOverflow.Ellipsis,
             )
         },
-        supportingContent = (stringResource(R.string.content_search_match_count, header.matchCount))?.takeIf { it.isNotBlank() }?.let { sub -> {
-            Text(
-                text = sub,
-                style = MaterialTheme.typography.bodySmall.copy(
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                ),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        } },
+        supportingContent = (stringResource(R.string.content_search_match_count, header.matchCount))?.takeIf { it.isNotBlank() }?.let { sub ->
+            {
+                Text(
+                    text = sub,
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        },
         leadingContent = {
             Icon(imageVector = Icons.Outlined.Folder, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
         },
@@ -789,7 +794,6 @@ private fun ResultRow(
     searchTerm: String,
     onClick: () -> Unit,
 ) {
-
     val fonts = LocalAppFonts.current
     Column(
         modifier = Modifier
@@ -888,7 +892,6 @@ private fun SourceFieldPreviewDialog(
     onCopy: () -> Unit,
     onNavigate: () -> Unit,
 ) {
-
     val fonts = LocalAppFonts.current
     val accentColor = MaterialTheme.colorScheme.primary
     val text = remember(item, searchTerm, accentColor) {
@@ -901,37 +904,36 @@ private fun SourceFieldPreviewDialog(
     }
 
     AlertDialog(
-    onDismissRequest = onDismiss,
-    title = {
-        Text(text = "${item.sourceName} · ${item.tabName} · ${item.fieldName}", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                Text(
-                    text = text,
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        color = MaterialTheme.colorScheme.onSurface,
-                        fontFamily = fonts.mono,
-                    ),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 420.dp)
-                        .verticalScroll(scrollState),
-                    onTextLayout = { layout ->
-                        if (scrollTarget < 0 && searchTerm.isNotBlank()) {
-                            val hit = text.text.indexOf(searchTerm, ignoreCase = true)
-                            if (hit >= 0) {
-                                // getLineTop 返回 Float，ScrollState 要的是像素 Int
-                                scrollTarget = layout.getLineTop(layout.getLineForOffset(hit)).toInt()
-                            }
+        onDismissRequest = onDismiss,
+        title = {
+            Text(text = "${item.sourceName} · ${item.tabName} · ${item.fieldName}", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            Text(
+                text = text,
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontFamily = fonts.mono,
+                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = 420.dp)
+                    .verticalScroll(scrollState),
+                onTextLayout = { layout ->
+                    if (scrollTarget < 0 && searchTerm.isNotBlank()) {
+                        val hit = text.text.indexOf(searchTerm, ignoreCase = true)
+                        if (hit >= 0) {
+                            // getLineTop 返回 Float，ScrollState 要的是像素 Int
+                            scrollTarget = layout.getLineTop(layout.getLineForOffset(hit)).toInt()
                         }
-                    },
-                )
-    },
-    confirmButton = {
-        TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.confirm)) }
-    },
-)
+                    }
+                },
+            )
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.confirm)) }
+        },
+    )
 }
 
 /** 选源 / 选分组：带关键词过滤的列表弹窗（旧版是 `AlertDialog` + `EditText` + `ListView`） */
@@ -956,52 +958,52 @@ private fun ScopePickerDialog(
     }
 
     AlertDialog(
-    onDismissRequest = onDismiss,
-    title = {
-        Text(text = title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-                OutlinedTextField(value = keyword, onValueChange = { keyword = it }, modifier = Modifier.fillMaxWidth(), leadingIcon = {
-                        Icon(imageVector = Icons.Outlined.Search, contentDescription = null, modifier = Modifier.size(16.dp))
-                    }, placeholder = { Text(text = stringResource(R.string.content_search_pick_hint)) })
-                if (filtered.isEmpty()) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 96.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.content_search_no_match),
-                            style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+        onDismissRequest = onDismiss,
+        title = {
+            Text(text = title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            OutlinedTextField(value = keyword, onValueChange = { keyword = it }, modifier = Modifier.fillMaxWidth(), leadingIcon = {
+                Icon(imageVector = Icons.Outlined.Search, contentDescription = null, modifier = Modifier.size(16.dp))
+            }, placeholder = { Text(text = stringResource(R.string.content_search_pick_hint)) })
+            if (filtered.isEmpty()) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 96.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = stringResource(R.string.content_search_no_match),
+                        style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                    )
+                }
+            } else {
+                LazyColumn(modifier = Modifier.heightIn(max = 360.dp)) {
+                    items(items = filtered, key = { it.value }) { option ->
+                        ListItem(
+                            headlineContent = {
+                                Text(
+                                    text = option.label,
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        fontWeight = FontWeight.Medium,
+                                    ),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            },
+                            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                            modifier = Modifier.clickable(onClick = { onPick(option) }),
                         )
                     }
-                } else {
-                    LazyColumn(modifier = Modifier.heightIn(max = 360.dp)) {
-                        items(items = filtered, key = { it.value }) { option ->
-                            ListItem(
-                                headlineContent = {
-                                    Text(
-                                        text = option.label,
-                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            fontWeight = FontWeight.Medium,
-                                        ),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                },
-                                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                                modifier = Modifier.clickable(onClick = { onPick(option) }),
-                            )
-                        }
-                    }
                 }
-    },
-    confirmButton = {
-        TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.cancel)) }
-    },
-)
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.cancel)) }
+        },
+    )
 }
 
 /**

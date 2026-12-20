@@ -19,16 +19,12 @@ internal object McpTextSanitizer {
         }
     }
 
-    private fun imageAlt(tag: String): String? {
-        return altAttribute.find(tag)
-            ?.groupValues
-            ?.getOrNull(2)
-            ?.trim()
-            ?.takeIf { it.isNotEmpty() }
-            ?.take(200)
-    }
+    private fun imageAlt(tag: String): String? = altAttribute.find(tag)
+        ?.groupValues
+        ?.getOrNull(2)
+        ?.trim()
+        ?.takeIf { it.isNotEmpty() }
+        ?.take(200)
 }
 
-internal fun mcpInclusiveChapterEnd(start: Int, chapterCount: Int): Int {
-    return start.coerceAtLeast(0) + chapterCount.coerceAtLeast(1) - 1
-}
+internal fun mcpInclusiveChapterEnd(start: Int, chapterCount: Int): Int = start.coerceAtLeast(0) + chapterCount.coerceAtLeast(1) - 1

@@ -28,20 +28,20 @@ import kotlin.coroutines.resumeWithException
 
 suspend fun OkHttpClient.newCallResponse(
     retry: Int = 0,
-    builder: Request.Builder.() -> Unit
+    builder: Request.Builder.() -> Unit,
 ): Response {
     val requestBuilder = Request.Builder()
     requestBuilder.apply(builder)
     var response: Response? = null
     var currentRequest = requestBuilder.build()
-    
+
     for (i in 0..retry) {
         response = newCall(currentRequest).await()
-        
+
         if (response.isSuccessful) {
             return response
         }
-        
+
         if (response.code == 307 || response.code == 308) {
             response.header("Location")?.let { location ->
                 val redirectRequest = currentRequest.newBuilder()
@@ -51,33 +51,29 @@ suspend fun OkHttpClient.newCallResponse(
                     .build()
                 response.close()
                 response = newCall(redirectRequest).await()
-                
+
                 if (response.isSuccessful) {
                     return response
                 }
-                
+
                 currentRequest = redirectRequest
             }
         }
     }
-    
+
     return response!!
 }
 
 suspend fun OkHttpClient.newCallResponseBody(
     retry: Int = 0,
-    builder: Request.Builder.() -> Unit
-): ResponseBody {
-    return newCallResponse(retry, builder).body
-}
+    builder: Request.Builder.() -> Unit,
+): ResponseBody = newCallResponse(retry, builder).body
 
 suspend fun OkHttpClient.newCallStrResponse(
     retry: Int = 0,
-    builder: Request.Builder.() -> Unit
-): StrResponse {
-    return newCallResponse(retry, builder).let {
-        StrResponse(it, it.body.text())
-    }
+    builder: Request.Builder.() -> Unit,
+): StrResponse = newCallResponse(retry, builder).let {
+    StrResponse(it, it.body.text())
 }
 
 suspend fun Call.await(): Response = suspendCancellableCoroutine { block ->
@@ -95,7 +91,6 @@ suspend fun Call.await(): Response = suspendCancellableCoroutine { block ->
             block.resume(response)
         }
     })
-
 }
 
 fun ResponseBody.text(encode: String? = null): String {
@@ -106,12 +101,12 @@ fun ResponseBody.text(encode: String? = null): String {
         return String(responseBytes, Charset.forName(charsetName))
     }
 
-    //根据http头判断
+    // 根据http头判断
     contentType()?.charset()?.let { charset ->
         return String(responseBytes, charset)
     }
 
-    //根据内容判断
+    // 根据内容判断
     charsetName = EncodingDetect.getHtmlEncode(responseBytes)
     return String(responseBytes, Charset.forName(charsetName))
 }

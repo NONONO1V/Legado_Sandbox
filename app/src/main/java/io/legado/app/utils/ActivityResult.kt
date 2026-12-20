@@ -15,33 +15,26 @@ fun <I, O> AppCompatActivity.registerForActivityResult(contract: ActivityResultC
         }
     }
     return object : ActivityResultLauncherAwait<I, O>() {
-        override suspend fun launch(input: I, options: ActivityOptionsCompat?): O {
-            return suspendCancellableCoroutine {
-                cout = it
-                launcher.launch(input, options)
-            }
+        override suspend fun launch(input: I, options: ActivityOptionsCompat?): O = suspendCancellableCoroutine {
+            cout = it
+            launcher.launch(input, options)
         }
 
         override fun unregister() {
             launcher.unregister()
         }
 
-        override fun getContract(): ActivityResultContract<I, *> {
-            return launcher.contract
-        }
+        override fun getContract(): ActivityResultContract<I, *> = launcher.contract
     }
 }
 
 abstract class ActivityResultLauncherAwait<I, O> {
 
-    suspend fun launch(input: I): O {
-        return launch(input, null)
-    }
+    suspend fun launch(input: I): O = launch(input, null)
 
     abstract suspend fun launch(input: I, options: ActivityOptionsCompat?): O
 
     abstract fun unregister()
 
     abstract fun getContract(): ActivityResultContract<I, *>
-
 }

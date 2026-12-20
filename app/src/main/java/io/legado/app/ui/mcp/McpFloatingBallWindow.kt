@@ -108,7 +108,8 @@ class McpFloatingBallWindow(private val context: Context) {
             typedValue,
             true,
         )
-        if (resolved && typedValue.type >= TypedValue.TYPE_FIRST_COLOR_INT &&
+        if (resolved &&
+            typedValue.type >= TypedValue.TYPE_FIRST_COLOR_INT &&
             typedValue.type <= TypedValue.TYPE_LAST_COLOR_INT
         ) {
             return typedValue.data

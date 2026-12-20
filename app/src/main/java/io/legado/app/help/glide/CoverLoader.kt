@@ -92,13 +92,13 @@ object CoverLoader {
         overrideWidth: Int = 0,
         overrideHeight: Int = 0,
         fixedRatio: Boolean = false,
-        onLoadFinish: (() -> Unit)? = null
+        onLoadFinish: (() -> Unit)? = null,
     ) {
         val galleryIdentity = listOf(
             searchBook.bookUrl,
             searchBook.origin,
             searchBook.name,
-            searchBook.author
+            searchBook.author,
         ).joinToString("|")
         load(
             imageView,
@@ -113,7 +113,7 @@ object CoverLoader {
             overrideWidth,
             overrideHeight,
             fixedRatio,
-            onLoadFinish
+            onLoadFinish,
         )
     }
 
@@ -139,7 +139,7 @@ object CoverLoader {
         overrideWidth: Int = 0,
         overrideHeight: Int = 0,
         fixedRatio: Boolean = false,
-        onLoadFinish: (() -> Unit)? = null
+        onLoadFinish: (() -> Unit)? = null,
     ) {
         load(
             imageView,
@@ -154,7 +154,7 @@ object CoverLoader {
             overrideWidth,
             overrideHeight,
             fixedRatio,
-            onLoadFinish
+            onLoadFinish,
         )
     }
 
@@ -188,7 +188,7 @@ object CoverLoader {
         overrideWidth: Int = 0,
         overrideHeight: Int = 0,
         fixedRatio: Boolean = false,
-        onLoadFinish: (() -> Unit)? = null
+        onLoadFinish: (() -> Unit)? = null,
     ) {
         // 取消之前的 Job
         cancelJob(imageView)
@@ -198,7 +198,7 @@ object CoverLoader {
 
         val galleryDefaultCover = BookCover.getGalleryDefaultCover(
             galleryIdentity ?: listOfNotNull(sourceOrigin, path, name, author).joinToString("|"),
-            path
+            path,
         )
         val actualPath = galleryDefaultCover ?: path
 
@@ -265,7 +265,7 @@ object CoverLoader {
                 e: GlideException?,
                 model: Any?,
                 target: Target<Drawable>,
-                isFirstResource: Boolean
+                isFirstResource: Boolean,
             ): Boolean {
                 onLoadFinish?.invoke()
                 return false
@@ -276,7 +276,7 @@ object CoverLoader {
                 model: Any,
                 target: Target<Drawable>?,
                 dataSource: DataSource,
-                isFirstResource: Boolean
+                isFirstResource: Boolean,
             ): Boolean {
                 onLoadFinish?.invoke()
                 return false
@@ -295,13 +295,13 @@ object CoverLoader {
         imageView: ImageView,
         bookName: String,
         author: String?,
-        onLoadFinish: (() -> Unit)?
+        onLoadFinish: (() -> Unit)?,
     ) {
         val job = CoroutineScope(Dispatchers.Main).launch {
             try {
                 val bitmap = HtmlCoverRenderer.load(bookName, author)
                 imageView.setImageDrawable(
-                    bitmap?.toDrawable(imageView.resources) ?: BookCover.defaultDrawable
+                    bitmap?.toDrawable(imageView.resources) ?: BookCover.defaultDrawable,
                 )
                 onLoadFinish?.invoke()
             } catch (_: CancellationException) {
@@ -314,5 +314,4 @@ object CoverLoader {
         }
         storeJob(imageView, job)
     }
-
 }

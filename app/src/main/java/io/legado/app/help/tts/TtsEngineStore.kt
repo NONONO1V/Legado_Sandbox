@@ -29,7 +29,7 @@ object TtsEngineStore {
         "stepaudio_25_tts.js",
         "next_edge_proxy.js",
         "multitts_forwarder.js",
-        "microsoft_translator.js"
+        "microsoft_translator.js",
     )
 
     private val prefs by lazy {
@@ -86,16 +86,12 @@ object TtsEngineStore {
     }
 
     /** 摘要显示用：实际参与朗读的引擎名；没有启用引擎时返回 null，由界面显示占位文案。 */
-    fun activeEngineName(): String? {
-        return engine(activeEngineId())?.takeIf { it.enabled }?.name
-            ?: engines().firstOrNull { it.enabled }?.name
-    }
+    fun activeEngineName(): String? = engine(activeEngineId())?.takeIf { it.enabled }?.name
+        ?: engines().firstOrNull { it.enabled }?.name
 
-    fun activeEngine(): TtsEngineSetting {
-        return engine(activeEngineId())?.takeIf { it.enabled }
-            ?: engines().firstOrNull { it.enabled }
-            ?: throw NoStackTraceException("没有可用的语音引擎，请先在朗读设置中启用一个引擎")
-    }
+    fun activeEngine(): TtsEngineSetting = engine(activeEngineId())?.takeIf { it.enabled }
+        ?: engines().firstOrNull { it.enabled }
+        ?: throw NoStackTraceException("没有可用的语音引擎，请先在朗读设置中启用一个引擎")
 
     fun selectEngine(id: String) {
         AppConfig.ttsEngine = id
@@ -130,9 +126,7 @@ object TtsEngineStore {
         return true
     }
 
-    fun voices(engineId: String): List<TtsVoice> {
-        return appDb.ttsVoiceDao.getByEngine(engineId).map { it.toVoice() }
-    }
+    fun voices(engineId: String): List<TtsVoice> = appDb.ttsVoiceDao.getByEngine(engineId).map { it.toVoice() }
 
     fun voice(engineId: String, voiceId: String?): TtsVoice? {
         if (voiceId.isNullOrBlank()) return null
@@ -168,9 +162,9 @@ object TtsEngineStore {
                     tagsJson = GSON.toJson(voice.tags),
                     sampleText = voice.sampleText,
                     extraJson = voice.extra?.let { GSON.toJson(it) } ?: "{}",
-                    updatedAt = now
+                    updatedAt = now,
                 )
-            }
+            },
         )
         return engine.copy(runtimeVoices = fetched)
     }
@@ -179,7 +173,7 @@ object TtsEngineStore {
         engineId: String,
         speed: Int,
         volume: Int,
-        pitch: Int
+        pitch: Int,
     ) {
         val runtime = appDb.ttsEngineRuntimeDao.get(engineId)
         appDb.ttsEngineRuntimeDao.upsert(
@@ -189,8 +183,8 @@ object TtsEngineStore {
                 volume = volume.coerceIn(0, 100),
                 pitch = pitch.coerceIn(0, 100),
                 voiceParamsJson = runtime?.voiceParamsJson ?: "{}",
-                updatedAt = System.currentTimeMillis()
-            )
+                updatedAt = System.currentTimeMillis(),
+            ),
         )
     }
 
@@ -216,15 +210,13 @@ object TtsEngineStore {
             .apply()
     }
 
-    private fun builtInEngines(): List<TtsEngineSetting> {
-        return builtInScripts.mapNotNull { fileName ->
-            runCatching {
-                val script = appCtx.assets.open("defaultData/tts/$fileName").use {
-                    it.readBytes().toString(Charsets.UTF_8)
-                }
-                engineFromScript(script, fileName)
-            }.getOrNull()
-        }
+    private fun builtInEngines(): List<TtsEngineSetting> = builtInScripts.mapNotNull { fileName ->
+        runCatching {
+            val script = appCtx.assets.open("defaultData/tts/$fileName").use {
+                it.readBytes().toString(Charsets.UTF_8)
+            }
+            engineFromScript(script, fileName)
+        }.getOrNull()
     }
 
     internal fun engineFromScript(script: String, fileName: String): TtsEngineSetting? {
@@ -250,7 +242,7 @@ object TtsEngineStore {
                 ?.split(Regex("[,\\s]+"))
                 ?.filter { it.isNotBlank() }
                 ?.toSet()
-                ?: emptySet()
+                ?: emptySet(),
         )
     }
 
@@ -274,7 +266,7 @@ object TtsEngineStore {
         runtimeVolume = null,
         runtimePitch = null,
         runtimeVoices = null,
-        runtimeOfflineIssue = null
+        runtimeOfflineIssue = null,
     )
 
     private fun TtsVoiceEntity.toVoice(): TtsVoice = TtsVoice(
@@ -287,7 +279,6 @@ object TtsEngineStore {
             .getOrDefault(emptyList()),
         sampleText = sampleText,
         extra = runCatching { JsonParser.parseString(extraJson).asJsonObject }
-            .getOrNull()
+            .getOrNull(),
     )
-
 }

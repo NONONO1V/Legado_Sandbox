@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.file
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Spacer
@@ -102,21 +103,21 @@ fun FileManageScreen(
             // 顶栏与搜索栏连体渲染，背景由外层容器统一承载（theme-styles.md §14.2）
             Column(modifier = Modifier.pageTopBarBackground(topBarColors)) {
                 TopAppBar(
-                        colors = TopAppBarDefaults.topAppBarColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                        ),
-                        title = { Text(text = stringResource(R.string.file_manage), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                        navigationIcon = {
-                            IconButton(onClick = onBackClick) {
-                                Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                            }
-                        },
-                        actions = {
-                                        IconButton(onClick = { viewModel.copyCurrentPath() }) {
-                                            Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = stringResource(R.string.copy_current_path))
-                                        }
-                                    },
-                    )
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    ),
+                    title = { Text(text = stringResource(R.string.file_manage), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                    navigationIcon = {
+                        IconButton(onClick = onBackClick) {
+                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        }
+                    },
+                    actions = {
+                        IconButton(onClick = { viewModel.copyCurrentPath() }) {
+                            Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = stringResource(R.string.copy_current_path))
+                        }
+                    },
+                )
                 // 搜索栏
                 AppSearchBar(
                     query = searchQuery,

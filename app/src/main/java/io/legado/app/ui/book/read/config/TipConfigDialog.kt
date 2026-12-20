@@ -1,4 +1,5 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.book.read.config
 import androidx.compose.material3.FilterChip
 import io.legado.app.ui.theme.appRadius
@@ -288,14 +289,14 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                             .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.sm),
                         horizontalArrangement = Arrangement.End,
                     ) {
-                                                TextButton(onClick = { editor = null }) {
+                        TextButton(onClick = { editor = null }) {
                             Text(text = stringResource(R.string.cancel))
                         }
                         Spacer(modifier = Modifier.width(AppSpacing.sm))
                         Button(onClick = {
-                                ed.onSave(editorDraft)
-                                editor = null
-                            }) {
+                            ed.onSave(editorDraft)
+                            editor = null
+                        }) {
                             Text(text = stringResource(R.string.confirm))
                         }
                     }
@@ -405,7 +406,6 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                         vertical = AppSpacing.sm,
                     ),
                 ) {
-
                     // ① 正文标题：对齐方式 + 尺寸 + 标题拆分
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
@@ -413,129 +413,89 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                         shape = MaterialTheme.shapes.medium,
                     ) {
                         Column {
-
-                        Text(
-                            text = stringResource(R.string.body_title),
-                            style = MaterialTheme.typography.labelMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(
-                                    start = AppSpacing.lg,
-                                    top = AppSpacing.sm,
-                                    end = AppSpacing.lg,
-                                    bottom = AppSpacing.xxs,
+                            Text(
+                                text = stringResource(R.string.body_title),
+                                style = MaterialTheme.typography.labelMedium.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    fontWeight = FontWeight.Medium,
                                 ),
-                        )
-                        Box(
-                            modifier = Modifier.padding(
-                                horizontal = AppSpacing.lg,
-                                vertical = AppSpacing.sm,
-                            ),
-                        ) {
-                            PrimaryScrollableTabRow(
-                                selectedTabIndex = values.titleMode,
-                                edgePadding = 0.dp,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(
+                                        start = AppSpacing.lg,
+                                        top = AppSpacing.sm,
+                                        end = AppSpacing.lg,
+                                        bottom = AppSpacing.xxs,
+                                    ),
+                            )
+                            Box(
+                                modifier = Modifier.padding(
+                                    horizontal = AppSpacing.lg,
+                                    vertical = AppSpacing.sm,
+                                ),
                             ) {
-                                listOf(
-                                    stringResource(R.string.title_left),
-                                    stringResource(R.string.title_center),
-                                    stringResource(R.string.title_hide),
-                                    stringResource(R.string.title_right),
-                                ).forEachIndexed { index, label ->
-                                    Tab(
-                                        selected = index == values.titleMode,
-                                        onClick = {
-                                            ReadBookConfig.titleMode = index
-                                            postEvent(EventBus.UP_CONFIG, arrayListOf(5))
-                                            version++
-                                        },
-                                        text = { Text(text = label, maxLines = 1) },
-                                    )
+                                PrimaryScrollableTabRow(
+                                    selectedTabIndex = values.titleMode,
+                                    edgePadding = 0.dp,
+                                ) {
+                                    listOf(
+                                        stringResource(R.string.title_left),
+                                        stringResource(R.string.title_center),
+                                        stringResource(R.string.title_hide),
+                                        stringResource(R.string.title_right),
+                                    ).forEachIndexed { index, label ->
+                                        Tab(
+                                            selected = index == values.titleMode,
+                                            onClick = {
+                                                ReadBookConfig.titleMode = index
+                                                postEvent(EventBus.UP_CONFIG, arrayListOf(5))
+                                                version++
+                                            },
+                                            text = { Text(text = label, maxLines = 1) },
+                                        )
+                                    }
                                 }
                             }
-                        }
-                        TipSliderRow(
-                            showDivider = false,
-                            title = stringResource(R.string.title_font_size),
-                            value = values.titleSize.coerceIn(0, 20),
-                            valueRange = 0..20,
-                            valueFormat = { it.toString() },
-                            onValueChange = {
-                                ReadBookConfig.titleSize = it
-                                postEvent(EventBus.UP_CONFIG, arrayListOf(8, 5))
-                                version++
-                            },
-                        )
-                        TipSliderRow(
-                            showDivider = false,
-                            title = stringResource(R.string.title_margin_top),
-                            value = values.titleTop.coerceIn(0, 100),
-                            valueRange = 0..100,
-                            valueFormat = { it.toString() },
-                            onValueChange = {
-                                ReadBookConfig.titleTopSpacing = it
-                                postEvent(EventBus.UP_CONFIG, arrayListOf(8, 5))
-                                version++
-                            },
-                        )
-                        TipSliderRow(
-                            showDivider = false,
-                            title = stringResource(R.string.title_margin_bottom),
-                            value = values.titleBottom.coerceIn(0, 100),
-                            valueRange = 0..100,
-                            valueFormat = { it.toString() },
-                            onValueChange = {
-                                ReadBookConfig.titleBottomSpacing = it
-                                postEvent(EventBus.UP_CONFIG, arrayListOf(8, 5))
-                                version++
-                            },
-                        )
-                        ListItem(
-                            headlineContent = {
-                                Text(
-                                    text = stringResource(R.string.title_split_mode),
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        fontWeight = FontWeight.Medium,
-                                    ),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            },
-                            supportingContent = (titleSplitModes.getOrElse(values.titleSplitMode) { "" })?.takeIf { it.isNotBlank() }?.let { sub -> {
-                                Text(
-                                    text = sub,
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    ),
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            } },
-                            trailingContent = {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Icon(
-                                        imageVector = Icons.Outlined.ChevronRight,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.size(AppIcons.sm),
-                                    )
-                                }
-                            },
-                            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            modifier = Modifier.clickable(
-                                enabled = true,
-                                onClick = { picker = TipPicker.TitleSplitMode },
-                            ),
-                        )
-                        if (splitEnabled) {
+                            TipSliderRow(
+                                showDivider = false,
+                                title = stringResource(R.string.title_font_size),
+                                value = values.titleSize.coerceIn(0, 20),
+                                valueRange = 0..20,
+                                valueFormat = { it.toString() },
+                                onValueChange = {
+                                    ReadBookConfig.titleSize = it
+                                    postEvent(EventBus.UP_CONFIG, arrayListOf(8, 5))
+                                    version++
+                                },
+                            )
+                            TipSliderRow(
+                                showDivider = false,
+                                title = stringResource(R.string.title_margin_top),
+                                value = values.titleTop.coerceIn(0, 100),
+                                valueRange = 0..100,
+                                valueFormat = { it.toString() },
+                                onValueChange = {
+                                    ReadBookConfig.titleTopSpacing = it
+                                    postEvent(EventBus.UP_CONFIG, arrayListOf(8, 5))
+                                    version++
+                                },
+                            )
+                            TipSliderRow(
+                                showDivider = false,
+                                title = stringResource(R.string.title_margin_bottom),
+                                value = values.titleBottom.coerceIn(0, 100),
+                                valueRange = 0..100,
+                                valueFormat = { it.toString() },
+                                onValueChange = {
+                                    ReadBookConfig.titleBottomSpacing = it
+                                    postEvent(EventBus.UP_CONFIG, arrayListOf(8, 5))
+                                    version++
+                                },
+                            )
                             ListItem(
                                 headlineContent = {
                                     Text(
-                                        text = stringResource(R.string.title_split_value),
+                                        text = stringResource(R.string.title_split_mode),
                                         style = MaterialTheme.typography.bodyMedium.copy(
                                             color = MaterialTheme.colorScheme.onSurface,
                                             fontWeight = FontWeight.Medium,
@@ -544,16 +504,142 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                                         overflow = TextOverflow.Ellipsis,
                                     )
                                 },
-                                supportingContent = (values.titleSplitValue.ifEmpty { splitValueHintText })?.takeIf { it.isNotBlank() }?.let { sub -> {
+                                supportingContent = (titleSplitModes.getOrElse(values.titleSplitMode) { "" })?.takeIf { it.isNotBlank() }?.let { sub ->
+                                    {
+                                        Text(
+                                            text = sub,
+                                            style = MaterialTheme.typography.bodySmall.copy(
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            ),
+                                            maxLines = 2,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                    }
+                                },
+                                trailingContent = {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Icon(
+                                            imageVector = Icons.Outlined.ChevronRight,
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.size(AppIcons.sm),
+                                        )
+                                    }
+                                },
+                                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                                modifier = Modifier.clickable(
+                                    enabled = true,
+                                    onClick = { picker = TipPicker.TitleSplitMode },
+                                ),
+                            )
+                            if (splitEnabled) {
+                                ListItem(
+                                    headlineContent = {
+                                        Text(
+                                            text = stringResource(R.string.title_split_value),
+                                            style = MaterialTheme.typography.bodyMedium.copy(
+                                                color = MaterialTheme.colorScheme.onSurface,
+                                                fontWeight = FontWeight.Medium,
+                                            ),
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                    },
+                                    supportingContent = (values.titleSplitValue.ifEmpty { splitValueHintText })?.takeIf { it.isNotBlank() }?.let { sub ->
+                                        {
+                                            Text(
+                                                text = sub,
+                                                style = MaterialTheme.typography.bodySmall.copy(
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                ),
+                                                maxLines = 2,
+                                                overflow = TextOverflow.Ellipsis,
+                                            )
+                                        }
+                                    },
+                                    trailingContent = {
+                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                            Icon(
+                                                imageVector = Icons.Outlined.ChevronRight,
+                                                contentDescription = null,
+                                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                modifier = Modifier.size(AppIcons.sm),
+                                            )
+                                        }
+                                    },
+                                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                                    modifier = Modifier.clickable(
+                                        enabled = true,
+                                        onClick = {
+                                            openEditor(
+                                                TipEditorState(
+                                                    title = splitValueTitle,
+                                                    text = values.titleSplitValue,
+                                                    hint = splitValueHintText,
+                                                    placeholders = emptyList(),
+                                                    onSave = {
+                                                        ReadBookConfig.titleSplitValue = it
+                                                        postEvent(EventBus.UP_CONFIG, arrayListOf(5))
+                                                        version++
+                                                    },
+                                                ),
+                                            )
+                                        },
+                                    ),
+                                )
+                                TipSliderRow(
+                                    title = stringResource(R.string.title_sub_font_size),
+                                    value = (values.titleSubScale / SUB_SCALE_STEP)
+                                        .roundToInt().coerceIn(0, 40),
+                                    valueRange = 0..40,
+                                    valueFormat = { scaleFormat.format(it * SUB_SCALE_PERCENT) },
+                                    onValueChange = {
+                                        // 0.05 的倍数在 Float 里除不尽，取两位小数落库，避免精度漂移
+                                        ReadBookConfig.titleSubScale =
+                                            (it * SUB_SCALE_STEP * 100f).roundToInt() / 100f
+                                        postEvent(EventBus.UP_CONFIG, arrayListOf(8, 5))
+                                        version++
+                                    },
+                                )
+                                TipSliderRow(
+                                    title = stringResource(R.string.title_line_spacing),
+                                    value = values.titleLineSpacing.coerceIn(0, 20),
+                                    valueRange = 0..20,
+                                    valueFormat = { it.toString() },
+                                    showDivider = false,
+                                    onValueChange = {
+                                        ReadBookConfig.titleLineSpacingExtra = it
+                                        postEvent(EventBus.UP_CONFIG, arrayListOf(8, 5))
+                                        version++
+                                    },
+                                )
+                            }
+                            // 标题 CSS 子集：整体 / 章节序号 / 章名 三桶，各自可设常规样式、背景边框与边距；
+                            // 序号与章名对应正文标题的分段结果（首段是序号、其余是章名），未写的项回落到整体
+                            ListItem(
+                                headlineContent = {
                                     Text(
-                                        text = sub,
-                                        style = MaterialTheme.typography.bodySmall.copy(
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        text = titleCssTitle,
+                                        style = MaterialTheme.typography.bodyMedium.copy(
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            fontWeight = FontWeight.Medium,
                                         ),
-                                        maxLines = 2,
+                                        maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
                                     )
-                                } },
+                                },
+                                supportingContent = (values.titleCss.ifEmpty { titleCssAuto })?.takeIf { it.isNotBlank() }?.let { sub ->
+                                    {
+                                        Text(
+                                            text = sub,
+                                            style = MaterialTheme.typography.bodySmall.copy(
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            ),
+                                            maxLines = 2,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                    }
+                                },
                                 trailingContent = {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Icon(
@@ -568,443 +654,373 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                                 modifier = Modifier.clickable(
                                     enabled = true,
                                     onClick = {
-                                    openEditor(
-                                        TipEditorState(
-                                            title = splitValueTitle,
-                                            text = values.titleSplitValue,
-                                            hint = splitValueHintText,
-                                            placeholders = emptyList(),
-                                            onSave = {
-                                                ReadBookConfig.titleSplitValue = it
-                                                postEvent(EventBus.UP_CONFIG, arrayListOf(5))
-                                                version++
-                                            },
+                                        openEditor(
+                                            TipEditorState(
+                                                title = titleCssTitle,
+                                                text = titleCssDraft,
+                                                hint = titleCssHint,
+                                                placeholders = emptyList(),
+                                                multiline = true,
+                                                maxLines = 12,
+                                                onSave = { css ->
+                                                    // 只看了眼投影就保存：保持「不用 CSS」，否则字号/颜色等滑块
+                                                    // 会被这段固定值顶掉，改滑块看不到变化
+                                                    if (css != titleCssDraft || values.titleCss.isNotEmpty()) {
+                                                        ReadBookConfig.titleCss = css
+                                                    }
+                                                    postEvent(EventBus.UP_CONFIG, arrayListOf(8, 5))
+                                                    version++
+                                                },
+                                            ),
                                         )
-                                    )
-                                },
+                                    },
                                 ),
                             )
-                            TipSliderRow(
-                                title = stringResource(R.string.title_sub_font_size),
-                                value = (values.titleSubScale / SUB_SCALE_STEP)
-                                    .roundToInt().coerceIn(0, 40),
-                                valueRange = 0..40,
-                                valueFormat = { scaleFormat.format(it * SUB_SCALE_PERCENT) },
-                                onValueChange = {
-                                    // 0.05 的倍数在 Float 里除不尽，取两位小数落库，避免精度漂移
-                                    ReadBookConfig.titleSubScale =
-                                        (it * SUB_SCALE_STEP * 100f).roundToInt() / 100f
-                                    postEvent(EventBus.UP_CONFIG, arrayListOf(8, 5))
-                                    version++
-                                },
-                            )
-                            TipSliderRow(
-                                title = stringResource(R.string.title_line_spacing),
-                                value = values.titleLineSpacing.coerceIn(0, 20),
-                                valueRange = 0..20,
-                                valueFormat = { it.toString() },
-                                showDivider = false,
-                                onValueChange = {
-                                    ReadBookConfig.titleLineSpacingExtra = it
-                                    postEvent(EventBus.UP_CONFIG, arrayListOf(8, 5))
-                                    version++
-                                },
-                            )
                         }
-                        // 标题 CSS 子集：整体 / 章节序号 / 章名 三桶，各自可设常规样式、背景边框与边距；
-                        // 序号与章名对应正文标题的分段结果（首段是序号、其余是章名），未写的项回落到整体
-                        ListItem(
-                            headlineContent = {
-                                Text(
-                                    text = titleCssTitle,
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        fontWeight = FontWeight.Medium,
-                                    ),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            },
-                            supportingContent = (values.titleCss.ifEmpty { titleCssAuto })?.takeIf { it.isNotBlank() }?.let { sub -> {
-                                Text(
-                                    text = sub,
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    ),
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            } },
-                            trailingContent = {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Icon(
-                                        imageVector = Icons.Outlined.ChevronRight,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.size(AppIcons.sm),
-                                    )
-                                }
-                            },
-                            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            modifier = Modifier.clickable(
-                                enabled = true,
-                                onClick = {
-                                openEditor(
-                                    TipEditorState(
-                                        title = titleCssTitle,
-                                        text = titleCssDraft,
-                                        hint = titleCssHint,
-                                        placeholders = emptyList(),
-                                        multiline = true,
-                                        maxLines = 12,
-                                        onSave = { css ->
-                                            // 只看了眼投影就保存：保持「不用 CSS」，否则字号/颜色等滑块
-                                            // 会被这段固定值顶掉，改滑块看不到变化
-                                            if (css != titleCssDraft || values.titleCss.isNotEmpty()) {
-                                                ReadBookConfig.titleCss = css
-                                            }
-                                            postEvent(EventBus.UP_CONFIG, arrayListOf(8, 5))
-                                            version++
-                                        },
-                                    )
-                                )
-                            },
-                            ),
-                        )
-                        }
-    }
+                    }
 
                     Spacer(Modifier.height(AppSpacing.md))
 
                     // ② 页眉：六个模板行收成一条位置条（左/中/右既是预览也是编辑入口）
                     Surface(
-        modifier = Modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        shape = MaterialTheme.shapes.medium,
-    ) {
-    Column {
-
-                        Text(
-                            text = stringResource(R.string.header),
-                            style = MaterialTheme.typography.labelMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(
-                                    start = AppSpacing.lg,
-                                    top = AppSpacing.sm,
-                                    end = AppSpacing.lg,
-                                    bottom = AppSpacing.xxs,
+                        modifier = Modifier.fillMaxWidth(),
+                        color = MaterialTheme.colorScheme.surfaceContainer,
+                        shape = MaterialTheme.shapes.medium,
+                    ) {
+                        Column {
+                            Text(
+                                text = stringResource(R.string.header),
+                                style = MaterialTheme.typography.labelMedium.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    fontWeight = FontWeight.Medium,
                                 ),
-                        )
-                        TipPositionStrip(
-                            labels = listOf(
-                                stringResource(R.string.left),
-                                stringResource(R.string.middle),
-                                stringResource(R.string.right),
-                            ),
-                            texts = listOf(
-                                values.headerLeft,
-                                values.headerMiddle,
-                                values.headerRight,
-                            ),
-                            emptyText = templateEmpty,
-                            onSelect = { index ->
-                                val current = when (index) {
-                                    0 -> values.headerLeft
-                                    1 -> values.headerMiddle
-                                    else -> values.headerRight
-                                }
-                                openEditor(
-                                    templateEditor(
-                                        templateTitle, templateHint, placeholders, current,
-                                        templateSetter(isHeader = true, index = index),
-                                    )
-                                )
-                            },
-                        )
-                        HorizontalDivider(modifier = Modifier.padding(start = AppSpacing.lg))
-                        ListItem(
-                            headlineContent = {
-                                Text(
-                                    text = stringResource(R.string.show_hide),
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        fontWeight = FontWeight.Medium,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(
+                                        start = AppSpacing.lg,
+                                        top = AppSpacing.sm,
+                                        end = AppSpacing.lg,
+                                        bottom = AppSpacing.xxs,
                                     ),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            },
-                            supportingContent = (headerModes[values.headerMode].orEmpty())?.takeIf { it.isNotBlank() }?.let { sub -> {
-                                Text(
-                                    text = sub,
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    ),
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            } },
-                            trailingContent = {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Icon(
-                                        imageVector = Icons.Outlined.ChevronRight,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.size(AppIcons.sm),
+                            )
+                            TipPositionStrip(
+                                labels = listOf(
+                                    stringResource(R.string.left),
+                                    stringResource(R.string.middle),
+                                    stringResource(R.string.right),
+                                ),
+                                texts = listOf(
+                                    values.headerLeft,
+                                    values.headerMiddle,
+                                    values.headerRight,
+                                ),
+                                emptyText = templateEmpty,
+                                onSelect = { index ->
+                                    val current = when (index) {
+                                        0 -> values.headerLeft
+                                        1 -> values.headerMiddle
+                                        else -> values.headerRight
+                                    }
+                                    openEditor(
+                                        templateEditor(
+                                            templateTitle,
+                                            templateHint,
+                                            placeholders,
+                                            current,
+                                            templateSetter(isHeader = true, index = index),
+                                        ),
                                     )
-                                }
-                            },
-                            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            modifier = Modifier.clickable(
-                                enabled = true,
-                                onClick = { picker = TipPicker.HeaderMode },
-                            ),
-                        )
-                        TipSliderRow(
-                            title = stringResource(R.string.header_font_size),
-                            value = values.headerFontSize.coerceIn(8, 24),
-                            valueRange = 8..24,
-                            valueFormat = { it.toString() },
-                            showDivider = false,
-                            onValueChange = {
-                                ReadTipConfig.headerFontSize = it
-                                postEvent(EventBus.UP_CONFIG, arrayListOf(2))
-                                version++
-                            },
-                        )
+                                },
+                            )
+                            HorizontalDivider(modifier = Modifier.padding(start = AppSpacing.lg))
+                            ListItem(
+                                headlineContent = {
+                                    Text(
+                                        text = stringResource(R.string.show_hide),
+                                        style = MaterialTheme.typography.bodyMedium.copy(
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            fontWeight = FontWeight.Medium,
+                                        ),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                },
+                                supportingContent = (headerModes[values.headerMode].orEmpty())?.takeIf { it.isNotBlank() }?.let { sub ->
+                                    {
+                                        Text(
+                                            text = sub,
+                                            style = MaterialTheme.typography.bodySmall.copy(
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            ),
+                                            maxLines = 2,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                    }
+                                },
+                                trailingContent = {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Icon(
+                                            imageVector = Icons.Outlined.ChevronRight,
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.size(AppIcons.sm),
+                                        )
+                                    }
+                                },
+                                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                                modifier = Modifier.clickable(
+                                    enabled = true,
+                                    onClick = { picker = TipPicker.HeaderMode },
+                                ),
+                            )
+                            TipSliderRow(
+                                title = stringResource(R.string.header_font_size),
+                                value = values.headerFontSize.coerceIn(8, 24),
+                                valueRange = 8..24,
+                                valueFormat = { it.toString() },
+                                showDivider = false,
+                                onValueChange = {
+                                    ReadTipConfig.headerFontSize = it
+                                    postEvent(EventBus.UP_CONFIG, arrayListOf(2))
+                                    version++
+                                },
+                            )
                         }
-    }
+                    }
 
                     Spacer(Modifier.height(AppSpacing.md))
 
                     // ③ 页脚
                     Surface(
-        modifier = Modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        shape = MaterialTheme.shapes.medium,
-    ) {
-    Column {
-
-                        Text(
-                            text = stringResource(R.string.footer),
-                            style = MaterialTheme.typography.labelMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(
-                                    start = AppSpacing.lg,
-                                    top = AppSpacing.sm,
-                                    end = AppSpacing.lg,
-                                    bottom = AppSpacing.xxs,
+                        modifier = Modifier.fillMaxWidth(),
+                        color = MaterialTheme.colorScheme.surfaceContainer,
+                        shape = MaterialTheme.shapes.medium,
+                    ) {
+                        Column {
+                            Text(
+                                text = stringResource(R.string.footer),
+                                style = MaterialTheme.typography.labelMedium.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    fontWeight = FontWeight.Medium,
                                 ),
-                        )
-                        TipPositionStrip(
-                            labels = listOf(
-                                stringResource(R.string.left),
-                                stringResource(R.string.middle),
-                                stringResource(R.string.right),
-                            ),
-                            texts = listOf(
-                                values.footerLeft,
-                                values.footerMiddle,
-                                values.footerRight,
-                            ),
-                            emptyText = templateEmpty,
-                            onSelect = { index ->
-                                val current = when (index) {
-                                    0 -> values.footerLeft
-                                    1 -> values.footerMiddle
-                                    else -> values.footerRight
-                                }
-                                openEditor(
-                                    templateEditor(
-                                        templateTitle, templateHint, placeholders, current,
-                                        templateSetter(isHeader = false, index = index),
-                                    )
-                                )
-                            },
-                        )
-                        HorizontalDivider(modifier = Modifier.padding(start = AppSpacing.lg))
-                        ListItem(
-                            headlineContent = {
-                                Text(
-                                    text = stringResource(R.string.show_hide),
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        fontWeight = FontWeight.Medium,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(
+                                        start = AppSpacing.lg,
+                                        top = AppSpacing.sm,
+                                        end = AppSpacing.lg,
+                                        bottom = AppSpacing.xxs,
                                     ),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            },
-                            supportingContent = (footerModes[values.footerMode].orEmpty())?.takeIf { it.isNotBlank() }?.let { sub -> {
-                                Text(
-                                    text = sub,
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    ),
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            } },
-                            trailingContent = {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Icon(
-                                        imageVector = Icons.Outlined.ChevronRight,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.size(AppIcons.sm),
+                            )
+                            TipPositionStrip(
+                                labels = listOf(
+                                    stringResource(R.string.left),
+                                    stringResource(R.string.middle),
+                                    stringResource(R.string.right),
+                                ),
+                                texts = listOf(
+                                    values.footerLeft,
+                                    values.footerMiddle,
+                                    values.footerRight,
+                                ),
+                                emptyText = templateEmpty,
+                                onSelect = { index ->
+                                    val current = when (index) {
+                                        0 -> values.footerLeft
+                                        1 -> values.footerMiddle
+                                        else -> values.footerRight
+                                    }
+                                    openEditor(
+                                        templateEditor(
+                                            templateTitle,
+                                            templateHint,
+                                            placeholders,
+                                            current,
+                                            templateSetter(isHeader = false, index = index),
+                                        ),
                                     )
-                                }
-                            },
-                            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            modifier = Modifier.clickable(
-                                enabled = true,
-                                onClick = { picker = TipPicker.FooterMode },
-                            ),
-                        )
-                        TipSliderRow(
-                            title = stringResource(R.string.footer_font_size),
-                            value = values.footerFontSize.coerceIn(8, 24),
-                            valueRange = 8..24,
-                            valueFormat = { it.toString() },
-                            showDivider = false,
-                            onValueChange = {
-                                ReadTipConfig.footerFontSize = it
-                                postEvent(EventBus.UP_CONFIG, arrayListOf(2))
-                                version++
-                            },
-                        )
+                                },
+                            )
+                            HorizontalDivider(modifier = Modifier.padding(start = AppSpacing.lg))
+                            ListItem(
+                                headlineContent = {
+                                    Text(
+                                        text = stringResource(R.string.show_hide),
+                                        style = MaterialTheme.typography.bodyMedium.copy(
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            fontWeight = FontWeight.Medium,
+                                        ),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                },
+                                supportingContent = (footerModes[values.footerMode].orEmpty())?.takeIf { it.isNotBlank() }?.let { sub ->
+                                    {
+                                        Text(
+                                            text = sub,
+                                            style = MaterialTheme.typography.bodySmall.copy(
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            ),
+                                            maxLines = 2,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                    }
+                                },
+                                trailingContent = {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Icon(
+                                            imageVector = Icons.Outlined.ChevronRight,
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.size(AppIcons.sm),
+                                        )
+                                    }
+                                },
+                                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                                modifier = Modifier.clickable(
+                                    enabled = true,
+                                    onClick = { picker = TipPicker.FooterMode },
+                                ),
+                            )
+                            TipSliderRow(
+                                title = stringResource(R.string.footer_font_size),
+                                value = values.footerFontSize.coerceIn(8, 24),
+                                valueRange = 8..24,
+                                valueFormat = { it.toString() },
+                                showDivider = false,
+                                onValueChange = {
+                                    ReadTipConfig.footerFontSize = it
+                                    postEvent(EventBus.UP_CONFIG, arrayListOf(2))
+                                    version++
+                                },
+                            )
                         }
-    }
+                    }
 
                     Spacer(Modifier.height(AppSpacing.md))
 
                     // ④ 页眉页脚配色：尾部色块让十六进制摘要有直观参照
                     Surface(
-        modifier = Modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        shape = MaterialTheme.shapes.medium,
-    ) {
-    Column {
-
-                        Text(
-                            text = stringResource(R.string.header_footer),
-                            style = MaterialTheme.typography.labelMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(
-                                    start = AppSpacing.lg,
-                                    top = AppSpacing.sm,
-                                    end = AppSpacing.lg,
-                                    bottom = AppSpacing.xxs,
+                        modifier = Modifier.fillMaxWidth(),
+                        color = MaterialTheme.colorScheme.surfaceContainer,
+                        shape = MaterialTheme.shapes.medium,
+                    ) {
+                        Column {
+                            Text(
+                                text = stringResource(R.string.header_footer),
+                                style = MaterialTheme.typography.labelMedium.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    fontWeight = FontWeight.Medium,
                                 ),
-                        )
-                        ListItem(
-                            headlineContent = {
-                                Text(
-                                    text = stringResource(R.string.text_color),
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        fontWeight = FontWeight.Medium,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(
+                                        start = AppSpacing.lg,
+                                        top = AppSpacing.sm,
+                                        end = AppSpacing.lg,
+                                        bottom = AppSpacing.xxs,
                                     ),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            },
-                            supportingContent = (tipColorLabel)?.takeIf { it.isNotBlank() }?.let { sub -> {
-                                Text(
-                                    text = sub,
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    ),
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            } },
-                            trailingContent = {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                TipColorSwatch(
-                                    color = if (values.tipColor == 0) {
-                                        null
-                                    } else {
-                                        userColor(values.tipColor)
-                                    },
-                                )
-
-                                    Spacer(modifier = Modifier.width(AppSpacing.sm))
-                                    Icon(
-                                        imageVector = Icons.Outlined.ChevronRight,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.size(AppIcons.sm),
+                            )
+                            ListItem(
+                                headlineContent = {
+                                    Text(
+                                        text = stringResource(R.string.text_color),
+                                        style = MaterialTheme.typography.bodyMedium.copy(
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            fontWeight = FontWeight.Medium,
+                                        ),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
                                     )
-                                }
-                            },
-                            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            modifier = Modifier.clickable(
-                                enabled = true,
-                                onClick = { picker = TipPicker.TipColor },
-                            ),
-                        )
-                        ListItem(
-                            headlineContent = {
-                                Text(
-                                    text = stringResource(R.string.tip_divider_color),
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        fontWeight = FontWeight.Medium,
-                                    ),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            },
-                            supportingContent = (tipDividerColorLabel)?.takeIf { it.isNotBlank() }?.let { sub -> {
-                                Text(
-                                    text = sub,
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    ),
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            } },
-                            trailingContent = {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                TipColorSwatch(
-                                    color = if (values.tipDividerColor > 0) {
-                                        userColor(values.tipDividerColor)
-                                    } else {
-                                        null
-                                    },
-                                )
+                                },
+                                supportingContent = (tipColorLabel)?.takeIf { it.isNotBlank() }?.let { sub ->
+                                    {
+                                        Text(
+                                            text = sub,
+                                            style = MaterialTheme.typography.bodySmall.copy(
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            ),
+                                            maxLines = 2,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                    }
+                                },
+                                trailingContent = {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        TipColorSwatch(
+                                            color = if (values.tipColor == 0) {
+                                                null
+                                            } else {
+                                                userColor(values.tipColor)
+                                            },
+                                        )
 
-                                    Spacer(modifier = Modifier.width(AppSpacing.sm))
-                                    Icon(
-                                        imageVector = Icons.Outlined.ChevronRight,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.size(AppIcons.sm),
+                                        Spacer(modifier = Modifier.width(AppSpacing.sm))
+                                        Icon(
+                                            imageVector = Icons.Outlined.ChevronRight,
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.size(AppIcons.sm),
+                                        )
+                                    }
+                                },
+                                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                                modifier = Modifier.clickable(
+                                    enabled = true,
+                                    onClick = { picker = TipPicker.TipColor },
+                                ),
+                            )
+                            ListItem(
+                                headlineContent = {
+                                    Text(
+                                        text = stringResource(R.string.tip_divider_color),
+                                        style = MaterialTheme.typography.bodyMedium.copy(
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            fontWeight = FontWeight.Medium,
+                                        ),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
                                     )
-                                }
-                            },
-                            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            modifier = Modifier.clickable(
-                                enabled = true,
-                                onClick = { picker = TipPicker.TipDividerColor },
-                            ),
-                        )
+                                },
+                                supportingContent = (tipDividerColorLabel)?.takeIf { it.isNotBlank() }?.let { sub ->
+                                    {
+                                        Text(
+                                            text = sub,
+                                            style = MaterialTheme.typography.bodySmall.copy(
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            ),
+                                            maxLines = 2,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                    }
+                                },
+                                trailingContent = {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        TipColorSwatch(
+                                            color = if (values.tipDividerColor > 0) {
+                                                userColor(values.tipDividerColor)
+                                            } else {
+                                                null
+                                            },
+                                        )
+
+                                        Spacer(modifier = Modifier.width(AppSpacing.sm))
+                                        Icon(
+                                            imageVector = Icons.Outlined.ChevronRight,
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.size(AppIcons.sm),
+                                        )
+                                    }
+                                },
+                                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                                modifier = Modifier.clickable(
+                                    enabled = true,
+                                    onClick = { picker = TipPicker.TipDividerColor },
+                                ),
+                            )
                         }
-    }
+                    }
 
                     Spacer(Modifier.height(AppSpacing.sm))
                 }
@@ -1019,20 +1035,19 @@ class TipConfigDialog : BaseComposeDialogFragment() {
     }
 
     /** 页眉/页脚六个位置共用的写回目标，按「是否页眉 + 位置索引」选。 */
-    private fun templateSetter(isHeader: Boolean, index: Int): (String) -> Unit =
-        if (isHeader) {
-            when (index) {
-                0 -> { value: String -> ReadTipConfig.tipHeaderLeftTemplate = value }
-                1 -> { value: String -> ReadTipConfig.tipHeaderMiddleTemplate = value }
-                else -> { value: String -> ReadTipConfig.tipHeaderRightTemplate = value }
-            }
-        } else {
-            when (index) {
-                0 -> { value: String -> ReadTipConfig.tipFooterLeftTemplate = value }
-                1 -> { value: String -> ReadTipConfig.tipFooterMiddleTemplate = value }
-                else -> { value: String -> ReadTipConfig.tipFooterRightTemplate = value }
-            }
+    private fun templateSetter(isHeader: Boolean, index: Int): (String) -> Unit = if (isHeader) {
+        when (index) {
+            0 -> { value: String -> ReadTipConfig.tipHeaderLeftTemplate = value }
+            1 -> { value: String -> ReadTipConfig.tipHeaderMiddleTemplate = value }
+            else -> { value: String -> ReadTipConfig.tipHeaderRightTemplate = value }
         }
+    } else {
+        when (index) {
+            0 -> { value: String -> ReadTipConfig.tipFooterLeftTemplate = value }
+            1 -> { value: String -> ReadTipConfig.tipFooterMiddleTemplate = value }
+            else -> { value: String -> ReadTipConfig.tipFooterRightTemplate = value }
+        }
+    }
 
     /** 六个位置共用的模板编辑参数：改完写回单例并重排正文。 */
     private fun templateEditor(
@@ -1069,22 +1084,28 @@ class TipConfigDialog : BaseComposeDialogFragment() {
         headerFontSize = ReadTipConfig.headerFontSize,
         footerFontSize = ReadTipConfig.footerFontSize,
         headerLeft = ReadTipConfig.effectiveTemplate(
-            ReadTipConfig.tipHeaderLeftTemplate, ReadTipConfig.tipHeaderLeft,
+            ReadTipConfig.tipHeaderLeftTemplate,
+            ReadTipConfig.tipHeaderLeft,
         ),
         headerMiddle = ReadTipConfig.effectiveTemplate(
-            ReadTipConfig.tipHeaderMiddleTemplate, ReadTipConfig.tipHeaderMiddle,
+            ReadTipConfig.tipHeaderMiddleTemplate,
+            ReadTipConfig.tipHeaderMiddle,
         ),
         headerRight = ReadTipConfig.effectiveTemplate(
-            ReadTipConfig.tipHeaderRightTemplate, ReadTipConfig.tipHeaderRight,
+            ReadTipConfig.tipHeaderRightTemplate,
+            ReadTipConfig.tipHeaderRight,
         ),
         footerLeft = ReadTipConfig.effectiveTemplate(
-            ReadTipConfig.tipFooterLeftTemplate, ReadTipConfig.tipFooterLeft,
+            ReadTipConfig.tipFooterLeftTemplate,
+            ReadTipConfig.tipFooterLeft,
         ),
         footerMiddle = ReadTipConfig.effectiveTemplate(
-            ReadTipConfig.tipFooterMiddleTemplate, ReadTipConfig.tipFooterMiddle,
+            ReadTipConfig.tipFooterMiddleTemplate,
+            ReadTipConfig.tipFooterMiddle,
         ),
         footerRight = ReadTipConfig.effectiveTemplate(
-            ReadTipConfig.tipFooterRightTemplate, ReadTipConfig.tipFooterRight,
+            ReadTipConfig.tipFooterRightTemplate,
+            ReadTipConfig.tipFooterRight,
         ),
         tipColor = ReadTipConfig.tipColor,
         tipDividerColor = ReadTipConfig.tipDividerColor,
@@ -1150,7 +1171,6 @@ private fun TipSliderRow(
     modifier: Modifier = Modifier,
     showDivider: Boolean = true,
 ) {
-
     Column(modifier = modifier.fillMaxWidth()) {
         DetailSlider(
             title = title,
@@ -1207,7 +1227,6 @@ private fun TipPositionCell(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-
     val shape = RoundedCornerShape(appRadius())
     Column(
         modifier = modifier
@@ -1247,7 +1266,6 @@ private fun TipPositionCell(
 /** 配色行尾部色块；`null` 表示「跟随正文 / 默认」，只画描边的空块而不编造一个颜色。 */
 @Composable
 private fun TipColorSwatch(color: Color?, modifier: Modifier = Modifier) {
-
     val shape = RoundedCornerShape(AppSpacing.xs)
     Box(
         modifier = modifier
@@ -1270,7 +1288,6 @@ private fun InlineChoicePanel(
     modifier: Modifier = Modifier,
     onSelect: (Int) -> Unit,
 ) {
-
     ScrollArea(
         modifier = modifier.fillMaxWidth(),
         contentPadding = PaddingValues(
@@ -1279,40 +1296,39 @@ private fun InlineChoicePanel(
         ),
     ) {
         Surface(
-        modifier = Modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        shape = MaterialTheme.shapes.medium,
-    ) {
-    Column {
-
-            Text(
-                text = title,
-                style = MaterialTheme.typography.labelMedium.copy(
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontWeight = FontWeight.Medium,
-                ),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(
-                        start = AppSpacing.lg,
-                        top = AppSpacing.sm,
-                        end = AppSpacing.lg,
-                        bottom = AppSpacing.xxs,
+            modifier = Modifier.fillMaxWidth(),
+            color = MaterialTheme.colorScheme.surfaceContainer,
+            shape = MaterialTheme.shapes.medium,
+        ) {
+            Column {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.labelMedium.copy(
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontWeight = FontWeight.Medium,
                     ),
-            )
-            M3RadioGroup(
-                options = options,
-                selectedIndex = selectedIndex,
-                onSelect = onSelect,
-                modifier = Modifier.fillMaxWidth(),
-                contentPadding = PaddingValues(
-                    horizontal = AppSpacing.lg,
-                    vertical = AppSpacing.sm,
-                ),
-            )
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(
+                            start = AppSpacing.lg,
+                            top = AppSpacing.sm,
+                            end = AppSpacing.lg,
+                            bottom = AppSpacing.xxs,
+                        ),
+                )
+                M3RadioGroup(
+                    options = options,
+                    selectedIndex = selectedIndex,
+                    onSelect = onSelect,
+                    modifier = Modifier.fillMaxWidth(),
+                    contentPadding = PaddingValues(
+                        horizontal = AppSpacing.lg,
+                        vertical = AppSpacing.sm,
+                    ),
+                )
             }
-                        }
-                    }
+        }
+    }
 }
 
 /**
@@ -1328,7 +1344,6 @@ private fun TipInlineEditor(
     onTextChange: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-
     ScrollArea(
         modifier = modifier.fillMaxWidth(),
         contentPadding = PaddingValues(
@@ -1342,55 +1357,54 @@ private fun TipInlineEditor(
             shape = MaterialTheme.shapes.medium,
         ) {
             Column {
-
-            Text(
-                text = state.title,
-                style = MaterialTheme.typography.labelMedium.copy(
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontWeight = FontWeight.Medium,
-                ),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(
-                        start = AppSpacing.lg,
-                        top = AppSpacing.sm,
-                        end = AppSpacing.lg,
-                        bottom = AppSpacing.xxs,
+                Text(
+                    text = state.title,
+                    style = MaterialTheme.typography.labelMedium.copy(
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontWeight = FontWeight.Medium,
                     ),
-            )
-            Box(
-                modifier = Modifier.padding(
-                    horizontal = AppSpacing.lg,
-                    vertical = AppSpacing.sm,
-                ),
-            ) {
-                if (state.placeholders.isEmpty() && !state.multiline) {
-                    OutlinedTextField(value = text, onValueChange = onTextChange, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(text = state.hint.orEmpty()) })
-                } else {
-                    OutlinedTextField(value = text, onValueChange = onTextChange, modifier = Modifier.fillMaxWidth(), minLines = 2, maxLines = state.maxLines, placeholder = { Text(text = state.hint.orEmpty()) })
-                }
-            }
-            if (state.placeholders.isNotEmpty()) {
-                FlowRow(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(
+                            start = AppSpacing.lg,
+                            top = AppSpacing.sm,
+                            end = AppSpacing.lg,
+                            bottom = AppSpacing.xxs,
+                        ),
+                )
+                Box(
                     modifier = Modifier.padding(
                         horizontal = AppSpacing.lg,
                         vertical = AppSpacing.sm,
                     ),
-                    horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
-                    verticalArrangement = Arrangement.spacedBy(AppSpacing.sm),
                 ) {
-                    state.placeholders.forEach { placeholder ->
-                        FilterChip(
-                            selected = false,
-                            onClick = { onTextChange(text + placeholder) },
-                            border = null,
-                            label = { Text(text = placeholder, style = MaterialTheme.typography.labelMedium, maxLines = 1) },
-                        )
+                    if (state.placeholders.isEmpty() && !state.multiline) {
+                        OutlinedTextField(value = text, onValueChange = onTextChange, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(text = state.hint.orEmpty()) })
+                    } else {
+                        OutlinedTextField(value = text, onValueChange = onTextChange, modifier = Modifier.fillMaxWidth(), minLines = 2, maxLines = state.maxLines, placeholder = { Text(text = state.hint.orEmpty()) })
                     }
                 }
-            }
-            Spacer(Modifier.height(AppSpacing.sm))
-            }
+                if (state.placeholders.isNotEmpty()) {
+                    FlowRow(
+                        modifier = Modifier.padding(
+                            horizontal = AppSpacing.lg,
+                            vertical = AppSpacing.sm,
+                        ),
+                        horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
+                        verticalArrangement = Arrangement.spacedBy(AppSpacing.sm),
+                    ) {
+                        state.placeholders.forEach { placeholder ->
+                            FilterChip(
+                                selected = false,
+                                onClick = { onTextChange(text + placeholder) },
+                                border = null,
+                                label = { Text(text = placeholder, style = MaterialTheme.typography.labelMedium, maxLines = 1) },
+                            )
+                        }
+                    }
+                }
+                Spacer(Modifier.height(AppSpacing.sm))
             }
         }
+    }
 }

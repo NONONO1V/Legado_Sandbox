@@ -81,10 +81,14 @@ object LoginUiV2 {
         val error = obj.get("error")?.takeUnless { it.isJsonNull }
         val login = obj.get("login")?.takeUnless { it.isJsonNull }
         val close = obj.get("close")?.takeUnless { it.isJsonNull }
-        if (state != null && !state.isJsonObject ||
-            error != null && !error.isJsonObject ||
-            login != null && !login.isJsonObject ||
-            close != null && (!close.isJsonPrimitive || !close.asJsonPrimitive.isBoolean)
+        if (state != null &&
+            !state.isJsonObject ||
+            error != null &&
+            !error.isJsonObject ||
+            login != null &&
+            !login.isJsonObject ||
+            close != null &&
+            (!close.isJsonPrimitive || !close.asJsonPrimitive.isBoolean)
         ) {
             return ActionResult(malformed = true)
         }

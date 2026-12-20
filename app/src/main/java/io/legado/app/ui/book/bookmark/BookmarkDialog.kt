@@ -112,20 +112,20 @@ class BookmarkDialog() : BaseComposeDialogFragment() {
                 }
             },
             buttons = {
-                                TextButton(onClick = dismiss) {
+                TextButton(onClick = dismiss) {
                     Text(text = stringResource(R.string.cancel))
                 }
                 Spacer(modifier = Modifier.width(AppSpacing.sm))
                 Button(onClick = {
-                        bookmark.bookText = bookText
-                        bookmark.content = content
-                        scope.launch {
-                            withContext(Dispatchers.IO) {
-                                appDb.bookmarkDao.insert(bookmark)
-                            }
-                            dismiss()
+                    bookmark.bookText = bookText
+                    bookmark.content = content
+                    scope.launch {
+                        withContext(Dispatchers.IO) {
+                            appDb.bookmarkDao.insert(bookmark)
                         }
-                    }) {
+                        dismiss()
+                    }
+                }) {
                     Text(text = stringResource(R.string.confirm))
                 }
             },
@@ -142,21 +142,21 @@ class BookmarkDialog() : BaseComposeDialogFragment() {
         }
 
         if (confirmDelete) {
-                        AlertDialog(
+            AlertDialog(
                 onDismissRequest = { confirmDelete = false },
                 title = { Text(text = stringResource(R.string.delete)) },
                 text = { Text(text = stringResource(R.string.sure_del)) },
                 confirmButton = {
                     TextButton(
                         onClick = {
-                                confirmDelete = false
-                                scope.launch {
+                            confirmDelete = false
+                            scope.launch {
                                 withContext(Dispatchers.IO) {
-                                appDb.bookmarkDao.delete(bookmark)
+                                    appDb.bookmarkDao.delete(bookmark)
                                 }
                                 dismiss()
-                                }
-                                },
+                            }
+                        },
                         colors = ButtonDefaults.textButtonColors(
                             contentColor = MaterialTheme.colorScheme.error,
                         ),

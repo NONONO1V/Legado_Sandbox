@@ -91,12 +91,12 @@ class CoverGalleryViewModel : ViewModel() {
                     } else {
                         context.getString(R.string.cover_gallery_add_partial)
                     },
-                    message = details.joinToString("，")
+                    message = details.joinToString("，"),
                 )
             }.onFailure {
                 _messageDialog.value = CoverGalleryMessageDialog(
                     title = context.getString(R.string.cover_gallery_add_failed),
-                    message = it.localizedMessage ?: context.getString(R.string.cover_gallery_cannot_add)
+                    message = it.localizedMessage ?: context.getString(R.string.cover_gallery_cannot_add),
                 )
             }
         }
@@ -106,7 +106,7 @@ class CoverGalleryViewModel : ViewModel() {
         context: Context,
         groupWithImages: CoverGalleryGroupWithImages,
         onZipReady: (File) -> Unit,
-        onFailure: (String) -> Unit
+        onFailure: (String) -> Unit,
     ) {
         viewModelScope.launch {
             runCatching {
@@ -123,7 +123,7 @@ class CoverGalleryViewModel : ViewModel() {
         context: Context,
         groupWithImages: CoverGalleryGroupWithImages,
         onSuccess: () -> Unit,
-        onFailure: (String) -> Unit
+        onFailure: (String) -> Unit,
     ) {
         viewModelScope.launch {
             val groupId = groupWithImages.group.id
@@ -137,7 +137,7 @@ class CoverGalleryViewModel : ViewModel() {
                 zipFile = exportedZip
                 AppWebDav.uploadCoverGalleryPackage(
                     "${groupWithImages.group.id}-${groupWithImages.group.name}",
-                    exportedZip
+                    exportedZip,
                 )
                 onSuccess()
             } catch (e: CancellationException) {
@@ -154,7 +154,7 @@ class CoverGalleryViewModel : ViewModel() {
     fun importZip(
         context: Context,
         uri: Uri,
-        onNoImage: (String) -> Unit
+        onNoImage: (String) -> Unit,
     ) {
         viewModelScope.launch {
             runCatching {
@@ -166,7 +166,7 @@ class CoverGalleryViewModel : ViewModel() {
                         R.string.cover_gallery_import_summary,
                         it.groupName,
                         it.imageCount,
-                    )
+                    ),
                 )
             }.onFailure {
                 val message =
@@ -176,7 +176,7 @@ class CoverGalleryViewModel : ViewModel() {
                 } else {
                     _messageDialog.value = CoverGalleryMessageDialog(
                         title = context.getString(R.string.cover_gallery_import_failed),
-                        message = message
+                        message = message,
                     )
                 }
             }
@@ -213,6 +213,6 @@ class CoverGalleryViewModel : ViewModel() {
 
     data class CoverGalleryMessageDialog(
         val title: String,
-        val message: String
+        val message: String,
     )
 }

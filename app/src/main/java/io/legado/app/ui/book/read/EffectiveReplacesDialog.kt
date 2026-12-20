@@ -68,7 +68,7 @@ private val DialogMaxWidth = 560.dp
  * 伪规则原先硬编码「繁简转换」，现改读 `R.string.chinese_converter`，与其它
  * Compose 弹窗的文案口径一致。
  */
-class EffectiveReplacesDialog() : BaseComposeDialogFragment() {
+class EffectiveReplacesDialog : BaseComposeDialogFragment() {
 
     private val viewModel by activityViewModels<ReadBookViewModel>()
 
@@ -223,9 +223,9 @@ private fun EffectiveReplaceRow(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 0.dp, vertical = AppSpacing.xs)
-        .clip(MaterialTheme.shapes.small)
-        .background(MaterialTheme.colorScheme.surfaceContainerLow)
-        .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.sm)
+            .clip(MaterialTheme.shapes.small)
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.sm)
             .clickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),

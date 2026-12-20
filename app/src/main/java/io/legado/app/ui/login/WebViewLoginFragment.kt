@@ -125,12 +125,10 @@ class WebViewLoginFragment : BaseFragment(R.layout.fragment_web_view_login) {
         webView.webViewClient = object : WebViewClient() {
             // 定时任务的虚拟源 key（auto_task:{id}）不是 URL，按它存 cookie 会落到无效域名桶，
             // 任务请求读不到；改为按登录页 url 的域名存，任务请求即可携带登录会话
-            private fun cookieStoreKey(url: String?): String {
-                return if (isTaskSourceKey(sourceKey) && !url.isNullOrBlank()) {
-                    url
-                } else {
-                    sourceKey
-                }
+            private fun cookieStoreKey(url: String?): String = if (isTaskSourceKey(sourceKey) && !url.isNullOrBlank()) {
+                url
+            } else {
+                sourceKey
             }
 
             override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
@@ -150,15 +148,11 @@ class WebViewLoginFragment : BaseFragment(R.layout.fragment_web_view_login) {
 
             override fun shouldOverrideUrlLoading(
                 view: WebView,
-                request: WebResourceRequest
-            ): Boolean {
-                return shouldOverrideUrlLoading(request.url)
-            }
+                request: WebResourceRequest,
+            ): Boolean = shouldOverrideUrlLoading(request.url)
 
             @Suppress("DEPRECATION", "OVERRIDE_DEPRECATION", "KotlinRedundantDiagnosticSuppress")
-            override fun shouldOverrideUrlLoading(view: WebView, url: String): Boolean {
-                return shouldOverrideUrlLoading(url.toUri())
-            }
+            override fun shouldOverrideUrlLoading(view: WebView, url: String): Boolean = shouldOverrideUrlLoading(url.toUri())
 
             private fun shouldOverrideUrlLoading(url: Uri): Boolean {
                 when (url.scheme) {
@@ -179,7 +173,7 @@ class WebViewLoginFragment : BaseFragment(R.layout.fragment_web_view_login) {
             override fun onReceivedSslError(
                 view: WebView?,
                 handler: SslErrorHandler?,
-                error: SslError?
+                error: SslError?,
             ) {
                 handler?.proceed()
             }
@@ -191,7 +185,6 @@ class WebViewLoginFragment : BaseFragment(R.layout.fragment_web_view_login) {
                 binding.progressBar.setDurProgress(newProgress)
                 binding.progressBar.gone(newProgress == 100)
             }
-
         }
         loadUrl(source)
     }
@@ -211,5 +204,4 @@ class WebViewLoginFragment : BaseFragment(R.layout.fragment_web_view_login) {
         taskOwnedWebView = null
         currentWebView = null
     }
-
 }

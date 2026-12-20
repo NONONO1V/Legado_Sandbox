@@ -121,8 +121,8 @@ fun BrowseSourcesPage(
         ) {
             // 搜索输入框
             OutlinedTextField(value = searchQuery, onValueChange = { searchQuery = it }, modifier = Modifier.weight(1f), singleLine = true, leadingIcon = {
-                    Icon(imageVector = Icons.Outlined.Search, contentDescription = null)
-                }, placeholder = { Text(text = stringResource(R.string.homepage_search_source)) })
+                Icon(imageVector = Icons.Outlined.Search, contentDescription = null)
+            }, placeholder = { Text(text = stringResource(R.string.homepage_search_source)) })
             Spacer(modifier = Modifier.size(8.dp))
             // 分组筛选按钮
             Box {

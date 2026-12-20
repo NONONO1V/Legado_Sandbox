@@ -26,7 +26,7 @@ data class BookGroup(
     var bookSort: Int = -1,
     // 只更新已读
     @ColumnInfo(defaultValue = "0")
-    var onlyUpdateRead: Boolean = false
+    var onlyUpdateRead: Boolean = false,
 ) : Parcelable {
 
     companion object {
@@ -40,17 +40,15 @@ data class BookGroup(
         const val IdError = -11L
     }
 
-    fun getManageName(context: Context): String {
-        return when (groupId) {
-            IdAll -> "$groupName(${context.getString(R.string.all)})"
-            IdAudio -> "$groupName(${context.getString(R.string.audio)})"
-            IdLocal -> "$groupName(${context.getString(R.string.local)})"
-            IdNetNone -> "$groupName(${context.getString(R.string.net_no_group)})"
-            IdLocalNone -> "$groupName(${context.getString(R.string.local_no_group)})"
-            IdVideo -> "$groupName(${context.getString(R.string.video)})"
-            IdError -> "$groupName(${context.getString(R.string.update_book_fail)})"
-            else -> groupName
-        }
+    fun getManageName(context: Context): String = when (groupId) {
+        IdAll -> "$groupName(${context.getString(R.string.all)})"
+        IdAudio -> "$groupName(${context.getString(R.string.audio)})"
+        IdLocal -> "$groupName(${context.getString(R.string.local)})"
+        IdNetNone -> "$groupName(${context.getString(R.string.net_no_group)})"
+        IdLocalNone -> "$groupName(${context.getString(R.string.local_no_group)})"
+        IdVideo -> "$groupName(${context.getString(R.string.video)})"
+        IdError -> "$groupName(${context.getString(R.string.update_book_fail)})"
+        else -> groupName
     }
 
     fun getRealBookSort(): Int {
@@ -60,22 +58,19 @@ data class BookGroup(
         return bookSort
     }
 
-    override fun hashCode(): Int {
-        return groupId.hashCode()
-    }
+    override fun hashCode(): Int = groupId.hashCode()
 
     override fun equals(other: Any?): Boolean {
         if (other is BookGroup) {
-            return other.groupId == groupId
-                    && other.groupName == groupName
-                    && other.cover == cover
-                    && other.bookSort == bookSort
-                    && other.enableRefresh == enableRefresh
-                    && other.onlyUpdateRead == onlyUpdateRead
-                    && other.show == show
-                    && other.order == order
+            return other.groupId == groupId &&
+                other.groupName == groupName &&
+                other.cover == cover &&
+                other.bookSort == bookSort &&
+                other.enableRefresh == enableRefresh &&
+                other.onlyUpdateRead == onlyUpdateRead &&
+                other.show == show &&
+                other.order == order
         }
         return false
     }
-
 }

@@ -25,8 +25,8 @@ class WebJsExtensions(
     activity: AppCompatActivity?,
     webView: WebView,
     bookType: Int = 0,
-    callback: Callback? = null
-): RssJsExtensions(activity, source, bookType) {
+    callback: Callback? = null,
+) : RssJsExtensions(activity, source, bookType) {
     private val callbackRef: WeakReference<Callback> = WeakReference(callback)
     private val webViewRef: WeakReference<WebView?> = WeakReference(webView)
 
@@ -68,13 +68,14 @@ class WebJsExtensions(
         val source = getSource() ?: return
         activity.lifecycleScope.launch {
             // 页面已销毁或已保存状态时再 show 会抛 IllegalStateException，直接放弃
-            if (activity.isFinishing || activity.isDestroyed
-                || activity.supportFragmentManager.isStateSaved
+            if (activity.isFinishing ||
+                activity.isDestroyed ||
+                activity.supportFragmentManager.isStateSaved
             ) {
                 return@launch
             }
             activity.showDialogFragment(
-                BottomWebViewDialog(source.getKey(), bookType, url, html, preloadJs, config)
+                BottomWebViewDialog(source.getKey(), bookType, url, html, preloadJs, config),
             )
         }
     }
@@ -97,34 +98,34 @@ class WebJsExtensions(
                 "run" -> {
                     analyzeRule.setCoroutineContext(coroutineContext)
                         .evalJS(
-                            p0 ?: throw NoStackTraceException("error null")
+                            p0 ?: throw NoStackTraceException("error null"),
                         ).toString()
                 }
                 "ajaxAwait" -> {
                     ajax(
                         p0 ?: throw NoStackTraceException("error url null"),
-                        p1?.toLongOrNull()
+                        p1?.toLongOrNull(),
                     ).toString()
                 }
                 "connectAwait" -> {
                     connect(
                         p0 ?: throw NoStackTraceException("error url null"),
                         p1,
-                        p2?.toIntOrNull()
+                        p2?.toIntOrNull(),
                     )
                 }
                 "getAwait" -> {
                     get(
                         p0 ?: throw NoStackTraceException("error url null"),
                         p1 ?: throw NoStackTraceException("error header null"),
-                        p2?.toIntOrNull()
+                        p2?.toIntOrNull(),
                     )
                 }
                 "headAwait" -> {
                     head(
                         p0 ?: throw NoStackTraceException("error url null"),
                         p1 ?: throw NoStackTraceException("error header null"),
-                        p2?.toIntOrNull()
+                        p2?.toIntOrNull(),
                     )
                 }
                 "postAwait" -> {
@@ -132,7 +133,7 @@ class WebJsExtensions(
                         p0 ?: throw NoStackTraceException("error url null"),
                         p1 ?: throw NoStackTraceException("error body null"),
                         p2 ?: throw NoStackTraceException("error header null"),
-                        p3?.toIntOrNull()
+                        p3?.toIntOrNull(),
                     )
                 }
                 "webViewAwait" -> {
@@ -140,7 +141,7 @@ class WebJsExtensions(
                         p0,
                         p1,
                         p2,
-                        p3.toBoolean()
+                        p3.toBoolean(),
                     ).toString()
                 }
                 "webViewGetSourceAwait" -> {
@@ -150,28 +151,28 @@ class WebJsExtensions(
                         p2,
                         p3 ?: throw NoStackTraceException("error sourceRegex null"),
                         p4.toBoolean(),
-                        p5?.toLongOrNull() ?: 0
+                        p5?.toLongOrNull() ?: 0,
                     ).toString()
                 }
                 "decryptStrAwait" -> {
                     createSymmetricCrypto(
                         p0 ?: throw NoStackTraceException("error transformation null"),
                         p1 ?: throw NoStackTraceException("error key null"),
-                        p2
+                        p2,
                     ).decryptStr(p3 ?: throw NoStackTraceException("error data null"))
                 }
                 "encryptBase64Await" -> {
                     createSymmetricCrypto(
                         p0 ?: throw NoStackTraceException("error transformation null"),
                         p1 ?: throw NoStackTraceException("error key null"),
-                        p2
+                        p2,
                     ).encryptBase64(p3 ?: throw NoStackTraceException("error data null"))
                 }
                 "encryptHexAwait" -> {
                     createSymmetricCrypto(
                         p0 ?: throw NoStackTraceException("error transformation null"),
                         p1 ?: throw NoStackTraceException("error key null"),
-                        p2
+                        p2,
                     ).encryptHex(p3 ?: throw NoStackTraceException("error data null"))
                 }
                 "createSignHexAwait" -> {
@@ -203,56 +204,56 @@ class WebJsExtensions(
             webViewRef.get()?.evaluateJavascript("window.$JSBridgeResult('$id', false);", null)
         }
     }
+
     @JavascriptInterface
     fun toast(msg: String?) {
         super.toast(msg)
     }
+
     @JavascriptInterface
     fun longToast(msg: String?) {
         super.longToast(msg)
     }
+
     @JavascriptInterface
-    fun log(msg: String?): String {
-        return super.log(msg).toString()
-    }
-    @JavascriptInterface
-    @JvmOverloads
-    fun ajax(url: String, callTimeout: Int = 9000): String? {
-        return super.ajax(url, callTimeout.toLong())
-    }
+    fun log(msg: String?): String = super.log(msg).toString()
+
     @JavascriptInterface
     @JvmOverloads
-    fun connect(urlStr: String, header: String? = null, callTimeout: Int? = 9000): String {
-        return super.connect(urlStr, header, callTimeout?.toLong()).toString()
-    }
+    fun ajax(url: String, callTimeout: Int = 9000): String? = super.ajax(url, callTimeout.toLong())
+
+    @JavascriptInterface
+    @JvmOverloads
+    fun connect(urlStr: String, header: String? = null, callTimeout: Int? = 9000): String = super.connect(urlStr, header, callTimeout?.toLong()).toString()
+
     @JavascriptInterface
     @JvmOverloads
     fun get(urlStr: String, header: String, timeout: Int? = 9000): String {
         val headers = GSON.fromJsonObject<Map<String, String>>(header).getOrNull() ?: emptyMap()
         return super.get(urlStr, headers, timeout).body()
     }
+
     @JavascriptInterface
     @JvmOverloads
     fun post(urlStr: String, body: String, header: String, timeout: Int? = 9000): String {
         val headers = GSON.fromJsonObject<Map<String, String>>(header).getOrNull() ?: emptyMap()
         return super.post(urlStr, body, headers, timeout).body()
     }
+
     @JavascriptInterface
     @JvmOverloads
     fun head(urlStr: String, header: String, timeout: Int? = 9000): String {
         val headers = GSON.fromJsonObject<Map<String, String>>(header).getOrNull() ?: emptyMap()
         return GSON.toJson(super.head(urlStr, headers, timeout).headers())
     }
-    @JavascriptInterface
-    fun getStringList(rule: String?, mContent: String? = null, isUrl: Boolean = false): List<String>? {
-        return super.getStringList(rule, mContent, isUrl)
-    }
-    @JavascriptInterface
-    fun getString(ruleStr: String?, mContent: String? = null, isUrl: Boolean = false): String {
-        return super.getString(ruleStr, mContent, isUrl)
-    }
 
-    companion object{
+    @JavascriptInterface
+    fun getStringList(rule: String?, mContent: String? = null, isUrl: Boolean = false): List<String>? = super.getStringList(rule, mContent, isUrl)
+
+    @JavascriptInterface
+    fun getString(ruleStr: String?, mContent: String? = null, isUrl: Boolean = false): String = super.getString(ruleStr, mContent, isUrl)
+
+    companion object {
         private fun getRandomLetter(): Char {
             val letters = "abcdefghijklmnopqrstuvwxyz"
             return letters.random()
@@ -275,13 +276,11 @@ class WebJsExtensions(
 
         val getInjectionString = "try{var cache=$nameCache,source=$nameSource,java=$nameJava;}catch(e){}"
 
-        fun buildUseWebInjection(source: BaseSource?): String {
-            return buildString {
-                append(getInjectionString)
-                SharedJsScope.getJsLibString(source?.jsLib)?.takeIf { it.isNotBlank() }?.let {
-                    append('\n')
-                    append(it)
-                }
+        fun buildUseWebInjection(source: BaseSource?): String = buildString {
+            append(getInjectionString)
+            SharedJsScope.getJsLibString(source?.jsLib)?.takeIf { it.isNotBlank() }?.let {
+                append('\n')
+                append(it)
             }
         }
 
@@ -294,7 +293,8 @@ class WebJsExtensions(
             return "<script>\n$safeInjection\n</script>\n$html"
         }
 
-        val JS_INJECTION by lazy { """
+        val JS_INJECTION by lazy {
+            """
             const requestId = n => 'req_' + n + '_' + Date.now() + '_' + Math.random().toString(36).slice(-3);
             const params = a => a.map(p => p != null && typeof p.toString === 'function' ? p.toString() : null);
             const JSBridgeCallbacks = {};
@@ -427,10 +427,12 @@ class WebJsExtensions(
                     }
                     delete JSBridgeCallbacks[id];
                 }
-            };""".trimIndent()
+            };
+            """.trimIndent()
         }
 
-        val JS_INJECTION2 by lazy { """
+        val JS_INJECTION2 by lazy {
+            """
             const requestId = n => 'req_' + n + '_' + Date.now() + '_' + Math.random().toString(36).slice(-3);
             const JSBridgeCallbacks = {};
             const java = window.$nameJava;
@@ -455,10 +457,12 @@ class WebJsExtensions(
                     }
                     delete JSBridgeCallbacks[id];
                 }
-            };""".trimIndent()
+            };
+            """.trimIndent()
         }
 
-        val basicJs by lazy { """
+        val basicJs by lazy {
+            """
             (function() {
             if (screen.orientation) {
                 screen.orientation.lock = function(orientation) {
@@ -477,7 +481,8 @@ class WebJsExtensions(
             window.close = function() {
                 window.$nameBasic.onCloseRequested();
             };
-            })();""".trimIndent()
+            })();
+            """.trimIndent()
         }
     }
 }

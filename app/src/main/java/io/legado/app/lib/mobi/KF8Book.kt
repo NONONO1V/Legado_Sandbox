@@ -22,7 +22,7 @@ class KF8Book(
     pdbFile: PDBFile,
     headers: MobiEntryHeaders,
     kf8BoundaryOffset: Int,
-    resourceStart: Int
+    resourceStart: Int,
 ) : MobiBook(pdbFile, headers, kf8BoundaryOffset, resourceStart) {
 
     private var fdstTableStarts: IntArray? = null
@@ -91,11 +91,9 @@ class KF8Book(
         return getIndexByFID(pos.fid)
     }
 
-    private fun getIndexByFID(fid: Int): Int {
-        return sections.indexOfFirst {
-            it.frags.any { frag ->
-                frag.index == fid
-            }
+    private fun getIndexByFID(fid: Int): Int = sections.indexOfFirst {
+        it.frags.any { frag ->
+            frag.index == fid
         }
     }
 
@@ -127,20 +125,20 @@ class KF8Book(
             skeleton.copyInto(
                 skeleton,
                 insertOffset + frag.length -
-                        (if (isFirstFrag) pos.offset else 0) -
-                        (if (isLastFrag) lastFragDroppedLength else 0),
+                    (if (isFirstFrag) pos.offset else 0) -
+                    (if (isLastFrag) lastFragDroppedLength else 0),
                 insertOffset,
-                skeleton.size - leftBytes
+                skeleton.size - leftBytes,
             )
             raw.copyInto(
                 skeleton,
                 insertOffset,
                 offset + if (isFirstFrag) pos.offset else 0,
-                offset + frag.length - if (isLastFrag) lastFragDroppedLength else 0
+                offset + frag.length - if (isLastFrag) lastFragDroppedLength else 0,
             )
             leftBytes -= frag.length -
-                    (if (isFirstFrag) pos.offset else 0) -
-                    (if (isLastFrag && index == nextIndex) nextPos.offset else 0)
+                (if (isFirstFrag) pos.offset else 0) -
+                (if (isLastFrag && index == nextIndex) nextPos.offset else 0)
             if (isFirstFrag) {
                 droppedFragsLength += pos.offset
             }
@@ -164,7 +162,7 @@ class KF8Book(
                 skeleton,
                 insertOffset + frag.length,
                 insertOffset,
-                skeleton.size - leftBytes
+                skeleton.size - leftBytes,
             )
             raw.copyInto(skeleton, insertOffset, offset, offset + frag.length)
             leftBytes -= frag.length
@@ -222,7 +220,7 @@ class KF8Book(
                 fragData.cncx[tagMap[2].tagValues[0]],
                 tagMap[4].tagValues[0],
                 tagMap[6].tagValues[0],
-                tagMap[6].tagValues[1]
+                tagMap[6].tagValues[1],
             )
         }
     }
@@ -268,5 +266,4 @@ class KF8Book(
         val kindleResourceRegex =
             "kindle:(flow|embed):(\\w+)(?:\\?mime=(\\w+/[-+.\\w]+))?".toRegex()
     }
-
 }

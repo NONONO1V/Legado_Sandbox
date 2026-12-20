@@ -56,46 +56,49 @@ class SearchViewModel(application: Application) : BaseViewModel(application) {
     private var historyJob: Job? = null
     private var shelfJob: Job? = null
 
-    private val searchModel = SearchModel(viewModelScope, object : SearchModel.CallBack {
+    private val searchModel = SearchModel(
+        viewModelScope,
+        object : SearchModel.CallBack {
 
-        override fun getSearchScope(): SearchScope = searchScope
+            override fun getSearchScope(): SearchScope = searchScope
 
-        override fun onSearchStart() {
-            _uiState.update { it.copy(searching = true, inputHelpVisible = false) }
-        }
-
-        override fun onSearchSuccess(searchBooks: List<SearchBook>) {
-            rawBooks = searchBooks
-            publishBooks()
-        }
-
-        override fun onSearchProgress(completed: Int, total: Int, resultCount: Int) = Unit
-
-        override fun onSearchFinish(isEmpty: Boolean, hasMore: Boolean) {
-            this@SearchViewModel.hasMore = hasMore
-            _uiState.update { state ->
-                state.copy(
-                    searching = false,
-                    hasMore = hasMore,
-                    // 旧版：空结果且不是「全部书源」时弹补救弹窗
-                    dialog = if (isEmpty && !searchScope.isAll() && state.dialog == SearchDialog.None) {
-                        SearchDialog.EmptyResult
-                    } else {
-                        state.dialog
-                    },
-                )
+            override fun onSearchStart() {
+                _uiState.update { it.copy(searching = true, inputHelpVisible = false) }
             }
-        }
 
-        override fun onSearchCancel(exception: Throwable?) {
-            _uiState.update { it.copy(searching = false) }
-            exception?.let { context.toastOnUi(it.localizedMessage) }
-        }
+            override fun onSearchSuccess(searchBooks: List<SearchBook>) {
+                rawBooks = searchBooks
+                publishBooks()
+            }
 
-        override fun onSourceStatesChanged(records: List<SourceSearchRecord>) {
-            _uiState.update { it.copy(records = records) }
-        }
-    })
+            override fun onSearchProgress(completed: Int, total: Int, resultCount: Int) = Unit
+
+            override fun onSearchFinish(isEmpty: Boolean, hasMore: Boolean) {
+                this@SearchViewModel.hasMore = hasMore
+                _uiState.update { state ->
+                    state.copy(
+                        searching = false,
+                        hasMore = hasMore,
+                        // 旧版：空结果且不是「全部书源」时弹补救弹窗
+                        dialog = if (isEmpty && !searchScope.isAll() && state.dialog == SearchDialog.None) {
+                            SearchDialog.EmptyResult
+                        } else {
+                            state.dialog
+                        },
+                    )
+                }
+            }
+
+            override fun onSearchCancel(exception: Throwable?) {
+                _uiState.update { it.copy(searching = false) }
+                exception?.let { context.toastOnUi(it.localizedMessage) }
+            }
+
+            override fun onSourceStatesChanged(records: List<SourceSearchRecord>) {
+                _uiState.update { it.copy(records = records) }
+            }
+        },
+    )
 
     init {
         _uiState.update {
@@ -234,8 +237,7 @@ class SearchViewModel(application: Application) : BaseViewModel(application) {
         _uiState.update { it.copy(shelfStates = states) }
     }
 
-    private fun List<SearchBook>.toShelfStates(): Map<String, BookShelfState> =
-        associate { it.identity() to BookshelfMatcher.getState(it.name, it.author, it.bookUrl) }
+    private fun List<SearchBook>.toShelfStates(): Map<String, BookShelfState> = associate { it.identity() to BookshelfMatcher.getState(it.name, it.author, it.bookUrl) }
 
     /** 屏蔽规则弹窗确认后调用：缓存失效 + 重新过滤 */
     fun applyBlockRules() {
@@ -271,8 +273,7 @@ class SearchViewModel(application: Application) : BaseViewModel(application) {
 
     fun clearScope() = applyScopeChange { searchScope.update("") }
 
-    fun setScopeFromDialog(scope: SearchScope) =
-        applyScopeChange { searchScope.update(scope.toString()) }
+    fun setScopeFromDialog(scope: SearchScope) = applyScopeChange { searchScope.update(scope.toString()) }
 
     /** Intent 带进来的搜索范围：只当次生效，不写回偏好（旧版 `save = false`） */
     fun adoptScope(raw: String) {
@@ -362,8 +363,7 @@ class SearchViewModel(application: Application) : BaseViewModel(application) {
 
     fun setMenuOpen(open: Boolean) = _uiState.update { it.copy(menuOpen = open) }
 
-    fun openSheet(book: SearchBook) =
-        _uiState.update { it.copy(sheetBook = book, menuOpen = false) }
+    fun openSheet(book: SearchBook) = _uiState.update { it.copy(sheetBook = book, menuOpen = false) }
 
     fun dismissSheet() = _uiState.update { it.copy(sheetBook = null) }
 

@@ -33,5 +33,4 @@ class ConflateLiveData<T>(val delay: Int) : LiveData<T>() {
             super.postValue(value)
         }
     }
-
 }

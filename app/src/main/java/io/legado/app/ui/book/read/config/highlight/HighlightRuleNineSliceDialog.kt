@@ -105,132 +105,131 @@ internal fun NineSliceAdjustDialog(
     }
 
     AlertDialog(
-    onDismissRequest = onDismiss,
-    title = {
-        Text(text = stringResource(R.string.highlight_rule_np_title), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
+        onDismissRequest = onDismiss,
+        title = {
+            Text(text = stringResource(R.string.highlight_rule_np_title), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            ScrollArea(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = 320.dp),
+                // 滚动条贴本容器右缘 3dp，而容器在面板 16dp 内边距里：外推 16dp 才是面板边缘。
+                // 推到面板边缘后拖柄不再落在内容区，右侧「+」按钮与百分比数值无需再让位
+                scrollbarOutset = AppSpacing.lg,
+            ) {
+                NineSlicePreview(
+                    bitmap = bitmap,
+                    npLeft = npLeft,
+                    npTop = npTop,
+                    npRight = npRight,
+                    npBottom = npBottom,
+                )
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                Text(
+                    text = stringResource(R.string.highlight_rule_np_split_tip),
+                    style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                    modifier = Modifier.fillMaxWidth(),
+                )
 
-                ScrollArea(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 320.dp),
-                    // 滚动条贴本容器右缘 3dp，而容器在面板 16dp 内边距里：外推 16dp 才是面板边缘。
-                    // 推到面板边缘后拖柄不再落在内容区，右侧「+」按钮与百分比数值无需再让位
-                    scrollbarOutset = AppSpacing.lg,
-                ) {
-                    NineSlicePreview(
-                        bitmap = bitmap,
-                        npLeft = npLeft,
-                        npTop = npTop,
-                        npRight = npRight,
-                        npBottom = npBottom,
-                    )
-                    Spacer(modifier = Modifier.height(AppSpacing.sm))
-                    Text(
-                        text = stringResource(R.string.highlight_rule_np_split_tip),
-                        style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
-                        modifier = Modifier.fillMaxWidth(),
-                    )
+                RatioSliderRow(
+                    label = stringResource(R.string.highlight_rule_edge_left),
+                    value = npLeft,
+                    // 左右相加不超过 100%：对侧已占多少，本侧上限就是剩下的部分
+                    onValueChange = { npLeft = it.coerceAtMost(1f - npRight) },
+                    onStep = { delta -> npLeft = (npLeft + delta).coerceIn(0f, 1f - npRight) },
+                )
+                RatioSliderRow(
+                    label = stringResource(R.string.highlight_rule_edge_right),
+                    value = npRight,
+                    onValueChange = { npRight = it.coerceAtMost(1f - npLeft) },
+                    onStep = { delta -> npRight = (npRight + delta).coerceIn(0f, 1f - npLeft) },
+                )
+                RatioSliderRow(
+                    label = stringResource(R.string.highlight_rule_edge_top),
+                    value = npTop,
+                    onValueChange = { npTop = it.coerceAtMost(1f - npBottom) },
+                    onStep = { delta -> npTop = (npTop + delta).coerceIn(0f, 1f - npBottom) },
+                )
+                RatioSliderRow(
+                    label = stringResource(R.string.highlight_rule_edge_bottom),
+                    value = npBottom,
+                    onValueChange = { npBottom = it.coerceAtMost(1f - npTop) },
+                    onStep = { delta -> npBottom = (npBottom + delta).coerceIn(0f, 1f - npTop) },
+                )
 
-                    RatioSliderRow(
-                        label = stringResource(R.string.highlight_rule_edge_left),
-                        value = npLeft,
-                        // 左右相加不超过 100%：对侧已占多少，本侧上限就是剩下的部分
-                        onValueChange = { npLeft = it.coerceAtMost(1f - npRight) },
-                        onStep = { delta -> npLeft = (npLeft + delta).coerceIn(0f, 1f - npRight) },
-                    )
-                    RatioSliderRow(
-                        label = stringResource(R.string.highlight_rule_edge_right),
-                        value = npRight,
-                        onValueChange = { npRight = it.coerceAtMost(1f - npLeft) },
-                        onStep = { delta -> npRight = (npRight + delta).coerceIn(0f, 1f - npLeft) },
-                    )
-                    RatioSliderRow(
-                        label = stringResource(R.string.highlight_rule_edge_top),
-                        value = npTop,
-                        onValueChange = { npTop = it.coerceAtMost(1f - npBottom) },
-                        onStep = { delta -> npTop = (npTop + delta).coerceIn(0f, 1f - npBottom) },
-                    )
-                    RatioSliderRow(
-                        label = stringResource(R.string.highlight_rule_edge_bottom),
-                        value = npBottom,
-                        onValueChange = { npBottom = it.coerceAtMost(1f - npTop) },
-                        onStep = { delta -> npBottom = (npBottom + delta).coerceIn(0f, 1f - npTop) },
-                    )
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                BleedStrategyRow(
+                    mode = bleedMode,
+                    onModeChange = { bleedMode = it },
+                )
+                Spacer(modifier = Modifier.height(AppSpacing.xs))
+                Text(
+                    text = stringResource(BleedModeRes[bleedMode.coerceIn(0, 2)].second),
+                    style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                    modifier = Modifier.fillMaxWidth(),
+                )
 
-                    Spacer(modifier = Modifier.height(AppSpacing.sm))
-                    BleedStrategyRow(
-                        mode = bleedMode,
-                        onModeChange = { bleedMode = it },
-                    )
-                    Spacer(modifier = Modifier.height(AppSpacing.xs))
-                    Text(
-                        text = stringResource(BleedModeRes[bleedMode.coerceIn(0, 2)].second),
-                        style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-
-                    Spacer(modifier = Modifier.height(AppSpacing.sm))
-                    Text(
-                        text = stringResource(R.string.highlight_rule_np_spacing_tip),
-                        style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                    EmSliderRow(
-                        label = stringResource(R.string.highlight_rule_np_spacing_left),
-                        value = spacingLeft,
-                        range = HighlightRuleStore.MIN_BG_SPACING_H..HighlightRuleStore.MAX_BG_SPACING_H,
-                        onValueChange = { spacingLeft = it },
-                    )
-                    EmSliderRow(
-                        label = stringResource(R.string.highlight_rule_np_spacing_right),
-                        value = spacingRight,
-                        range = HighlightRuleStore.MIN_BG_SPACING_H..HighlightRuleStore.MAX_BG_SPACING_H,
-                        onValueChange = { spacingRight = it },
-                    )
-                    EmSliderRow(
-                        label = stringResource(R.string.highlight_rule_np_spacing_top),
-                        value = spacingTop,
-                        range = HighlightRuleStore.MIN_BG_SPACING_V..HighlightRuleStore.MAX_BG_SPACING_V,
-                        onValueChange = { spacingTop = it },
-                    )
-                    EmSliderRow(
-                        label = stringResource(R.string.highlight_rule_np_spacing_bottom),
-                        value = spacingBottom,
-                        range = HighlightRuleStore.MIN_BG_SPACING_V..HighlightRuleStore.MAX_BG_SPACING_V,
-                        onValueChange = { spacingBottom = it },
-                    )
-                    Spacer(modifier = Modifier.height(AppSpacing.sm))
-                }
-    },
-    dismissButton = {
-        TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.cancel)) }
-    },
-    confirmButton = {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                Text(
+                    text = stringResource(R.string.highlight_rule_np_spacing_tip),
+                    style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                EmSliderRow(
+                    label = stringResource(R.string.highlight_rule_np_spacing_left),
+                    value = spacingLeft,
+                    range = HighlightRuleStore.MIN_BG_SPACING_H..HighlightRuleStore.MAX_BG_SPACING_H,
+                    onValueChange = { spacingLeft = it },
+                )
+                EmSliderRow(
+                    label = stringResource(R.string.highlight_rule_np_spacing_right),
+                    value = spacingRight,
+                    range = HighlightRuleStore.MIN_BG_SPACING_H..HighlightRuleStore.MAX_BG_SPACING_H,
+                    onValueChange = { spacingRight = it },
+                )
+                EmSliderRow(
+                    label = stringResource(R.string.highlight_rule_np_spacing_top),
+                    value = spacingTop,
+                    range = HighlightRuleStore.MIN_BG_SPACING_V..HighlightRuleStore.MAX_BG_SPACING_V,
+                    onValueChange = { spacingTop = it },
+                )
+                EmSliderRow(
+                    label = stringResource(R.string.highlight_rule_np_spacing_bottom),
+                    value = spacingBottom,
+                    range = HighlightRuleStore.MIN_BG_SPACING_V..HighlightRuleStore.MAX_BG_SPACING_V,
+                    onValueChange = { spacingBottom = it },
+                )
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.cancel)) }
+        },
+        confirmButton = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 TextButton(onClick = { applyDefaults() }) { Text(text = stringResource(R.string.reset)) }
                 Button(onClick = {
-                            onConfirm(
-                                rule.copy(
-                                    npLeft = npLeft,
-                                    npTop = npTop,
-                                    npRight = npRight,
-                                    npBottom = npBottom,
-                                    bgBleedMode = bleedMode,
-                                    bgSpacingLeft = spacingLeft,
-                                    bgSpacingRight = spacingRight,
-                                    bgSpacingTop = spacingTop,
-                                    bgSpacingBottom = spacingBottom,
-                                    // 四边间距已是唯一来源，旧字段清零，免得下次加载又当成「未设置」再迁移
-                                    bgSpacingH = 0f,
-                                    bgSpacingV = 0f,
-                                ),
-                            )
-                        }) { Text(text = stringResource(R.string.confirm)) }
+                    onConfirm(
+                        rule.copy(
+                            npLeft = npLeft,
+                            npTop = npTop,
+                            npRight = npRight,
+                            npBottom = npBottom,
+                            bgBleedMode = bleedMode,
+                            bgSpacingLeft = spacingLeft,
+                            bgSpacingRight = spacingRight,
+                            bgSpacingTop = spacingTop,
+                            bgSpacingBottom = spacingBottom,
+                            // 四边间距已是唯一来源，旧字段清零，免得下次加载又当成「未设置」再迁移
+                            bgSpacingH = 0f,
+                            bgSpacingV = 0f,
+                        ),
+                    )
+                }) { Text(text = stringResource(R.string.confirm)) }
             }
-    },
-)
+        },
+    )
 }
 
 /** 预览：居中显示背景图并叠加四条分割线，线随滑条实时移动 */

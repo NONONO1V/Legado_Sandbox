@@ -402,75 +402,74 @@ private fun LayoutScopePickerDialog(
 ) {
     var checked by remember { mutableStateOf(selected) }
     AlertDialog(
-    onDismissRequest = onDismiss,
-    title = {
-        Text(text = stringResource(R.string.highlight_rule_layout_scope), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                if (allNames.isEmpty()) {
-                    ListItem(
-                        headlineContent = {
-                            Text(
-                                text = stringResource(R.string.highlight_rule_layout_scope_all),
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontWeight = FontWeight.Medium,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
-                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier,
-                    )
-                } else {
-                    // 只在这一层滚动：再套一层 verticalScroll 会和 ScrollArea 抢手势
-                    // scrollbarOutset：面板内边距 16dp，滚动条要顶到面板边缘，否则压在条目行的右端
-                    ScrollArea(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(max = 320.dp),
-                        scrollbarOutset = AppSpacing.lg,
-                    ) {
-                        allNames.forEach { name ->
-                            ListItem(
-                                headlineContent = {
-                                    Text(
-                                        text = name,
-                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            fontWeight = FontWeight.Medium,
-                                        ),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                },
-                                leadingContent = {
-                                    Checkbox(checked = name in checked, onCheckedChange = { isChecked ->
-                                            checked = if (isChecked) checked + name else checked - name
-                                        },)
-                                },
-                                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                                modifier = Modifier.clickable(onClick = {
-                                    checked = if (name in checked) checked - name else checked + name
-                                }),
-                            )
-                        }
+        onDismissRequest = onDismiss,
+        title = {
+            Text(text = stringResource(R.string.highlight_rule_layout_scope), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            if (allNames.isEmpty()) {
+                ListItem(
+                    headlineContent = {
+                        Text(
+                            text = stringResource(R.string.highlight_rule_layout_scope_all),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontWeight = FontWeight.Medium,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                    modifier = Modifier,
+                )
+            } else {
+                // 只在这一层滚动：再套一层 verticalScroll 会和 ScrollArea 抢手势
+                // scrollbarOutset：面板内边距 16dp，滚动条要顶到面板边缘，否则压在条目行的右端
+                ScrollArea(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 320.dp),
+                    scrollbarOutset = AppSpacing.lg,
+                ) {
+                    allNames.forEach { name ->
+                        ListItem(
+                            headlineContent = {
+                                Text(
+                                    text = name,
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        fontWeight = FontWeight.Medium,
+                                    ),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            },
+                            leadingContent = {
+                                Checkbox(checked = name in checked, onCheckedChange = { isChecked ->
+                                    checked = if (isChecked) checked + name else checked - name
+                                })
+                            },
+                            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                            modifier = Modifier.clickable(onClick = {
+                                checked = if (name in checked) checked - name else checked + name
+                            }),
+                        )
                     }
                 }
-    },
-    dismissButton = {
-        TextButton(onClick = onDismiss) {
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
                 Text(text = stringResource(R.string.cancel))
             }
-    },
-    confirmButton = {
-        Button(
+        },
+        confirmButton = {
+            Button(
                 onClick = { onConfirm(checked) },
             ) {
                 Text(text = stringResource(R.string.confirm))
             }
-    },
-)
+        },
+    )
 }

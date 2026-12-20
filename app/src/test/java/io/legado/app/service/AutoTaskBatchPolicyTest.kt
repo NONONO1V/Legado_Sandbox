@@ -16,7 +16,6 @@ class AutoTaskBatchPolicyTest {
         .toInstant()
         .toEpochMilli()
 
-
     @Test
     fun cronBoundaryPassedMeansDue() {
         // 每 30 分钟一次，上次执行是两小时前 -> 早就该跑
@@ -46,8 +45,10 @@ class AutoTaskBatchPolicyTest {
 
     @Test
     fun firstRunBaseTimeUsesGracePeriod() {
-        assertEquals(now - AutoTaskBatchPolicy.FIRST_RUN_GRACE_MS,
-            AutoTaskBatchPolicy.resolveBaseTime(0L, now))
+        assertEquals(
+            now - AutoTaskBatchPolicy.FIRST_RUN_GRACE_MS,
+            AutoTaskBatchPolicy.resolveBaseTime(0L, now),
+        )
         assertEquals(now - 10_000L, AutoTaskBatchPolicy.resolveBaseTime(now - 10_000L, now))
     }
 
@@ -68,8 +69,8 @@ class AutoTaskBatchPolicyTest {
         assertFalse(AutoTaskBatchPolicy.isCancellation(RuntimeException("timeout")))
         assertFalse(
             AutoTaskBatchPolicy.isCancellation(
-                RuntimeException("outer", IllegalStateException("inner"))
-            )
+                RuntimeException("outer", IllegalStateException("inner")),
+            ),
         )
     }
 

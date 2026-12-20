@@ -7,5 +7,4 @@ interface OnPermissionsResultCallback {
     fun onPermissionsDenied(deniedPermissions: Array<String>?)
 
     fun onError(e: Exception)
-
 }

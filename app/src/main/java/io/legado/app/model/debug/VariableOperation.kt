@@ -8,12 +8,12 @@ import androidx.compose.runtime.Immutable
 enum class VariableOperationType(val displayName: String, val icon: String) {
     /** 读取变量 */
     READ("读取", "📥"),
-    
+
     /** 写入变量 */
     WRITE("写入", "📤"),
-    
+
     /** 删除变量 */
-    DELETE("删除", "🗑️")
+    DELETE("删除", "🗑️"),
 }
 
 /**
@@ -24,7 +24,7 @@ enum class VariableStorage(val displayName: String) {
     BOOK("书籍变量"),
     SOURCE("书源变量"),
     RULE_DATA("规则数据变量"),
-    UNKNOWN("未知位置")
+    UNKNOWN("未知位置"),
 }
 
 /**
@@ -39,13 +39,11 @@ data class VariableOperation(
     val value: String? = null,
     val oldValue: String? = null,
     val storage: VariableStorage = VariableStorage.UNKNOWN,
-    val timestamp: Long = System.currentTimeMillis()
+    val timestamp: Long = System.currentTimeMillis(),
 ) {
-    fun toDisplayString(): String {
-        return when (operationType) {
-            VariableOperationType.READ -> "${operationType.icon} 读取 $key = ${value?.take(50) ?: "null"}"
-            VariableOperationType.WRITE -> "${operationType.icon} 写入 $key = ${value?.take(50) ?: "null"}"
-            VariableOperationType.DELETE -> "${operationType.icon} 删除 $key (原值: ${oldValue?.take(50) ?: "null"})"
-        }
+    fun toDisplayString(): String = when (operationType) {
+        VariableOperationType.READ -> "${operationType.icon} 读取 $key = ${value?.take(50) ?: "null"}"
+        VariableOperationType.WRITE -> "${operationType.icon} 写入 $key = ${value?.take(50) ?: "null"}"
+        VariableOperationType.DELETE -> "${operationType.icon} 删除 $key (原值: ${oldValue?.take(50) ?: "null"})"
     }
 }

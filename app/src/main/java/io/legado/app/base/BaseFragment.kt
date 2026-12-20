@@ -97,5 +97,4 @@ abstract class BaseFragment(@LayoutRes layoutID: Int) : Fragment(layoutID) {
 
     open fun onCompatOptionsItemSelected(item: MenuItem) {
     }
-
 }

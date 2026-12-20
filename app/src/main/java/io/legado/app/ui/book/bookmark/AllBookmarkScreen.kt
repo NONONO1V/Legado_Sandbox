@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.book.bookmark
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.WindowInsets
@@ -125,41 +126,44 @@ fun AllBookmarkScreen(
         topBar = {
             Column {
                 TopAppBar(
-                        colors = TopAppBarDefaults.topAppBarColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                        ),
-                        title = { Text(text = stringResource(R.string.all_bookmark), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                        navigationIcon = {
-                                        IconButton(onClick = onBackClick) {
-                                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                                        }
-                                    },
-                        actions = {
-                                        IconButton(onClick = {
-                                                collapsedGroups = if (allCollapsed) emptySet() else groupKeys
-                                            }) {
-                                            Icon(imageVector = if (allCollapsed) {
-                                                    Icons.Outlined.ExpandLess
-                                                } else {
-                                                    Icons.Outlined.ExpandMore
-                                                }, contentDescription = stringResource(
-                                                    if (allCollapsed) R.string.expand_all else R.string.collapse_all,
-                                                ))
-                                        }
-                                        Box {
-                                            IconButton(onClick = { menuExpanded = true }) {
-                                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
-                                            }
-                                            BookmarkOverflowMenu(
-                                                expanded = menuExpanded,
-                                                onDismissRequest = { menuExpanded = false },
-                                                onSearchClick = { searchVisible = true },
-                                                onExportClick = onExportClick,
-                                                onExportMdClick = onExportMdClick,
-                                            )
-                                        }
-                                    },
-                    )
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    ),
+                    title = { Text(text = stringResource(R.string.all_bookmark), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                    navigationIcon = {
+                        IconButton(onClick = onBackClick) {
+                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        }
+                    },
+                    actions = {
+                        IconButton(onClick = {
+                            collapsedGroups = if (allCollapsed) emptySet() else groupKeys
+                        }) {
+                            Icon(
+                                imageVector = if (allCollapsed) {
+                                    Icons.Outlined.ExpandLess
+                                } else {
+                                    Icons.Outlined.ExpandMore
+                                },
+                                contentDescription = stringResource(
+                                    if (allCollapsed) R.string.expand_all else R.string.collapse_all,
+                                ),
+                            )
+                        }
+                        Box {
+                            IconButton(onClick = { menuExpanded = true }) {
+                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                            }
+                            BookmarkOverflowMenu(
+                                expanded = menuExpanded,
+                                onDismissRequest = { menuExpanded = false },
+                                onSearchClick = { searchVisible = true },
+                                onExportClick = onExportClick,
+                                onExportMdClick = onExportMdClick,
+                            )
+                        }
+                    },
+                )
                 if (searchVisible) {
                     AppSearchBar(
                         query = query,
@@ -340,7 +344,6 @@ fun BookmarkItem(
     onClick: () -> Unit,
     onLongClick: () -> Unit,
 ) {
-
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -373,7 +376,6 @@ fun BookmarkItem(
 
 @Composable
 private fun BookmarkSecondaryText(text: String) {
-
     Text(
         text = text,
         style = MaterialTheme.typography.bodySmall.copy(

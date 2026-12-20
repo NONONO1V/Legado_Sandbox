@@ -26,7 +26,7 @@ class ReplaceRuleContentSearchDialog : BaseContentSearchDialog() {
             "base" to "基本",
             "replace" to "替换",
             "scope" to "作用范围",
-            "execute" to "执行"
+            "execute" to "执行",
         )
 
         private val TAB_FIELDS = mapOf(
@@ -35,22 +35,22 @@ class ReplaceRuleContentSearchDialog : BaseContentSearchDialog() {
                 "group" to "分组",
                 "isEnabled" to "启用状态",
                 "id" to "ID",
-                "order" to "排序"
+                "order" to "排序",
             ),
             "replace" to listOf(
                 "pattern" to "替换内容",
                 "replacement" to "替换为",
-                "isRegex" to "正则"
+                "isRegex" to "正则",
             ),
             "scope" to listOf(
                 "scopeTitle" to "作用于标题",
                 "scopeContent" to "作用于正文",
                 "scope" to "作用范围",
-                "excludeScope" to "排除范围"
+                "excludeScope" to "排除范围",
             ),
             "execute" to listOf(
-                "timeoutMillisecond" to "超时时间"
-            )
+                "timeoutMillisecond" to "超时时间",
+            ),
         )
     }
 
@@ -81,8 +81,8 @@ class ReplaceRuleContentSearchDialog : BaseContentSearchDialog() {
                                     fieldKey = fieldKey,
                                     fieldName = fieldName,
                                     value = value,
-                                    sourceGroup = rule.group
-                                )
+                                    sourceGroup = rule.group,
+                                ),
                             )
                         }
                     }
@@ -94,7 +94,7 @@ class ReplaceRuleContentSearchDialog : BaseContentSearchDialog() {
 
     override suspend fun performSearch(
         query: String,
-        allItems: List<SourceFieldItem>
+        allItems: List<SourceFieldItem>,
     ): List<SourceFieldItem> {
         return if (searchByRuleField) {
             ContentSearchEngine.searchFields(query, allItems)
@@ -108,9 +108,9 @@ class ReplaceRuleContentSearchDialog : BaseContentSearchDialog() {
                     JsonSearchItem(
                         sourceName = rule.getDisplayNameGroup().ifBlank { "未命名($ruleId)" },
                         sourceUrl = ruleId,
-                        json = json
+                        json = json,
                     )
-                }
+                },
             )
         }
     }
@@ -130,22 +130,20 @@ class ReplaceRuleContentSearchDialog : BaseContentSearchDialog() {
         }
     }
 
-    private fun getFieldValue(rule: ReplaceRule, fieldKey: String): String? {
-        return when (fieldKey) {
-            "name" -> rule.name
-            "group" -> rule.group
-            "isEnabled" -> if (rule.isEnabled) "启用" else "禁用"
-            "id" -> rule.id.toString()
-            "order" -> rule.order.toString()
-            "pattern" -> rule.pattern
-            "replacement" -> rule.replacement
-            "isRegex" -> if (rule.isRegex) "正则" else "文本"
-            "scopeTitle" -> if (rule.scopeTitle) "是" else "否"
-            "scopeContent" -> if (rule.scopeContent) "是" else "否"
-            "scope" -> rule.scope
-            "excludeScope" -> rule.excludeScope
-            "timeoutMillisecond" -> rule.timeoutMillisecond.toString()
-            else -> null
-        }
+    private fun getFieldValue(rule: ReplaceRule, fieldKey: String): String? = when (fieldKey) {
+        "name" -> rule.name
+        "group" -> rule.group
+        "isEnabled" -> if (rule.isEnabled) "启用" else "禁用"
+        "id" -> rule.id.toString()
+        "order" -> rule.order.toString()
+        "pattern" -> rule.pattern
+        "replacement" -> rule.replacement
+        "isRegex" -> if (rule.isRegex) "正则" else "文本"
+        "scopeTitle" -> if (rule.scopeTitle) "是" else "否"
+        "scopeContent" -> if (rule.scopeContent) "是" else "否"
+        "scope" -> rule.scope
+        "excludeScope" -> rule.excludeScope
+        "timeoutMillisecond" -> rule.timeoutMillisecond.toString()
+        else -> null
     }
 }

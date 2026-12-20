@@ -68,9 +68,7 @@ interface BaseSource : JsExtensions {
 
     fun getKey(): String
 
-    override fun getSource(): BaseSource? {
-        return this
-    }
+    override fun getSource(): BaseSource? = this
 
     fun getLoginJs(): String? {
         val loginJs = loginUrl
@@ -110,7 +108,7 @@ interface BaseSource : JsExtensions {
                 val json = when {
                     it.startsWith("@js:", true) -> evalJS(it.substring(4)).toString()
                     it.startsWith("<js>", true) -> evalJS(
-                        it.substring(4, it.lastIndexOf("<"))
+                        it.substring(4, it.lastIndexOf("<")),
                     ).toString()
 
                     else -> it
@@ -139,9 +137,7 @@ interface BaseSource : JsExtensions {
      * 获取用于登录的头部信息
      */
     @JavascriptInterface
-    fun getLoginHeader(): String? {
-        return CacheManager.get("loginHeader_${getKey()}")
-    }
+    fun getLoginHeader(): String? = CacheManager.get("loginHeader_${getKey()}")
 
     fun getLoginHeaderMap(): Map<String, String>? {
         val cache = getLoginHeader() ?: return null
@@ -195,12 +191,12 @@ interface BaseSource : JsExtensions {
                 when {
                     it.startsWith("@js:") -> evalJS(
                         "${getLoginJs() ?: ""}\n${it.substring(4)}",
-                        configureScriptBindings()
+                        configureScriptBindings(),
                     ).toString()
 
                     it.startsWith("<js>") -> evalJS(
                         "${getLoginJs() ?: ""}\n${it.substring(4, it.lastIndexOf("<"))}",
-                        configureScriptBindings()
+                        configureScriptBindings(),
                     ).toString()
 
                     else -> it
@@ -221,16 +217,14 @@ interface BaseSource : JsExtensions {
      * 保存用户信息,aes加密
      */
     @JavascriptInterface
-    fun putLoginInfo(info: String): Boolean {
-        return try {
-            val key = (AppConst.androidId).encodeToByteArray(0, 16)
-            val encodeStr = SymmetricCryptoAndroid("AES", key).encryptBase64(info)
-            CacheManager.put("userInfo_${getKey()}", encodeStr)
-            true
-        } catch (e: Exception) {
-            AppLog.put("保存登陆信息出错", e)
-            false
-        }
+    fun putLoginInfo(info: String): Boolean = try {
+        val key = (AppConst.androidId).encodeToByteArray(0, 16)
+        val encodeStr = SymmetricCryptoAndroid("AES", key).encryptBase64(info)
+        CacheManager.put("userInfo_${getKey()}", encodeStr)
+        true
+    } catch (e: Exception) {
+        AppLog.put("保存登陆信息出错", e)
+        false
     }
 
     @JavascriptInterface
@@ -267,9 +261,7 @@ interface BaseSource : JsExtensions {
      * 获取自定义变量
      */
     @JavascriptInterface
-    fun getVariable(): String {
-        return CacheManager.get("sourceVariable_${getKey()}") ?: ""
-    }
+    fun getVariable(): String = CacheManager.get("sourceVariable_${getKey()}") ?: ""
 
     /**
      * 保存数据
@@ -277,13 +269,13 @@ interface BaseSource : JsExtensions {
     @JavascriptInterface
     fun put(key: String, value: String): String {
         val oldValue = get(key)
-        CacheManager.put("v_${getKey()}_${key}", value)
+        CacheManager.put("v_${getKey()}_$key", value)
         io.legado.app.data.repository.debug.FlowLogRecorder.logVariableWrite(
             source = this as? io.legado.app.data.entities.BaseSource,
             key = key,
             value = value,
             oldValue = oldValue.takeIf { it.isNotEmpty() },
-            storage = io.legado.app.model.debug.VariableStorage.SOURCE
+            storage = io.legado.app.model.debug.VariableStorage.SOURCE,
         )
         return value
     }
@@ -293,13 +285,13 @@ interface BaseSource : JsExtensions {
      */
     @JavascriptInterface
     fun get(key: String): String {
-        val value = CacheManager.get("v_${getKey()}_${key}") ?: ""
+        val value = CacheManager.get("v_${getKey()}_$key") ?: ""
         if (value.isNotEmpty()) {
             io.legado.app.data.repository.debug.FlowLogRecorder.logVariableRead(
                 source = this as? io.legado.app.data.entities.BaseSource,
                 key = key,
                 value = value,
-                storage = io.legado.app.model.debug.VariableStorage.SOURCE
+                storage = io.legado.app.model.debug.VariableStorage.SOURCE,
             )
         }
         return value
@@ -335,16 +327,14 @@ interface BaseSource : JsExtensions {
      * 设置并发率
      */
     fun putConcurrent(value: String) {
-        updateConcurrentRate(getKey(),value)
+        updateConcurrentRate(getKey(), value)
     }
 
     /**
      * 执行JS
      */
     @Throws(Exception::class)
-    fun evalJS(jsStr: String, bindingsConfig: ScriptBindings.() -> Unit = {}): Any? {
-        return evalJSInternal(jsStr, bindingsConfig, isolateSharedScope = false)
-    }
+    fun evalJS(jsStr: String, bindingsConfig: ScriptBindings.() -> Unit = {}): Any? = evalJSInternal(jsStr, bindingsConfig, isolateSharedScope = false)
 
     /**
      * 在一次性隔离作用域里执行 JS：作用域不进共享缓存，脚本对全局环境（内置对象原型、
@@ -352,9 +342,7 @@ interface BaseSource : JsExtensions {
      * 定时任务等并行后台 worker 专用。
      */
     @Throws(Exception::class)
-    fun evalJSInIsolatedScope(jsStr: String, bindingsConfig: ScriptBindings.() -> Unit = {}): Any? {
-        return evalJSInternal(jsStr, bindingsConfig, isolateSharedScope = true)
-    }
+    fun evalJSInIsolatedScope(jsStr: String, bindingsConfig: ScriptBindings.() -> Unit = {}): Any? = evalJSInternal(jsStr, bindingsConfig, isolateSharedScope = true)
 
     private fun evalJSInternal(
         jsStr: String,

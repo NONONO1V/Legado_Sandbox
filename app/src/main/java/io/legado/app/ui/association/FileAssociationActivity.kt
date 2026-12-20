@@ -7,7 +7,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.TextButton
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
@@ -342,32 +341,31 @@ private fun FileAssociationContent(
     val pending = unsupported
     if (pending != null) {
         AlertDialog(
-    onDismissRequest = onDismiss,
-    title = {
-        Text(text = stringResource(R.string.draw), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                    Text(
-                        text = stringResource(R.string.file_not_supported, pending.second),
-                        style = MaterialTheme.typography.bodyLarge.copy(
-                            color = MaterialTheme.colorScheme.onSurface,
-                            fontFamily = LocalAppFonts.current.body,
-                        ),
-                    )
-    },
-    dismissButton = {
-        TextButton(onClick = onDismiss) {
-                Text(text = stringResource(R.string.no))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = { onOpenAnyway(pending.first) },
-            ) {
-                Text(text = stringResource(R.string.yes))
-            }
-    },
-)
+            onDismissRequest = onDismiss,
+            title = {
+                Text(text = stringResource(R.string.draw), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+            },
+            text = {
+                Text(
+                    text = stringResource(R.string.file_not_supported, pending.second),
+                    style = MaterialTheme.typography.bodyLarge.copy(
+                        color = MaterialTheme.colorScheme.onSurface,
+                        fontFamily = LocalAppFonts.current.body,
+                    ),
+                )
+            },
+            dismissButton = {
+                TextButton(onClick = onDismiss) {
+                    Text(text = stringResource(R.string.no))
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = { onOpenAnyway(pending.first) },
+                ) {
+                    Text(text = stringResource(R.string.yes))
+                }
+            },
+        )
     }
 }

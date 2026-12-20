@@ -223,8 +223,11 @@ fun BookSourceEditScreen(
                 null
             } else {
                 val visible = listState.layoutInfo.visibleItemsInfo
-                if (visible.isEmpty()) null
-                else index in visible.first().index..visible.last().index
+                if (visible.isEmpty()) {
+                    null
+                } else {
+                    index in visible.first().index..visible.last().index
+                }
             }
         }.collect { visible ->
             if (visible == false) {
@@ -283,66 +286,66 @@ fun BookSourceEditScreen(
                             // 普通菜单项不会自己关菜单（只有 Checkbox/Radio 项会），统一手动关
                             if (state.hasLoginUrl) {
                                 DropdownMenuItem(onClick = {
-                                        menuExpanded = false
-                                        actions.onLogin()
-                                    }, text = { Text(text = stringResource(R.string.login)) })
+                                    menuExpanded = false
+                                    actions.onLogin()
+                                }, text = { Text(text = stringResource(R.string.login)) })
                             }
                             DropdownMenuItem(onClick = {
-                                    menuExpanded = false
-                                    actions.onSearch()
-                                }, text = { Text(text = stringResource(R.string.search)) })
+                                menuExpanded = false
+                                actions.onSearch()
+                            }, text = { Text(text = stringResource(R.string.search)) })
                             DropdownMenuItem(onClick = {
-                                    menuExpanded = false
-                                    actions.onUsedApi()
-                                }, text = { Text(text = stringResource(R.string.source_used_api)) })
+                                menuExpanded = false
+                                actions.onUsedApi()
+                            }, text = { Text(text = stringResource(R.string.source_used_api)) })
                             DropdownMenuItem(onClick = {
-                                    menuExpanded = false
-                                    actions.onEditJson()
-                                }, text = { Text(text = stringResource(R.string.edit_json)) })
+                                menuExpanded = false
+                                actions.onEditJson()
+                            }, text = { Text(text = stringResource(R.string.edit_json)) })
                             DropdownMenuItem(text = { Text(stringResource(R.string.auto_complete)) }, leadingIcon = { Checkbox(checked = state.autoComplete, onCheckedChange = null) }, onClick = { actions.onAutoCompleteChange(!state.autoComplete) })
                             HorizontalDivider()
                             DropdownMenuItem(onClick = {
-                                    menuExpanded = false
-                                    actions.onCopySource()
-                                }, text = { Text(text = stringResource(R.string.copy_source)) })
+                                menuExpanded = false
+                                actions.onCopySource()
+                            }, text = { Text(text = stringResource(R.string.copy_source)) })
                             DropdownMenuItem(onClick = {
-                                    menuExpanded = false
-                                    actions.onPasteSource()
-                                }, text = { Text(text = stringResource(R.string.paste_source)) })
+                                menuExpanded = false
+                                actions.onPasteSource()
+                            }, text = { Text(text = stringResource(R.string.paste_source)) })
                             DropdownMenuItem(onClick = {
-                                    menuExpanded = false
-                                    actions.onSetSourceVariable()
-                                }, text = { Text(text = stringResource(R.string.set_source_variable)) })
+                                menuExpanded = false
+                                actions.onSetSourceVariable()
+                            }, text = { Text(text = stringResource(R.string.set_source_variable)) })
                             HorizontalDivider()
                             DropdownMenuItem(onClick = {
-                                    menuExpanded = false
-                                    actions.onQrImport()
-                                }, text = { Text(text = stringResource(R.string.import_by_qr_code)) })
+                                menuExpanded = false
+                                actions.onQrImport()
+                            }, text = { Text(text = stringResource(R.string.import_by_qr_code)) })
                             DropdownMenuItem(onClick = {
-                                    menuExpanded = false
-                                    actions.onShareQr()
-                                }, text = { Text(text = stringResource(R.string.qr_share)) })
+                                menuExpanded = false
+                                actions.onShareQr()
+                            }, text = { Text(text = stringResource(R.string.qr_share)) })
                             DropdownMenuItem(onClick = {
-                                    menuExpanded = false
-                                    actions.onShareStr()
-                                }, text = { Text(text = stringResource(R.string.str_share)) })
+                                menuExpanded = false
+                                actions.onShareStr()
+                            }, text = { Text(text = stringResource(R.string.str_share)) })
                             DropdownMenuItem(onClick = {
-                                    menuExpanded = false
-                                    actions.onClearCookie()
-                                }, text = { Text(text = stringResource(R.string.cookie)) })
+                                menuExpanded = false
+                                actions.onClearCookie()
+                            }, text = { Text(text = stringResource(R.string.cookie)) })
                             HorizontalDivider()
                             DropdownMenuItem(onClick = {
-                                    menuExpanded = false
-                                    actions.onLog()
-                                }, text = { Text(text = stringResource(R.string.log)) })
+                                menuExpanded = false
+                                actions.onLog()
+                            }, text = { Text(text = stringResource(R.string.log)) })
                             DropdownMenuItem(onClick = {
-                                    menuExpanded = false
-                                    actions.onSourceInfo()
-                                }, text = { Text(text = stringResource(R.string.source_info)) })
+                                menuExpanded = false
+                                actions.onSourceInfo()
+                            }, text = { Text(text = stringResource(R.string.source_info)) })
                             DropdownMenuItem(onClick = {
-                                    menuExpanded = false
-                                    actions.onHelp()
-                                }, text = { Text(text = stringResource(R.string.help)) })
+                                menuExpanded = false
+                                actions.onHelp()
+                            }, text = { Text(text = stringResource(R.string.help)) })
                         }
                     }
                 },
@@ -508,35 +511,34 @@ fun BookSourceEditScreen(
 
     when (val dialog = state.dialog) {
         is BookEditDialog.ExitConfirm -> AlertDialog(
-    onDismissRequest = actions.onDismissDialog,
-    title = {
-        Text(text = stringResource(R.string.exit), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                    Text(
-                        text = stringResource(R.string.exit_no_save),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-    },
-    dismissButton = {
-        TextButton(onClick = actions.onDismissDialog) {
-                Text(text = stringResource(R.string.cancel))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = actions.onExitConfirm,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.error,
-                    contentColor = MaterialTheme.colorScheme.onError,
-                ),
-            ) {
-                Text(text = stringResource(R.string.yes))
-            }
-    },
-)
+            onDismissRequest = actions.onDismissDialog,
+            title = {
+                Text(text = stringResource(R.string.exit), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+            },
+            text = {
+                Text(
+                    text = stringResource(R.string.exit_no_save),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+            },
+            dismissButton = {
+                TextButton(onClick = actions.onDismissDialog) {
+                    Text(text = stringResource(R.string.cancel))
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = actions.onExitConfirm,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError,
+                    ),
+                ) {
+                    Text(text = stringResource(R.string.yes))
+                }
+            },
+        )
 
         is BookEditDialog.OverwriteConfirm -> {
             val base = stringResource(
@@ -549,35 +551,34 @@ fun BookSourceEditScreen(
                 ""
             }
             AlertDialog(
-    onDismissRequest = actions.onDismissDialog,
-    title = {
-        Text(text = stringResource(R.string.source_url_duplicate_title), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                        Text(
-                            text = base + hint,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-    },
-    dismissButton = {
-        TextButton(onClick = actions.onDismissDialog) {
-                Text(text = stringResource(R.string.cancel))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = actions.onOverwriteConfirm,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.error,
-                    contentColor = MaterialTheme.colorScheme.onError,
-                ),
-            ) {
-                Text(text = stringResource(R.string.overwrite))
-            }
-    },
-)
+                onDismissRequest = actions.onDismissDialog,
+                title = {
+                    Text(text = stringResource(R.string.source_url_duplicate_title), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+                },
+                text = {
+                    Text(
+                        text = base + hint,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                },
+                dismissButton = {
+                    TextButton(onClick = actions.onDismissDialog) {
+                        Text(text = stringResource(R.string.cancel))
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = actions.onOverwriteConfirm,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.error,
+                            contentColor = MaterialTheme.colorScheme.onError,
+                        ),
+                    ) {
+                        Text(text = stringResource(R.string.overwrite))
+                    }
+                },
+            )
         }
 
         null -> Unit
@@ -631,7 +632,6 @@ private fun EditField(
  */
 @Composable
 private fun PreviewField(label: String, value: String, onClick: () -> Unit) {
-
     Column(modifier = Modifier) {
         Text(
             text = label,

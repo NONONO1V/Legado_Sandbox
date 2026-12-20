@@ -49,6 +49,7 @@ class CacheBookService : BaseService() {
     private var downloadJob: Job? = null
     private var notificationContent = appCtx.getString(R.string.service_starting)
     private var mutex = Mutex()
+
     /**
      * 已注入缓存并发率的书源 key 列表，用于去重和恢复
      */
@@ -63,7 +64,7 @@ class CacheBookService : BaseService() {
         builder.addAction(
             R.drawable.ic_stop_black_24dp,
             getString(R.string.cancel),
-            servicePendingIntent<CacheBookService>(IntentAction.stop)
+            servicePendingIntent<CacheBookService>(IntentAction.stop),
         )
         builder.setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
     }
@@ -87,7 +88,7 @@ class CacheBookService : BaseService() {
                 IntentAction.start -> addDownloadData(
                     intent.getStringExtra("bookUrl"),
                     intent.getIntExtra("start", 0),
-                    intent.getIntExtra("end", 0)
+                    intent.getIntExtra("end", 0),
                 )
 
                 IntentAction.remove -> removeDownload(intent.getStringExtra("bookUrl"))
@@ -188,7 +189,7 @@ class CacheBookService : BaseService() {
             }
             val effective = ConcurrentRateLimiter.effectiveRate(
                 userRate,
-                source.concurrentRate
+                source.concurrentRate,
             )
             if (effective != null && effective != source.concurrentRate) {
                 source.concurrentRate = effective
@@ -239,5 +240,4 @@ class CacheBookService : BaseService() {
         val notification = notificationBuilder.build()
         startForeground(NotificationId.CacheBookService, notification)
     }
-
 }

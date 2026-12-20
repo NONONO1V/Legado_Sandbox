@@ -52,11 +52,10 @@ class ConstraintModify(private val constraintLayout: ConstraintLayout) {
         resetConstraintSet.applyTo(constraintLayout)
     }
 
-
     @Suppress("unused", "MemberVisibilityCanBePrivate")
     class ConstraintBegin(
         private val constraintLayout: ConstraintLayout,
-        private val applyConstraintSet: ConstraintSet
+        private val applyConstraintSet: ConstraintSet,
     ) {
 
         /**
@@ -104,7 +103,7 @@ class ConstraintModify(private val constraintLayout: ConstraintLayout) {
             left: Int,
             top: Int,
             right: Int,
-            bottom: Int
+            bottom: Int,
         ): ConstraintBegin {
             setMarginLeft(viewId, left)
             setMarginTop(viewId, top)
@@ -278,21 +277,25 @@ class ConstraintModify(private val constraintLayout: ConstraintLayout) {
     }
 
     enum class Anchor {
-        LEFT, RIGHT, TOP, BOTTOM, BASELINE, START, END, CIRCLE_REFERENCE;
+        LEFT,
+        RIGHT,
+        TOP,
+        BOTTOM,
+        BASELINE,
+        START,
+        END,
+        CIRCLE_REFERENCE,
+        ;
 
-        fun toInt(): Int {
-            return when (this) {
-                LEFT -> ConstraintSet.LEFT
-                RIGHT -> ConstraintSet.RIGHT
-                TOP -> ConstraintSet.TOP
-                BOTTOM -> ConstraintSet.BOTTOM
-                BASELINE -> ConstraintSet.BASELINE
-                START -> ConstraintSet.START
-                END -> ConstraintSet.END
-                CIRCLE_REFERENCE -> ConstraintSet.CIRCLE_REFERENCE
-            }
+        fun toInt(): Int = when (this) {
+            LEFT -> ConstraintSet.LEFT
+            RIGHT -> ConstraintSet.RIGHT
+            TOP -> ConstraintSet.TOP
+            BOTTOM -> ConstraintSet.BOTTOM
+            BASELINE -> ConstraintSet.BASELINE
+            START -> ConstraintSet.START
+            END -> ConstraintSet.END
+            CIRCLE_REFERENCE -> ConstraintSet.CIRCLE_REFERENCE
         }
-
     }
-
 }

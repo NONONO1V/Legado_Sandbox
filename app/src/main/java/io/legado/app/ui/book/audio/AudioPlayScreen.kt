@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.book.audio
 import androidx.compose.material3.ExperimentalMaterial3Api
 
@@ -215,53 +216,53 @@ private fun AudioTopBar(
 ) {
     var overflowExpanded by remember { mutableStateOf(false) }
     TopAppBar(
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainer,
-            ),
-            title = { Text(text = state.title, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-            navigationIcon = {
-                IconButton(onClick = actions.onBack) {
-                    Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                }
-            },
-            actions = {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (state.customBtnVisible) {
-                        TopBarIconButton(
-                            imageVector = Icons.Outlined.Tune,
-                            contentDescription = stringResource(R.string.custom_button),
-                            onClick = actions.onCustomBtn,
-                        )
-                    }
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        ),
+        title = { Text(text = state.title, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+        navigationIcon = {
+            IconButton(onClick = actions.onBack) {
+                Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+            }
+        },
+        actions = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (state.customBtnVisible) {
                     TopBarIconButton(
-                        imageVector = Icons.Outlined.Loop,
-                        contentDescription = stringResource(R.string.change_origin),
-                        onClick = actions.onChangeSource,
+                        imageVector = Icons.Outlined.Tune,
+                        contentDescription = stringResource(R.string.custom_button),
+                        onClick = actions.onCustomBtn,
                     )
-                    TopBarIconButton(
-                        imageVector = Icons.Outlined.SaveAlt,
-                        contentDescription = stringResource(R.string.offline_cache),
-                        onClick = actions.onAudioCache,
-                    )
-                    Box {
-                        IconButton(onClick = { overflowExpanded = true }) {
-                            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu))
+                }
+                TopBarIconButton(
+                    imageVector = Icons.Outlined.Loop,
+                    contentDescription = stringResource(R.string.change_origin),
+                    onClick = actions.onChangeSource,
+                )
+                TopBarIconButton(
+                    imageVector = Icons.Outlined.SaveAlt,
+                    contentDescription = stringResource(R.string.offline_cache),
+                    onClick = actions.onAudioCache,
+                )
+                Box {
+                    IconButton(onClick = { overflowExpanded = true }) {
+                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu))
+                    }
+                    DropdownMenu(expanded = overflowExpanded, onDismissRequest = { overflowExpanded = false }) {
+                        if (state.loginVisible) {
+                            DropdownMenuItem(onClick = actions.onLogin, text = { Text(text = stringResource(R.string.login)) })
                         }
-                        DropdownMenu(expanded = overflowExpanded, onDismissRequest = { overflowExpanded = false }) {
-                            if (state.loginVisible) {
-                                DropdownMenuItem(onClick = actions.onLogin, text = { Text(text = stringResource(R.string.login)) })
-                            }
-                            DropdownMenuItem(onClick = actions.onCopyUrl, text = { Text(text = stringResource(R.string.copy_play_url)) })
-                            DropdownMenuItem(onClick = actions.onEditSource, text = { Text(text = stringResource(R.string.edit_book_source)) })
-                            DropdownMenuItem(text = { Text(stringResource(R.string.audio_play_wake_lock)) }, leadingIcon = { Checkbox(checked = state.wakeLock, onCheckedChange = null) }, onClick = {  actions.onToggleWakeLock() })
-                            DropdownMenuItem(text = { Text(stringResource(R.string.audio_play_cache)) }, leadingIcon = { Checkbox(checked = state.cacheEnabled, onCheckedChange = null) }, onClick = {  actions.onToggleCacheEnabled() })
-                            DropdownMenuItem(onClick = actions.onSkipCredits, text = { Text(text = stringResource(R.string.skip_book_credits)) })
-                            DropdownMenuItem(onClick = actions.onLog, text = { Text(text = stringResource(R.string.log)) })
-                        }
+                        DropdownMenuItem(onClick = actions.onCopyUrl, text = { Text(text = stringResource(R.string.copy_play_url)) })
+                        DropdownMenuItem(onClick = actions.onEditSource, text = { Text(text = stringResource(R.string.edit_book_source)) })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.audio_play_wake_lock)) }, leadingIcon = { Checkbox(checked = state.wakeLock, onCheckedChange = null) }, onClick = { actions.onToggleWakeLock() })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.audio_play_cache)) }, leadingIcon = { Checkbox(checked = state.cacheEnabled, onCheckedChange = null) }, onClick = { actions.onToggleCacheEnabled() })
+                        DropdownMenuItem(onClick = actions.onSkipCredits, text = { Text(text = stringResource(R.string.skip_book_credits)) })
+                        DropdownMenuItem(onClick = actions.onLog, text = { Text(text = stringResource(R.string.log)) })
                     }
                 }
-            },
-        )
+            }
+        },
+    )
 }
 
 /** 圆形封面：旧版用 `CircleImageView` + 2dp 强调色描边。 */
@@ -367,14 +368,19 @@ private fun AudioProgressRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(text = display.toDurationTime(), style = timeStyle)
-        Slider(value = display.toFloat(), onValueChange = { dragging = it.toInt() }, modifier = Modifier
+        Slider(
+            value = display.toFloat(),
+            onValueChange = { dragging = it.toInt() },
+            modifier = Modifier
                 .weight(1f)
-                .padding(horizontal = AppSpacing.sm), valueRange = 0f..(if (duration > 0) duration.toFloat() else 1f),
+                .padding(horizontal = AppSpacing.sm),
+            valueRange = 0f..(if (duration > 0) duration.toFloat() else 1f),
             enabled = duration > 0,
             onValueChangeFinished = {
                 dragging?.let(actions.onSeek)
                 dragging = null
-            },)
+            },
+        )
         Text(text = duration.toDurationTime(), style = timeStyle)
     }
 }
@@ -511,33 +517,32 @@ private fun AudioDialogs(
     val bookName = state.addToShelfPrompt ?: return
     val fonts = LocalAppFonts.current
     AlertDialog(
-    onDismissRequest = actions.onAddToShelfDismiss,
-    title = {
-        Text(text = stringResource(R.string.add_to_bookshelf), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                Text(
-                    text = stringResource(R.string.check_add_bookshelf, bookName),
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        color = MaterialTheme.colorScheme.onSurface,
-                        fontFamily = fonts.body,
-                    ),
-                )
-    },
-    dismissButton = {
-        TextButton(onClick = actions.onAddToShelfDismiss) {
+        onDismissRequest = actions.onAddToShelfDismiss,
+        title = {
+            Text(text = stringResource(R.string.add_to_bookshelf), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            Text(
+                text = stringResource(R.string.check_add_bookshelf, bookName),
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontFamily = fonts.body,
+                ),
+            )
+        },
+        dismissButton = {
+            TextButton(onClick = actions.onAddToShelfDismiss) {
                 Text(text = stringResource(R.string.cancel))
             }
-    },
-    confirmButton = {
-        Button(
+        },
+        confirmButton = {
+            Button(
                 onClick = actions.onAddToShelfConfirm,
             ) {
                 Text(text = stringResource(R.string.confirm))
             }
-    },
-)
+        },
+    )
 }
 
 /**

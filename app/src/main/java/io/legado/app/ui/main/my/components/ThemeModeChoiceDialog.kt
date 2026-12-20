@@ -71,36 +71,36 @@ internal fun ThemeModeChoiceDialog(
     onDismissRequest: () -> Unit,
 ) {
     AlertDialog(
-    onDismissRequest = onDismissRequest,
-    title = {
-        Text(text = stringResource(R.string.theme_mode), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        // 三张卡片等高。标签长短差很多（中文"跟随系统"、英文"Follow system"），
-                        // 英文那份在 1/3 宽度里必然折行；不做内在高度约束的话三张卡片底边会参差
-                        .height(IntrinsicSize.Min),
-                    horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
-                ) {
-                    labels.indices.forEach { index ->
-                        ThemeModeCard(
-                            icon = themeModeIcon(index),
-                            label = labels[index],
-                            selected = index == selectedIndex,
-                            onClick = { onSelect(index) },
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxHeight(),
-                        )
-                    }
+        onDismissRequest = onDismissRequest,
+        title = {
+            Text(text = stringResource(R.string.theme_mode), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    // 三张卡片等高。标签长短差很多（中文"跟随系统"、英文"Follow system"），
+                    // 英文那份在 1/3 宽度里必然折行；不做内在高度约束的话三张卡片底边会参差
+                    .height(IntrinsicSize.Min),
+                horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
+            ) {
+                labels.indices.forEach { index ->
+                    ThemeModeCard(
+                        icon = themeModeIcon(index),
+                        label = labels[index],
+                        selected = index == selectedIndex,
+                        onClick = { onSelect(index) },
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight(),
+                    )
                 }
-    },
-    confirmButton = {
-        TextButton(onClick = onDismissRequest) { Text(text = stringResource(R.string.cancel)) }
-    },
-)
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismissRequest) { Text(text = stringResource(R.string.cancel)) }
+        },
+    )
 }
 
 /**
@@ -122,7 +122,6 @@ private fun ThemeModeCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-
     val shape = RoundedCornerShape(appRadius())
     val contentColor = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
     Column(

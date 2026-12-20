@@ -38,7 +38,6 @@ fun SummaryCard(
     longestStreak: Int,
     bookCount: Int,
 ) {
-
     val context = LocalContext.current
 
     Card(
@@ -48,107 +47,105 @@ fun SummaryCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    text = stringResource(R.string.rr_total_read_achievement),
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontFamily = LocalAppFonts.current.body,
+                        fontWeight = FontWeight.Medium,
+                    ),
+                )
 
-                    Column(modifier = Modifier.fillMaxWidth()) {
-                        Text(
-                            text = stringResource(R.string.rr_total_read_achievement),
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                fontFamily = LocalAppFonts.current.body,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                        )
+                Spacer(modifier = Modifier.height(AppSpacing.md))
 
-                        Spacer(modifier = Modifier.height(AppSpacing.md))
+                // ===== 主指标：累计时长是核心成就，大字独占一行，避免长数值在网格中折行 =====
+                StatItem(
+                    label = stringResource(R.string.rr_total_read_time_label),
+                    value = formatDuration(context, totalReadTime),
+                    valueStyle = MaterialTheme.typography.headlineMedium,
+                )
 
-                        // ===== 主指标：累计时长是核心成就，大字独占一行，避免长数值在网格中折行 =====
-                        StatItem(
-                            label = stringResource(R.string.rr_total_read_time_label),
-                            value = formatDuration(context, totalReadTime),
-                            valueStyle = MaterialTheme.typography.headlineMedium,
-                        )
+                Spacer(modifier = Modifier.height(AppSpacing.md))
 
-                        Spacer(modifier = Modifier.height(AppSpacing.md))
+                HorizontalDivider()
 
-                        HorizontalDivider()
+                Spacer(modifier = Modifier.height(AppSpacing.md))
 
-                        Spacer(modifier = Modifier.height(AppSpacing.md))
+                // ===== 累计成就：值均为「x天/x本」短格式，4 列均分 =====
+                Row(modifier = Modifier.fillMaxWidth()) {
+                    StatItem(
+                        label = stringResource(R.string.rr_active_days),
+                        value = stringResource(
+                            if (activeDays == 1) {
+                                R.string.rr_active_days_value_single
+                            } else {
+                                R.string.rr_active_days_value
+                            },
+                            activeDays,
+                        ),
+                        modifier = Modifier.weight(1f),
+                        valueStyle = MaterialTheme.typography.titleMedium,
+                    )
+                    StatItem(
+                        label = stringResource(R.string.rr_books_read),
+                        value = stringResource(
+                            if (bookCount == 1) {
+                                R.string.rr_book_count_value_single
+                            } else {
+                                R.string.rr_book_count_value
+                            },
+                            bookCount,
+                        ),
+                        modifier = Modifier.weight(1f),
+                        valueStyle = MaterialTheme.typography.titleMedium,
+                    )
+                    StatItem(
+                        label = stringResource(R.string.rr_current_streak),
+                        value = stringResource(
+                            if (currentStreak == 1) {
+                                R.string.rr_streak_value_single
+                            } else {
+                                R.string.rr_streak_value
+                            },
+                            currentStreak,
+                        ),
+                        modifier = Modifier.weight(1f),
+                        valueStyle = MaterialTheme.typography.titleMedium,
+                    )
+                    StatItem(
+                        label = stringResource(R.string.rr_longest_streak),
+                        value = stringResource(
+                            if (longestStreak == 1) {
+                                R.string.rr_streak_value_single
+                            } else {
+                                R.string.rr_streak_value
+                            },
+                            longestStreak,
+                        ),
+                        modifier = Modifier.weight(1f),
+                        valueStyle = MaterialTheme.typography.titleMedium,
+                    )
+                }
 
-                        // ===== 累计成就：值均为「x天/x本」短格式，4 列均分 =====
-                        Row(modifier = Modifier.fillMaxWidth()) {
-                            StatItem(
-                                label = stringResource(R.string.rr_active_days),
-                                value = stringResource(
-                                    if (activeDays == 1) {
-                                        R.string.rr_active_days_value_single
-                                    } else {
-                                        R.string.rr_active_days_value
-                                    },
-                                    activeDays,
-                                ),
-                                modifier = Modifier.weight(1f),
-                                valueStyle = MaterialTheme.typography.titleMedium,
-                            )
-                            StatItem(
-                                label = stringResource(R.string.rr_books_read),
-                                value = stringResource(
-                                    if (bookCount == 1) {
-                                        R.string.rr_book_count_value_single
-                                    } else {
-                                        R.string.rr_book_count_value
-                                    },
-                                    bookCount,
-                                ),
-                                modifier = Modifier.weight(1f),
-                                valueStyle = MaterialTheme.typography.titleMedium,
-                            )
-                            StatItem(
-                                label = stringResource(R.string.rr_current_streak),
-                                value = stringResource(
-                                    if (currentStreak == 1) {
-                                        R.string.rr_streak_value_single
-                                    } else {
-                                        R.string.rr_streak_value
-                                    },
-                                    currentStreak,
-                                ),
-                                modifier = Modifier.weight(1f),
-                                valueStyle = MaterialTheme.typography.titleMedium,
-                            )
-                            StatItem(
-                                label = stringResource(R.string.rr_longest_streak),
-                                value = stringResource(
-                                    if (longestStreak == 1) {
-                                        R.string.rr_streak_value_single
-                                    } else {
-                                        R.string.rr_streak_value
-                                    },
-                                    longestStreak,
-                                ),
-                                modifier = Modifier.weight(1f),
-                                valueStyle = MaterialTheme.typography.titleMedium,
-                            )
-                        }
+                Spacer(modifier = Modifier.height(AppSpacing.md))
 
-                        Spacer(modifier = Modifier.height(AppSpacing.md))
-
-                        // ===== 近期时长：值可能达「xx小时xx分钟」，2 列布局预留宽度防止折行 =====
-                        Row(modifier = Modifier.fillMaxWidth()) {
-                            StatItem(
-                                label = stringResource(R.string.rr_today_read_time),
-                                value = formatDuration(context, todayReadTime),
-                                modifier = Modifier.weight(1f),
-                                valueStyle = MaterialTheme.typography.titleMedium,
-                            )
-                            StatItem(
-                                label = stringResource(R.string.rr_month_read_time),
-                                value = formatDuration(context, monthReadTime),
-                                modifier = Modifier.weight(1f),
-                                valueStyle = MaterialTheme.typography.titleMedium,
-                            )
-                        }
-                    }
-
+                // ===== 近期时长：值可能达「xx小时xx分钟」，2 列布局预留宽度防止折行 =====
+                Row(modifier = Modifier.fillMaxWidth()) {
+                    StatItem(
+                        label = stringResource(R.string.rr_today_read_time),
+                        value = formatDuration(context, todayReadTime),
+                        modifier = Modifier.weight(1f),
+                        valueStyle = MaterialTheme.typography.titleMedium,
+                    )
+                    StatItem(
+                        label = stringResource(R.string.rr_month_read_time),
+                        value = formatDuration(context, monthReadTime),
+                        modifier = Modifier.weight(1f),
+                        valueStyle = MaterialTheme.typography.titleMedium,
+                    )
+                }
+            }
         }
     }
 }
@@ -162,7 +159,6 @@ private fun StatItem(
     // 由 7 个调用点在 composable 上下文显式传入 M3 档位。
     valueStyle: TextStyle = TextStyle.Default,
 ) {
-
     Column(
         modifier = modifier,
         horizontalAlignment = Alignment.Start,

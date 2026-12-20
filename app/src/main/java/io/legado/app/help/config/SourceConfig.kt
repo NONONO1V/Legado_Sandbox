@@ -20,18 +20,13 @@ object SourceConfig {
 
             putInt(origin, getSourceScore(origin) + newScore)
 
-            putInt("${origin}_${name}_${author}", score)
+            putInt("${origin}_${name}_$author", score)
         }
     }
 
-    fun getBookScore(origin: String, name: String, author: String): Int {
-        return sp.getInt("${origin}_${name}_${author}", 0)
-    }
+    fun getBookScore(origin: String, name: String, author: String): Int = sp.getInt("${origin}_${name}_$author", 0)
 
-    fun getSourceScore(origin: String): Int {
-        return sp.getInt(origin, 0)
-    }
-
+    fun getSourceScore(origin: String): Int = sp.getInt(origin, 0)
 
     fun removeSource(origin: String) {
         sp.all.keys.filter {
@@ -60,5 +55,4 @@ object SourceConfig {
             putString(KEY_BOOK_SOURCE_GROUP_ORDER, GSON.toJson(groups))
         }
     }
-
 }

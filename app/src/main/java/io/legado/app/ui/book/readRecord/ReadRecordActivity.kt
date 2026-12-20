@@ -29,7 +29,7 @@ class ReadRecordActivity : BaseComposeActivity() {
                         startActivityForBook(book)
                     }
                 }
-            }
+            },
         )
     }
 }

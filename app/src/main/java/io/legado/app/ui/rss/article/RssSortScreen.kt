@@ -1,4 +1,5 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.rss.article
 
 import androidx.activity.compose.BackHandler
@@ -235,67 +236,67 @@ private fun RssSortTopBar(
     var menuOpen by remember { mutableStateOf(false) }
 
     TopAppBar(
-            title = { Text(text = title, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-            navigationIcon = {
-                IconButton(onClick = actions.onBack) {
-                    Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back), modifier = Modifier.size(AppIcons.lg))
+        title = { Text(text = title, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+        navigationIcon = {
+            IconButton(onClick = actions.onBack) {
+                Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back), modifier = Modifier.size(AppIcons.lg))
+            }
+        },
+        actions = {
+            Box {
+                IconButton(onClick = { menuOpen = true }) {
+                    Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more), modifier = Modifier.size(AppIcons.lg))
                 }
-            },
-            actions = {
-                Box {
-                    IconButton(onClick = { menuOpen = true }) {
-                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more), modifier = Modifier.size(AppIcons.lg))
+                DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                    if (showSearch) {
+                        DropdownMenuItem(onClick = {
+                            menuOpen = false
+                            actions.onSearch()
+                        }, text = { Text(text = stringResource(R.string.search)) })
                     }
-                    DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-                        if (showSearch) {
-                            DropdownMenuItem(onClick = {
-                                    menuOpen = false
-                                    actions.onSearch()
-                                }, text = { Text(text = stringResource(R.string.search)) })
-                        }
-                        if (showPage) {
-                            DropdownMenuItem(onClick = {
-                                    menuOpen = false
-                                    actions.onPagePicker()
-                                }, text = { Text(text = stringResource(R.string.menu_page, controller.currentPage)) })
-                        }
-                        if (showLogin) {
-                            DropdownMenuItem(onClick = {
-                                    menuOpen = false
-                                    actions.onLogin()
-                                }, text = { Text(text = stringResource(R.string.login)) })
-                        }
+                    if (showPage) {
                         DropdownMenuItem(onClick = {
-                                menuOpen = false
-                                actions.onRefreshSort()
-                            }, text = { Text(text = stringResource(R.string.refresh_sort)) })
-                        DropdownMenuItem(onClick = {
-                                menuOpen = false
-                                actions.onSourceVariable()
-                            }, text = { Text(text = stringResource(R.string.set_source_variable)) })
-                        DropdownMenuItem(onClick = {
-                                menuOpen = false
-                                actions.onEditSource()
-                            }, text = { Text(text = stringResource(R.string.edit_source)) })
-                        DropdownMenuItem(onClick = {
-                                menuOpen = false
-                                actions.onSwitchLayout()
-                            }, text = { Text(text = stringResource(R.string.switchLayout)) })
-                        DropdownMenuItem(onClick = {
-                                menuOpen = false
-                                actions.onBlockRule()
-                            }, text = { Text(text = stringResource(R.string.explore_block_rule)) })
-                        DropdownMenuItem(onClick = {
-                                menuOpen = false
-                                actions.onReadRecord()
-                            }, text = { Text(text = stringResource(R.string.read_record)) })
-                        HorizontalDivider()
-                        DropdownMenuItem(text = { Text(stringResource(R.string.clear)) }, onClick = {
-                                menuOpen = false
-                                actions.onClearArticles()
-                            }, colors = MenuDefaults.itemColors(textColor = MaterialTheme.colorScheme.error, leadingIconColor = MaterialTheme.colorScheme.error, trailingIconColor = MaterialTheme.colorScheme.error))
+                            menuOpen = false
+                            actions.onPagePicker()
+                        }, text = { Text(text = stringResource(R.string.menu_page, controller.currentPage)) })
                     }
+                    if (showLogin) {
+                        DropdownMenuItem(onClick = {
+                            menuOpen = false
+                            actions.onLogin()
+                        }, text = { Text(text = stringResource(R.string.login)) })
+                    }
+                    DropdownMenuItem(onClick = {
+                        menuOpen = false
+                        actions.onRefreshSort()
+                    }, text = { Text(text = stringResource(R.string.refresh_sort)) })
+                    DropdownMenuItem(onClick = {
+                        menuOpen = false
+                        actions.onSourceVariable()
+                    }, text = { Text(text = stringResource(R.string.set_source_variable)) })
+                    DropdownMenuItem(onClick = {
+                        menuOpen = false
+                        actions.onEditSource()
+                    }, text = { Text(text = stringResource(R.string.edit_source)) })
+                    DropdownMenuItem(onClick = {
+                        menuOpen = false
+                        actions.onSwitchLayout()
+                    }, text = { Text(text = stringResource(R.string.switchLayout)) })
+                    DropdownMenuItem(onClick = {
+                        menuOpen = false
+                        actions.onBlockRule()
+                    }, text = { Text(text = stringResource(R.string.explore_block_rule)) })
+                    DropdownMenuItem(onClick = {
+                        menuOpen = false
+                        actions.onReadRecord()
+                    }, text = { Text(text = stringResource(R.string.read_record)) })
+                    HorizontalDivider()
+                    DropdownMenuItem(text = { Text(stringResource(R.string.clear)) }, onClick = {
+                        menuOpen = false
+                        actions.onClearArticles()
+                    }, colors = MenuDefaults.itemColors(textColor = MaterialTheme.colorScheme.error, leadingIconColor = MaterialTheme.colorScheme.error, trailingIconColor = MaterialTheme.colorScheme.error))
                 }
-            },
-        )
+            }
+        },
+    )
 }

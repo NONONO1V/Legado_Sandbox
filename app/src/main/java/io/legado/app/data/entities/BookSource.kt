@@ -9,7 +9,6 @@ import androidx.room.PrimaryKey
 import androidx.room.TypeConverter
 import androidx.room.TypeConverters
 import com.google.gson.JsonElement
-import com.google.gson.JsonSerializationContext
 import com.google.gson.JsonSerializer
 import com.google.gson.annotations.SerializedName
 import io.legado.app.constant.AppPattern
@@ -20,7 +19,6 @@ import io.legado.app.data.entities.rule.ExploreRule
 import io.legado.app.data.entities.rule.ReviewRule
 import io.legado.app.data.entities.rule.SearchRule
 import io.legado.app.data.entities.rule.TocRule
-import io.legado.app.model.AudioPlay
 import io.legado.app.utils.GSON
 import io.legado.app.utils.INITIAL_GSON
 import io.legado.app.utils.fromJsonObject
@@ -33,7 +31,7 @@ import java.lang.reflect.Type
 @TypeConverters(BookSource.Converters::class)
 @Entity(
     tableName = "book_sources",
-    indices = [(Index(value = ["bookSourceUrl"], unique = false))]
+    indices = [(Index(value = ["bookSourceUrl"], unique = false))],
 )
 data class BookSource(
     // 地址，包括 http/https
@@ -108,29 +106,22 @@ data class BookSource(
     @ColumnInfo(defaultValue = "0")
     var eventListener: Boolean = false, // 是否监听事件来执行回调规则
     @ColumnInfo(defaultValue = "0")
-    var customButton: Boolean = false, //由书源控制的自定义按钮
+    var customButton: Boolean = false, // 由书源控制的自定义按钮
     @ColumnInfo(defaultValue = "0")
-    var nextPageLazyLoad: Boolean = false, //下一页懒加载
+    var nextPageLazyLoad: Boolean = false, // 下一页懒加载
     // 首页模块定义JSON
     @ColumnInfo(defaultValue = "''")
-    var homepageModules: String? = null
-) : Parcelable, BaseSource {
+    var homepageModules: String? = null,
+) : Parcelable,
+    BaseSource {
 
-    override fun getTag(): String {
-        return bookSourceName
-    }
+    override fun getTag(): String = bookSourceName
 
-    override fun getKey(): String {
-        return bookSourceUrl
-    }
+    override fun getKey(): String = bookSourceUrl
 
-    override fun hashCode(): Int {
-        return bookSourceUrl.hashCode()
-    }
+    override fun hashCode(): Int = bookSourceUrl.hashCode()
 
-    override fun equals(other: Any?): Boolean {
-        return if (other is BookSource) other.bookSourceUrl == bookSourceUrl else false
-    }
+    override fun equals(other: Any?): Boolean = if (other is BookSource) other.bookSourceUrl == bookSourceUrl else false
 
     fun getSearchRule(): SearchRule {
         ruleSearch?.let { return it }
@@ -174,12 +165,10 @@ data class BookSource(
 //        return rule
 //    }
 
-    fun getDisPlayNameGroup(): String {
-        return if (bookSourceGroup.isNullOrBlank()) {
-            bookSourceName
-        } else {
-            String.format("%s (%s)", bookSourceName, bookSourceGroup)
-        }
+    fun getDisPlayNameGroup(): String = if (bookSourceGroup.isNullOrBlank()) {
+        bookSourceName
+    } else {
+        String.format("%s (%s)", bookSourceName, bookSourceGroup)
     }
 
     fun addGroup(groups: String): BookSource {
@@ -220,61 +209,58 @@ data class BookSource(
 
     fun addErrorComment(e: Throwable) {
         bookSourceComment =
-            "// Error: ${e.localizedMessage}" + if (bookSourceComment.isNullOrBlank())
-                "" else "\n\n${bookSourceComment}"
+            "// Error: ${e.localizedMessage}" + if (bookSourceComment.isNullOrBlank()) {
+                ""
+            } else {
+                "\n\n$bookSourceComment"
+            }
     }
 
     fun getCheckKeyword(default: String): String {
         ruleSearch?.checkKeyWord?.let {
-            if (it.isNotBlank() && !it.contains("http")  && !it.contains("::") && !it.contains("++") && !it.contains("--")) {
+            if (it.isNotBlank() && !it.contains("http") && !it.contains("::") && !it.contains("++") && !it.contains("--")) {
                 return it
             }
         }
         return default
     }
 
-    fun getInvalidGroupNames(): String {
-        return bookSourceGroup?.splitNotBlank(AppPattern.splitGroupRegex)?.toHashSet()?.filter {
-            "失效" in it || it == "校验超时"
-        }?.joinToString() ?: ""
+    fun getInvalidGroupNames(): String = bookSourceGroup?.splitNotBlank(AppPattern.splitGroupRegex)?.toHashSet()?.filter {
+        "失效" in it || it == "校验超时"
+    }?.joinToString() ?: ""
+
+    fun getDisplayVariableComment(otherComment: String): String = if (variableComment.isNullOrBlank()) {
+        otherComment
+    } else {
+        "${variableComment}\n$otherComment"
     }
 
-    fun getDisplayVariableComment(otherComment: String): String {
-        return if (variableComment.isNullOrBlank()) {
-            otherComment
-        } else {
-            "${variableComment}\n$otherComment"
-        }
-    }
-
-    fun equal(source: BookSource): Boolean {
-        return equal(bookSourceName, source.bookSourceName)
-                && equal(bookSourceUrl, source.bookSourceUrl)
-                && equal(bookSourceGroup, source.bookSourceGroup)
-                && bookSourceType == source.bookSourceType
-                && equal(bookUrlPattern, source.bookUrlPattern)
-                && equal(bookSourceComment, source.bookSourceComment)
-                && customOrder == source.customOrder
-                && enabled == source.enabled
-                && enabledExplore == source.enabledExplore
-                && enabledCookieJar == source.enabledCookieJar
-                && equal(variableComment, source.variableComment)
-                && equal(concurrentRate, source.concurrentRate)
-                && equal(jsLib, source.jsLib)
-                && equal(mainJs, source.mainJs)
-                && equal(header, source.header)
-                && equal(loginUrl, source.loginUrl)
-                && equal(loginUi, source.loginUi)
-                && equal(loginCheckJs, source.loginCheckJs)
-                && equal(coverDecodeJs, source.coverDecodeJs)
-                && equal(exploreUrl, source.exploreUrl)
-                && equal(searchUrl, source.searchUrl)
-                && getSearchRule() == source.getSearchRule()
-                && getExploreRule() == source.getExploreRule()
-                && getBookInfoRule() == source.getBookInfoRule()
-                && getTocRule() == source.getTocRule()
-                && getContentRule() == source.getContentRule()
-    }
+    fun equal(source: BookSource): Boolean = equal(bookSourceName, source.bookSourceName) &&
+        equal(bookSourceUrl, source.bookSourceUrl) &&
+        equal(bookSourceGroup, source.bookSourceGroup) &&
+        bookSourceType == source.bookSourceType &&
+        equal(bookUrlPattern, source.bookUrlPattern) &&
+        equal(bookSourceComment, source.bookSourceComment) &&
+        customOrder == source.customOrder &&
+        enabled == source.enabled &&
+        enabledExplore == source.enabledExplore &&
+        enabledCookieJar == source.enabledCookieJar &&
+        equal(variableComment, source.variableComment) &&
+        equal(concurrentRate, source.concurrentRate) &&
+        equal(jsLib, source.jsLib) &&
+        equal(mainJs, source.mainJs) &&
+        equal(header, source.header) &&
+        equal(loginUrl, source.loginUrl) &&
+        equal(loginUi, source.loginUi) &&
+        equal(loginCheckJs, source.loginCheckJs) &&
+        equal(coverDecodeJs, source.coverDecodeJs) &&
+        equal(exploreUrl, source.exploreUrl) &&
+        equal(searchUrl, source.searchUrl) &&
+        getSearchRule() == source.getSearchRule() &&
+        getExploreRule() == source.getExploreRule() &&
+        getBookInfoRule() == source.getBookInfoRule() &&
+        getTocRule() == source.getTocRule() &&
+        getContentRule() == source.getContentRule()
 
     private fun equal(a: String?, b: String?) = a == b || (a.isNullOrEmpty() && b.isNullOrEmpty())
 
@@ -291,50 +277,39 @@ data class BookSource(
     class Converters {
 
         @TypeConverter
-        fun exploreRuleToString(exploreRule: ExploreRule?): String =
-            GSON.toJson(exploreRule)
+        fun exploreRuleToString(exploreRule: ExploreRule?): String = GSON.toJson(exploreRule)
 
         @TypeConverter
-        fun stringToExploreRule(json: String?) =
-            GSON.fromJsonObject<ExploreRule>(json).getOrNull()
+        fun stringToExploreRule(json: String?) = GSON.fromJsonObject<ExploreRule>(json).getOrNull()
 
         @TypeConverter
-        fun searchRuleToString(searchRule: SearchRule?): String =
-            GSON.toJson(searchRule)
+        fun searchRuleToString(searchRule: SearchRule?): String = GSON.toJson(searchRule)
 
         @TypeConverter
-        fun stringToSearchRule(json: String?) =
-            GSON.fromJsonObject<SearchRule>(json).getOrNull()
+        fun stringToSearchRule(json: String?) = GSON.fromJsonObject<SearchRule>(json).getOrNull()
 
         @TypeConverter
-        fun bookInfoRuleToString(bookInfoRule: BookInfoRule?): String =
-            GSON.toJson(bookInfoRule)
+        fun bookInfoRuleToString(bookInfoRule: BookInfoRule?): String = GSON.toJson(bookInfoRule)
 
         @TypeConverter
-        fun stringToBookInfoRule(json: String?) =
-            GSON.fromJsonObject<BookInfoRule>(json).getOrNull()
+        fun stringToBookInfoRule(json: String?) = GSON.fromJsonObject<BookInfoRule>(json).getOrNull()
 
         @TypeConverter
-        fun tocRuleToString(tocRule: TocRule?): String =
-            GSON.toJson(tocRule)
+        fun tocRuleToString(tocRule: TocRule?): String = GSON.toJson(tocRule)
 
         @TypeConverter
-        fun stringToTocRule(json: String?) =
-            GSON.fromJsonObject<TocRule>(json).getOrNull()
+        fun stringToTocRule(json: String?) = GSON.fromJsonObject<TocRule>(json).getOrNull()
 
         @TypeConverter
-        fun contentRuleToString(contentRule: ContentRule?): String =
-            GSON.toJson(contentRule)
+        fun contentRuleToString(contentRule: ContentRule?): String = GSON.toJson(contentRule)
 
         @TypeConverter
-        fun stringToContentRule(json: String?) =
-            GSON.fromJsonObject<ContentRule>(json).getOrNull()
+        fun stringToContentRule(json: String?) = GSON.fromJsonObject<ContentRule>(json).getOrNull()
 
         @TypeConverter
         fun stringToReviewRule(json: String?): ReviewRule? = null
 
         @TypeConverter
         fun reviewRuleToString(reviewRule: ReviewRule?): String = "null"
-
     }
 }

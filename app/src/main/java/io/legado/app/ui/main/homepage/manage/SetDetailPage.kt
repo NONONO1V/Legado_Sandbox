@@ -212,10 +212,13 @@ fun SetDetailPage(
         }
         Spacer(modifier = Modifier.height(8.dp))
         // 添加模块按钮
-        OutlinedButton(onClick = onAddModules, modifier = Modifier
+        OutlinedButton(
+            onClick = onAddModules,
+            modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
-                .padding(bottom = 16.dp)) { Text(text = stringResource(R.string.homepage_add_module)) }
+                .padding(bottom = 16.dp),
+        ) { Text(text = stringResource(R.string.homepage_add_module)) }
     }
 }
 

@@ -111,7 +111,7 @@ object RuleBigDataHelp {
         return null
     }
 
-    fun getDanmakuFile(bookUrl: String, chapterUrl: String):File? {
+    fun getDanmakuFile(bookUrl: String, chapterUrl: String): File? {
         val md5BookUrl = MD5Utils.md5Encode(bookUrl)
         val md5ChapterUrl = MD5Utils.md5Encode(chapterUrl)
         val md5Key = MD5Utils.md5Encode("danmaku")

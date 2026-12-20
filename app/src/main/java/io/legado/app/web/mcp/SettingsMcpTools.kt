@@ -26,125 +26,121 @@ object SettingsMcpTools {
     private const val DEFAULT_LIST_LIMIT = 50
     private const val MAX_LIST_LIMIT = 200
 
-    fun tools(): List<Map<String, Any>> {
-        return listOf(
-            tool(
-                name = "settings_rule_stats_get",
-                description = "Return lightweight counts for TXT TOC, replacement/purify, and dictionary rules.",
-                properties = emptyMap()
+    fun tools(): List<Map<String, Any>> = listOf(
+        tool(
+            name = "settings_rule_stats_get",
+            description = "Return lightweight counts for TXT TOC, replacement/purify, and dictionary rules.",
+            properties = emptyMap(),
+        ),
+        tool(
+            name = "settings_txt_toc_rule_list",
+            description = "List TXT local-book table-of-contents rules. Default returns compact summaries; pass include_detail=true for full rule fields on the returned page.",
+            properties = listProperties(includeDetail = true),
+        ),
+        tool(
+            name = "settings_txt_toc_rule_get",
+            description = "Get one TXT table-of-contents rule by id.",
+            properties = mapOf("id" to numberSchema("TxtTocRule.id")),
+            required = listOf("id"),
+        ),
+        tool(
+            name = "settings_txt_toc_rule_upsert",
+            description = "Create or update one TXT table-of-contents rule.",
+            properties = mapOf("rule" to mapOf("type" to "object", "description" to "TxtTocRule fields")),
+            required = listOf("rule"),
+        ),
+        tool(
+            name = "settings_txt_toc_rule_delete",
+            description = "Delete TXT table-of-contents rules by id.",
+            properties = mapOf("ids" to arraySchema("TxtTocRule.id list")),
+            required = listOf("ids"),
+        ),
+        tool(
+            name = "settings_txt_toc_rule_set_enabled",
+            description = "Enable or disable TXT table-of-contents rules by id.",
+            properties = mapOf(
+                "ids" to arraySchema("TxtTocRule.id list"),
+                "enabled" to booleanSchema("Default true"),
             ),
-            tool(
-                name = "settings_txt_toc_rule_list",
-                description = "List TXT local-book table-of-contents rules. Default returns compact summaries; pass include_detail=true for full rule fields on the returned page.",
-                properties = listProperties(includeDetail = true)
+            required = listOf("ids"),
+        ),
+        tool(
+            name = "settings_replace_rule_list",
+            description = "List global replacement/purify rules. Default returns compact summaries; pass include_detail=true for full pattern/replacement fields on the returned page.",
+            properties = listProperties(includeDetail = true) + mapOf(
+                "group" to stringSchema("Optional group keyword"),
+                "scope" to stringSchema("Optional scope keyword"),
             ),
-            tool(
-                name = "settings_txt_toc_rule_get",
-                description = "Get one TXT table-of-contents rule by id.",
-                properties = mapOf("id" to numberSchema("TxtTocRule.id")),
-                required = listOf("id")
+        ),
+        tool(
+            name = "settings_replace_rule_get",
+            description = "Get one replacement/purify rule by id.",
+            properties = mapOf("id" to numberSchema("ReplaceRule.id")),
+            required = listOf("id"),
+        ),
+        tool(
+            name = "settings_replace_rule_upsert",
+            description = "Create or update one replacement/purify rule.",
+            properties = mapOf("rule" to mapOf("type" to "object", "description" to "ReplaceRule fields")),
+            required = listOf("rule"),
+        ),
+        tool(
+            name = "settings_replace_rule_delete",
+            description = "Delete replacement/purify rules by id.",
+            properties = mapOf("ids" to arraySchema("ReplaceRule.id list")),
+            required = listOf("ids"),
+        ),
+        tool(
+            name = "settings_replace_rule_set_enabled",
+            description = "Enable or disable replacement/purify rules by id.",
+            properties = mapOf(
+                "ids" to arraySchema("ReplaceRule.id list"),
+                "enabled" to booleanSchema("Default true"),
             ),
-            tool(
-                name = "settings_txt_toc_rule_upsert",
-                description = "Create or update one TXT table-of-contents rule.",
-                properties = mapOf("rule" to mapOf("type" to "object", "description" to "TxtTocRule fields")),
-                required = listOf("rule")
+            required = listOf("ids"),
+        ),
+        tool(
+            name = "settings_dict_rule_list",
+            description = "List dictionary lookup rules. Default returns compact summaries; pass include_detail=true for full URL/show rules on the returned page.",
+            properties = listProperties(includeDetail = true),
+        ),
+        tool(
+            name = "settings_dict_rule_get",
+            description = "Get one dictionary rule by name.",
+            properties = mapOf("name" to stringSchema("DictRule.name")),
+            required = listOf("name"),
+        ),
+        tool(
+            name = "settings_dict_rule_upsert",
+            description = "Create or update one dictionary rule.",
+            properties = mapOf("rule" to mapOf("type" to "object", "description" to "DictRule fields")),
+            required = listOf("rule"),
+        ),
+        tool(
+            name = "settings_dict_rule_delete",
+            description = "Delete dictionary rules by name.",
+            properties = mapOf("names" to arraySchema("DictRule.name list")),
+            required = listOf("names"),
+        ),
+        tool(
+            name = "settings_dict_rule_set_enabled",
+            description = "Enable or disable dictionary rules by name.",
+            properties = mapOf(
+                "names" to arraySchema("DictRule.name list"),
+                "enabled" to booleanSchema("Default true"),
             ),
-            tool(
-                name = "settings_txt_toc_rule_delete",
-                description = "Delete TXT table-of-contents rules by id.",
-                properties = mapOf("ids" to arraySchema("TxtTocRule.id list")),
-                required = listOf("ids")
-            ),
-            tool(
-                name = "settings_txt_toc_rule_set_enabled",
-                description = "Enable or disable TXT table-of-contents rules by id.",
-                properties = mapOf(
-                    "ids" to arraySchema("TxtTocRule.id list"),
-                    "enabled" to booleanSchema("Default true")
-                ),
-                required = listOf("ids")
-            ),
-            tool(
-                name = "settings_replace_rule_list",
-                description = "List global replacement/purify rules. Default returns compact summaries; pass include_detail=true for full pattern/replacement fields on the returned page.",
-                properties = listProperties(includeDetail = true) + mapOf(
-                    "group" to stringSchema("Optional group keyword"),
-                    "scope" to stringSchema("Optional scope keyword")
-                )
-            ),
-            tool(
-                name = "settings_replace_rule_get",
-                description = "Get one replacement/purify rule by id.",
-                properties = mapOf("id" to numberSchema("ReplaceRule.id")),
-                required = listOf("id")
-            ),
-            tool(
-                name = "settings_replace_rule_upsert",
-                description = "Create or update one replacement/purify rule.",
-                properties = mapOf("rule" to mapOf("type" to "object", "description" to "ReplaceRule fields")),
-                required = listOf("rule")
-            ),
-            tool(
-                name = "settings_replace_rule_delete",
-                description = "Delete replacement/purify rules by id.",
-                properties = mapOf("ids" to arraySchema("ReplaceRule.id list")),
-                required = listOf("ids")
-            ),
-            tool(
-                name = "settings_replace_rule_set_enabled",
-                description = "Enable or disable replacement/purify rules by id.",
-                properties = mapOf(
-                    "ids" to arraySchema("ReplaceRule.id list"),
-                    "enabled" to booleanSchema("Default true")
-                ),
-                required = listOf("ids")
-            ),
-            tool(
-                name = "settings_dict_rule_list",
-                description = "List dictionary lookup rules. Default returns compact summaries; pass include_detail=true for full URL/show rules on the returned page.",
-                properties = listProperties(includeDetail = true)
-            ),
-            tool(
-                name = "settings_dict_rule_get",
-                description = "Get one dictionary rule by name.",
-                properties = mapOf("name" to stringSchema("DictRule.name")),
-                required = listOf("name")
-            ),
-            tool(
-                name = "settings_dict_rule_upsert",
-                description = "Create or update one dictionary rule.",
-                properties = mapOf("rule" to mapOf("type" to "object", "description" to "DictRule fields")),
-                required = listOf("rule")
-            ),
-            tool(
-                name = "settings_dict_rule_delete",
-                description = "Delete dictionary rules by name.",
-                properties = mapOf("names" to arraySchema("DictRule.name list")),
-                required = listOf("names")
-            ),
-            tool(
-                name = "settings_dict_rule_set_enabled",
-                description = "Enable or disable dictionary rules by name.",
-                properties = mapOf(
-                    "names" to arraySchema("DictRule.name list"),
-                    "enabled" to booleanSchema("Default true")
-                ),
-                required = listOf("names")
-            )
-        )
-    }
+            required = listOf("names"),
+        ),
+    )
 
-    fun resources(): List<Map<String, String>> {
-        return listOf(
-            mapOf(
-                "uri" to "legado://schema/settings",
-                "name" to "settings-mcp-schema",
-                "description" to "Settings MCP module interface summary",
-                "mimeType" to "application/json"
-            )
-        )
-    }
+    fun resources(): List<Map<String, String>> = listOf(
+        mapOf(
+            "uri" to "legado://schema/settings",
+            "name" to "settings-mcp-schema",
+            "description" to "Settings MCP module interface summary",
+            "mimeType" to "application/json",
+        ),
+    )
 
     fun readResource(uri: String): String? {
         if (uri != "legado://schema/settings") return null
@@ -155,33 +151,31 @@ object SettingsMcpTools {
                 "notes" to listOf(
                     "TXT TOC rules are used for local TXT chapter detection.",
                     "Replacement rules are global purify rules; book-scoped draft creation remains available under bookshelf tools.",
-                    "Dictionary rules define lookup URLs and display extraction rules; this module manages rules but does not run dictionary lookup."
+                    "Dictionary rules define lookup URLs and display extraction rules; this module manages rules but does not run dictionary lookup.",
                 ),
-                "tools" to tools().mapNotNull { it["name"] }
-            )
+                "tools" to tools().mapNotNull { it["name"] },
+            ),
         )
     }
 
-    fun call(name: String, arguments: JsonObject): Map<String, Any?>? {
-        return when (name) {
-            "settings_rule_stats_get" -> getRuleStats()
-            "settings_txt_toc_rule_list" -> listTxtTocRules(arguments)
-            "settings_txt_toc_rule_get" -> getTxtTocRule(arguments)
-            "settings_txt_toc_rule_upsert" -> upsertTxtTocRule(arguments)
-            "settings_txt_toc_rule_delete" -> deleteTxtTocRules(arguments)
-            "settings_txt_toc_rule_set_enabled" -> setTxtTocRulesEnabled(arguments)
-            "settings_replace_rule_list" -> listReplaceRules(arguments)
-            "settings_replace_rule_get" -> getReplaceRule(arguments)
-            "settings_replace_rule_upsert" -> upsertReplaceRule(arguments)
-            "settings_replace_rule_delete" -> deleteReplaceRules(arguments)
-            "settings_replace_rule_set_enabled" -> setReplaceRulesEnabled(arguments)
-            "settings_dict_rule_list" -> listDictRules(arguments)
-            "settings_dict_rule_get" -> getDictRule(arguments)
-            "settings_dict_rule_upsert" -> upsertDictRule(arguments)
-            "settings_dict_rule_delete" -> deleteDictRules(arguments)
-            "settings_dict_rule_set_enabled" -> setDictRulesEnabled(arguments)
-            else -> null
-        }
+    fun call(name: String, arguments: JsonObject): Map<String, Any?>? = when (name) {
+        "settings_rule_stats_get" -> getRuleStats()
+        "settings_txt_toc_rule_list" -> listTxtTocRules(arguments)
+        "settings_txt_toc_rule_get" -> getTxtTocRule(arguments)
+        "settings_txt_toc_rule_upsert" -> upsertTxtTocRule(arguments)
+        "settings_txt_toc_rule_delete" -> deleteTxtTocRules(arguments)
+        "settings_txt_toc_rule_set_enabled" -> setTxtTocRulesEnabled(arguments)
+        "settings_replace_rule_list" -> listReplaceRules(arguments)
+        "settings_replace_rule_get" -> getReplaceRule(arguments)
+        "settings_replace_rule_upsert" -> upsertReplaceRule(arguments)
+        "settings_replace_rule_delete" -> deleteReplaceRules(arguments)
+        "settings_replace_rule_set_enabled" -> setReplaceRulesEnabled(arguments)
+        "settings_dict_rule_list" -> listDictRules(arguments)
+        "settings_dict_rule_get" -> getDictRule(arguments)
+        "settings_dict_rule_upsert" -> upsertDictRule(arguments)
+        "settings_dict_rule_delete" -> deleteDictRules(arguments)
+        "settings_dict_rule_set_enabled" -> setDictRulesEnabled(arguments)
+        else -> null
     }
 
     private fun getRuleStats(): Map<String, Any?> {
@@ -201,7 +195,7 @@ object SettingsMcpTools {
                     "disabled" to tocRules.count { !it.enable },
                     "default" to tocRules.count { it.id < 0 },
                     "custom" to tocRules.count { it.id >= 0 },
-                    "with_replacement" to tocRules.count { it.replacement.isNotBlank() }
+                    "with_replacement" to tocRules.count { it.replacement.isNotBlank() },
                 ),
                 "replace_rules" to mapOf(
                     "total" to replaceRules.size,
@@ -215,15 +209,15 @@ object SettingsMcpTools {
                     "scope_content" to replaceRules.count { it.scopeContent },
                     "scoped" to replaceRules.count { !it.scope.isNullOrBlank() },
                     "exclude_scoped" to replaceRules.count { !it.excludeScope.isNullOrBlank() },
-                    "group_counts" to ruleGroupCounts(replaceRules.map { it.group })
+                    "group_counts" to ruleGroupCounts(replaceRules.map { it.group }),
                 ),
                 "dict_rules" to mapOf(
                     "total" to dictRules.size,
                     "enabled" to dictRules.count { it.enabled },
                     "disabled" to dictRules.count { !it.enabled },
-                    "with_show_rule" to dictRules.count { it.showRule.isNotBlank() }
-                )
-            )
+                    "with_show_rule" to dictRules.count { it.showRule.isNotBlank() },
+                ),
+            ),
         )
     }
 
@@ -246,7 +240,7 @@ object SettingsMcpTools {
             total = filtered.size,
             offset = offset,
             limit = limit,
-            compact = !includeDetail
+            compact = !includeDetail,
         )
     }
 
@@ -277,7 +271,7 @@ object SettingsMcpTools {
             enable = input.get("enabled").asBooleanOrNull()
                 ?: input.get("enable").asBooleanOrNull()
                 ?: existing?.enable
-                ?: true
+                ?: true,
         )
         if (rule.name.isBlank()) throw IllegalArgumentException("rule.name is required")
         if (rule.rule.isBlank()) throw IllegalArgumentException("rule.rule is required")
@@ -288,7 +282,7 @@ object SettingsMcpTools {
         return toolResult(
             true,
             "native://settings/txtTocRuleUpsert",
-            mapOf("rule" to appDb.txtTocRuleDao.get(rule.id)?.toMcpMap(), "created" to (existing == null))
+            mapOf("rule" to appDb.txtTocRuleDao.get(rule.id)?.toMcpMap(), "created" to (existing == null)),
         )
     }
 
@@ -301,7 +295,7 @@ object SettingsMcpTools {
         return toolResult(
             true,
             "native://settings/txtTocRuleDelete",
-            mapOf("requested" to ids.size, "deleted" to rules.size, "ids" to rules.map { it.id })
+            mapOf("requested" to ids.size, "deleted" to rules.size, "ids" to rules.map { it.id }),
         )
     }
 
@@ -315,7 +309,7 @@ object SettingsMcpTools {
         return toolResult(
             true,
             "native://settings/txtTocRuleSetEnabled",
-            mapOf("requested" to ids.size, "updated" to rules.size, "enabled" to enabled, "ids" to rules.map { it.id })
+            mapOf("requested" to ids.size, "updated" to rules.size, "enabled" to enabled, "ids" to rules.map { it.id }),
         )
     }
 
@@ -333,8 +327,8 @@ object SettingsMcpTools {
             .filter { group == null || it.group.orEmpty().contains(group, ignoreCase = true) }
             .filter {
                 scope == null ||
-                        it.scope.orEmpty().contains(scope, ignoreCase = true) ||
-                        it.excludeScope.orEmpty().contains(scope, ignoreCase = true)
+                    it.scope.orEmpty().contains(scope, ignoreCase = true) ||
+                    it.excludeScope.orEmpty().contains(scope, ignoreCase = true)
             }
             .toList()
         return pageResult(
@@ -346,7 +340,7 @@ object SettingsMcpTools {
             total = filtered.size,
             offset = offset,
             limit = limit,
-            compact = !includeDetail
+            compact = !includeDetail,
         )
     }
 
@@ -391,7 +385,7 @@ object SettingsMcpTools {
         rule.order = input.get("order").asIntOrNull()
             ?: input.get("sort_order").asIntOrNull()
             ?: rule.order.takeIf { it != Int.MIN_VALUE }
-                    ?: (appDb.replaceRuleDao.maxOrder + 1)
+            ?: (appDb.replaceRuleDao.maxOrder + 1)
         if (rule.name.isBlank()) throw IllegalArgumentException("rule.name is required")
         rule.checkValid()
         val ids = appDb.replaceRuleDao.insert(rule)
@@ -399,7 +393,7 @@ object SettingsMcpTools {
         return toolResult(
             true,
             "native://settings/replaceRuleUpsert",
-            mapOf("rule" to appDb.replaceRuleDao.findById(id)?.toMcpMap(), "created" to (existing == null))
+            mapOf("rule" to appDb.replaceRuleDao.findById(id)?.toMcpMap(), "created" to (existing == null)),
         )
     }
 
@@ -412,7 +406,7 @@ object SettingsMcpTools {
         return toolResult(
             true,
             "native://settings/replaceRuleDelete",
-            mapOf("requested" to ids.size, "deleted" to rules.size, "ids" to rules.map { it.id })
+            mapOf("requested" to ids.size, "deleted" to rules.size, "ids" to rules.map { it.id }),
         )
     }
 
@@ -427,7 +421,7 @@ object SettingsMcpTools {
         return toolResult(
             true,
             "native://settings/replaceRuleSetEnabled",
-            mapOf("requested" to ids.size, "updated" to rules.size, "enabled" to enabled, "ids" to rules.map { it.id })
+            mapOf("requested" to ids.size, "updated" to rules.size, "enabled" to enabled, "ids" to rules.map { it.id }),
         )
     }
 
@@ -450,7 +444,7 @@ object SettingsMcpTools {
             total = filtered.size,
             offset = offset,
             limit = limit,
-            compact = !includeDetail
+            compact = !includeDetail,
         )
     }
 
@@ -484,14 +478,14 @@ object SettingsMcpTools {
             sortNumber = input.get("sort_number").asIntOrNull()
                 ?: input.get("sortNumber").asIntOrNull()
                 ?: existing?.sortNumber
-                ?: nextDictSortNumber()
+                ?: nextDictSortNumber(),
         )
         if (rule.urlRule.isBlank()) throw IllegalArgumentException("rule.url_rule is required")
         appDb.dictRuleDao.insert(rule)
         return toolResult(
             true,
             "native://settings/dictRuleUpsert",
-            mapOf("rule" to appDb.dictRuleDao.getByName(rule.name)?.toMcpMap(), "created" to (existing == null))
+            mapOf("rule" to appDb.dictRuleDao.getByName(rule.name)?.toMcpMap(), "created" to (existing == null)),
         )
     }
 
@@ -504,7 +498,7 @@ object SettingsMcpTools {
         return toolResult(
             true,
             "native://settings/dictRuleDelete",
-            mapOf("requested" to names.size, "deleted" to rules.size, "names" to rules.map { it.name })
+            mapOf("requested" to names.size, "deleted" to rules.size, "names" to rules.map { it.name }),
         )
     }
 
@@ -518,7 +512,7 @@ object SettingsMcpTools {
         return toolResult(
             true,
             "native://settings/dictRuleSetEnabled",
-            mapOf("requested" to names.size, "updated" to rules.size, "enabled" to enabled, "names" to rules.map { it.name })
+            mapOf("requested" to names.size, "updated" to rules.size, "enabled" to enabled, "names" to rules.map { it.name }),
         )
     }
 
@@ -544,12 +538,10 @@ object SettingsMcpTools {
             .sortedWith(compareByDescending<Map<String, Any>> { it["count"] as Int }.thenBy { it["group"] as String })
     }
 
-    private fun splitRuleGroupNames(value: String?): List<String> {
-        return value.orEmpty()
-            .split(',', '，')
-            .map { it.trim() }
-            .filter { it.isNotEmpty() }
-    }
+    private fun splitRuleGroupNames(value: String?): List<String> = value.orEmpty()
+        .split(',', '，')
+        .map { it.trim() }
+        .filter { it.isNotEmpty() }
 
     private fun pageResult(
         upstreamEndpoint: String,
@@ -558,124 +550,104 @@ object SettingsMcpTools {
         total: Int,
         offset: Int,
         limit: Int,
-        compact: Boolean? = null
+        compact: Boolean? = null,
     ): Map<String, Any?> {
         val data = linkedMapOf<String, Any?>(
             itemsKey to items,
             "offset" to offset,
             "limit" to limit,
             "total" to total,
-            "has_more" to (offset + items.size < total)
+            "has_more" to (offset + items.size < total),
         )
         compact?.let { data["compact"] = it }
         return toolResult(
             true,
             upstreamEndpoint,
-            data
+            data,
         )
     }
 
-    private fun TxtTocRule.matchesKeyword(keyword: String): Boolean {
-        return sequenceOf(name, rule, replacement, example).filterNotNull()
-            .any { it.contains(keyword, ignoreCase = true) }
-    }
+    private fun TxtTocRule.matchesKeyword(keyword: String): Boolean = sequenceOf(name, rule, replacement, example).filterNotNull()
+        .any { it.contains(keyword, ignoreCase = true) }
 
-    private fun ReplaceRule.matchesKeyword(keyword: String): Boolean {
-        return sequenceOf(name, group, pattern, replacement, scope, excludeScope).filterNotNull()
-            .any { it.contains(keyword, ignoreCase = true) }
-    }
+    private fun ReplaceRule.matchesKeyword(keyword: String): Boolean = sequenceOf(name, group, pattern, replacement, scope, excludeScope).filterNotNull()
+        .any { it.contains(keyword, ignoreCase = true) }
 
-    private fun DictRule.matchesKeyword(keyword: String): Boolean {
-        return sequenceOf(name, urlRule, showRule).any { it.contains(keyword, ignoreCase = true) }
-    }
+    private fun DictRule.matchesKeyword(keyword: String): Boolean = sequenceOf(name, urlRule, showRule).any { it.contains(keyword, ignoreCase = true) }
 
-    private fun TxtTocRule.toMcpMap(): Map<String, Any?> {
-        return mapOf(
-            "id" to id,
-            "name" to name,
-            "rule" to rule,
-            "replacement" to replacement,
-            "example" to example,
-            "serial_number" to serialNumber,
-            "enabled" to enable,
-            "is_default" to (id < 0)
-        )
-    }
+    private fun TxtTocRule.toMcpMap(): Map<String, Any?> = mapOf(
+        "id" to id,
+        "name" to name,
+        "rule" to rule,
+        "replacement" to replacement,
+        "example" to example,
+        "serial_number" to serialNumber,
+        "enabled" to enable,
+        "is_default" to (id < 0),
+    )
 
-    private fun TxtTocRule.toMcpSummary(): Map<String, Any?> {
-        return mapOf(
-            "id" to id,
-            "name" to name,
-            "rule_preview" to rule.takePreview(),
-            "replacement_preview" to replacement.takePreview(),
-            "example_preview" to example.takePreview(),
-            "serial_number" to serialNumber,
-            "enabled" to enable,
-            "is_default" to (id < 0)
-        )
-    }
+    private fun TxtTocRule.toMcpSummary(): Map<String, Any?> = mapOf(
+        "id" to id,
+        "name" to name,
+        "rule_preview" to rule.takePreview(),
+        "replacement_preview" to replacement.takePreview(),
+        "example_preview" to example.takePreview(),
+        "serial_number" to serialNumber,
+        "enabled" to enable,
+        "is_default" to (id < 0),
+    )
 
-    private fun ReplaceRule.toMcpMap(): Map<String, Any?> {
-        return mapOf(
-            "id" to id,
-            "name" to name,
-            "group" to group,
-            "pattern" to pattern,
-            "replacement" to replacement,
-            "scope" to scope,
-            "scope_title" to scopeTitle,
-            "scope_content" to scopeContent,
-            "exclude_scope" to excludeScope,
-            "enabled" to isEnabled,
-            "is_regex" to isRegex,
-            "timeout_millisecond" to timeoutMillisecond,
-            "order" to order,
-            "is_valid" to isValid()
-        )
-    }
+    private fun ReplaceRule.toMcpMap(): Map<String, Any?> = mapOf(
+        "id" to id,
+        "name" to name,
+        "group" to group,
+        "pattern" to pattern,
+        "replacement" to replacement,
+        "scope" to scope,
+        "scope_title" to scopeTitle,
+        "scope_content" to scopeContent,
+        "exclude_scope" to excludeScope,
+        "enabled" to isEnabled,
+        "is_regex" to isRegex,
+        "timeout_millisecond" to timeoutMillisecond,
+        "order" to order,
+        "is_valid" to isValid(),
+    )
 
-    private fun ReplaceRule.toMcpSummary(): Map<String, Any?> {
-        return mapOf(
-            "id" to id,
-            "name" to name,
-            "group" to group,
-            "pattern_preview" to pattern.takePreview(),
-            "replacement_preview" to replacement.takePreview(),
-            "scope" to scope,
-            "scope_title" to scopeTitle,
-            "scope_content" to scopeContent,
-            "exclude_scope" to excludeScope,
-            "enabled" to isEnabled,
-            "is_regex" to isRegex,
-            "timeout_millisecond" to timeoutMillisecond,
-            "order" to order,
-            "is_valid" to isValid()
-        )
-    }
+    private fun ReplaceRule.toMcpSummary(): Map<String, Any?> = mapOf(
+        "id" to id,
+        "name" to name,
+        "group" to group,
+        "pattern_preview" to pattern.takePreview(),
+        "replacement_preview" to replacement.takePreview(),
+        "scope" to scope,
+        "scope_title" to scopeTitle,
+        "scope_content" to scopeContent,
+        "exclude_scope" to excludeScope,
+        "enabled" to isEnabled,
+        "is_regex" to isRegex,
+        "timeout_millisecond" to timeoutMillisecond,
+        "order" to order,
+        "is_valid" to isValid(),
+    )
 
-    private fun DictRule.toMcpMap(): Map<String, Any?> {
-        return mapOf(
-            "name" to name,
-            "url_rule" to urlRule,
-            "show_rule" to showRule,
-            "enabled" to enabled,
-            "sort_number" to sortNumber
-        )
-    }
+    private fun DictRule.toMcpMap(): Map<String, Any?> = mapOf(
+        "name" to name,
+        "url_rule" to urlRule,
+        "show_rule" to showRule,
+        "enabled" to enabled,
+        "sort_number" to sortNumber,
+    )
 
-    private fun DictRule.toMcpSummary(): Map<String, Any?> {
-        return mapOf(
-            "name" to name,
-            "url_rule_preview" to urlRule.takePreview(),
-            "show_rule_preview" to showRule.takePreview(),
-            "enabled" to enabled,
-            "sort_number" to sortNumber
-        )
-    }
+    private fun DictRule.toMcpSummary(): Map<String, Any?> = mapOf(
+        "name" to name,
+        "url_rule_preview" to urlRule.takePreview(),
+        "show_rule_preview" to showRule.takePreview(),
+        "enabled" to enabled,
+        "sort_number" to sortNumber,
+    )
 
-    private fun nextDictSortNumber(): Int {
-        return (appDb.dictRuleDao.all.maxOfOrNull { it.sortNumber } ?: 0) + 1
-    }
+    private fun nextDictSortNumber(): Int = (appDb.dictRuleDao.all.maxOfOrNull { it.sortNumber } ?: 0) + 1
 
     private fun validateRegex(pattern: String, fieldName: String) {
         runCatching { Regex(pattern) }.getOrElse {
@@ -683,9 +655,7 @@ object SettingsMcpTools {
         }
     }
 
-    private fun notFound(upstreamEndpoint: String, warning: String): Map<String, Any?> {
-        return toolResult(false, upstreamEndpoint, null, warnings = listOf(warning))
-    }
+    private fun notFound(upstreamEndpoint: String, warning: String): Map<String, Any?> = toolResult(false, upstreamEndpoint, null, warnings = listOf(warning))
 
     private fun toolResult(
         ok: Boolean,
@@ -693,41 +663,37 @@ object SettingsMcpTools {
         normalizedData: Any?,
         rawUpstream: Any? = null,
         warnings: List<String> = emptyList(),
-        sessionId: String? = null
-    ): Map<String, Any?> {
-        return mapOf(
-            "ok" to ok,
-            "upstream_endpoint" to upstreamEndpoint,
-            "normalized_data" to normalizedData,
-            "raw_upstream" to rawUpstream,
-            "warnings" to warnings,
-            "session_id" to sessionId
-        )
-    }
+        sessionId: String? = null,
+    ): Map<String, Any?> = mapOf(
+        "ok" to ok,
+        "upstream_endpoint" to upstreamEndpoint,
+        "normalized_data" to normalizedData,
+        "raw_upstream" to rawUpstream,
+        "warnings" to warnings,
+        "session_id" to sessionId,
+    )
 
     private fun tool(
         name: String,
         description: String,
         properties: Map<String, Any>,
-        required: List<String> = emptyList()
-    ): Map<String, Any> {
-        return mapOf(
-            "name" to name,
-            "description" to description,
-            "inputSchema" to mapOf(
-                "type" to "object",
-                "properties" to properties,
-                "required" to required
-            )
-        )
-    }
+        required: List<String> = emptyList(),
+    ): Map<String, Any> = mapOf(
+        "name" to name,
+        "description" to description,
+        "inputSchema" to mapOf(
+            "type" to "object",
+            "properties" to properties,
+            "required" to required,
+        ),
+    )
 
     private fun listProperties(includeDetail: Boolean = false): Map<String, Any> {
         val properties = linkedMapOf<String, Any>(
             "keyword" to stringSchema("Optional keyword filter"),
             "enabled" to booleanSchema("Optional enabled filter"),
             "offset" to numberSchema("Default 0"),
-            "limit" to numberSchema("Default 50, max 200")
+            "limit" to numberSchema("Default 50, max 200"),
         )
         if (includeDetail) {
             properties["include_detail"] = booleanSchema("Default false. Include full rule fields for the returned page")
@@ -735,21 +701,13 @@ object SettingsMcpTools {
         return properties
     }
 
-    private fun stringSchema(description: String): Map<String, String> {
-        return mapOf("type" to "string", "description" to description)
-    }
+    private fun stringSchema(description: String): Map<String, String> = mapOf("type" to "string", "description" to description)
 
-    private fun numberSchema(description: String): Map<String, String> {
-        return mapOf("type" to "number", "description" to description)
-    }
+    private fun numberSchema(description: String): Map<String, String> = mapOf("type" to "number", "description" to description)
 
-    private fun booleanSchema(description: String): Map<String, Any> {
-        return mapOf("type" to "boolean", "description" to description)
-    }
+    private fun booleanSchema(description: String): Map<String, Any> = mapOf("type" to "boolean", "description" to description)
 
-    private fun arraySchema(description: String): Map<String, Any> {
-        return mapOf("type" to "array", "description" to description)
-    }
+    private fun arraySchema(description: String): Map<String, Any> = mapOf("type" to "array", "description" to description)
 
     /**
      * Regex/script fields are capped so one huge rule cannot dominate a list response; the marker
@@ -760,21 +718,13 @@ object SettingsMcpTools {
         return if (value.length <= maxChars) value else value.take(maxChars) + "\n[truncated by MCP at $maxChars chars]"
     }
 
-    private fun JsonElement?.asStringOrNull(): String? {
-        return this?.takeIf { it.isJsonPrimitive }?.asString
-    }
+    private fun JsonElement?.asStringOrNull(): String? = this?.takeIf { it.isJsonPrimitive }?.asString
 
-    private fun JsonElement?.asIntOrNull(): Int? {
-        return runCatching { this?.takeIf { it.isJsonPrimitive }?.asInt }.getOrNull()
-    }
+    private fun JsonElement?.asIntOrNull(): Int? = runCatching { this?.takeIf { it.isJsonPrimitive }?.asInt }.getOrNull()
 
-    private fun JsonElement?.asLongOrNull(): Long? {
-        return runCatching { this?.takeIf { it.isJsonPrimitive }?.asLong }.getOrNull()
-    }
+    private fun JsonElement?.asLongOrNull(): Long? = runCatching { this?.takeIf { it.isJsonPrimitive }?.asLong }.getOrNull()
 
-    private fun JsonElement?.asBooleanOrNull(): Boolean? {
-        return runCatching { this?.takeIf { it.isJsonPrimitive }?.asBoolean }.getOrNull()
-    }
+    private fun JsonElement?.asBooleanOrNull(): Boolean? = runCatching { this?.takeIf { it.isJsonPrimitive }?.asBoolean }.getOrNull()
 
     private fun JsonElement?.asLongList(): List<Long> {
         val element = this ?: throw IllegalArgumentException("ids is required")

@@ -282,17 +282,17 @@ class ReadRecordRepositoryTest {
         val repository = ReadRecordRepository(dao) { CURRENT_DEVICE_ID }
         // 翻页碎片：首尾相接，应被压缩合并
         dao.insertSession(
-            ReadRecordSession(deviceId = CURRENT_DEVICE_ID, bookName = "Compact Book", bookAuthor = "Author", startTime = 1_000L, endTime = 30_000L, words = 100L, durChapterTitle = "第一章")
+            ReadRecordSession(deviceId = CURRENT_DEVICE_ID, bookName = "Compact Book", bookAuthor = "Author", startTime = 1_000L, endTime = 30_000L, words = 100L, durChapterTitle = "第一章"),
         )
         dao.insertSession(
-            ReadRecordSession(deviceId = CURRENT_DEVICE_ID, bookName = "Compact Book", bookAuthor = "Author", startTime = 30_000L, endTime = 45_000L, words = 50L, durChapterTitle = "第二章")
+            ReadRecordSession(deviceId = CURRENT_DEVICE_ID, bookName = "Compact Book", bookAuthor = "Author", startTime = 30_000L, endTime = 45_000L, words = 50L, durChapterTitle = "第二章"),
         )
         dao.insertSession(
-            ReadRecordSession(deviceId = CURRENT_DEVICE_ID, bookName = "Compact Book", bookAuthor = "Author", startTime = 45_000L, endTime = 60_000L, words = 20L, durChapterTitle = "第三章")
+            ReadRecordSession(deviceId = CURRENT_DEVICE_ID, bookName = "Compact Book", bookAuthor = "Author", startTime = 45_000L, endTime = 60_000L, words = 20L, durChapterTitle = "第三章"),
         )
         // 与上一段间隔 10 分钟（> 0），属于独立阅读时段，不应被压缩合并
         dao.insertSession(
-            ReadRecordSession(deviceId = CURRENT_DEVICE_ID, bookName = "Compact Book", bookAuthor = "Author", startTime = 60_000L + 10 * 60_000L, endTime = 60_000L + 10 * 60_000L + 30_000L, words = 0L, durChapterTitle = "第四章")
+            ReadRecordSession(deviceId = CURRENT_DEVICE_ID, bookName = "Compact Book", bookAuthor = "Author", startTime = 60_000L + 10 * 60_000L, endTime = 60_000L + 10 * 60_000L + 30_000L, words = 0L, durChapterTitle = "第四章"),
         )
 
         repository.compactSessions()
@@ -312,10 +312,10 @@ class ReadRecordRepositoryTest {
         val dao = FakeReadRecordDao()
         val repository = ReadRecordRepository(dao) { CURRENT_DEVICE_ID }
         dao.insertSession(
-            ReadRecordSession(deviceId = CURRENT_DEVICE_ID, bookName = "Book A", bookAuthor = "Author", startTime = 1_000L, endTime = 30_000L)
+            ReadRecordSession(deviceId = CURRENT_DEVICE_ID, bookName = "Book A", bookAuthor = "Author", startTime = 1_000L, endTime = 30_000L),
         )
         dao.insertSession(
-            ReadRecordSession(deviceId = CURRENT_DEVICE_ID, bookName = "Book B", bookAuthor = "Author", startTime = 30_000L, endTime = 45_000L)
+            ReadRecordSession(deviceId = CURRENT_DEVICE_ID, bookName = "Book B", bookAuthor = "Author", startTime = 30_000L, endTime = 45_000L),
         )
 
         repository.compactSessions()
@@ -333,7 +333,7 @@ class ReadRecordRepositoryTest {
         // 否则抛 too many SQL variables 导致阅读记录页崩溃
         repeat(1200) { i ->
             dao.insertSession(
-                ReadRecordSession(deviceId = CURRENT_DEVICE_ID, bookName = "Bulk Book", bookAuthor = "Author", startTime = i * 1000L, endTime = (i + 1) * 1000L, words = 0L, durChapterTitle = "第${i}章")
+                ReadRecordSession(deviceId = CURRENT_DEVICE_ID, bookName = "Bulk Book", bookAuthor = "Author", startTime = i * 1000L, endTime = (i + 1) * 1000L, words = 0L, durChapterTitle = "第${i}章"),
             )
         }
 
@@ -346,7 +346,8 @@ class ReadRecordRepositoryTest {
     }
 
     @Test
-    fun saveReadSessionIgnoresBlankBookName() = runBlocking {        val dao = FakeReadRecordDao()
+    fun saveReadSessionIgnoresBlankBookName() = runBlocking {
+        val dao = FakeReadRecordDao()
         val repository = ReadRecordRepository(dao) { CURRENT_DEVICE_ID }
 
         repository.saveReadSession(
@@ -723,9 +724,7 @@ class ReadRecordRepositoryTest {
             }
         }
 
-        override suspend fun getDistinctSessionIdentities(): List<SessionIdentity> {
-            return sessions.map { SessionIdentity(it.deviceId, it.bookName, it.bookAuthor) }.distinct()
-        }
+        override suspend fun getDistinctSessionIdentities(): List<SessionIdentity> = sessions.map { SessionIdentity(it.deviceId, it.bookName, it.bookAuthor) }.distinct()
 
         override suspend fun deleteSessionsByIds(ids: List<Long>) {
             sessions.removeAll { it.id in ids }

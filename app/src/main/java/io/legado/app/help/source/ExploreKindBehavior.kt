@@ -20,7 +20,7 @@ internal enum class ExploreKindRenderRole(val wireName: String) {
     SELECT("select"),
     ERROR("error"),
     PASSIVE("passive"),
-    UNSUPPORTED("unsupported")
+    UNSUPPORTED("unsupported"),
 }
 
 /**
@@ -28,38 +28,31 @@ internal enum class ExploreKindRenderRole(val wireName: String) {
  * 而带 `action` 的 button 才算按钮，没有 action 的 button/url 只是占位（PASSIVE），
  * 不能当作可求值的分类——否则会拿一段没有 URL 的规则去发请求。
  */
-internal fun ExploreKind.renderRole(): ExploreKindRenderRole {
-    return when {
-        type == Type.url && title.startsWith("ERROR:") -> ExploreKindRenderRole.ERROR
-        type == Type.url && !url.isNullOrBlank() -> ExploreKindRenderRole.CATEGORY
-        type == Type.button && !action.isNullOrBlank() -> ExploreKindRenderRole.BUTTON
-        type == Type.text -> ExploreKindRenderRole.TEXT_INPUT
-        type == Type.toggle -> ExploreKindRenderRole.TOGGLE
-        type == Type.select -> ExploreKindRenderRole.SELECT
-        type == Type.url || type == Type.button -> ExploreKindRenderRole.PASSIVE
-        else -> ExploreKindRenderRole.UNSUPPORTED
-    }
+internal fun ExploreKind.renderRole(): ExploreKindRenderRole = when {
+    type == Type.url && title.startsWith("ERROR:") -> ExploreKindRenderRole.ERROR
+    type == Type.url && !url.isNullOrBlank() -> ExploreKindRenderRole.CATEGORY
+    type == Type.button && !action.isNullOrBlank() -> ExploreKindRenderRole.BUTTON
+    type == Type.text -> ExploreKindRenderRole.TEXT_INPUT
+    type == Type.toggle -> ExploreKindRenderRole.TOGGLE
+    type == Type.select -> ExploreKindRenderRole.SELECT
+    type == Type.url || type == Type.button -> ExploreKindRenderRole.PASSIVE
+    else -> ExploreKindRenderRole.UNSUPPORTED
 }
 
-internal fun ExploreKind.isSupportedExploreKind(): Boolean {
-    return renderRole() != ExploreKindRenderRole.UNSUPPORTED
-}
+internal fun ExploreKind.isSupportedExploreKind(): Boolean = renderRole() != ExploreKindRenderRole.UNSUPPORTED
 
 /**
  * 只有 CATEGORY 能直接抓取列表；ERROR/PASSIVE 即使看起来像分类也不能打开，
  * 否则 MCP 会把脚本报错当成一条空分类去请求。
  */
-internal fun ExploreKind.isOpenableExploreCategory(): Boolean {
-    return renderRole() == ExploreKindRenderRole.CATEGORY
-}
+internal fun ExploreKind.isOpenableExploreCategory(): Boolean = renderRole() == ExploreKindRenderRole.CATEGORY
 
-internal fun ExploreKind.isInteractiveExploreControl(): Boolean {
-    return when (renderRole()) {
-        ExploreKindRenderRole.BUTTON,
-        ExploreKindRenderRole.TEXT_INPUT,
-        ExploreKindRenderRole.TOGGLE,
-        ExploreKindRenderRole.SELECT -> true
+internal fun ExploreKind.isInteractiveExploreControl(): Boolean = when (renderRole()) {
+    ExploreKindRenderRole.BUTTON,
+    ExploreKindRenderRole.TEXT_INPUT,
+    ExploreKindRenderRole.TOGGLE,
+    ExploreKindRenderRole.SELECT,
+    -> true
 
-        else -> false
-    }
+    else -> false
 }

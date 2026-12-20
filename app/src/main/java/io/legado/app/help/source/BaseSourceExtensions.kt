@@ -24,7 +24,7 @@ fun BaseSource.getShareScope(coroutineContext: CoroutineContext? = null): TopLev
         bookSourceLabel = bookSource?.bookSourceName,
         scopeNamespace = bookSource?.let {
             BookSourceStorageScope.namespace(it.bookSourceUrl)
-        }
+        },
     )
 }
 
@@ -38,14 +38,12 @@ fun <T> BaseSource?.withBookSourceClassPolicy(block: () -> T): T {
     return RhinoClassShutter.withBookSourceClassPolicy(
         enabled = bookSource != null,
         sourceLabel = bookSource?.bookSourceName,
-        block = block
+        block = block,
     )
 }
 
-fun BaseSource.getSourceType(): Int {
-    return when (this) {
-        is BookSource -> SourceType.book
-        is RssSource -> SourceType.rss
-        else -> error("unknown source type: ${this::class.simpleName}.")
-    }
+fun BaseSource.getSourceType(): Int = when (this) {
+    is BookSource -> SourceType.book
+    is RssSource -> SourceType.rss
+    else -> error("unknown source type: ${this::class.simpleName}.")
 }

@@ -19,5 +19,5 @@ enum class SourceSubCategory(val displayName: String) {
     FLOW("流程"),
 
     /** 实体显示：查看书源的规则实体配置 */
-    ENTITY("实体")
+    ENTITY("实体"),
 }

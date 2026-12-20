@@ -39,6 +39,4 @@ class JsURL(url: String, baseUrl: String? = null) {
             map
         }
     }
-
-
 }

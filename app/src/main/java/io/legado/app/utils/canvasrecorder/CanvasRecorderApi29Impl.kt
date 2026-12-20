@@ -72,5 +72,4 @@ class CanvasRecorderApi29Impl : BaseCanvasRecorder() {
         private val picturePool = PicturePool().synchronized()
         private val renderNodePool = RenderNodePool().synchronized()
     }
-
 }

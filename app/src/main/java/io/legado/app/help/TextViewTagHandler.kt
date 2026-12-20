@@ -43,11 +43,11 @@ class TextViewTagHandler(private val onButtonClickListener: OnButtonClickListene
         opening: Boolean,
         tag: String?,
         output: Editable?,
-        xmlReader: XMLReader?
+        xmlReader: XMLReader?,
     ) {
         if (output == null || tag == null) return
         when {
-            tag.equals(BUTTON_TAG, ignoreCase = true) ->{
+            tag.equals(BUTTON_TAG, ignoreCase = true) -> {
                 if (opening) {
                     buttonTagStack.add(output.length)
                 } else {
@@ -69,22 +69,21 @@ class TextViewTagHandler(private val onButtonClickListener: OnButtonClickListene
                                 override fun onClick(name: String, click: String) {
                                     onButtonClickListener?.onButtonClick(name, click)
                                 }
-                            }
+                            },
                         )
                         output.setSpan(
                             buttonSpan,
                             start,
                             output.length,
-                            SpannableStringBuilder.SPAN_EXCLUSIVE_EXCLUSIVE
+                            SpannableStringBuilder.SPAN_EXCLUSIVE_EXCLUSIVE,
                         )
 
                         output.setSpan(
                             buttonSpan.clickableSpan,
                             start,
                             output.length,
-                            SpannableStringBuilder.SPAN_EXCLUSIVE_EXCLUSIVE
+                            SpannableStringBuilder.SPAN_EXCLUSIVE_EXCLUSIVE,
                         )
-
                     }
                 }
             }
@@ -100,7 +99,7 @@ class TextViewTagHandler(private val onButtonClickListener: OnButtonClickListene
                     hrSpan,
                     start,
                     output.length,
-                    SpannableStringBuilder.SPAN_EXCLUSIVE_EXCLUSIVE
+                    SpannableStringBuilder.SPAN_EXCLUSIVE_EXCLUSIVE,
                 )
             }
         }
@@ -108,7 +107,7 @@ class TextViewTagHandler(private val onButtonClickListener: OnButtonClickListene
 
     private class HorizontalRuleSpan(
         private val lineThickness: Int = 1.dpToPx(),
-        private val verticalMargin: Int = 8.dpToPx()
+        private val verticalMargin: Int = 8.dpToPx(),
     ) : ReplacementSpan() {
         override fun draw(
             canvas: Canvas,
@@ -119,7 +118,7 @@ class TextViewTagHandler(private val onButtonClickListener: OnButtonClickListene
             top: Int,
             y: Int,
             bottom: Int,
-            paint: Paint
+            paint: Paint,
         ) {
             val lineHeight = lineThickness.toFloat()
             val lineY = (top + bottom) / 2f + lineHeight / 2
@@ -133,7 +132,7 @@ class TextViewTagHandler(private val onButtonClickListener: OnButtonClickListene
             text: CharSequence?,
             start: Int,
             end: Int,
-            fm: Paint.FontMetricsInt?
+            fm: Paint.FontMetricsInt?,
         ): Int {
             if (fm != null) {
                 fm.ascent = -verticalMargin
@@ -157,7 +156,7 @@ class TextViewTagHandler(private val onButtonClickListener: OnButtonClickListene
         private val cornerRadius: Float = 8f.dpToPx(),
         private val name: String,
         private val click: String,
-        private val onClickListener: OnClickListener? = null
+        private val onClickListener: OnClickListener? = null,
     ) : ReplacementSpan() {
         interface OnClickListener {
             fun onClick(name: String, click: String)
@@ -181,7 +180,7 @@ class TextViewTagHandler(private val onButtonClickListener: OnButtonClickListene
             top: Int,
             y: Int,
             bottom: Int,
-            paint: Paint
+            paint: Paint,
         ) {
             val text = text ?: return
             val bgTop = (top + verticalMargin - verticalPadding).toFloat()
@@ -211,7 +210,7 @@ class TextViewTagHandler(private val onButtonClickListener: OnButtonClickListene
             text: CharSequence?,
             start: Int,
             end: Int,
-            fm: Paint.FontMetricsInt?
+            fm: Paint.FontMetricsInt?,
         ): Int {
             width = (paint.measureText(text, start, end) + 2 * horizontalPadding).toInt()
             if (fm != null) {

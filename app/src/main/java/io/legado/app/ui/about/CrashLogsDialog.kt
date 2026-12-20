@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.about
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -201,33 +202,38 @@ private fun CrashLogsContent(
             .background(MaterialTheme.colorScheme.background),
     ) {
         TopAppBar(
-                title = { Text(text = stringResource(R.string.crash_log), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                navigationIcon = {
-                        IconButton(onClick = onDismiss) {
-                            Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
-                        }
-                    },
-                actions = {
-                        IconButton(onClick = {
-                                searching = !searching
-                                if (!searching) query = ""
-                            }) {
-                            Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
-                        }
-                        IconButton(onClick = { viewModel.clearCrashLog() }) {
-                            Icon(imageVector = Icons.Outlined.FormatClear, contentDescription = stringResource(R.string.clear))
-                        }
-                    },
-            )
+            title = { Text(text = stringResource(R.string.crash_log), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+            navigationIcon = {
+                IconButton(onClick = onDismiss) {
+                    Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                }
+            },
+            actions = {
+                IconButton(onClick = {
+                    searching = !searching
+                    if (!searching) query = ""
+                }) {
+                    Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
+                }
+                IconButton(onClick = { viewModel.clearCrashLog() }) {
+                    Icon(imageVector = Icons.Outlined.FormatClear, contentDescription = stringResource(R.string.clear))
+                }
+            },
+        )
         if (searching) {
-            OutlinedTextField(value = query, onValueChange = { query = it }, modifier = Modifier
+            OutlinedTextField(
+                value = query,
+                onValueChange = { query = it },
+                modifier = Modifier
                     .fillMaxWidth()
                     .padding(
                         start = AppSpacing.md,
                         end = AppSpacing.md,
                         top = AppSpacing.xs,
                         bottom = AppSpacing.xs,
-                    ), placeholder = { Text(text = stringResource(R.string.search)) })
+                    ),
+                placeholder = { Text(text = stringResource(R.string.search)) },
+            )
         }
         // 过滤后一条都不剩：走统一空态，别留一片空白
         if (visible.isEmpty()) {

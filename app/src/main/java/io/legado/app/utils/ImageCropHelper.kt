@@ -18,7 +18,7 @@ object ImageCropHelper {
     data class Request(
         val requestCode: Int,
         val outputPath: String,
-        val params: ImageCropContract.Params
+        val params: ImageCropContract.Params,
     )
 
     /**
@@ -33,7 +33,7 @@ object ImageCropHelper {
         aspectHeight: Int,
         dirName: String,
         prefix: String,
-        targetWidth: Int
+        targetWidth: Int,
     ): Request {
         val aspect = normalizeAspect(aspectWidth, aspectHeight)
         val outputPath = createOutputPath(context, dirName, prefix)
@@ -47,8 +47,8 @@ object ImageCropHelper {
                 dirName = dirName,
                 prefix = prefix,
                 targetWidth = targetWidth,
-                outputPath = outputPath
-            )
+                outputPath = outputPath,
+            ),
         )
     }
 

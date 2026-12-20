@@ -254,7 +254,6 @@ fun ChapterListPane(
  */
 @Composable
 private fun ChapterLoadingHint(modifier: Modifier = Modifier) {
-
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -297,7 +296,6 @@ private fun ChapterItem(
     onClick: () -> Unit,
     onLongClick: () -> Unit,
 ) {
-
     val highlighted = isDur || (chapter.isVolume && isCurrentVolume)
     val textColor = if (highlighted) pageAccentColor() else MaterialTheme.colorScheme.onSurface
     val showWordCountRow = showWordCount && !chapter.wordCount.isNullOrEmpty() && !chapter.isVolume
@@ -363,7 +361,6 @@ private fun ChapterItem(
 
 @Composable
 private fun ChapterSecondaryText(text: String) {
-
     Text(
         text = text,
         style = MaterialTheme.typography.bodySmall.copy(
@@ -390,7 +387,6 @@ private fun ChapterBaseInfoBar(
     onJumpBottom: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-
     Column(modifier = modifier.fillMaxWidth()) {
         HorizontalDivider()
         Row(

@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.book.cache
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.WindowInsets
@@ -92,20 +93,22 @@ fun CacheScreen(
         topBar = {
             Column {
                 TopAppBar(
-                        colors = TopAppBarDefaults.topAppBarColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                        ),
-                        title = { Column {
-                                    Text(text = stringResource(R.string.offline_cache), style = MaterialTheme.typography.titleLarge, maxLines = 1)
-                                    Text(text = state.subtitle, style = MaterialTheme.typography.labelSmall, maxLines = 1)
-                                } },
-                        navigationIcon = {
-                                        IconButton(onClick = actions.onBack) {
-                                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                                        }
-                                    },
-                        actions = { CacheTopBarActions(state = state, actions = actions) },
-                    )
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    ),
+                    title = {
+                        Column {
+                            Text(text = stringResource(R.string.offline_cache), style = MaterialTheme.typography.titleLarge, maxLines = 1)
+                            Text(text = state.subtitle, style = MaterialTheme.typography.labelSmall, maxLines = 1)
+                        }
+                    },
+                    navigationIcon = {
+                        IconButton(onClick = actions.onBack) {
+                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        }
+                    },
+                    actions = { CacheTopBarActions(state = state, actions = actions) },
+                )
                 AppSearchBar(
                     query = state.query,
                     onQueryChange = actions.onQueryChange,
@@ -190,9 +193,12 @@ private fun CacheTopBarActions(
                     ),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(imageVector = if (state.downloadRunning) Icons.Outlined.CheckBoxOutlineBlank else Icons.Outlined.PlayArrow, contentDescription = stringResource(
+                Icon(
+                    imageVector = if (state.downloadRunning) Icons.Outlined.CheckBoxOutlineBlank else Icons.Outlined.PlayArrow,
+                    contentDescription = stringResource(
                         if (state.downloadRunning) R.string.stop else R.string.download_start,
-                    ))
+                    ),
+                )
             }
             DropdownMenu(expanded = downloadRangeExpanded, onDismissRequest = { downloadRangeExpanded = false }) {
                 DropdownMenuItem(onClick = { actions.onDownloadRange(false) }, text = { Text(text = stringResource(R.string.menu_download_after)) })
@@ -219,17 +225,21 @@ private fun CacheTopBarActions(
             DropdownMenu(expanded = overflowExpanded, onDismissRequest = { overflowExpanded = false }) {
                 DropdownMenuItem(onClick = { actions.onMenuAction(CacheMenuAction.ExportAll) }, text = { Text(text = stringResource(R.string.export_all)) })
                 HorizontalDivider()
-                DropdownMenuItem(text = { Text(stringResource(R.string.replace_purify)) }, leadingIcon = { Checkbox(checked = state.menu.exportUseReplace, onCheckedChange = null) }, onClick = {  actions.onMenuAction(CacheMenuAction.ToggleReplace) })
-                DropdownMenuItem(text = { Text(stringResource(R.string.custom_export_section)) }, leadingIcon = { Checkbox(checked = state.menu.enableCustomExport, onCheckedChange = null) }, onClick = {  actions.onMenuAction(CacheMenuAction.ToggleCustomExport) })
-                DropdownMenuItem(text = { Text(stringResource(R.string.export_to_web_dav)) }, leadingIcon = { Checkbox(checked = state.menu.exportToWebDav, onCheckedChange = null) }, onClick = {  actions.onMenuAction(CacheMenuAction.ToggleWebDav) })
-                DropdownMenuItem(text = { Text(stringResource(R.string.export_no_chapter_name)) }, leadingIcon = { Checkbox(checked = state.menu.exportNoChapterName, onCheckedChange = null) }, onClick = {  actions.onMenuAction(CacheMenuAction.ToggleNoChapterName) })
-                DropdownMenuItem(text = { Text(stringResource(R.string.export_pics_file)) }, leadingIcon = { Checkbox(checked = state.menu.exportPictureFile, onCheckedChange = null) }, onClick = {  actions.onMenuAction(CacheMenuAction.TogglePicsFile) })
-                DropdownMenuItem(text = { Text(stringResource(R.string.parallel_export_book)) }, leadingIcon = { Checkbox(checked = state.menu.parallelExportBook, onCheckedChange = null) }, onClick = {  actions.onMenuAction(CacheMenuAction.ToggleParallelExport) })
+                DropdownMenuItem(text = { Text(stringResource(R.string.replace_purify)) }, leadingIcon = { Checkbox(checked = state.menu.exportUseReplace, onCheckedChange = null) }, onClick = { actions.onMenuAction(CacheMenuAction.ToggleReplace) })
+                DropdownMenuItem(text = { Text(stringResource(R.string.custom_export_section)) }, leadingIcon = { Checkbox(checked = state.menu.enableCustomExport, onCheckedChange = null) }, onClick = { actions.onMenuAction(CacheMenuAction.ToggleCustomExport) })
+                DropdownMenuItem(text = { Text(stringResource(R.string.export_to_web_dav)) }, leadingIcon = { Checkbox(checked = state.menu.exportToWebDav, onCheckedChange = null) }, onClick = { actions.onMenuAction(CacheMenuAction.ToggleWebDav) })
+                DropdownMenuItem(text = { Text(stringResource(R.string.export_no_chapter_name)) }, leadingIcon = { Checkbox(checked = state.menu.exportNoChapterName, onCheckedChange = null) }, onClick = { actions.onMenuAction(CacheMenuAction.ToggleNoChapterName) })
+                DropdownMenuItem(text = { Text(stringResource(R.string.export_pics_file)) }, leadingIcon = { Checkbox(checked = state.menu.exportPictureFile, onCheckedChange = null) }, onClick = { actions.onMenuAction(CacheMenuAction.TogglePicsFile) })
+                DropdownMenuItem(text = { Text(stringResource(R.string.parallel_export_book)) }, leadingIcon = { Checkbox(checked = state.menu.parallelExportBook, onCheckedChange = null) }, onClick = { actions.onMenuAction(CacheMenuAction.ToggleParallelExport) })
                 HorizontalDivider()
                 DropdownMenuItem(onClick = { actions.onMenuAction(CacheMenuAction.ExportType) }, text = { Text(text = "${stringResource(R.string.export_type)}(${exportTypeName(state.menu.exportTypeIndex)})") })
                 DropdownMenuItem(onClick = { actions.onMenuAction(CacheMenuAction.Charset) }, text = { Text(text = "${stringResource(R.string.export_charset)}(${state.menu.exportCharset})") })
-                DropdownMenuItem(onClick = { actions.onMenuAction(CacheMenuAction.CacheRate) }, text = { Text(text = stringResource(R.string.cache_concurrent_rate) +
-                        "(${state.menu.cacheRate ?: stringResource(R.string.text_default)})") })
+                DropdownMenuItem(onClick = { actions.onMenuAction(CacheMenuAction.CacheRate) }, text = {
+                    Text(
+                        text = stringResource(R.string.cache_concurrent_rate) +
+                            "(${state.menu.cacheRate ?: stringResource(R.string.text_default)})",
+                    )
+                })
                 DropdownMenuItem(onClick = { actions.onMenuAction(CacheMenuAction.ExportFolder) }, text = { Text(text = stringResource(R.string.export_folder)) })
                 DropdownMenuItem(onClick = { actions.onMenuAction(CacheMenuAction.ExportFileName) }, text = { Text(text = stringResource(R.string.export_file_name)) })
                 DropdownMenuItem(onClick = { actions.onMenuAction(CacheMenuAction.Log) }, text = { Text(text = stringResource(R.string.log)) })
@@ -247,7 +257,6 @@ private fun CacheBookItem(
     actions: CacheActions,
     modifier: Modifier = Modifier,
 ) {
-
     val fonts = LocalAppFonts.current
     val exportMsg = row.exportMsg
     val exportProgress = row.exportProgress
@@ -351,110 +360,106 @@ private fun CacheDialogs(
     state: CacheUiState,
     actions: CacheActions,
 ) {
-
     val fonts = LocalAppFonts.current
     when (val dialog = state.dialog) {
         null -> Unit
 
         is CacheDialog.ClearCache -> {
             AlertDialog(
-    onDismissRequest = actions.onDismissDialog,
-    title = {
-        Text(text = stringResource(R.string.clear_cache), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                        Text(
-                            text = stringResource(R.string.sure_clear_cache, dialog.name),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontFamily = fonts.body,
-                            ),
-                        )
-    },
-    dismissButton = {
-        TextButton(onClick = actions.onDismissDialog) {
-                Text(text = stringResource(R.string.cancel))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = { actions.onClearCacheConfirm(dialog.bookUrl) },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.error,
-                    contentColor = MaterialTheme.colorScheme.onError,
-                ),
-            ) {
-                Text(text = stringResource(R.string.confirm))
-            }
-    },
-)
+                onDismissRequest = actions.onDismissDialog,
+                title = {
+                    Text(text = stringResource(R.string.clear_cache), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+                },
+                text = {
+                    Text(
+                        text = stringResource(R.string.sure_clear_cache, dialog.name),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontFamily = fonts.body,
+                        ),
+                    )
+                },
+                dismissButton = {
+                    TextButton(onClick = actions.onDismissDialog) {
+                        Text(text = stringResource(R.string.cancel))
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = { actions.onClearCacheConfirm(dialog.bookUrl) },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.error,
+                            contentColor = MaterialTheme.colorScheme.onError,
+                        ),
+                    ) {
+                        Text(text = stringResource(R.string.confirm))
+                    }
+                },
+            )
         }
 
         CacheDialog.ClearAllCache -> {
             AlertDialog(
-    onDismissRequest = actions.onDismissDialog,
-    title = {
-        Text(text = stringResource(R.string.clear_cache), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                        Text(
-                            text = stringResource(R.string.sure_clear_all_cache),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontFamily = fonts.body,
-                            ),
-                        )
-    },
-    dismissButton = {
-        TextButton(onClick = actions.onDismissDialog) {
-                Text(text = stringResource(R.string.cancel))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = actions.onClearAllCacheConfirm,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.error,
-                    contentColor = MaterialTheme.colorScheme.onError,
-                ),
-            ) {
-                Text(text = stringResource(R.string.confirm))
-            }
-    },
-)
+                onDismissRequest = actions.onDismissDialog,
+                title = {
+                    Text(text = stringResource(R.string.clear_cache), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+                },
+                text = {
+                    Text(
+                        text = stringResource(R.string.sure_clear_all_cache),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontFamily = fonts.body,
+                        ),
+                    )
+                },
+                dismissButton = {
+                    TextButton(onClick = actions.onDismissDialog) {
+                        Text(text = stringResource(R.string.cancel))
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = actions.onClearAllCacheConfirm,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.error,
+                            contentColor = MaterialTheme.colorScheme.onError,
+                        ),
+                    ) {
+                        Text(text = stringResource(R.string.confirm))
+                    }
+                },
+            )
         }
 
         is CacheDialog.DownloadConfirm -> {
             AlertDialog(
-    onDismissRequest = actions.onDismissDialog,
-    title = {
-        Text(text = stringResource(R.string.draw), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                        Text(
-                            text = stringResource(R.string.sure_cache_book),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontFamily = fonts.body,
-                            ),
-                        )
-    },
-    dismissButton = {
-        TextButton(onClick = actions.onDismissDialog) {
-                Text(text = stringResource(R.string.cancel))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = { actions.onDownloadConfirm(dialog.all) },
-            ) {
-                Text(text = stringResource(R.string.confirm))
-            }
-    },
-)
+                onDismissRequest = actions.onDismissDialog,
+                title = {
+                    Text(text = stringResource(R.string.draw), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+                },
+                text = {
+                    Text(
+                        text = stringResource(R.string.sure_cache_book),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontFamily = fonts.body,
+                        ),
+                    )
+                },
+                dismissButton = {
+                    TextButton(onClick = actions.onDismissDialog) {
+                        Text(text = stringResource(R.string.cancel))
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = { actions.onDownloadConfirm(dialog.all) },
+                    ) {
+                        Text(text = stringResource(R.string.confirm))
+                    }
+                },
+            )
         }
 
         is CacheDialog.ExportFileName -> {
@@ -470,22 +475,21 @@ private fun CacheDialogs(
 
         CacheDialog.ExportType -> {
             AlertDialog(
-    onDismissRequest = actions.onDismissDialog,
-    title = {
-        Text(text = stringResource(R.string.export_type), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                        M3RadioGroup(
-                            options = listOf("txt", "epub"),
-                            selectedIndex = state.menu.exportTypeIndex,
-                            onSelect = { index -> actions.onExportTypeConfirm(index) },
-                        )
-    },
-    confirmButton = {
-        TextButton(onClick = actions.onDismissDialog) { Text(text = stringResource(R.string.confirm)) }
-    },
-)
+                onDismissRequest = actions.onDismissDialog,
+                title = {
+                    Text(text = stringResource(R.string.export_type), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+                },
+                text = {
+                    M3RadioGroup(
+                        options = listOf("txt", "epub"),
+                        selectedIndex = state.menu.exportTypeIndex,
+                        onSelect = { index -> actions.onExportTypeConfirm(index) },
+                    )
+                },
+                confirmButton = {
+                    TextButton(onClick = actions.onDismissDialog) { Text(text = stringResource(R.string.confirm)) }
+                },
+            )
         }
 
         is CacheDialog.Charset -> {
@@ -526,41 +530,39 @@ private fun CacheTextInputDialog(
     onConfirm: (String) -> Unit,
     onDismiss: () -> Unit,
 ) {
-
     val fonts = LocalAppFonts.current
     var text by remember(title, initial) { mutableStateOf(initial) }
     AlertDialog(
-    onDismissRequest = onDismiss,
-    title = {
-        Text(text = title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                if (message != null) {
-                    Text(
-                        text = message,
-                        style = MaterialTheme.typography.bodyMedium.copy(
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            fontFamily = fonts.body,
-                        ),
-                    )
-                    Spacer(modifier = Modifier.height(AppSpacing.md))
-                }
-                OutlinedTextField(value = text, onValueChange = { text = it }, placeholder = { Text(text = placeholder) })
-    },
-    dismissButton = {
-        TextButton(onClick = onDismiss) {
+        onDismissRequest = onDismiss,
+        title = {
+            Text(text = title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            if (message != null) {
+                Text(
+                    text = message,
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontFamily = fonts.body,
+                    ),
+                )
+                Spacer(modifier = Modifier.height(AppSpacing.md))
+            }
+            OutlinedTextField(value = text, onValueChange = { text = it }, placeholder = { Text(text = placeholder) })
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
                 Text(text = stringResource(R.string.cancel))
             }
-    },
-    confirmButton = {
-        Button(
+        },
+        confirmButton = {
+            Button(
                 onClick = { onConfirm(text) },
             ) {
                 Text(text = stringResource(R.string.confirm))
             }
-    },
-)
+        },
+    )
 }
 
 /**
@@ -572,7 +574,6 @@ private fun SectionExportDialog(
     dialog: CacheDialog.SectionExport,
     actions: CacheActions,
 ) {
-
     val fonts = LocalAppFonts.current
     var allExport by remember(dialog) { mutableStateOf(false) }
     var fileName by remember(dialog) { mutableStateOf(dialog.fileName) }
@@ -581,91 +582,90 @@ private fun SectionExportDialog(
     var preview by remember(dialog) { mutableStateOf<String?>(null) }
 
     AlertDialog(
-    onDismissRequest = actions.onDismissDialog,
-    title = {
-        Text(text = stringResource(R.string.select_section_export), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                ScrollArea(
-                    modifier = Modifier.heightIn(max = 420.dp),
-                    // 面板内边距 16dp：把滚动条顶到面板边缘，输入框那圈 1dp 描边也不必再让位
-                    scrollbarOutset = AppSpacing.lg,
-                ) {
-                    M3RadioGroup(
-                        options = listOf(
-                            stringResource(R.string.export_all),
-                            stringResource(R.string.custom_export),
-                        ),
-                        selectedIndex = if (allExport) 0 else 1,
-                        onSelect = { index -> allExport = index == 0 },
-                    )
-                    Spacer(modifier = Modifier.height(AppSpacing.md))
-                    Text(
-                        text = stringResource(R.string.export_file_name),
-                        style = MaterialTheme.typography.bodySmall.copy(
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            fontFamily = fonts.body,
-                        ),
-                    )
-                    OutlinedTextField(value = fileName, onValueChange = {
-                            fileName = it
-                            preview = null
-                        }, enabled = !allExport, placeholder = { Text(text = "js") })
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        OutlinedButton(onClick = {
-                                preview = actions.onPreviewFileName(dialog.bookUrl, fileName)
-                            }, modifier = Modifier.height(32.dp), enabled = !allExport) { Text(text = stringResource(R.string.result_analyzed)) }
-                        if (preview != null) {
-                            Spacer(modifier = Modifier.width(AppSpacing.sm))
-                            Text(
-                                text = preview.orEmpty(),
-                                style = MaterialTheme.typography.bodySmall.copy(
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    fontFamily = fonts.body,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.weight(1f),
-                            )
-                        }
+        onDismissRequest = actions.onDismissDialog,
+        title = {
+            Text(text = stringResource(R.string.select_section_export), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            ScrollArea(
+                modifier = Modifier.heightIn(max = 420.dp),
+                // 面板内边距 16dp：把滚动条顶到面板边缘，输入框那圈 1dp 描边也不必再让位
+                scrollbarOutset = AppSpacing.lg,
+            ) {
+                M3RadioGroup(
+                    options = listOf(
+                        stringResource(R.string.export_all),
+                        stringResource(R.string.custom_export),
+                    ),
+                    selectedIndex = if (allExport) 0 else 1,
+                    onSelect = { index -> allExport = index == 0 },
+                )
+                Spacer(modifier = Modifier.height(AppSpacing.md))
+                Text(
+                    text = stringResource(R.string.export_file_name),
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontFamily = fonts.body,
+                    ),
+                )
+                OutlinedTextField(value = fileName, onValueChange = {
+                    fileName = it
+                    preview = null
+                }, enabled = !allExport, placeholder = { Text(text = "js") })
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    OutlinedButton(onClick = {
+                        preview = actions.onPreviewFileName(dialog.bookUrl, fileName)
+                    }, modifier = Modifier.height(32.dp), enabled = !allExport) { Text(text = stringResource(R.string.result_analyzed)) }
+                    if (preview != null) {
+                        Spacer(modifier = Modifier.width(AppSpacing.sm))
+                        Text(
+                            text = preview.orEmpty(),
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                fontFamily = fonts.body,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f),
+                        )
                     }
-                    Spacer(modifier = Modifier.height(AppSpacing.sm))
-                    Text(
-                        text = stringResource(R.string.file_contains_number),
-                        style = MaterialTheme.typography.bodySmall.copy(
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            fontFamily = fonts.body,
-                        ),
-                    )
-                    OutlinedTextField(value = size, onValueChange = { size = it }, enabled = !allExport, placeholder = { Text(text = "1") })
-                    Spacer(modifier = Modifier.height(AppSpacing.sm))
-                    Text(
-                        text = stringResource(R.string.export_chapter_index),
-                        style = MaterialTheme.typography.bodySmall.copy(
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            fontFamily = fonts.body,
-                        ),
-                    )
-                    OutlinedTextField(value = scope, onValueChange = { scope = it }, enabled = !allExport, placeholder = { Text(text = "1-5,8,10-18") })
                 }
-    },
-    dismissButton = {
-        TextButton(onClick = actions.onDismissDialog) {
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                Text(
+                    text = stringResource(R.string.file_contains_number),
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontFamily = fonts.body,
+                    ),
+                )
+                OutlinedTextField(value = size, onValueChange = { size = it }, enabled = !allExport, placeholder = { Text(text = "1") })
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                Text(
+                    text = stringResource(R.string.export_chapter_index),
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontFamily = fonts.body,
+                    ),
+                )
+                OutlinedTextField(value = scope, onValueChange = { scope = it }, enabled = !allExport, placeholder = { Text(text = "1-5,8,10-18") })
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = actions.onDismissDialog) {
                 Text(text = stringResource(R.string.cancel))
             }
-    },
-    confirmButton = {
-        Button(
+        },
+        confirmButton = {
+            Button(
                 onClick = {
-                            actions.onSectionExportConfirm(
-                                dialog,
-                                CacheSectionForm(allExport, fileName, size, scope),
-                            )
-                        },
+                    actions.onSectionExportConfirm(
+                        dialog,
+                        CacheSectionForm(allExport, fileName, size, scope),
+                    )
+                },
             ) {
                 Text(text = stringResource(R.string.confirm))
             }
-    },
-)
+        },
+    )
 }

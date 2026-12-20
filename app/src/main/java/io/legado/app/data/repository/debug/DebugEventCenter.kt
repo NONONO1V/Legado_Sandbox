@@ -28,7 +28,7 @@ object DebugEventCenter {
     private val _eventFlow = MutableSharedFlow<DebugEvent>(
         replay = 0,
         extraBufferCapacity = 256,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /** 对外暴露的只读事件流 */
@@ -50,7 +50,7 @@ object DebugEventCenter {
     suspend fun emit(event: DebugEvent) {
         val boundedEvent = event.copy(
             message = event.message.limitForEvent(MAX_MESSAGE_CHARS),
-            detail = event.detail?.limitForEvent(MAX_DETAIL_CHARS)
+            detail = event.detail?.limitForEvent(MAX_DETAIL_CHARS),
         )
         synchronized(_events) {
             _events.addFirst(boundedEvent)
@@ -69,22 +69,18 @@ object DebugEventCenter {
     /**
      * 获取最近的N条日志
      */
-    fun getRecentLogs(limit: Int = MAX_EVENTS): List<DebugEvent> {
-        return synchronized(_events) {
-            _events.take(limit)
-        }
+    fun getRecentLogs(limit: Int = MAX_EVENTS): List<DebugEvent> = synchronized(_events) {
+        _events.take(limit)
     }
 
     /**
      * 获取所有分类的最新一条日志
      */
-    fun getLatestLogByCategory(): Map<io.legado.app.model.debug.DebugCategory, DebugEvent> {
-        return synchronized(_events) {
-            _events
-                .filter { it.category != io.legado.app.model.debug.DebugCategory.ALL }
-                .groupBy { it.category }
-                .mapValues { (_, events) -> events.first() }
-        }
+    fun getLatestLogByCategory(): Map<io.legado.app.model.debug.DebugCategory, DebugEvent> = synchronized(_events) {
+        _events
+            .filter { it.category != io.legado.app.model.debug.DebugCategory.ALL }
+            .groupBy { it.category }
+            .mapValues { (_, events) -> events.first() }
     }
 
     /**
@@ -92,14 +88,12 @@ object DebugEventCenter {
      */
     fun getLogsByCategory(
         category: io.legado.app.model.debug.DebugCategory,
-        limit: Int = MAX_EVENTS
-    ): List<DebugEvent> {
-        return synchronized(_events) {
-            if (category == io.legado.app.model.debug.DebugCategory.ALL) {
-                _events.take(limit)
-            } else {
-                _events.filter { it.category == category }.take(limit)
-            }
+        limit: Int = MAX_EVENTS,
+    ): List<DebugEvent> = synchronized(_events) {
+        if (category == io.legado.app.model.debug.DebugCategory.ALL) {
+            _events.take(limit)
+        } else {
+            _events.filter { it.category == category }.take(limit)
         }
     }
 
@@ -108,22 +102,18 @@ object DebugEventCenter {
      */
     fun getLogsByMinLevel(
         level: io.legado.app.model.debug.DebugLevel,
-        limit: Int = MAX_EVENTS
-    ): List<DebugEvent> {
-        return synchronized(_events) {
-            _events
-                .filter { it.level.priority >= level.priority }
-                .take(limit)
-        }
+        limit: Int = MAX_EVENTS,
+    ): List<DebugEvent> = synchronized(_events) {
+        _events
+            .filter { it.level.priority >= level.priority }
+            .take(limit)
     }
 
     /**
      * 按traceId查询关联日志
      */
-    fun getLogsByTraceId(traceId: String): List<DebugEvent> {
-        return synchronized(_events) {
-            _events.filter { it.traceId == traceId }
-        }
+    fun getLogsByTraceId(traceId: String): List<DebugEvent> = synchronized(_events) {
+        _events.filter { it.traceId == traceId }
     }
 
     /**
@@ -155,56 +145,56 @@ object DebugEventCenter {
     fun exportToJson(): String {
         val gson = Gson()
         return synchronized(_events) {
-            gson.toJson(_events.map { event ->
-                mapOf(
-                    "id" to event.id,
-                    "time" to event.time,
-                    "level" to event.level.name,
-                    "category" to event.category.name,
-                    "message" to event.message,
-                    "detail" to event.detail,
-                    "url" to event.url,
-                    "statusCode" to event.statusCode,
-                    "duration" to event.duration
-                )
-            })
+            gson.toJson(
+                _events.map { event ->
+                    mapOf(
+                        "id" to event.id,
+                        "time" to event.time,
+                        "level" to event.level.name,
+                        "category" to event.category.name,
+                        "message" to event.message,
+                        "detail" to event.detail,
+                        "url" to event.url,
+                        "statusCode" to event.statusCode,
+                        "duration" to event.duration,
+                    )
+                },
+            )
         }
     }
 
     /**
      * 导出为纯文本格式
      */
-    fun exportToText(): String {
-        return synchronized(_events) {
-            buildString {
-                append("=== 调试日志导出 ===\n")
-                append("导出时间: ${java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(java.util.Date())}\n")
-                append("总条数: ${_events.size}\n\n")
+    fun exportToText(): String = synchronized(_events) {
+        buildString {
+            append("=== 调试日志导出 ===\n")
+            append("导出时间: ${java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(java.util.Date())}\n")
+            append("总条数: ${_events.size}\n\n")
 
-                _events.forEachIndexed { index, event ->
-                    append("--- [${index + 1}] ---\n")
-                    append("[${event.level.displayName}] [${event.category.displayName}]\n")
-                    append("时间: ${java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS").format(java.util.Date(event.time))}\n")
-                    append("消息: ${event.message}\n")
+            _events.forEachIndexed { index, event ->
+                append("--- [${index + 1}] ---\n")
+                append("[${event.level.displayName}] [${event.category.displayName}]\n")
+                append("时间: ${java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS").format(java.util.Date(event.time))}\n")
+                append("消息: ${event.message}\n")
 
-                    event.url?.let { append("URL: $it\n") }
-                    event.method?.let { append("方法: $it\n") }
-                    event.statusCode?.let { append("状态码: $it\n") }
-                    event.duration?.let { append("耗时: ${it}ms\n") }
-                    event.sourceName?.let { append("书源: $it\n") }
-                    event.sourceUrl?.let { append("书源URL: $it\n") }
-                    event.traceId?.let { append("TraceID: $it\n") }
+                event.url?.let { append("URL: $it\n") }
+                event.method?.let { append("方法: $it\n") }
+                event.statusCode?.let { append("状态码: $it\n") }
+                event.duration?.let { append("耗时: ${it}ms\n") }
+                event.sourceName?.let { append("书源: $it\n") }
+                event.sourceUrl?.let { append("书源URL: $it\n") }
+                event.traceId?.let { append("TraceID: $it\n") }
 
-                    event.detail?.let {
-                        append("\n详情:\n$it\n")
-                    }
-
-                    event.throwable?.let {
-                        append("\n异常:\n${it.stackTraceToString()}\n")
-                    }
-
-                    append("\n")
+                event.detail?.let {
+                    append("\n详情:\n$it\n")
                 }
+
+                event.throwable?.let {
+                    append("\n异常:\n${it.stackTraceToString()}\n")
+                }
+
+                append("\n")
             }
         }
     }

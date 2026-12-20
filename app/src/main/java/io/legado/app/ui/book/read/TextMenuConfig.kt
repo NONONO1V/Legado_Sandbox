@@ -49,7 +49,7 @@ object TextMenuConfig {
         val name: String,
         val id: Int,
         val nameResId: Int,
-        val defaultVisible: Boolean = true
+        val defaultVisible: Boolean = true,
     )
 
     /**
@@ -68,7 +68,7 @@ object TextMenuConfig {
         MenuItemInfo("menu_highlight_rule", R.id.menu_highlight_rule, R.string.menu_highlight_rule),
         MenuItemInfo("menu_search_content", R.id.menu_search_content, R.string.search_content),
         MenuItemInfo("menu_browser", R.id.menu_browser, R.string.browser),
-        MenuItemInfo("menu_share_str", R.id.menu_share_str, R.string.share)
+        MenuItemInfo("menu_share_str", R.id.menu_share_str, R.string.share),
     )
 
     /** name -> id 映射，用于把持久化的稳定标识还原为当前构建的 ID */
@@ -111,9 +111,7 @@ object TextMenuConfig {
     /**
      * 获取菜单项排序（ID列表）
      */
-    fun getMenuItemOrder(context: Context): List<Int> {
-        return getOrderNames(context).mapNotNull { idOf(context, it) }
-    }
+    fun getMenuItemOrder(context: Context): List<Int> = getOrderNames(context).mapNotNull { idOf(context, it) }
 
     /**
      * 读取排序存储，返回稳定标识（资源名）列表。
@@ -134,9 +132,7 @@ object TextMenuConfig {
         context.putPrefString(PreferKey.textMenuItemOrder, GSON.toJson(names))
     }
 
-    fun getDefaultMenuTitle(context: Context, item: MenuItemInfo): String {
-        return context.getString(item.nameResId)
-    }
+    fun getDefaultMenuTitle(context: Context, item: MenuItemInfo): String = context.getString(item.nameResId)
 
     fun getCustomMenuTitles(context: Context): Map<Int, String> {
         val json = context.getPrefString(PreferKey.textMenuCustomTitles)
@@ -148,18 +144,14 @@ object TextMenuConfig {
             ?: emptyMap()
     }
 
-    fun getCustomMenuTitle(context: Context, itemId: Int): String? {
-        return getCustomMenuTitles(context)[itemId]?.takeIf { it.isNotBlank() }
-    }
+    fun getCustomMenuTitle(context: Context, itemId: Int): String? = getCustomMenuTitles(context)[itemId]?.takeIf { it.isNotBlank() }
 
-    fun getMenuTitle(context: Context, item: MenuItemInfo): String {
-        return getCustomMenuTitle(context, item.id) ?: getDefaultMenuTitle(context, item)
-    }
+    fun getMenuTitle(context: Context, item: MenuItemInfo): String = getCustomMenuTitle(context, item.id) ?: getDefaultMenuTitle(context, item)
 
     fun setCustomMenuTitle(context: Context, itemId: Int, title: String?) {
         val name = nameOf(context, itemId) ?: return
         val titles = GSON.fromJsonObject<Map<String, String>>(
-            context.getPrefString(PreferKey.textMenuCustomTitles)
+            context.getPrefString(PreferKey.textMenuCustomTitles),
         ).getOrNull()?.toMutableMap() ?: mutableMapOf()
         val normalizedTitle = title?.trim().orEmpty()
         if (normalizedTitle.isBlank()) {
@@ -170,17 +162,15 @@ object TextMenuConfig {
         context.putPrefString(PreferKey.textMenuCustomTitles, GSON.toJson(titles))
     }
 
-    fun getTextMenuVisibleCount(context: Context): Int {
-        return context.getPrefInt(
-            PreferKey.textMenuVisibleCount,
-            DEFAULT_VISIBLE_COUNT
-        ).coerceIn(MIN_VISIBLE_COUNT, MAX_VISIBLE_COUNT)
-    }
+    fun getTextMenuVisibleCount(context: Context): Int = context.getPrefInt(
+        PreferKey.textMenuVisibleCount,
+        DEFAULT_VISIBLE_COUNT,
+    ).coerceIn(MIN_VISIBLE_COUNT, MAX_VISIBLE_COUNT)
 
     fun setTextMenuVisibleCount(context: Context, count: Int) {
         context.putPrefInt(
             PreferKey.textMenuVisibleCount,
-            count.coerceIn(MIN_VISIBLE_COUNT, MAX_VISIBLE_COUNT)
+            count.coerceIn(MIN_VISIBLE_COUNT, MAX_VISIBLE_COUNT),
         )
     }
 
@@ -229,15 +219,13 @@ object TextMenuConfig {
         setHiddenMenuItemIds(context, hiddenIds)
         val newState = !isCurrentlyHidden
         Log.d(TAG, "toggleMenuItem: newState=$newState")
-        return newState  // 返回切换后的状态
+        return newState // 返回切换后的状态
     }
 
     /**
      * 检查菜单项是否被隐藏
      */
-    fun isMenuItemHidden(context: Context, itemId: Int): Boolean {
-        return itemId in getHiddenMenuItemIds(context)
-    }
+    fun isMenuItemHidden(context: Context, itemId: Int): Boolean = itemId in getHiddenMenuItemIds(context)
 
     /**
      * 重置为默认配置（所有菜单项都显示）
@@ -256,18 +244,14 @@ object TextMenuConfig {
      * 生成其他应用菜单项的唯一标识
      * 格式：包名/类名（本身即跨版本稳定）
      */
-    fun getProcessTextItemKey(packageName: String, className: String): String {
-        return "$packageName/$className"
-    }
+    fun getProcessTextItemKey(packageName: String, className: String): String = "$packageName/$className"
 
     fun getCustomProcessTextTitles(context: Context): Map<String, String> {
         val json = context.getPrefString(PreferKey.processTextCustomTitles)
         return GSON.fromJsonObject<Map<String, String>>(json).getOrNull() ?: emptyMap()
     }
 
-    fun getCustomProcessTextTitle(context: Context, key: String): String? {
-        return getCustomProcessTextTitles(context)[key]?.takeIf { it.isNotBlank() }
-    }
+    fun getCustomProcessTextTitle(context: Context, key: String): String? = getCustomProcessTextTitles(context)[key]?.takeIf { it.isNotBlank() }
 
     fun setCustomProcessTextTitle(context: Context, key: String, title: String?) {
         val titles = getCustomProcessTextTitles(context).toMutableMap()

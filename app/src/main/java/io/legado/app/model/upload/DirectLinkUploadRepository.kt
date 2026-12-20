@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.Flow
 
 /**
  * 直链上传数据仓库
- * 
+ *
  * 封装数据访问逻辑，提供统一的数据操作接口
  * 遵循 Repository 模式，隔离数据源和业务逻辑
  */
@@ -21,21 +21,21 @@ class DirectLinkUploadRepository {
 
     /**
      * 获取所有规则（响应式）
-     * 
+     *
      * @return 规则列表的Flow流
      */
     fun getRules(): Flow<List<DirectLinkUploadRule>> = ruleDao.flowAll()
 
     /**
      * 获取所有规则（一次性）
-     * 
+     *
      * @return 规则列表
      */
     suspend fun getAllRules(): List<DirectLinkUploadRule> = ruleDao.getAll()
 
     /**
      * 根据ID获取规则
-     * 
+     *
      * @param id 规则ID
      * @return 规则对象，如果不存在则返回null
      */
@@ -44,7 +44,7 @@ class DirectLinkUploadRepository {
     /**
      * 获取默认规则
      * 优先返回标记为默认的规则，如果没有则返回第一个规则
-     * 
+     *
      * @return 默认规则，如果没有规则则返回null
      */
     suspend fun getDefaultRule(): DirectLinkUploadRule? {
@@ -59,7 +59,7 @@ class DirectLinkUploadRepository {
 
     /**
      * 添加规则
-     * 
+     *
      * @param rule 要添加的规则
      */
     suspend fun addRule(rule: DirectLinkUploadRule) {
@@ -68,7 +68,7 @@ class DirectLinkUploadRepository {
 
     /**
      * 更新规则
-     * 
+     *
      * @param rule 要更新的规则
      */
     suspend fun updateRule(rule: DirectLinkUploadRule) {
@@ -77,7 +77,7 @@ class DirectLinkUploadRepository {
 
     /**
      * 删除规则
-     * 
+     *
      * @param rule 要删除的规则
      */
     suspend fun deleteRule(rule: DirectLinkUploadRule) {
@@ -86,7 +86,7 @@ class DirectLinkUploadRepository {
 
     /**
      * 设置默认规则
-     * 
+     *
      * @param ruleId 规则ID
      */
     suspend fun setDefaultRule(ruleId: Long) {
@@ -95,7 +95,7 @@ class DirectLinkUploadRepository {
 
     /**
      * 增加规则的上传次数
-     * 
+     *
      * @param ruleId 规则ID
      */
     suspend fun incrementUploadCount(ruleId: Long) {
@@ -104,7 +104,7 @@ class DirectLinkUploadRepository {
 
     /**
      * 获取所有历史记录（响应式）
-     * 
+     *
      * @return 历史记录列表的Flow流
      */
     fun getHistories(): Flow<List<UploadHistory>> = historyDao.flowAll()
@@ -112,32 +112,30 @@ class DirectLinkUploadRepository {
     /**
      * 获取所有历史记录（带规则名称，响应式）
      * 关联查询规则表，获取最新的规则名称
-     * 
+     *
      * @return 历史记录与规则名称的关联列表的Flow流
      */
     fun getHistoriesWithRule(): Flow<List<UploadHistoryWithRule>> = historyDao.flowAllWithRule()
 
     /**
      * 根据规则ID获取历史记录（响应式）
-     * 
+     *
      * @param ruleId 规则ID
      * @return 历史记录列表的Flow流
      */
-    fun getHistoriesByRule(ruleId: Long): Flow<List<UploadHistory>> = 
-        historyDao.flowByRuleId(ruleId)
+    fun getHistoriesByRule(ruleId: Long): Flow<List<UploadHistory>> = historyDao.flowByRuleId(ruleId)
 
     /**
      * 搜索历史记录
-     * 
+     *
      * @param keyword 搜索关键词
      * @return 匹配的历史记录列表的Flow流
      */
-    fun searchHistories(keyword: String): Flow<List<UploadHistory>> = 
-        historyDao.flowSearch(keyword)
+    fun searchHistories(keyword: String): Flow<List<UploadHistory>> = historyDao.flowSearch(keyword)
 
     /**
      * 添加历史记录
-     * 
+     *
      * @param history 要添加的历史记录
      */
     suspend fun addHistory(history: UploadHistory) {
@@ -146,7 +144,7 @@ class DirectLinkUploadRepository {
 
     /**
      * 删除历史记录
-     * 
+     *
      * @param history 要删除的历史记录
      */
     suspend fun deleteHistory(history: UploadHistory) {
@@ -155,14 +153,14 @@ class DirectLinkUploadRepository {
 
     /**
      * 清除所有历史记录
-     * 
+     *
      * @return 删除的记录数
      */
     suspend fun clearAllHistories(): Int = historyDao.deleteAll()
 
     /**
      * 删除指定天数之前的历史记录
-     * 
+     *
      * @param days 天数
      * @return 删除的记录数
      */
@@ -173,7 +171,7 @@ class DirectLinkUploadRepository {
 
     /**
      * 获取上传统计信息
-     * 
+     *
      * @return 上传统计数据
      */
     suspend fun getUploadStats(): UploadStats {
@@ -184,7 +182,7 @@ class DirectLinkUploadRepository {
             totalCount = totalCount,
             successCount = successCount,
             failedCount = totalCount - successCount,
-            totalSize = totalSize
+            totalSize = totalSize,
         )
     }
 
@@ -205,7 +203,7 @@ class DirectLinkUploadRepository {
                 summary = oldRule.summary,
                 compress = oldRule.compress,
                 isDefault = true,
-                sortOrder = 0
+                sortOrder = 0,
             )
             ruleDao.insert(newRule)
 
@@ -231,7 +229,7 @@ class DirectLinkUploadRepository {
                 summary = rule.summary,
                 compress = rule.compress,
                 sortOrder = index,
-                isDefault = index == 0  // 第一个规则设为默认
+                isDefault = index == 0, // 第一个规则设为默认
             )
         }.filter { it.uploadUrl !in existingUrls }
 
@@ -244,7 +242,7 @@ class DirectLinkUploadRepository {
 
 /**
  * 上传统计数据类
- * 
+ *
  * @property totalCount 总上传次数
  * @property successCount 成功次数
  * @property failedCount 失败次数
@@ -254,5 +252,5 @@ data class UploadStats(
     val totalCount: Int,
     val successCount: Int,
     val failedCount: Int,
-    val totalSize: Long
+    val totalSize: Long,
 )

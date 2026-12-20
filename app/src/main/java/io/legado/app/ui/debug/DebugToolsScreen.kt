@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.debug
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Surface
@@ -32,7 +33,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -40,9 +40,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import io.legado.app.ui.theme.AppIcons
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.ui.Alignment
 
 data class DebugTool(
@@ -104,19 +102,21 @@ fun DebugToolsScreen(
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                ),
-                title = { Column {
-                            Text(text = stringResource(R.string.debug_tools), style = MaterialTheme.typography.titleLarge, maxLines = 1)
-                            Text(text = stringResource(R.string.debug_tools_desc), style = MaterialTheme.typography.labelSmall, maxLines = 1)
-                        } },
-                navigationIcon = {
-                        IconButton(onClick = onBackClick) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                        }
-                    },
-            )
+            colors = TopAppBarDefaults.topAppBarColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer,
+            ),
+            title = {
+                Column {
+                    Text(text = stringResource(R.string.debug_tools), style = MaterialTheme.typography.titleLarge, maxLines = 1)
+                    Text(text = stringResource(R.string.debug_tools_desc), style = MaterialTheme.typography.labelSmall, maxLines = 1)
+                }
+            },
+            navigationIcon = {
+                IconButton(onClick = onBackClick) {
+                    Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                }
+            },
+        )
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
@@ -131,59 +131,60 @@ fun DebugToolsScreen(
                     shape = MaterialTheme.shapes.medium,
                 ) {
                     Column {
-
-                    tools.forEachIndexed { index, tool ->
-                        ListItem(
-                            headlineContent = {
-                                Text(
-                                    text = stringResource(tool.titleRes),
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        fontWeight = FontWeight.Medium,
-                                    ),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            },
-                            supportingContent = (stringResource(tool.descRes))?.takeIf { it.isNotBlank() }?.let { sub -> {
-                                Text(
-                                    text = sub,
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    ),
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            } },
-                            leadingContent = {
-                                Icon(
-                                    imageVector = tool.icon,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(AppIcons.md),
-                                )
-                            },
-                            trailingContent = {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
+                        tools.forEachIndexed { index, tool ->
+                            ListItem(
+                                headlineContent = {
+                                    Text(
+                                        text = stringResource(tool.titleRes),
+                                        style = MaterialTheme.typography.bodyMedium.copy(
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            fontWeight = FontWeight.Medium,
+                                        ),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                },
+                                supportingContent = (stringResource(tool.descRes))?.takeIf { it.isNotBlank() }?.let { sub ->
+                                    {
+                                        Text(
+                                            text = sub,
+                                            style = MaterialTheme.typography.bodySmall.copy(
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            ),
+                                            maxLines = 2,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                    }
+                                },
+                                leadingContent = {
                                     Icon(
-                                        imageVector = Icons.Outlined.ChevronRight,
+                                        imageVector = tool.icon,
                                         contentDescription = null,
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.size(AppIcons.sm),
+                                        modifier = Modifier.size(AppIcons.md),
                                     )
-                                }
-                            },
-                            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            modifier = Modifier.clickable(
-                                enabled = true,
-                                onClick = {
-                                context.startActivity(Intent(context, tool.activityClass))
-                            },
-                            ),
-                        )
+                                },
+                                trailingContent = {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Icon(
+                                            imageVector = Icons.Outlined.ChevronRight,
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.size(AppIcons.sm),
+                                        )
+                                    }
+                                },
+                                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                                modifier = Modifier.clickable(
+                                    enabled = true,
+                                    onClick = {
+                                        context.startActivity(Intent(context, tool.activityClass))
+                                    },
+                                ),
+                            )
+                        }
                     }
-                    }
-    }
+                }
             }
         }
     }

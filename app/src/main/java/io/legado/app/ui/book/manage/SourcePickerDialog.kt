@@ -135,8 +135,8 @@ class SourcePickerDialog : BaseComposeDialogFragment() {
             },
         ) {
             OutlinedTextField(value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(), leadingIcon = {
-                    Icon(imageVector = Icons.Outlined.Search, contentDescription = null)
-                }, placeholder = { Text(text = stringResource(R.string.search_book_source)) })
+                Icon(imageVector = Icons.Outlined.Search, contentDescription = null)
+            }, placeholder = { Text(text = stringResource(R.string.search_book_source)) })
             Spacer(modifier = Modifier.height(AppSpacing.sm))
             if (sources.isEmpty()) {
                 run {

@@ -25,7 +25,9 @@ internal class JsLibraryBundle private constructor(
             if (!root.isJsonObject) return null
             val obj = root.asJsonObject
             val format = obj.get("format")
-            if (format == null || !format.isJsonPrimitive || !format.asJsonPrimitive.isString ||
+            if (format == null ||
+                !format.isJsonPrimitive ||
+                !format.asJsonPrimitive.isString ||
                 !format.asString.startsWith("legado.js.library/")
             ) {
                 return null
@@ -36,7 +38,7 @@ internal class JsLibraryBundle private constructor(
             }
             require(
                 obj.keySet().containsAll(setOf("format", "scripts", "resources")) &&
-                    obj.keySet().all { it in setOf("format", "scripts", "resources", "builtins") }
+                    obj.keySet().all { it in setOf("format", "scripts", "resources", "builtins") },
             ) {
                 "Invalid jsLib bundle fields"
             }
@@ -45,11 +47,13 @@ internal class JsLibraryBundle private constructor(
             val builtins = obj.get("builtins")
             if (builtins != null) {
                 require(
-                    builtins.isJsonArray && builtins.asJsonArray.size() <= 1 &&
+                    builtins.isJsonArray &&
+                        builtins.asJsonArray.size() <= 1 &&
                         builtins.asJsonArray.all {
-                            it.isJsonPrimitive && it.asJsonPrimitive.isString &&
+                            it.isJsonPrimitive &&
+                                it.asJsonPrimitive.isString &&
                                 it.asString == "cryptoJS"
-                        }
+                        },
                 ) { "Invalid jsLib bundle builtins" }
             }
             val scripts = obj.get("scripts")

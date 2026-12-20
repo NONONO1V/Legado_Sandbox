@@ -20,5 +20,4 @@ object InnerBrowserLinkResolver : LinkResolver {
             view.context.openUrl(link)
         }
     }
-
 }

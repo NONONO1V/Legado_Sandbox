@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.main.rss.compose
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -84,47 +85,47 @@ internal fun LegacyRssContent(
             Column {
                 val topBarColors = pageTopBarColors(transparentWhenWallpaper = true, elevated = true)
                 TopAppBar(
-                        colors = TopAppBarDefaults.topAppBarColors(
-                            containerColor = topBarColors.containerColor,
-                            scrolledContainerColor = topBarColors.containerColor,
-                            navigationIconContentColor = topBarColors.contentColor,
-                            titleContentColor = topBarColors.contentColor,
-                            actionIconContentColor = topBarColors.contentColor,
-                        ),
-                        title = { Text(text = stringResource(R.string.rss), style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), maxLines = 1) },
-                        navigationIcon = mainTopBarNavIcon(),
-                        actions = {
-                                        // 一级：三点菜单。分组错开状态后锚在同一个 Box 上，原地替换展开
-                                        Box {
-                                            IconButton(onClick = { menu = LegacyRssMenu.More }) {
-                                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more), modifier = Modifier.size(AppIcons.lg))
-                                            }
-                                            DropdownMenu(expanded = menu == LegacyRssMenu.More, onDismissRequest = { menu = LegacyRssMenu.None }) {
-                                                DropdownMenuItem(onClick = {
-                                                        menu = LegacyRssMenu.None
-                                                        onReadRecord()
-                                                    }, text = { Text(text = stringResource(R.string.history)) })
-                                                DropdownMenuItem(onClick = {
-                                                        menu = LegacyRssMenu.None
-                                                        onFavorites()
-                                                    }, text = { Text(text = stringResource(R.string.favorite)) })
-                                                if (groupNames.isNotEmpty()) {
-                                                    DropdownMenuItem(onClick = { menu = LegacyRssMenu.Group }, text = { Text(text = stringResource(R.string.group)) })
-                                                }
-                                                HorizontalDivider()
-                                                DropdownMenuItem(onClick = {
-                                                        menu = LegacyRssMenu.None
-                                                        onSwitchModern()
-                                                    }, text = { Text(text = stringResource(R.string.switch_to_new_rss)) })
-                                            }
-                                            DropdownMenu(expanded = menu == LegacyRssMenu.Group, onDismissRequest = { menu = LegacyRssMenu.None }) {
-                                                groupNames.forEach { name ->
-                                                    DropdownMenuItem(text = { Text(name) }, leadingIcon = { RadioButton(selected = name == selectedGroup, onClick = {}) }, onClick = { onGroupSelect(name) })
-                                                }
-                                            }
-                                        }
-                                    },
-                    )
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = topBarColors.containerColor,
+                        scrolledContainerColor = topBarColors.containerColor,
+                        navigationIconContentColor = topBarColors.contentColor,
+                        titleContentColor = topBarColors.contentColor,
+                        actionIconContentColor = topBarColors.contentColor,
+                    ),
+                    title = { Text(text = stringResource(R.string.rss), style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), maxLines = 1) },
+                    navigationIcon = mainTopBarNavIcon(),
+                    actions = {
+                        // 一级：三点菜单。分组错开状态后锚在同一个 Box 上，原地替换展开
+                        Box {
+                            IconButton(onClick = { menu = LegacyRssMenu.More }) {
+                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more), modifier = Modifier.size(AppIcons.lg))
+                            }
+                            DropdownMenu(expanded = menu == LegacyRssMenu.More, onDismissRequest = { menu = LegacyRssMenu.None }) {
+                                DropdownMenuItem(onClick = {
+                                    menu = LegacyRssMenu.None
+                                    onReadRecord()
+                                }, text = { Text(text = stringResource(R.string.history)) })
+                                DropdownMenuItem(onClick = {
+                                    menu = LegacyRssMenu.None
+                                    onFavorites()
+                                }, text = { Text(text = stringResource(R.string.favorite)) })
+                                if (groupNames.isNotEmpty()) {
+                                    DropdownMenuItem(onClick = { menu = LegacyRssMenu.Group }, text = { Text(text = stringResource(R.string.group)) })
+                                }
+                                HorizontalDivider()
+                                DropdownMenuItem(onClick = {
+                                    menu = LegacyRssMenu.None
+                                    onSwitchModern()
+                                }, text = { Text(text = stringResource(R.string.switch_to_new_rss)) })
+                            }
+                            DropdownMenu(expanded = menu == LegacyRssMenu.Group, onDismissRequest = { menu = LegacyRssMenu.None }) {
+                                groupNames.forEach { name ->
+                                    DropdownMenuItem(text = { Text(name) }, leadingIcon = { RadioButton(selected = name == selectedGroup, onClick = {}) }, onClick = { onGroupSelect(name) })
+                                }
+                            }
+                        }
+                    },
+                )
                 // 外面一律不补内边距：AppSearchBar 自带「左右 16dp、上下 8dp」，
                 // 再套一层会让搜索框比下面的订阅源格子窄一圈，看着别扭
                 AppSearchBar(

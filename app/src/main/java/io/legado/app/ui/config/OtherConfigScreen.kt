@@ -741,11 +741,11 @@ fun OtherConfigScreen(onBack: () -> Unit) {
 
             PreferKey.shrinkDatabase -> uiState = uiState.copy(
                 dialog = OtherConfigDialog.Confirm(
-                key = ConfirmKey.ShrinkDatabase,
-                title = context.getString(R.string.shrink_database),
-                // 标题已经说明动作，描述再写一遍「确定」是冗余，这里留空由弹窗省掉 text 槽位
-                message = null,
-                confirmText = context.getString(R.string.sure),
+                    key = ConfirmKey.ShrinkDatabase,
+                    title = context.getString(R.string.shrink_database),
+                    // 标题已经说明动作，描述再写一遍「确定」是冗余，这里留空由弹窗省掉 text 槽位
+                    message = null,
+                    confirmText = context.getString(R.string.sure),
                     destructive = true,
                 ),
             )
@@ -802,11 +802,11 @@ fun OtherConfigScreen(onBack: () -> Unit) {
                     ) {
                         entries.forEachIndexed { index, label ->
                             DropdownMenuItem(text = { Text(label) }, leadingIcon = { RadioButton(selected = values.getOrNull(index) == current, onClick = {}) }, onClick = {
-                                    context.putPrefString(key, values.getOrNull(index).orEmpty())
-                                    expandedChoice = null
-                                    uiState = uiState.copy(dialog = null)
-                                    syncUiState()
-                                })
+                                context.putPrefString(key, values.getOrNull(index).orEmpty())
+                                expandedChoice = null
+                                uiState = uiState.copy(dialog = null)
+                                syncUiState()
+                            })
                         }
                     }
                 }

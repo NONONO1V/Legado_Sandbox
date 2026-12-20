@@ -54,7 +54,6 @@ fun CacheItemCard(
     onDetailClearClick: (String) -> Unit,
     onOpenPathClick: (String) -> Unit,
 ) {
-
     val shape = RoundedCornerShape(appRadius())
     // 展开态用主色描边标出当前项，其余用主题边框
     val borderColor = if (item.isExpanded) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
@@ -225,7 +224,6 @@ private fun CacheDetailItem(
     onClearClick: () -> Unit,
     onOpenPathClick: (String) -> Unit,
 ) {
-
     val shape = RoundedCornerShape(appRadius())
     Row(
         modifier = Modifier

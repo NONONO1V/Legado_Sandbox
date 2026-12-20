@@ -15,5 +15,5 @@ data class ReplaceBook(
     val wordCount: String? = null,
     val latestChapterTitle: String? = null,
     val tocUrl: String = "",
-    val originOrder: Int = 0
-    )
+    val originOrder: Int = 0,
+)

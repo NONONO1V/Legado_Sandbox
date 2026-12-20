@@ -22,7 +22,7 @@ class LegadoDataUrlLoader : ModelLoader<String, InputStream> {
         model: String,
         width: Int,
         height: Int,
-        options: Options
+        options: Options,
     ): ModelLoader.LoadData<InputStream>? {
         if (options.get(OkHttpModelLoader.mangaOption) == false) {
             return null
@@ -30,9 +30,7 @@ class LegadoDataUrlLoader : ModelLoader<String, InputStream> {
         return ModelLoader.LoadData(ObjectKey(model), LegadoDataUrlFetcher(model))
     }
 
-    override fun handles(model: String): Boolean {
-        return model.startsWith("data:")
-    }
+    override fun handles(model: String): Boolean = model.startsWith("data:")
 
     class LegadoDataUrlFetcher(private val model: String) : DataFetcher<InputStream> {
 
@@ -40,16 +38,21 @@ class LegadoDataUrlLoader : ModelLoader<String, InputStream> {
 
         override fun loadData(
             priority: Priority,
-            callback: DataFetcher.DataCallback<in InputStream>
+            callback: DataFetcher.DataCallback<in InputStream>,
         ) {
             try {
                 val bytes = AnalyzeUrl(
-                    model, source = ReadManga.bookSource,
-                    coroutineContext = coroutineContext
+                    model,
+                    source = ReadManga.bookSource,
+                    coroutineContext = coroutineContext,
                 ).getByteArray()
                 val decoded = runScriptWithContext(coroutineContext) {
                     ImageUtils.decode(
-                        model, bytes, isCover = false, ReadManga.bookSource, ReadManga.book
+                        model,
+                        bytes,
+                        isCover = false,
+                        ReadManga.bookSource,
+                        ReadManga.book,
                     )?.inputStream()
                 }
                 if (decoded == null) {
@@ -69,24 +72,16 @@ class LegadoDataUrlLoader : ModelLoader<String, InputStream> {
             coroutineContext.cancel()
         }
 
-        override fun getDataClass(): Class<InputStream> {
-            return InputStream::class.java
-        }
+        override fun getDataClass(): Class<InputStream> = InputStream::class.java
 
-        override fun getDataSource(): DataSource {
-            return DataSource.LOCAL
-        }
-
+        override fun getDataSource(): DataSource = DataSource.LOCAL
     }
 
     class Factory : ModelLoaderFactory<String, InputStream> {
-        override fun build(multiFactory: MultiModelLoaderFactory): ModelLoader<String, InputStream> {
-            return LegadoDataUrlLoader()
-        }
+        override fun build(multiFactory: MultiModelLoaderFactory): ModelLoader<String, InputStream> = LegadoDataUrlLoader()
 
         override fun teardown() {
             // do nothing
         }
     }
-
 }

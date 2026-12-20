@@ -15,7 +15,7 @@ enum class TtsEngineType {
     SCRIPT,
 
     @SerializedName("offline")
-    OFFLINE
+    OFFLINE,
 }
 
 const val DEFAULT_TTS_PREVIEW_TEXT = "前不见古人，后不见来者。念天地之悠悠，独怆然而涕下。"
@@ -36,7 +36,7 @@ data class TtsVoice(
     @SerializedName("sample_text")
     val sampleText: String? = null,
     @SerializedName("extra")
-    val extra: JsonObject? = null
+    val extra: JsonObject? = null,
 )
 
 data class TtsSynthesisParams(
@@ -65,10 +65,9 @@ data class TtsVoicePlaybackParams(
         pitchRatio = pitchRatio.coerceIn(MIN_PITCH_RATIO, MAX_PITCH_RATIO),
     )
 
-    fun isNeutral(): Boolean =
-        abs(speedRatio - 1f) < CLOSE_THRESHOLD &&
-            abs(volumeGain - 1f) < CLOSE_THRESHOLD &&
-            abs(pitchRatio - 1f) < CLOSE_THRESHOLD
+    fun isNeutral(): Boolean = abs(speedRatio - 1f) < CLOSE_THRESHOLD &&
+        abs(volumeGain - 1f) < CLOSE_THRESHOLD &&
+        abs(pitchRatio - 1f) < CLOSE_THRESHOLD
 
     companion object {
         const val MIN_SPEED_RATIO = 0.1f
@@ -91,7 +90,7 @@ data class TtsSynthesisContext(
     @SerializedName("performance_instruction")
     val performanceInstruction: String = "",
     @SerializedName("expressive")
-    val expressive: TtsExpressiveContext? = null
+    val expressive: TtsExpressiveContext? = null,
 ) {
     object Mode {
         const val BASIC = "basic"
@@ -107,7 +106,7 @@ data class TtsExpressiveContext(
     @SerializedName("intensity")
     val intensity: Float? = null,
     @SerializedName("confidence")
-    val confidence: Float? = null
+    val confidence: Float? = null,
 )
 
 data class TtsRoleContext(
@@ -118,7 +117,7 @@ data class TtsRoleContext(
     @SerializedName("gender")
     val gender: String? = null,
     @SerializedName("role_tag")
-    val roleTag: String? = null
+    val roleTag: String? = null,
 )
 
 data class TtsSceneContext(
@@ -127,7 +126,7 @@ data class TtsSceneContext(
     @SerializedName("text")
     val text: String = "",
     @SerializedName("context_texts")
-    val contextTexts: List<String> = emptyList()
+    val contextTexts: List<String> = emptyList(),
 )
 
 object TtsEngineCapability {
@@ -151,7 +150,7 @@ data class TtsVoiceStyle(
     @SerializedName("value")
     val value: String? = null,
     @SerializedName("tag")
-    val tag: String? = null
+    val tag: String? = null,
 ) {
     val displayName: String
         get() = name.ifBlank { value?.takeIf { it.isNotBlank() } ?: id }
@@ -174,13 +173,14 @@ fun TtsVoice.styleOptions(): List<TtsVoiceStyle> {
         styles.isJsonObject -> styles.asJsonObject.entrySet().mapNotNull { entry ->
             entry.value.toStyleOption(entry.key)
         }
-        styles.isJsonPrimitive -> styles.asString
-            .split(",", "，", "|", "/")
-            .mapNotNull { value ->
-                value.trim().takeIf { it.isNotBlank() }?.let {
-                    TtsVoiceStyle(id = it, name = it, value = it)
+        styles.isJsonPrimitive ->
+            styles.asString
+                .split(",", "，", "|", "/")
+                .mapNotNull { value ->
+                    value.trim().takeIf { it.isNotBlank() }?.let {
+                        TtsVoiceStyle(id = it, name = it, value = it)
+                    }
                 }
-            }
         else -> emptyList()
     }
     return parsed
@@ -193,34 +193,30 @@ fun TtsVoice.styleById(styleId: String?): TtsVoiceStyle? {
     return styleOptions().firstOrNull { it.id == target || it.value == target }
 }
 
-private fun JsonElement.toStyleOption(defaultId: String): TtsVoiceStyle? {
-    return when {
-        isJsonPrimitive -> asString.trim().takeIf { it.isNotBlank() }?.let {
-            TtsVoiceStyle(id = defaultId.ifBlank { it }, name = it, value = it)
-        }
-        isJsonObject -> {
-            val obj = asJsonObject
-            val id = obj.stringValue("id")
-                ?: obj.stringValue("value")
-                ?: obj.stringValue("name")
-                ?: defaultId
-            val name = obj.stringValue("name")
-                ?: obj.stringValue("label")
-                ?: id
-            TtsVoiceStyle(
-                id = id,
-                name = name,
-                value = obj.stringValue("value"),
-                tag = obj.stringValue("tag")
-            )
-        }
-        else -> null
+private fun JsonElement.toStyleOption(defaultId: String): TtsVoiceStyle? = when {
+    isJsonPrimitive -> asString.trim().takeIf { it.isNotBlank() }?.let {
+        TtsVoiceStyle(id = defaultId.ifBlank { it }, name = it, value = it)
     }
+    isJsonObject -> {
+        val obj = asJsonObject
+        val id = obj.stringValue("id")
+            ?: obj.stringValue("value")
+            ?: obj.stringValue("name")
+            ?: defaultId
+        val name = obj.stringValue("name")
+            ?: obj.stringValue("label")
+            ?: id
+        TtsVoiceStyle(
+            id = id,
+            name = name,
+            value = obj.stringValue("value"),
+            tag = obj.stringValue("tag"),
+        )
+    }
+    else -> null
 }
 
-private fun JsonObject.stringValue(name: String): String? {
-    return get(name)?.takeIf { it.isJsonPrimitive }?.asString?.takeIf { it.isNotBlank() }
-}
+private fun JsonObject.stringValue(name: String): String? = get(name)?.takeIf { it.isJsonPrimitive }?.asString?.takeIf { it.isNotBlank() }
 
 data class TtsEngineSetting(
     @SerializedName("id")
@@ -322,38 +318,24 @@ data class TtsEngineSetting(
         get() = if (type != TtsEngineType.OFFLINE) null else runtimeOfflineIssue
     val isSelectable: Boolean get() = enabled && runtimeUnavailableReason == null
 
-    fun effectiveVoices(): List<TtsVoice> {
-        return runtimeVoices?.takeIf { it.isNotEmpty() } ?: voices
-    }
+    fun effectiveVoices(): List<TtsVoice> = runtimeVoices?.takeIf { it.isNotEmpty() } ?: voices
 
     fun enabledVoices(): List<TtsVoice> {
         val disabledIds = disabledVoiceIds.toSet()
         return effectiveVoices().filterNot { it.id in disabledIds }
     }
 
-    fun isVoiceEnabled(voice: TtsVoice): Boolean {
-        return voice.id !in disabledVoiceIds.toSet()
-    }
+    fun isVoiceEnabled(voice: TtsVoice): Boolean = voice.id !in disabledVoiceIds.toSet()
 
-    fun supportsVoiceFetch(): Boolean {
-        return isScriptEngine && script.contains(Regex("""function\s+voices\s*\("""))
-    }
+    fun supportsVoiceFetch(): Boolean = isScriptEngine && script.contains(Regex("""function\s+voices\s*\("""))
 
-    fun supportsCapability(capability: String): Boolean {
-        return TtsCapabilityRegistry.supports(capabilities, capability)
-    }
+    fun supportsCapability(capability: String): Boolean = TtsCapabilityRegistry.supports(capabilities, capability)
 
-    fun effectiveSpeed(): Int {
-        return (runtimeSpeed ?: defaultSpeed).coerceIn(0, 100)
-    }
+    fun effectiveSpeed(): Int = (runtimeSpeed ?: defaultSpeed).coerceIn(0, 100)
 
-    fun effectiveVolume(): Int {
-        return (runtimeVolume ?: defaultVolume).coerceIn(0, 100)
-    }
+    fun effectiveVolume(): Int = (runtimeVolume ?: defaultVolume).coerceIn(0, 100)
 
-    fun effectivePitch(): Int {
-        return (runtimePitch ?: defaultPitch).coerceIn(0, 100)
-    }
+    fun effectivePitch(): Int = (runtimePitch ?: defaultPitch).coerceIn(0, 100)
 
     fun effectiveSynthesisParams(
         baseSpeed: Int = effectiveSpeed(),
@@ -382,10 +364,8 @@ data class TtsEngineSetting(
         return voiceParams.orEmpty()[voiceId]?.normalized() ?: TtsVoicePlaybackParams()
     }
 
-    fun hasVoiceParams(voiceId: String?): Boolean {
-        return !voiceId.isNullOrBlank() &&
-            voiceParams.orEmpty()[voiceId]?.normalized()?.isNeutral() == false
-    }
+    fun hasVoiceParams(voiceId: String?): Boolean = !voiceId.isNullOrBlank() &&
+        voiceParams.orEmpty()[voiceId]?.normalized()?.isNeutral() == false
 
     fun effectiveMaxConcurrency(globalLimit: Int): Int {
         val safeGlobalLimit = globalLimit.coerceAtLeast(1)
@@ -404,19 +384,17 @@ data class TtsEngineSetting(
             add("${volumeParam.ifBlank { "volume" }}={{speakVolume}}")
             add("${speedParam.ifBlank { "speed" }}={{speakSpeed}}")
             if (voiceParam.isNotBlank()) {
-                add("${voiceParam}={{voiceId}}")
+                add("$voiceParam={{voiceId}}")
             }
             if (pitchParam.isNotBlank()) {
-                add("${pitchParam}={{speakPitch}}")
+                add("$pitchParam={{speakPitch}}")
             }
             add("${textParam.ifBlank { "text" }}={{java.encodeURI(speakText)}}")
         }.joinToString("&")
         return "$base/$path?$query"
     }
 
-    fun effectiveVoicesUrl(): String {
-        return voicesUrl.orEmpty()
-    }
+    fun effectiveVoicesUrl(): String = voicesUrl.orEmpty()
 
     fun effectiveOptionValues(options: List<TtsScriptOption> = emptyList()): Map<String, String> {
         if (options.isEmpty()) {
@@ -430,7 +408,7 @@ data class TtsEngineSetting(
                 !isValidTtsRandomNumber(
                     value = value,
                     digits = option.randomNumberDigits,
-                    allowLeadingZero = option.randomNumberAllowsLeadingZero
+                    allowLeadingZero = option.randomNumberAllowsLeadingZero,
                 )
             ) {
                 stableGeneratedTtsRandomNumber(
@@ -438,10 +416,10 @@ data class TtsEngineSetting(
                         engineId = id,
                         optionKey = key,
                         digits = option.randomNumberDigits,
-                        allowLeadingZero = option.randomNumberAllowsLeadingZero
+                        allowLeadingZero = option.randomNumberAllowsLeadingZero,
                     ),
                     digits = option.randomNumberDigits,
-                    allowLeadingZero = option.randomNumberAllowsLeadingZero
+                    allowLeadingZero = option.randomNumberAllowsLeadingZero,
                 )
             } else {
                 value
@@ -449,17 +427,11 @@ data class TtsEngineSetting(
         }
     }
 
-    fun activeVoice(): TtsVoice? {
-        return enabledVoices().firstOrNull { it.id == activeVoiceId }
-    }
+    fun activeVoice(): TtsVoice? = enabledVoices().firstOrNull { it.id == activeVoiceId }
 
-    override fun getTag(): String {
-        return name
-    }
+    override fun getTag(): String = name
 
-    override fun getKey(): String {
-        return "ttsEngineV2:$id"
-    }
+    override fun getKey(): String = "ttsEngineV2:$id"
 }
 
 data class TtsScriptOption(
@@ -476,7 +448,7 @@ data class TtsScriptOption(
     @SerializedName(value = "digits", alternate = ["length"])
     val digits: Int? = null,
     @SerializedName(value = "allowLeadingZero", alternate = ["allow_leading_zero"])
-    val allowLeadingZero: Boolean? = null
+    val allowLeadingZero: Boolean? = null,
 ) {
     val safeKey: String get() = key.orEmpty()
 
@@ -537,11 +509,11 @@ data class TtsScriptOption(
 internal fun generateTtsRandomNumber(
     digits: Int = DEFAULT_TTS_RANDOM_NUMBER_DIGITS,
     allowLeadingZero: Boolean = false,
-    random: Random = Random.Default
+    random: Random = Random.Default,
 ): String {
     val safeDigits = digits.coerceIn(
         MIN_TTS_RANDOM_NUMBER_DIGITS,
-        MAX_TTS_RANDOM_NUMBER_DIGITS
+        MAX_TTS_RANDOM_NUMBER_DIGITS,
     )
     return buildString(safeDigits) {
         append(random.nextInt(if (allowLeadingZero) 0 else 1, 10))
@@ -554,16 +526,16 @@ internal fun generateTtsRandomNumber(
 internal fun isValidTtsRandomNumber(
     value: String?,
     digits: Int = DEFAULT_TTS_RANDOM_NUMBER_DIGITS,
-    allowLeadingZero: Boolean = false
+    allowLeadingZero: Boolean = false,
 ): Boolean {
     val candidate = value ?: return false
     val safeDigits = digits.coerceIn(
         MIN_TTS_RANDOM_NUMBER_DIGITS,
-        MAX_TTS_RANDOM_NUMBER_DIGITS
+        MAX_TTS_RANDOM_NUMBER_DIGITS,
     )
     return candidate.length == safeDigits &&
-            (allowLeadingZero || candidate.first() != '0') &&
-            candidate.all { it in '0'..'9' }
+        (allowLeadingZero || candidate.first() != '0') &&
+        candidate.all { it in '0'..'9' }
 }
 
 internal const val DEFAULT_TTS_RANDOM_NUMBER_DIGITS = 13
@@ -574,7 +546,7 @@ private data class GeneratedTtsRandomNumberKey(
     val engineId: String,
     val optionKey: String,
     val digits: Int,
-    val allowLeadingZero: Boolean
+    val allowLeadingZero: Boolean,
 )
 
 private val generatedTtsRandomNumbers = hashMapOf<GeneratedTtsRandomNumberKey, String>()
@@ -582,16 +554,14 @@ private val generatedTtsRandomNumbers = hashMapOf<GeneratedTtsRandomNumberKey, S
 private fun stableGeneratedTtsRandomNumber(
     cacheKey: GeneratedTtsRandomNumberKey,
     digits: Int,
-    allowLeadingZero: Boolean
-): String {
-    return synchronized(generatedTtsRandomNumbers) {
-        generatedTtsRandomNumbers.getOrPut(cacheKey) {
-            generateTtsRandomNumber(digits, allowLeadingZero)
-        }
+    allowLeadingZero: Boolean,
+): String = synchronized(generatedTtsRandomNumbers) {
+    generatedTtsRandomNumbers.getOrPut(cacheKey) {
+        generateTtsRandomNumber(digits, allowLeadingZero)
     }
 }
 
 data class TtsScriptOptionValue(
     val label: String,
-    val value: String
+    val value: String,
 )

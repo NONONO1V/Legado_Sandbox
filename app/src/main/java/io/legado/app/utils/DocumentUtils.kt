@@ -18,7 +18,7 @@ object DocumentUtils {
     fun createFileIfNotExist(
         root: DocumentFile,
         fileName: String,
-        vararg subDirs: String
+        vararg subDirs: String,
     ): DocumentFile? {
         val parent: DocumentFile? = createFolderIfNotExist(root, *subDirs)
         return parent?.findFile(fileName) ?: parent?.createFile("", fileName)
@@ -42,5 +42,4 @@ object DocumentUtils {
         }
         return parent
     }
-
 }

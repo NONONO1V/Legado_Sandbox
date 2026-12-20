@@ -112,18 +112,15 @@ data class RssSource(
     @ColumnInfo(defaultValue = "0")
     var cacheFirst: Boolean = false,
     /**搜索url**/
-    var searchUrl: String? = null
-) : Parcelable, BaseSource {
+    var searchUrl: String? = null,
+) : Parcelable,
+    BaseSource {
 
     @JavascriptInterface
-    override fun getTag(): String {
-        return sourceName
-    }
+    override fun getTag(): String = sourceName
 
     @JavascriptInterface
-    override fun getKey(): String {
-        return sourceUrl
-    }
+    override fun getKey(): String = sourceUrl
 
     override fun equals(other: Any?): Boolean {
         if (other is RssSource) {
@@ -134,61 +131,55 @@ data class RssSource(
 
     override fun hashCode() = sourceUrl.hashCode()
 
-    fun equal(source: RssSource): Boolean {
-        return equal(sourceUrl, source.sourceUrl)
-                && equal(sourceName, source.sourceName)
-                && equal(sourceIcon, source.sourceIcon)
-                && enabled == source.enabled
-                && equal(sourceGroup, source.sourceGroup)
-                && enabledCookieJar == source.enabledCookieJar
-                && equal(sourceComment, source.sourceComment)
-                && equal(concurrentRate, source.concurrentRate)
-                && equal(jsLib, source.jsLib)
-                && equal(header, source.header)
-                && equal(loginUrl, source.loginUrl)
-                && equal(loginUi, source.loginUi)
-                && equal(loginCheckJs, source.loginCheckJs)
-                && equal(coverDecodeJs, source.coverDecodeJs)
-                && equal(sortUrl, source.sortUrl)
-                && singleUrl == source.singleUrl
-                && articleStyle == source.articleStyle
-                && equal(ruleArticles, source.ruleArticles)
-                && equal(ruleNextPage, source.ruleNextPage)
-                && equal(ruleTitle, source.ruleTitle)
-                && equal(rulePubDate, source.rulePubDate)
-                && equal(ruleDescription, source.ruleDescription)
-                && equal(ruleImage, source.ruleImage)
-                && equal(ruleLink, source.ruleLink)
-                && equal(ruleContent, source.ruleContent)
-                && equal(contentWhitelist, source.contentWhitelist)
-                && equal(contentBlacklist, source.contentBlacklist)
-                && equal(shouldOverrideUrlLoading, source.shouldOverrideUrlLoading)
-                && enableJs == source.enableJs
-                && loadWithBaseUrl == source.loadWithBaseUrl
-                && equal(variableComment, source.variableComment)
-                && equal(style, source.style)
-                && equal(injectJs, source.injectJs)
-                && equal(preloadJs, source.preloadJs)
-                && equal(startHtml, source.startHtml)
-                && equal(startStyle, source.startStyle)
-                && equal(startJs, source.startJs)
-                && showWebLog == source.showWebLog
-                && type == source.type
-                && preload == source.preload
-                && cacheFirst == source.cacheFirst
-                && equal(searchUrl, source.searchUrl)
-    }
+    fun equal(source: RssSource): Boolean = equal(sourceUrl, source.sourceUrl) &&
+        equal(sourceName, source.sourceName) &&
+        equal(sourceIcon, source.sourceIcon) &&
+        enabled == source.enabled &&
+        equal(sourceGroup, source.sourceGroup) &&
+        enabledCookieJar == source.enabledCookieJar &&
+        equal(sourceComment, source.sourceComment) &&
+        equal(concurrentRate, source.concurrentRate) &&
+        equal(jsLib, source.jsLib) &&
+        equal(header, source.header) &&
+        equal(loginUrl, source.loginUrl) &&
+        equal(loginUi, source.loginUi) &&
+        equal(loginCheckJs, source.loginCheckJs) &&
+        equal(coverDecodeJs, source.coverDecodeJs) &&
+        equal(sortUrl, source.sortUrl) &&
+        singleUrl == source.singleUrl &&
+        articleStyle == source.articleStyle &&
+        equal(ruleArticles, source.ruleArticles) &&
+        equal(ruleNextPage, source.ruleNextPage) &&
+        equal(ruleTitle, source.ruleTitle) &&
+        equal(rulePubDate, source.rulePubDate) &&
+        equal(ruleDescription, source.ruleDescription) &&
+        equal(ruleImage, source.ruleImage) &&
+        equal(ruleLink, source.ruleLink) &&
+        equal(ruleContent, source.ruleContent) &&
+        equal(contentWhitelist, source.contentWhitelist) &&
+        equal(contentBlacklist, source.contentBlacklist) &&
+        equal(shouldOverrideUrlLoading, source.shouldOverrideUrlLoading) &&
+        enableJs == source.enableJs &&
+        loadWithBaseUrl == source.loadWithBaseUrl &&
+        equal(variableComment, source.variableComment) &&
+        equal(style, source.style) &&
+        equal(injectJs, source.injectJs) &&
+        equal(preloadJs, source.preloadJs) &&
+        equal(startHtml, source.startHtml) &&
+        equal(startStyle, source.startStyle) &&
+        equal(startJs, source.startJs) &&
+        showWebLog == source.showWebLog &&
+        type == source.type &&
+        preload == source.preload &&
+        cacheFirst == source.cacheFirst &&
+        equal(searchUrl, source.searchUrl)
 
-    private fun equal(a: String?, b: String?): Boolean {
-        return a == b || (a.isNullOrEmpty() && b.isNullOrEmpty())
-    }
+    private fun equal(a: String?, b: String?): Boolean = a == b || (a.isNullOrEmpty() && b.isNullOrEmpty())
 
-    fun getDisplayNameGroup(): String {
-        return if (sourceGroup.isNullOrBlank()) {
-            sourceName
-        } else {
-            String.format("%s (%s)", sourceName, sourceGroup)
-        }
+    fun getDisplayNameGroup(): String = if (sourceGroup.isNullOrBlank()) {
+        sourceName
+    } else {
+        String.format("%s (%s)", sourceName, sourceGroup)
     }
 
     fun addGroup(groups: String): RssSource {
@@ -208,12 +199,9 @@ data class RssSource(
         return this
     }
 
-    fun getDisplayVariableComment(otherComment: String): String {
-        return if (variableComment.isNullOrBlank()) {
-            otherComment
-        } else {
-            "${variableComment}\n$otherComment"
-        }
+    fun getDisplayVariableComment(otherComment: String): String = if (variableComment.isNullOrBlank()) {
+        otherComment
+    } else {
+        "${variableComment}\n$otherComment"
     }
-
 }

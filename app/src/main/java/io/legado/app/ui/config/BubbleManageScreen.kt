@@ -315,7 +315,6 @@ fun BubbleManageScreen(
     }
 }
 
-
 /** 顶部「强制软件气泡」卡片：一行摘要 + 一个开关 */
 @Composable
 private fun ForceSoftwareCard(
@@ -380,7 +379,6 @@ private fun BubbleItem(
     onLongPress: () -> Unit,
     onToggleSelect: () -> Unit,
 ) {
-
     val isBuiltin = entry.source == BubblePackageManager.Source.BUILTIN
     val preview = rememberBubblePreview(entry.config)
     // 原生 M3 Card：选中态用 primary 描边，普通态无描边靠 surfaceContainerLow 分层。

@@ -10,7 +10,7 @@ package io.legado.app.help
 data class CustomHelpDocGroup(
     val displayName: String,
     val docs: List<CustomHelpDoc>,
-    val folderPath: String
+    val folderPath: String,
 )
 
 /**
@@ -25,7 +25,7 @@ data class CustomHelpDoc(
     val fileName: String,
     val displayName: String,
     val filePath: String,
-    val extension: String
+    val extension: String,
 ) {
     /**
      * 获取完整文件名(含扩展名)

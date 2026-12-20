@@ -12,7 +12,5 @@ object DebugLogOnlyConfig {
             .toSet()
     }
 
-    fun serializeCategories(value: Set<DebugCategory>): String {
-        return value.filter { it != DebugCategory.ALL }.joinToString(",") { it.name }
-    }
+    fun serializeCategories(value: Set<DebugCategory>): String = value.filter { it != DebugCategory.ALL }.joinToString(",") { it.name }
 }

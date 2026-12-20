@@ -57,8 +57,7 @@ object RuleUpdate {
                                 }
                                 SourceHelp.insertBookSource(list)
                                 upRules = true
-                            }
-                            else {
+                            } else {
                                 cacheBookSourceMap[url] = lists
                                 return true
                             }
@@ -78,8 +77,7 @@ object RuleUpdate {
                                     list.sourceGroup = localSource.sourceGroup
                                 }
                                 SourceHelp.insertRssSource(list)
-                            }
-                            else {
+                            } else {
                                 cacheRssSourceMap[url] = lists
                                 return true
                             }
@@ -93,8 +91,7 @@ object RuleUpdate {
                             if (silentUpdate) {
                                 appDb.replaceRuleDao.insert(list)
                                 upRules = true
-                            }
-                            else {
+                            } else {
                                 cacheReplaceRuleMap[url] = lists
                                 return true
                             }

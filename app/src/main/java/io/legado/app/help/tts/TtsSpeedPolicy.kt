@@ -5,15 +5,9 @@ package io.legado.app.help.tts
  */
 object TtsSpeedPolicy {
 
-    fun playbackRate(speechRateProgress: Int): Float {
-        return (speechRateProgress.coerceIn(0, 45) + 5) / 10f
-    }
+    fun playbackRate(speechRateProgress: Int): Float = (speechRateProgress.coerceIn(0, 45) + 5) / 10f
 
-    fun synthesisSpeed(engine: TtsEngineSetting): Int {
-        return engine.effectiveSynthesisParams().speed
-    }
+    fun synthesisSpeed(engine: TtsEngineSetting): Int = engine.effectiveSynthesisParams().speed
 
-    fun playbackLabel(speechRateProgress: Int): String {
-        return "${playbackRate(speechRateProgress)}x"
-    }
+    fun playbackLabel(speechRateProgress: Int): String = "${playbackRate(speechRateProgress)}x"
 }

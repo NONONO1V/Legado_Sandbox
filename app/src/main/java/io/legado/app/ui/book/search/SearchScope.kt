@@ -23,16 +23,14 @@ data class SearchScope(private var scope: String) {
     constructor(groups: List<String>) : this(groups.joinToString(","))
 
     constructor(source: BookSource) : this(
-        "${source.bookSourceName.replace(":", "")}::${source.bookSourceUrl}"
+        "${source.bookSourceName.replace(":", "")}::${source.bookSourceUrl}",
     )
 
     constructor(source: BookSourcePart) : this(
-        "${source.bookSourceName.replace(":", "")}::${source.bookSourceUrl}"
+        "${source.bookSourceName.replace(":", "")}::${source.bookSourceUrl}",
     )
 
-    override fun toString(): String {
-        return scope
-    }
+    override fun toString(): String = scope
 
     val stateLiveData = MutableLiveData(scope)
 
@@ -58,9 +56,7 @@ data class SearchScope(private var scope: String) {
         }
     }
 
-    fun isSource(): Boolean {
-        return scope.contains("::")
-    }
+    fun isSource(): Boolean = scope.contains("::")
 
     val display: String
         get() {
@@ -155,9 +151,7 @@ data class SearchScope(private var scope: String) {
         return list.sortedBy { it.customOrder }
     }
 
-    fun isAll(): Boolean {
-        return scope.isEmpty()
-    }
+    fun isAll(): Boolean = scope.isEmpty()
 
     fun save() {
         AppConfig.searchScope = scope
@@ -170,8 +164,7 @@ data class SearchScope(private var scope: String) {
 
     companion object {
         fun fromSources(sources: List<BookSourcePart>) = SearchScope(
-            sources.joinToString(";;") { "${it.bookSourceName.replace(":", "")}::${it.bookSourceUrl}" }
+            sources.joinToString(";;") { "${it.bookSourceName.replace(":", "")}::${it.bookSourceUrl}" },
         )
     }
-
 }

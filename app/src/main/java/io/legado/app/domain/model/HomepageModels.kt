@@ -68,10 +68,10 @@ enum class HomepageModuleType(val key: String, @StringRes val titleRes: Int) {
     InfiniteGrid("infiniteGrid", R.string.module_type_infinite_grid),
     ButtonGroup("buttonGroup", R.string.module_type_button_group),
     Waterfall("waterfall", R.string.module_type_waterfall),
-    Unknown("", R.string.unknown_type);
+    Unknown("", R.string.unknown_type),
+    ;
 
     companion object {
-        fun fromKey(key: String?): HomepageModuleType =
-            entries.find { it.key == key } ?: Unknown
+        fun fromKey(key: String?): HomepageModuleType = entries.find { it.key == key } ?: Unknown
     }
 }

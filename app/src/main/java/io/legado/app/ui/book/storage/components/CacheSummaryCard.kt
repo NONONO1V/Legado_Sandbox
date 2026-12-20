@@ -40,7 +40,6 @@ fun CacheSummaryCard(
     totalSize: Long,
     itemCount: Int,
 ) {
-
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
@@ -53,47 +52,45 @@ fun CacheSummaryCard(
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
         ) {
             Column(modifier = Modifier.padding(AppSpacing.lg)) {
-
-                            if (compactWidth) {
-                                Column {
-                                    TotalSizeLabel()
-                                    TotalSizeValue(totalSize = totalSize)
-                                    Spacer(modifier = Modifier.height(AppSpacing.md))
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Icon(imageVector = Icons.Outlined.Storage, contentDescription = null, modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                                        Spacer(modifier = Modifier.width(AppSpacing.sm))
-                                        Text(
-                                            text = stringResource(R.string.storage_cache_item_count, itemCount),
-                                            style = MaterialTheme.typography.bodySmall.copy(
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                fontFamily = LocalAppFonts.current.body,
-                                            ),
-                                        )
-                                    }
-                                }
-                            } else {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
-                                    Column(modifier = Modifier.weight(1f)) {
-                                        TotalSizeLabel()
-                                        TotalSizeValue(totalSize = totalSize)
-                                    }
-                                    Column(horizontalAlignment = Alignment.End) {
-                                        Icon(imageVector = Icons.Outlined.Storage, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                                        Spacer(modifier = Modifier.height(AppSpacing.xs))
-                                        Text(
-                                            text = stringResource(R.string.storage_cache_item_count, itemCount),
-                                            style = MaterialTheme.typography.bodySmall.copy(
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                fontFamily = LocalAppFonts.current.body,
-                                            ),
-                                        )
-                                    }
-                                }
-                            }
-
+                if (compactWidth) {
+                    Column {
+                        TotalSizeLabel()
+                        TotalSizeValue(totalSize = totalSize)
+                        Spacer(modifier = Modifier.height(AppSpacing.md))
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(imageVector = Icons.Outlined.Storage, contentDescription = null, modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Spacer(modifier = Modifier.width(AppSpacing.sm))
+                            Text(
+                                text = stringResource(R.string.storage_cache_item_count, itemCount),
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    fontFamily = LocalAppFonts.current.body,
+                                ),
+                            )
+                        }
+                    }
+                } else {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            TotalSizeLabel()
+                            TotalSizeValue(totalSize = totalSize)
+                        }
+                        Column(horizontalAlignment = Alignment.End) {
+                            Icon(imageVector = Icons.Outlined.Storage, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Spacer(modifier = Modifier.height(AppSpacing.xs))
+                            Text(
+                                text = stringResource(R.string.storage_cache_item_count, itemCount),
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    fontFamily = LocalAppFonts.current.body,
+                                ),
+                            )
+                        }
+                    }
+                }
             }
         }
     }

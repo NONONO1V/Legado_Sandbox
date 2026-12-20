@@ -88,5 +88,4 @@ internal class RhinoCompiledScript(
         }
         return RhinoScriptEngine.unwrapReturnValue(ret)
     }
-
 }

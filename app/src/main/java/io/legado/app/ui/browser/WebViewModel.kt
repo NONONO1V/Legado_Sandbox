@@ -53,7 +53,7 @@ class WebViewModel(application: Application) : BaseViewModel(application) {
      */
     fun initData(
         intent: Intent,
-        success: () -> Unit
+        success: () -> Unit,
     ) {
         execute {
             this@WebViewModel.intent = intent
@@ -64,7 +64,7 @@ class WebViewModel(application: Application) : BaseViewModel(application) {
             sourceType = intent.getIntExtra("sourceType", SourceType.book)
             sourceVerificationEnable = intent.getBooleanExtra("sourceVerificationEnable", false)
             refetchAfterSuccess = intent.getBooleanExtra("refetchAfterSuccess", true)
-            html = intent.getStringExtra("html")?.let{
+            html = intent.getStringExtra("html")?.let {
                 localHtml = true
                 val headIndex = it.indexOf("<head", ignoreCase = true)
                 if (headIndex >= 0) {
@@ -125,17 +125,15 @@ class WebViewModel(application: Application) : BaseViewModel(application) {
      * @param data 图片数据（URL 或 Base64）
      * @return 图片字节数组
      */
-    private suspend fun webData2bitmap(data: String): ByteArray? {
-        return if (URLUtil.isValidUrl(data)) {
-            okHttpClient.newCallResponseBody {
-                url(data)
-                headerMap.forEach { (key, value) ->
-                    addHeader(key, value)
-                }
-            }.bytes()
-        } else {
-            Base64.decode(data.split(",").toTypedArray()[1], Base64.DEFAULT)
-        }
+    private suspend fun webData2bitmap(data: String): ByteArray? = if (URLUtil.isValidUrl(data)) {
+        okHttpClient.newCallResponseBody {
+            url(data)
+            headerMap.forEach { (key, value) ->
+                addHeader(key, value)
+            }
+        }.bytes()
+    } else {
+        Base64.decode(data.split(",").toTypedArray()[1], Base64.DEFAULT)
     }
 
     /**
@@ -157,7 +155,7 @@ class WebViewModel(application: Application) : BaseViewModel(application) {
                         url,
                         headerMapF = headerMap,
                         source = source,
-                        coroutineContext = coroutineContext
+                        coroutineContext = coroutineContext,
                     ).getStrResponseAwait(useWebView = false).body
                 }
                 SourceVerificationHelp.setResult(sourceOrigin, html ?: "", baseUrl)
@@ -169,7 +167,7 @@ class WebViewModel(application: Application) : BaseViewModel(application) {
                 execute {
                     html = StringEscapeUtils.unescapeJson(it).trim('"')
                 }.onSuccess {
-                    SourceVerificationHelp.setResult(sourceOrigin, html ?: "",  webView.url ?: "")
+                    SourceVerificationHelp.setResult(sourceOrigin, html ?: "", webView.url ?: "")
                     success.invoke()
                 }
             }
@@ -199,5 +197,4 @@ class WebViewModel(application: Application) : BaseViewModel(application) {
             block.invoke()
         }
     }
-
 }

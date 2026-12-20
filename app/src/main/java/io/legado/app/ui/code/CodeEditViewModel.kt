@@ -74,6 +74,7 @@ class CodeEditViewModel(application: Application) : BaseViewModel(application) {
     var sourceJson: String? = null
     var fieldKey: String? = null
     var tabKey: String? = null
+
     /**
      * 非空表示当前页面是「直接编辑某个 JS 书源的主脚本」，保存时由本页写库
      * （[io.legado.app.model.jsSource.JsSourceUpsert]），而不是把文本回传给调用方。
@@ -113,7 +114,7 @@ class CodeEditViewModel(application: Application) : BaseViewModel(application) {
                 // 直接编辑 JS 书源：脚本来自数据库，保存也由本页负责
                 val source = appDb.bookSourceDao.getBookSource(targetSourceUrl)
                     ?: throw NoStackTraceException(
-                        appCtx.getString(R.string.js_source_error_not_found)
+                        appCtx.getString(R.string.js_source_error_not_found),
                     )
                 jsSourceUrl = targetSourceUrl
                 initialText = source.mainJs.orEmpty()
@@ -203,9 +204,11 @@ class CodeEditViewModel(application: Application) : BaseViewModel(application) {
                 themeAssetsPath,
                 null,
             )
-            themeRegistry.loadTheme(ThemeModel(themeSource, theme).apply {
-                isDark = theme.startsWith("d_")
-            })
+            themeRegistry.loadTheme(
+                ThemeModel(themeSource, theme).apply {
+                    isDark = theme.startsWith("d_")
+                },
+            )
         } else {
             themeRegistry.setTheme(themeModel)
         }
@@ -386,7 +389,8 @@ class CodeEditViewModel(application: Application) : BaseViewModel(application) {
                 wrap_line_length: 0,
                 comma_first: false
                 });
-                </script></body></html>""".trimIndent(),
+                </script></body></html>
+            """.trimIndent(),
             javaScript = "window.re",
             cacheFirst = true,
             timeout = 5000,

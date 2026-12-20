@@ -300,13 +300,13 @@ class WebViewActivity : BaseComposeActivity() {
             (function() {
                 var count = 0;
                 var searchText = '$escapedQuery';
-                
+
                 // 移除之前的高亮
                 var prevHighlight = document.querySelectorAll('.legado-search-highlight');
                 prevHighlight.forEach(function(el) {
                     el.outerHTML = el.innerHTML;
                 });
-                
+
                 if (window.find && window.getSelection) {
                     // 使用浏览器原生搜索
                     window.find(searchText, false, false, true, false, true, false);
@@ -334,7 +334,7 @@ class WebViewActivity : BaseComposeActivity() {
                     }
                     highlight(document.body);
                 }
-                
+
                 // 返回匹配数量
                 if (count === 0) {
                     // 重新计数
@@ -485,9 +485,7 @@ class WebViewActivity : BaseComposeActivity() {
 
     /** 网页进度、全屏视频播放、控制台日志。 */
     inner class CustomWebChromeClient : WebChromeClient() {
-        override fun getDefaultVideoPoster(): Bitmap {
-            return super.getDefaultVideoPoster() ?: createBitmap(100, 100)
-        }
+        override fun getDefaultVideoPoster(): Bitmap = super.getDefaultVideoPoster() ?: createBitmap(100, 100)
 
         override fun onProgressChanged(view: WebView?, newProgress: Int) {
             super.onProgressChanged(view, newProgress)
@@ -526,9 +524,7 @@ class WebViewActivity : BaseComposeActivity() {
             webView: WebView?,
             filePathCallback: ValueCallback<Array<Uri>>?,
             fileChooserParams: FileChooserParams?,
-        ): Boolean {
-            return fileChooserHelper.onShowFileChooser(filePathCallback, fileChooserParams)
-        }
+        ): Boolean = fileChooserHelper.onShowFileChooser(filePathCallback, fileChooserParams)
 
         /* 覆盖 window.close() */
         override fun onCloseWindow(window: WebView?) {
@@ -542,7 +538,7 @@ class WebViewActivity : BaseComposeActivity() {
                     val messageLevel = consoleMessage.messageLevel().name
                     val message = consoleMessage.message()
                     AppLog.put(
-                        "${source.getTag()}${messageLevel}: $message",
+                        "${source.getTag()}$messageLevel: $message",
                         NoStackTraceException(
                             "\n${message}\n- Line ${consoleMessage.lineNumber()} of ${consoleMessage.sourceId()}",
                         ),
@@ -611,20 +607,18 @@ class WebViewActivity : BaseComposeActivity() {
             }
         }
 
-        private fun shouldOverrideUrlLoading(url: Uri): Boolean {
-            return when (url.scheme) {
-                "http", "https" -> false
-                "legado", "yuedu" -> {
-                    startActivity<OnLineImportActivity> {
-                        data = url
-                    }
-                    true
+        private fun shouldOverrideUrlLoading(url: Uri): Boolean = when (url.scheme) {
+            "http", "https" -> false
+            "legado", "yuedu" -> {
+                startActivity<OnLineImportActivity> {
+                    data = url
                 }
+                true
+            }
 
-                else -> {
-                    showDialog(WebDialog.OpenExternal(url))
-                    true
-                }
+            else -> {
+                showDialog(WebDialog.OpenExternal(url))
+                true
             }
         }
 
@@ -637,5 +631,4 @@ class WebViewActivity : BaseComposeActivity() {
             handler?.proceed()
         }
     }
-
 }

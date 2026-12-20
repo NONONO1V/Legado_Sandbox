@@ -43,31 +43,26 @@ class TextFile(private var book: Book) {
         }
 
         @Throws(FileNotFoundException::class)
-        fun getChapterList(book: Book): ArrayList<BookChapter> {
-            return getTextFile(book).getChapterList()
-        }
+        fun getChapterList(book: Book): ArrayList<BookChapter> = getTextFile(book).getChapterList()
 
         @Synchronized
         @Throws(FileNotFoundException::class)
-        fun getContent(book: Book, bookChapter: BookChapter): String {
-            return getTextFile(book).getContent(bookChapter)
-        }
+        fun getContent(book: Book, bookChapter: BookChapter): String = getTextFile(book).getContent(bookChapter)
 
         fun clear() {
             textFile = null
         }
-
     }
 
     private val blank: Byte = 0x0a
 
-    //默认从文件中获取数据的长度
+    // 默认从文件中获取数据的长度
     private val bufferSize = 512000
 
-    //没有标题的时候，每个章节的最大长度
+    // 没有标题的时候，每个章节的最大长度
     private val maxLengthWithNoToc = 10 * 1024
 
-    //使用正则划分目录，每个章节的最大允许长度
+    // 使用正则划分目录，每个章节的最大允许长度
     private val maxLengthWithToc = 102400
 
     private var charset: Charset = book.fileCharset()
@@ -76,7 +71,7 @@ class TextFile(private var book: Book) {
     private var bufferStart = -1L
     private var bufferEnd = -1L
 
-    //选中更好的目录规则判断阈值
+    // 选中更好的目录规则判断阈值
     private val overRuleCount = 2
     private val replaceBook = book.toReplaceBook()
     class MutableRef<String>(var value: String)
@@ -144,12 +139,12 @@ class TextFile(private var book: Book) {
                 buffer,
                 0,
                 (start - bufferStart).toInt(),
-                (end - bufferStart).toInt()
+                (end - bufferStart).toInt(),
             )
         }
 
         return String(buffer, charset)
-            //.substringAfter(chapter.title) //之前裁切没有间隙，所以正文保留了标题，需要在这儿去掉
+            // .substringAfter(chapter.title) //之前裁切没有间隙，所以正文保留了标题，需要在这儿去掉
             .replace(padRegex, "　　")
     }
 
@@ -167,9 +162,9 @@ class TextFile(private var book: Book) {
         var bookWordCount = 0
         LocalBook.getBookInputStream(book).use { bis ->
             var blockContent: String
-            //加载章节
+            // 加载章节
             var curOffset: Long = 0
-            //读取的长度
+            // 读取的长度
             var length: Int
             var lastChapterWordCount = 0
             val buffer = ByteArray(bufferSize)
@@ -179,9 +174,11 @@ class TextFile(private var book: Book) {
                 bufferStart = 0
                 curOffset = 3
             }
-            //获取文件中的数据到buffer，直到没有数据为止
+            // 获取文件中的数据到buffer，直到没有数据为止
             while (bis.read(
-                    buffer, bufferStart, bufferSize - bufferStart
+                    buffer,
+                    bufferStart,
+                    bufferSize - bufferStart,
                 ).also { length = it } > 0
             ) {
                 var end = bufferStart + length
@@ -193,26 +190,26 @@ class TextFile(private var book: Book) {
                         }
                     }
                 }
-                //将数据转换成String, 不能超过length
+                // 将数据转换成String, 不能超过length
                 blockContent = String(buffer, 0, end, charset)
                 buffer.copyInto(buffer, 0, end, bufferStart + length)
                 bufferStart = bufferStart + length - end
                 length = end
-                //当前Block下使过的String的指针
+                // 当前Block下使过的String的指针
                 var seekPos = 0
-                //进行正则匹配
+                // 进行正则匹配
                 val matcher: Matcher = pattern.matcher(blockContent)
-                //如果存在相应章节
-                while (matcher.find()) { //获取匹配到的字符在字符串中的起始位置
+                // 如果存在相应章节
+                while (matcher.find()) { // 获取匹配到的字符在字符串中的起始位置
                     val chapterStart = matcher.start()
-                    //获取章节内容
+                    // 获取章节内容
                     val chapterContent = blockContent.substring(seekPos, chapterStart)
                     val chapterContentLength = chapterContent.length
                     val chapterLength = chapterContent.toByteArray(charset).size.toLong()
                     val titleLength = matcher.group().toByteArray(charset).size.toLong()
                     val lastStart = toc.lastOrNull()?.start ?: curOffset
                     if (book.getSplitLongChapter() && curOffset + chapterLength - lastStart > maxLengthWithToc) {
-                        //章节字数太多进行拆分
+                        // 章节字数太多进行拆分
                         val lastTitle = toc.lastOrNull()?.let {
                             it.end = it.start
                             it.isVolume = true
@@ -225,7 +222,7 @@ class TextFile(private var book: Book) {
                             jsStr,
                             toc,
                             lastTitle,
-                            chapterContentLength
+                            chapterContentLength,
                         ).takeIf { it.isNotEmpty() } ?: continue
                         val (chapters, wordCount) = analyze(lastStart, curOffset + chapterLength)
                         lastTitle?.let {
@@ -235,7 +232,7 @@ class TextFile(private var book: Book) {
                         }
                         toc.addAll(chapters)
                         bookWordCount += wordCount
-                        //创建当前章节
+                        // 创建当前章节
                         val curChapter = BookChapter()
                         curChapter.title = title
                         curChapter.start = curOffset + chapterLength
@@ -247,12 +244,12 @@ class TextFile(private var book: Book) {
                          * 如果 seekPos == 0 && chapterStart != 0 表示当前block处前面有一段内容
                          * 第一种情况一定是序章 第二种情况是上一个章节的内容
                          */
-                        if (toc.isEmpty()) { //如果当前没有章节，那么就是序章
-                            //加入简介
+                        if (toc.isEmpty()) { // 如果当前没有章节，那么就是序章
+                            // 加入简介
                             if (chapterContent.isNotBlank()) {
                                 val title = replacement("前言", jsStr, toc)
                                 if (title.isNotEmpty()) {
-                                    //如果js把"前言"处理成空了，那么就不要前言,并且前言内容会全部放到简介里面去
+                                    // 如果js把"前言"处理成空了，那么就不要前言,并且前言内容会全部放到简介里面去
                                     val qyChapter = BookChapter()
                                     qyChapter.title = title
                                     qyChapter.start = curOffset
@@ -270,23 +267,23 @@ class TextFile(private var book: Book) {
                             val title = replacement(
                                 matcher.group(),
                                 jsStr,
-                                toc
+                                toc,
                             ).takeIf { it.isNotEmpty() } ?: continue
-                            //创建当前章节
+                            // 创建当前章节
                             val curChapter = BookChapter()
                             curChapter.title = title
                             curChapter.start = curOffset + chapterLength + titleLength
                             curChapter.end = curChapter.start
                             toc.add(curChapter)
-                        } else { //否则就block分割之后，上一个章节的剩余内容
-                            //获取上一章节
+                        } else { // 否则就block分割之后，上一个章节的剩余内容
+                            // 获取上一章节
                             val lastChapter = toc.last()
                             val title = replacement(
                                 matcher.group(),
                                 jsStr,
                                 toc,
                                 lastChapter.title,
-                                chapterContentLength
+                                chapterContentLength,
                             ).takeIf { it.isNotEmpty() } ?: continue
                             if (chapterContent.isBlank()) {
                                 lastChapter.isVolume = true
@@ -294,12 +291,12 @@ class TextFile(private var book: Book) {
                             } else {
                                 lastChapter.isVolume = false
                             }
-                            //将当前段落添加上一章去
+                            // 将当前段落添加上一章去
                             lastChapter.end = lastChapter.end!! + chapterLength
                             lastChapterWordCount += chapterContentLength
                             lastChapter.wordCount =
                                 StringUtils.wordCountFormat(lastChapterWordCount)
-                            //创建当前章节
+                            // 创建当前章节
                             val curChapter = BookChapter()
                             curChapter.title = title
                             curChapter.start = lastChapter.end!! + titleLength
@@ -309,15 +306,15 @@ class TextFile(private var book: Book) {
                         bookWordCount += chapterContentLength
                         lastChapterWordCount = 0
                     } else {
-                        if (toc.isNotEmpty()) { //获取章节内容
-                            //获取上一章节
+                        if (toc.isNotEmpty()) { // 获取章节内容
+                            // 获取上一章节
                             val lastChapter = toc.last()
                             val title = replacement(
                                 matcher.group(),
                                 jsStr,
                                 toc,
                                 lastChapter.title,
-                                chapterContentLength
+                                chapterContentLength,
                             ).takeIf { it.isNotEmpty() }
                                 ?: continue
                             if (chapterContent.isBlank()) {
@@ -330,13 +327,13 @@ class TextFile(private var book: Book) {
                                 lastChapter.start!! + chapterLength
                             lastChapter.wordCount =
                                 StringUtils.wordCountFormat(chapterContentLength)
-                            //创建当前章节
+                            // 创建当前章节
                             val curChapter = BookChapter()
                             curChapter.title = title
                             curChapter.start = lastChapter.end!! + titleLength
                             curChapter.end = curChapter.start
                             toc.add(curChapter)
-                        } else { //如果章节不存在则创建章节
+                        } else { // 如果章节不存在则创建章节
                             val title = replacement(matcher.group(), jsStr, toc).takeIf { it.isNotEmpty() }
                                 ?: continue
                             val curChapter = BookChapter()
@@ -350,22 +347,22 @@ class TextFile(private var book: Book) {
                         bookWordCount += chapterContentLength
                         lastChapterWordCount = 0
                     }
-                    //设置指针偏移
+                    // 设置指针偏移
                     seekPos += chapterContentLength + matcher.group().length
                 }
                 val wordCount = blockContent.length - seekPos
                 bookWordCount += wordCount
                 lastChapterWordCount += wordCount
-                //block的偏移点
+                // block的偏移点
                 curOffset += length.toLong()
-                //设置上一章的结尾
+                // 设置上一章的结尾
                 toc.lastOrNull()?.let {
                     it.end = curOffset
                     it.wordCount = StringUtils.wordCountFormat(lastChapterWordCount)
                 }
             }
             toc.lastOrNull()?.let { chapter ->
-                //章节字数太多进行拆分
+                // 章节字数太多进行拆分
                 if (book.getSplitLongChapter() && chapter.end!! - chapter.start!! > maxLengthWithToc) {
                     val end = chapter.end!!
                     chapter.end = chapter.start
@@ -374,7 +371,8 @@ class TextFile(private var book: Book) {
                     val lastTitle = chapter.title
                     lastVolumeTitle.value = lastTitle
                     val (chapters, _) = analyze(
-                        chapter.start!!, end
+                        chapter.start!!,
+                        end,
                     )
                     chapters.forEachIndexed { index, bookChapter ->
                         bookChapter.title = "$lastTitle(${index + 1})"
@@ -392,17 +390,18 @@ class TextFile(private var book: Book) {
      * 无规则拆分目录
      */
     private fun analyze(
-        fileStart: Long = 0L, fileEnd: Long = Long.MAX_VALUE
+        fileStart: Long = 0L,
+        fileEnd: Long = Long.MAX_VALUE,
     ): Pair<ArrayList<BookChapter>, Int> {
         val toc = arrayListOf<BookChapter>()
         var bookWordCount = 0
         LocalBook.getBookInputStream(book).use { bis ->
-            //block的个数
+            // block的个数
             var blockPos = 0
-            //加载章节
+            // 加载章节
             var curOffset: Long = 0
             var chapterPos = 0
-            //读取的长度
+            // 读取的长度
             var length = 0
             var lastChapterWordCount = 0
             val buffer = ByteArray(bufferSize)
@@ -418,29 +417,29 @@ class TextFile(private var book: Book) {
                 curOffset = fileStart
                 bufferStart = 0
             }
-            //获取文件中的数据到buffer，直到没有数据为止
+            // 获取文件中的数据到buffer，直到没有数据为止
             while (
                 fileEnd - curOffset - bufferStart > 0 &&
                 bis.read(
                     buffer,
                     bufferStart,
-                    min((bufferSize - bufferStart).toLong(), fileEnd - curOffset - bufferStart).toInt()
+                    min((bufferSize - bufferStart).toLong(), fileEnd - curOffset - bufferStart).toInt(),
                 ).also { length = it } > 0
             ) {
                 blockPos++
-                //章节在buffer的偏移量
+                // 章节在buffer的偏移量
                 var chapterOffset = 0
-                //当前剩余可分配的长度
+                // 当前剩余可分配的长度
                 length += bufferStart
                 var strLength = length
-                //分章的位置
+                // 分章的位置
                 chapterPos = 0
                 while (strLength > 0) {
                     chapterPos++
-                    //是否长度超过一章
-                    if (strLength > maxLengthWithNoToc) { //在buffer中一章的终止点
+                    // 是否长度超过一章
+                    if (strLength > maxLengthWithNoToc) { // 在buffer中一章的终止点
                         var end = length
-                        //寻找换行符作为终止点
+                        // 寻找换行符作为终止点
                         for (i in chapterOffset + maxLengthWithNoToc until length) {
                             if (buffer[i] == blank) {
                                 end = i
@@ -456,9 +455,9 @@ class TextFile(private var book: Book) {
                         chapter.end = chapter.start!! + end - chapterOffset
                         chapter.wordCount = StringUtils.wordCountFormat(content.length)
                         toc.add(chapter)
-                        //减去已经被分配的长度
+                        // 减去已经被分配的长度
                         strLength -= (end - chapterOffset)
-                        //设置偏移的位置
+                        // 设置偏移的位置
                         chapterOffset = end
                     } else {
                         buffer.copyInto(buffer, 0, length - strLength, length)
@@ -467,15 +466,15 @@ class TextFile(private var book: Book) {
                         strLength = 0
                     }
                 }
-                //block的偏移点
+                // block的偏移点
                 curOffset += length.toLong()
             }
-            //设置结尾章节
+            // 设置结尾章节
             val content = String(buffer, 0, bufferStart, charset)
             bookWordCount += content.length
             if (bufferStart > 100 || toc.isEmpty()) {
                 val chapter = BookChapter()
-                chapter.title = "第${blockPos}章(${chapterPos})"
+                chapter.title = "第${blockPos}章($chapterPos)"
                 chapter.start = toc.lastOrNull()?.end ?: curOffset
                 chapter.end = chapter.start!! + bufferStart
                 chapter.wordCount = StringUtils.wordCountFormat(content.length)
@@ -495,7 +494,7 @@ class TextFile(private var book: Book) {
      * 获取合适的目录规则
      */
     private fun getTocRule(content: String): TxtTocRule? {
-        val rules = getTocRules() //.reversed() 改动num >= maxNum条件，不需要再反转
+        val rules = getTocRules() // .reversed() 改动num >= maxNum条件，不需要再反转
         var maxNum = -1
         var mTocRule: TxtTocRule? = null
         for (tocRule in rules) {
@@ -520,15 +519,15 @@ class TextFile(private var book: Book) {
                     }
                     start = matcher.end()
                 } else if (contentLength < 100) {
-                    numE++ //这种不足100字的一般被识别为卷，即错误识别，正常章节数小于卷3倍的不选
+                    numE++ // 这种不足100字的一般被识别为卷，即错误识别，正常章节数小于卷3倍的不选
                 }
             }
-            if (csNum >= numE * 3 && (csNum > maxNum + overRuleCount)) { //后面的规则匹配数量没超过最大值2个，那么依旧用前面那个
+            if (csNum >= numE * 3 && (csNum > maxNum + overRuleCount)) { // 后面的规则匹配数量没超过最大值2个，那么依旧用前面那个
                 maxNum = csNum
                 mTocRule = tocRule
                 if (maxNum > 70) {
                     break
-                } //能获取60个章节，说明这个规则能基本匹配，并且排在前面，所以不考虑后面的规则
+                } // 能获取60个章节，说明这个规则能基本匹配，并且排在前面，所以不考虑后面的规则
             }
         }
         return mTocRule
@@ -554,7 +553,7 @@ class TextFile(private var book: Book) {
         jsStr: String?,
         toc: ArrayList<BookChapter>,
         prevTitle: String? = null,
-        prevLength: Int = -1
+        prevLength: Int = -1,
     ): String {
         if (jsStr.isNullOrBlank()) {
             return content
@@ -567,7 +566,7 @@ class TextFile(private var book: Book) {
         jsStr: String?,
         index: Int,
         prevTitle: String? = null,
-        prevLength: Int = -1
+        prevLength: Int = -1,
     ): String {
         if (jsStr.isNullOrBlank()) {
             return content
@@ -575,22 +574,19 @@ class TextFile(private var book: Book) {
         return evalJs(content, jsStr, index + 1, prevTitle, prevLength)
     }
 
-    private fun evalJs(content: String, jsStr: String, index: Int, prevTitle: String?, prevLength: Int = -1, toc: ArrayList<BookChapter>? = null):String {
-        return RhinoScriptEngine.run {
-            val bindings = ScriptBindings()
-            bindings["result"] = content
-            bindings["book"] = replaceBook
-            bindings["index"] = index
-            bindings["prevTitle"] = prevTitle
-            bindings["prevLength"] = prevLength
-            bindings["lastVolumeTitle"] = lastVolumeTitle.value
-            bindings["java"] = JsExtensions(lastVolumeTitle, toc)
-            eval(jsStr, bindings)
-        }.toString()
-    }
+    private fun evalJs(content: String, jsStr: String, index: Int, prevTitle: String?, prevLength: Int = -1, toc: ArrayList<BookChapter>? = null): String = RhinoScriptEngine.run {
+        val bindings = ScriptBindings()
+        bindings["result"] = content
+        bindings["book"] = replaceBook
+        bindings["index"] = index
+        bindings["prevTitle"] = prevTitle
+        bindings["prevLength"] = prevLength
+        bindings["lastVolumeTitle"] = lastVolumeTitle.value
+        bindings["java"] = JsExtensions(lastVolumeTitle, toc)
+        eval(jsStr, bindings)
+    }.toString()
 
-
-            /**
+    /**
      * 获取启用的目录规则
      */
     private fun getTocRules(): List<TxtTocRule> {
@@ -620,5 +616,4 @@ class TextFile(private var book: Book) {
             }
         }
     }
-
 }

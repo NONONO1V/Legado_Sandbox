@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.debug
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -95,30 +96,30 @@ fun CurlTestScreen(
 
     if (showParsedDialog && parsedCurl != null) {
         AlertDialog(
-    onDismissRequest = { showParsedDialog = false },
-    title = {
-        Text(text = stringResource(R.string.debug_curl_parsed), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-    },
-    confirmButton = {
-        Button(onClick = { showParsedDialog = false }) { Text(text = stringResource(R.string.confirm)) }
-    },
-)
+            onDismissRequest = { showParsedDialog = false },
+            title = {
+                Text(text = stringResource(R.string.debug_curl_parsed), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+            },
+            text = {
+            },
+            confirmButton = {
+                Button(onClick = { showParsedDialog = false }) { Text(text = stringResource(R.string.confirm)) }
+            },
+        )
     }
 
     if (showResponseHeadersDialog && responseHeaders.isNotEmpty()) {
         AlertDialog(
-    onDismissRequest = { showResponseHeadersDialog = false },
-    title = {
-        Text(text = stringResource(R.string.debug_response_headers), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-    },
-    confirmButton = {
-        Button(onClick = { showResponseHeadersDialog = false }) { Text(text = stringResource(R.string.confirm)) }
-    },
-)
+            onDismissRequest = { showResponseHeadersDialog = false },
+            title = {
+                Text(text = stringResource(R.string.debug_response_headers), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+            },
+            text = {
+            },
+            confirmButton = {
+                Button(onClick = { showResponseHeadersDialog = false }) { Text(text = stringResource(R.string.confirm)) }
+            },
+        )
     }
 
     Scaffold(
@@ -126,40 +127,40 @@ fun CurlTestScreen(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             TopAppBar(
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    ),
-                    title = { Text(text = stringResource(R.string.debug_curl_test), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                    navigationIcon = {
-                        IconButton(onClick = onBackClick) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                ),
+                title = { Text(text = stringResource(R.string.debug_curl_test), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                navigationIcon = {
+                    IconButton(onClick = onBackClick) {
+                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                    }
+                },
+                actions = {
+                    IconButton(onClick = {
+                        val clipText = clipboardManager.getText()?.text ?: ""
+                        if (clipText.isNotBlank()) {
+                            curlCommand = clipText
+                        } else {
+                            context.toastOnUi(R.string.debug_clipboard_empty)
                         }
-                    },
-                    actions = {
-                                IconButton(onClick = {
-                                    val clipText = clipboardManager.getText()?.text ?: ""
-                                    if (clipText.isNotBlank()) {
-                                        curlCommand = clipText
-                                    } else {
-                                        context.toastOnUi(R.string.debug_clipboard_empty)
-                                    }
-                                }) {
-                                    Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = stringResource(R.string.paste), modifier = Modifier.size(20.dp))
-                                }
-                                IconButton(onClick = {
-                                    curlCommand = ""
-                                    parsedCurl = null
-                                    responseCode = 0
-                                    responseMessage = ""
-                                    responseTime = 0
-                                    responseSize = 0
-                                    responseHeaders = ""
-                                    responseBody = ""
-                                }) {
-                                    Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.clear), modifier = Modifier.size(20.dp))
-                                }
-                            },
-                )
+                    }) {
+                        Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = stringResource(R.string.paste), modifier = Modifier.size(20.dp))
+                    }
+                    IconButton(onClick = {
+                        curlCommand = ""
+                        parsedCurl = null
+                        responseCode = 0
+                        responseMessage = ""
+                        responseTime = 0
+                        responseSize = 0
+                        responseHeaders = ""
+                        responseBody = ""
+                    }) {
+                        Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.clear), modifier = Modifier.size(20.dp))
+                    }
+                },
+            )
         },
     ) { paddingValues ->
         Column(
@@ -176,102 +177,106 @@ fun CurlTestScreen(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
             ) {
                 Column(modifier = Modifier.padding(AppSpacing.lg)) {
+                    Column {
+                        Text(
+                            text = stringResource(R.string.debug_curl_input),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.primary,
+                                fontFamily = LocalAppFonts.current.body,
+                                fontWeight = FontWeight.Bold,
+                            ),
+                        )
 
-                                    Column {
-                                        Text(
-                                            text = stringResource(R.string.debug_curl_input),
-                                            style = MaterialTheme.typography.bodyMedium.copy(
-                                                color = MaterialTheme.colorScheme.primary,
-                                                fontFamily = LocalAppFonts.current.body,
-                                                fontWeight = FontWeight.Bold,
-                                            ),
-                                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        OutlinedTextField(
+                            value = curlCommand,
+                            onValueChange = { curlCommand = it },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 100.dp),
+                            placeholder = { Text(text = stringResource(R.string.debug_curl_hint)) },
+                        )
 
-                                        Spacer(modifier = Modifier.height(8.dp))
-                                        OutlinedTextField(value = curlCommand, onValueChange = { curlCommand = it }, modifier = Modifier
-                                                .fillMaxWidth()
-                                                .heightIn(min = 100.dp), placeholder = { Text(text = stringResource(R.string.debug_curl_hint)) })
-
-                                        Spacer(modifier = Modifier.height(12.dp))
-                                        Row(
-                                            modifier = Modifier.fillMaxWidth(),
-                                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                        ) {
-                                            Button(onClick = {
-                                                    if (curlCommand.isBlank()) {
-                                                        context.toastOnUi(R.string.debug_curl_empty)
-                                                        return@Button
-                                                    }
-
-                                                    val parsed = parseCurlCommand(curlCommand)
-                                                    parsedCurl = parsed
-
-                                                    if (parsed.url.isBlank()) {
-                                                        context.toastOnUi(R.string.debug_curl_parse_error)
-                                                        return@Button
-                                                    }
-
-                                                    if (parsed.errors.isNotEmpty()) {
-                                                        showParsedDialog = true
-                                                    }
-
-                                                    isLoading = true
-                                                    responseBody = context.getString(R.string.debug_loading)
-
-                                                    val strError = context.getString(R.string.debug_error)
-
-                                                    coroutineScope.launch {
-                                                        try {
-                                                            val response = withContext(Dispatchers.IO) {
-                                                                executeCurlRequest(client, parsed)
-                                                            }
-
-                                                            responseCode = response.code()
-                                                            responseMessage = response.message()
-                                                            responseTime = response.raw.receivedResponseAtMillis - response.raw.sentRequestAtMillis
-                                                            responseSize = response.body?.length?.toLong() ?: 0L
-
-                                                            val headerBuilder = StringBuilder()
-                                                            response.raw.headers.forEach { (name, value) ->
-                                                                headerBuilder.append("$name: $value\n")
-                                                            }
-                                                            responseHeaders = headerBuilder.toString()
-
-                                                            responseBody = response.body ?: ""
-                                                        } catch (e: Exception) {
-                                                            responseBody = "$strError: ${e.message}"
-                                                        } finally {
-                                                            isLoading = false
-                                                        }
-                                                    }
-                                                },
-                                                modifier = Modifier.weight(1f),
-                                                enabled = !isLoading,
-                                            ) {
-                                                if (isLoading) {
-                                                    CircularProgressIndicator(modifier = Modifier.size(20.dp), color = MaterialTheme.colorScheme.onPrimary)
-                                                }
-                                                Text(text = stringResource(R.string.debug_execute))
-                                            }
-
-                                            OutlinedButton(
-                                                onClick = {
-                                                    if (curlCommand.isBlank()) {
-                                                        context.toastOnUi(R.string.debug_curl_empty)
-                                                        return@OutlinedButton
-                                                    }
-                                                    val parsed = parseCurlCommand(curlCommand)
-                                                    parsedCurl = parsed
-                                                    showParsedDialog = true
-                                                },
-                                            ) {
-                                                Icon(imageVector = Icons.Outlined.Visibility, contentDescription = null, modifier = Modifier.size(20.dp))
-                                                Spacer(modifier = Modifier.width(AppSpacing.xs))
-                                                Text(text = stringResource(R.string.debug_curl_preview), maxLines = 1)
-                                            }
-                                        }
+                        Spacer(modifier = Modifier.height(12.dp))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Button(
+                                onClick = {
+                                    if (curlCommand.isBlank()) {
+                                        context.toastOnUi(R.string.debug_curl_empty)
+                                        return@Button
                                     }
 
+                                    val parsed = parseCurlCommand(curlCommand)
+                                    parsedCurl = parsed
+
+                                    if (parsed.url.isBlank()) {
+                                        context.toastOnUi(R.string.debug_curl_parse_error)
+                                        return@Button
+                                    }
+
+                                    if (parsed.errors.isNotEmpty()) {
+                                        showParsedDialog = true
+                                    }
+
+                                    isLoading = true
+                                    responseBody = context.getString(R.string.debug_loading)
+
+                                    val strError = context.getString(R.string.debug_error)
+
+                                    coroutineScope.launch {
+                                        try {
+                                            val response = withContext(Dispatchers.IO) {
+                                                executeCurlRequest(client, parsed)
+                                            }
+
+                                            responseCode = response.code()
+                                            responseMessage = response.message()
+                                            responseTime = response.raw.receivedResponseAtMillis - response.raw.sentRequestAtMillis
+                                            responseSize = response.body?.length?.toLong() ?: 0L
+
+                                            val headerBuilder = StringBuilder()
+                                            response.raw.headers.forEach { (name, value) ->
+                                                headerBuilder.append("$name: $value\n")
+                                            }
+                                            responseHeaders = headerBuilder.toString()
+
+                                            responseBody = response.body ?: ""
+                                        } catch (e: Exception) {
+                                            responseBody = "$strError: ${e.message}"
+                                        } finally {
+                                            isLoading = false
+                                        }
+                                    }
+                                },
+                                modifier = Modifier.weight(1f),
+                                enabled = !isLoading,
+                            ) {
+                                if (isLoading) {
+                                    CircularProgressIndicator(modifier = Modifier.size(20.dp), color = MaterialTheme.colorScheme.onPrimary)
+                                }
+                                Text(text = stringResource(R.string.debug_execute))
+                            }
+
+                            OutlinedButton(
+                                onClick = {
+                                    if (curlCommand.isBlank()) {
+                                        context.toastOnUi(R.string.debug_curl_empty)
+                                        return@OutlinedButton
+                                    }
+                                    val parsed = parseCurlCommand(curlCommand)
+                                    parsedCurl = parsed
+                                    showParsedDialog = true
+                                },
+                            ) {
+                                Icon(imageVector = Icons.Outlined.Visibility, contentDescription = null, modifier = Modifier.size(20.dp))
+                                Spacer(modifier = Modifier.width(AppSpacing.xs))
+                                Text(text = stringResource(R.string.debug_curl_preview), maxLines = 1)
+                            }
+                        }
+                    }
                 }
             }
 
@@ -281,51 +286,49 @@ fun CurlTestScreen(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
                 ) {
                     Column(modifier = Modifier.padding(AppSpacing.lg)) {
+                        Column {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.debug_response_info),
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        color = MaterialTheme.colorScheme.primary,
+                                        fontFamily = LocalAppFonts.current.body,
+                                        fontWeight = FontWeight.Bold,
+                                    ),
+                                )
+                                IconButton(onClick = { showResponseHeadersDialog = true }) {
+                                    Icon(imageVector = Icons.Outlined.Info, contentDescription = "查看响应头", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
+                            }
 
-                                            Column {
-                                                Row(
-                                                    modifier = Modifier.fillMaxWidth(),
-                                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                                    verticalAlignment = Alignment.CenterVertically,
-                                                ) {
-                                                    Text(
-                                                        text = stringResource(R.string.debug_response_info),
-                                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                                            color = MaterialTheme.colorScheme.primary,
-                                                            fontFamily = LocalAppFonts.current.body,
-                                                            fontWeight = FontWeight.Bold,
-                                                        ),
-                                                    )
-                                                    IconButton(onClick = { showResponseHeadersDialog = true }) {
-                                                        Icon(imageVector = Icons.Outlined.Info, contentDescription = "查看响应头", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                                                    }
-                                                }
-
-                                                Spacer(modifier = Modifier.height(12.dp))
-                                                Row(
-                                                    modifier = Modifier.fillMaxWidth(),
-                                                    horizontalArrangement = Arrangement.SpaceEvenly,
-                                                ) {
-                                                    ResponseStatItem(
-                                                        label = stringResource(R.string.debug_status_code),
-                                                        value = responseCode.toString(),
-                                                        valueColor = when {
-                                                            responseCode in 200..299 -> pageSuccessColor()
-                                                            responseCode in 300..399 -> pageWarningColor()
-                                                            else -> MaterialTheme.colorScheme.error
-                                                        },
-                                                    )
-                                                    ResponseStatItem(
-                                                        label = stringResource(R.string.debug_duration),
-                                                        value = "${responseTime}ms",
-                                                    )
-                                                    ResponseStatItem(
-                                                        label = stringResource(R.string.debug_size),
-                                                        value = formatSize(responseSize),
-                                                    )
-                                                }
-                                            }
-
+                            Spacer(modifier = Modifier.height(12.dp))
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceEvenly,
+                            ) {
+                                ResponseStatItem(
+                                    label = stringResource(R.string.debug_status_code),
+                                    value = responseCode.toString(),
+                                    valueColor = when {
+                                        responseCode in 200..299 -> pageSuccessColor()
+                                        responseCode in 300..399 -> pageWarningColor()
+                                        else -> MaterialTheme.colorScheme.error
+                                    },
+                                )
+                                ResponseStatItem(
+                                    label = stringResource(R.string.debug_duration),
+                                    value = "${responseTime}ms",
+                                )
+                                ResponseStatItem(
+                                    label = stringResource(R.string.debug_size),
+                                    value = formatSize(responseSize),
+                                )
+                            }
+                        }
                     }
                 }
             }
@@ -336,66 +339,64 @@ fun CurlTestScreen(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
                 ) {
                     Column(modifier = Modifier.padding(AppSpacing.lg)) {
-
-                                            Column {
-                                                Row(
-                                                    modifier = Modifier.fillMaxWidth(),
-                                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                                    verticalAlignment = Alignment.CenterVertically,
-                                                ) {
-                                                    Text(
-                                                        text = stringResource(R.string.debug_response_body),
-                                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                                            color = MaterialTheme.colorScheme.primary,
-                                                            fontFamily = LocalAppFonts.current.body,
-                                                            fontWeight = FontWeight.Bold,
-                                                        ),
-                                                    )
-                                                    Box {
-                                                        IconButton(onClick = { expanded = true }) {
-                                                            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = "更多", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                                                        }
-                                                        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-                                                            DropdownMenuItem(text = { Text(stringResource(R.string.debug_copy)) }, leadingIcon = {
-                                                                    Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
-                                                                }, onClick = {
-                                                                    context.sendToClip(responseBody)
-                                                                })
-                                                            DropdownMenuItem(text = { Text(stringResource(R.string.debug_format_json)) }, leadingIcon = {
-                                                                    Icon(imageVector = Icons.Outlined.Description, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
-                                                                }, onClick = {
-                                                                    responseBody = tryFormatJson(responseBody)
-                                                                })
-                                                            DropdownMenuItem(text = { Text(stringResource(R.string.debug_view_source)) }, leadingIcon = {
-                                                                    Icon(imageVector = Icons.Outlined.Code, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
-                                                                }, onClick = {
-                                                                    val intent = android.content.Intent(context, io.legado.app.ui.code.CodeEditActivity::class.java).apply {
-                                                                        io.legado.app.ui.code.CodeEditLauncher.putText(this, responseBody)
-                                                                        putExtra("title", context.getString(R.string.debug_response_body))
-                                                                    }
-                                                                    context.startActivity(intent)
-                                                                })
-                                                        }
-                                                    }
-                                                }
-
-                                                Spacer(modifier = Modifier.height(8.dp))
-
-                                                SelectionContainer {
-                                                    Text(
-                                                        text = responseBody,
-                                                        style = MaterialTheme.typography.bodySmall.copy(
-                                                            color = MaterialTheme.colorScheme.onSurface,
-                                                            fontFamily = LocalAppFonts.current.body,
-                                                        ),
-                                                        modifier = Modifier
-                                                            .fillMaxWidth()
-                                                            .heightIn(max = 300.dp)
-                                                            .horizontalScroll(rememberScrollState()),
-                                                    )
-                                                }
+                        Column {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.debug_response_body),
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        color = MaterialTheme.colorScheme.primary,
+                                        fontFamily = LocalAppFonts.current.body,
+                                        fontWeight = FontWeight.Bold,
+                                    ),
+                                )
+                                Box {
+                                    IconButton(onClick = { expanded = true }) {
+                                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = "更多", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    }
+                                    DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+                                        DropdownMenuItem(text = { Text(stringResource(R.string.debug_copy)) }, leadingIcon = {
+                                            Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
+                                        }, onClick = {
+                                            context.sendToClip(responseBody)
+                                        })
+                                        DropdownMenuItem(text = { Text(stringResource(R.string.debug_format_json)) }, leadingIcon = {
+                                            Icon(imageVector = Icons.Outlined.Description, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
+                                        }, onClick = {
+                                            responseBody = tryFormatJson(responseBody)
+                                        })
+                                        DropdownMenuItem(text = { Text(stringResource(R.string.debug_view_source)) }, leadingIcon = {
+                                            Icon(imageVector = Icons.Outlined.Code, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
+                                        }, onClick = {
+                                            val intent = android.content.Intent(context, io.legado.app.ui.code.CodeEditActivity::class.java).apply {
+                                                io.legado.app.ui.code.CodeEditLauncher.putText(this, responseBody)
+                                                putExtra("title", context.getString(R.string.debug_response_body))
                                             }
+                                            context.startActivity(intent)
+                                        })
+                                    }
+                                }
+                            }
 
+                            Spacer(modifier = Modifier.height(8.dp))
+
+                            SelectionContainer {
+                                Text(
+                                    text = responseBody,
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        fontFamily = LocalAppFonts.current.body,
+                                    ),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .heightIn(max = 300.dp)
+                                        .horizontalScroll(rememberScrollState()),
+                                )
+                            }
+                        }
                     }
                 }
             }

@@ -33,6 +33,7 @@
  * - Composable HighlightCard：高亮显示卡片
  * - Composable ReplacePreviewCard：替换预览卡片
  */
+
 package io.legado.app.ui.debug
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -313,16 +314,16 @@ fun RegexTestScreen(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             TopAppBar(
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    ),
-                    title = { Text(text = stringResource(R.string.debug_regex_test), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                    navigationIcon = {
-                        IconButton(onClick = onBackClick) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                        }
-                    },
-                )
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                ),
+                title = { Text(text = stringResource(R.string.debug_regex_test), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                navigationIcon = {
+                    IconButton(onClick = onBackClick) {
+                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                    }
+                },
+            )
         },
     ) { paddingValues ->
         // 主内容区域：可滚动列布局
@@ -340,111 +341,114 @@ fun RegexTestScreen(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
             ) {
                 Column(modifier = Modifier.padding(AppSpacing.lg)) {
+                    Column {
+                        // 标题行：包含实时预览开关
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                text = stringResource(R.string.debug_regex_pattern),
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    color = MaterialTheme.colorScheme.primary,
+                                    fontFamily = LocalAppFonts.current.body,
+                                    fontWeight = FontWeight.Bold,
+                                ),
+                            )
+                            // 实时预览开关
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(
+                                    text = stringResource(R.string.realtime_preview),
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        fontFamily = LocalAppFonts.current.body,
+                                    ),
+                                )
+                                Spacer(modifier = Modifier.width(4.dp))
+                                Switch(checked = realtimePreview, onCheckedChange = { realtimePreview = it })
+                            }
+                        }
 
-                                    Column {
-                                        // 标题行：包含实时预览开关
-                                        Row(
-                                            modifier = Modifier.fillMaxWidth(),
-                                            horizontalArrangement = Arrangement.SpaceBetween,
-                                            verticalAlignment = Alignment.CenterVertically,
-                                        ) {
-                                            Text(
-                                                text = stringResource(R.string.debug_regex_pattern),
-                                                style = MaterialTheme.typography.bodyMedium.copy(
-                                                    color = MaterialTheme.colorScheme.primary,
-                                                    fontFamily = LocalAppFonts.current.body,
-                                                    fontWeight = FontWeight.Bold,
-                                                ),
-                                            )
-                                            // 实时预览开关
-                                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                                Text(
-                                                    text = stringResource(R.string.realtime_preview),
-                                                    style = MaterialTheme.typography.bodySmall.copy(
-                                                        color = MaterialTheme.colorScheme.onSurface,
-                                                        fontFamily = LocalAppFonts.current.body,
-                                                    ),
-                                                )
-                                                Spacer(modifier = Modifier.width(4.dp))
-                                                Switch(checked = realtimePreview, onCheckedChange = { realtimePreview = it })
-                                            }
-                                        }
+                        Spacer(modifier = Modifier.height(8.dp))
 
-                                        Spacer(modifier = Modifier.height(8.dp))
+                        // 正则表达式输入框
+                        OutlinedTextField(
+                            value = pattern,
+                            onValueChange = { pattern = it },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 60.dp),
+                            placeholder = { Text(text = stringResource(R.string.debug_regex_pattern_hint)) },
+                        )
 
-                                        // 正则表达式输入框
-                                        OutlinedTextField(value = pattern, onValueChange = { pattern = it }, modifier = Modifier
-                                                .fillMaxWidth()
-                                                .heightIn(min = 60.dp), placeholder = { Text(text = stringResource(R.string.debug_regex_pattern_hint)) })
+                        Spacer(modifier = Modifier.height(12.dp))
 
-                                        Spacer(modifier = Modifier.height(12.dp))
+                        // 使用正则表达式选项
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Checkbox(checked = useRegex, onCheckedChange = { useRegex = it })
+                                Text(
+                                    text = stringResource(R.string.use_regex),
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        fontFamily = LocalAppFonts.current.body,
+                                    ),
+                                )
+                            }
+                        }
 
-                                        // 使用正则表达式选项
-                                        Row(
-                                            modifier = Modifier.fillMaxWidth(),
-                                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                            verticalAlignment = Alignment.CenterVertically,
-                                        ) {
-                                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                                Checkbox(checked = useRegex, onCheckedChange = { useRegex = it })
-                                                Text(
-                                                    text = stringResource(R.string.use_regex),
-                                                    style = MaterialTheme.typography.bodySmall.copy(
-                                                        color = MaterialTheme.colorScheme.onSurface,
-                                                        fontFamily = LocalAppFonts.current.body,
-                                                    ),
-                                                )
-                                            }
-                                        }
+                        // 正则选项（仅在使用正则时显示）
+                        if (useRegex) {
+                            Spacer(modifier = Modifier.height(8.dp))
 
-                                        // 正则选项（仅在使用正则时显示）
-                                        if (useRegex) {
-                                            Spacer(modifier = Modifier.height(8.dp))
+                            FlowRow(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp),
+                            ) {
+                                // 忽略大小写
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Checkbox(checked = ignoreCase, onCheckedChange = { ignoreCase = it })
+                                    Text(
+                                        text = stringResource(R.string.debug_regex_ignore_case),
+                                        style = MaterialTheme.typography.bodySmall.copy(
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            fontFamily = LocalAppFonts.current.body,
+                                        ),
+                                    )
+                                }
 
-                                            FlowRow(
-                                                modifier = Modifier.fillMaxWidth(),
-                                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                                verticalArrangement = Arrangement.spacedBy(4.dp),
-                                            ) {
-                                                // 忽略大小写
-                                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                                    Checkbox(checked = ignoreCase, onCheckedChange = { ignoreCase = it })
-                                                    Text(
-                                                        text = stringResource(R.string.debug_regex_ignore_case),
-                                                        style = MaterialTheme.typography.bodySmall.copy(
-                                                            color = MaterialTheme.colorScheme.onSurface,
-                                                            fontFamily = LocalAppFonts.current.body,
-                                                        ),
-                                                    )
-                                                }
+                                // 多行模式
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Checkbox(checked = multiline, onCheckedChange = { multiline = it })
+                                    Text(
+                                        text = stringResource(R.string.debug_regex_multiline),
+                                        style = MaterialTheme.typography.bodySmall.copy(
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            fontFamily = LocalAppFonts.current.body,
+                                        ),
+                                    )
+                                }
 
-                                                // 多行模式
-                                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                                    Checkbox(checked = multiline, onCheckedChange = { multiline = it })
-                                                    Text(
-                                                        text = stringResource(R.string.debug_regex_multiline),
-                                                        style = MaterialTheme.typography.bodySmall.copy(
-                                                            color = MaterialTheme.colorScheme.onSurface,
-                                                            fontFamily = LocalAppFonts.current.body,
-                                                        ),
-                                                    )
-                                                }
-
-                                                // 点匹配换行
-                                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                                    Checkbox(checked = dotAll, onCheckedChange = { dotAll = it })
-                                                    Text(
-                                                        text = stringResource(R.string.debug_regex_dot_all),
-                                                        style = MaterialTheme.typography.bodySmall.copy(
-                                                            color = MaterialTheme.colorScheme.onSurface,
-                                                            fontFamily = LocalAppFonts.current.body,
-                                                        ),
-                                                    )
-                                                }
-                                            }
-                                        }
-                                    }
-
+                                // 点匹配换行
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Checkbox(checked = dotAll, onCheckedChange = { dotAll = it })
+                                    Text(
+                                        text = stringResource(R.string.debug_regex_dot_all),
+                                        style = MaterialTheme.typography.bodySmall.copy(
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            fontFamily = LocalAppFonts.current.body,
+                                        ),
+                                    )
+                                }
+                            }
+                        }
+                    }
                 }
             }
 
@@ -453,24 +457,27 @@ fun RegexTestScreen(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
             ) {
                 Column(modifier = Modifier.padding(AppSpacing.lg)) {
+                    Column {
+                        Text(
+                            text = stringResource(R.string.replace_to),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.primary,
+                                fontFamily = LocalAppFonts.current.body,
+                                fontWeight = FontWeight.Bold,
+                            ),
+                        )
 
-                                    Column {
-                                        Text(
-                                            text = stringResource(R.string.replace_to),
-                                            style = MaterialTheme.typography.bodyMedium.copy(
-                                                color = MaterialTheme.colorScheme.primary,
-                                                fontFamily = LocalAppFonts.current.body,
-                                                fontWeight = FontWeight.Bold,
-                                            ),
-                                        )
+                        Spacer(modifier = Modifier.height(8.dp))
 
-                                        Spacer(modifier = Modifier.height(8.dp))
-
-                                        OutlinedTextField(value = replacement, onValueChange = { replacement = it }, modifier = Modifier
-                                                .fillMaxWidth()
-                                                .heightIn(min = 60.dp), placeholder = { Text(text = stringResource(R.string.replace_to)) })
-                                    }
-
+                        OutlinedTextField(
+                            value = replacement,
+                            onValueChange = { replacement = it },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 60.dp),
+                            placeholder = { Text(text = stringResource(R.string.replace_to)) },
+                        )
+                    }
                 }
             }
 
@@ -479,24 +486,27 @@ fun RegexTestScreen(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
             ) {
                 Column(modifier = Modifier.padding(AppSpacing.lg)) {
+                    Column {
+                        Text(
+                            text = stringResource(R.string.debug_input),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.primary,
+                                fontFamily = LocalAppFonts.current.body,
+                                fontWeight = FontWeight.Bold,
+                            ),
+                        )
 
-                                    Column {
-                                        Text(
-                                            text = stringResource(R.string.debug_input),
-                                            style = MaterialTheme.typography.bodyMedium.copy(
-                                                color = MaterialTheme.colorScheme.primary,
-                                                fontFamily = LocalAppFonts.current.body,
-                                                fontWeight = FontWeight.Bold,
-                                            ),
-                                        )
+                        Spacer(modifier = Modifier.height(8.dp))
 
-                                        Spacer(modifier = Modifier.height(8.dp))
-
-                                        OutlinedTextField(value = input, onValueChange = { input = it }, modifier = Modifier
-                                                .fillMaxWidth()
-                                                .heightIn(min = 100.dp), placeholder = { Text(text = stringResource(R.string.debug_input_hint)) })
-                                    }
-
+                        OutlinedTextField(
+                            value = input,
+                            onValueChange = { input = it },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 100.dp),
+                            placeholder = { Text(text = stringResource(R.string.debug_input_hint)) },
+                        )
+                    }
                 }
             }
 
@@ -508,16 +518,16 @@ fun RegexTestScreen(
                 ) {
                     // 测试按钮
                     Button(onClick = {
-                            if (pattern.isEmpty()) {
-                                context.toastOnUi(R.string.debug_pattern_empty)
-                                return@Button
-                            }
-                            if (input.isEmpty()) {
-                                context.toastOnUi(R.string.input_is_empty)
-                                return@Button
-                            }
-                            testResult = performTest()
-                        }, modifier = Modifier.weight(1f)) { Text(text = stringResource(R.string.debug_test)) }
+                        if (pattern.isEmpty()) {
+                            context.toastOnUi(R.string.debug_pattern_empty)
+                            return@Button
+                        }
+                        if (input.isEmpty()) {
+                            context.toastOnUi(R.string.input_is_empty)
+                            return@Button
+                        }
+                        testResult = performTest()
+                    }, modifier = Modifier.weight(1f)) { Text(text = stringResource(R.string.debug_test)) }
 
                     // 清空按钮
                     OutlinedButton(
@@ -708,38 +718,36 @@ private fun MatchInfoCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
-
-                    Column {
-                        // 标题行：包含复制按钮
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                        ) {
-                            Text(
-                                text = "匹配详情",
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.primary,
-                                    fontFamily = LocalAppFonts.current.body,
-                                    fontWeight = FontWeight.Bold,
-                                ),
-                            )
-                            IconButton(onClick = onCopy) {
-                                Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(8.dp))
-
-                        // 匹配详情文本
-                        Text(
-                            text = matchInfo,
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontFamily = LocalAppFonts.current.body,
-                            ),
-                        )
+            Column {
+                // 标题行：包含复制按钮
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Text(
+                        text = "匹配详情",
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.primary,
+                            fontFamily = LocalAppFonts.current.body,
+                            fontWeight = FontWeight.Bold,
+                        ),
+                    )
+                    IconButton(onClick = onCopy) {
+                        Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
                     }
+                }
 
+                Spacer(modifier = Modifier.height(8.dp))
+
+                // 匹配详情文本
+                Text(
+                    text = matchInfo,
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        color = MaterialTheme.colorScheme.onSurface,
+                        fontFamily = LocalAppFonts.current.body,
+                    ),
+                )
+            }
         }
     }
 }
@@ -760,32 +768,30 @@ private fun HighlightCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
+            Column {
+                Text(
+                    text = stringResource(R.string.debug_highlight),
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        color = MaterialTheme.colorScheme.primary,
+                        fontFamily = LocalAppFonts.current.body,
+                        fontWeight = FontWeight.Bold,
+                    ),
+                )
 
-                    Column {
-                        Text(
-                            text = stringResource(R.string.debug_highlight),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.primary,
-                                fontFamily = LocalAppFonts.current.body,
-                                fontWeight = FontWeight.Bold,
-                            ),
-                        )
+                Spacer(modifier = Modifier.height(8.dp))
 
-                        Spacer(modifier = Modifier.height(8.dp))
-
-                        // SelectionContainer 使文本可选择
-                        SelectionContainer {
-                            Text(
-                                text = highlightedText,
-                                style = MaterialTheme.typography.bodySmall.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontFamily = LocalAppFonts.current.body,
-                                ),
-                                modifier = Modifier.horizontalScroll(rememberScrollState()), // 横着滚动
-                            )
-                        }
-                    }
-
+                // SelectionContainer 使文本可选择
+                SelectionContainer {
+                    Text(
+                        text = highlightedText,
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontFamily = LocalAppFonts.current.body,
+                        ),
+                        modifier = Modifier.horizontalScroll(rememberScrollState()), // 横着滚动
+                    )
+                }
+            }
         }
     }
 }
@@ -808,41 +814,39 @@ private fun ReplacePreviewCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
-
-                    Column {
-                        // 标题行：包含复制按钮
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                        ) {
-                            Text(
-                                text = stringResource(R.string.replace_preview),
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.primary,
-                                    fontFamily = LocalAppFonts.current.body,
-                                    fontWeight = FontWeight.Bold,
-                                ),
-                            )
-                            IconButton(onClick = onCopy) {
-                                Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(8.dp))
-
-                        // 替换后的文本（可选择）
-                        SelectionContainer {
-                            Text(
-                                text = replacedText,
-                                style = MaterialTheme.typography.bodySmall.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontFamily = LocalAppFonts.current.body,
-                                ),
-                                modifier = Modifier.horizontalScroll(rememberScrollState()), // 横着滚动
-                            )
-                        }
+            Column {
+                // 标题行：包含复制按钮
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Text(
+                        text = stringResource(R.string.replace_preview),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.primary,
+                            fontFamily = LocalAppFonts.current.body,
+                            fontWeight = FontWeight.Bold,
+                        ),
+                    )
+                    IconButton(onClick = onCopy) {
+                        Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
                     }
+                }
 
+                Spacer(modifier = Modifier.height(8.dp))
+
+                // 替换后的文本（可选择）
+                SelectionContainer {
+                    Text(
+                        text = replacedText,
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontFamily = LocalAppFonts.current.body,
+                        ),
+                        modifier = Modifier.horizontalScroll(rememberScrollState()), // 横着滚动
+                    )
+                }
+            }
         }
     }
 }

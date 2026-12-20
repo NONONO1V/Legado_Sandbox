@@ -76,14 +76,14 @@ object ShareNoteImageRenderer {
         val profile: Profile = Profile(),
         val appearance: Appearance = Appearance(),
         val book: Book,
-        val note: Note
+        val note: Note,
     )
 
     @Keep
     data class Profile(
         val name: String = "读者",
         val bio: String = "一段认真读过的文字",
-        val avatar: String? = null
+        val avatar: String? = null,
     )
 
     @Keep
@@ -94,7 +94,7 @@ object ShareNoteImageRenderer {
         val fontFace: Any? = null,
         val backgroundImage: String? = null,
         val backgroundCssSize: String = "cover",
-        val backgroundMaskOpacity: Float = 0f
+        val backgroundMaskOpacity: Float = 0f,
     )
 
     @Keep
@@ -104,7 +104,7 @@ object ShareNoteImageRenderer {
         val mutedColor: String,
         val surfaceColor: String = backgroundColor,
         val secondaryTextColor: String = textColor,
-        val dividerColor: String = mutedColor
+        val dividerColor: String = mutedColor,
     )
 
     @Keep
@@ -123,7 +123,7 @@ object ShareNoteImageRenderer {
         val readStatusText: String = "",
         val readProgressText: String = "",
         val readProgressPercent: Float? = null,
-        val lastReadTime: String = ""
+        val lastReadTime: String = "",
     )
 
     @Keep
@@ -131,33 +131,33 @@ object ShareNoteImageRenderer {
         val createAt: String,
         val sectionName: String,
         val description: String,
-        val comment: String = ""
+        val comment: String = "",
     )
 
     data class CaptureSize(
         val width: Int,
         val height: Int,
         val left: Int = 0,
-        val top: Int = 0
+        val top: Int = 0,
     )
 
     data class RenderResult(
         val file: File,
         val width: Int,
-        val height: Int
+        val height: Int,
     )
 
     private data class JsPngResult(
         val base64: String,
         val width: Int,
-        val height: Int
+        val height: Int,
     )
 
     suspend fun renderShareImage(
         context: Context,
         entry: ShareNoteTemplateManager.Entry,
         payload: Payload,
-        style: ShareNoteTemplateManager.ShareStyle = ShareNoteTemplateManager.currentStyle()
+        style: ShareNoteTemplateManager.ShareStyle = ShareNoteTemplateManager.currentStyle(),
     ): File = renderMutex.withLock {
         runCatching {
             val result = withContext(Dispatchers.Main) {
@@ -172,7 +172,7 @@ object ShareNoteImageRenderer {
                         entry = entry,
                         payload = payload,
                         targetWidth = initialWidth(entry),
-                        style = style
+                        style = style,
                     )
                 } finally {
                     webView.stopLoading()
@@ -208,7 +208,7 @@ object ShareNoteImageRenderer {
         entry: ShareNoteTemplateManager.Entry,
         payload: Payload,
         targetWidth: Int,
-        style: ShareNoteTemplateManager.ShareStyle = ShareNoteTemplateManager.currentStyle()
+        style: ShareNoteTemplateManager.ShareStyle = ShareNoteTemplateManager.currentStyle(),
     ): RenderResult = renderMutex.withLock {
         withContext(Dispatchers.Main) {
             renderHtmlToPngFileWithFallback(
@@ -217,7 +217,7 @@ object ShareNoteImageRenderer {
                 entry = entry,
                 payload = payload,
                 targetWidth = targetWidth,
-                style = style
+                style = style,
             )
         }
     }
@@ -226,7 +226,7 @@ object ShareNoteImageRenderer {
         context: Context,
         entry: ShareNoteTemplateManager.Entry,
         force: Boolean = false,
-        style: ShareNoteTemplateManager.ShareStyle = ShareNoteTemplateManager.currentStyle()
+        style: ShareNoteTemplateManager.ShareStyle = ShareNoteTemplateManager.currentStyle(),
     ): File? = renderMutex.withLock {
         val file = ShareNoteTemplateManager.previewFile(entry, style)
         if (!force && isUsablePng(file)) return@withLock file
@@ -245,7 +245,7 @@ object ShareNoteImageRenderer {
                         payload = previewPayload(),
                         targetWidth = initialWidth(entry),
                         maxCaptureHeight = 260,
-                        style = style
+                        style = style,
                     )
                 } finally {
                     webView.stopLoading()
@@ -290,7 +290,7 @@ object ShareNoteImageRenderer {
         entry: ShareNoteTemplateManager.Entry,
         payload: Payload,
         targetWidth: Int,
-        style: ShareNoteTemplateManager.ShareStyle = ShareNoteTemplateManager.currentStyle()
+        style: ShareNoteTemplateManager.ShareStyle = ShareNoteTemplateManager.currentStyle(),
     ): CaptureSize = withContext(Dispatchers.Main) {
         val width = targetWidth.coerceIn(240, MAX_EXPORT_WIDTH)
         loadHtml(webView, entry, GSON.toJson(payload), width, style)
@@ -336,7 +336,7 @@ object ShareNoteImageRenderer {
         } else {
             val dir = File(
                 Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES),
-                albumName
+                albumName,
             ).apply { mkdirs() }
             val target = File(dir, name)
             pngFile.inputStream().use { input ->
@@ -346,12 +346,10 @@ object ShareNoteImageRenderer {
         }
     }
 
-    private fun Context.shareNoteAlbumName(): String {
-        return getString(R.string.app_name)
-            .trim()
-            .normalizeFileName()
-            .ifBlank { "Archive" }
-    }
+    private fun Context.shareNoteAlbumName(): String = getString(R.string.app_name)
+        .trim()
+        .normalizeFileName()
+        .ifBlank { "Archive" }
 
     private suspend fun renderHtmlToPngFile(
         context: Context,
@@ -360,7 +358,7 @@ object ShareNoteImageRenderer {
         payload: Payload?,
         targetWidth: Int,
         maxCaptureHeight: Int? = null,
-        style: ShareNoteTemplateManager.ShareStyle = ShareNoteTemplateManager.currentStyle()
+        style: ShareNoteTemplateManager.ShareStyle = ShareNoteTemplateManager.currentStyle(),
     ): RenderResult {
         check(Looper.myLooper() == Looper.getMainLooper())
         val bridge = CaptureBridge()
@@ -375,7 +373,7 @@ object ShareNoteImageRenderer {
                 payloadJson = payloadJson,
                 targetWidth = targetWidth,
                 maxCaptureHeight = maxCaptureHeight,
-                style = style
+                style = style,
             )
             val png = withTimeout(CAPTURE_TIMEOUT_MS) { bridge.await() }
             val file = writePngBase64ToCache(context, png.base64)
@@ -396,40 +394,38 @@ object ShareNoteImageRenderer {
         payload: Payload?,
         targetWidth: Int,
         maxCaptureHeight: Int? = null,
-        style: ShareNoteTemplateManager.ShareStyle = ShareNoteTemplateManager.currentStyle()
-    ): RenderResult {
-        return runCatching {
-            renderHtmlToPngFile(
-                context = context,
-                webView = webView,
-                entry = entry,
-                payload = payload,
-                targetWidth = targetWidth,
-                maxCaptureHeight = maxCaptureHeight,
-                style = style
-            )
-        }.getOrElse { error ->
-            if (error is CancellationException && error !is TimeoutCancellationException) throw error
-            if (error is VirtualMachineError || error is ThreadDeath || error is LinkageError) throw error
-            AppLog.put("Share note html2canvas render failed, fallback to WebView draw\n${error.localizedMessage}", error)
-            val width = targetWidth.coerceIn(240, MAX_EXPORT_WIDTH)
-            val payloadJson = payload?.let { GSON.toJson(preparePayloadAssets(context, it, style)) }
-            loadHtml(webView, entry, payloadJson, width, style)
-            val size = evaluateCaptureSize(webView, width, maxCaptureHeight ?: captureViewportHeight(entry))
-            val height = (maxCaptureHeight?.let { size.height.coerceAtMost(it) } ?: size.height)
-                .coerceIn(180, MAX_EXPORT_HEIGHT)
-            layoutWebView(webView, width, height)
-            waitForDraw()
-            val bitmap = drawWebViewToBitmap(webView, MAX_FALLBACK_EXPORT_PIXELS)
-            val outWidth = bitmap.width
-            val outHeight = bitmap.height
-            val file = writeBitmapToCache(context, bitmap)
-            if (!isUsablePng(file)) {
-                file.delete()
-                throw IllegalStateException("fallback captured image is invalid")
-            }
-            RenderResult(file, outWidth.takeIf { it > 0 } ?: width, outHeight.takeIf { it > 0 } ?: height)
+        style: ShareNoteTemplateManager.ShareStyle = ShareNoteTemplateManager.currentStyle(),
+    ): RenderResult = runCatching {
+        renderHtmlToPngFile(
+            context = context,
+            webView = webView,
+            entry = entry,
+            payload = payload,
+            targetWidth = targetWidth,
+            maxCaptureHeight = maxCaptureHeight,
+            style = style,
+        )
+    }.getOrElse { error ->
+        if (error is CancellationException && error !is TimeoutCancellationException) throw error
+        if (error is VirtualMachineError || error is ThreadDeath || error is LinkageError) throw error
+        AppLog.put("Share note html2canvas render failed, fallback to WebView draw\n${error.localizedMessage}", error)
+        val width = targetWidth.coerceIn(240, MAX_EXPORT_WIDTH)
+        val payloadJson = payload?.let { GSON.toJson(preparePayloadAssets(context, it, style)) }
+        loadHtml(webView, entry, payloadJson, width, style)
+        val size = evaluateCaptureSize(webView, width, maxCaptureHeight ?: captureViewportHeight(entry))
+        val height = (maxCaptureHeight?.let { size.height.coerceAtMost(it) } ?: size.height)
+            .coerceIn(180, MAX_EXPORT_HEIGHT)
+        layoutWebView(webView, width, height)
+        waitForDraw()
+        val bitmap = drawWebViewToBitmap(webView, MAX_FALLBACK_EXPORT_PIXELS)
+        val outWidth = bitmap.width
+        val outHeight = bitmap.height
+        val file = writeBitmapToCache(context, bitmap)
+        if (!isUsablePng(file)) {
+            file.delete()
+            throw IllegalStateException("fallback captured image is invalid")
         }
+        RenderResult(file, outWidth.takeIf { it > 0 } ?: width, outHeight.takeIf { it > 0 } ?: height)
     }
 
     private suspend fun loadCaptureHtml(
@@ -439,13 +435,13 @@ object ShareNoteImageRenderer {
         payloadJson: String?,
         targetWidth: Int,
         maxCaptureHeight: Int? = null,
-        style: ShareNoteTemplateManager.ShareStyle = ShareNoteTemplateManager.currentStyle()
+        style: ShareNoteTemplateManager.ShareStyle = ShareNoteTemplateManager.currentStyle(),
     ) {
         val html = prepareHtml(
             html = ShareNoteTemplateManager.readTemplateHtml(entry),
             payloadJson = payloadJson,
             style = style,
-            extraBodyScript = buildCaptureScript(context, maxCaptureHeight)
+            extraBodyScript = buildCaptureScript(context, maxCaptureHeight),
         )
         val width = targetWidth.coerceIn(240, MAX_EXPORT_WIDTH)
         layoutWebView(webView, width, captureViewportHeight(entry))
@@ -455,46 +451,44 @@ object ShareNoteImageRenderer {
     private suspend fun preparePayloadAssets(
         context: Context,
         payload: Payload,
-        style: ShareNoteTemplateManager.ShareStyle
+        style: ShareNoteTemplateManager.ShareStyle,
     ): Payload {
         val cover = resolveImageDataUrl(context.applicationContext, payload.book.cover)
         val avatar = resolveImageDataUrl(context.applicationContext, payload.profile.avatar)
         return payload.copy(
             profile = payload.profile.copy(avatar = avatar),
             appearance = payload.appearance.withRuntimeStyle(style),
-            book = payload.book.copy(cover = cover)
+            book = payload.book.copy(cover = cover),
         )
     }
 
-    private fun previewPayload(): Payload {
-        return Payload(
-            generatedAt = "2026-06-20 15:30:00",
-            profile = Profile(
-                name = "读者",
-                bio = "一段认真读过的文字"
-            ),
-            book = Book(
-                title = "清平乐",
-                author = "佚名",
-                description = "一本留给夜晚慢慢翻阅的书。",
-                type = "古典文学",
-                kind = "古典文学",
-                tags = "古典文学",
-                wordCountText = "13 万字",
-                readTimeText = "2小时18分钟",
-                readStatusText = "在读",
-                readProgressText = "72%",
-                readProgressPercent = 0.72f,
-                lastReadTime = "2026-06-20 15:30:00"
-            ),
-            note = Note(
-                createAt = "2026-06-20 15:30:00",
-                sectionName = "第一章",
-                description = "一段文字被认真读过以后，便不只是书中的句子，也会成为某一日的风声与光。",
-                comment = "这里记录当时的想法。卡片会随着文字内容自然变高，邮票齿孔不会被截图裁掉。"
-            )
-        )
-    }
+    private fun previewPayload(): Payload = Payload(
+        generatedAt = "2026-06-20 15:30:00",
+        profile = Profile(
+            name = "读者",
+            bio = "一段认真读过的文字",
+        ),
+        book = Book(
+            title = "清平乐",
+            author = "佚名",
+            description = "一本留给夜晚慢慢翻阅的书。",
+            type = "古典文学",
+            kind = "古典文学",
+            tags = "古典文学",
+            wordCountText = "13 万字",
+            readTimeText = "2小时18分钟",
+            readStatusText = "在读",
+            readProgressText = "72%",
+            readProgressPercent = 0.72f,
+            lastReadTime = "2026-06-20 15:30:00",
+        ),
+        note = Note(
+            createAt = "2026-06-20 15:30:00",
+            sectionName = "第一章",
+            description = "一段文字被认真读过以后，便不只是书中的句子，也会成为某一日的风声与光。",
+            comment = "这里记录当时的想法。卡片会随着文字内容自然变高，邮票齿孔不会被截图裁掉。",
+        ),
+    )
 
     private fun Appearance.withRuntimeStyle(style: ShareNoteTemplateManager.ShareStyle): Appearance {
         val palette = ShareNoteTemplateManager.palette(style.paletteId)
@@ -505,9 +499,9 @@ object ShareNoteImageRenderer {
                 mutedColor = palette.accent,
                 surfaceColor = palette.surface,
                 secondaryTextColor = palette.secondaryText,
-                dividerColor = palette.divider
+                dividerColor = palette.divider,
             ),
-            fontFamily = fontFamily.ifBlank { fontFamilyCss(style) }
+            fontFamily = fontFamily.ifBlank { fontFamilyCss(style) },
         )
     }
 
@@ -560,7 +554,7 @@ object ShareNoteImageRenderer {
         entry: ShareNoteTemplateManager.Entry,
         payloadJson: String?,
         targetWidth: Int = initialWidth(entry),
-        style: ShareNoteTemplateManager.ShareStyle = ShareNoteTemplateManager.currentStyle()
+        style: ShareNoteTemplateManager.ShareStyle = ShareNoteTemplateManager.currentStyle(),
     ) {
         val html = prepareHtml(ShareNoteTemplateManager.readTemplateHtml(entry), payloadJson, style)
         val width = targetWidth.coerceIn(240, MAX_EXPORT_WIDTH)
@@ -569,34 +563,28 @@ object ShareNoteImageRenderer {
         waitUntilReady(webView)
     }
 
-    private fun initialWidth(entry: ShareNoteTemplateManager.Entry): Int {
-        return if (entry.meta.canvas == ShareNoteTemplateManager.CANVAS_WIDE) {
-            720
-        } else {
-            entry.meta.width
-        }.coerceIn(240, MAX_EXPORT_WIDTH)
-    }
+    private fun initialWidth(entry: ShareNoteTemplateManager.Entry): Int = if (entry.meta.canvas == ShareNoteTemplateManager.CANVAS_WIDE) {
+        720
+    } else {
+        entry.meta.width
+    }.coerceIn(240, MAX_EXPORT_WIDTH)
 
-    private fun initialHeight(entry: ShareNoteTemplateManager.Entry): Int {
-        return if (entry.meta.canvas == ShareNoteTemplateManager.CANVAS_WIDE) {
-            entry.meta.height
-        } else {
-            900
-        }.coerceIn(240, 2400)
-    }
+    private fun initialHeight(entry: ShareNoteTemplateManager.Entry): Int = if (entry.meta.canvas == ShareNoteTemplateManager.CANVAS_WIDE) {
+        entry.meta.height
+    } else {
+        900
+    }.coerceIn(240, 2400)
 
-    private fun captureViewportHeight(entry: ShareNoteTemplateManager.Entry): Int {
-        return if (entry.meta.canvas == ShareNoteTemplateManager.CANVAS_WIDE) {
-            initialHeight(entry)
-        } else {
-            1
-        }
+    private fun captureViewportHeight(entry: ShareNoteTemplateManager.Entry): Int = if (entry.meta.canvas == ShareNoteTemplateManager.CANVAS_WIDE) {
+        initialHeight(entry)
+    } else {
+        1
     }
 
     private fun layoutWebView(webView: WebView, width: Int, height: Int) {
         webView.measure(
             View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
-            View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY)
+            View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY),
         )
         webView.layout(0, 0, width, height)
     }
@@ -654,7 +642,7 @@ object ShareNoteImageRenderer {
     private suspend fun evaluateCaptureSize(
         webView: WebView,
         fallbackWidth: Int,
-        fallbackHeight: Int
+        fallbackHeight: Int,
     ): CaptureSize {
         val raw = evaluateString(
             webView,
@@ -676,20 +664,18 @@ object ShareNoteImageRenderer {
                     height: Math.ceil(heightSource)
                   });
                 })();
-            """.trimIndent()
+            """.trimIndent(),
         )
         val json = runCatching { JSONObject(raw) }.getOrNull()
         return CaptureSize(
             width = json?.optInt("width", fallbackWidth)?.coerceIn(240, MAX_EXPORT_WIDTH) ?: fallbackWidth,
             height = json?.optInt("height", fallbackHeight)?.coerceIn(180, MAX_EXPORT_HEIGHT) ?: fallbackHeight,
             left = json?.optInt("left", 0) ?: 0,
-            top = json?.optInt("top", 0) ?: 0
+            top = json?.optInt("top", 0) ?: 0,
         )
     }
 
-    private suspend fun evaluateBoolean(webView: WebView, script: String): Boolean {
-        return evaluateString(webView, script) == "true"
-    }
+    private suspend fun evaluateBoolean(webView: WebView, script: String): Boolean = evaluateString(webView, script) == "true"
 
     private suspend fun evaluateString(webView: WebView, script: String): String {
         return suspendCancellableCoroutine { continuation ->
@@ -716,7 +702,7 @@ object ShareNoteImageRenderer {
         html: String,
         payloadJson: String?,
         style: ShareNoteTemplateManager.ShareStyle = ShareNoteTemplateManager.currentStyle(),
-        extraBodyScript: String? = null
+        extraBodyScript: String? = null,
     ): String {
         val styleTag = buildStyleTag(style)
         if (payloadJson.isNullOrBlank()) {
@@ -741,19 +727,17 @@ object ShareNoteImageRenderer {
 
     private fun replaceMockRenderCalls(html: String, payloadCall: String): String {
         val regex = Regex(
-            """(?:window\s*\.\s*)?ReedenShareTemplate\s*\.\s*render\s*\(\s*(?:window\s*\.\s*)?ReedenShareTemplateMock\s*\)\s*;?"""
+            """(?:window\s*\.\s*)?ReedenShareTemplate\s*\.\s*render\s*\(\s*(?:window\s*\.\s*)?ReedenShareTemplateMock\s*\)\s*;?""",
         )
         return regex.replace(html) { payloadCall }
     }
 
-    private fun escapeJsonForScript(json: String): String {
-        return json
-            .replace("<", "\\u003C")
-            .replace(">", "\\u003E")
-            .replace("&", "\\u0026")
-            .replace("\u2028", "\\u2028")
-            .replace("\u2029", "\\u2029")
-    }
+    private fun escapeJsonForScript(json: String): String = json
+        .replace("<", "\\u003C")
+        .replace(">", "\\u003E")
+        .replace("&", "\\u0026")
+        .replace("\u2028", "\\u2028")
+        .replace("\u2029", "\\u2029")
 
     private fun buildStyleTag(style: ShareNoteTemplateManager.ShareStyle): String {
         val palette = ShareNoteTemplateManager.palette(style.paletteId)
@@ -814,13 +798,11 @@ object ShareNoteImageRenderer {
         """.trimIndent()
     }
 
-    private fun fontFamilyCss(style: ShareNoteTemplateManager.ShareStyle): String {
-        return when (style.fontFamily) {
-            ShareNoteTemplateManager.FONT_SERIF -> "Georgia, 'Noto Serif CJK SC', 'Source Han Serif SC', serif"
-            ShareNoteTemplateManager.FONT_ROUND -> "'MiSans', 'HarmonyOS Sans SC', 'Noto Sans CJK SC', sans-serif"
-            ShareNoteTemplateManager.FONT_MONO -> "'JetBrains Mono', 'Roboto Mono', monospace"
-            else -> "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', sans-serif"
-        }
+    private fun fontFamilyCss(style: ShareNoteTemplateManager.ShareStyle): String = when (style.fontFamily) {
+        ShareNoteTemplateManager.FONT_SERIF -> "Georgia, 'Noto Serif CJK SC', 'Source Han Serif SC', serif"
+        ShareNoteTemplateManager.FONT_ROUND -> "'MiSans', 'HarmonyOS Sans SC', 'Noto Sans CJK SC', sans-serif"
+        ShareNoteTemplateManager.FONT_MONO -> "'JetBrains Mono', 'Roboto Mono', monospace"
+        else -> "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', sans-serif"
     }
 
     private fun cssColorWithAlpha(hex: String, alpha: Float): String {
@@ -1020,9 +1002,7 @@ object ShareNoteImageRenderer {
         return script
     }
 
-    fun isUsableRenderResult(result: RenderResult): Boolean {
-        return result.width > 1 && result.height > 1 && isUsablePng(result.file)
-    }
+    fun isUsableRenderResult(result: RenderResult): Boolean = result.width > 1 && result.height > 1 && isUsablePng(result.file)
 
     private class CaptureBridge {
         private val deferred = CompletableDeferred<JsPngResult>()
@@ -1139,7 +1119,7 @@ object ShareNoteImageRenderer {
 
     private fun drawWebViewToBitmap(
         webView: WebView,
-        maxPixels: Int = MAX_EXPORT_PIXELS
+        maxPixels: Int = MAX_EXPORT_PIXELS,
     ): Bitmap {
         check(Looper.myLooper() == Looper.getMainLooper())
         val width = webView.width.coerceAtLeast(1)
@@ -1184,5 +1164,4 @@ object ShareNoteImageRenderer {
             bitmap.recycle()
         }
     }
-
 }

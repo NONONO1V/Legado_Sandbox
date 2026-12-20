@@ -14,25 +14,17 @@ import io.legado.app.utils.putPrefString
  */
 object HighlightRuleRepository {
 
-    fun loadRules(context: Context): MutableList<HighlightRule> {
-        return HighlightRuleStore.load(context)
-    }
+    fun loadRules(context: Context): MutableList<HighlightRule> = HighlightRuleStore.load(context)
 
-    fun loadEnabledRules(context: Context): List<HighlightRule> {
-        return HighlightRuleStore.loadEnabled(context)
-    }
+    fun loadEnabledRules(context: Context): List<HighlightRule> = HighlightRuleStore.loadEnabled(context)
 
     fun saveRules(context: Context, rules: List<HighlightRule>) {
         HighlightRuleStore.save(context, rules)
     }
 
-    fun resetRules(context: Context): MutableList<HighlightRule> {
-        return HighlightRuleStore.reset(context)
-    }
+    fun resetRules(context: Context): MutableList<HighlightRule> = HighlightRuleStore.reset(context)
 
-    fun loadGroups(context: Context): MutableList<String> {
-        return HighlightRuleGroupStore.load(context)
-    }
+    fun loadGroups(context: Context): MutableList<String> = HighlightRuleGroupStore.load(context)
 
     fun saveGroups(context: Context, groups: List<String>) {
         HighlightRuleGroupStore.save(context, groups)
@@ -51,13 +43,9 @@ object HighlightRuleRepository {
     fun sanitizeRule(
         rule: HighlightRule,
         fallbackGroup: String = HighlightRuleGroupStore.DEFAULT_GROUP,
-    ): HighlightRule {
-        return HighlightRuleStore.sanitizeRule(rule, fallbackGroup)
-    }
+    ): HighlightRule = HighlightRuleStore.sanitizeRule(rule, fallbackGroup)
 
-    fun encodeRules(rules: List<HighlightRule>): String {
-        return GSON.toJson(rules)
-    }
+    fun encodeRules(rules: List<HighlightRule>): String = GSON.toJson(rules)
 
     /**
      * 按拖动后的列表顺序重排完整规则表（纯函数，便于单测）。

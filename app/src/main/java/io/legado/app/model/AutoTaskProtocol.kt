@@ -36,14 +36,14 @@ object AutoTaskProtocol {
     data class HandleResult(
         val handled: Boolean,
         val summary: String? = null,
-        val details: List<String> = emptyList()
+        val details: List<String> = emptyList(),
     )
 
     suspend fun handle(
         result: Any?,
         context: Context,
         taskName: String? = null,
-        logger: ((String) -> Unit)? = null
+        logger: ((String) -> Unit)? = null,
     ): HandleResult {
         val actions = parseActions(result) ?: return HandleResult(false)
         val summaries = mutableListOf<String>()
@@ -63,7 +63,7 @@ object AutoTaskProtocol {
     private suspend fun handleAction(
         action: Map<String, Any?>,
         context: Context,
-        taskName: String?
+        taskName: String?,
     ): String {
         val type = getString(action, "type")?.lowercase(Locale.ROOT).orEmpty()
         return when (type) {
@@ -86,7 +86,7 @@ object AutoTaskProtocol {
     private suspend fun handleRefreshTocLocked(
         bookUrl: String,
         action: Map<String, Any?>,
-        context: Context
+        context: Context,
     ): String {
         val book = appDb.bookDao.getBook(bookUrl) ?: return "refreshToc 未找到书籍"
         val beforeList = appDb.bookChapterDao.getChapterList(bookUrl)
@@ -135,7 +135,7 @@ object AutoTaskProtocol {
                 newCount = newCount,
                 latestTitle = latestTitle,
                 titleTpl = titleTpl,
-                contentTpl = contentTpl
+                contentTpl = contentTpl,
             )
         }
         var cacheCount = 0
@@ -153,7 +153,7 @@ object AutoTaskProtocol {
     private fun handleNotify(
         action: Map<String, Any?>,
         context: Context,
-        taskName: String?
+        taskName: String?,
     ): String {
         val titleTpl = getString(action, "title")
         val contentTpl = getString(action, "content")
@@ -161,12 +161,12 @@ object AutoTaskProtocol {
         val title = formatCommonTemplate(
             titleTpl ?: context.getString(R.string.auto_task_notify_title),
             taskName,
-            time
+            time,
         )
         val content = formatCommonTemplate(
             contentTpl ?: context.getString(R.string.auto_task_notify_content, taskName ?: ""),
             taskName,
-            time
+            time,
         )
         val level = getString(action, "level")?.lowercase(Locale.ROOT).orEmpty()
         val priority = when (level) {
@@ -199,7 +199,7 @@ object AutoTaskProtocol {
         newCount: Int,
         latestTitle: String?,
         titleTpl: String?,
-        contentTpl: String?
+        contentTpl: String?,
     ) {
         val time = SimpleDateFormat("MM-dd HH:mm", Locale.getDefault()).format(Date())
         val defaultTitle = context.getString(R.string.auto_task_book_update_title, book.name)
@@ -227,7 +227,7 @@ object AutoTaskProtocol {
         book: Book,
         newCount: Int,
         notified: Boolean,
-        cacheCount: Int
+        cacheCount: Int,
     ): String {
         val name = if (book.name.isBlank()) book.bookUrl else book.name
         val parts = mutableListOf("《$name》")
@@ -241,9 +241,7 @@ object AutoTaskProtocol {
         return parts.joinToString(" ")
     }
 
-    private fun getLatestChapterTitle(list: List<BookChapter>): String? {
-        return list.lastOrNull { !it.isVolume }?.title ?: list.lastOrNull()?.title
-    }
+    private fun getLatestChapterTitle(list: List<BookChapter>): String? = list.lastOrNull { !it.isVolume }?.title ?: list.lastOrNull()?.title
 
     /** 引擎自身 JSON.stringify，避免 GSON 反射把 ConsString/NativeObject 序列化成内部字段 */
     private fun stringifyScriptable(value: Scriptable): String? {
@@ -302,17 +300,15 @@ object AutoTaskProtocol {
         }
     }
 
-    private fun ensureStringKeyMap(value: Any?): Map<String, Any?>? {
-        return when (value) {
-            is Map<*, *> -> {
-                val out = LinkedHashMap<String, Any?>()
-                value.forEach { (k, v) ->
-                    if (k != null) out[k.toString()] = v
-                }
-                out
+    private fun ensureStringKeyMap(value: Any?): Map<String, Any?>? = when (value) {
+        is Map<*, *> -> {
+            val out = LinkedHashMap<String, Any?>()
+            value.forEach { (k, v) ->
+                if (k != null) out[k.toString()] = v
             }
-            else -> null
+            out
         }
+        else -> null
     }
 
     private fun getString(map: Map<String, Any?>, vararg keys: String): String? {
@@ -338,7 +334,7 @@ object AutoTaskProtocol {
     private fun getBoolean(
         map: Map<String, Any?>,
         key: String,
-        defaultValue: Boolean
+        defaultValue: Boolean,
     ): Boolean {
         val value = getValueIgnoreCase(map, key)
         return when (value) {
@@ -364,23 +360,19 @@ object AutoTaskProtocol {
         book: Book,
         newCount: Int,
         latestTitle: String?,
-        time: String
-    ): String {
-        return template
-            .replace("{book}", book.name)
-            .replace("{author}", book.author)
-            .replace("{newCount}", newCount.toString())
-            .replace("{chapter}", latestTitle.orEmpty())
-            .replace("{time}", time)
-    }
+        time: String,
+    ): String = template
+        .replace("{book}", book.name)
+        .replace("{author}", book.author)
+        .replace("{newCount}", newCount.toString())
+        .replace("{chapter}", latestTitle.orEmpty())
+        .replace("{time}", time)
 
     private fun formatCommonTemplate(
         template: String,
         taskName: String?,
-        time: String
-    ): String {
-        return template
-            .replace("{task}", taskName.orEmpty())
-            .replace("{time}", time)
-    }
+        time: String,
+    ): String = template
+        .replace("{task}", taskName.orEmpty())
+        .replace("{time}", time)
 }

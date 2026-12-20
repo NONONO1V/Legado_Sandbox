@@ -70,7 +70,7 @@ data class HomepageModuleUi(
     val customSetId: String? = null,
     val layoutConfig: String? = null,
     val state: ModuleLoadState = ModuleLoadState.Loading,
-    val config: Map<String, String> = emptyMap()
+    val config: Map<String, String> = emptyMap(),
 )
 
 /**
@@ -97,7 +97,7 @@ sealed interface ModuleLoadState {
         val books: List<HomepageBookItemUi>,
         val hasMore: Boolean = false,
         val isLoadingMore: Boolean = false,
-        val page: Int = 1
+        val page: Int = 1,
     ) : ModuleLoadState
 
     /**
@@ -117,7 +117,7 @@ sealed interface ModuleLoadState {
     @Stable
     data class RankingTabs(
         val tabs: List<RankingTabData>,
-        val selectedIndex: Int = 0
+        val selectedIndex: Int = 0,
     ) : ModuleLoadState
 
     /**

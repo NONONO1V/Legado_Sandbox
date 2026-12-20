@@ -16,7 +16,7 @@ import java.io.File
  */
 class ChapterCacheMigrator(
     folderPath: String,
-    oldChapters: List<BookChapter>
+    oldChapters: List<BookChapter>,
 ) {
 
     private val folder = File(folderPath)
@@ -40,7 +40,7 @@ class ChapterCacheMigrator(
                     currentNameMap[chapter.url] = newName
                     migratedCount++
                 } else if (!File(folder, oldName).exists()) {
-                    //旧文件不存在(未缓存过或在中间阶段按新名下载), 记录当前名以便后续接力迁移
+                    // 旧文件不存在(未缓存过或在中间阶段按新名下载), 记录当前名以便后续接力迁移
                     currentNameMap[chapter.url] = newName
                 }
             }
@@ -58,7 +58,7 @@ class ChapterCacheMigrator(
         val newFile = File(folder, newName)
         if (newFile.exists()) return false
         if (!oldFile.renameTo(newFile)) return false
-        //同步迁移去除重复标题的标记文件(.nr后缀)
+        // 同步迁移去除重复标题的标记文件(.nr后缀)
         val oldNrFile = File(folder, oldName.substringBeforeLast('.') + NR_SUFFIX)
         if (oldNrFile.exists()) {
             val newNrFile = File(folder, newName.substringBeforeLast('.') + NR_SUFFIX)
@@ -72,5 +72,4 @@ class ChapterCacheMigrator(
     companion object {
         private const val NR_SUFFIX = ".nr"
     }
-
 }

@@ -17,9 +17,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.ripple
 import io.legado.app.ui.theme.AppIcons
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Remove
 
 /** 步进按钮的默认边长：与输入框的 40dp 行高配对，不抢数字本身的视觉重心 */
 private val DefaultStepButtonSize = 32.dp
@@ -57,7 +54,6 @@ fun StepButton(
     bordered: Boolean = true,
     contentDescription: String? = null,
 ) {
-
     val shape = RoundedCornerShape(appRadius())
     Box(
         modifier = modifier

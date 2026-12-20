@@ -34,7 +34,7 @@ fun Uri.isFileScheme() = this.scheme == "file"
  */
 fun AppCompatActivity.readUri(
     uri: Uri?,
-    success: (fileDoc: FileDoc, inputStream: InputStream) -> Unit
+    success: (fileDoc: FileDoc, inputStream: InputStream) -> Unit,
 ) {
     uri ?: return
     try {
@@ -104,21 +104,19 @@ fun Fragment.readUri(uri: Uri?, success: (fileDoc: FileDoc, inputStream: InputSt
 }
 
 @Throws(Exception::class)
-fun Uri.readBytes(context: Context): ByteArray {
-    return if (this.isContentScheme()) {
-        context.contentResolver.openInputStream(this)?.use {
-            val len: Int = it.available()
-            val buffer = ByteArray(len)
-            it.read(buffer)
-            buffer
-        } ?: throw NoStackTraceException("打开文件失败\n${this}")
+fun Uri.readBytes(context: Context): ByteArray = if (this.isContentScheme()) {
+    context.contentResolver.openInputStream(this)?.use {
+        val len: Int = it.available()
+        val buffer = ByteArray(len)
+        it.read(buffer)
+        buffer
+    } ?: throw NoStackTraceException("打开文件失败\n$this")
+} else {
+    val path = RealPathUtil.getPath(context, this)
+    if (path?.isNotEmpty() == true) {
+        File(path).readBytes()
     } else {
-        val path = RealPathUtil.getPath(context, this)
-        if (path?.isNotEmpty() == true) {
-            File(path).readBytes()
-        } else {
-            throw NoStackTraceException("获取文件真实地址失败\n${this.path}")
-        }
+        throw NoStackTraceException("获取文件真实地址失败\n${this.path}")
     }
 }
 
@@ -132,7 +130,7 @@ fun Uri.readText(context: Context): String {
 @Throws(Exception::class)
 fun Uri.writeBytes(
     context: Context,
-    byteArray: ByteArray
+    byteArray: ByteArray,
 ): Boolean {
     if (this.isContentScheme()) {
         context.contentResolver.openOutputStream(this)?.let {
@@ -152,14 +150,12 @@ fun Uri.writeBytes(
 }
 
 @Throws(Exception::class)
-fun Uri.writeText(context: Context, text: String, charset: Charset = Charsets.UTF_8): Boolean {
-    return writeBytes(context, text.toByteArray(charset))
-}
+fun Uri.writeText(context: Context, text: String, charset: Charset = Charsets.UTF_8): Boolean = writeBytes(context, text.toByteArray(charset))
 
 fun Uri.writeBytes(
     context: Context,
     fileName: String,
-    byteArray: ByteArray
+    byteArray: ByteArray,
 ): Boolean {
     if (this.isContentScheme()) {
         DocumentFile.fromTreeUri(context, this)?.let { pDoc ->
@@ -242,14 +238,12 @@ fun Uri.toReadPfd(context: Context): Result<ParcelFileDescriptor> {
                 if (file.exists()) {
                     return@runCatching ParcelFileDescriptor.open(
                         file,
-                        ParcelFileDescriptor.MODE_READ_ONLY
+                        ParcelFileDescriptor.MODE_READ_ONLY,
                     )
                 } else {
                     throw NoStackTraceException("文件不存在")
                 }
             }
-
-
         } catch (e: Exception) {
             e.printOnDebug()
             AppLog.put("读取inputStream失败：${e.localizedMessage}", e)
@@ -273,14 +267,12 @@ fun Uri.toWritePfd(context: Context): Result<ParcelFileDescriptor> {
                 if (file.exists()) {
                     return@runCatching ParcelFileDescriptor.open(
                         file,
-                        ParcelFileDescriptor.MODE_WRITE_ONLY
+                        ParcelFileDescriptor.MODE_WRITE_ONLY,
                     )
                 } else {
                     throw NoStackTraceException("文件不存在")
                 }
             }
-
-
         } catch (e: Exception) {
             e.printOnDebug()
             AppLog.put("读取inputStream失败：${e.localizedMessage}", e)
@@ -307,9 +299,7 @@ fun Uri.toRequestBody(contentType: MediaType? = null): RequestBody {
     }
 }
 
-fun Uri.canRead(): Boolean {
-    return appCtx.checkSelfUriPermission(
-        this,
-        Intent.FLAG_GRANT_READ_URI_PERMISSION
-    ) == PackageManager.PERMISSION_GRANTED
-}
+fun Uri.canRead(): Boolean = appCtx.checkSelfUriPermission(
+    this,
+    Intent.FLAG_GRANT_READ_URI_PERMISSION,
+) == PackageManager.PERMISSION_GRANTED

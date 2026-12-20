@@ -149,14 +149,11 @@ interface StorageDataProvider {
             CacheType.WEBVIEW_CACHE -> appCtx.getString(R.string.storage_cache_webview_desc)
         }
 
-        override fun bookCountBadge(count: Int): String =
-            appCtx.getString(R.string.storage_cache_count_books, count)
+        override fun bookCountBadge(count: Int): String = appCtx.getString(R.string.storage_cache_count_books, count)
 
-        override fun engineCountBadge(count: Int): String =
-            appCtx.getString(R.string.storage_cache_count_engines, count)
+        override fun engineCountBadge(count: Int): String = appCtx.getString(R.string.storage_cache_count_engines, count)
 
-        override fun itemCountBadge(count: Int): String =
-            appCtx.getString(R.string.storage_cache_count_items, count)
+        override fun itemCountBadge(count: Int): String = appCtx.getString(R.string.storage_cache_count_items, count)
 
         override fun allCacheLabel(): String = appCtx.getString(R.string.storage_cache_all)
 
@@ -174,7 +171,7 @@ interface StorageDataProvider {
             CacheType.DB_CACHE -> appCtx.getDatabasePath("legado.db").absolutePath
             CacheType.WEBVIEW_CACHE -> listOf(
                 appCtx.getDir("webview", android.content.Context.MODE_PRIVATE).absolutePath,
-                appCtx.getDir("hws_webview", android.content.Context.MODE_PRIVATE).absolutePath
+                appCtx.getDir("hws_webview", android.content.Context.MODE_PRIVATE).absolutePath,
             ).joinToString("\n")
             CacheType.LOG_CACHE -> appCtx.externalCache.getFile("log").absolutePath
         }

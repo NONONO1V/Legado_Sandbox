@@ -42,26 +42,26 @@ import java.io.File
 
 /**webDav初始化会访问网络,不要放到主线程
  * WebDav云同步管理类
- * 
+ *
  * 提供WebDav协议的云端备份和同步功能，包括：
  * - 备份文件上传/下载
  * - 书籍进度同步
  * - 背景图片同步
- * 
+ *
  * WebDav配置：
  * - URL: WebDav服务器地址（默认为坚果云）
  * - 账号: WebDav账号
  * - 密码: WebDav密码
  * - 目录: 备份存储目录
  * - 设备名: 用于区分不同设备的备份
- * 
+ *
  * 目录结构：
  * - rootWebDavUrl/: 根目录
  *   - bookProgress/: 书籍进度目录
  *   - books/: 书籍导出目录
  *   - background/: 背景图片目录
  *   - backup*.zip: 备份文件
- * 
+ *
  * 注意：WebDav初始化会访问网络，不要在主线程调用
  */
 object AppWebDav {
@@ -108,10 +108,10 @@ object AppWebDav {
         get() {
             val configUrl = appCtx.getPrefString(PreferKey.webDavUrl)?.trim()
             var url = if (configUrl.isNullOrEmpty()) defaultWebDavUrl else configUrl
-            if (!url.endsWith("/")) url = "${url}/"
+            if (!url.endsWith("/")) url = "$url/"
             AppConfig.webDavDir?.trim()?.let {
                 if (it.isNotEmpty()) {
-                    url = "${url}${it}/"
+                    url = "${url}$it/"
                 }
             }
             return url
@@ -120,7 +120,7 @@ object AppWebDav {
     /**
      * 更新WebDav配置
      * 读取SharedPreferences中的配置并初始化WebDav连接
-     * 
+     *
      * 初始化时会创建必要的目录：
      * - 根目录
      * - 书籍进度目录
@@ -149,7 +149,7 @@ object AppWebDav {
 
     /**
      * 检查WebDav授权是否有效
-     * 
+     *
      * @param authorization 授权信息
      * @throws WebDavException 授权失败时抛出异常
      */
@@ -166,7 +166,7 @@ object AppWebDav {
 
     /**
      * 获取云端备份文件名列表
-     * 
+     *
      * @return 备份文件名列表，按名称倒序排列
      * @throws Exception WebDav未配置或网络错误时抛出异常
      */
@@ -237,13 +237,13 @@ object AppWebDav {
 
     /**
      * 检查WebDav上是否存在指定备份文件
-     * 
+     *
      * @param backUpName 备份文件名
      * @return true表示存在，false表示不存在或WebDav未配置
      */
     suspend fun hasBackUp(backUpName: String): Boolean {
         authorization?.let {
-            val url = "$rootWebDavUrl${backUpName}"
+            val url = "$rootWebDavUrl$backUpName"
             return WebDav(url, it).exists()
         }
         return false
@@ -251,33 +251,31 @@ object AppWebDav {
 
     /**
      * 获取最新的备份文件信息
-     * 
+     *
      * @return Result包装的最新备份文件信息，失败时返回异常
      */
-    suspend fun lastBackUp(): Result<WebDavFile?> {
-        return kotlin.runCatching {
-            authorization?.let {
-                var lastBackupFile: WebDavFile? = null
-                WebDav(rootWebDavUrl, it).listFiles().reversed().forEach { webDavFile ->
-                    // 只认备份包本身，排除同名清单文件（.zip.manifest.json）
-                    if (webDavFile.displayName.startsWith("backup")
-                        && webDavFile.displayName.endsWith(".zip")
+    suspend fun lastBackUp(): Result<WebDavFile?> = kotlin.runCatching {
+        authorization?.let {
+            var lastBackupFile: WebDavFile? = null
+            WebDav(rootWebDavUrl, it).listFiles().reversed().forEach { webDavFile ->
+                // 只认备份包本身，排除同名清单文件（.zip.manifest.json）
+                if (webDavFile.displayName.startsWith("backup") &&
+                    webDavFile.displayName.endsWith(".zip")
+                ) {
+                    if (lastBackupFile == null ||
+                        webDavFile.lastModify > lastBackupFile.lastModify
                     ) {
-                        if (lastBackupFile == null
-                            || webDavFile.lastModify > lastBackupFile.lastModify
-                        ) {
-                            lastBackupFile = webDavFile
-                        }
+                        lastBackupFile = webDavFile
                     }
                 }
-                lastBackupFile
             }
+            lastBackupFile
         }
     }
 
     /**
      * 上传备份文件到WebDav
-     * 
+     *
      * @param fileName 备份文件名
      * @throws Exception 上传失败时抛出异常
      */
@@ -376,8 +374,7 @@ object AppWebDav {
             }
     }
 
-    private fun String.baseBackupName(): String =
-        removeSuffix(".manifest.json").removeSuffix(".zip")
+    private fun String.baseBackupName(): String = removeSuffix(".manifest.json").removeSuffix(".zip")
 
     // ==================== 封面图集同步 ====================
 
@@ -409,24 +406,23 @@ object AppWebDav {
 
     /**
      * 获取云端所有背景图片文件列表
-     * 
+     *
      * @return Result包装的文件列表
      */
-    private suspend fun getAllBgWebDavFiles(): Result<List<WebDavFile>> {
-        return kotlin.runCatching {
-            if (!NetworkUtils.isAvailable())
-                throw NoStackTraceException("网络未连接")
-            authorization.let {
-                it ?: throw NoStackTraceException("webDav未配置")
-                WebDav(bgWebDavUrl, it).listFiles()
-            }
+    private suspend fun getAllBgWebDavFiles(): Result<List<WebDavFile>> = kotlin.runCatching {
+        if (!NetworkUtils.isAvailable()) {
+            throw NoStackTraceException("网络未连接")
+        }
+        authorization.let {
+            it ?: throw NoStackTraceException("webDav未配置")
+            WebDav(bgWebDavUrl, it).listFiles()
         }
     }
 
     /**
      * 上传背景图片到WebDav
      * 只上传云端不存在的图片
-     * 
+     *
      * @param files 本地背景图片文件数组
      */
     suspend fun upBgs(files: Array<File>) {
@@ -459,7 +455,7 @@ object AppWebDav {
 
     /**
      * 导出字节数据到WebDav
-     * 
+     *
      * @param byteArray 要导出的字节数组
      * @param fileName 导出文件名
      */
@@ -480,7 +476,7 @@ object AppWebDav {
 
     /**
      * 导出URI指向的文件到WebDav
-     * 
+     *
      * @param uri 文件URI
      * @param fileName 导出文件名
      */
@@ -502,7 +498,7 @@ object AppWebDav {
 
     /**
      * 上传书籍阅读进度到WebDav
-     * 
+     *
      * @param book 书籍对象
      * @param toast 是否显示Toast提示
      * @param onSuccess 成功回调
@@ -510,7 +506,7 @@ object AppWebDav {
     suspend fun uploadBookProgress(
         book: Book,
         toast: Boolean = false,
-        onSuccess: (() -> Unit)? = null
+        onSuccess: (() -> Unit)? = null,
     ) {
         val authorization = authorization ?: return
         if (!AppConfig.syncBookProgress) return
@@ -530,7 +526,7 @@ object AppWebDav {
 
     /**
      * 上传书籍进度对象到WebDav
-     * 
+     *
      * @param bookProgress 书籍进度对象
      * @param onSuccess 成功回调
      */
@@ -551,30 +547,26 @@ object AppWebDav {
 
     /**
      * 获取书籍进度URL
-     * 
+     *
      * @param name 书籍名称
      * @param author 书籍作者
      * @return WebDav URL
      */
-    private fun getProgressUrl(name: String, author: String): String {
-        return bookProgressUrl + getProgressFileName(name, author)
-    }
+    private fun getProgressUrl(name: String, author: String): String = bookProgressUrl + getProgressFileName(name, author)
 
     /**
      * 生成进度文件名
      * 格式：{书名}_{作者}.json
-     * 
+     *
      * @param name 书籍名称
      * @param author 书籍作者
      * @return 文件名
      */
-    private fun getProgressFileName(name: String, author: String): String {
-        return UrlUtil.replaceReservedChar("${name}_${author}".normalizeFileName()) + ".json"
-    }
+    private fun getProgressFileName(name: String, author: String): String = UrlUtil.replaceReservedChar("${name}_$author".normalizeFileName()) + ".json"
 
     /**
      * 从WebDav获取书籍进度
-     * 
+     *
      * @param book 书籍对象
      * @return 书籍进度对象，失败返回null
      */
@@ -597,7 +589,7 @@ object AppWebDav {
 
     /**
      * 下载所有书籍进度并同步到本地
-     * 
+     *
      * 同步规则：
      * - 只同步云端更新时间大于本地同步时间的进度
      * - 只更新进度更靠后的记录
@@ -614,13 +606,15 @@ object AppWebDav {
             val progressFileName = getProgressFileName(book.name, book.author)
             val webDavFile = map[progressFileName] ?: return@forEach
             if (webDavFile.lastModify <= book.syncTime) {
-                //本地同步时间大于上传时间不用同步
+                // 本地同步时间大于上传时间不用同步
                 return@forEach
             }
             getBookProgress(book)?.let { bookProgress ->
-                if (bookProgress.durChapterIndex > book.durChapterIndex
-                    || (bookProgress.durChapterIndex == book.durChapterIndex
-                            && bookProgress.durChapterPos > book.durChapterPos)
+                if (bookProgress.durChapterIndex > book.durChapterIndex ||
+                    (
+                        bookProgress.durChapterIndex == book.durChapterIndex &&
+                            bookProgress.durChapterPos > book.durChapterPos
+                        )
                 ) {
                     book.durChapterIndex = bookProgress.durChapterIndex
                     book.durChapterPos = bookProgress.durChapterPos
@@ -632,5 +626,4 @@ object AppWebDav {
             }
         }
     }
-
 }

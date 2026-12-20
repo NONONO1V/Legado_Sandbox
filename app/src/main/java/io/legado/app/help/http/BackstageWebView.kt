@@ -62,7 +62,7 @@ class BackstageWebView(
     private val cacheFirst: Boolean = false,
     private val timeout: Long? = null,
     private val result: String? = null,
-    private val isRule: Boolean = false
+    private val isRule: Boolean = false,
 ) {
 
     private val mHandler = Handler(Looper.getMainLooper())
@@ -84,8 +84,9 @@ class BackstageWebView(
                 }
 
                 override fun onError(error: Throwable) {
-                    if (!block.isCompleted)
+                    if (!block.isCompleted) {
                         block.resumeWithException(error)
+                    }
                 }
             }
             if (javaScript == null && delayTime == 0L) {
@@ -102,9 +103,7 @@ class BackstageWebView(
         }
     }
 
-    private fun getEncoding(): String {
-        return encode ?: "utf-8"
-    }
+    private fun getEncoding(): String = encode ?: "utf-8"
 
     @Throws(AndroidRuntimeException::class)
     private fun load() {
@@ -115,19 +114,19 @@ class BackstageWebView(
                     if (isRule) {
                         webView.addJavascriptInterface(WebCacheManager, nameCache)
                         tag?.let { key ->
-                           appDb.bookSourceDao.getBookSource(key)?.let {
-                               webView.webChromeClient = object : WebChromeClient() {
-                                   /* 监听网页日志 */
-                                   override fun onConsoleMessage(consoleMessage: ConsoleMessage): Boolean {
-                                       val messageLevel = consoleMessage.messageLevel().name
-                                       val message = consoleMessage.message()
-                                       Debug.log(it.bookSourceUrl, "${messageLevel}: $message", true)
-                                       return true
-                                   }
-                               }
-                               webView.addJavascriptInterface(it as BaseSource, nameSource)
-                               val webJsExtensions = WebJsExtensions(it, null, webView)
-                               webView.addJavascriptInterface(webJsExtensions, nameJava)
+                            appDb.bookSourceDao.getBookSource(key)?.let {
+                                webView.webChromeClient = object : WebChromeClient() {
+                                    /* 监听网页日志 */
+                                    override fun onConsoleMessage(consoleMessage: ConsoleMessage): Boolean {
+                                        val messageLevel = consoleMessage.messageLevel().name
+                                        val message = consoleMessage.message()
+                                        Debug.log(it.bookSourceUrl, "$messageLevel: $message", true)
+                                        return true
+                                    }
+                                }
+                                webView.addJavascriptInterface(it as BaseSource, nameSource)
+                                val webJsExtensions = WebJsExtensions(it, null, webView)
+                                webView.addJavascriptInterface(webJsExtensions, nameJava)
                             }
                         }
                     }
@@ -154,11 +153,11 @@ class BackstageWebView(
         val pooledWebView = WebViewPool.acquire(appCtx, Scope.GLOBAL)
         this.pooledWebView = pooledWebView
         val webView = pooledWebView.realWebView
-        webView.onResume() //缓存库拿的需要激活
+        webView.onResume() // 缓存库拿的需要激活
         val settings = webView.settings
         settings.blockNetworkImage = true
         settings.userAgentString = headerMap?.get(AppConst.UA_NAME, true) ?: AppConfig.userAgent
-        settings.cacheMode = if(cacheFirst) WebSettings.LOAD_CACHE_ELSE_NETWORK else WebSettings.LOAD_DEFAULT
+        settings.cacheMode = if (cacheFirst) WebSettings.LOAD_CACHE_ELSE_NETWORK else WebSettings.LOAD_DEFAULT
         if (sourceRegex.isNullOrBlank() && overrideUrlRegex.isNullOrBlank()) {
             webView.webViewClient = HtmlWebViewClient()
         } else {
@@ -197,13 +196,14 @@ class BackstageWebView(
 
         override fun shouldOverrideUrlLoading(
             view: WebView,
-            request: WebResourceRequest
+            request: WebResourceRequest,
         ): Boolean {
-            isRedirect = isRedirect || if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                request.isRedirect
-            } else {
-                request.url.toString() != view.url
-            }
+            isRedirect = isRedirect ||
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                    request.isRedirect
+                } else {
+                    request.url.toString() != view.url
+                }
             return super.shouldOverrideUrlLoading(view, request)
         }
 
@@ -223,7 +223,7 @@ class BackstageWebView(
         override fun onReceivedSslError(
             view: WebView?,
             handler: SslErrorHandler?,
-            error: SslError?
+            error: SslError?,
         ) {
             handler?.proceed()
         }
@@ -231,14 +231,16 @@ class BackstageWebView(
         private inner class EvalJsRunnable(
             webView: WebView,
             private val url: String,
-            mJavaScript: String
+            mJavaScript: String,
         ) : Runnable {
             private var retry = 0
             private val intervals = listOf(200L, 400L, 600L, 800L, 1000L)
             private val mWebView: WeakReference<WebView> = WeakReference(webView)
             private val jsStr = if (isRule) {
                 "$getInjectionString\n$mJavaScript"
-            } else mJavaScript
+            } else {
+                mJavaScript
+            }
             override fun run() {
                 mWebView.get()?.evaluateJavascript(jsStr) {
                     if (pooledWebView != null) {
@@ -299,14 +301,13 @@ class BackstageWebView(
                 return StrResponse(response, content)
             }
         }
-
     }
 
     private inner class SnifferWebClient : WebViewClient() {
 
         override fun shouldOverrideUrlLoading(
             view: WebView,
-            request: WebResourceRequest
+            request: WebResourceRequest,
         ): Boolean {
             if (shouldOverrideUrlLoading(request.url.toString())) {
                 return true
@@ -364,21 +365,20 @@ class BackstageWebView(
         override fun onReceivedSslError(
             view: WebView?,
             handler: SslErrorHandler?,
-            error: SslError?
+            error: SslError?,
         ) {
             handler?.proceed()
         }
 
         private inner class LoadJsRunnable(
             webView: WebView,
-            private val mJavaScript: String?
+            private val mJavaScript: String?,
         ) : Runnable {
             private val mWebView: WeakReference<WebView> = WeakReference(webView)
             override fun run() {
-                mWebView.get()?.loadUrl("javascript:${mJavaScript}")
+                mWebView.get()?.loadUrl("javascript:$mJavaScript")
             }
         }
-
     }
 
     companion object {

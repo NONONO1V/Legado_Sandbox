@@ -40,18 +40,16 @@ class WebFileChooserHelper(private val activity: ComponentActivity) {
     // （GetContent 只支持单个 mime，多个 join 用逗号拼接会导致选择器空白甚至抛异常）
     private val uploadFile = activity.registerForActivityResult(object :
         ActivityResultContract<Array<String>, Array<Uri>?>() {
-        override fun createIntent(context: Context, input: Array<String>): Intent {
-            return Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
-                addCategory(Intent.CATEGORY_OPENABLE)
-                if (input.size > 1) {
-                    type = "*/*"
-                    putExtra(Intent.EXTRA_MIME_TYPES, input)
-                } else {
-                    type = input.firstOrNull() ?: "*/*"
-                }
-                // 允许多选
-                putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+        override fun createIntent(context: Context, input: Array<String>): Intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            if (input.size > 1) {
+                type = "*/*"
+                putExtra(Intent.EXTRA_MIME_TYPES, input)
+            } else {
+                type = input.firstOrNull() ?: "*/*"
             }
+            // 允许多选
+            putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
         }
 
         override fun parseResult(resultCode: Int, intent: Intent?): Array<Uri>? {
@@ -67,7 +65,7 @@ class WebFileChooserHelper(private val activity: ComponentActivity) {
 
     // 拍照上传：走 TakePicture 拿到图片 Uri 后回填给 filePathCallback
     private val takePicture = activity.registerForActivityResult(
-        ActivityResultContracts.TakePicture()
+        ActivityResultContracts.TakePicture(),
     ) { success ->
         if (success) {
             // 拍照成功：只回传 Uri，让网页自行读取。此文件不能删！
@@ -91,7 +89,7 @@ class WebFileChooserHelper(private val activity: ComponentActivity) {
      */
     fun onShowFileChooser(
         callback: ValueCallback<Array<Uri>>?,
-        params: FileChooserParams?
+        params: FileChooserParams?,
     ): Boolean {
         // 回调为 null 时不要拦截，让 WebView 走默认行为
         val target = callback ?: return false
@@ -157,14 +155,12 @@ class WebFileChooserHelper(private val activity: ComponentActivity) {
      * （如 accept 非法 MIME 时的 ActivityNotFoundException），所以这里必须兜底，
      * 失败返回 false 由调用方回填 null 结束网页等待。
      */
-    private fun <I> ActivityResultLauncher<I>.launchSafely(input: I): Boolean {
-        return try {
-            launch(input)
-            true
-        } catch (e: Exception) {
-            AppLog.put("启动系统文件选择器失败", e)
-            false
-        }
+    private fun <I> ActivityResultLauncher<I>.launchSafely(input: I): Boolean = try {
+        launch(input)
+        true
+    } catch (e: Exception) {
+        AppLog.put("启动系统文件选择器失败", e)
+        false
     }
 
     /**
@@ -187,15 +183,13 @@ class WebFileChooserHelper(private val activity: ComponentActivity) {
      * 为 `<input capture>` 拍照上传创建图片临时文件，并返回 FileProvider Uri。
      * 缓存在 cacheDir 下，避免占用外部存储。
      */
-    private fun createImageUri(): Uri? {
-        return try {
-            val dir = File(activity.cacheDir, CAPTURE_DIR).apply { mkdirs() }
-            val file = File.createTempFile("capture_", ".jpg", dir)
-            FileProvider.getUriForFile(activity, AppConst.authority, file)
-        } catch (e: Exception) {
-            e.printStackTrace()
-            null
-        }
+    private fun createImageUri(): Uri? = try {
+        val dir = File(activity.cacheDir, CAPTURE_DIR).apply { mkdirs() }
+        val file = File.createTempFile("capture_", ".jpg", dir)
+        FileProvider.getUriForFile(activity, AppConst.authority, file)
+    } catch (e: Exception) {
+        e.printStackTrace()
+        null
     }
 
     // 删除拍照临时文件。仅用于取消/失败场景；成功场景的文件交由 onDestroy 兜底清理，
@@ -214,5 +208,4 @@ class WebFileChooserHelper(private val activity: ComponentActivity) {
     companion object {
         private const val CAPTURE_DIR = "web_capture"
     }
-
 }

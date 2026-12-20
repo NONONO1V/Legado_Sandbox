@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.permission
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -30,9 +31,6 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.ui.text.font.FontWeight
 import io.legado.app.ui.theme.AppSpacing
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Row
-import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.ui.graphics.Color
@@ -57,16 +55,16 @@ fun PermissionManageScreen(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             TopAppBar(
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    ),
-                    title = { Text(text = stringResource(R.string.permission_manage), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                    navigationIcon = {
-                        IconButton(onClick = onBackClick) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                        }
-                    },
-                )
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                ),
+                title = { Text(text = stringResource(R.string.permission_manage), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                navigationIcon = {
+                    IconButton(onClick = onBackClick) {
+                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                    }
+                },
+            )
         },
     ) { paddingValues ->
         LazyColumn(
@@ -107,57 +105,58 @@ private fun PermissionSectionCard(
         shape = MaterialTheme.shapes.medium,
     ) {
         Column {
-
-        Text(
-            text = stringResource(section.titleRes),
-            style = MaterialTheme.typography.labelMedium.copy(
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontWeight = FontWeight.Medium,
-            ),
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(
-                    start = AppSpacing.lg,
-                    top = AppSpacing.sm,
-                    end = AppSpacing.lg,
-                    bottom = AppSpacing.xxs,
+            Text(
+                text = stringResource(section.titleRes),
+                style = MaterialTheme.typography.labelMedium.copy(
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontWeight = FontWeight.Medium,
                 ),
-        )
-        for ((index, permissionItem) in section.items.withIndex()) {
-            ListItem(
-                headlineContent = {
-                    Text(
-                        text = stringResource(permissionItem.titleRes),
-                        style = MaterialTheme.typography.bodyMedium.copy(
-                            color = MaterialTheme.colorScheme.onSurface,
-                            fontWeight = FontWeight.Medium,
-                        ),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                },
-                supportingContent = (stringResource(permissionItem.descRes))?.takeIf { it.isNotBlank() }?.let { sub -> {
-                    Text(
-                        text = sub,
-                        style = MaterialTheme.typography.bodySmall.copy(
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        ),
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                } },
-                leadingContent = {
-                    Icon(
-                        imageVector = permissionItem.icon,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(AppIcons.md),
-                    )
-                },
-                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                modifier = Modifier,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(
+                        start = AppSpacing.lg,
+                        top = AppSpacing.sm,
+                        end = AppSpacing.lg,
+                        bottom = AppSpacing.xxs,
+                    ),
             )
-        }
+            for ((index, permissionItem) in section.items.withIndex()) {
+                ListItem(
+                    headlineContent = {
+                        Text(
+                            text = stringResource(permissionItem.titleRes),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontWeight = FontWeight.Medium,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
+                    supportingContent = (stringResource(permissionItem.descRes))?.takeIf { it.isNotBlank() }?.let { sub ->
+                        {
+                            Text(
+                                text = sub,
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                ),
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    },
+                    leadingContent = {
+                        Icon(
+                            imageVector = permissionItem.icon,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(AppIcons.md),
+                        )
+                    },
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                    modifier = Modifier,
+                )
+            }
         }
     }
 }

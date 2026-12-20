@@ -115,57 +115,54 @@ private fun PageKeyContent(
     onReset: () -> Unit,
     onConfirm: () -> Unit,
 ) {
-
-        Surface(
+    Surface(
         modifier = Modifier.fillMaxWidth(),
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
         shape = MaterialTheme.shapes.small,
         border = if (1.dp > 0.dp) BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant) else null,
     ) {
         Column(modifier = Modifier.padding(PaddingValues(AppSpacing.lg))) {
-
-                            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = stringResource(R.string.custom_page_key),
-                                style = MaterialTheme.typography.titleLarge.copy(color = MaterialTheme.colorScheme.primary),
-                                maxLines = 2,
-                            )
-                        }
-                    }
-                    Spacer(modifier = Modifier.height(AppSpacing.md))
-                    KeyCaptureField(
-                        value = prevKeys,
-                        placeholder = stringResource(R.string.prev_page_key),
-                        onValueChange = onPrevChange,
-                    )
-                    Spacer(modifier = Modifier.height(AppSpacing.sm))
-                    KeyCaptureField(
-                        value = nextKeys,
-                        placeholder = stringResource(R.string.next_page_key),
-                        onValueChange = onNextChange,
-                    )
-                    Spacer(modifier = Modifier.height(AppSpacing.md))
+            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = stringResource(R.string.page_key_set_help),
-                        style = MaterialTheme.typography.bodySmall.copy(
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            fontFamily = LocalAppFonts.current.body,
-                        ),
+                        text = stringResource(R.string.custom_page_key),
+                        style = MaterialTheme.typography.titleLarge.copy(color = MaterialTheme.colorScheme.primary),
+                        maxLines = 2,
                     )
-                    Spacer(modifier = Modifier.height(AppSpacing.lg))
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.End,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        // 「重置」是辅助动作、不是取消，所以不走对话框按钮行（它把左侧 Ghost 当取消）：
-                        // 排版仍是 Ghost 左 → Primary 右，与「默认」按钮那类弹窗同一处理
-                        TextButton(onClick = onReset) { Text(text = stringResource(R.string.reset)) }
-                        Spacer(modifier = Modifier.width(AppSpacing.sm))
-                        Button(onClick = onConfirm) { Text(text = stringResource(R.string.confirm)) }
-                    }
-
+                }
+            }
+            Spacer(modifier = Modifier.height(AppSpacing.md))
+            KeyCaptureField(
+                value = prevKeys,
+                placeholder = stringResource(R.string.prev_page_key),
+                onValueChange = onPrevChange,
+            )
+            Spacer(modifier = Modifier.height(AppSpacing.sm))
+            KeyCaptureField(
+                value = nextKeys,
+                placeholder = stringResource(R.string.next_page_key),
+                onValueChange = onNextChange,
+            )
+            Spacer(modifier = Modifier.height(AppSpacing.md))
+            Text(
+                text = stringResource(R.string.page_key_set_help),
+                style = MaterialTheme.typography.bodySmall.copy(
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontFamily = LocalAppFonts.current.body,
+                ),
+            )
+            Spacer(modifier = Modifier.height(AppSpacing.lg))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                // 「重置」是辅助动作、不是取消，所以不走对话框按钮行（它把左侧 Ghost 当取消）：
+                // 排版仍是 Ghost 左 → Primary 右，与「默认」按钮那类弹窗同一处理
+                TextButton(onClick = onReset) { Text(text = stringResource(R.string.reset)) }
+                Spacer(modifier = Modifier.width(AppSpacing.sm))
+                Button(onClick = onConfirm) { Text(text = stringResource(R.string.confirm)) }
+            }
         }
     }
 }
@@ -182,7 +179,6 @@ private fun KeyCaptureField(
     placeholder: String,
     onValueChange: (String) -> Unit,
 ) {
-
     val shape = RoundedCornerShape(appRadius())
     val textStyle = MaterialTheme.typography.bodyMedium.copy(
         color = MaterialTheme.colorScheme.onSurface,

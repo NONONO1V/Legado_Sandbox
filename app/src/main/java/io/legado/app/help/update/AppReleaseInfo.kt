@@ -11,37 +11,31 @@ data class AppReleaseInfo(
     val note: String,
     val name: String,
     val downloadUrl: String,
-    val assetUrl: String
+    val assetUrl: String,
 ) {
     val versionName: String by lazy {
         extractVersionName(name)
     }
 
-    fun isNewerThan(currentVersionName: String): Boolean {
-        return compareVersionName(versionName, currentVersionName) > 0
-    }
+    fun isNewerThan(currentVersionName: String): Boolean = compareVersionName(versionName, currentVersionName) > 0
 }
 
 enum class AppVariant {
     OFFICIAL,
-    BETA_LEGACY,    // 兼容版 - 资产名含 legacy / 兼容版
-    BETA_COEXIST,   // 共存版 - 资产名含 releaseS / 正式版
-    BETA_RELEASE    // 测试版 - 资产名含 release / 测试版
+    BETA_LEGACY, // 兼容版 - 资产名含 legacy / 兼容版
+    BETA_COEXIST, // 共存版 - 资产名含 releaseS / 正式版
+    BETA_RELEASE, // 测试版 - 资产名含 release / 测试版
 }
 
-fun appVariantFromAssetName(name: String, preRelease: Boolean = false): AppVariant {
-    return when {
-        name.contains("releaseS", ignoreCase = true) || name.contains("正式版") -> AppVariant.BETA_COEXIST
-        name.contains("legacy", ignoreCase = true) || name.contains("兼容版") -> AppVariant.BETA_LEGACY
-        name.contains("release", ignoreCase = true) || name.contains("测试版") -> AppVariant.BETA_RELEASE
-        preRelease -> AppVariant.BETA_RELEASE
-        else -> AppVariant.OFFICIAL
-    }
+fun appVariantFromAssetName(name: String, preRelease: Boolean = false): AppVariant = when {
+    name.contains("releaseS", ignoreCase = true) || name.contains("正式版") -> AppVariant.BETA_COEXIST
+    name.contains("legacy", ignoreCase = true) || name.contains("兼容版") -> AppVariant.BETA_LEGACY
+    name.contains("release", ignoreCase = true) || name.contains("测试版") -> AppVariant.BETA_RELEASE
+    preRelease -> AppVariant.BETA_RELEASE
+    else -> AppVariant.OFFICIAL
 }
 
-private fun extractVersionName(name: String): String {
-    return Regex("""\d+(?:\.\d+)+""").find(name)?.value.orEmpty()
-}
+private fun extractVersionName(name: String): String = Regex("""\d+(?:\.\d+)+""").find(name)?.value.orEmpty()
 
 private fun compareVersionName(remoteVersionName: String, currentVersionName: String): Int {
     val remoteVersion = extractVersionName(remoteVersionName)
@@ -93,6 +87,7 @@ data class GithubRelease(
             .map { it.assetToAppReleaseInfo(isPreRelease, body) }
     }
 }
+
 @Keep
 data class GiteeRelease(
     val assets: List<GiteeAsset>?,
@@ -121,7 +116,7 @@ data class Asset(
     val id: Int,
     val name: String,
     val state: String,
-    val url: String
+    val url: String,
 ) {
     val isValid: Boolean
         get() = (contentType == "application/vnd.android.package-archive") && (state == "uploaded")
@@ -141,7 +136,7 @@ data class GiteeAsset(
     @SerializedName("browser_download_url")
     val apkUrl: String,
     @SerializedName("name")
-    val name: String
+    val name: String,
 ) {
     val isValid: Boolean
         get() = apkUrl.contains(".apk")

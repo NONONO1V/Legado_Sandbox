@@ -79,7 +79,7 @@ private val DialogMaxWidth = 560.dp
  * footer 仍是「默认 / 取消 / 确定」三个动作，故按钮行手写 `Spacer.weight` 把
  * 「默认」推到左侧，取消与确定仍走 标准操作按钮。
  */
-class ServersDialog() : BaseComposeDialogFragment() {
+class ServersDialog : BaseComposeDialogFragment() {
 
     private val viewModel by viewModels<ServersViewModel>()
 
@@ -117,25 +117,25 @@ class ServersDialog() : BaseComposeDialogFragment() {
             title = stringResource(R.string.server_config),
             titleActions = {
                 IconButton(onClick = {
-                        this@ServersDialog.showDialogFragment(ServerConfigDialog())
-                    }) {
+                    this@ServersDialog.showDialogFragment(ServerConfigDialog())
+                }) {
                     Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.create))
                 }
             },
             buttons = {
                 TextButton(onClick = {
-                        AppConfig.remoteServerId = DEFAULT_WEBDAV_ID
-                        this@ServersDialog.dismissAllowingStateLoss()
-                    }) { Text(text = stringResource(R.string.text_default)) }
+                    AppConfig.remoteServerId = DEFAULT_WEBDAV_ID
+                    this@ServersDialog.dismissAllowingStateLoss()
+                }) { Text(text = stringResource(R.string.text_default)) }
                 Spacer(modifier = Modifier.weight(1f))
-                                TextButton(onClick = { this@ServersDialog.dismissAllowingStateLoss() }) {
+                TextButton(onClick = { this@ServersDialog.dismissAllowingStateLoss() }) {
                     Text(text = stringResource(R.string.cancel))
                 }
                 Spacer(modifier = Modifier.width(AppSpacing.sm))
                 Button(onClick = {
-                        AppConfig.remoteServerId = selectedId
-                        this@ServersDialog.dismissAllowingStateLoss()
-                    }) {
+                    AppConfig.remoteServerId = selectedId
+                    this@ServersDialog.dismissAllowingStateLoss()
+                }) {
                     Text(text = stringResource(R.string.confirm))
                 }
             },
@@ -203,16 +203,16 @@ class ServersDialog() : BaseComposeDialogFragment() {
         }
 
         pendingDelete?.let { server ->
-                        AlertDialog(
+            AlertDialog(
                 onDismissRequest = { pendingDelete = null },
                 title = { Text(text = stringResource(R.string.draw)) },
                 text = { Text(text = stringResource(R.string.sure_del)) },
                 confirmButton = {
                     TextButton(
                         onClick = {
-                                this@ServersDialog.viewModel.delete(server)
-                                pendingDelete = null
-                                },
+                            this@ServersDialog.viewModel.delete(server)
+                            pendingDelete = null
+                        },
                         colors = ButtonDefaults.textButtonColors(
                             contentColor = MaterialTheme.colorScheme.error,
                         ),
@@ -227,7 +227,6 @@ class ServersDialog() : BaseComposeDialogFragment() {
     interface Callback {
 
         fun onDialogDismiss(tag: String)
-
     }
 }
 
@@ -244,9 +243,9 @@ private fun ServerRow(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 0.dp, vertical = AppSpacing.xs)
-        .clip(MaterialTheme.shapes.small)
-        .background(MaterialTheme.colorScheme.surfaceContainerLow)
-        .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.sm)
+            .clip(MaterialTheme.shapes.small)
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.sm)
             .clickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),

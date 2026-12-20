@@ -10,7 +10,6 @@ import java.io.IOException
 import java.io.InputStream
 import kotlin.math.min
 
-
 @SuppressLint("UnsafeOptInUsageError")
 class InputStreamDataSource(private val supplier: () -> InputStream) : BaseDataSource(false) {
     private var dataSpec: DataSpec? = null
@@ -45,8 +44,11 @@ class InputStreamDataSource(private val supplier: () -> InputStream) : BaseDataS
         }
 
         val bytesToRead =
-            if (bytesRemaining == C.LENGTH_UNSET.toLong()) readLength
-            else min(bytesRemaining, readLength.toLong()).toInt()
+            if (bytesRemaining == C.LENGTH_UNSET.toLong()) {
+                readLength
+            } else {
+                min(bytesRemaining, readLength.toLong()).toInt()
+            }
 
         val bytesRead = inputStream.read(buffer, offset, bytesToRead)
 

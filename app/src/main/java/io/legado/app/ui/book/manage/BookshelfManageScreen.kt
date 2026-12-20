@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.book.manage
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.WindowInsets
@@ -124,7 +125,6 @@ fun BookshelfManageScreen(
     onCancelBatchChangeSource: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-
     var groupMenuExpanded by remember { mutableStateOf(false) }
     var overflowExpanded by remember { mutableStateOf(false) }
     var dragSelecting by remember { mutableStateOf(false) }
@@ -156,57 +156,56 @@ fun BookshelfManageScreen(
             val showDeleteFile = dialog !is BookshelfManageDialog.DeleteBook || dialog.isLocal
             var deleteFile by remember(dialog) { mutableStateOf(LocalConfig.deleteBookOriginal) }
             AlertDialog(
-    onDismissRequest = onDismissDialog,
-    title = {
-        Text(text = stringResource(R.string.draw), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                        Text(
-                            text = stringResource(R.string.sure_del),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontFamily = LocalAppFonts.current.body,
-                            ),
-                        )
-                        if (showDeleteFile) {
-                            Spacer(modifier = Modifier.height(AppSpacing.md))
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Checkbox(checked = deleteFile, onCheckedChange = { deleteFile = it })
-                                Spacer(modifier = Modifier.width(AppSpacing.sm))
-                                Text(
-                                    text = stringResource(R.string.delete_book_file),
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        fontFamily = LocalAppFonts.current.body,
-                                    ),
-                                )
-                            }
+                onDismissRequest = onDismissDialog,
+                title = {
+                    Text(text = stringResource(R.string.draw), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+                },
+                text = {
+                    Text(
+                        text = stringResource(R.string.sure_del),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontFamily = LocalAppFonts.current.body,
+                        ),
+                    )
+                    if (showDeleteFile) {
+                        Spacer(modifier = Modifier.height(AppSpacing.md))
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Checkbox(checked = deleteFile, onCheckedChange = { deleteFile = it })
+                            Spacer(modifier = Modifier.width(AppSpacing.sm))
+                            Text(
+                                text = stringResource(R.string.delete_book_file),
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    fontFamily = LocalAppFonts.current.body,
+                                ),
+                            )
                         }
-    },
-    dismissButton = {
-        TextButton(onClick = onDismissDialog) {
-                Text(text = stringResource(R.string.cancel))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = {
-                                    if (bookUrl == null) {
-                                        onConfirmDeleteSelection(deleteFile)
-                                    } else {
-                                        onConfirmDeleteBook(bookUrl, deleteFile)
-                                    }
-                                },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.error,
-                    contentColor = MaterialTheme.colorScheme.onError,
-                ),
-            ) {
-                Text(text = stringResource(R.string.delete))
-            }
-    },
-)
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = onDismissDialog) {
+                        Text(text = stringResource(R.string.cancel))
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            if (bookUrl == null) {
+                                onConfirmDeleteSelection(deleteFile)
+                            } else {
+                                onConfirmDeleteBook(bookUrl, deleteFile)
+                            }
+                        },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.error,
+                            contentColor = MaterialTheme.colorScheme.onError,
+                        ),
+                    ) {
+                        Text(text = stringResource(R.string.delete))
+                    }
+                },
+            )
         }
 
         is BookshelfManageDialog.BatchChangeSource -> {
@@ -214,27 +213,27 @@ fun BookshelfManageScreen(
             // 在里面直接调 stringResource 会报 @Composable invocations 错误
             val loadingLabel = stringResource(R.string.loading)
             AlertDialog(
-    onDismissRequest = onCancelBatchChangeSource,
-    title = {
-        Text(text = stringResource(R.string.change_source_batch), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            CircularProgressIndicator(modifier = Modifier.size(20.dp))
-                            Spacer(modifier = Modifier.width(AppSpacing.md))
-                            Text(
-                                text = state.batchProcess.ifEmpty { loadingLabel },
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontFamily = LocalAppFonts.current.body,
-                                ),
-                            )
-                        }
-    },
-    confirmButton = {
-        TextButton(onClick = onCancelBatchChangeSource) { Text(text = stringResource(R.string.confirm)) }
-    },
-)
+                onDismissRequest = onCancelBatchChangeSource,
+                title = {
+                    Text(text = stringResource(R.string.change_source_batch), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+                },
+                text = {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        CircularProgressIndicator(modifier = Modifier.size(20.dp))
+                        Spacer(modifier = Modifier.width(AppSpacing.md))
+                        Text(
+                            text = state.batchProcess.ifEmpty { loadingLabel },
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontFamily = LocalAppFonts.current.body,
+                            ),
+                        )
+                    }
+                },
+                confirmButton = {
+                    TextButton(onClick = onCancelBatchChangeSource) { Text(text = stringResource(R.string.confirm)) }
+                },
+            )
         }
 
         null -> Unit
@@ -247,42 +246,42 @@ fun BookshelfManageScreen(
         topBar = {
             Column {
                 TopAppBar(
-                        colors = TopAppBarDefaults.topAppBarColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                        ),
-                        title = { Text(text = stringResource(R.string.bookshelf_management), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                        navigationIcon = {
-                                        IconButton(onClick = onBackClick) {
-                                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                                        }
-                                    },
-                        actions = {
-                                        Box {
-                                            IconButton(onClick = { groupMenuExpanded = true }) {
-                                                Icon(imageVector = Icons.Outlined.FilterList, contentDescription = stringResource(R.string.group))
-                                            }
-                                            GroupMenu(
-                                                expanded = groupMenuExpanded,
-                                                groups = state.groups,
-                                                onDismissRequest = { groupMenuExpanded = false },
-                                                onGroupManageClick = onGroupManageClick,
-                                                onGroupClick = onGroupChange,
-                                            )
-                                        }
-                                        Box {
-                                            IconButton(onClick = { overflowExpanded = true }) {
-                                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu))
-                                            }
-                                            OverflowMenu(
-                                                expanded = overflowExpanded,
-                                                openBookInfoByClickTitle = state.openBookInfoByClickTitle,
-                                                onDismissRequest = { overflowExpanded = false },
-                                                onExportAllUseBookSourceClick = onExportAllUseBookSourceClick,
-                                                onToggleOpenBookInfoByClickTitle = onToggleOpenBookInfoByClickTitle,
-                                            )
-                                        }
-                                    },
-                    )
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    ),
+                    title = { Text(text = stringResource(R.string.bookshelf_management), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                    navigationIcon = {
+                        IconButton(onClick = onBackClick) {
+                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        }
+                    },
+                    actions = {
+                        Box {
+                            IconButton(onClick = { groupMenuExpanded = true }) {
+                                Icon(imageVector = Icons.Outlined.FilterList, contentDescription = stringResource(R.string.group))
+                            }
+                            GroupMenu(
+                                expanded = groupMenuExpanded,
+                                groups = state.groups,
+                                onDismissRequest = { groupMenuExpanded = false },
+                                onGroupManageClick = onGroupManageClick,
+                                onGroupClick = onGroupChange,
+                            )
+                        }
+                        Box {
+                            IconButton(onClick = { overflowExpanded = true }) {
+                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu))
+                            }
+                            OverflowMenu(
+                                expanded = overflowExpanded,
+                                openBookInfoByClickTitle = state.openBookInfoByClickTitle,
+                                onDismissRequest = { overflowExpanded = false },
+                                onExportAllUseBookSourceClick = onExportAllUseBookSourceClick,
+                                onToggleOpenBookInfoByClickTitle = onToggleOpenBookInfoByClickTitle,
+                            )
+                        }
+                    },
+                )
                 AppSearchBar(
                     query = state.query,
                     onQueryChange = onQueryChange,
@@ -305,11 +304,11 @@ fun BookshelfManageScreen(
                     DropdownMenuItem(onClick = { onUpCanUpdate(true) }, text = { Text(text = stringResource(R.string.allow_update)) })
                     DropdownMenuItem(onClick = { onUpCanUpdate(false) }, text = { Text(text = stringResource(R.string.disable_update)) })
                     DropdownMenuItem(onClick = {
-                            onSelectGroup(BookshelfManageRequest.AddToGroup, 0)
-                        }, text = { Text(text = stringResource(R.string.add_to_group)) })
+                        onSelectGroup(BookshelfManageRequest.AddToGroup, 0)
+                    }, text = { Text(text = stringResource(R.string.add_to_group)) })
                     DropdownMenuItem(onClick = {
-                            onSelectGroup(BookshelfManageRequest.RemoveFromGroup, 0)
-                        }, text = { Text(text = stringResource(R.string.remove_group)) })
+                        onSelectGroup(BookshelfManageRequest.RemoveFromGroup, 0)
+                    }, text = { Text(text = stringResource(R.string.remove_group)) })
                     DropdownMenuItem(onClick = onChangeSourceClick, text = { Text(text = stringResource(R.string.change_source_batch)) })
                     DropdownMenuItem(onClick = onClearCache, text = { Text(text = stringResource(R.string.clear_cache)) })
                     DropdownMenuItem(onClick = onCheckSelectedInterval, text = { Text(text = stringResource(R.string.check_selected_interval)) })
@@ -468,7 +467,7 @@ private fun OverflowMenu(
 ) {
     DropdownMenu(expanded = expanded, onDismissRequest = onDismissRequest) {
         DropdownMenuItem(onClick = onExportAllUseBookSourceClick, text = { Text(text = stringResource(R.string.export_all_use_book_source)) })
-        DropdownMenuItem(text = { Text(stringResource(R.string.open_book_info_by_click_title)) }, leadingIcon = { Checkbox(checked = openBookInfoByClickTitle, onCheckedChange = null) }, onClick = {  onToggleOpenBookInfoByClickTitle() })
+        DropdownMenuItem(text = { Text(stringResource(R.string.open_book_info_by_click_title)) }, leadingIcon = { Checkbox(checked = openBookInfoByClickTitle, onCheckedChange = null) }, onClick = { onToggleOpenBookInfoByClickTitle() })
     }
 }
 
@@ -488,7 +487,6 @@ private fun BookManageRowItem(
     onDeleteClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-
     val fonts = LocalAppFonts.current
     // 同上：文案先取好，别塞进 ifEmpty 的内联 lambda
     val noGroupLabel = stringResource(R.string.no_group)
@@ -597,7 +595,6 @@ private fun RowTextAction(
     modifier: Modifier = Modifier,
     color: androidx.compose.ui.graphics.Color? = null,
 ) {
-
     Text(
         text = text,
         style = MaterialTheme.typography.bodySmall.copy(

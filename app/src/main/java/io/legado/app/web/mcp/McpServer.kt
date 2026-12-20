@@ -96,22 +96,21 @@ object McpServer {
      * The disabled set is stored as ids only, so unknown ids are harmless: an absent
      * module simply cannot match. A missing preference (null set) means "all enabled".
      */
-    fun isModuleEnabled(moduleId: String): Boolean =
-        moduleId !in appCtx.getPrefStringSet(PreferKey.mcpDisabledToolModules).orEmpty()
+    fun isModuleEnabled(moduleId: String): Boolean = moduleId !in appCtx.getPrefStringSet(PreferKey.mcpDisabledToolModules).orEmpty()
 
     fun serve(method: NanoHTTPD.Method, uri: String, postData: String?): NanoHTTPD.Response {
         if (!isEnabled()) {
             return NanoHTTPD.newFixedLengthResponse(
                 NanoHTTPD.Response.Status.NOT_FOUND,
                 MIME_TEXT,
-                "MCP service is disabled"
+                "MCP service is disabled",
             )
         }
         if (uri != "/" && uri != "/mcp") {
             return NanoHTTPD.newFixedLengthResponse(
                 NanoHTTPD.Response.Status.NOT_FOUND,
                 MIME_TEXT,
-                "Not found"
+                "Not found",
             )
         }
         return when (method) {
@@ -123,7 +122,7 @@ object McpServer {
                     NanoHTTPD.newFixedLengthResponse(
                         NanoHTTPD.Response.Status.ACCEPTED,
                         MIME_TEXT,
-                        ""
+                        "",
                     )
                 } else {
                     jsonResponse(response)
@@ -132,12 +131,12 @@ object McpServer {
             NanoHTTPD.Method.GET -> NanoHTTPD.newFixedLengthResponse(
                 NanoHTTPD.Response.Status.METHOD_NOT_ALLOWED,
                 MIME_TEXT,
-                "MCP stream is not supported in this version"
+                "MCP stream is not supported in this version",
             )
             else -> NanoHTTPD.newFixedLengthResponse(
                 NanoHTTPD.Response.Status.METHOD_NOT_ALLOWED,
                 MIME_TEXT,
-                "Method not allowed"
+                "Method not allowed",
             )
         }
     }
@@ -152,12 +151,10 @@ object McpServer {
         return handleJsonRpc(json)
     }
 
-    internal fun handleJsonRpc(json: JsonElement): JsonElement? {
-        return when {
-            json.isJsonArray -> handleBatch(json.asJsonArray)
-            json.isJsonObject -> handleRequest(json.asJsonObject)
-            else -> errorResponse(null, -32600, "Invalid Request")
-        }
+    internal fun handleJsonRpc(json: JsonElement): JsonElement? = when {
+        json.isJsonArray -> handleBatch(json.asJsonArray)
+        json.isJsonObject -> handleRequest(json.asJsonObject)
+        else -> errorResponse(null, -32600, "Invalid Request")
     }
 
     private fun handleBatch(batch: JsonArray): JsonElement {
@@ -196,7 +193,7 @@ object McpServer {
                 "resources/list" -> successResponse(id, mapOf("resources" to resources()))
                 "resources/templates/list" -> successResponse(
                     id,
-                    mapOf("resourceTemplates" to emptyList<Any>())
+                    mapOf("resourceTemplates" to emptyList<Any>()),
                 )
                 "resources/read" -> successResponse(id, readResource(params))
                 "prompts/list" -> successResponse(id, mapOf("prompts" to emptyList<Any>()))
@@ -207,19 +204,17 @@ object McpServer {
         }
     }
 
-    private fun initializeResult(): Map<String, Any> {
-        return mapOf(
-            "protocolVersion" to PROTOCOL_VERSION,
-            "capabilities" to mapOf(
-                "tools" to mapOf("listChanged" to false),
-                "resources" to mapOf<String, Any>()
-            ),
-            "serverInfo" to mapOf(
-                "name" to SERVER_NAME,
-                "version" to SERVER_VERSION
-            )
-        )
-    }
+    private fun initializeResult(): Map<String, Any> = mapOf(
+        "protocolVersion" to PROTOCOL_VERSION,
+        "capabilities" to mapOf(
+            "tools" to mapOf("listChanged" to false),
+            "resources" to mapOf<String, Any>(),
+        ),
+        "serverInfo" to mapOf(
+            "name" to SERVER_NAME,
+            "version" to SERVER_VERSION,
+        ),
+    )
 
     /**
      * Protocol-level tool definitions. Module tools are not listed here: each module owns
@@ -230,12 +225,12 @@ object McpServer {
         tool(
             name = "legado_ping",
             description = "Check whether the native Legado MCP service is enabled.",
-            properties = emptyMap()
+            properties = emptyMap(),
         ),
         tool(
             name = "legado_get_api_summary",
             description = "Return the native MCP tool and resource summary.",
-            properties = emptyMap()
+            properties = emptyMap(),
         ),
         // ---- 书源模块（实现就在本文件里，schema 与实现放一起便于对照） ----
         tool(
@@ -246,25 +241,25 @@ object McpServer {
                 "limit" to mapOf(
                     "type" to "number",
                     "default" to DEFAULT_BOOK_SOURCE_LIMIT,
-                    "maximum" to MAX_BOOK_SOURCE_LIMIT
+                    "maximum" to MAX_BOOK_SOURCE_LIMIT,
                 ),
                 "keyword" to stringSchema("Optional keyword matched against source name, URL, group, or comment."),
                 "enabled" to mapOf(
                     "type" to "boolean",
-                    "description" to "Optional enabled-state filter"
-                )
-            )
+                    "description" to "Optional enabled-state filter",
+                ),
+            ),
         ),
         tool(
             name = "book_source_stats_get",
             description = "Return lightweight book source counts grouped by enabled state, source type, group, and capabilities.",
-            properties = emptyMap()
+            properties = emptyMap(),
         ),
         tool(
             name = "book_source_get",
             description = "Get one Legado book source by bookSourceUrl.",
             properties = mapOf("url" to stringSchema("BookSource.bookSourceUrl")),
-            required = listOf("url")
+            required = listOf("url"),
         ),
         tool(
             name = "book_source_explore_kinds_get",
@@ -272,34 +267,34 @@ object McpServer {
             properties = mapOf(
                 "url" to stringSchema("BookSource.bookSourceUrl"),
                 "refresh" to mapOf("type" to "boolean", "description" to "Refresh cached categories, default false"),
-                "timeout_seconds" to mapOf("type" to "number", "default" to 30)
+                "timeout_seconds" to mapOf("type" to "number", "default" to 30),
             ),
-            required = listOf("url")
+            required = listOf("url"),
         ),
         tool(
             name = "book_source_save",
             description = "Save or overwrite one Legado book source.",
             properties = mapOf(
-                "source" to mapOf("type" to "object", "description" to "BookSource JSON object")
+                "source" to mapOf("type" to "object", "description" to "BookSource JSON object"),
             ),
-            required = listOf("source")
+            required = listOf("source"),
         ),
         tool(
             name = "book_source_delete",
             description = "Delete Legado book sources by bookSourceUrl.",
             properties = mapOf(
-                "urls" to mapOf("type" to "array", "description" to "BookSource.bookSourceUrl list")
+                "urls" to mapOf("type" to "array", "description" to "BookSource.bookSourceUrl list"),
             ),
-            required = listOf("urls")
+            required = listOf("urls"),
         ),
         tool(
             name = "book_source_set_enabled",
             description = "Enable or disable Legado book sources by bookSourceUrl.",
             properties = mapOf(
                 "urls" to mapOf("type" to "array", "description" to "BookSource.bookSourceUrl list"),
-                "enabled" to mapOf("type" to "boolean", "default" to true)
+                "enabled" to mapOf("type" to "boolean", "default" to true),
             ),
-            required = listOf("urls")
+            required = listOf("urls"),
         ),
         tool(
             name = "book_source_debug",
@@ -312,11 +307,11 @@ object McpServer {
                 "mode" to mapOf(
                     "type" to "string",
                     "enum" to listOf("auto", "search", "detail", "explore", "toc", "content"),
-                    "default" to "auto"
+                    "default" to "auto",
                 ),
-                "timeout_seconds" to mapOf("type" to "number", "default" to 30)
+                "timeout_seconds" to mapOf("type" to "number", "default" to 30),
             ),
-            required = listOf("tag", "key")
+            required = listOf("tag", "key"),
         ),
         tool(
             name = "book_search",
@@ -331,15 +326,15 @@ object McpServer {
                 "limit" to mapOf(
                     "type" to "number",
                     "default" to DEFAULT_SEARCH_RESULT_LIMIT,
-                    "maximum" to MAX_SEARCH_RESULT_LIMIT
+                    "maximum" to MAX_SEARCH_RESULT_LIMIT,
                 ),
                 "include_detail" to mapOf(
                     "type" to "boolean",
                     "default" to false,
-                    "description" to "Include intro/toc/source detail for returned rows"
-                )
+                    "description" to "Include intro/toc/source detail for returned rows",
+                ),
             ),
-            required = listOf("key")
+            required = listOf("key"),
         ),
         // ---- 开发调试模块 ----
         tool(
@@ -350,25 +345,25 @@ object McpServer {
                 "limit" to mapOf(
                     "type" to "number",
                     "default" to DEFAULT_NETWORK_LOG_LIMIT,
-                    "maximum" to MAX_NETWORK_LOG_LIMIT
+                    "maximum" to MAX_NETWORK_LOG_LIMIT,
                 ),
                 "keyword" to stringSchema("Optional keyword matched against URL, source, method, status, or error preview."),
-                "only_errors" to mapOf("type" to "boolean", "default" to false)
-            )
+                "only_errors" to mapOf("type" to "boolean", "default" to false),
+            ),
         ),
         tool(
             name = "network_log_get",
             description = "Get one runtime network request detail by id.",
             properties = mapOf(
                 "id" to mapOf("type" to "string", "description" to "Network log id from network_log_list"),
-                "include_headers" to mapOf("type" to "boolean", "default" to true)
+                "include_headers" to mapOf("type" to "boolean", "default" to true),
             ),
-            required = listOf("id")
+            required = listOf("id"),
         ),
         tool(
             name = "network_log_clear",
             description = "Clear the in-memory network request window before reproducing an issue.",
-            properties = emptyMap()
+            properties = emptyMap(),
         ),
         tool(
             name = "debug_log_list",
@@ -378,11 +373,11 @@ object McpServer {
                 "limit" to mapOf(
                     "type" to "number",
                     "default" to DEFAULT_DEBUG_LOG_LIMIT,
-                    "maximum" to MAX_DEBUG_LOG_LIMIT
+                    "maximum" to MAX_DEBUG_LOG_LIMIT,
                 ),
                 "keyword" to stringSchema("Optional keyword matched against message or throwable stack."),
-                "only_errors" to mapOf("type" to "boolean", "default" to false)
-            )
+                "only_errors" to mapOf("type" to "boolean", "default" to false),
+            ),
         ),
         tool(
             name = "debug_log_get",
@@ -393,16 +388,16 @@ object McpServer {
                 "stack_char_limit" to mapOf(
                     "type" to "number",
                     "default" to DEFAULT_DEBUG_LOG_STACK_CHARS,
-                    "maximum" to MAX_DEBUG_LOG_STACK_CHARS
-                )
+                    "maximum" to MAX_DEBUG_LOG_STACK_CHARS,
+                ),
             ),
-            required = listOf("id")
+            required = listOf("id"),
         ),
         tool(
             name = "debug_log_clear",
             description = "Clear the in-memory app debug log window.",
-            properties = emptyMap()
-        )
+            properties = emptyMap(),
+        ),
     )
 
     /**
@@ -438,48 +433,42 @@ object McpServer {
         name: String,
         description: String,
         properties: Map<String, Any>,
-        required: List<String> = emptyList()
-    ): Map<String, Any> {
-        return mapOf(
-            "name" to name,
-            "description" to description,
-            "inputSchema" to mapOf(
-                "type" to "object",
-                "properties" to properties,
-                "required" to required
-            )
-        )
-    }
+        required: List<String> = emptyList(),
+    ): Map<String, Any> = mapOf(
+        "name" to name,
+        "description" to description,
+        "inputSchema" to mapOf(
+            "type" to "object",
+            "properties" to properties,
+            "required" to required,
+        ),
+    )
 
-    private fun stringSchema(description: String): Map<String, String> {
-        return mapOf(
-            "type" to "string",
-            "description" to description
-        )
-    }
+    private fun stringSchema(description: String): Map<String, String> = mapOf(
+        "type" to "string",
+        "description" to description,
+    )
 
-    private fun resources(): List<Map<String, String>> {
-        return listOf(
-            mapOf(
-                "uri" to "legado://api/mcp",
-                "name" to "mcp-api",
-                "description" to "Native Legado MCP tool summary",
-                "mimeType" to "application/json"
-            ),
-            mapOf(
-                "uri" to "legado://schema/book-source",
-                "name" to "book-source-schema",
-                "description" to "Minimal BookSource JSON schema for MCP clients",
-                "mimeType" to "application/schema+json"
-            ),
-            mapOf(
-                "uri" to "legado://schema/discovery-subscription",
-                "name" to "discovery-subscription",
-                "description" to "Discovery and RSS tool schemas and source fields",
-                "mimeType" to "application/json"
-            )
-        ) + BookshelfMcpTools.resources() + SettingsMcpTools.resources()
-    }
+    private fun resources(): List<Map<String, String>> = listOf(
+        mapOf(
+            "uri" to "legado://api/mcp",
+            "name" to "mcp-api",
+            "description" to "Native Legado MCP tool summary",
+            "mimeType" to "application/json",
+        ),
+        mapOf(
+            "uri" to "legado://schema/book-source",
+            "name" to "book-source-schema",
+            "description" to "Minimal BookSource JSON schema for MCP clients",
+            "mimeType" to "application/schema+json",
+        ),
+        mapOf(
+            "uri" to "legado://schema/discovery-subscription",
+            "name" to "discovery-subscription",
+            "description" to "Discovery and RSS tool schemas and source fields",
+            "mimeType" to "application/json",
+        ),
+    ) + BookshelfMcpTools.resources() + SettingsMcpTools.resources()
 
     private fun readResource(params: JsonObject?): Map<String, Any> {
         val uri = params?.get("uri")?.asStringOrNull()
@@ -497,25 +486,23 @@ object McpServer {
                 mapOf(
                     "uri" to uri,
                     "mimeType" to "application/json",
-                    "text" to text
-                )
-            )
+                    "text" to text,
+                ),
+            ),
         )
     }
 
     /** Discovery/RSS 语义约定随 schema 一起下发，客户端不必靠猜。 */
-    private fun discoverySubscriptionSchema(): Map<String, Any> {
-        return mapOf(
-            "tools" to (ExploreMcpTools.tools() + RssSourceMcpTools.tools() + RssContentMcpTools.tools()),
-            "rss_source_fields" to RssSourceMcpTools.sourceFields,
-            "notes" to listOf(
-                "Reads do not mark articles read or add books to the shelf.",
-                "Source scripts may perform network requests and update their own caches/cookies.",
-                "Native login, CAPTCHA, discovery action buttons and WebView execution remain in the App UI.",
-                "Remote page and local offset are separate. A nonempty discovery page does not prove that another page exists."
-            )
-        )
-    }
+    private fun discoverySubscriptionSchema(): Map<String, Any> = mapOf(
+        "tools" to (ExploreMcpTools.tools() + RssSourceMcpTools.tools() + RssContentMcpTools.tools()),
+        "rss_source_fields" to RssSourceMcpTools.sourceFields,
+        "notes" to listOf(
+            "Reads do not mark articles read or add books to the shelf.",
+            "Source scripts may perform network requests and update their own caches/cookies.",
+            "Native login, CAPTCHA, discovery action buttons and WebView execution remain in the App UI.",
+            "Remote page and local offset are separate. A nonempty discovery page does not prove that another page exists.",
+        ),
+    )
 
     /**
      * Dispatches one tool call. Protocol-level tools are handled inline; everything else is
@@ -534,24 +521,24 @@ object McpServer {
                 normalizedData = mapOf(
                     "mcp_service_enabled" to isEnabled(),
                     "endpoint" to ENDPOINT,
-                    "tool_count" to toolCount()
-                )
+                    "tool_count" to toolCount(),
+                ),
             )
             "legado_get_api_summary" -> toolResult(
                 ok = true,
                 upstreamEndpoint = "native://mcp",
-                normalizedData = apiSummary()
+                normalizedData = apiSummary(),
             )
             "book_source_list" -> listBookSources(arguments)
             "book_source_stats_get" -> getBookSourceStats()
             "book_source_get" -> normalizeReturnData(
                 "/getBookSource",
-                BookSourceController.getSource(mapOf("url" to listOf(arguments.asRequiredString("url"))))
+                BookSourceController.getSource(mapOf("url" to listOf(arguments.asRequiredString("url")))),
             )
             "book_source_explore_kinds_get" -> getBookSourceExploreKinds(arguments)
             "book_source_save" -> normalizeReturnData(
                 "/saveBookSource",
-                BookSourceController.saveSource(GSON.toJson(arguments.get("source")))
+                BookSourceController.saveSource(GSON.toJson(arguments.get("source"))),
             )
             "book_source_delete" -> deleteBookSources(arguments)
             "book_source_set_enabled" -> setBookSourcesEnabled(arguments)
@@ -573,11 +560,11 @@ object McpServer {
             "content" to listOf(
                 mapOf(
                     "type" to "text",
-                    "text" to text
-                )
+                    "text" to text,
+                ),
             ),
             "structuredContent" to result,
-            "isError" to (result["ok"] != true)
+            "isError" to (result["ok"] != true),
         )
     }
 
@@ -586,13 +573,12 @@ object McpServer {
      * wrapper below treats them uniformly. A module returning null means "not my tool";
      * its own failures come back as `ok=false` envelopes instead of exceptions.
      */
-    private fun callModuleTool(name: String, arguments: JsonObject): Map<String, Any?>? =
-        BookshelfMcpTools.call(name, arguments)
-            ?: BookshelfTagMcpTools.call(name, arguments)
-            ?: SettingsMcpTools.call(name, arguments)
-            ?: RssSourceMcpTools.call(name, arguments)
-            ?: RssContentMcpTools.call(name, arguments)
-            ?: ExploreMcpTools.call(name, arguments)
+    private fun callModuleTool(name: String, arguments: JsonObject): Map<String, Any?>? = BookshelfMcpTools.call(name, arguments)
+        ?: BookshelfTagMcpTools.call(name, arguments)
+        ?: SettingsMcpTools.call(name, arguments)
+        ?: RssSourceMcpTools.call(name, arguments)
+        ?: RssContentMcpTools.call(name, arguments)
+        ?: ExploreMcpTools.call(name, arguments)
 
     /** `tools/call` has to honour the same switch as `tools/list`, or the toggle is fake. */
     private fun requireModuleEnabled(toolName: String) {
@@ -606,76 +592,68 @@ object McpServer {
         normalizedData: Any?,
         rawUpstream: Any? = null,
         warnings: List<String> = emptyList(),
-        sessionId: String? = null
-    ): Map<String, Any?> {
-        return mapOf(
-            "ok" to ok,
-            "upstream_endpoint" to upstreamEndpoint,
-            "normalized_data" to normalizedData,
-            "raw_upstream" to rawUpstream,
-            "warnings" to warnings,
-            "session_id" to sessionId
-        )
-    }
+        sessionId: String? = null,
+    ): Map<String, Any?> = mapOf(
+        "ok" to ok,
+        "upstream_endpoint" to upstreamEndpoint,
+        "normalized_data" to normalizedData,
+        "raw_upstream" to rawUpstream,
+        "warnings" to warnings,
+        "session_id" to sessionId,
+    )
 
-    private fun apiSummary(): Map<String, Any> {
-        return mapOf(
-            "endpoint" to ENDPOINT,
-            "protocol_version" to PROTOCOL_VERSION,
-            "tools" to tools().mapNotNull { it["name"] },
-            "resources" to resources().mapNotNull { it["uri"] },
-            "notes" to listOf(
-                "External HTTP MCP runs behind the service management switch.",
-                "Authentication and read/write permission tiers are intentionally deferred.",
-                "This version returns JSON responses and does not implement SSE streaming."
-            )
-        )
-    }
+    private fun apiSummary(): Map<String, Any> = mapOf(
+        "endpoint" to ENDPOINT,
+        "protocol_version" to PROTOCOL_VERSION,
+        "tools" to tools().mapNotNull { it["name"] },
+        "resources" to resources().mapNotNull { it["uri"] },
+        "notes" to listOf(
+            "External HTTP MCP runs behind the service management switch.",
+            "Authentication and read/write permission tiers are intentionally deferred.",
+            "This version returns JSON responses and does not implement SSE streaming.",
+        ),
+    )
 
     /**
      * Minimal shape only. The full BookSource entity has dozens of fields and nested rules;
      * clients need the identity keys plus the rule containers to build a valid payload, and
      * `additionalProperties` stays open so unknown fields are not rejected by schema validation.
      */
-    private fun bookSourceSchema(): Map<String, Any> {
-        return mapOf(
-            "type" to "object",
-            "required" to listOf("bookSourceUrl", "bookSourceName"),
-            "properties" to mapOf(
-                "bookSourceUrl" to stringSchema("BookSource primary URL"),
-                "bookSourceName" to stringSchema("BookSource display name"),
-                "bookSourceGroup" to stringSchema("Optional source group"),
-                "bookSourceType" to mapOf("type" to "integer"),
-                "enabled" to mapOf("type" to "boolean"),
-                "enabledExplore" to mapOf("type" to "boolean"),
-                "searchUrl" to stringSchema("Search URL rule"),
-                "exploreUrl" to stringSchema("Explore URL rule"),
-                "ruleSearch" to mapOf("type" to "object"),
-                "ruleBookInfo" to mapOf("type" to "object"),
-                "ruleToc" to mapOf("type" to "object"),
-                "ruleContent" to mapOf("type" to "object")
-            ),
-            "additionalProperties" to true
-        )
-    }
+    private fun bookSourceSchema(): Map<String, Any> = mapOf(
+        "type" to "object",
+        "required" to listOf("bookSourceUrl", "bookSourceName"),
+        "properties" to mapOf(
+            "bookSourceUrl" to stringSchema("BookSource primary URL"),
+            "bookSourceName" to stringSchema("BookSource display name"),
+            "bookSourceGroup" to stringSchema("Optional source group"),
+            "bookSourceType" to mapOf("type" to "integer"),
+            "enabled" to mapOf("type" to "boolean"),
+            "enabledExplore" to mapOf("type" to "boolean"),
+            "searchUrl" to stringSchema("Search URL rule"),
+            "exploreUrl" to stringSchema("Explore URL rule"),
+            "ruleSearch" to mapOf("type" to "object"),
+            "ruleBookInfo" to mapOf("type" to "object"),
+            "ruleToc" to mapOf("type" to "object"),
+            "ruleContent" to mapOf("type" to "object"),
+        ),
+        "additionalProperties" to true,
+    )
 
     // ------------------------------------------------------------------
     // 书源模块工具（book_source_* / book_search）
     // ------------------------------------------------------------------
 
-    private fun normalizeReturnData(upstreamEndpoint: String, returnData: ReturnData): Map<String, Any?> {
-        return toolResult(
-            ok = returnData.isSuccess,
-            upstreamEndpoint = upstreamEndpoint,
-            normalizedData = returnData.data,
-            rawUpstream = returnData,
-            warnings = if (returnData.isSuccess || returnData.errorMsg.isBlank()) {
-                emptyList()
-            } else {
-                listOf(returnData.errorMsg)
-            }
-        )
-    }
+    private fun normalizeReturnData(upstreamEndpoint: String, returnData: ReturnData): Map<String, Any?> = toolResult(
+        ok = returnData.isSuccess,
+        upstreamEndpoint = upstreamEndpoint,
+        normalizedData = returnData.data,
+        rawUpstream = returnData,
+        warnings = if (returnData.isSuccess || returnData.errorMsg.isBlank()) {
+            emptyList()
+        } else {
+            listOf(returnData.errorMsg)
+        },
+    )
 
     private fun listBookSources(arguments: JsonObject): Map<String, Any?> {
         val offset = (arguments.asIntOrNull("offset") ?: 0).coerceAtLeast(0)
@@ -702,7 +680,7 @@ object McpServer {
                 "bookSourceType" to it.bookSourceType,
                 "bookSourceUrl" to it.bookSourceUrl,
                 "enabled" to it.enabled,
-                "isJsSource" to it.isJsSource()
+                "isJsSource" to it.isJsSource(),
             )
         }
         return toolResult(
@@ -713,9 +691,9 @@ object McpServer {
                 "offset" to offset,
                 "limit" to limit,
                 "total" to filtered.size,
-                "has_more" to (offset + sources.size < filtered.size)
+                "has_more" to (offset + sources.size < filtered.size),
             ),
-            warnings = if (filtered.isEmpty()) listOf("书源列表为空或没有匹配结果") else emptyList()
+            warnings = if (filtered.isEmpty()) listOf("书源列表为空或没有匹配结果") else emptyList(),
         )
     }
 
@@ -741,9 +719,9 @@ object McpServer {
                     "explore" to parts.count { it.hasExploreUrl },
                     "login" to parts.count { it.hasLoginUrl },
                     "event_listener" to parts.count { it.eventListener },
-                    "enabled_text" to appDb.bookSourceDao.allTextEnabledPart.size
-                )
-            )
+                    "enabled_text" to appDb.bookSourceDao.allTextEnabledPart.size,
+                ),
+            ),
         )
     }
 
@@ -756,7 +734,7 @@ object McpServer {
                 ok = false,
                 upstreamEndpoint = "native://bookSourceExploreKinds",
                 normalizedData = null,
-                warnings = listOf("未找到源，请检查书源地址")
+                warnings = listOf("未找到源，请检查书源地址"),
             )
         val result = runCatching {
             runBlocking(Dispatchers.IO) {
@@ -773,9 +751,9 @@ object McpServer {
                 normalizedData = mapOf(
                     "bookSourceUrl" to source.bookSourceUrl,
                     "bookSourceName" to source.bookSourceName,
-                    "error_message" to (result.exceptionOrNull()?.localizedMessage ?: "解析发现分类失败")
+                    "error_message" to (result.exceptionOrNull()?.localizedMessage ?: "解析发现分类失败"),
                 ),
-                warnings = listOf(result.exceptionOrNull()?.localizedMessage ?: "解析发现分类失败")
+                warnings = listOf(result.exceptionOrNull()?.localizedMessage ?: "解析发现分类失败"),
             )
         val categoryError = kinds.firstOrNull { it.title.startsWith("ERROR:") }
         return toolResult(
@@ -797,10 +775,10 @@ object McpServer {
                         "default" to kind.default,
                         "viewName" to kind.viewName,
                         "style" to kind.style,
-                        "render_role" to kind.renderRole().wireName
+                        "render_role" to kind.renderRole().wireName,
                     )
-                }
-            )
+                },
+            ),
         )
     }
 
@@ -818,11 +796,11 @@ object McpServer {
                     mapOf(
                         "url" to it.bookSourceUrl,
                         "name" to it.bookSourceName,
-                        "group" to it.bookSourceGroup
+                        "group" to it.bookSourceGroup,
                     )
-                }
+                },
             ),
-            warnings = if (sources.size == urls.size) emptyList() else listOf("部分书源 url 未找到")
+            warnings = if (sources.size == urls.size) emptyList() else listOf("部分书源 url 未找到"),
         )
     }
 
@@ -843,81 +821,83 @@ object McpServer {
                         "url" to it.bookSourceUrl,
                         "name" to it.bookSourceName,
                         "old_enabled" to it.enabled,
-                        "enabled" to enabled
+                        "enabled" to enabled,
                     )
-                }
+                },
             ),
-            warnings = if (sources.size == urls.size) emptyList() else listOf("部分书源 url 未找到")
+            warnings = if (sources.size == urls.size) emptyList() else listOf("部分书源 url 未找到"),
         )
     }
 
-    private fun runRssSourceDebug(arguments: JsonObject): Map<String, Any?> {
-        return try {
-            McpModuleSupport.validate("rss_source_debug", arguments, RssSourceMcpTools.tools())
-            val stored = RssSourceMcpTools.source(arguments)
-            val source = arguments.get("source_override")?.let {
-                require(it.isJsonObject) { "source_override must be an object" }
-                RssSourceMcpTools.mergeSource(it.asJsonObject, stored)
-            } ?: stored
-            val key = arguments.asStringOrNull("key")
-            val seconds = McpModuleSupport.run { arguments.int("timeout_seconds", 30, 1, 120) }
-            val logs = Collections.synchronizedList(mutableListOf<String>())
-            val latch = CountDownLatch(1)
-            val failed = AtomicBoolean(false)
-            val truncated = AtomicBoolean(false)
-            val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(seconds.toLong())
-            val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-            val callback = object : Debug.Callback {
-                override fun printLog(state: Int, msg: String) {
-                    if (state !in arrayOf(10, 20, 30, 40)) synchronized(logs) {
+    private fun runRssSourceDebug(arguments: JsonObject): Map<String, Any?> = try {
+        McpModuleSupport.validate("rss_source_debug", arguments, RssSourceMcpTools.tools())
+        val stored = RssSourceMcpTools.source(arguments)
+        val source = arguments.get("source_override")?.let {
+            require(it.isJsonObject) { "source_override must be an object" }
+            RssSourceMcpTools.mergeSource(it.asJsonObject, stored)
+        } ?: stored
+        val key = arguments.asStringOrNull("key")
+        val seconds = McpModuleSupport.run { arguments.int("timeout_seconds", 30, 1, 120) }
+        val logs = Collections.synchronizedList(mutableListOf<String>())
+        val latch = CountDownLatch(1)
+        val failed = AtomicBoolean(false)
+        val truncated = AtomicBoolean(false)
+        val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(seconds.toLong())
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        val callback = object : Debug.Callback {
+            override fun printLog(state: Int, msg: String) {
+                if (state !in arrayOf(10, 20, 30, 40)) {
+                    synchronized(logs) {
                         if (logs.size < 100) logs.add(msg.take(4096)) else truncated.set(true)
                         if (msg.length > 4096) truncated.set(true)
                     }
-                    if (state == -1) failed.set(true)
-                    if (state == -1 || state == 1000) latch.countDown()
                 }
+                if (state == -1) failed.set(true)
+                if (state == -1 || state == 1000) latch.countDown()
             }
+        }
+        try {
+            check(debugRunLock.tryLock()) { "Another MCP debugger is active; finish it first" }
             try {
-                check(debugRunLock.tryLock()) { "Another MCP debugger is active; finish it first" }
+                require(Debug.callback == null) { "Another native debugger is active; finish it first" }
+                Debug.callback = callback
                 try {
-                    require(Debug.callback == null) { "Another native debugger is active; finish it first" }
-                    Debug.callback = callback
-                    try {
-                        if (key.isNullOrBlank()) {
-                            runBlocking(Dispatchers.IO) {
-                                withTimeout(seconds * 1000L) { Debug.startDebug(scope, source) }
-                            }
-                        } else Debug.startDebug(scope, source, key)
-                        latch.await((deadline - System.nanoTime()).coerceAtLeast(0), TimeUnit.NANOSECONDS)
-                    } finally {
-                        // UI 调试页在此期间接管回调时不能替它取消
-                        if (Debug.callback === callback) Debug.cancelDebug(true)
+                    if (key.isNullOrBlank()) {
+                        runBlocking(Dispatchers.IO) {
+                            withTimeout(seconds * 1000L) { Debug.startDebug(scope, source) }
+                        }
+                    } else {
+                        Debug.startDebug(scope, source, key)
                     }
+                    latch.await((deadline - System.nanoTime()).coerceAtLeast(0), TimeUnit.NANOSECONDS)
                 } finally {
-                    debugRunLock.unlock()
+                    // UI 调试页在此期间接管回调时不能替它取消
+                    if (Debug.callback === callback) Debug.cancelDebug(true)
                 }
             } finally {
-                scope.cancel()
+                debugRunLock.unlock()
             }
-            val done = latch.count == 0L
-            val error = when {
-                !done -> "Subscription debug timed out"
-                failed.get() -> "Subscription debug failed; see logs"
-                else -> null
-            }
-            McpModuleSupport.result(
-                "rss_source_debug",
-                mapOf(
-                    "done" to done,
-                    "failed" to failed.get(),
-                    "logs" to synchronized(logs) { logs.toList() },
-                    "logs_truncated" to truncated.get()
-                ),
-                error
-            )
-        } catch (e: Exception) {
-            McpModuleSupport.result("rss_source_debug", null, e.localizedMessage ?: e.javaClass.simpleName)
+        } finally {
+            scope.cancel()
         }
+        val done = latch.count == 0L
+        val error = when {
+            !done -> "Subscription debug timed out"
+            failed.get() -> "Subscription debug failed; see logs"
+            else -> null
+        }
+        McpModuleSupport.result(
+            "rss_source_debug",
+            mapOf(
+                "done" to done,
+                "failed" to failed.get(),
+                "logs" to synchronized(logs) { logs.toList() },
+                "logs_truncated" to truncated.get(),
+            ),
+            error,
+        )
+    } catch (e: Exception) {
+        McpModuleSupport.result("rss_source_debug", null, e.localizedMessage ?: e.javaClass.simpleName)
     }
 
     private fun runBookSourceDebug(arguments: JsonObject): Map<String, Any?> {
@@ -937,7 +917,7 @@ object McpServer {
                 ok = false,
                 upstreamEndpoint = "native://bookSourceDebug",
                 normalizedData = null,
-                warnings = listOf("未找到源，请检查书源地址")
+                warnings = listOf("未找到源，请检查书源地址"),
             )
         val mainOverride = arguments.asStringOrNull("main_js_override")
         val libraryOverride = arguments.asStringOrNull("js_lib_override")
@@ -949,7 +929,9 @@ object McpServer {
                 "Debug rule overrides exceed size limit"
             }
             storedSource.copy(mainJs = main, jsLib = library)
-        } else storedSource
+        } else {
+            storedSource
+        }
         val logs = Collections.synchronizedList(mutableListOf<String>())
         val latch = CountDownLatch(1)
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -987,9 +969,9 @@ object McpServer {
             normalizedData = mapOf(
                 "logs" to logs,
                 "done" to done,
-                "error_message" to if (done) null else "Debug timed out before completion"
+                "error_message" to if (done) null else "Debug timed out before completion",
             ),
-            warnings = if (done) emptyList() else listOf("Debug timed out before completion")
+            warnings = if (done) emptyList() else listOf("Debug timed out before completion"),
         )
     }
 
@@ -1052,9 +1034,9 @@ object McpServer {
                     "source_count" to 0,
                     "batch_count" to 0,
                     "search_scope" to searchScope.toString(),
-                    "error_message" to "启用书源为空"
+                    "error_message" to "启用书源为空",
                 ),
-                warnings = listOf("启用书源为空")
+                warnings = listOf("启用书源为空"),
             )
         }
         val searchModel = SearchModel(scope, callback)
@@ -1086,64 +1068,56 @@ object McpServer {
                 "search_scope" to searchScope.toString(),
                 "wait_for_finish" to waitForFinish,
                 "min_results" to minResults,
-                "error_message" to (error ?: if (returned) null else "Search timed out before completion")
+                "error_message" to (error ?: if (returned) null else "Search timed out before completion"),
             ),
             warnings = when {
                 error != null -> listOf(error)
                 !returned -> listOf("Search timed out before completion")
                 !isDone -> listOf("Search returned partial results before all sources finished")
                 else -> emptyList()
-            }
+            },
         )
     }
 
-    private fun SearchBook.toMcpSearchSummary(): Map<String, Any?> {
-        return mapOf(
-            "book_url" to bookUrl,
-            "name" to name,
-            "author" to author,
-            "origin" to origin,
-            "origin_name" to originName,
-            "type" to type,
-            "kind" to kind,
-            "word_count" to wordCount,
-            "latest_chapter_title" to latestChapterTitle,
-            "respond_time" to respondTime
-        )
-    }
+    private fun SearchBook.toMcpSearchSummary(): Map<String, Any?> = mapOf(
+        "book_url" to bookUrl,
+        "name" to name,
+        "author" to author,
+        "origin" to origin,
+        "origin_name" to originName,
+        "type" to type,
+        "kind" to kind,
+        "word_count" to wordCount,
+        "latest_chapter_title" to latestChapterTitle,
+        "respond_time" to respondTime,
+    )
 
-    private fun SearchBook.toMcpSearchDetail(): Map<String, Any?> {
-        return toMcpSearchSummary() + mapOf(
-            "cover_url" to coverUrl,
-            "intro" to intro,
-            "toc_url" to tocUrl,
-            "origin_order" to originOrder
-        )
-    }
+    private fun SearchBook.toMcpSearchDetail(): Map<String, Any?> = toMcpSearchSummary() + mapOf(
+        "cover_url" to coverUrl,
+        "intro" to intro,
+        "toc_url" to tocUrl,
+        "origin_order" to originOrder,
+    )
 
-    private fun sourceTypeCounts(types: List<Int>): List<Map<String, Any>> {
-        return types
-            .groupingBy { it }
-            .eachCount()
-            .toSortedMap()
-            .map { (type, count) ->
-                mapOf(
-                    "type" to type,
-                    "label" to sourceTypeLabel(type),
-                    "count" to count
-                )
-            }
-    }
-
-    private fun sourceTypeLabel(type: Int): String {
-        return when (type) {
-            0 -> "text"
-            1 -> "audio"
-            2 -> "image"
-            3 -> "file"
-            4 -> "video"
-            else -> "unknown"
+    private fun sourceTypeCounts(types: List<Int>): List<Map<String, Any>> = types
+        .groupingBy { it }
+        .eachCount()
+        .toSortedMap()
+        .map { (type, count) ->
+            mapOf(
+                "type" to type,
+                "label" to sourceTypeLabel(type),
+                "count" to count,
+            )
         }
+
+    private fun sourceTypeLabel(type: Int): String = when (type) {
+        0 -> "text"
+        1 -> "audio"
+        2 -> "image"
+        3 -> "file"
+        4 -> "video"
+        else -> "unknown"
     }
 
     private fun sourceGroupCounts(groups: List<String?>): List<Map<String, Any>> {
@@ -1159,12 +1133,10 @@ object McpServer {
             .sortedWith(compareByDescending<Map<String, Any>> { it["count"] as Int }.thenBy { it["group"] as String })
     }
 
-    private fun splitGroupNames(value: String?): List<String> {
-        return value.orEmpty()
-            .split(',', '，')
-            .map { it.trim() }
-            .filter { it.isNotEmpty() }
-    }
+    private fun splitGroupNames(value: String?): List<String> = value.orEmpty()
+        .split(',', '，')
+        .map { it.trim() }
+        .filter { it.isNotEmpty() }
 
     // ------------------------------------------------------------------
     // 开发调试模块：网络日志（数据源 = DebugEventCenter 的 NETWORK 分类）
@@ -1194,42 +1166,38 @@ object McpServer {
                 "filtered_total" to filtered.size,
                 "has_more" to (offset + page.size < filtered.size),
                 "recording_enabled" to recordingEnabled,
-                "max_log_size" to DebugEventCenter.MAX_EVENTS
+                "max_log_size" to DebugEventCenter.MAX_EVENTS,
             ),
             warnings = if (recordingEnabled) {
                 emptyList()
             } else {
                 listOf("「记录URL」开关未开启；开启后新的网络请求才会进入日志窗口")
-            }
+            },
         )
     }
 
-    private fun DebugEvent.matchesNetworkLogKeyword(keyword: String): Boolean {
-        return sequenceOf(
-            url,
-            method,
-            statusCode?.toString(),
-            message,
-            detail,
-            sourceName,
-            sourceUrl
-        ).filterNotNull().any { it.contains(keyword, ignoreCase = true) }
-    }
+    private fun DebugEvent.matchesNetworkLogKeyword(keyword: String): Boolean = sequenceOf(
+        url,
+        method,
+        statusCode?.toString(),
+        message,
+        detail,
+        sourceName,
+        sourceUrl,
+    ).filterNotNull().any { it.contains(keyword, ignoreCase = true) }
 
-    private fun DebugEvent.toNetworkLogSummary(): Map<String, Any?> {
-        return mapOf(
-            "id" to id,
-            "time" to time,
-            "time_text" to formatNetworkLogTime(time),
-            "url" to url,
-            "method" to method,
-            "status_code" to statusCode,
-            "duration_ms" to duration,
-            "source_name" to sourceName,
-            "is_error" to (level == DebugLevel.ERROR || throwable != null),
-            "message_preview" to message.lineSequence().firstOrNull().orEmpty().limitMcpText(500)
-        )
-    }
+    private fun DebugEvent.toNetworkLogSummary(): Map<String, Any?> = mapOf(
+        "id" to id,
+        "time" to time,
+        "time_text" to formatNetworkLogTime(time),
+        "url" to url,
+        "method" to method,
+        "status_code" to statusCode,
+        "duration_ms" to duration,
+        "source_name" to sourceName,
+        "is_error" to (level == DebugLevel.ERROR || throwable != null),
+        "message_preview" to message.lineSequence().firstOrNull().orEmpty().limitMcpText(500),
+    )
 
     private fun getNetworkLog(arguments: JsonObject): Map<String, Any?> {
         val id = arguments.asStringOrNull("id")
@@ -1241,7 +1209,7 @@ object McpServer {
                 ok = false,
                 upstreamEndpoint = "native://networkLog/get",
                 normalizedData = null,
-                warnings = listOf("未找到网络日志，可能已被新日志挤出内存窗口")
+                warnings = listOf("未找到网络日志，可能已被新日志挤出内存窗口"),
             )
         val detail = linkedMapOf<String, Any?>(
             "id" to event.id,
@@ -1257,7 +1225,7 @@ object McpServer {
             "cookies" to event.cookies,
             "is_error" to (event.level == DebugLevel.ERROR || event.throwable != null),
             "error" to event.throwable?.localizedMessage,
-            "message" to event.message
+            "message" to event.message,
         )
         if (includeHeaders) {
             detail["request_headers"] = event.requestHeaders
@@ -1273,7 +1241,7 @@ object McpServer {
         return toolResult(
             ok = true,
             upstreamEndpoint = "native://networkLog/get",
-            normalizedData = detail
+            normalizedData = detail,
         )
     }
 
@@ -1285,14 +1253,12 @@ object McpServer {
             upstreamEndpoint = "native://networkLog/clear",
             normalizedData = mapOf(
                 "cleared" to before,
-                "remaining" to DebugEventCenter.getLogsByCategory(DebugCategory.NETWORK).size
-            )
+                "remaining" to DebugEventCenter.getLogsByCategory(DebugCategory.NETWORK).size,
+            ),
         )
     }
 
-    private fun formatNetworkLogTime(time: Long): String {
-        return SimpleDateFormat("HH:mm:ss.SSS", Locale.getDefault()).format(Date(time))
-    }
+    private fun formatNetworkLogTime(time: Long): String = SimpleDateFormat("HH:mm:ss.SSS", Locale.getDefault()).format(Date(time))
 
     // ------------------------------------------------------------------
     // 开发调试模块：App 调试日志（数据源 = AppLog 内存窗口）
@@ -1320,8 +1286,8 @@ object McpServer {
                 "total" to allLogs.size,
                 "filtered_total" to filtered.size,
                 "has_more" to (offset + page.size < filtered.size),
-                "max_log_size" to 100
-            )
+                "max_log_size" to 100,
+            ),
         )
     }
 
@@ -1329,19 +1295,21 @@ object McpServer {
         val id = arguments.asLongOrNull("id")
             ?: throw IllegalArgumentException("id is required")
         val includeStack = arguments.asBooleanOrNull("include_stack") ?: true
-        val stackCharLimit = (arguments.asIntOrNull("stack_char_limit")
-            ?: DEFAULT_DEBUG_LOG_STACK_CHARS).coerceIn(0, MAX_DEBUG_LOG_STACK_CHARS)
+        val stackCharLimit = (
+            arguments.asIntOrNull("stack_char_limit")
+                ?: DEFAULT_DEBUG_LOG_STACK_CHARS
+            ).coerceIn(0, MAX_DEBUG_LOG_STACK_CHARS)
         val entry = AppLog.logs.firstOrNull { it.first == id }
             ?: return toolResult(
                 ok = false,
                 upstreamEndpoint = "native://debugLog/get",
                 normalizedData = null,
-                warnings = listOf("未找到调试日志，可能已被清空或挤出内存窗口")
+                warnings = listOf("未找到调试日志，可能已被清空或挤出内存窗口"),
             )
         return toolResult(
             ok = true,
             upstreamEndpoint = "native://debugLog/get",
-            normalizedData = entry.toDebugLogDetail(includeStack, stackCharLimit)
+            normalizedData = entry.toDebugLogDetail(includeStack, stackCharLimit),
         )
     }
 
@@ -1353,8 +1321,8 @@ object McpServer {
             upstreamEndpoint = "native://debugLog/clear",
             normalizedData = mapOf(
                 "cleared" to before,
-                "remaining" to AppLog.logs.size
-            )
+                "remaining" to AppLog.logs.size,
+            ),
         )
     }
 
@@ -1367,13 +1335,13 @@ object McpServer {
             "message_preview" to second.lineSequence().firstOrNull().orEmpty().limitMcpText(500),
             "has_throwable" to (throwable != null),
             "throwable_class" to throwable?.javaClass?.name,
-            "throwable_message" to throwable?.localizedMessage
+            "throwable_message" to throwable?.localizedMessage,
         )
     }
 
     private fun Triple<Long, String, Throwable?>.toDebugLogDetail(
         includeStack: Boolean,
-        stackCharLimit: Int
+        stackCharLimit: Int,
     ): Map<String, Any?> {
         val throwable = third
         val detail = linkedMapOf<String, Any?>(
@@ -1383,7 +1351,7 @@ object McpServer {
             "message" to second,
             "has_throwable" to (throwable != null),
             "throwable_class" to throwable?.javaClass?.name,
-            "throwable_message" to throwable?.localizedMessage
+            "throwable_message" to throwable?.localizedMessage,
         )
         if (includeStack) {
             val stack = throwable?.stackTraceToString()
@@ -1394,21 +1362,17 @@ object McpServer {
         return detail
     }
 
-    private fun Triple<Long, String, Throwable?>.matchesDebugLogKeyword(keyword: String): Boolean {
-        return sequenceOf(
-            second,
-            third?.javaClass?.name,
-            third?.localizedMessage,
-            third?.stackTraceToString()
-        ).filterNotNull().any { it.contains(keyword, ignoreCase = true) }
-    }
+    private fun Triple<Long, String, Throwable?>.matchesDebugLogKeyword(keyword: String): Boolean = sequenceOf(
+        second,
+        third?.javaClass?.name,
+        third?.localizedMessage,
+        third?.stackTraceToString(),
+    ).filterNotNull().any { it.contains(keyword, ignoreCase = true) }
 
-    private fun String.limitMcpText(maxChars: Int): String {
-        return if (length > maxChars) {
-            take(maxChars) + "\n[truncated by MCP at $maxChars chars]"
-        } else {
-            this
-        }
+    private fun String.limitMcpText(maxChars: Int): String = if (length > maxChars) {
+        take(maxChars) + "\n[truncated by MCP at $maxChars chars]"
+    } else {
+        this
     }
 
     private fun successResponse(id: JsonElement?, result: Any): JsonObject {
@@ -1430,17 +1394,13 @@ object McpServer {
         return obj
     }
 
-    private fun jsonResponse(element: JsonElement): NanoHTTPD.Response {
-        return NanoHTTPD.newFixedLengthResponse(
-            NanoHTTPD.Response.Status.OK,
-            MIME_JSON,
-            GSON.toJson(element)
-        )
-    }
+    private fun jsonResponse(element: JsonElement): NanoHTTPD.Response = NanoHTTPD.newFixedLengthResponse(
+        NanoHTTPD.Response.Status.OK,
+        MIME_JSON,
+        GSON.toJson(element),
+    )
 
-    private fun JsonElement?.asStringOrNull(): String? {
-        return this?.takeIf { it.isJsonPrimitive }?.asString
-    }
+    private fun JsonElement?.asStringOrNull(): String? = this?.takeIf { it.isJsonPrimitive }?.asString
 
     // ---- 参数读取辅助：以 key 为入口，缺失返回默认值，类型不对直接抛错 ----
 

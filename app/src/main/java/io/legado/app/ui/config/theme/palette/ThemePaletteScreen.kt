@@ -286,8 +286,11 @@ fun ThemePaletteScreen(
     when (val dialog = state.dialog) {
         is ThemePaletteDialog.NameInput -> NameInputDialog(
             title = stringResource(
-                if (dialog.id == null) R.string.application_theme_create
-                else R.string.application_theme_rename,
+                if (dialog.id == null) {
+                    R.string.application_theme_create
+                } else {
+                    R.string.application_theme_rename
+                },
             ),
             initialName = dialog.initialName,
             onConfirm = { onAction(ThemePaletteAction.ConfirmName(dialog.id, it)) },
@@ -489,20 +492,32 @@ private fun PaletteCard(
             if (!item.isBuiltin) {
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.edit)) },
-                    onClick = { menuExpanded = false; onEdit() },
+                    onClick = {
+                        menuExpanded = false
+                        onEdit()
+                    },
                 )
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.application_theme_update_current)) },
-                    onClick = { menuExpanded = false; onUpdateCurrent() },
+                    onClick = {
+                        menuExpanded = false
+                        onUpdateCurrent()
+                    },
                 )
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.application_theme_rename)) },
-                    onClick = { menuExpanded = false; onRename() },
+                    onClick = {
+                        menuExpanded = false
+                        onRename()
+                    },
                 )
             }
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.export)) },
-                onClick = { menuExpanded = false; onExport() },
+                onClick = {
+                    menuExpanded = false
+                    onExport()
+                },
             )
             if (!item.isBuiltin) {
                 DropdownMenuItem(
@@ -512,7 +527,10 @@ private fun PaletteCard(
                             color = MaterialTheme.colorScheme.error,
                         )
                     },
-                    onClick = { menuExpanded = false; onDelete() },
+                    onClick = {
+                        menuExpanded = false
+                        onDelete()
+                    },
                 )
             }
         }
@@ -638,12 +656,12 @@ private val CardCornerRadius = 12.dp
 private const val PillBackgroundAlpha = 0.55f
 
 // 角色色板参数：横向比例均以卡片宽为基准，对应设计稿 660px 宽的编排
-private const val SwatchEdgeInsetRatio = 0.01515f  // 左右内边距 10/660
-private const val SwatchInnerGapRatio = 0.00758f   // 组内间距 5/660
-private const val SwatchGroupGapRatio = 0.02121f   // 组间留白 14/660
+private const val SwatchEdgeInsetRatio = 0.01515f // 左右内边距 10/660
+private const val SwatchInnerGapRatio = 0.00758f // 组内间距 5/660
+private const val SwatchGroupGapRatio = 0.02121f // 组间留白 14/660
 private val SwatchGroupSizes = intArrayOf(3, 2, 2, 2, 1) // 主色3/辅色2/强调2/中性2/语义1
-private const val SwatchHeightRatio = 0.72f        // 色卡高 / 单排高
-private const val SwatchCornerRatio = 0.18f        // 色卡圆角 / 色卡高
-private const val SwatchOutlineAlpha = 0.5f        // 浅色卡描边透明度
-private const val SwatchOutlineWidth = 1f          // 浅色卡描边宽度(px)
-private const val SwatchOutlineLuminance = 0.3f    // 亮度阈值：高于此值补描边
+private const val SwatchHeightRatio = 0.72f // 色卡高 / 单排高
+private const val SwatchCornerRatio = 0.18f // 色卡圆角 / 色卡高
+private const val SwatchOutlineAlpha = 0.5f // 浅色卡描边透明度
+private const val SwatchOutlineWidth = 1f // 浅色卡描边宽度(px)
+private const val SwatchOutlineLuminance = 0.3f // 亮度阈值：高于此值补描边

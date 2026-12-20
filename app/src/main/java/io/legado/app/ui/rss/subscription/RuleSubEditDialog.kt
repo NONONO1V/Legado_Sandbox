@@ -41,17 +41,11 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.RadioButton
-import androidx.compose.foundation.clickable
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ChevronRight
-import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import io.legado.app.ui.theme.AppIcons
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
 import androidx.compose.material3.TextButton
 import androidx.compose.foundation.layout.Column
@@ -162,7 +156,7 @@ class RuleSubEditDialog() : BaseComposeDialogFragment() {
             }
         }
 
-                Surface(
+        Surface(
             modifier = Modifier
                 .fillMaxWidth()
                 .eInkGrayscale(),
@@ -171,126 +165,127 @@ class RuleSubEditDialog() : BaseComposeDialogFragment() {
             border = if (1.dp > 0.dp) BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant) else null,
         ) {
             Column(modifier = Modifier.padding(PaddingValues(AppSpacing.lg))) {
-
-                                        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = stringResource(R.string.rule_subscription),
-                                        style = MaterialTheme.typography.titleLarge.copy(color = MaterialTheme.colorScheme.primary),
-                                        maxLines = 2,
-                                    )
-                                }
+                Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.rule_subscription),
+                            style = MaterialTheme.typography.titleLarge.copy(color = MaterialTheme.colorScheme.primary),
+                            maxLines = 2,
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(AppSpacing.md))
+                M3Select(
+                    value = typeLabels.getOrElse(typeIndex) { typeLabels[0] },
+                    expanded = typeExpanded,
+                    onExpandedChange = { typeExpanded = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { FieldLabel(stringResource(R.string.rule_sub_type)) },
+                ) {
+                    typeLabels.forEachIndexed { index, label ->
+                        DropdownMenuItem(text = { Text(label) }, leadingIcon = { RadioButton(selected = index == typeIndex, onClick = {}) }, onClick = {
+                            typeIndex = index
+                            typeExpanded = false
+                        })
+                    }
+                }
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                OutlinedTextField(value = name, onValueChange = { name = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.name)) })
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                OutlinedTextField(value = url, onValueChange = { url = it }, modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri), placeholder = { Text(text = stringResource(R.string.rule_sub_url)) })
+                Spacer(modifier = Modifier.height(AppSpacing.md))
+                ListItem(
+                    headlineContent = {
+                        Text(
+                            text = stringResource(R.string.auto_update),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontWeight = FontWeight.Medium,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
+                    trailingContent = {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Switch(checked = autoUpdate, onCheckedChange = { onAutoUpdateChange(it) })
+                        }
+                    },
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                    modifier = Modifier,
+                )
+                ListItem(
+                    headlineContent = {
+                        Text(
+                            text = stringResource(R.string.silent_update),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = if (!(silentEnabled)) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
+                                fontWeight = FontWeight.Medium,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
+                    trailingContent = {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Switch(checked = silentUpdate, onCheckedChange = { silentUpdate = it }, enabled = silentEnabled)
+                        }
+                    },
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                    modifier = Modifier,
+                )
+                ListItem(
+                    headlineContent = {
+                        Text(
+                            text = stringResource(R.string.update_interval),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontWeight = FontWeight.Medium,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
+                    trailingContent = {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                OutlinedTextField(
+                                    value = intervalText,
+                                    onValueChange = { onIntervalChange(it) },
+                                    modifier = Modifier.width(64.dp),
+                                    enabled = autoUpdate,
+                                    keyboardOptions = KeyboardOptions(
+                                        keyboardType = KeyboardType.Number,
+                                    ),
+                                )
+                                Spacer(modifier = Modifier.width(AppSpacing.xs))
+                                Text(
+                                    text = stringResource(R.string.time_hour),
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        fontFamily = LocalAppFonts.current.body,
+                                    ),
+                                )
                             }
-                            Spacer(modifier = Modifier.height(AppSpacing.md))
-                            M3Select(
-                                value = typeLabels.getOrElse(typeIndex) { typeLabels[0] },
-                                expanded = typeExpanded,
-                                onExpandedChange = { typeExpanded = it },
-                                modifier = Modifier.fillMaxWidth(),
-                                label = { FieldLabel(stringResource(R.string.rule_sub_type)) },
-                            ) {
-                                typeLabels.forEachIndexed { index, label ->
-                                    DropdownMenuItem(text = { Text(label) }, leadingIcon = { RadioButton(selected = index == typeIndex, onClick = {}) }, onClick = {
-                                            typeIndex = index
-                                            typeExpanded = false
-                                        })
-                                }
-                            }
-                            Spacer(modifier = Modifier.height(AppSpacing.sm))
-                            OutlinedTextField(value = name, onValueChange = { name = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.name)) })
-                            Spacer(modifier = Modifier.height(AppSpacing.sm))
-                            OutlinedTextField(value = url, onValueChange = { url = it }, modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri), placeholder = { Text(text = stringResource(R.string.rule_sub_url)) })
-                            Spacer(modifier = Modifier.height(AppSpacing.md))
-                            ListItem(
-                                headlineContent = {
-                                    Text(
-                                        text = stringResource(R.string.auto_update),
-                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            fontWeight = FontWeight.Medium,
-                                        ),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                },
-                                trailingContent = {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Switch(checked = autoUpdate, onCheckedChange = { onAutoUpdateChange(it) })
-
-                                    }
-                                },
-                                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                                modifier = Modifier,
-                            )
-                            ListItem(
-                                headlineContent = {
-                                    Text(
-                                        text = stringResource(R.string.silent_update),
-                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                            color = if (!(silentEnabled)) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
-                                            fontWeight = FontWeight.Medium,
-                                        ),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                },
-                                trailingContent = {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Switch(checked = silentUpdate, onCheckedChange = { silentUpdate = it }, enabled = silentEnabled)
-
-                                    }
-                                },
-                                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                                modifier = Modifier,
-                            )
-                            ListItem(
-                                headlineContent = {
-                                    Text(
-                                        text = stringResource(R.string.update_interval),
-                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            fontWeight = FontWeight.Medium,
-                                        ),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                },
-                                trailingContent = {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        OutlinedTextField(value = intervalText, onValueChange = { onIntervalChange(it) }, modifier = Modifier.width(64.dp), enabled = autoUpdate, keyboardOptions = KeyboardOptions(
-                                                keyboardType = KeyboardType.Number,
-                                            ))
-                                        Spacer(modifier = Modifier.width(AppSpacing.xs))
-                                        Text(
-                                            text = stringResource(R.string.time_hour),
-                                            style = MaterialTheme.typography.bodyMedium.copy(
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                fontFamily = LocalAppFonts.current.body,
-                                            ),
-                                        )
-                                    }
-
-                                    }
-                                },
-                                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                                modifier = Modifier,
-                            )
-                            Spacer(modifier = Modifier.height(AppSpacing.md))
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.End,
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                                TextButton(onClick = { dismiss() }) {
-                                    Text(text = stringResource(R.string.cancel))
-                                }
-                                Spacer(modifier = Modifier.width(AppSpacing.sm))
-                                Button(onClick = { save() }, enabled = !saving) {
-                                    Text(text = stringResource(R.string.confirm))
-                                }
-                            }
-
+                        }
+                    },
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                    modifier = Modifier,
+                )
+                Spacer(modifier = Modifier.height(AppSpacing.md))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    TextButton(onClick = { dismiss() }) {
+                        Text(text = stringResource(R.string.cancel))
+                    }
+                    Spacer(modifier = Modifier.width(AppSpacing.sm))
+                    Button(onClick = { save() }, enabled = !saving) {
+                        Text(text = stringResource(R.string.confirm))
+                    }
+                }
             }
         }
     }

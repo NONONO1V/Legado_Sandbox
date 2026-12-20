@@ -1,8 +1,6 @@
 package io.legado.app.help.source
 
 import android.content.Intent
-import android.os.Build
-import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import io.legado.app.constant.SourceType
 import io.legado.app.data.appDb
@@ -98,11 +96,11 @@ object SourceHelp {
         appDb.cacheDao.deleteSourceVariables(key)
         SourceConfig.removeSource(key)
         // 清理发现页布局记忆
-        appCtx.removePref("${PreferKey.exploreGridMode}_${key}")
-        appCtx.removePref("${PreferKey.exploreShowColumnWaterfall}_${key}")
-        appCtx.removePref("${PreferKey.exploreShowColumn}_${key}")
-        appCtx.removePref("${PreferKey.exploreShowCategoryTab}_${key}")
-        appCtx.removePref("${PreferKey.exploreShowPreload}_${key}")
+        appCtx.removePref("${PreferKey.exploreGridMode}_$key")
+        appCtx.removePref("${PreferKey.exploreShowColumnWaterfall}_$key")
+        appCtx.removePref("${PreferKey.exploreShowColumn}_$key")
+        appCtx.removePref("${PreferKey.exploreShowCategoryTab}_$key")
+        appCtx.removePref("${PreferKey.exploreShowPreload}_$key")
         // 清理跳转确认记忆
         OpenUrlConfirmMemory.forget(appCtx, key)
     }
@@ -199,9 +197,9 @@ object SourceHelp {
      */
     fun adjustSortNumber() {
         if (
-            appDb.bookSourceDao.maxOrder > 99999
-            || appDb.bookSourceDao.minOrder < -99999
-            || appDb.bookSourceDao.hasDuplicateOrder
+            appDb.bookSourceDao.maxOrder > 99999 ||
+            appDb.bookSourceDao.minOrder < -99999 ||
+            appDb.bookSourceDao.hasDuplicateOrder
         ) {
             val sources = appDb.bookSourceDao.allPart
             sources.forEachIndexed { index, bookSource ->
@@ -229,5 +227,4 @@ object SourceHelp {
             }
         }
     }
-
 }

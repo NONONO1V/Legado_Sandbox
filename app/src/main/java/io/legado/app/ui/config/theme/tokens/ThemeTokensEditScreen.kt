@@ -38,7 +38,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Tab
 import androidx.compose.material3.PrimaryScrollableTabRow
@@ -77,14 +76,19 @@ import androidx.compose.material3.TopAppBarDefaults
 enum class ThemeTokenKind {
     /** 颜色：行尾「色块 + #AARRGGBB」，点击弹颜色选择器 */
     Color,
+
     /** 整数档位：行尾「− 值 ＋」 */
     Number,
+
     /** 布尔开关 */
     Switch,
+
     /** 圆角比例：行尾显示档位，点击弹档位单选 */
     Radius,
+
     /** 图片路径：行尾显示文件名，点击选图 */
     Image,
+
     /** 选项：行尾显示当前选项，点击弹单选 */
     Choice,
 }
@@ -598,7 +602,10 @@ private fun ChoiceDropdown(
             options.forEach { option ->
                 DropdownMenuItem(
                     text = { Text(stringResource(option.first)) },
-                    onClick = { expanded = false; onSelect(option.second) },
+                    onClick = {
+                        expanded = false
+                        onSelect(option.second)
+                    },
                 )
             }
         }

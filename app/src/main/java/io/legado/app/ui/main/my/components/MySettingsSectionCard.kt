@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalFoundationApi::class)
+
 package io.legado.app.ui.main.my.components
 
 import androidx.compose.foundation.layout.Column
@@ -28,7 +29,6 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.text.font.FontWeight
 import io.legado.app.ui.theme.AppSpacing
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material3.ListItem
@@ -66,116 +66,117 @@ internal fun MySettingsSectionCard(
         shape = MaterialTheme.shapes.medium,
     ) {
         Column {
-
-        section.titleRes?.let { titleRes ->
-            Text(
-                text = stringResource(titleRes),
-                style = MaterialTheme.typography.labelMedium.copy(
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontWeight = FontWeight.Medium,
-                ),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(
-                        start = AppSpacing.lg,
-                        top = AppSpacing.sm,
-                        end = AppSpacing.lg,
-                        bottom = AppSpacing.xxs,
+            section.titleRes?.let { titleRes ->
+                Text(
+                    text = stringResource(titleRes),
+                    style = MaterialTheme.typography.labelMedium.copy(
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontWeight = FontWeight.Medium,
                     ),
-            )
-        }
-        section.rows.forEachIndexed { index, row ->
-            val isWebService = row.kind == MySettingsRowKind.WebService
-            val summary = when (row.kind) {
-                MySettingsRowKind.ThemeMode -> themeModeLabel
-                MySettingsRowKind.WebService ->
-                    webServiceAddress
-                        ?: stringResource(R.string.web_service_desc)
-                // 退出不加副标题：整组两行统一走无副标题的 48dp 档，行距才一致
-                MySettingsRowKind.Exit -> null
-                MySettingsRowKind.Action -> row.summaryRes?.let { stringResource(it) }
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(
+                            start = AppSpacing.lg,
+                            top = AppSpacing.sm,
+                            end = AppSpacing.lg,
+                            bottom = AppSpacing.xxs,
+                        ),
+                )
             }
-            ListItem(
-                headlineContent = {
-                    Text(
-                        text = stringResource(row.titleRes),
-                        style = MaterialTheme.typography.bodyMedium.copy(
-                            color = if (row.danger) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
-                            fontWeight = FontWeight.Medium,
-                        ),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                },
-                supportingContent = (summary)?.takeIf { it.isNotBlank() }?.let { sub -> {
-                    Text(
-                        text = sub,
-                        style = MaterialTheme.typography.bodySmall.copy(
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        ),
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                } },
-                leadingContent = {
-                    Icon(
-                        imageVector = row.icon,
-                        contentDescription = null,
-                        tint = if (row.danger) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(AppIcons.md),
-                    )
-                },
-                trailingContent = {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        if (isWebService) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                // 「复制地址 / 浏览器打开」原先只挂在长按上，页面上没有任何可见入口，
-                                // 而整行点击是切换开关——想复制地址的人第一反应是点整行，结果把服务关了。
-                                // 这里补一个一次点击可达的显式入口，长按保留作快捷方式。
-                                IconButton(
-                                    onClick = { onAction(MySettingsAction.OpenWebServiceActions) },
-                                    // 服务没起来就没有地址，此时按钮置灰而不是弹一个空菜单
-                                    enabled = !webServiceAddress.isNullOrBlank(),
-                                    modifier = Modifier.size(AppDimens.settingsTrailingButtonSize),
-                                ) {
-                                    Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more), tint = iconTintMuted())
-                                }
-                                Switch(checked = webServiceEnabled, onCheckedChange = {
-                                    onAction(MySettingsAction.SetWebServiceEnabled(it))
-                                })
-                            }
-                        }
-                        if (row.showChevron) {
-                            Spacer(modifier = Modifier.width(AppSpacing.sm))
-                            Icon(
-                                imageVector = Icons.Outlined.ChevronRight,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(AppIcons.sm),
+            section.rows.forEachIndexed { index, row ->
+                val isWebService = row.kind == MySettingsRowKind.WebService
+                val summary = when (row.kind) {
+                    MySettingsRowKind.ThemeMode -> themeModeLabel
+                    MySettingsRowKind.WebService ->
+                        webServiceAddress
+                            ?: stringResource(R.string.web_service_desc)
+                    // 退出不加副标题：整组两行统一走无副标题的 48dp 档，行距才一致
+                    MySettingsRowKind.Exit -> null
+                    MySettingsRowKind.Action -> row.summaryRes?.let { stringResource(it) }
+                }
+                ListItem(
+                    headlineContent = {
+                        Text(
+                            text = stringResource(row.titleRes),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = if (row.danger) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
+                                fontWeight = FontWeight.Medium,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
+                    supportingContent = (summary)?.takeIf { it.isNotBlank() }?.let { sub ->
+                        {
+                            Text(
+                                text = sub,
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                ),
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
                             )
                         }
-                    }
-                },
-                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                modifier = Modifier.combinedClickable(
-                    enabled = true,
-                    onClick = {
-                    when (row.kind) {
-                        MySettingsRowKind.ThemeMode -> onAction(MySettingsAction.OpenThemeModeDialog)
-                        // 整行点击与开关等价，保持旧版 SwitchPreference 点整行即切换的行为
-                        MySettingsRowKind.WebService -> onAction(MySettingsAction.ToggleWebService)
-                        MySettingsRowKind.Exit -> onAction(MySettingsAction.RequestExit)
-                        MySettingsRowKind.Action -> onAction(MySettingsAction.OpenRow(row.key))
-                    }
-                },
-                    onLongClick = if (isWebService) {
-                    { onAction(MySettingsAction.OpenWebServiceActions) }
-                } else {
-                    null
-                },
-                ),
-            )
-        }
+                    },
+                    leadingContent = {
+                        Icon(
+                            imageVector = row.icon,
+                            contentDescription = null,
+                            tint = if (row.danger) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(AppIcons.md),
+                        )
+                    },
+                    trailingContent = {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            if (isWebService) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    // 「复制地址 / 浏览器打开」原先只挂在长按上，页面上没有任何可见入口，
+                                    // 而整行点击是切换开关——想复制地址的人第一反应是点整行，结果把服务关了。
+                                    // 这里补一个一次点击可达的显式入口，长按保留作快捷方式。
+                                    IconButton(
+                                        onClick = { onAction(MySettingsAction.OpenWebServiceActions) },
+                                        // 服务没起来就没有地址，此时按钮置灰而不是弹一个空菜单
+                                        enabled = !webServiceAddress.isNullOrBlank(),
+                                        modifier = Modifier.size(AppDimens.settingsTrailingButtonSize),
+                                    ) {
+                                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more), tint = iconTintMuted())
+                                    }
+                                    Switch(checked = webServiceEnabled, onCheckedChange = {
+                                        onAction(MySettingsAction.SetWebServiceEnabled(it))
+                                    })
+                                }
+                            }
+                            if (row.showChevron) {
+                                Spacer(modifier = Modifier.width(AppSpacing.sm))
+                                Icon(
+                                    imageVector = Icons.Outlined.ChevronRight,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(AppIcons.sm),
+                                )
+                            }
+                        }
+                    },
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                    modifier = Modifier.combinedClickable(
+                        enabled = true,
+                        onClick = {
+                            when (row.kind) {
+                                MySettingsRowKind.ThemeMode -> onAction(MySettingsAction.OpenThemeModeDialog)
+                                // 整行点击与开关等价，保持旧版 SwitchPreference 点整行即切换的行为
+                                MySettingsRowKind.WebService -> onAction(MySettingsAction.ToggleWebService)
+                                MySettingsRowKind.Exit -> onAction(MySettingsAction.RequestExit)
+                                MySettingsRowKind.Action -> onAction(MySettingsAction.OpenRow(row.key))
+                            }
+                        },
+                        onLongClick = if (isWebService) {
+                            { onAction(MySettingsAction.OpenWebServiceActions) }
+                        } else {
+                            null
+                        },
+                    ),
+                )
+            }
         }
     }
 }

@@ -125,7 +125,9 @@ import androidx.compose.material3.TextButton
  * 关闭语义也不动：点确认清 `oKToClose`，未确认但已经改过（[hasChange]）时把
  * `loginInfo` 回写源，最后关掉宿主 `SourceLoginActivity`。
  */
-class SourceLoginDialog : BaseComposeDialogFragment(), SourceLoginJsExtensions.Callback {
+class SourceLoginDialog :
+    BaseComposeDialogFragment(),
+    SourceLoginJsExtensions.Callback {
 
     private val viewModel by activityViewModels<SourceLoginViewModel>()
 
@@ -474,12 +476,15 @@ class SourceLoginDialog : BaseComposeDialogFragment(), SourceLoginJsExtensions.C
                 AppLog.put("登录 UI v2 渲染失败", result.exceptionOrNull())
                 if (rows.value.isEmpty()) {
                     viewModel.loginInfo.clear()
-                    applyRows(listOf(
-                        RowUi(
-                            name = getString(R.string.login_ui_v2_render_error),
-                            type = RowUi.Type.label,
+                    applyRows(
+                        listOf(
+                            RowUi(
+                                name = getString(R.string.login_ui_v2_render_error),
+                                type = RowUi.Type.label,
+                            ),
                         ),
-                    ), preserveInput = false)
+                        preserveInput = false,
+                    )
                 } else {
                     context?.toastOnUi(R.string.login_ui_v2_render_error)
                 }
@@ -720,17 +725,17 @@ private fun SourceLoginContent(
                 if (menuExpanded) {
                     DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
                         DropdownMenuItem(onClick = {
-                                menuExpanded = false
-                                header = source.getLoginHeader()
-                            }, text = { Text(text = stringResource(R.string.show_login_header)) })
+                            menuExpanded = false
+                            header = source.getLoginHeader()
+                        }, text = { Text(text = stringResource(R.string.show_login_header)) })
                         DropdownMenuItem(onClick = {
-                                menuExpanded = false
-                                onDeleteHeader()
-                            }, text = { Text(text = stringResource(R.string.del_login_header)) })
+                            menuExpanded = false
+                            onDeleteHeader()
+                        }, text = { Text(text = stringResource(R.string.del_login_header)) })
                         DropdownMenuItem(onClick = {
-                                menuExpanded = false
-                                onOpenLog()
-                            }, text = { Text(text = stringResource(R.string.log)) })
+                            menuExpanded = false
+                            onOpenLog()
+                        }, text = { Text(text = stringResource(R.string.log)) })
                     }
                 }
             }
@@ -741,16 +746,18 @@ private fun SourceLoginContent(
             // interaction——按下动画在同一帧被掐断，看起来就是「按了没反应」。
             // 重入已经由 confirm() 里的 `if (submitting.value) return` 挡住，禁用只是视觉上的，
             // 进度由文案（登录中…）和下方那行 spinner 表达
-                        TextButton(onClick = onDismiss) {
+            TextButton(onClick = onDismiss) {
                 Text(text = stringResource(R.string.cancel))
             }
             Spacer(modifier = Modifier.width(AppSpacing.sm))
             Button(onClick = onConfirm) {
-                Text(text = if (submitting) {
-                    stringResource(R.string.logging_in)
-                } else {
-                    stringResource(R.string.login)
-                })
+                Text(
+                    text = if (submitting) {
+                        stringResource(R.string.logging_in)
+                    } else {
+                        stringResource(R.string.login)
+                    },
+                )
             }
         },
     ) {
@@ -959,9 +966,13 @@ private fun LoginInput(
         trailingIcon = if (password) {
             {
                 IconButton(onClick = { reveal = !reveal }, modifier = Modifier.size(28.dp), enabled = enabled) {
-                    Icon(imageVector = if (reveal) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility, contentDescription = stringResource(
+                    Icon(
+                        imageVector = if (reveal) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                        contentDescription = stringResource(
                             if (reveal) R.string.hide else R.string.show,
-                        ), modifier = Modifier.size(AppIcons.sm))
+                        ),
+                        modifier = Modifier.size(AppIcons.sm),
+                    )
                 }
             }
         } else {
@@ -1190,7 +1201,6 @@ private fun LoginHeaderPanel(
     onCopy: () -> Unit,
     onClose: () -> Unit,
 ) {
-
     val shape = RoundedCornerShape(appRadius())
     Column(
         modifier = Modifier
@@ -1284,13 +1294,12 @@ private fun RowUi.widthModifier(): Modifier {
 }
 
 /** `justifySelf` → 文本对齐；auto/未声明时由调用方给定兜底（输入框左对齐、chip 居中） */
-private fun FlexChildStyle.contentAlign(fallback: TextAlign = TextAlign.Start): TextAlign =
-    when (layout_justifySelf) {
-        "center" -> TextAlign.Center
-        "flex_end", "right" -> TextAlign.End
-        "flex_start", "left" -> TextAlign.Start
-        else -> fallback
-    }
+private fun FlexChildStyle.contentAlign(fallback: TextAlign = TextAlign.Start): TextAlign = when (layout_justifySelf) {
+    "center" -> TextAlign.Center
+    "flex_end", "right" -> TextAlign.End
+    "flex_start", "left" -> TextAlign.Start
+    else -> fallback
+}
 
 /** `alignSelf` → FlowRow 交叉轴（垂直）对齐；auto/baseline/stretch 无对应，返回 null 维持默认 */
 private fun FlexChildStyle.crossAxisAlign(): Alignment.Vertical? = when (layout_alignSelf) {
@@ -1300,8 +1309,7 @@ private fun FlexChildStyle.crossAxisAlign(): Alignment.Vertical? = when (layout_
     else -> null
 }
 
-private fun RowUi.displayLabel(labels: Map<String, String>): String =
-    labels[name] ?: name
+private fun RowUi.displayLabel(labels: Map<String, String>): String = labels[name] ?: name
 
 private const val INPUT_ACTION_DELAY = 600L
 private const val CLICK_DELAY = 200L
@@ -1317,5 +1325,6 @@ private val DialogMaxWidth = 560.dp
 private val LoginCardCornerRadius = 12.dp
 private val LoginCardMinHeight = 44.dp
 private val LoginCardIconHeight = 14.dp
+
 /** 卡片文字右侧给尾图标让位的宽度，对齐该仓库 KindText 的 18dp */
 private val LoginCardTrailingPadding = 18.dp

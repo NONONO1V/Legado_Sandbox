@@ -101,21 +101,17 @@ data class CharStyle(
      *
      * @param continuesFromPrev 上一字符与本字符属于同一段命中（折行判断，仅行首需要）
      */
-    fun spacingBefore(atLineStart: Boolean, continuesFromPrev: Boolean): Float {
-        return if (matchStartsHere || (atLineStart && continuesFromPrev)) {
-            letterSpacingBefore
-        } else {
-            0f
-        }
+    fun spacingBefore(atLineStart: Boolean, continuesFromPrev: Boolean): Float = if (matchStartsHere || (atLineStart && continuesFromPrev)) {
+        letterSpacingBefore
+    } else {
+        0f
     }
 
     /** 本字符实际让出的右侧留白，折行时行尾字符同样让出（见 [spacingBefore]） */
-    fun spacingAfter(atLineEnd: Boolean, continuesToNext: Boolean): Float {
-        return if (matchEndsHere || (atLineEnd && continuesToNext)) {
-            letterSpacingAfter
-        } else {
-            0f
-        }
+    fun spacingAfter(atLineEnd: Boolean, continuesToNext: Boolean): Float = if (matchEndsHere || (atLineEnd && continuesToNext)) {
+        letterSpacingAfter
+    } else {
+        0f
     }
 
     /**

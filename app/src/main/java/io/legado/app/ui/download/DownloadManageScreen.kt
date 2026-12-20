@@ -1,4 +1,5 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.download
 
 import androidx.compose.foundation.layout.Arrangement
@@ -59,7 +60,6 @@ fun DownloadManageScreen(
     val filteredTasks by viewModel.filteredTasks.collectAsStateWithLifecycle()
     val selectedTab by viewModel.selectedTab.collectAsStateWithLifecycle()
 
-
     val activeCount = allTasks.count { it.status == DownloadStatus.RUNNING || it.status == DownloadStatus.PENDING }
     val completedCount = allTasks.count { it.status == DownloadStatus.SUCCESSFUL }
     val failedCount = allTasks.count { it.status == DownloadStatus.FAILED }
@@ -83,33 +83,39 @@ fun DownloadManageScreen(
             // 顶栏自画背景（原生顶栏默认），Tab 行用标签栏自己的灰槽底，不再共连体背景
             Column {
                 TopAppBar(
-                        colors = TopAppBarDefaults.topAppBarColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                        ),
-                        title = { Column {
-                                    Text(text = stringResource(R.string.download_manage_title), style = MaterialTheme.typography.titleLarge, maxLines = 1)
-                                    Text(text = if (allTasks.isNotEmpty()) {
-                                        stringResource(
-                                            R.string.download_manage_stats,
-                                            activeCount,
-                                            completedCount,
-                                            failedCount,
-                                        )
-                                    } else {
-                                        ""
-                                    }, style = MaterialTheme.typography.labelSmall, maxLines = 1)
-                                } },
-                        navigationIcon = {
-                                        IconButton(onClick = onBackClick) {
-                                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                                        }
-                                    },
-                        actions = {
-                                        IconButton(onClick = { viewModel.clearCompletedTasks() }) {
-                                            Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.download_manage_clear_completed))
-                                        }
-                                    },
-                    )
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    ),
+                    title = {
+                        Column {
+                            Text(text = stringResource(R.string.download_manage_title), style = MaterialTheme.typography.titleLarge, maxLines = 1)
+                            Text(
+                                text = if (allTasks.isNotEmpty()) {
+                                    stringResource(
+                                        R.string.download_manage_stats,
+                                        activeCount,
+                                        completedCount,
+                                        failedCount,
+                                    )
+                                } else {
+                                    ""
+                                },
+                                style = MaterialTheme.typography.labelSmall,
+                                maxLines = 1,
+                            )
+                        }
+                    },
+                    navigationIcon = {
+                        IconButton(onClick = onBackClick) {
+                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        }
+                    },
+                    actions = {
+                        IconButton(onClick = { viewModel.clearCompletedTasks() }) {
+                            Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.download_manage_clear_completed))
+                        }
+                    },
+                )
                 PrimaryScrollableTabRow(
                     selectedTabIndex = tabs.indexOf(selectedTab),
                     // 与存储管理 / 编辑配色页同口径：Tab 上下各留 manageTabTopPadding(10dp)；

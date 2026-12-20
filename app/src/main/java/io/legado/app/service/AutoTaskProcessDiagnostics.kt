@@ -31,8 +31,11 @@ internal object AutoTaskProcessDiagnostics {
                         recordHistoricalExits(app)
                     }
                 }.onFailure { error ->
-                    AutoTaskDiagnostics.record("process-${Process.myPid()}",
-                        "process.diagnostics_failed", "error=${error.javaClass.simpleName}")
+                    AutoTaskDiagnostics.record(
+                        "process-${Process.myPid()}",
+                        "process.diagnostics_failed",
+                        "error=${error.javaClass.simpleName}",
+                    )
                 }
             }
         } catch (_: Throwable) {
@@ -61,19 +64,19 @@ internal object AutoTaskProcessDiagnostics {
                 .take(HISTORY_LIMIT)
             AutoTaskDiagnostics.record("process-${Process.myPid()}", "process.exit_history", "records=${exits.size}")
             exits.forEach { info ->
-                    val details = AutoTaskProcessExitSummary.formatExit(
-                        timestamp = info.timestamp,
-                        pid = info.pid,
-                        reason = info.reason,
-                        reasonName = reasonName(info.reason),
-                        status = info.status,
-                        importance = info.importance,
-                        pssKb = info.pss,
-                        rssKb = info.rss,
-                        sinceExitMs = (now - info.timestamp).coerceAtLeast(0L),
-                    )
-                    AutoTaskDiagnostics.record("process-${info.pid}", "process.exit_reason", details)
-                }
+                val details = AutoTaskProcessExitSummary.formatExit(
+                    timestamp = info.timestamp,
+                    pid = info.pid,
+                    reason = info.reason,
+                    reasonName = reasonName(info.reason),
+                    status = info.status,
+                    importance = info.importance,
+                    pssKb = info.pss,
+                    rssKb = info.rss,
+                    sinceExitMs = (now - info.timestamp).coerceAtLeast(0L),
+                )
+                AutoTaskDiagnostics.record("process-${info.pid}", "process.exit_reason", details)
+            }
         } catch (error: Throwable) {
             AutoTaskDiagnostics.record(
                 "process-${Process.myPid()}",

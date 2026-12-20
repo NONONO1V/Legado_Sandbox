@@ -29,7 +29,7 @@ data class ImageColumn(
     override var end: Float,
     var src: String,
     var click: String? = null,
-    var isAnimated: Boolean = false
+    var isAnimated: Boolean = false,
 ) : BaseColumn {
 
     companion object {
@@ -37,8 +37,10 @@ data class ImageColumn(
     }
 
     override var textLine: TextLine = emptyTextLine
+
     @Volatile
     private var gifDrawable: GifDrawable? = null
+
     @Volatile
     private var gifLoadStarted = false
     private var attachedViewRef: WeakReference<ContentTextView>? = null
@@ -78,7 +80,7 @@ data class ImageColumn(
                 book,
                 src,
                 width,
-                height.toInt()
+                height.toInt(),
             )
         }
 
@@ -98,7 +100,7 @@ data class ImageColumn(
                     rectF.left.toInt(),
                     rectF.top.toInt(),
                     rectF.right.toInt(),
-                    rectF.bottom.toInt()
+                    rectF.bottom.toInt(),
                 )
                 drawable.draw(canvas)
             } else {
@@ -109,9 +111,7 @@ data class ImageColumn(
         }
     }
 
-    override fun isTouch(x: Float): Boolean {
-        return x > start && x < end + 20.dpToPx()
-    }
+    override fun isTouch(x: Float): Boolean = x > start && x < end + 20.dpToPx()
 
     fun attachAnimatedView(view: ContentTextView) {
         if (!isAnimated) return
@@ -148,7 +148,7 @@ data class ImageColumn(
                 src = src,
                 width = width,
                 height = height,
-                bookSource = ReadBook.bookSource
+                bookSource = ReadBook.bookSource,
             )
             if (drawable == null) {
                 gifLoadStarted = false
@@ -163,5 +163,4 @@ data class ImageColumn(
             }
         }
     }
-
 }

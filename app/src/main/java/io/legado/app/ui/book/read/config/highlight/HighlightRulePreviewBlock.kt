@@ -96,7 +96,6 @@ internal fun HighlightRulePreviewBlock(
     showBorder: Boolean = true,
     maxLines: Int = Int.MAX_VALUE,
 ) {
-
     val context = LocalContext.current
     val density = LocalDensity.current
     // 读一次界面字体：导入字体后预览跟着换，不用重开弹窗

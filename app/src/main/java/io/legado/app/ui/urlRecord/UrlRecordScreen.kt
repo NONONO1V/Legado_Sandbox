@@ -9,6 +9,7 @@
  * 4. 相对时间显示：如几分钟前
  * 5. 标签片显示当前筛选条件
  */
+
 package io.legado.app.ui.urlRecord
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -109,8 +110,6 @@ import androidx.compose.material.icons.outlined.FormatClear
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.ToggleOff
-import androidx.compose.material.icons.outlined.ToggleOn
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.TopAppBarDefaults
@@ -184,64 +183,69 @@ fun UrlRecordScreen(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             TopAppBar(
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    ),
-                    title = { Column {
-                                Text(text = stringResource(R.string.url_record), style = MaterialTheme.typography.titleLarge, maxLines = 1)
-                                Text(text = if (recordCount > 0) stringResource(R.string.url_record_count, recordCount) else "", style = MaterialTheme.typography.labelSmall, maxLines = 1)
-                            } },
-                    navigationIcon = {
-                        IconButton(onClick = onBackClick) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                ),
+                title = {
+                    Column {
+                        Text(text = stringResource(R.string.url_record), style = MaterialTheme.typography.titleLarge, maxLines = 1)
+                        Text(text = if (recordCount > 0) stringResource(R.string.url_record_count, recordCount) else "", style = MaterialTheme.typography.labelSmall, maxLines = 1)
+                    }
+                },
+                navigationIcon = {
+                    IconButton(onClick = onBackClick) {
+                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                    }
+                },
+                actions = {
+                    IconButton(onClick = { showSearch = !showSearch }) {
+                        Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
+                    }
+                    IconButton(onClick = { showFilterPanel = !showFilterPanel }) {
+                        val hasFilters = viewModel.hasActiveFilters()
+                        Box {
+                            Icon(imageVector = Icons.Outlined.FilterList, contentDescription = stringResource(R.string.filter))
+                            // 有筛选条件时在图标右上角画一个主色小圆点（取代 M3 Badge），
+                            // 与书源管理页的发现状态点同款：8dp 圆
+                            if (hasFilters) {
+                                Box(
+                                    modifier = Modifier
+                                        .align(Alignment.TopEnd)
+                                        .size(AppDimens.statusDotSize)
+                                        .clip(CircleShape)
+                                        .background(MaterialTheme.colorScheme.primary),
+                                )
+                            }
                         }
-                    },
-                    actions = {
-                                IconButton(onClick = { showSearch = !showSearch }) {
-                                    Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
-                                }
-                                IconButton(onClick = { showFilterPanel = !showFilterPanel }) {
-                                    val hasFilters = viewModel.hasActiveFilters()
-                                    Box {
-                                        Icon(imageVector = Icons.Outlined.FilterList, contentDescription = stringResource(R.string.filter))
-                                        // 有筛选条件时在图标右上角画一个主色小圆点（取代 M3 Badge），
-                                        // 与书源管理页的发现状态点同款：8dp 圆
-                                        if (hasFilters) {
-                                            Box(
-                                                modifier = Modifier
-                                                    .align(Alignment.TopEnd)
-                                                    .size(AppDimens.statusDotSize)
-                                                    .clip(CircleShape)
-                                                    .background(MaterialTheme.colorScheme.primary),
-                                            )
-                                        }
-                                    }
-                                }
-                                Box {
-                                    IconButton(onClick = { showMenu = true }) {
-                                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
-                                    }
-                                    DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
-                                        DropdownMenuItem(text = { Text(stringResource(R.string.url_record_enable)) }, leadingIcon = { Checkbox(checked = isRecordEnabled, onCheckedChange = null) }, onClick = {
-                                                val newEnabled = !isRecordEnabled
-                                                viewModel.setRecordUrl(newEnabled)
-                                                Toast.makeText(
-                                                    context,
-                                                    context.getString(
-                                                        if (newEnabled) R.string.url_record_enabled
-                                                        else R.string.url_record_disabled,
-                                                    ),
-                                                    Toast.LENGTH_SHORT,
-                                                ).show()
-                                            })
-                                        HorizontalDivider()
-                                        DropdownMenuItem(text = { Text(stringResource(R.string.clear_old_7_days)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.FormatClear, contentDescription = null, tint = iconTintForeground()) }, onClick = { showClearDialog = 7 })
-                                        DropdownMenuItem(text = { Text(stringResource(R.string.clear_old_30_days)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.FormatClear, contentDescription = null, tint = iconTintForeground()) }, onClick = { showClearDialog = 30 })
-                                        DropdownMenuItem(text = { Text(stringResource(R.string.clear_all_records)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.Delete, contentDescription = null, tint = iconTintForeground()) }, onClick = { showClearDialog = 0 })
-                                    }
-                                }
-                            },
-                )
+                    }
+                    Box {
+                        IconButton(onClick = { showMenu = true }) {
+                            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                        }
+                        DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
+                            DropdownMenuItem(text = { Text(stringResource(R.string.url_record_enable)) }, leadingIcon = { Checkbox(checked = isRecordEnabled, onCheckedChange = null) }, onClick = {
+                                val newEnabled = !isRecordEnabled
+                                viewModel.setRecordUrl(newEnabled)
+                                Toast.makeText(
+                                    context,
+                                    context.getString(
+                                        if (newEnabled) {
+                                            R.string.url_record_enabled
+                                        } else {
+                                            R.string.url_record_disabled
+                                        },
+                                    ),
+                                    Toast.LENGTH_SHORT,
+                                ).show()
+                            })
+                            HorizontalDivider()
+                            DropdownMenuItem(text = { Text(stringResource(R.string.clear_old_7_days)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.FormatClear, contentDescription = null, tint = iconTintForeground()) }, onClick = { showClearDialog = 7 })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.clear_old_30_days)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.FormatClear, contentDescription = null, tint = iconTintForeground()) }, onClick = { showClearDialog = 30 })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.clear_all_records)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.Delete, contentDescription = null, tint = iconTintForeground()) }, onClick = { showClearDialog = 0 })
+                        }
+                    }
+                },
+            )
         },
     ) { paddingValues ->
         Column(
@@ -718,86 +722,84 @@ private fun UrlRecordItem(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(AppSpacing.md),
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    MethodBadge(method = record.method)
+                    Spacer(modifier = Modifier.width(AppSpacing.sm))
+                    StatusBadge(
+                        responseCode = record.responseCode,
+                        errorMsg = record.errorMsg,
+                    )
+                    Spacer(modifier = Modifier.width(AppSpacing.sm))
+                    Text(
+                        text = "${record.duration}ms",
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            fontFamily = LocalAppFonts.current.body,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        ),
+                    )
+                    Spacer(modifier = Modifier.weight(1f))
+                    Text(
+                        text = getRelativeTime(record.timestamp, LocalContext.current.resources),
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            fontFamily = LocalAppFonts.current.body,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        ),
+                    )
+                }
 
-                    Column(
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+
+                Text(
+                    text = record.domain,
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        fontFamily = LocalAppFonts.current.body,
+                        fontWeight = FontWeight.Medium,
+                        // 域名是这一行的「链接」主体，取主题强调色（token 注释即含链接语义），
+                        // 不再写死 teal——换主题时这行是唯一不变的一块
+                        color = MaterialTheme.colorScheme.primary,
+                    ),
+                )
+
+                Spacer(modifier = Modifier.height(AppSpacing.xxs))
+
+                Text(
+                    text = record.url,
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        fontFamily = LocalAppFonts.current.body,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    ),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+
+                record.sourceName?.let { source ->
+                    Spacer(modifier = Modifier.height(AppSpacing.sm))
+                    Box(
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(AppSpacing.md),
+                            .clip(RoundedCornerShape(AppSpacing.xs))
+                            // 次要信息用 chip 档容器色（与标签片未选中态同口径），
+                            // 不再写死橙色底 + 橙字
+                            .background(MaterialTheme.colorScheme.secondaryContainer)
+                            .padding(horizontal = AppSpacing.sm, vertical = AppSpacing.xxs),
                     ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            MethodBadge(method = record.method)
-                            Spacer(modifier = Modifier.width(AppSpacing.sm))
-                            StatusBadge(
-                                responseCode = record.responseCode,
-                                errorMsg = record.errorMsg,
-                            )
-                            Spacer(modifier = Modifier.width(AppSpacing.sm))
-                            Text(
-                                text = "${record.duration}ms",
-                                style = MaterialTheme.typography.bodySmall.copy(
-                                    fontFamily = LocalAppFonts.current.body,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                ),
-                            )
-                            Spacer(modifier = Modifier.weight(1f))
-                            Text(
-                                text = getRelativeTime(record.timestamp, LocalContext.current.resources),
-                                style = MaterialTheme.typography.bodySmall.copy(
-                                    fontFamily = LocalAppFonts.current.body,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                ),
-                            )
-                        }
-
-                        Spacer(modifier = Modifier.height(AppSpacing.sm))
-
                         Text(
-                            text = record.domain,
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                fontFamily = LocalAppFonts.current.body,
-                                fontWeight = FontWeight.Medium,
-                                // 域名是这一行的「链接」主体，取主题强调色（token 注释即含链接语义），
-                                // 不再写死 teal——换主题时这行是唯一不变的一块
-                                color = MaterialTheme.colorScheme.primary,
-                            ),
-                        )
-
-                        Spacer(modifier = Modifier.height(AppSpacing.xxs))
-
-                        Text(
-                            text = record.url,
+                            text = source,
                             style = MaterialTheme.typography.bodySmall.copy(
                                 fontFamily = LocalAppFonts.current.body,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = MaterialTheme.colorScheme.onSecondaryContainer,
                             ),
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
                         )
-
-                        record.sourceName?.let { source ->
-                            Spacer(modifier = Modifier.height(AppSpacing.sm))
-                            Box(
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(AppSpacing.xs))
-                                    // 次要信息用 chip 档容器色（与标签片未选中态同口径），
-                                    // 不再写死橙色底 + 橙字
-                                    .background(MaterialTheme.colorScheme.secondaryContainer)
-                                    .padding(horizontal = AppSpacing.sm, vertical = AppSpacing.xxs),
-                            ) {
-                                Text(
-                                    text = source,
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        fontFamily = LocalAppFonts.current.body,
-                                        color = MaterialTheme.colorScheme.onSecondaryContainer,
-                                    ),
-                                )
-                            }
-                        }
                     }
-
+                }
+            }
         }
     }
 }
@@ -814,84 +816,83 @@ private fun RecordDetailDialog(
     val dateFormat = remember { SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()) }
 
     AlertDialog(
-    onDismissRequest = onDismiss,
-    title = {
-        Text(text = stringResource(R.string.url_record_detail), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
+        onDismissRequest = onDismiss,
+        title = {
+            Text(text = stringResource(R.string.url_record_detail), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(AppSpacing.md),
+            ) {
+                DetailSection(title = stringResource(R.string.url_record_basic_info)) {
+                    DetailRow(stringResource(R.string.url_record_method_label), record.method)
+                    DetailRow(stringResource(R.string.url_record_status_code), record.responseCode.toString())
+                    DetailRow(stringResource(R.string.url_record_duration), "${record.duration}ms")
+                    DetailRow(stringResource(R.string.url_record_time), dateFormat.format(Date(record.timestamp)))
+                    DetailRow(
+                        stringResource(R.string.url_record_relative_time),
+                        getRelativeTime(record.timestamp, context.resources),
+                    )
+                }
 
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(AppSpacing.md),
-                ) {
-                    DetailSection(title = stringResource(R.string.url_record_basic_info)) {
-                        DetailRow(stringResource(R.string.url_record_method_label), record.method)
-                        DetailRow(stringResource(R.string.url_record_status_code), record.responseCode.toString())
-                        DetailRow(stringResource(R.string.url_record_duration), "${record.duration}ms")
-                        DetailRow(stringResource(R.string.url_record_time), dateFormat.format(Date(record.timestamp)))
-                        DetailRow(
-                            stringResource(R.string.url_record_relative_time),
-                            getRelativeTime(record.timestamp, context.resources),
-                        )
-                    }
+                DetailSection(title = stringResource(R.string.url_record_url_info)) {
+                    SelectableText(
+                        text = record.url,
+                        label = stringResource(R.string.url_record_full_url),
+                    )
+                }
 
-                    DetailSection(title = stringResource(R.string.url_record_url_info)) {
-                        SelectableText(
-                            text = record.url,
-                            label = stringResource(R.string.url_record_full_url),
-                        )
-                    }
-
-                    record.sourceName?.let { source ->
-                        DetailSection(title = stringResource(R.string.url_record_source_info)) {
-                            DetailRow(stringResource(R.string.url_record_source_name), source)
-                            record.sourceUrl?.let { url ->
-                                DetailRow(stringResource(R.string.url_record_source_url), url)
-                            }
-                        }
-                    }
-
-                    record.requestBody?.let { body ->
-                        if (body.isNotBlank()) {
-                            DetailSection(title = stringResource(R.string.url_record_request_body)) {
-                                SelectableText(
-                                    text = body,
-                                    label = "Body",
-                                )
-                            }
-                        }
-                    }
-
-                    record.errorMsg?.let { error ->
-                        if (error.isNotBlank()) {
-                            DetailSection(title = stringResource(R.string.url_record_error_message), isError = true) {
-                                Text(
-                                    text = error,
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        fontFamily = LocalAppFonts.current.body,
-                                        color = MaterialTheme.colorScheme.error,
-                                    ),
-                                )
-                            }
+                record.sourceName?.let { source ->
+                    DetailSection(title = stringResource(R.string.url_record_source_info)) {
+                        DetailRow(stringResource(R.string.url_record_source_name), source)
+                        record.sourceUrl?.let { url ->
+                            DetailRow(stringResource(R.string.url_record_source_url), url)
                         }
                     }
                 }
-    },
-    dismissButton = {
-        TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.close)) }
-    },
-    confirmButton = {
-        TextButton(onClick = {
-                            val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE)
-                                as android.content.ClipboardManager
-                            val clip = android.content.ClipData.newPlainText("URL", record.url)
-                            clipboard.setPrimaryClip(clip)
-                            Toast.makeText(context, R.string.url_record_copied, Toast.LENGTH_SHORT).show()
-                        }) { Text(text = stringResource(R.string.url_record_copy)) }
-    },
-)
+
+                record.requestBody?.let { body ->
+                    if (body.isNotBlank()) {
+                        DetailSection(title = stringResource(R.string.url_record_request_body)) {
+                            SelectableText(
+                                text = body,
+                                label = "Body",
+                            )
+                        }
+                    }
+                }
+
+                record.errorMsg?.let { error ->
+                    if (error.isNotBlank()) {
+                        DetailSection(title = stringResource(R.string.url_record_error_message), isError = true) {
+                            Text(
+                                text = error,
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    fontFamily = LocalAppFonts.current.body,
+                                    color = MaterialTheme.colorScheme.error,
+                                ),
+                            )
+                        }
+                    }
+                }
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.close)) }
+        },
+        confirmButton = {
+            TextButton(onClick = {
+                val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE)
+                    as android.content.ClipboardManager
+                val clip = android.content.ClipData.newPlainText("URL", record.url)
+                clipboard.setPrimaryClip(clip)
+                Toast.makeText(context, R.string.url_record_copied, Toast.LENGTH_SHORT).show()
+            }) { Text(text = stringResource(R.string.url_record_copy)) }
+        },
+    )
 }
 
 /**

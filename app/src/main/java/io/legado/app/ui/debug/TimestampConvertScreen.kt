@@ -16,6 +16,7 @@
  * - 当前时间按钮
  * - 结果显示区
  */
+
 package io.legado.app.ui.debug
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -110,16 +111,16 @@ fun TimestampConvertScreen(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             TopAppBar(
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    ),
-                    title = { Text(text = stringResource(R.string.debug_timestamp), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                    navigationIcon = {
-                        IconButton(onClick = onBackClick) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                        }
-                    },
-                )
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                ),
+                title = { Text(text = stringResource(R.string.debug_timestamp), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                navigationIcon = {
+                    IconButton(onClick = onBackClick) {
+                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                    }
+                },
+            )
         },
     ) { paddingValues ->
         // 主内容区域
@@ -138,51 +139,49 @@ fun TimestampConvertScreen(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
             ) {
                 Column(modifier = Modifier.padding(AppSpacing.lg)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Text(
+                            text = stringResource(R.string.debug_timestamp_title),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.primary,
+                                fontFamily = LocalAppFonts.current.body,
+                                fontWeight = FontWeight.Bold,
+                            ),
+                        )
+                        // 复制按钮
+                        IconButton(onClick = { context.sendToClip(timestamp) }) {
+                            Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
+                        }
+                    }
 
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.SpaceBetween,
-                                    ) {
-                                        Text(
-                                            text = stringResource(R.string.debug_timestamp_title),
-                                            style = MaterialTheme.typography.bodyMedium.copy(
-                                                color = MaterialTheme.colorScheme.primary,
-                                                fontFamily = LocalAppFonts.current.body,
-                                                fontWeight = FontWeight.Bold,
-                                            ),
-                                        )
-                                        // 复制按钮
-                                        IconButton(onClick = { context.sendToClip(timestamp) }) {
-                                            Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
-                                        }
-                                    }
+                    Spacer(modifier = Modifier.height(8.dp))
 
-                                    Spacer(modifier = Modifier.height(8.dp))
+                    // 时间戳输入框
+                    OutlinedTextField(value = timestamp, onValueChange = { timestamp = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(text = stringResource(R.string.debug_timestamp_hint)) })
 
-                                    // 时间戳输入框
-                                    OutlinedTextField(value = timestamp, onValueChange = { timestamp = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(text = stringResource(R.string.debug_timestamp_hint)) })
+                    Spacer(modifier = Modifier.height(12.dp))
 
-                                    Spacer(modifier = Modifier.height(12.dp))
+                    // 时间戳转日期按钮
+                    Button(onClick = {
+                        if (timestamp.isEmpty()) {
+                            context.toastOnUi(R.string.input_is_empty)
+                            return@Button
+                        }
 
-                                    // 时间戳转日期按钮
-                                    Button(onClick = {
-                                            if (timestamp.isEmpty()) {
-                                                context.toastOnUi(R.string.input_is_empty)
-                                                return@Button
-                                            }
-
-                                            try {
-                                                var ts = timestamp.trim().toLong()
-                                                // 10位时间戳是秒级，需要转换为毫秒
-                                                if (timestamp.trim().length == 10) {
-                                                    ts *= 1000
-                                                }
-                                                result = formatTimestamp(ts)
-                                            } catch (e: Exception) {
-                                                result = "错误: ${e.message}"
-                                            }
-                                        }, modifier = Modifier.fillMaxWidth()) { Text(text = stringResource(R.string.debug_timestamp_to_date)) }
-
+                        try {
+                            var ts = timestamp.trim().toLong()
+                            // 10位时间戳是秒级，需要转换为毫秒
+                            if (timestamp.trim().length == 10) {
+                                ts *= 1000
+                            }
+                            result = formatTimestamp(ts)
+                        } catch (e: Exception) {
+                            result = "错误: ${e.message}"
+                        }
+                    }, modifier = Modifier.fillMaxWidth()) { Text(text = stringResource(R.string.debug_timestamp_to_date)) }
                 }
             }
 
@@ -192,33 +191,31 @@ fun TimestampConvertScreen(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
             ) {
                 Column(modifier = Modifier.padding(AppSpacing.lg)) {
+                    Text(
+                        text = "日期格式",
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.primary,
+                            fontFamily = LocalAppFonts.current.body,
+                            fontWeight = FontWeight.Bold,
+                        ),
+                    )
 
-                                    Text(
-                                        text = "日期格式",
-                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                            color = MaterialTheme.colorScheme.primary,
-                                            fontFamily = LocalAppFonts.current.body,
-                                            fontWeight = FontWeight.Bold,
-                                        ),
-                                    )
+                    Spacer(modifier = Modifier.height(8.dp))
 
-                                    Spacer(modifier = Modifier.height(8.dp))
-
-                                    // 日期格式下拉选择框
-                                    M3Select(
-                                        value = formats[currentFormatIndex],
-                                        expanded = formatExpanded,
-                                        onExpandedChange = { formatExpanded = it },
-                                        modifier = Modifier.fillMaxWidth(),
-                                    ) { dismiss ->
-                                        formats.forEachIndexed { index, format ->
-                                            DropdownMenuItem(onClick = {
-                                                    currentFormatIndex = index
-                                                    dismiss()
-                                                }, text = { Text(text = format) })
-                                        }
-                                    }
-
+                    // 日期格式下拉选择框
+                    M3Select(
+                        value = formats[currentFormatIndex],
+                        expanded = formatExpanded,
+                        onExpandedChange = { formatExpanded = it },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) { dismiss ->
+                        formats.forEachIndexed { index, format ->
+                            DropdownMenuItem(onClick = {
+                                currentFormatIndex = index
+                                dismiss()
+                            }, text = { Text(text = format) })
+                        }
+                    }
                 }
             }
 
@@ -228,54 +225,52 @@ fun TimestampConvertScreen(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
             ) {
                 Column(modifier = Modifier.padding(AppSpacing.lg)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Text(
+                            text = stringResource(R.string.debug_date_title),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.primary,
+                                fontFamily = LocalAppFonts.current.body,
+                                fontWeight = FontWeight.Bold,
+                            ),
+                        )
+                        // 复制按钮
+                        IconButton(onClick = { context.sendToClip(dateStr) }) {
+                            Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
+                        }
+                    }
 
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.SpaceBetween,
-                                    ) {
-                                        Text(
-                                            text = stringResource(R.string.debug_date_title),
-                                            style = MaterialTheme.typography.bodyMedium.copy(
-                                                color = MaterialTheme.colorScheme.primary,
-                                                fontFamily = LocalAppFonts.current.body,
-                                                fontWeight = FontWeight.Bold,
-                                            ),
-                                        )
-                                        // 复制按钮
-                                        IconButton(onClick = { context.sendToClip(dateStr) }) {
-                                            Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
-                                        }
-                                    }
+                    Spacer(modifier = Modifier.height(8.dp))
 
-                                    Spacer(modifier = Modifier.height(8.dp))
+                    // 日期输入框
+                    OutlinedTextField(value = dateStr, onValueChange = { dateStr = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(text = stringResource(R.string.debug_date_hint)) })
 
-                                    // 日期输入框
-                                    OutlinedTextField(value = dateStr, onValueChange = { dateStr = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(text = stringResource(R.string.debug_date_hint)) })
+                    Spacer(modifier = Modifier.height(12.dp))
 
-                                    Spacer(modifier = Modifier.height(12.dp))
+                    // 日期转时间戳按钮
+                    Button(onClick = {
+                        if (dateStr.isEmpty()) {
+                            context.toastOnUi(R.string.input_is_empty)
+                            return@Button
+                        }
 
-                                    // 日期转时间戳按钮
-                                    Button(onClick = {
-                                            if (dateStr.isEmpty()) {
-                                                context.toastOnUi(R.string.input_is_empty)
-                                                return@Button
-                                            }
-
-                                            try {
-                                                // 使用选中的格式解析日期
-                                                val format = SimpleDateFormat(formats[currentFormatIndex], Locale.getDefault())
-                                                format.timeZone = TimeZone.getDefault()
-                                                val date = format.parse(dateStr.trim())
-                                                date?.let {
-                                                    val ts = it.time
-                                                    timestamp = ts.toString()
-                                                    result = formatTimestamp(ts)
-                                                }
-                                            } catch (e: Exception) {
-                                                result = "错误: ${e.message}"
-                                            }
-                                        }, modifier = Modifier.fillMaxWidth()) { Text(text = stringResource(R.string.debug_date_to_timestamp)) }
-
+                        try {
+                            // 使用选中的格式解析日期
+                            val format = SimpleDateFormat(formats[currentFormatIndex], Locale.getDefault())
+                            format.timeZone = TimeZone.getDefault()
+                            val date = format.parse(dateStr.trim())
+                            date?.let {
+                                val ts = it.time
+                                timestamp = ts.toString()
+                                result = formatTimestamp(ts)
+                            }
+                        } catch (e: Exception) {
+                            result = "错误: ${e.message}"
+                        }
+                    }, modifier = Modifier.fillMaxWidth()) { Text(text = stringResource(R.string.debug_date_to_timestamp)) }
                 }
             }
 
@@ -299,39 +294,37 @@ fun TimestampConvertScreen(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
             ) {
                 Column(modifier = Modifier.padding(AppSpacing.lg)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Text(
+                            text = stringResource(R.string.debug_result),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.primary,
+                                fontFamily = LocalAppFonts.current.body,
+                                fontWeight = FontWeight.Bold,
+                            ),
+                        )
+                        // 复制按钮
+                        IconButton(onClick = { context.sendToClip(result) }) {
+                            Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
+                        }
+                    }
 
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.SpaceBetween,
-                                    ) {
-                                        Text(
-                                            text = stringResource(R.string.debug_result),
-                                            style = MaterialTheme.typography.bodyMedium.copy(
-                                                color = MaterialTheme.colorScheme.primary,
-                                                fontFamily = LocalAppFonts.current.body,
-                                                fontWeight = FontWeight.Bold,
-                                            ),
-                                        )
-                                        // 复制按钮
-                                        IconButton(onClick = { context.sendToClip(result) }) {
-                                            Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
-                                        }
-                                    }
+                    Spacer(modifier = Modifier.height(8.dp))
 
-                                    Spacer(modifier = Modifier.height(8.dp))
-
-                                    Text(
-                                        text = result.ifEmpty { "暂无结果" },
-                                        style = MaterialTheme.typography.bodyLarge.copy(
-                                            color = if (result.isEmpty()) {
-                                                MaterialTheme.colorScheme.onSurfaceVariant
-                                            } else {
-                                                MaterialTheme.colorScheme.onSurface
-                                            },
-                                            fontFamily = LocalAppFonts.current.body,
-                                        ),
-                                    )
-
+                    Text(
+                        text = result.ifEmpty { "暂无结果" },
+                        style = MaterialTheme.typography.bodyLarge.copy(
+                            color = if (result.isEmpty()) {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            } else {
+                                MaterialTheme.colorScheme.onSurface
+                            },
+                            fontFamily = LocalAppFonts.current.body,
+                        ),
+                    )
                 }
             }
         }

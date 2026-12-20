@@ -19,7 +19,6 @@ object ReplaceRuleController {
             return returnData
         }
 
-
     fun saveRule(postData: String?): ReturnData {
         val returnData = ReturnData()
         postData ?: return returnData.setErrorMsg("数据不能为空")
@@ -34,7 +33,6 @@ object ReplaceRuleController {
         }
         return returnData
     }
-
 
     fun delete(postData: String?): ReturnData {
         val returnData = ReturnData()
@@ -86,7 +84,7 @@ object ReplaceRuleController {
                         rule.name,
                         rule.pattern.toRegex(),
                         rule.replacement,
-                        rule.getValidTimeoutMillisecond()
+                        rule.getValidTimeoutMillisecond(),
                     )
                 } else {
                     text.replace(rule.pattern, rule.replacement)
@@ -98,5 +96,4 @@ object ReplaceRuleController {
         }
         return returnData
     }
-
 }

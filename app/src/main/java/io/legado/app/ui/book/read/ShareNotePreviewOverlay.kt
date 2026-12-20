@@ -269,35 +269,33 @@ class ShareNotePreviewOverlay private constructor(
     @Composable
     private fun ShareNoteQuickPanel() {
         // 无描边：这块面板浮在预览图之上，1dp border 会把圆角切出硬边
-                Surface(
+        Surface(
             modifier = Modifier.fillMaxWidth(),
             color = MaterialTheme.colorScheme.surfaceContainerLow,
             shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp),
             border = if (0.dp > 0.dp) BorderStroke(0.dp, MaterialTheme.colorScheme.outlineVariant) else null,
         ) {
             Column(modifier = Modifier.padding(PaddingValues(0.dp))) {
-
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .navigationBarsPadding()
-                                    .padding(horizontal = 12.dp, vertical = 12.dp),
-                                verticalArrangement = Arrangement.spacedBy(9.dp),
-                            ) {
-                                when (bottomPanelMode) {
-                                    BottomPanelMode.Actions -> ShareNoteActionBar()
-                                    BottomPanelMode.Templates -> ShareNoteTemplatePanel()
-                                }
-                                if (bottomPanelMode == BottomPanelMode.Actions && renderFailed && !busyState) {
-                                    ShareNotePanelButton(
-                                        text = activity.getString(R.string.retry),
-                                        enabled = true,
-                                        onClick = ::retryRender,
-                                        modifier = Modifier.fillMaxWidth(),
-                                    )
-                                }
-                            }
-
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .navigationBarsPadding()
+                        .padding(horizontal = 12.dp, vertical = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(9.dp),
+                ) {
+                    when (bottomPanelMode) {
+                        BottomPanelMode.Actions -> ShareNoteActionBar()
+                        BottomPanelMode.Templates -> ShareNoteTemplatePanel()
+                    }
+                    if (bottomPanelMode == BottomPanelMode.Actions && renderFailed && !busyState) {
+                        ShareNotePanelButton(
+                            text = activity.getString(R.string.retry),
+                            enabled = true,
+                            onClick = ::retryRender,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                }
             }
         }
     }
@@ -415,7 +413,7 @@ class ShareNotePreviewOverlay private constructor(
         title: String,
         content: @Composable () -> Unit,
     ) {
-                Surface(
+        Surface(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 9.dp, vertical = 4.dp),
@@ -424,21 +422,19 @@ class ShareNotePreviewOverlay private constructor(
             border = if (0.dp > 0.dp) BorderStroke(0.dp, MaterialTheme.colorScheme.outlineVariant) else null,
         ) {
             Column(modifier = Modifier.padding(PaddingValues(0.dp))) {
-
-                            Column(modifier = Modifier.padding(horizontal = 9.dp, vertical = 8.dp)) {
-                                Text(
-                                    text = title,
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        fontFamily = LocalAppFonts.current.body,
-                                    ),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                                Spacer(modifier = Modifier.height(6.dp))
-                                content()
-                            }
-
+                Column(modifier = Modifier.padding(horizontal = 9.dp, vertical = 8.dp)) {
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontFamily = LocalAppFonts.current.body,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    content()
+                }
             }
         }
     }

@@ -44,7 +44,7 @@ class BookSearchWebSocket(handshakeRequest: NanoHTTPD.IHTTPSession) :
     override fun onClose(
         code: NanoWSD.WebSocketFrame.CloseCode,
         reason: String,
-        initiatedByRemote: Boolean
+        initiatedByRemote: Boolean,
     ) {
         cancel()
         searchModel.close()
@@ -74,17 +74,14 @@ class BookSearchWebSocket(handshakeRequest: NanoHTTPD.IHTTPSession) :
     }
 
     override fun onPong(pong: NanoWSD.WebSocketFrame) {
-
     }
 
     override fun onException(exception: IOException) {
-
     }
 
     override fun getSearchScope(): SearchScope = SearchScope(AppConfig.searchScope)
 
     override fun onSearchStart() {
-
     }
 
     override fun onSearchSuccess(searchBooks: List<SearchBook>) {
@@ -98,7 +95,5 @@ class BookSearchWebSocket(handshakeRequest: NanoHTTPD.IHTTPSession) :
     override fun onSearchCancel(exception: Throwable?) = close(normalClosure, exception?.toString() ?: SEARCH_FINISH, false)
 
     override fun onSourceStatesChanged(records: List<SourceSearchRecord>) {
-
     }
-
 }

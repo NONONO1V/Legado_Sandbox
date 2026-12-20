@@ -56,7 +56,7 @@ object RssParserByRule {
         redirectUrl: String,
         body: String?,
         rssSource: RssSource,
-        ruleData: RuleData
+        ruleData: RuleData,
     ): Pair<MutableList<RssArticle>, String?> {
         val sourceUrl = rssSource.sourceUrl
         val recorder = RssExecutionRecorder
@@ -64,7 +64,7 @@ object RssParserByRule {
         if (body.isNullOrBlank()) {
             recorder.failed(RssExecutionStep.PARSE_LIST, "响应内容为空")
             throw NoStackTraceException(
-                appCtx.getString(R.string.error_get_web_content, rssSource.sourceUrl)
+                appCtx.getString(R.string.error_get_web_content, rssSource.sourceUrl),
             )
         }
         Debug.log(sourceUrl, body, state = 10, category = DebugCategory.RSS)
@@ -73,8 +73,10 @@ object RssParserByRule {
             Debug.log(sourceUrl, "⇒列表规则为空, 使用默认规则解析", category = DebugCategory.RSS)
             val result = RssParserDefault.parseXML(sortName, body, sourceUrl)
             if (result.first.isNotEmpty()) {
-                recorder.success(RssExecutionStep.PARSE_LIST,
-                    detail = "默认XML解析获取${result.first.size}条")
+                recorder.success(
+                    RssExecutionStep.PARSE_LIST,
+                    detail = "默认XML解析获取${result.first.size}条",
+                )
             } else {
                 recorder.failed(RssExecutionStep.PARSE_LIST, "默认XML解析未获取到文章")
             }
@@ -101,8 +103,11 @@ object RssParserByRule {
             val listTree = listTracker.buildTree()
             Debug.log(sourceUrl, "└列表大小:${collections.size}", category = DebugCategory.RSS)
             if (collections.isNotEmpty()) {
-                recorder.success(RssExecutionStep.PARSE_LIST,
-                    detail = "获取${collections.size}条", duration = listDuration)
+                recorder.success(
+                    RssExecutionStep.PARSE_LIST,
+                    detail = "获取${collections.size}条",
+                    duration = listDuration,
+                )
                 // 记录列表规则执行的详细信息（规则内容、执行树、输入输出、匹配数量、耗时）
                 recorder.ruleSuccess(
                     step = RssExecutionStep.PARSE_RULE_ARTICLES,
@@ -111,11 +116,14 @@ object RssParserByRule {
                     input = body.take(200),
                     output = "${collections.size}个元素",
                     matchCount = collections.size,
-                    duration = listDuration
+                    duration = listDuration,
                 )
             } else {
-                recorder.failed(RssExecutionStep.PARSE_LIST, "列表为空",
-                    duration = listDuration)
+                recorder.failed(
+                    RssExecutionStep.PARSE_LIST,
+                    "列表为空",
+                    duration = listDuration,
+                )
             }
             // 追踪下一页规则执行
             if (!rssSource.ruleNextPage.isNullOrEmpty()) {
@@ -140,7 +148,7 @@ object RssParserByRule {
                     ruleContent = rssSource.ruleNextPage,
                     executionTree = nextTree,
                     output = nextUrl,
-                    duration = nextDuration
+                    duration = nextDuration,
                 )
             }
             val ruleTitle = analyzeRule.splitSourceRule(rssSource.ruleTitle)
@@ -153,7 +161,7 @@ object RssParserByRule {
                 getItem(
                     sourceUrl, item, analyzeRule, variable, rssSource.type, index == 0,
                     ruleTitle, rulePubDate, ruleDescription, ruleImage, ruleLink,
-                    rssSource, recorder
+                    rssSource, recorder,
                 )?.let {
                     it.sort = sortName
                     it.origin = sourceUrl
@@ -201,12 +209,12 @@ object RssParserByRule {
         ruleImage: List<AnalyzeRule.SourceRule>,
         ruleLink: List<AnalyzeRule.SourceRule>,
         rssSource: RssSource,
-        recorder: RssExecutionRecorder
+        recorder: RssExecutionRecorder,
     ): RssArticle? {
         val rssArticle = RssArticle(variable = variable)
         analyzeRule.setRuleData(rssArticle)
         analyzeRule.setContent(item)
-        
+
         // 追踪标题规则执行
         val titleRuleStr = ruleTitle.joinToString("&&") { it.rule }
         val titleStart = System.currentTimeMillis()
@@ -222,14 +230,14 @@ object RssParserByRule {
                         step = RssExecutionStep.PARSE_RULE_TITLE,
                         ruleContent = titleRuleStr,
                         output = rssArticle.title,
-                        duration = titleDuration
+                        duration = titleDuration,
                     )
                 }
             } else {
                 recorder.failed(RssExecutionStep.EXTRACT_TITLE, "标题为空")
             }
         }
-        
+
         // 追踪发布日期规则执行
         val pubDateRuleStr = rulePubDate.joinToString("&&") { it.rule }
         val pubDateStart = System.currentTimeMillis()
@@ -245,14 +253,14 @@ object RssParserByRule {
                         step = RssExecutionStep.PARSE_RULE_PUB_DATE,
                         ruleContent = pubDateRuleStr,
                         output = rssArticle.pubDate,
-                        duration = pubDateDuration
+                        duration = pubDateDuration,
                     )
                 }
             } else {
                 recorder.failed(RssExecutionStep.EXTRACT_PUB_DATE, "未提取到发布日期")
             }
         }
-        
+
         Debug.log(sourceUrl, "┌获取描述", log, category = DebugCategory.RSS)
         if (ruleDescription.isEmpty()) {
             rssArticle.description = null
@@ -273,7 +281,7 @@ object RssParserByRule {
                             step = RssExecutionStep.PARSE_RULE_DESCRIPTION,
                             ruleContent = descRuleStr,
                             output = rssArticle.description,
-                            duration = descDuration
+                            duration = descDuration,
                         )
                     }
                 } else {
@@ -281,7 +289,7 @@ object RssParserByRule {
                 }
             }
         }
-        
+
         Debug.log(sourceUrl, "┌获取图片url", log, category = DebugCategory.RSS)
         try {
             // 追踪图片规则执行
@@ -302,7 +310,7 @@ object RssParserByRule {
                             step = RssExecutionStep.PARSE_RULE_IMAGE,
                             ruleContent = imageRuleStr,
                             output = rssArticle.image,
-                            duration = imageDuration
+                            duration = imageDuration,
                         )
                     }
                 } else {
@@ -313,7 +321,7 @@ object RssParserByRule {
             Debug.log(sourceUrl, "└${e.localizedMessage}", log, category = DebugCategory.RSS)
             if (log) recorder.failed(RssExecutionStep.EXTRACT_IMAGE, e.message ?: "提取图片异常")
         }
-        
+
         // 追踪链接规则执行
         val linkRuleStr = ruleLink.joinToString("&&") { it.rule }
         val linkStart = System.currentTimeMillis()
@@ -329,7 +337,7 @@ object RssParserByRule {
                         step = RssExecutionStep.PARSE_RULE_LINK,
                         ruleContent = linkRuleStr,
                         output = rssArticle.link,
-                        duration = linkDuration
+                        duration = linkDuration,
                     )
                 }
             } else {

@@ -20,12 +20,10 @@ data class DictRule(
     @ColumnInfo(defaultValue = "1")
     var enabled: Boolean = true,
     @ColumnInfo(defaultValue = "0")
-    var sortNumber: Int = 0
+    var sortNumber: Int = 0,
 ) {
 
-    override fun hashCode(): Int {
-        return name.hashCode()
-    }
+    override fun hashCode(): Int = name.hashCode()
 
     override fun equals(other: Any?): Boolean {
         if (other is DictRule) {
@@ -51,7 +49,6 @@ data class DictRule(
     suspend fun buttonClick(name: String, click: String) {
         val analyzeRule = AnalyzeRule().setCoroutineContext(currentCoroutineContext())
         analyzeRule.setRuleName(this.name)
-        analyzeRule.evalJS(click , name)
+        analyzeRule.evalJS(click, name)
     }
-
 }

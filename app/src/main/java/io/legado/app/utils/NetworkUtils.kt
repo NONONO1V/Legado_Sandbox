@@ -6,7 +6,6 @@ import android.net.NetworkCapabilities
 import android.os.Build
 import cn.hutool.core.lang.Validator
 import io.legado.app.constant.AppLog
-import io.legado.app.help.config.AppConfig
 import okhttp3.internal.publicsuffix.PublicSuffixDatabase
 import splitties.systemservices.connectivityManager
 import java.net.InetAddress
@@ -30,12 +29,12 @@ object NetworkUtils {
             if (mWiFiNetworkInfo != null) {
                 // WIFI
                 return mWiFiNetworkInfo.type == ConnectivityManager.TYPE_WIFI ||
-                        // 移动数据
-                        mWiFiNetworkInfo.type == ConnectivityManager.TYPE_MOBILE ||
-                        // 以太网
-                        mWiFiNetworkInfo.type == ConnectivityManager.TYPE_ETHERNET ||
-                        // VPN
-                        mWiFiNetworkInfo.type == ConnectivityManager.TYPE_VPN
+                    // 移动数据
+                    mWiFiNetworkInfo.type == ConnectivityManager.TYPE_MOBILE ||
+                    // 以太网
+                    mWiFiNetworkInfo.type == ConnectivityManager.TYPE_ETHERNET ||
+                    // VPN
+                    mWiFiNetworkInfo.type == ConnectivityManager.TYPE_VPN
             }
         } else {
             val network = connectivityManager.activeNetwork
@@ -44,12 +43,12 @@ object NetworkUtils {
                 if (nc != null) {
                     // WIFI
                     return nc.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) ||
-                            // 移动数据
-                            nc.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) ||
-                            // 以太网
-                            nc.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) ||
-                            // VPN
-                            nc.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
+                        // 移动数据
+                        nc.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) ||
+                        // 以太网
+                        nc.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) ||
+                        // VPN
+                        nc.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
                 }
             }
         }
@@ -151,9 +150,7 @@ object NetworkUtils {
     /**
      * 判断c是否是16进制的字符
      */
-    private fun isDigit16Char(c: Char): Boolean {
-        return c in '0'..'9' || c in 'A'..'F' || c in 'a'..'f'
-    }
+    private fun isDigit16Char(c: Char): Boolean = c in '0'..'9' || c in 'A'..'F' || c in 'a'..'f'
 
     /**
      * 获取绝对地址
@@ -191,13 +188,15 @@ object NetworkUtils {
 
     fun getBaseUrl(url: String?): String? {
         url ?: return null
-        if (url.startsWith("http://", true)
-            || url.startsWith("https://", true)
+        if (url.startsWith("http://", true) ||
+            url.startsWith("https://", true)
         ) {
             val index = url.indexOf("/", 9)
             return if (index == -1) {
                 url
-            } else url.substring(0, index)
+            } else {
+                url.substring(0, index)
+            }
         }
         return null
     }
@@ -214,10 +213,10 @@ object NetworkUtils {
         return kotlin.runCatching {
             val mURL = URL(baseUrl)
             val host: String = mURL.host
-            //mURL.scheme https/http
-            //判断是否为ip
+            // mURL.scheme https/http
+            // 判断是否为ip
             if (isIPAddress(host)) return host
-            //PublicSuffixDatabase处理域名
+            // PublicSuffixDatabase处理域名
             PublicSuffixDatabase.get().getEffectiveTldPlusOne(host) ?: host
         }.getOrDefault(baseUrl)
     }
@@ -227,10 +226,10 @@ object NetworkUtils {
         return kotlin.runCatching {
             val mURL = URL(baseUrl)
             val host: String = mURL.host
-            //mURL.scheme https/http
-            //判断是否为ip
+            // mURL.scheme https/http
+            // 判断是否为ip
             if (isIPAddress(host)) return host
-            //PublicSuffixDatabase处理域名
+            // PublicSuffixDatabase处理域名
             PublicSuffixDatabase.get().getEffectiveTldPlusOne(host) ?: host
         }.getOrDefault(null)
     }
@@ -275,25 +274,19 @@ object NetworkUtils {
      * @param input the address string to check for validity.
      * @return True if the input parameter is a valid IPv4 address.
      */
-    fun isIPv4Address(input: String?): Boolean {
-        return input != null && input.isNotEmpty()
-                && input[0] in '1'..'9'
-                && input.count { it == '.' } == 3
-                && Validator.isIpv4(input)
-    }
+    fun isIPv4Address(input: String?): Boolean = input != null &&
+        input.isNotEmpty() &&
+        input[0] in '1'..'9' &&
+        input.count { it == '.' } == 3 &&
+        Validator.isIpv4(input)
 
     /**
      * Check if valid IPV6 address.
      */
-    fun isIPv6Address(input: String?): Boolean {
-        return input != null && input.contains(":") && Validator.isIpv6(input)
-    }
+    fun isIPv6Address(input: String?): Boolean = input != null && input.contains(":") && Validator.isIpv6(input)
 
     /**
      * Check if valid IP address.
      */
-    fun isIPAddress(input: String?): Boolean {
-        return isIPv4Address(input) || isIPv6Address(input)
-    }
-
+    fun isIPAddress(input: String?): Boolean = isIPv4Address(input) || isIPv6Address(input)
 }

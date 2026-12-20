@@ -13,7 +13,7 @@ import splitties.init.appCtx
 object CheckSource {
     var keyword = "我的"
 
-    //校验设置
+    // 校验设置
     var timeout = CacheManager.getLong("checkSourceTimeout") ?: 180000L
     var wSourceComment = CacheManager.get("wSourceComment")?.toBoolean() ?: true
     var checkDomain = CacheManager.get("checkDomain")?.toBoolean() ?: false
@@ -93,7 +93,7 @@ object CheckSource {
         return appCtx.getString(
             R.string.check_source_config_summary,
             (timeout / 1000).toString(),
-            checkItem
+            checkItem,
         )
     }
 }

@@ -10,7 +10,6 @@ import splitties.init.appCtx
 import splitties.systemservices.displayManager
 import splitties.systemservices.powerManager
 
-
 @Suppress("unused")
 object SystemUtils {
 
@@ -28,14 +27,11 @@ object SystemUtils {
                 activity.startActivity(intent)
             } catch (ignored: Throwable) {
             }
-
         }
     }
 
-    fun isScreenOn(): Boolean {
-        return displayManager.displays.filterNotNull().any {
-            it.state != Display.STATE_OFF
-        }
+    fun isScreenOn(): Boolean = displayManager.displays.filterNotNull().any {
+        it.state != Display.STATE_OFF
     }
 
     /**

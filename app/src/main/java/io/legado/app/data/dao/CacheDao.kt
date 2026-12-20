@@ -31,7 +31,7 @@ interface CacheDao {
         or `key` like 'loginHeader_%'
         or `key` like 'sourceVariable_%'
         or `key` like 'infoMap_%')
-        and (deadline = 0 or deadline > :now)"""
+        and (deadline = 0 or deadline > :now)""",
     )
     fun getRuntimeSourceCaches(now: Long): List<Cache>
 
@@ -42,7 +42,7 @@ interface CacheDao {
         or `key` like 'loginHeader_%'
         or `key` like 'sourceVariable_%'
         or `key` like 'infoMap_%')
-        and (deadline = 0 or deadline > :now)"""
+        and (deadline = 0 or deadline > :now)""",
     )
     fun getRuntimeSourceCacheCount(now: Long): Int
 
@@ -52,7 +52,7 @@ interface CacheDao {
         or substr(`key`, 1, 9) = 'userInfo_'
         or substr(`key`, 1, 12) = 'loginHeader_'
         or substr(`key`, 1, 15) = 'sourceVariable_'
-        or substr(`key`, 1, 8) = 'infoMap_'"""
+        or substr(`key`, 1, 8) = 'infoMap_'""",
     )
     fun getAllRuntimeSourceCaches(): List<Cache>
 
@@ -61,7 +61,7 @@ interface CacheDao {
         or `key` = 'userInfo_' || :key
         or `key` = 'loginHeader_' || :key
         or `key` = 'sourceVariable_' || :key
-        or `key` = 'infoMap_' || :key"""
+        or `key` = 'infoMap_' || :key""",
     )
     fun deleteSourceVariables(key: String)
 
@@ -71,7 +71,7 @@ interface CacheDao {
         or `key` like 'userInfo_%'
         or `key` like 'loginHeader_%'
         or `key` like 'sourceVariable_%'
-        or `key` like 'infoMap_%'"""
+        or `key` like 'infoMap_%'""",
     )
     fun deleteAllRuntimeSourceCaches()
 
@@ -80,5 +80,4 @@ interface CacheDao {
 
     @Query("delete from caches where deadline > 0 and deadline < :now")
     fun clearDeadline(now: Long)
-
 }

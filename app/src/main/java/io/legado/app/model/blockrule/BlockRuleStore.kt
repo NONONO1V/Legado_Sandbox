@@ -385,8 +385,14 @@ object BlockRuleStore {
             "targetScope", "rssTargetScope", "enabled", "scope", "rssScope",
         ),
         listOf(
-            "id", "name", "pattern", "isRegex", "group",
-            "targetScope", "enabled", "scope",
+            "id",
+            "name",
+            "pattern",
+            "isRegex",
+            "group",
+            "targetScope",
+            "enabled",
+            "scope",
         ),
     )
 
@@ -455,12 +461,9 @@ object BlockRuleStore {
         obj.keySet().forEachIndexed { index, key ->
             values[shape[index]] = obj.get(key)
         }
-        fun stringOf(name: String): String? =
-            values[name]?.takeIf { it.isJsonPrimitive }?.asString
-        fun booleanOf(name: String): Boolean =
-            values[name]?.takeIf { it.isJsonPrimitive }?.asBoolean ?: false
-        fun intOf(name: String): Int =
-            values[name]?.takeIf { it.isJsonPrimitive }?.asInt ?: 0
+        fun stringOf(name: String): String? = values[name]?.takeIf { it.isJsonPrimitive }?.asString
+        fun booleanOf(name: String): Boolean = values[name]?.takeIf { it.isJsonPrimitive }?.asBoolean ?: false
+        fun intOf(name: String): Int = values[name]?.takeIf { it.isJsonPrimitive }?.asInt ?: 0
 
         return BlockRule(
             id = stringOf("id").orEmpty(),

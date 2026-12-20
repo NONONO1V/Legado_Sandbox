@@ -65,9 +65,13 @@ internal fun FontWeightSheet(
         title = stringResource(R.string.text_font_weight_converter),
         // 旧版标题栏右侧就是模式切换钮（文案写的是「切过去之后是什么模式」）
         endAction = {
-            TextButton(onClick = onToggleMode, modifier = Modifier.height(32.dp)) { Text(text = stringResource(
-                    if (fineMode) R.string.text_bold_coarse_mode else R.string.text_bold_fine_mode,
-                )) }
+            TextButton(onClick = onToggleMode, modifier = Modifier.height(32.dp)) {
+                Text(
+                    text = stringResource(
+                        if (fineMode) R.string.text_bold_coarse_mode else R.string.text_bold_fine_mode,
+                    ),
+                )
+            }
         },
     ) {
         if (fineMode) {
@@ -104,7 +108,6 @@ private fun CoarseWeightList(selected: Int, onSelect: (Int) -> Unit) {
 
 @Composable
 private fun CoarseWeightRow(label: String, selected: Boolean, onClick: () -> Unit) {
-
     Text(
         text = label,
         style = MaterialTheme.typography.bodyLarge.copy(
@@ -161,7 +164,6 @@ private fun WeightEditor(
     value: Int,
     onCommit: (Int) -> Unit,
 ) {
-
     val fonts = LocalAppFonts.current
     val names = LocalContext.current.resources.getStringArray(R.array.text_font_weight_fine)
     var draft by remember { mutableFloatStateOf(value.coerceIn(FineWeightRange).toFloat()) }
@@ -197,9 +199,16 @@ private fun WeightEditor(
             maxLines = 1,
             modifier = Modifier.fillMaxWidth(),
         )
-        Slider(value = draft, onValueChange = { draft = it }, modifier = Modifier
+        Slider(
+            value = draft,
+            onValueChange = { draft = it },
+            modifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = AppSpacing.sm), valueRange = FineWeightRange.first.toFloat()..FineWeightRange.last.toFloat(), steps = FineWeightRange.last - FineWeightRange.first - 1, onValueChangeFinished = { onCommit(draft.roundToInt()) })
+                .padding(vertical = AppSpacing.sm),
+            valueRange = FineWeightRange.first.toFloat()..FineWeightRange.last.toFloat(),
+            steps = FineWeightRange.last - FineWeightRange.first - 1,
+            onValueChangeFinished = { onCommit(draft.roundToInt()) },
+        )
         Row(modifier = Modifier.fillMaxWidth()) {
             Text(
                 text = stringResource(R.string.text_bold_thin),

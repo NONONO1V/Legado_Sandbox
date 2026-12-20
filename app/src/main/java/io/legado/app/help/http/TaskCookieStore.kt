@@ -60,9 +60,7 @@ class TaskCookieStore(private val scope: String) : CookieManagerInterface {
         }
     }
 
-    override fun getCookie(url: String): String {
-        return CacheManager.get(storageKey(url)) ?: ""
-    }
+    override fun getCookie(url: String): String = CacheManager.get(storageKey(url)) ?: ""
 
     /**
      * 取 cookie 字符串里某个键的值（任务脚本常用：`cookie.getKey(url, "BDUSS")`）。
@@ -77,13 +75,9 @@ class TaskCookieStore(private val scope: String) : CookieManagerInterface {
         CacheManager.delete(storageKey(url))
     }
 
-    override fun cookieToMap(cookie: String): MutableMap<String, String> {
-        return CookieStore.cookieToMap(cookie)
-    }
+    override fun cookieToMap(cookie: String): MutableMap<String, String> = CookieStore.cookieToMap(cookie)
 
-    override fun mapToCookie(cookieMap: Map<String, String>?): String? {
-        return CookieStore.mapToCookie(cookieMap)
-    }
+    override fun mapToCookie(cookieMap: Map<String, String>?): String? = CookieStore.mapToCookie(cookieMap)
 
     companion object {
 

@@ -29,9 +29,7 @@ object ParagraphBubbleRenderer {
     const val SCHEME_PREFIX = "bubble://paragraph"
 
     /** 判断 URL 是否为气泡请求 */
-    fun isBubbleSrc(src: String): Boolean {
-        return src.startsWith(SCHEME_PREFIX)
-    }
+    fun isBubbleSrc(src: String): Boolean = src.startsWith(SCHEME_PREFIX)
 
     /** 根据缩放比例计算气泡渲染尺寸 */
     fun getSize(src: String): Size {
@@ -88,7 +86,7 @@ object ParagraphBubbleRenderer {
     private fun resolveColor(
         config: BubblePackageManager.Config,
         status: String,
-        overrideColor: String?
+        overrideColor: String?,
     ): String {
         val emphasis = status.equals("emphasis", true)
         val fallback = if (emphasis) {
@@ -111,20 +109,14 @@ object ParagraphBubbleRenderer {
         }.getOrDefault(fallback)
     }
 
-    private fun displayText(src: String): String {
-        return queryValue(src, "displayText")
-            .ifBlank { queryValue(src, "num") }
-    }
+    private fun displayText(src: String): String = queryValue(src, "displayText")
+        .ifBlank { queryValue(src, "num") }
 
-    private fun status(src: String): String {
-        return queryValue(src, "status").ifBlank { "normal" }
-    }
+    private fun status(src: String): String = queryValue(src, "status").ifBlank { "normal" }
 
-    private fun displayColor(src: String): String? {
-        return queryValue(src, "displayColor")
-            .ifBlank { queryValue(src, "color") }
-            .takeIf { it.isNotBlank() }
-    }
+    private fun displayColor(src: String): String? = queryValue(src, "displayColor")
+        .ifBlank { queryValue(src, "color") }
+        .takeIf { it.isNotBlank() }
 
     private fun queryValue(src: String, key: String): String {
         val query = src.substringAfter('?', "")
@@ -140,7 +132,7 @@ object ParagraphBubbleRenderer {
         val namePattern = names.joinToString("|") { Regex.escape(it) }
         val regex = Regex(
             """\$\{(?:$namePattern)\}|\$(?:$namePattern)\b|\{\{(?:$namePattern)\}\}""",
-            RegexOption.IGNORE_CASE
+            RegexOption.IGNORE_CASE,
         )
         return replace(regex) { value }
     }

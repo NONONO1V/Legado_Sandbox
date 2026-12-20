@@ -65,7 +65,7 @@ abstract class MobiBook(
             exth["date"] as? String ?: "",
             exth["description"] as? String ?: "",
             exth["subject"] as? List<String> ?: emptyList(),
-            exth["rights"] as? String ?: ""
+            exth["rights"] as? String ?: "",
         )
     }
 
@@ -85,9 +85,7 @@ abstract class MobiBook(
         }
     }
 
-    fun getRecord(index: Int): ByteBuffer {
-        return pdbFile.getRecordData(kf8BoundaryOffset + index)
-    }
+    fun getRecord(index: Int): ByteBuffer = pdbFile.getRecordData(kf8BoundaryOffset + index)
 
     fun getTextRecord(index: Int): ByteArray {
         if (index < 0 && index >= palmdoc.numTextRecords) {
@@ -154,10 +152,7 @@ abstract class MobiBook(
                 return n1.toLong()
             }
 
-            override fun available(): Int {
-                return available
-            }
-
+            override fun available(): Int = available
         }
     }
 
@@ -185,9 +180,7 @@ abstract class MobiBook(
         return byteArray.copyOfRange(0, byteArray.size - extraSize)
     }
 
-    fun getResource(index: Int): ByteBuffer {
-        return pdbFile.getRecordData(resourceStart + index)
-    }
+    fun getResource(index: Int): ByteBuffer = pdbFile.getRecordData(resourceStart + index)
 
     fun getNCX(): List<NCX>? {
         val indxIndex = mobi.indx
@@ -271,7 +264,7 @@ abstract class MobiBook(
         indxBuffer: ByteBuffer,
         tagx: TagxHeader,
         tagTable: List<TagxTag>,
-        idxtOffset: Int
+        idxtOffset: Int,
     ): IndexEntry {
         val array = indxBuffer.array()
 
@@ -351,9 +344,7 @@ abstract class MobiBook(
         return IndexEntry(label, tags, tagMap)
     }
 
-    private fun readIdxt(buffer: ByteBuffer, indxHeader: IndxHeader): IntArray {
-        return buffer.readUInt16Array(indxHeader.idxt + 4, indxHeader.numRecords)
-    }
+    private fun readIdxt(buffer: ByteBuffer, indxHeader: IndxHeader): IntArray = buffer.readUInt16Array(indxHeader.idxt + 4, indxHeader.numRecords)
 
     private fun readTagxTags(tagx: TagxHeader, tagxBuffer: ByteBuffer): List<TagxTag> {
         val numTags = (tagx.length - 12) / 4
@@ -416,7 +407,7 @@ abstract class MobiBook(
 
         return IndxHeader(
             magic, length, type, idxt, numRecords, encoding, language, total, ordt,
-            ligt, numLigt, numCncx
+            ligt, numLigt, numCncx,
         )
     }
 
@@ -442,5 +433,4 @@ abstract class MobiBook(
     companion object {
         private val emptyByteArrayInputStream = ByteArrayInputStream(ByteArray(0))
     }
-
 }

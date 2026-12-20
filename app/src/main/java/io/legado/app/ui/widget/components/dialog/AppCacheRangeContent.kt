@@ -56,7 +56,7 @@ fun AppCacheRangeContent(
         subtitle = bookName,
         buttons = {
             // 弹窗按钮行唯一口径：取消 Ghost 左 → sm → 确认 Primary 右
-                        TextButton(onClick = onDismiss) {
+            TextButton(onClick = onDismiss) {
                 Text(text = stringResource(R.string.cancel))
             }
             Spacer(modifier = Modifier.width(AppSpacing.sm))

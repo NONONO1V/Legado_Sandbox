@@ -19,7 +19,7 @@ interface RssReadRecordDao {
     fun getRecordsByOrigin(origin: String): List<RssReadRecord>
 
     @Query("select * from rssReadRecords where record = :record and origin = :origin")
-    fun getRecord( record: String, origin: String): RssReadRecord?
+    fun getRecord(record: String, origin: String): RssReadRecord?
 
     @Update
     fun update(vararg rssRecord: RssReadRecord)
@@ -35,5 +35,4 @@ interface RssReadRecordDao {
 
     @Query("delete from rssReadRecords where origin = :origin")
     fun deleteRecordsByOrigin(origin: String)
-
 }

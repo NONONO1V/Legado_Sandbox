@@ -55,5 +55,4 @@ interface DictRuleDao {
 
     @Query("delete from dictRules")
     fun deleteAll()
-
 }

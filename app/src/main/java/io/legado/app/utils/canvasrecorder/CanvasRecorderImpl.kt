@@ -32,9 +32,7 @@ class CanvasRecorderImpl : BaseCanvasRecorder() {
         }
     }
 
-    private fun canReconfigure(width: Int, height: Int): Boolean {
-        return bitmap!!.allocationByteCount >= width * height * 4
-    }
+    private fun canReconfigure(width: Int, height: Int): Boolean = bitmap!!.allocationByteCount >= width * height * 4
 
     override fun beginRecording(width: Int, height: Int): Canvas {
         init(width, height)
@@ -66,5 +64,4 @@ class CanvasRecorderImpl : BaseCanvasRecorder() {
         private val canvasPool = CanvasPool(2)
         private val bitmapPool = Glide.get(appCtx).bitmapPool
     }
-
 }

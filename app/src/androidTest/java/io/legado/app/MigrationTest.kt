@@ -34,7 +34,7 @@ class MigrationTest {
     val helper: MigrationTestHelper = MigrationTestHelper(
         InstrumentationRegistry.getInstrumentation(),
         AppDatabase::class.java.canonicalName,
-        FrameworkSQLiteOpenHelperFactory()
+        FrameworkSQLiteOpenHelperFactory(),
     )
 
     /**
@@ -52,7 +52,7 @@ class MigrationTest {
         Room.databaseBuilder(
             InstrumentationRegistry.getInstrumentation().targetContext,
             AppDatabase::class.java,
-            TEST_DB
+            TEST_DB,
         ).addMigrations(*ALL_MIGRATIONS)
             .build().apply {
                 openHelper.writableDatabase
@@ -78,7 +78,7 @@ class MigrationTest {
         Room.databaseBuilder(
             InstrumentationRegistry.getInstrumentation().targetContext,
             AppDatabase::class.java,
-            TEST_DB
+            TEST_DB,
         ).addMigrations(*ALL_MIGRATIONS)
             .build().apply {
                 openHelper.writableDatabase
@@ -111,7 +111,7 @@ class MigrationTest {
         Room.databaseBuilder(
             InstrumentationRegistry.getInstrumentation().targetContext,
             AppDatabase::class.java,
-            TEST_DB
+            TEST_DB,
         ).addMigrations(*ALL_MIGRATIONS)
             .build().apply {
                 openHelper.writableDatabase

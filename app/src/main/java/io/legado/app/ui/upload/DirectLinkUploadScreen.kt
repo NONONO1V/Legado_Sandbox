@@ -15,6 +15,7 @@
  * - RuleEditDialog: 规则编辑对话框
  */
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.upload
 
 import androidx.compose.foundation.layout.WindowInsets
@@ -30,10 +31,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -62,16 +60,13 @@ import java.text.SimpleDateFormat
 import java.util.*
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Button
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.Tab
@@ -82,7 +77,6 @@ import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Cloud
 import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.DeleteSweep
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Edit
@@ -151,75 +145,75 @@ fun DirectLinkUploadScreen(
         // 顶部应用栏
         topBar = {
             TopAppBar(
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    ),
-                    title = { Text(text = stringResource(R.string.direct_link_upload_config), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                    navigationIcon = {
-                        IconButton(onClick = onBackClick) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                ),
+                title = { Text(text = stringResource(R.string.direct_link_upload_config), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                navigationIcon = {
+                    IconButton(onClick = onBackClick) {
+                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                    }
+                },
+                // 右侧操作区：迁移自旧顶栏，菜单项与状态沿用本页既有变量
+                actions = {
+                    // 添加规则
+                    IconButton(onClick = { showAddDialog = true }) {
+                        Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.add))
+                    }
+                    Box {
+                        var showMenu by remember { mutableStateOf(false) }
+                        IconButton(onClick = { showMenu = true }) {
+                            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
                         }
-                    },
-                    // 右侧操作区：迁移自旧顶栏，菜单项与状态沿用本页既有变量
-                    actions = {
-                        // 添加规则
-                        IconButton(onClick = { showAddDialog = true }) {
-                            Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.add))
-                        }
-                        Box {
-                            var showMenu by remember { mutableStateOf(false) }
-                            IconButton(onClick = { showMenu = true }) {
-                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
-                            }
-                            DropdownMenu(
-                                expanded = showMenu,
-                                onDismissRequest = { showMenu = false },
-                            ) {
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.paste_rule)) },
-                                    leadingIcon = {
-                                        Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = null, tint = LocalContentColor.current)
-                                    },
-                                    onClick = {
-                                        val clip = clipboardManager.primaryClip
-                                        if (clip != null && clip.itemCount > 0) {
-                                            val json = clip.getItemAt(0).text?.toString() ?: ""
-                                            if (json.isNotBlank()) {
-                                                viewModel.pasteRule(json)
-                                            }
+                        DropdownMenu(
+                            expanded = showMenu,
+                            onDismissRequest = { showMenu = false },
+                        ) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.paste_rule)) },
+                                leadingIcon = {
+                                    Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = null, tint = LocalContentColor.current)
+                                },
+                                onClick = {
+                                    val clip = clipboardManager.primaryClip
+                                    if (clip != null && clip.itemCount > 0) {
+                                        val json = clip.getItemAt(0).text?.toString() ?: ""
+                                        if (json.isNotBlank()) {
+                                            viewModel.pasteRule(json)
                                         }
-                                        showMenu = false
-                                    },
-                                )
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.import_default_rule)) },
-                                    leadingIcon = {
-                                        Icon(imageVector = Icons.Outlined.Download, contentDescription = null, tint = LocalContentColor.current)
-                                    },
-                                    onClick = {
-                                        showImportDialog = true
-                                        showMenu = false
-                                    },
-                                )
-                                HorizontalDivider()
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.direct_link_clear_history)) },
-                                    leadingIcon = {
-                                        Icon(imageVector = Icons.Outlined.DeleteSweep, contentDescription = null, tint = MaterialTheme.colorScheme.error)
-                                    },
-                                    colors = MenuDefaults.itemColors(
-                                        textColor = MaterialTheme.colorScheme.error,
-                                        leadingIconColor = MaterialTheme.colorScheme.error,
-                                    ),
-                                    onClick = {
-                                        showClearDialog = true
-                                        showMenu = false
-                                    },
-                                )
-                            }
+                                    }
+                                    showMenu = false
+                                },
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.import_default_rule)) },
+                                leadingIcon = {
+                                    Icon(imageVector = Icons.Outlined.Download, contentDescription = null, tint = LocalContentColor.current)
+                                },
+                                onClick = {
+                                    showImportDialog = true
+                                    showMenu = false
+                                },
+                            )
+                            HorizontalDivider()
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.direct_link_clear_history)) },
+                                leadingIcon = {
+                                    Icon(imageVector = Icons.Outlined.DeleteSweep, contentDescription = null, tint = MaterialTheme.colorScheme.error)
+                                },
+                                colors = MenuDefaults.itemColors(
+                                    textColor = MaterialTheme.colorScheme.error,
+                                    leadingIconColor = MaterialTheme.colorScheme.error,
+                                ),
+                                onClick = {
+                                    showClearDialog = true
+                                    showMenu = false
+                                },
+                            )
                         }
-                    },
-                )
+                    }
+                },
+            )
         },
     ) { paddingValues ->
         // 主内容区域
@@ -335,73 +329,73 @@ fun DirectLinkUploadScreen(
                 // 测试中状态
                 is UploadState.Testing -> {
                     AlertDialog(
-    onDismissRequest = { },
-    title = {
-        Text(text = stringResource(R.string.direct_link_testing), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-    },
-    confirmButton = {
-        TextButton(onClick = { }) { Text(text = stringResource(R.string.confirm)) }
-    },
-    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-)
+                        onDismissRequest = { },
+                        title = {
+                            Text(text = stringResource(R.string.direct_link_testing), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+                        },
+                        text = {
+                        },
+                        confirmButton = {
+                            TextButton(onClick = { }) { Text(text = stringResource(R.string.confirm)) }
+                        },
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                    )
                 }
                 // 测试成功状态
                 is UploadState.TestSuccess -> {
                     AlertDialog(
-    onDismissRequest = {
+                        onDismissRequest = {
                             testingRule = null
                             viewModel.resetUploadState()
                         },
-    title = {
-        Text(text = stringResource(R.string.direct_link_test_success), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-    },
-    confirmButton = {
-        TextButton(
-                                        onClick = {
-                                            testingRule = null
-                                            viewModel.resetUploadState()
-                                        },
-                                        colors = ButtonDefaults.textButtonColors(
-                                            contentColor = MaterialTheme.colorScheme.primary,
-                                        ),
-                                    ) {
-                                        Text(text = stringResource(R.string.confirm))
-                                    }
-    },
-    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-)
+                        title = {
+                            Text(text = stringResource(R.string.direct_link_test_success), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+                        },
+                        text = {
+                        },
+                        confirmButton = {
+                            TextButton(
+                                onClick = {
+                                    testingRule = null
+                                    viewModel.resetUploadState()
+                                },
+                                colors = ButtonDefaults.textButtonColors(
+                                    contentColor = MaterialTheme.colorScheme.primary,
+                                ),
+                            ) {
+                                Text(text = stringResource(R.string.confirm))
+                            }
+                        },
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                    )
                 }
                 // 测试失败状态
                 is UploadState.TestError -> {
                     AlertDialog(
-    onDismissRequest = {
+                        onDismissRequest = {
                             testingRule = null
                             viewModel.resetUploadState()
                         },
-    title = {
-        Text(text = stringResource(R.string.direct_link_test_failed), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-    },
-    confirmButton = {
-        TextButton(
-                                        onClick = {
-                                            testingRule = null
-                                            viewModel.resetUploadState()
-                                        },
-                                        colors = ButtonDefaults.textButtonColors(
-                                            contentColor = MaterialTheme.colorScheme.primary,
-                                        ),
-                                    ) {
-                                        Text(text = stringResource(R.string.confirm))
-                                    }
-    },
-    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-)
+                        title = {
+                            Text(text = stringResource(R.string.direct_link_test_failed), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+                        },
+                        text = {
+                        },
+                        confirmButton = {
+                            TextButton(
+                                onClick = {
+                                    testingRule = null
+                                    viewModel.resetUploadState()
+                                },
+                                colors = ButtonDefaults.textButtonColors(
+                                    contentColor = MaterialTheme.colorScheme.primary,
+                                ),
+                            ) {
+                                Text(text = stringResource(R.string.confirm))
+                            }
+                        },
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                    )
                 }
                 // 其他状态(空闲等)
                 else -> {}
@@ -509,84 +503,82 @@ fun RuleCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
+            Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+                // 第一行:规则名称和操作按钮
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    // 规则名称（默认规则使用强调色+加粗，截断显示）
+                    Text(
+                        text = rule.summary,
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            fontFamily = LocalAppFonts.current.body,
+                            fontWeight = if (rule.isDefault) FontWeight.Bold else FontWeight.Normal,
+                            color = if (rule.isDefault) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.onSurface
+                            },
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
+                    )
 
-                    Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
-                        // 第一行:规则名称和操作按钮
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            // 规则名称（默认规则使用强调色+加粗，截断显示）
-                            Text(
-                                text = rule.summary,
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    fontFamily = LocalAppFonts.current.body,
-                                    fontWeight = if (rule.isDefault) FontWeight.Bold else FontWeight.Normal,
-                                    color = if (rule.isDefault) {
-                                        MaterialTheme.colorScheme.primary
-                                    } else {
-                                        MaterialTheme.colorScheme.onSurface
-                                    },
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.weight(1f),
-                            )
-
-                            // 操作菜单（Box 包裹确保 DropdownMenu 锚点正确对齐按钮）
-                            Box {
-                                IconButton(onClick = { showMenu = true }, modifier = Modifier.size(40.dp)) {
-                                    Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more), modifier = Modifier.size(24.dp))
-                                }
-
-                                DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
-                                    DropdownMenuItem(text = { Text(stringResource(R.string.direct_link_set_default)) }, leadingIcon = {
-                                            Icon(imageVector = Icons.Outlined.Star, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
-                                        }, onClick = { onSetDefault() })
-                                    DropdownMenuItem(text = { Text(stringResource(R.string.edit)) }, leadingIcon = {
-                                            Icon(imageVector = Icons.Outlined.Edit, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
-                                        }, onClick = { onEdit() })
-                                    DropdownMenuItem(text = { Text(stringResource(R.string.test)) }, leadingIcon = {
-                                            Icon(imageVector = Icons.Outlined.PlayArrow, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
-                                        }, onClick = { onTest() })
-                                    DropdownMenuItem(text = { Text(stringResource(R.string.direct_link_copy_rule)) }, leadingIcon = {
-                                            Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
-                                        }, onClick = { onCopy() })
-                                    HorizontalDivider()
-                                    DropdownMenuItem(text = { Text(stringResource(R.string.delete)) }, leadingIcon = {
-                                            Icon(imageVector = Icons.Outlined.DeleteSweep, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.error)
-                                        }, onClick = { onDelete() }, colors = MenuDefaults.itemColors(textColor = MaterialTheme.colorScheme.error, leadingIconColor = MaterialTheme.colorScheme.error, trailingIconColor = MaterialTheme.colorScheme.error))
-                                }
-                            }
+                    // 操作菜单（Box 包裹确保 DropdownMenu 锚点正确对齐按钮）
+                    Box {
+                        IconButton(onClick = { showMenu = true }, modifier = Modifier.size(40.dp)) {
+                            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more), modifier = Modifier.size(24.dp))
                         }
 
-                        // 第二行:上传统计信息(如果有上传记录)
-                        if (rule.uploadCount > 0) {
-                            Spacer(modifier = Modifier.height(4.dp))
-                            Row(
-                                horizontalArrangement = Arrangement.spacedBy(16.dp),
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.direct_link_upload_count, rule.uploadCount),
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        fontFamily = LocalAppFonts.current.body,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    ),
-                                )
-                                if (rule.lastUsedTime > 0) {
-                                    Text(
-                                        text = formatTime(rule.lastUsedTime, resources),
-                                        style = MaterialTheme.typography.bodySmall.copy(
-                                            fontFamily = LocalAppFonts.current.body,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        ),
-                                    )
-                                }
-                            }
+                        DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
+                            DropdownMenuItem(text = { Text(stringResource(R.string.direct_link_set_default)) }, leadingIcon = {
+                                Icon(imageVector = Icons.Outlined.Star, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
+                            }, onClick = { onSetDefault() })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.edit)) }, leadingIcon = {
+                                Icon(imageVector = Icons.Outlined.Edit, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
+                            }, onClick = { onEdit() })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.test)) }, leadingIcon = {
+                                Icon(imageVector = Icons.Outlined.PlayArrow, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
+                            }, onClick = { onTest() })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.direct_link_copy_rule)) }, leadingIcon = {
+                                Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
+                            }, onClick = { onCopy() })
+                            HorizontalDivider()
+                            DropdownMenuItem(text = { Text(stringResource(R.string.delete)) }, leadingIcon = {
+                                Icon(imageVector = Icons.Outlined.DeleteSweep, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.error)
+                            }, onClick = { onDelete() }, colors = MenuDefaults.itemColors(textColor = MaterialTheme.colorScheme.error, leadingIconColor = MaterialTheme.colorScheme.error, trailingIconColor = MaterialTheme.colorScheme.error))
                         }
                     }
+                }
 
+                // 第二行:上传统计信息(如果有上传记录)
+                if (rule.uploadCount > 0) {
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.direct_link_upload_count, rule.uploadCount),
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                fontFamily = LocalAppFonts.current.body,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            ),
+                        )
+                        if (rule.lastUsedTime > 0) {
+                            Text(
+                                text = formatTime(rule.lastUsedTime, resources),
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    fontFamily = LocalAppFonts.current.body,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                ),
+                            )
+                        }
+                    }
+                }
+            }
         }
     }
 }
@@ -671,33 +663,33 @@ fun HistoryCard(
     // 完整文件名对话框
     if (showFullFileNameDialog) {
         AlertDialog(
-    onDismissRequest = { showFullFileNameDialog = false },
-    title = {
-        Text(text = stringResource(R.string.direct_link_full_name), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-    },
-    confirmButton = {
-        TextButton(onClick = { showFullFileNameDialog = false }) { Text(text = stringResource(R.string.confirm)) }
-    },
-    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-)
+            onDismissRequest = { showFullFileNameDialog = false },
+            title = {
+                Text(text = stringResource(R.string.direct_link_full_name), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+            },
+            text = {
+            },
+            confirmButton = {
+                TextButton(onClick = { showFullFileNameDialog = false }) { Text(text = stringResource(R.string.confirm)) }
+            },
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        )
     }
 
     // 完整规则名对话框
     if (showFullRuleSummaryDialog) {
         AlertDialog(
-    onDismissRequest = { showFullRuleSummaryDialog = false },
-    title = {
-        Text(text = stringResource(R.string.direct_link_full_rule), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-    },
-    confirmButton = {
-        TextButton(onClick = { showFullRuleSummaryDialog = false }) { Text(text = stringResource(R.string.confirm)) }
-    },
-    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-)
+            onDismissRequest = { showFullRuleSummaryDialog = false },
+            title = {
+                Text(text = stringResource(R.string.direct_link_full_rule), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+            },
+            text = {
+            },
+            confirmButton = {
+                TextButton(onClick = { showFullRuleSummaryDialog = false }) { Text(text = stringResource(R.string.confirm)) }
+            },
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        )
     }
 
     Card(
@@ -707,232 +699,235 @@ fun HistoryCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
-
-                    Column {
-                        // 第一行:文件名、规则名、状态标记
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            // 文件名(长按查看完整名称)
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .pointerInput(history.fileName) {
-                                        detectTapGestures(
-                                            onLongPress = { showFullFileNameDialog = true },
-                                        )
-                                    },
-                            ) {
-                                // 成功/失败图标
-                                Icon(imageVector = if (history.success) {
-                                        Icons.Outlined.CheckCircle
-                                    } else {
-                                        Icons.Outlined.ErrorOutline
-                                    }, contentDescription = null, modifier = Modifier.size(20.dp), tint = if (history.success) {
-                                        MaterialTheme.colorScheme.primary
-                                    } else {
-                                        MaterialTheme.colorScheme.error
-                                    })
-                                Spacer(modifier = Modifier.width(8.dp))
-                                Text(
-                                    text = history.fileName,
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        fontFamily = LocalAppFonts.current.body,
-                                        fontWeight = FontWeight.Medium,
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                    ),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.weight(1f),
+            Column {
+                // 第一行:文件名、规则名、状态标记
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    // 文件名(长按查看完整名称)
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .weight(1f)
+                            .pointerInput(history.fileName) {
+                                detectTapGestures(
+                                    onLongPress = { showFullFileNameDialog = true },
                                 )
-                            }
+                            },
+                    ) {
+                        // 成功/失败图标
+                        Icon(
+                            imageVector = if (history.success) {
+                                Icons.Outlined.CheckCircle
+                            } else {
+                                Icons.Outlined.ErrorOutline
+                            },
+                            contentDescription = null,
+                            modifier = Modifier.size(20.dp),
+                            tint = if (history.success) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.error
+                            },
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = history.fileName,
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                fontFamily = LocalAppFonts.current.body,
+                                fontWeight = FontWeight.Medium,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
 
-                            // 右侧:规则名和状态标记
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                // 规则名称标签(长按查看完整名称)
-                                val displayRuleSummary = historyWithRule.getDisplayRuleSummary()
-                                if (displayRuleSummary.isNotBlank()) {
-                                    Box(
-                                        modifier = Modifier
-                                            .clip(RoundedCornerShape(appRadius()))
-                                            .background(MaterialTheme.colorScheme.primary)
-                                            .pointerInput(history.ruleSummary) {
-                                                detectTapGestures(
-                                                    onLongPress = { showFullRuleSummaryDialog = true },
-                                                )
-                                            },
-                                    ) {
-                                        Text(
-                                            text = displayRuleSummary,
-                                            style = MaterialTheme.typography.bodySmall.copy(
-                                                fontFamily = LocalAppFonts.current.body,
-                                                color = MaterialTheme.colorScheme.onPrimary,
-                                            ),
-                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
-                                        )
-                                    }
-                                    Spacer(modifier = Modifier.width(8.dp))
-                                }
-
-                                // 失败标记
-                                if (!history.success) {
-                                    Box(
-                                        modifier = Modifier
-                                            .clip(RoundedCornerShape(appRadius()))
-                                            .background(MaterialTheme.colorScheme.error),
-                                    ) {
-                                        Text(
-                                            text = stringResource(R.string.failed),
-                                            style = MaterialTheme.typography.bodySmall.copy(
-                                                fontFamily = LocalAppFonts.current.body,
-                                                color = MaterialTheme.colorScheme.error,
-                                            ),
-                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
-                                        )
-                                    }
-                                }
-                            }
-                        }
-
-                        // 第二行:文件大小和耗时
-                        Spacer(modifier = Modifier.height(8.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                            Text(
-                                text = formatFileSize(history.fileSize),
-                                style = MaterialTheme.typography.bodySmall.copy(
-                                    fontFamily = LocalAppFonts.current.body,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                ),
-                            )
-                            if (history.success) {
-                                Text(
-                                    text = stringResource(R.string.direct_link_duration, history.duration),
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        fontFamily = LocalAppFonts.current.body,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    ),
-                                )
-                            }
-                        }
-
-                        // 第三行:上传时间
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(imageVector = Icons.Outlined.Schedule, contentDescription = null, modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text(
-                                text = formatDateTime(history.uploadTime),
-                                style = MaterialTheme.typography.bodySmall.copy(
-                                    fontFamily = LocalAppFonts.current.body,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                ),
-                            )
-                        }
-
-                        // 第四行:下载链接(成功时显示)
-                        if (history.success && history.downloadUrl.isNotBlank()) {
-                            Spacer(modifier = Modifier.height(8.dp))
+                    // 右侧:规则名和状态标记
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        // 规则名称标签(长按查看完整名称)
+                        val displayRuleSummary = historyWithRule.getDisplayRuleSummary()
+                        if (displayRuleSummary.isNotBlank()) {
                             Box(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(appRadius()))
-                                    .background(MaterialTheme.colorScheme.surfaceVariant),
+                                    .background(MaterialTheme.colorScheme.primary)
+                                    .pointerInput(history.ruleSummary) {
+                                        detectTapGestures(
+                                            onLongPress = { showFullRuleSummaryDialog = true },
+                                        )
+                                    },
                             ) {
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(8.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
-                                    Icon(imageVector = Icons.Outlined.Link, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
-                                    Spacer(modifier = Modifier.width(8.dp))
-                                    Text(
-                                        text = history.downloadUrl,
-                                        style = MaterialTheme.typography.bodySmall.copy(
-                                            fontFamily = LocalAppFonts.current.body,
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                        ),
-                                        maxLines = 2,
-                                        overflow = TextOverflow.Ellipsis,
-                                        modifier = Modifier.weight(1f),
-                                    )
-                                }
+                                Text(
+                                    text = displayRuleSummary,
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        fontFamily = LocalAppFonts.current.body,
+                                        color = MaterialTheme.colorScheme.onPrimary,
+                                    ),
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                                )
                             }
+                            Spacer(modifier = Modifier.width(8.dp))
                         }
 
-                        // 第五行:错误信息(失败时显示)
-                        if (!history.success && !history.errorMsg.isNullOrBlank()) {
-                            Spacer(modifier = Modifier.height(8.dp))
+                        // 失败标记
+                        if (!history.success) {
                             Box(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(appRadius()))
                                     .background(MaterialTheme.colorScheme.error),
                             ) {
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(8.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
-                                    Icon(imageVector = Icons.Outlined.Warning, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.error)
-                                    Spacer(modifier = Modifier.width(8.dp))
-                                    Text(
-                                        text = history.errorMsg,
-                                        style = MaterialTheme.typography.bodySmall.copy(
-                                            fontFamily = LocalAppFonts.current.body,
-                                            color = MaterialTheme.colorScheme.error,
-                                        ),
-                                        modifier = Modifier.weight(1f),
-                                    )
-                                }
-                            }
-                        }
-
-                        // 第六行:操作按钮
-                        Spacer(modifier = Modifier.height(12.dp))
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.End,
-                        ) {
-                            // 复制链接按钮(成功时显示)
-                            if (history.success && history.downloadUrl.isNotBlank()) {
-                                TextButton(
-                                    onClick = onCopy,
-                                    colors = ButtonDefaults.textButtonColors(
-                                        contentColor = MaterialTheme.colorScheme.primary,
+                                Text(
+                                    text = stringResource(R.string.failed),
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        fontFamily = LocalAppFonts.current.body,
+                                        color = MaterialTheme.colorScheme.error,
                                     ),
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Outlined.ContentCopy,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(18.dp),
-                                        tint = LocalContentColor.current,
-                                    )
-                                    Spacer(modifier = Modifier.width(AppSpacing.xs))
-                                    Text(stringResource(R.string.direct_link_copy_link), maxLines = 1)
-                                }
-                            }
-                            // 删除按钮
-                            TextButton(
-                                onClick = onDelete,
-                                colors = ButtonDefaults.textButtonColors(
-                                    contentColor = MaterialTheme.colorScheme.error,
-                                ),
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.DeleteSweep,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(18.dp),
-                                    tint = LocalContentColor.current,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
                                 )
-                                Spacer(modifier = Modifier.width(AppSpacing.xs))
-                                Text(stringResource(R.string.delete), maxLines = 1)
                             }
                         }
                     }
+                }
 
+                // 第二行:文件大小和耗时
+                Spacer(modifier = Modifier.height(8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Text(
+                        text = formatFileSize(history.fileSize),
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            fontFamily = LocalAppFonts.current.body,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        ),
+                    )
+                    if (history.success) {
+                        Text(
+                            text = stringResource(R.string.direct_link_duration, history.duration),
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                fontFamily = LocalAppFonts.current.body,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            ),
+                        )
+                    }
+                }
+
+                // 第三行:上传时间
+                Spacer(modifier = Modifier.height(4.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(imageVector = Icons.Outlined.Schedule, contentDescription = null, modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text(
+                        text = formatDateTime(history.uploadTime),
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            fontFamily = LocalAppFonts.current.body,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        ),
+                    )
+                }
+
+                // 第四行:下载链接(成功时显示)
+                if (history.success && history.downloadUrl.isNotBlank()) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(appRadius()))
+                            .background(MaterialTheme.colorScheme.surfaceVariant),
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Icon(imageVector = Icons.Outlined.Link, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = history.downloadUrl,
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    fontFamily = LocalAppFonts.current.body,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                ),
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
+                    }
+                }
+
+                // 第五行:错误信息(失败时显示)
+                if (!history.success && !history.errorMsg.isNullOrBlank()) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(appRadius()))
+                            .background(MaterialTheme.colorScheme.error),
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Icon(imageVector = Icons.Outlined.Warning, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.error)
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = history.errorMsg,
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    fontFamily = LocalAppFonts.current.body,
+                                    color = MaterialTheme.colorScheme.error,
+                                ),
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
+                    }
+                }
+
+                // 第六行:操作按钮
+                Spacer(modifier = Modifier.height(12.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End,
+                ) {
+                    // 复制链接按钮(成功时显示)
+                    if (history.success && history.downloadUrl.isNotBlank()) {
+                        TextButton(
+                            onClick = onCopy,
+                            colors = ButtonDefaults.textButtonColors(
+                                contentColor = MaterialTheme.colorScheme.primary,
+                            ),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.ContentCopy,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                                tint = LocalContentColor.current,
+                            )
+                            Spacer(modifier = Modifier.width(AppSpacing.xs))
+                            Text(stringResource(R.string.direct_link_copy_link), maxLines = 1)
+                        }
+                    }
+                    // 删除按钮
+                    TextButton(
+                        onClick = onDelete,
+                        colors = ButtonDefaults.textButtonColors(
+                            contentColor = MaterialTheme.colorScheme.error,
+                        ),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.DeleteSweep,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp),
+                            tint = LocalContentColor.current,
+                        )
+                        Spacer(modifier = Modifier.width(AppSpacing.xs))
+                        Text(stringResource(R.string.delete), maxLines = 1)
+                    }
+                }
+            }
         }
     }
 }
@@ -963,40 +958,45 @@ fun RuleEditDialog(
     var compress by remember { mutableStateOf(rule?.compress ?: false) }
 
     AlertDialog(
-    onDismissRequest = onDismiss,
-    title = {
-        Text(text = stringResource(
-            if (rule == null) R.string.direct_link_add_rule else R.string.direct_link_edit_rule,
-        ), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-    },
-    dismissButton = {
-        TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.cancel)) }
-    },
-    confirmButton = {
-        Button(
-                        onClick = {
-                            // 创建新的规则对象
-                            val newRule = DirectLinkUploadRule(
-                                id = rule?.id ?: 0,
-                                uploadUrl = uploadUrl,
-                                downloadUrlRule = downloadUrlRule,
-                                summary = summary,
-                                compress = compress,
-                                isDefault = rule?.isDefault ?: false,
-                                sortOrder = rule?.sortOrder ?: 0,
-                            )
-                            onSave(newRule)
-                        },
-                        // 只有必填字段都填写后才能保存
-                        enabled = uploadUrl.isNotBlank() &&
-                            downloadUrlRule.isNotBlank() &&
-                            summary.isNotBlank(),
-                    ) { Text(text = stringResource(R.string.save)) }
-    },
-    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-)
+        onDismissRequest = onDismiss,
+        title = {
+            Text(
+                text = stringResource(
+                    if (rule == null) R.string.direct_link_add_rule else R.string.direct_link_edit_rule,
+                ),
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.primary,
+                maxLines = 2,
+            )
+        },
+        text = {
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.cancel)) }
+        },
+        confirmButton = {
+            Button(
+                onClick = {
+                    // 创建新的规则对象
+                    val newRule = DirectLinkUploadRule(
+                        id = rule?.id ?: 0,
+                        uploadUrl = uploadUrl,
+                        downloadUrlRule = downloadUrlRule,
+                        summary = summary,
+                        compress = compress,
+                        isDefault = rule?.isDefault ?: false,
+                        sortOrder = rule?.sortOrder ?: 0,
+                    )
+                    onSave(newRule)
+                },
+                // 只有必填字段都填写后才能保存
+                enabled = uploadUrl.isNotBlank() &&
+                    downloadUrlRule.isNotBlank() &&
+                    summary.isNotBlank(),
+            ) { Text(text = stringResource(R.string.save)) }
+        },
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+    )
 }
 
 /**

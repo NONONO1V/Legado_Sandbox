@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.dict.rule
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.WindowInsets
@@ -178,36 +179,36 @@ fun DictRuleScreen(
         topBar = {
             Column {
                 TopAppBar(
-                        colors = TopAppBarDefaults.topAppBarColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                        ),
-                        title = { Text(text = stringResource(R.string.dict_rule), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                        navigationIcon = {
-                                        IconButton(onClick = onBackClick) {
-                                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                                        }
-                                    },
-                        actions = {
-                                        IconButton(onClick = onAddClick) {
-                                            Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.create))
-                                        }
-                                        Box {
-                                            IconButton(onClick = { menuExpanded = true }) {
-                                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
-                                            }
-                                            DictRuleOverflowMenu(
-                                                expanded = menuExpanded,
-                                                onDismissRequest = { menuExpanded = false },
-                                                onImportLocalClick = onImportLocalClick,
-                                                onImportOnlineClick = onImportOnlineClick,
-                                                onImportQrClick = onImportQrClick,
-                                                onImportDefaultClick = onImportDefaultClick,
-                                                onContentQueryClick = onContentQueryClick,
-                                                onHelpClick = onHelpClick,
-                                            )
-                                        }
-                                    },
-                    )
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    ),
+                    title = { Text(text = stringResource(R.string.dict_rule), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                    navigationIcon = {
+                        IconButton(onClick = onBackClick) {
+                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        }
+                    },
+                    actions = {
+                        IconButton(onClick = onAddClick) {
+                            Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.create))
+                        }
+                        Box {
+                            IconButton(onClick = { menuExpanded = true }) {
+                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                            }
+                            DictRuleOverflowMenu(
+                                expanded = menuExpanded,
+                                onDismissRequest = { menuExpanded = false },
+                                onImportLocalClick = onImportLocalClick,
+                                onImportOnlineClick = onImportOnlineClick,
+                                onImportQrClick = onImportQrClick,
+                                onImportDefaultClick = onImportDefaultClick,
+                                onContentQueryClick = onContentQueryClick,
+                                onHelpClick = onHelpClick,
+                            )
+                        }
+                    },
+                )
                 AppSearchBar(
                     query = query,
                     onQueryChange = onQueryChange,
@@ -384,9 +385,9 @@ private fun DictRuleItem(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.xs)
-        .clip(MaterialTheme.shapes.small)
-        .background(MaterialTheme.colorScheme.surfaceContainerLow)
-        .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.xs),
+            .clip(MaterialTheme.shapes.small)
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (canDrag) {

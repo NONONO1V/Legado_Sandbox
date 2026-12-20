@@ -178,7 +178,6 @@ private fun SpeakEngineRow(
     state: ReadAloudPanelState,
     onAction: (ReadAloudPanelAction) -> Unit,
 ) {
-
     val engineDesc = stringResource(R.string.speak_engine)
     ListItem(
         headlineContent = {
@@ -209,7 +208,6 @@ private fun TransportRow(
     state: ReadAloudPanelState,
     onAction: (ReadAloudPanelAction) -> Unit,
 ) {
-
     val prevDesc = stringResource(
         if (state.skipByChapter) R.string.previous_chapter else R.string.read_aloud_prev_paragraph,
     )
@@ -232,9 +230,14 @@ private fun TransportRow(
         }
         IconButton(onClick = { onAction(ReadAloudPanelAction.PlayPause) }, modifier = Modifier.size(TransportButtonSize)) {
             // 暂停中（含未开播）画播放键，播放中画暂停键——旧版只看 pause 一个字段
-            Icon(imageVector = if (state.paused) Icons.Outlined.PlayArrow else Icons.Outlined.Pause, contentDescription = stringResource(
+            Icon(
+                imageVector = if (state.paused) Icons.Outlined.PlayArrow else Icons.Outlined.Pause,
+                contentDescription = stringResource(
                     if (state.paused) R.string.audio_play else R.string.pause,
-                ), modifier = Modifier.size(AppIcons.lg), tint = MaterialTheme.colorScheme.onBackground)
+                ),
+                modifier = Modifier.size(AppIcons.lg),
+                tint = MaterialTheme.colorScheme.onBackground,
+            )
         }
         IconButton(onClick = { onAction(ReadAloudPanelAction.Stop) }, modifier = Modifier.size(TransportButtonSize)) {
             Icon(imageVector = Icons.Outlined.CheckBoxOutlineBlank, contentDescription = stringResource(R.string.stop), modifier = Modifier.size(AppIcons.lg), tint = MaterialTheme.colorScheme.onBackground)
@@ -264,7 +267,6 @@ private fun TimerRow(
     onOpenTimerMode: () -> Unit,
     onAction: (ReadAloudPanelAction) -> Unit,
 ) {
-
     val timerText = if (state.timerByChapter > 0) {
         stringResource(R.string.timer_chapter, state.timerByChapter)
     } else {
@@ -279,9 +281,15 @@ private fun TimerRow(
         IconButton(onClick = { onAction(ReadAloudPanelAction.SaveTimerDefault) }) {
             Icon(imageVector = Icons.Outlined.Timer, contentDescription = stringResource(R.string.set_timer), tint = MaterialTheme.colorScheme.onBackground)
         }
-        Slider(value = value.coerceIn(0, READ_ALOUD_TIMER_MAX).toFloat(), onValueChange = { onValueChange(it.roundToInt()) }, modifier = Modifier
+        Slider(
+            value = value.coerceIn(0, READ_ALOUD_TIMER_MAX).toFloat(),
+            onValueChange = { onValueChange(it.roundToInt()) },
+            modifier = Modifier
                 .weight(1f)
-                .padding(horizontal = AppSpacing.xs), valueRange = 0f..READ_ALOUD_TIMER_MAX.toFloat(), onValueChangeFinished = onValueChangeFinished)
+                .padding(horizontal = AppSpacing.xs),
+            valueRange = 0f..READ_ALOUD_TIMER_MAX.toFloat(),
+            onValueChangeFinished = onValueChangeFinished,
+        )
         PanelTextButton(
             text = timerText,
             onClick = onOpenTimerMode,
@@ -298,7 +306,6 @@ private fun SpeedSection(
     onValueChangeFinished: () -> Unit,
     onAction: (ReadAloudPanelAction) -> Unit,
 ) {
-
     val fonts = LocalAppFonts.current
     val labelStyle = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onBackground, fontFamily = fonts.body)
     val enabled = !state.followSystem
@@ -335,9 +342,16 @@ private fun SpeedSection(
                 enabled = enabled,
                 onClick = { onAction(ReadAloudPanelAction.SpeedCommitted(value - 1)) },
             )
-            Slider(value = value.coerceIn(0, READ_ALOUD_SPEED_MAX).toFloat(), onValueChange = { onValueChange(it.roundToInt()) }, modifier = Modifier
+            Slider(
+                value = value.coerceIn(0, READ_ALOUD_SPEED_MAX).toFloat(),
+                onValueChange = { onValueChange(it.roundToInt()) },
+                modifier = Modifier
                     .weight(1f)
-                    .padding(horizontal = AppSpacing.xs), valueRange = 0f..READ_ALOUD_SPEED_MAX.toFloat(), enabled = enabled, onValueChangeFinished = onValueChangeFinished)
+                    .padding(horizontal = AppSpacing.xs),
+                valueRange = 0f..READ_ALOUD_SPEED_MAX.toFloat(),
+                enabled = enabled,
+                onValueChangeFinished = onValueChangeFinished,
+            )
             SpeedStepButton(
                 icon = Icons.Outlined.Add,
                 contentDescription = stringResource(R.string.tts_speech_add),
@@ -390,7 +404,6 @@ private fun PanelTextButton(
     text: String,
     onClick: () -> Unit,
 ) {
-
     Text(
         text = text,
         style = MaterialTheme.typography.bodyMedium.copy(
@@ -433,7 +446,6 @@ private fun PanelActionButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-
     Column(
         modifier = modifier
             .clip(RoundedCornerShape(appRadius()))

@@ -20,7 +20,6 @@ import androidx.core.graphics.toColorInt
 class DanmakuAdapter(private val mDanmakuView: IDanmakuView?) : BaseCacheStuffer.Proxy() {
     private var mDrawable: Drawable? = null
 
-
     override fun prepareDrawing(danmaku: BaseDanmaku, fromWorkerThread: Boolean) {
         if (danmaku.text is Spanned) { // 根据你的条件检查是否需要需要更新弹幕
             // FIXME 这里只是简单启个线程来加载远程url图片，请使用你自己的异步线程池，最好加上你的缓存池
@@ -55,23 +54,21 @@ class DanmakuAdapter(private val mDanmakuView: IDanmakuView?) : BaseCacheStuffer
         }
     }
 
-
     override fun releaseResource(danmaku: BaseDanmaku?) {
         // TODO 重要:清理含有ImageSpan的text中的一些占用内存的资源 例如drawable
     }
 
-
     private fun createSpannable(drawable: Drawable): SpannableStringBuilder {
         val text = "bitmap"
         val spannableStringBuilder = SpannableStringBuilder(text)
-        val span = ImageSpan(drawable) //ImageSpan.ALIGN_BOTTOM);
+        val span = ImageSpan(drawable) // ImageSpan.ALIGN_BOTTOM);
         spannableStringBuilder.setSpan(span, 0, text.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
         spannableStringBuilder.append("图文混排")
         spannableStringBuilder.setSpan(
             BackgroundColorSpan("#8A2233B1".toColorInt()),
             0,
             spannableStringBuilder.length,
-            Spannable.SPAN_INCLUSIVE_INCLUSIVE
+            Spannable.SPAN_INCLUSIVE_INCLUSIVE,
         )
         return spannableStringBuilder
     }

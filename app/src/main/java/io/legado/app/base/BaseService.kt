@@ -18,8 +18,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.sync.Semaphore
 import kotlin.coroutines.CoroutineContext
-import android.provider.Settings
-import androidx.annotation.RequiresApi
 
 abstract class BaseService : LifecycleService() {
 
@@ -32,7 +30,7 @@ abstract class BaseService : LifecycleService() {
         start: CoroutineStart = CoroutineStart.DEFAULT,
         executeContext: CoroutineContext = Dispatchers.Main,
         semaphore: Semaphore? = null,
-        block: suspend CoroutineScope.() -> T
+        block: suspend CoroutineScope.() -> T,
     ) = Coroutine.async(scope, context, start, executeContext, semaphore, block)
 
     @CallSuper
@@ -81,7 +79,6 @@ abstract class BaseService : LifecycleService() {
      * 开启前台服务并发送通知
      */
     open fun startForegroundNotification() {
-
     }
 
     /**
@@ -140,6 +137,7 @@ abstract class BaseService : LifecycleService() {
             LogUtils.e(simpleName, "请求权限失败: $it")
         }
     }
+
     /**
      * 检测悬浮窗权限
      */

@@ -25,7 +25,7 @@ class AndroidJsTest {
                     return URLEncoder.encode(value, "UTF-8").replace("+", "%20")
                         .replace("*", "%2A").replace("%7E", "~")
                 }
-            
+
                 function sign(stringToSign, accessKeySecret) {
                     var mac = Mac.getInstance('HmacSHA1');
                     mac.init(new SecretKeySpec(String(accessKeySecret + '&').getBytes("UTF-8"), "HmacSHA1"));
@@ -80,5 +80,4 @@ class AndroidJsTest {
         val result1 = RhinoScriptEngine.eval(jsMap1, bindings)
         Assert.assertEquals("3242532321", result1)
     }
-
 }

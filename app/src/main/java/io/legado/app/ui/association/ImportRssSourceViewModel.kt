@@ -200,5 +200,4 @@ class ImportRssSourceViewModel(app: Application) : BaseViewModel(app) {
             successLiveData.postValue(allSources.size)
         }
     }
-
 }

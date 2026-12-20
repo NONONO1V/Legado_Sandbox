@@ -1,4 +1,5 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.book.source.usedapi
 
 import androidx.compose.foundation.layout.WindowInsets
@@ -104,52 +105,54 @@ fun SourceUsedApiScreen(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             TopAppBar(
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    ),
-                    title = { Column {
-                                Text(text = stringResource(R.string.source_used_api), style = MaterialTheme.typography.titleLarge, maxLines = 1)
-                                Text(text = (uiState as? SourceUsedApiUiState.Ready)?.sourceName.orEmpty(), style = MaterialTheme.typography.labelSmall, maxLines = 1)
-                            } },
-                    navigationIcon = {
-                        IconButton(onClick = onBackClick) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                        }
-                    },
-                    actions = {
-                                IconButton(onClick = {
-                                    copyMode = !copyMode
-                                    context.toastOnUi(
-                                        if (copyMode) {
-                                            R.string.api_copy_mode_enabled
-                                        } else {
-                                            R.string.api_copy_mode_disabled
-                                        },
-                                    )
-                                }) {
-                                    Icon(
-                                        imageVector = Icons.Outlined.ContentCopy,
-                                        contentDescription = stringResource(R.string.copy),
-                                        // 复制模式开启才上强调色；未开启跟随默认图标色
-                                        tint = if (copyMode) {
-                                            accentColor
-                                        } else {
-                                            MaterialTheme.colorScheme.onSurfaceVariant
-                                        },
-                                    )
-                                }
-                                IconButton(onClick = {
-                                    if (searchVisible || searchKey.isNotEmpty()) {
-                                        searchKey = ""
-                                        searchVisible = false
-                                    } else {
-                                        searchVisible = true
-                                    }
-                                }) {
-                                    Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.action_search))
-                                }
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                ),
+                title = {
+                    Column {
+                        Text(text = stringResource(R.string.source_used_api), style = MaterialTheme.typography.titleLarge, maxLines = 1)
+                        Text(text = (uiState as? SourceUsedApiUiState.Ready)?.sourceName.orEmpty(), style = MaterialTheme.typography.labelSmall, maxLines = 1)
+                    }
+                },
+                navigationIcon = {
+                    IconButton(onClick = onBackClick) {
+                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                    }
+                },
+                actions = {
+                    IconButton(onClick = {
+                        copyMode = !copyMode
+                        context.toastOnUi(
+                            if (copyMode) {
+                                R.string.api_copy_mode_enabled
+                            } else {
+                                R.string.api_copy_mode_disabled
                             },
-                )
+                        )
+                    }) {
+                        Icon(
+                            imageVector = Icons.Outlined.ContentCopy,
+                            contentDescription = stringResource(R.string.copy),
+                            // 复制模式开启才上强调色；未开启跟随默认图标色
+                            tint = if (copyMode) {
+                                accentColor
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            },
+                        )
+                    }
+                    IconButton(onClick = {
+                        if (searchVisible || searchKey.isNotEmpty()) {
+                            searchKey = ""
+                            searchVisible = false
+                        } else {
+                            searchVisible = true
+                        }
+                    }) {
+                        Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.action_search))
+                    }
+                },
+            )
         },
     ) { paddingValues ->
         when (val state = uiState) {
@@ -367,61 +370,60 @@ private fun ApiUsageLocationsDialog(
     onLocate: (ApiUsageLocation) -> Unit,
 ) {
     AlertDialog(
-    onDismissRequest = onDismiss,
-    title = {
-        Text(text = stringResource(R.string.api_usage_locations, item.name), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                LazyColumn(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 400.dp),
-                ) {
-                    items(item.locations, key = { it.tabKey + it.fieldKey + it.snippet.hashCode() }) { location ->
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(appRadius()))
-                                .clickable(
-                                    interactionSource = null,
-                                    indication = ripple(color = MaterialTheme.colorScheme.onSurface),
-                                    onClick = { onLocate(location) },
-                                )
-                                // 面板自带 16dp 内边距，行内不再补横向 padding
-                                .padding(vertical = 10.dp),
-                            verticalAlignment = Alignment.Top,
-                        ) {
-                            Icon(imageVector = Icons.Outlined.ChevronRight, contentDescription = null, modifier = Modifier.padding(top = 2.dp), tint = accentColor)
-                            Spacer(Modifier.width(8.dp))
-                            Column {
-                                Text(
-                                    text = "${location.tabKey}.${location.fieldKey}",
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        fontFamily = LocalAppFonts.current.body,
-                                        fontWeight = FontWeight.Medium,
-                                    ),
-                                )
-                                Spacer(Modifier.height(2.dp))
-                                Text(
-                                    text = location.snippet,
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        color = secondaryTextColor,
-                                        fontFamily = LocalAppFonts.current.body,
-                                    ),
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            }
+        onDismissRequest = onDismiss,
+        title = {
+            Text(text = stringResource(R.string.api_usage_locations, item.name), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = 400.dp),
+            ) {
+                items(item.locations, key = { it.tabKey + it.fieldKey + it.snippet.hashCode() }) { location ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(appRadius()))
+                            .clickable(
+                                interactionSource = null,
+                                indication = ripple(color = MaterialTheme.colorScheme.onSurface),
+                                onClick = { onLocate(location) },
+                            )
+                            // 面板自带 16dp 内边距，行内不再补横向 padding
+                            .padding(vertical = 10.dp),
+                        verticalAlignment = Alignment.Top,
+                    ) {
+                        Icon(imageVector = Icons.Outlined.ChevronRight, contentDescription = null, modifier = Modifier.padding(top = 2.dp), tint = accentColor)
+                        Spacer(Modifier.width(8.dp))
+                        Column {
+                            Text(
+                                text = "${location.tabKey}.${location.fieldKey}",
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    fontFamily = LocalAppFonts.current.body,
+                                    fontWeight = FontWeight.Medium,
+                                ),
+                            )
+                            Spacer(Modifier.height(2.dp))
+                            Text(
+                                text = location.snippet,
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    color = secondaryTextColor,
+                                    fontFamily = LocalAppFonts.current.body,
+                                ),
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
                         }
                     }
                 }
-    },
-    confirmButton = {
-        TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.confirm)) }
-    },
-)
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.confirm)) }
+        },
+    )
 }
 
 /**
@@ -470,11 +472,16 @@ private fun CategoryHeader(
             ),
         )
         Spacer(Modifier.width(8.dp))
-        Icon(imageVector = if (collapsed) {
+        Icon(
+            imageVector = if (collapsed) {
                 Icons.Outlined.ExpandMore
             } else {
                 Icons.Outlined.ExpandLess
-            }, contentDescription = null, modifier = Modifier.size(18.dp), tint = secondaryTextColor)
+            },
+            contentDescription = null,
+            modifier = Modifier.size(18.dp),
+            tint = secondaryTextColor,
+        )
     }
 }
 

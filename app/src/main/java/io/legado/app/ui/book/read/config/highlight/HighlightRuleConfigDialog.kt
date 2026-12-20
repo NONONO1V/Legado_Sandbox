@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalFoundationApi::class)
+
 package io.legado.app.ui.book.read.config.highlight
 
 import androidx.compose.ui.graphics.Color
@@ -210,7 +211,6 @@ class HighlightRuleConfigDialog :
                     }
                 },
             ) {
-
                 val fonts = LocalAppFonts.current
 
                 Text(
@@ -430,52 +430,51 @@ class HighlightRuleConfigDialog :
             is PendingDialog.ItemMenu -> {
                 val rule = dialog.rule
                 AlertDialog(
-    onDismissRequest = { pendingDialog = null },
-    title = {
-        Text(text = rule.name.ifBlank { stringResource(R.string.highlight_rule_unnamed) }, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                            Column(modifier = Modifier.fillMaxWidth()) {
-                                ItemMenuRow(
-                                    icon = Icons.Outlined.Edit,
-                                    label = stringResource(R.string.edit),
-                                ) {
-                                    pendingDialog = null
-                                    editRule(rule)
-                                }
-                                ItemMenuRow(
-                                    icon = Icons.Outlined.ContentCopy,
-                                    label = stringResource(R.string.export),
-                                ) {
-                                    pendingDialog = null
-                                    showExportChooser(listOf(rule))
-                                }
-                                ItemMenuRow(
-                                    icon = Icons.Outlined.Share,
-                                    label = stringResource(R.string.share),
-                                ) {
-                                    pendingDialog = null
-                                    shareRules(listOf(rule))
-                                }
-                                ItemMenuRow(
-                                    icon = Icons.Outlined.Delete,
-                                    label = stringResource(R.string.delete),
-                                    destructive = true,
-                                ) {
-                                    pendingDialog = null
-                                    deleteRule(rule)
-                                }
+                    onDismissRequest = { pendingDialog = null },
+                    title = {
+                        Text(text = rule.name.ifBlank { stringResource(R.string.highlight_rule_unnamed) }, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+                    },
+                    text = {
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            ItemMenuRow(
+                                icon = Icons.Outlined.Edit,
+                                label = stringResource(R.string.edit),
+                            ) {
+                                pendingDialog = null
+                                editRule(rule)
                             }
-    },
-    confirmButton = {
-        TextButton(
-                                    onClick = { pendingDialog = null },
-                                ) {
-                                    Text(text = stringResource(R.string.cancel))
-                                }
-    },
-)
+                            ItemMenuRow(
+                                icon = Icons.Outlined.ContentCopy,
+                                label = stringResource(R.string.export),
+                            ) {
+                                pendingDialog = null
+                                showExportChooser(listOf(rule))
+                            }
+                            ItemMenuRow(
+                                icon = Icons.Outlined.Share,
+                                label = stringResource(R.string.share),
+                            ) {
+                                pendingDialog = null
+                                shareRules(listOf(rule))
+                            }
+                            ItemMenuRow(
+                                icon = Icons.Outlined.Delete,
+                                label = stringResource(R.string.delete),
+                                destructive = true,
+                            ) {
+                                pendingDialog = null
+                                deleteRule(rule)
+                            }
+                        }
+                    },
+                    confirmButton = {
+                        TextButton(
+                            onClick = { pendingDialog = null },
+                        ) {
+                            Text(text = stringResource(R.string.cancel))
+                        }
+                    },
+                )
             }
 
             null -> Unit
@@ -714,7 +713,6 @@ private fun ItemMenuRow(
     destructive: Boolean = false,
     onClick: () -> Unit,
 ) {
-
     val contentColor = if (destructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
     Row(
         modifier = Modifier
@@ -752,89 +750,86 @@ private fun HighlightRuleCard(
     onMoveUp: () -> Unit,
     onMoveDown: () -> Unit,
 ) {
-
     val fonts = LocalAppFonts.current
     val unnamedLabel = stringResource(R.string.highlight_rule_unnamed)
 
     ElevatedCard(
         modifier = Modifier.fillMaxWidth()
-        .combinedClickable(
-            enabled = true,
-            onClick = { (onEdit)?.invoke() },
-            onLongClick = onMore,
-        ),
+            .combinedClickable(
+                enabled = true,
+                onClick = { (onEdit)?.invoke() },
+                onLongClick = onMore,
+            ),
         // Sheet 背景是 surfaceContainerLow，卡片提高一档到 surfaceContainer 才能拉开层级
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
-
-                    Column(modifier = Modifier.fillMaxWidth()) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                text = rule.name.ifBlank { unnamedLabel },
-                                style = MaterialTheme.typography.bodyLarge.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontFamily = fonts.heading,
-                                    fontWeight = FontWeight.Medium,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.weight(1f),
-                            )
-                            Switch(checked = rule.enabled, onCheckedChange = onEnabledChange)
-                        }
-                        Text(
-                            text = rule.styleSummary(),
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                fontFamily = fonts.body,
-                            ),
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.padding(top = AppSpacing.xxs),
-                        )
-                        Text(
-                            text = buildRulePattern(rule),
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                fontFamily = fonts.body,
-                            ),
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.padding(top = AppSpacing.xxs),
-                        )
-                        HighlightRulePreviewBlock(
-                            rule = rule,
-                            modifier = Modifier.padding(top = AppSpacing.sm),
-                            minHeight = 0.dp,
-                            textSize = MaterialTheme.typography.bodyMedium.fontSize,
-                            contentPadding = AppSpacing.sm,
-                            containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                            showBorder = false,
-                            maxLines = 3,
-                        )
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(top = AppSpacing.sm),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Spacer(modifier = Modifier.weight(1f))
-                            IconButton(onClick = onEdit, modifier = Modifier.size(32.dp)) {
-                                Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.edit))
-                            }
-                            IconButton(onClick = onMore, modifier = Modifier.size(32.dp)) {
-                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
-                            }
-                            IconButton(onClick = onMoveUp, enabled = index > 0, modifier = Modifier.size(32.dp)) {
-                                Icon(imageVector = Icons.Outlined.ExpandLess, contentDescription = stringResource(R.string.highlight_rule_move_up))
-                            }
-                            IconButton(onClick = onMoveDown, enabled = index < lastIndex, modifier = Modifier.size(32.dp)) {
-                                Icon(imageVector = Icons.Outlined.ExpandMore, contentDescription = stringResource(R.string.highlight_rule_move_down))
-                            }
-                        }
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = rule.name.ifBlank { unnamedLabel },
+                        style = MaterialTheme.typography.bodyLarge.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontFamily = fonts.heading,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Switch(checked = rule.enabled, onCheckedChange = onEnabledChange)
+                }
+                Text(
+                    text = rule.styleSummary(),
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontFamily = fonts.body,
+                    ),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(top = AppSpacing.xxs),
+                )
+                Text(
+                    text = buildRulePattern(rule),
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontFamily = fonts.body,
+                    ),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(top = AppSpacing.xxs),
+                )
+                HighlightRulePreviewBlock(
+                    rule = rule,
+                    modifier = Modifier.padding(top = AppSpacing.sm),
+                    minHeight = 0.dp,
+                    textSize = MaterialTheme.typography.bodyMedium.fontSize,
+                    contentPadding = AppSpacing.sm,
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                    showBorder = false,
+                    maxLines = 3,
+                )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = AppSpacing.sm),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Spacer(modifier = Modifier.weight(1f))
+                    IconButton(onClick = onEdit, modifier = Modifier.size(32.dp)) {
+                        Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.edit))
                     }
-
+                    IconButton(onClick = onMore, modifier = Modifier.size(32.dp)) {
+                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                    }
+                    IconButton(onClick = onMoveUp, enabled = index > 0, modifier = Modifier.size(32.dp)) {
+                        Icon(imageVector = Icons.Outlined.ExpandLess, contentDescription = stringResource(R.string.highlight_rule_move_up))
+                    }
+                    IconButton(onClick = onMoveDown, enabled = index < lastIndex, modifier = Modifier.size(32.dp)) {
+                        Icon(imageVector = Icons.Outlined.ExpandMore, contentDescription = stringResource(R.string.highlight_rule_move_down))
+                    }
+                }
+            }
         }
     }
 }

@@ -20,10 +20,23 @@ import kotlinx.coroutines.runBlocking
  */
 class ReaderProvider : ContentProvider() {
     private enum class RequestCode {
-        SaveBookSource, SaveBookSources, DeleteBookSources, GetBookSource, GetBookSources,
-        SaveRssSource, SaveRssSources, DeleteRssSources, GetRssSource, GetRssSources,
-        SaveBook, GetBookshelf, RefreshToc, GetChapterList, GetBookContent, GetBookCover,
-        SaveBookProgress
+        SaveBookSource,
+        SaveBookSources,
+        DeleteBookSources,
+        GetBookSource,
+        GetBookSources,
+        SaveRssSource,
+        SaveRssSources,
+        DeleteRssSources,
+        GetRssSource,
+        GetRssSources,
+        SaveBook,
+        GetBookshelf,
+        RefreshToc,
+        GetChapterList,
+        GetBookContent,
+        GetBookCover,
+        SaveBookProgress,
     }
 
     private val postBodyKey = "json"
@@ -60,14 +73,14 @@ class ReaderProvider : ContentProvider() {
     override fun delete(
         uri: Uri,
         selection: String?,
-        selectionArgs: Array<String>?
+        selectionArgs: Array<String>?,
     ): Int {
         if (sMatcher.match(uri) < 0) return -1
         when (RequestCode.entries[sMatcher.match(uri)]) {
             RequestCode.DeleteBookSources -> BookSourceController.deleteSources(selection)
             RequestCode.DeleteRssSources -> BookSourceController.deleteSources(selection)
             else -> throw IllegalStateException(
-                "Unexpected value: " + RequestCode.entries[sMatcher.match(uri)].name
+                "Unexpected value: " + RequestCode.entries[sMatcher.match(uri)].name,
             )
         }
         return 0
@@ -104,7 +117,7 @@ class ReaderProvider : ContentProvider() {
                 }
 
                 else -> throw IllegalStateException(
-                    "Unexpected value: " + RequestCode.entries[sMatcher.match(uri)].name
+                    "Unexpected value: " + RequestCode.entries[sMatcher.match(uri)].name,
                 )
             }
         }
@@ -112,8 +125,11 @@ class ReaderProvider : ContentProvider() {
     }
 
     override fun query(
-        uri: Uri, projection: Array<String>?, selection: String?,
-        selectionArgs: Array<String>?, sortOrder: String?
+        uri: Uri,
+        projection: Array<String>?,
+        selection: String?,
+        selectionArgs: Array<String>?,
+        sortOrder: String?,
     ): Cursor? {
         val map: MutableMap<String, ArrayList<String>> = HashMap()
         uri.getQueryParameter("url")?.let {
@@ -125,27 +141,32 @@ class ReaderProvider : ContentProvider() {
         uri.getQueryParameter("path")?.let {
             map["path"] = arrayListOf(it)
         }
-        return if (sMatcher.match(uri) < 0) null else when (RequestCode.entries[sMatcher.match(uri)]) {
-            RequestCode.GetBookSource -> SimpleCursor(BookSourceController.getSource(map))
-            RequestCode.GetBookSources -> SimpleCursor(BookSourceController.sources)
-            RequestCode.GetRssSource -> SimpleCursor(RssSourceController.getSource(map))
-            RequestCode.GetRssSources -> SimpleCursor(RssSourceController.sources)
-            RequestCode.GetBookshelf -> SimpleCursor(BookController.bookshelf)
-            RequestCode.GetBookContent -> SimpleCursor(BookController.getBookContent(map))
-            RequestCode.RefreshToc -> SimpleCursor(BookController.refreshToc(map))
-            RequestCode.GetChapterList -> SimpleCursor(BookController.getChapterList(map))
-            RequestCode.GetBookCover -> SimpleCursor(BookController.getCover(map))
-            else -> throw IllegalStateException(
-                "Unexpected value: " + RequestCode.entries[sMatcher.match(uri)].name
-            )
+        return if (sMatcher.match(uri) < 0) {
+            null
+        } else {
+            when (RequestCode.entries[sMatcher.match(uri)]) {
+                RequestCode.GetBookSource -> SimpleCursor(BookSourceController.getSource(map))
+                RequestCode.GetBookSources -> SimpleCursor(BookSourceController.sources)
+                RequestCode.GetRssSource -> SimpleCursor(RssSourceController.getSource(map))
+                RequestCode.GetRssSources -> SimpleCursor(RssSourceController.sources)
+                RequestCode.GetBookshelf -> SimpleCursor(BookController.bookshelf)
+                RequestCode.GetBookContent -> SimpleCursor(BookController.getBookContent(map))
+                RequestCode.RefreshToc -> SimpleCursor(BookController.refreshToc(map))
+                RequestCode.GetChapterList -> SimpleCursor(BookController.getChapterList(map))
+                RequestCode.GetBookCover -> SimpleCursor(BookController.getCover(map))
+                else -> throw IllegalStateException(
+                    "Unexpected value: " + RequestCode.entries[sMatcher.match(uri)].name,
+                )
+            }
         }
     }
 
     override fun update(
-        uri: Uri, values: ContentValues?, selection: String?,
-        selectionArgs: Array<String>?
+        uri: Uri,
+        values: ContentValues?,
+        selection: String?,
+        selectionArgs: Array<String>?,
     ) = throw UnsupportedOperationException("Not yet implemented")
-
 
     /**
      * Simple inner class to deliver json callback data.
@@ -159,6 +180,5 @@ class ReaderProvider : ContentProvider() {
         init {
             addRow(arrayOf(mData))
         }
-
     }
 }

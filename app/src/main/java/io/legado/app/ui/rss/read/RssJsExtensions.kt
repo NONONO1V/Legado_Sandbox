@@ -37,24 +37,19 @@ import org.json.JSONObject
 import java.lang.ref.WeakReference
 import java.net.URL
 
-
 @Suppress("unused")
 open class RssJsExtensions(
     activity: AppCompatActivity?,
     source: BaseSource?,
-    val bookType: Int = 0
+    val bookType: Int = 0,
 ) : JsExtensions {
 
     val activityRef: WeakReference<AppCompatActivity> = WeakReference(activity)
     val sourceRef: WeakReference<BaseSource?> = WeakReference(source)
 
-    override fun getSource(): BaseSource? {
-        return sourceRef.get()
-    }
+    override fun getSource(): BaseSource? = sourceRef.get()
 
-    override fun getTag(): String? {
-        return getSource()?.getTag()
-    }
+    override fun getTag(): String? = getSource()?.getTag()
 
     @JavascriptInterface
     fun put(key: String, value: String): String {
@@ -63,9 +58,7 @@ open class RssJsExtensions(
     }
 
     @JavascriptInterface
-    fun get(key: String): String {
-        return getSource()?.get(key) ?: ""
-    }
+    fun get(key: String): String = getSource()?.get(key) ?: ""
 
     @JavascriptInterface
     @JvmOverloads
@@ -90,7 +83,6 @@ open class RssJsExtensions(
     fun showPhoto(src: String) {
         activityRef.get()?.showDialogFragment(PhotoDialog(src, getSource()?.getKey()))
     }
-
 
     @JavascriptInterface
     @JvmOverloads
@@ -162,7 +154,7 @@ open class RssJsExtensions(
                                     activity,
                                     singleTop,
                                     sourceUrl,
-                                    title
+                                    title,
                                 )
                             } else {
                                 activity.openUrl(sourceUrl)
@@ -190,33 +182,33 @@ open class RssJsExtensions(
                                 singleTop,
                                 sourceUrl,
                                 title,
-                                startHtml = startHtml
+                                startHtml = startHtml,
                             )
                         }
                         return@launch
                     }
-                    val rss =appDb.rssStarDao.get(sourceUrl, url)?.toRecord() ?: appDb.rssArticleDao.getByLink(sourceUrl, url)?.toRecord()
+                    val rss = appDb.rssStarDao.get(sourceUrl, url)?.toRecord() ?: appDb.rssArticleDao.getByLink(sourceUrl, url)?.toRecord()
                     val rssReadRecord = rss ?: RssReadRecord(
                         record = url,
                         title = title,
                         origin = sourceUrl,
-                        readTime = System.currentTimeMillis()
+                        readTime = System.currentTimeMillis(),
                     )
-                    appDb.rssReadRecordDao.insertRecord(rssReadRecord) //留下历史记录
+                    appDb.rssReadRecordDao.insertRecord(rssReadRecord) // 留下历史记录
                     withContext(Main) {
                         ReadRssActivity.start(
                             activity,
                             singleTop,
                             sourceUrl,
                             title,
-                            url
+                            url,
                         )
                     }
                 }
 
                 "search" -> {
                     title?.let {
-                        origin?.let { o  ->
+                        origin?.let { o ->
                             appDb.bookSourceDao.getBookSource(o)?.let { s ->
                                 searchBook(it, s)
                                 return@launch
@@ -252,7 +244,7 @@ open class RssJsExtensions(
                 book = ReadBook.book?.also {
                     chapter = appDb.bookChapterDao.getChapter(
                         it.bookUrl,
-                        ReadBook.durChapterIndex
+                        ReadBook.durChapterIndex,
                     )
                 }
             }
@@ -278,41 +270,24 @@ open class RssJsExtensions(
 
     @JavascriptInterface
     @JvmOverloads
-    fun setContent(content: Any?, baseUrl: String? = null): AnalyzeRule {
-        return analyzeRule.setContent(content, baseUrl)
-    }
+    fun setContent(content: Any?, baseUrl: String? = null): AnalyzeRule = analyzeRule.setContent(content, baseUrl)
 
     @JavascriptInterface
-    fun setBaseUrl(baseUrl: String?): AnalyzeRule {
-        return analyzeRule.setBaseUrl(baseUrl)
-    }
+    fun setBaseUrl(baseUrl: String?): AnalyzeRule = analyzeRule.setBaseUrl(baseUrl)
 
     @JavascriptInterface
-    fun setRedirectUrl(url: String): URL? {
-        return analyzeRule.setRedirectUrl(url)
-    }
+    fun setRedirectUrl(url: String): URL? = analyzeRule.setRedirectUrl(url)
 
     @JvmOverloads
-    fun getStringList(rule: String?, mContent: Any? = null, isUrl: Boolean = false): List<String>? {
-        return analyzeRule.getStringList(rule, mContent, isUrl)
-    }
+    fun getStringList(rule: String?, mContent: Any? = null, isUrl: Boolean = false): List<String>? = analyzeRule.getStringList(rule, mContent, isUrl)
 
     @JvmOverloads
-    fun getString(ruleStr: String?, mContent: Any? = null, isUrl: Boolean = false): String {
-        return analyzeRule.getString(ruleStr, mContent, isUrl)
-    }
+    fun getString(ruleStr: String?, mContent: Any? = null, isUrl: Boolean = false): String = analyzeRule.getString(ruleStr, mContent, isUrl)
 
     @JavascriptInterface
-    fun getString(ruleStr: String?, unescape: Boolean): String {
-        return analyzeRule.getString(ruleStr, unescape)
-    }
+    fun getString(ruleStr: String?, unescape: Boolean): String = analyzeRule.getString(ruleStr, unescape)
 
-    fun getElement(ruleStr: String): Any? {
-        return analyzeRule.getElement(ruleStr)
-    }
+    fun getElement(ruleStr: String): Any? = analyzeRule.getElement(ruleStr)
 
-    fun getElements(ruleStr: String): List<Any> {
-        return analyzeRule.getElements(ruleStr)
-    }
-
+    fun getElements(ruleStr: String): List<Any> = analyzeRule.getElements(ruleStr)
 }

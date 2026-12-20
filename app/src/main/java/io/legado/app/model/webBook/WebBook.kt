@@ -76,10 +76,8 @@ object WebBook {
         context: CoroutineContext = Dispatchers.IO,
         start: CoroutineStart = CoroutineStart.DEFAULT,
         executeContext: CoroutineContext = Dispatchers.Main,
-    ): Coroutine<ArrayList<SearchBook>> {
-        return Coroutine.async(scope, context, start = start, executeContext = executeContext) {
-            searchBookAwait(bookSource, key, page)
-        }
+    ): Coroutine<ArrayList<SearchBook>> = Coroutine.async(scope, context, start = start, executeContext = executeContext) {
+        searchBookAwait(bookSource, key, page)
     }
 
     /**
@@ -101,7 +99,7 @@ object WebBook {
         key: String,
         page: Int? = 1,
         filter: ((name: String, author: String, kind: String?) -> Boolean)? = null,
-        shouldBreak: ((size: Int) -> Boolean)? = null
+        shouldBreak: ((size: Int) -> Boolean)? = null,
     ): ArrayList<SearchBook> {
         FlowLogRecorder.setOperation(bookSource.bookSourceUrl, "搜索")
         // 单文件 JS 书源：脚本抓取，不走规则解析链
@@ -120,13 +118,13 @@ object WebBook {
             baseUrl = bookSource.bookSourceUrl,
             source = bookSource,
             ruleData = ruleData,
-            coroutineContext = currentCoroutineContext()
+            coroutineContext = currentCoroutineContext(),
         )
         analyzeUrl.localDebug = Debug.isLocalDebug(bookSource.bookSourceUrl)
         val checkJs = bookSource.loginCheckJs
         val res = kotlin.runCatching {
             analyzeUrl.getStrResponseAwait().let {
-                if (!checkJs.isNullOrBlank()) { //检测书源是否已登录
+                if (!checkJs.isNullOrBlank()) { // 检测书源是否已登录
                     analyzeUrl.evalJS(checkJs, it) as StrResponse
                 } else {
                     it
@@ -158,7 +156,7 @@ object WebBook {
             isSearch = true,
             isRedirect = res.raw.priorResponse?.isRedirect == true,
             filter = filter,
-            shouldBreak = shouldBreak
+            shouldBreak = shouldBreak,
         )
     }
 
@@ -178,10 +176,8 @@ object WebBook {
         url: String,
         page: Int? = 1,
         context: CoroutineContext = Dispatchers.IO,
-    ): Coroutine<List<SearchBook>> {
-        return Coroutine.async(scope, context) {
-            exploreBookAwait(bookSource, url, page)
-        }
+    ): Coroutine<List<SearchBook>> = Coroutine.async(scope, context) {
+        exploreBookAwait(bookSource, url, page)
     }
 
     /**
@@ -214,13 +210,13 @@ object WebBook {
             source = bookSource,
             ruleData = ruleData,
             coroutineContext = currentCoroutineContext(),
-            infoMap = exploreInfoMap
+            infoMap = exploreInfoMap,
         )
         analyzeUrl.localDebug = Debug.isLocalDebug(bookSource.bookSourceUrl)
         val checkJs = bookSource.loginCheckJs
         val res = kotlin.runCatching {
             analyzeUrl.getStrResponseAwait().let {
-                if (!checkJs.isNullOrBlank()) { //检测书源是否已登录
+                if (!checkJs.isNullOrBlank()) { // 检测书源是否已登录
                     analyzeUrl.evalJS(checkJs, it) as StrResponse
                 } else {
                     it
@@ -249,7 +245,7 @@ object WebBook {
             analyzeUrl = analyzeUrl,
             baseUrl = res.url,
             body = res.body,
-            isSearch = false
+            isSearch = false,
         )
     }
 
@@ -269,10 +265,8 @@ object WebBook {
         book: Book,
         context: CoroutineContext = Dispatchers.IO,
         canReName: Boolean = true,
-    ): Coroutine<Book> {
-        return Coroutine.async(scope, context) {
-            getBookInfoAwait(bookSource, book, canReName)
-        }
+    ): Coroutine<Book> = Coroutine.async(scope, context) {
+        getBookInfoAwait(bookSource, book, canReName)
     }
 
     /**
@@ -306,7 +300,7 @@ object WebBook {
                 baseUrl = book.bookUrl,
                 redirectUrl = book.bookUrl,
                 body = book.infoHtml,
-                canReName = canReName
+                canReName = canReName,
             )
         } else {
             val analyzeUrl = AnalyzeUrl(
@@ -314,13 +308,13 @@ object WebBook {
                 baseUrl = bookSource.bookSourceUrl,
                 source = bookSource,
                 ruleData = book,
-                coroutineContext = currentCoroutineContext()
+                coroutineContext = currentCoroutineContext(),
             )
             analyzeUrl.localDebug = Debug.isLocalDebug(bookSource.bookSourceUrl)
             val checkJs = bookSource.loginCheckJs
             val res = kotlin.runCatching {
                 analyzeUrl.getStrResponseAwait().let {
-                    if (!checkJs.isNullOrBlank()) { //检测书源是否已登录
+                    if (!checkJs.isNullOrBlank()) { // 检测书源是否已登录
                         analyzeUrl.evalJS(checkJs, it) as StrResponse
                     } else {
                         it
@@ -349,7 +343,7 @@ object WebBook {
                 baseUrl = book.bookUrl,
                 redirectUrl = res.url,
                 body = res.body,
-                canReName = canReName
+                canReName = canReName,
             )
         }
         return book
@@ -372,11 +366,9 @@ object WebBook {
         book: Book,
         runPerJs: Boolean = false,
         context: CoroutineContext = Dispatchers.IO,
-        isFromBookInfo : Boolean = false
-    ): Coroutine<List<BookChapter>> {
-        return Coroutine.async(scope, context) {
-            getChapterListAwait(bookSource, book, runPerJs,isFromBookInfo).getOrThrow()
-        }
+        isFromBookInfo: Boolean = false,
+    ): Coroutine<List<BookChapter>> = Coroutine.async(scope, context) {
+        getChapterListAwait(bookSource, book, runPerJs, isFromBookInfo).getOrThrow()
     }
 
     /**
@@ -389,19 +381,17 @@ object WebBook {
      * @param isFromBookInfo 是否从详情页跳转
      * @return 执行结果
      */
-    suspend fun runPreUpdateJs(bookSource: BookSource, book: Book, isFromBookInfo : Boolean = false): Result<Unit> {
-        return kotlin.runCatching {
-            val preUpdateJs = bookSource.ruleToc?.preUpdateJs
-            if (!preUpdateJs.isNullOrBlank()) {
-                AnalyzeRule(book, bookSource, true, isFromBookInfo)
-                    .setCoroutineContext(currentCoroutineContext())
-                    .setToastRuleType("TOC")
-                    .evalJS(preUpdateJs)
-            }
-        }.onFailure {
-            currentCoroutineContext().ensureActive()
-            AppLog.put("执行preUpdateJs规则失败 书源:${bookSource.bookSourceName}", it)
+    suspend fun runPreUpdateJs(bookSource: BookSource, book: Book, isFromBookInfo: Boolean = false): Result<Unit> = kotlin.runCatching {
+        val preUpdateJs = bookSource.ruleToc?.preUpdateJs
+        if (!preUpdateJs.isNullOrBlank()) {
+            AnalyzeRule(book, bookSource, true, isFromBookInfo)
+                .setCoroutineContext(currentCoroutineContext())
+                .setToastRuleType("TOC")
+                .evalJS(preUpdateJs)
         }
+    }.onFailure {
+        currentCoroutineContext().ensureActive()
+        AppLog.put("执行preUpdateJs规则失败 书源:${bookSource.bookSourceName}", it)
     }
 
     /**
@@ -423,7 +413,7 @@ object WebBook {
         bookSource: BookSource,
         book: Book,
         runPerJs: Boolean = false,
-        isFromBookInfo : Boolean = false
+        isFromBookInfo: Boolean = false,
     ): Result<List<BookChapter>> {
         FlowLogRecorder.setOperation(bookSource.bookSourceUrl, "目录")
         if (bookSource.isJsSource()) {
@@ -442,7 +432,7 @@ object WebBook {
                     baseUrl = book.tocUrl,
                     redirectUrl = book.tocUrl,
                     body = book.tocHtml,
-                    isFromBookInfo = isFromBookInfo
+                    isFromBookInfo = isFromBookInfo,
                 )
             } else {
                 val analyzeUrl = AnalyzeUrl(
@@ -450,13 +440,13 @@ object WebBook {
                     baseUrl = book.bookUrl,
                     source = bookSource,
                     ruleData = book,
-                    coroutineContext = currentCoroutineContext()
+                    coroutineContext = currentCoroutineContext(),
                 )
                 analyzeUrl.localDebug = Debug.isLocalDebug(bookSource.bookSourceUrl)
                 val checkJs = bookSource.loginCheckJs
                 val res = kotlin.runCatching {
                     analyzeUrl.getStrResponseAwait().let {
-                        if (!checkJs.isNullOrBlank()) { //检测书源是否已登录
+                        if (!checkJs.isNullOrBlank()) { // 检测书源是否已登录
                             analyzeUrl.evalJS(checkJs, it) as StrResponse
                         } else {
                             it
@@ -485,7 +475,7 @@ object WebBook {
                     baseUrl = book.tocUrl,
                     redirectUrl = res.url,
                     body = res.body,
-                    isFromBookInfo = isFromBookInfo
+                    isFromBookInfo = isFromBookInfo,
                 )
             }
         }.onFailure {
@@ -512,12 +502,12 @@ object WebBook {
         bookSource: BookSource,
         book: Book,
         runPerJs: Boolean = false,
-        isFromBookInfo: Boolean = false
+        isFromBookInfo: Boolean = false,
     ): Flow<PartialChapterList> {
         AppLog.putReaderDebug(
             "[TOC] getChapterListFlow入口A: bookUrl=${book.bookUrl}, " +
-                    "tocUrl='${book.tocUrl}', runPerJs=$runPerJs, " +
-                    "tocHtml.len=${book.tocHtml?.length ?: -1}"
+                "tocUrl='${book.tocUrl}', runPerJs=$runPerJs, " +
+                "tocHtml.len=${book.tocHtml?.length ?: -1}",
         )
         book.removeAllBookType()
         book.addType(bookSource.getBookType())
@@ -537,7 +527,7 @@ object WebBook {
         return if (book.bookUrl == book.tocUrl && !book.tocHtml.isNullOrEmpty()) {
             AppLog.putReaderDebug(
                 "[TOC] getChapterListFlow分支1: 直接从tocHtml分析(无网络), " +
-                        "body.len=${book.tocHtml?.length}"
+                    "body.len=${book.tocHtml?.length}",
             )
             BookChapterList.analyzeChapterListFlow(
                 bookSource = bookSource,
@@ -545,7 +535,7 @@ object WebBook {
                 baseUrl = book.tocUrl,
                 redirectUrl = book.tocUrl,
                 body = book.tocHtml,
-                isFromBookInfo = isFromBookInfo
+                isFromBookInfo = isFromBookInfo,
             )
         } else {
             val analyzeUrl = AnalyzeUrl(
@@ -553,7 +543,7 @@ object WebBook {
                 baseUrl = book.bookUrl,
                 source = bookSource,
                 ruleData = book,
-                coroutineContext = currentCoroutineContext()
+                coroutineContext = currentCoroutineContext(),
             )
             analyzeUrl.localDebug = Debug.isLocalDebug(bookSource.bookSourceUrl)
             val checkJs = bookSource.loginCheckJs
@@ -570,8 +560,8 @@ object WebBook {
             }.getOrElse { throwable ->
                 AppLog.putReaderDebug(
                     "[TOC] getChapterListFlow首次HTTP失败: 耗时${System.currentTimeMillis() - tHttp}ms, " +
-                            "err=${throwable.localizedMessage}",
-                    throwable
+                        "err=${throwable.localizedMessage}",
+                    throwable,
                 )
                 if (!checkJs.isNullOrBlank()) {
                     val errResponse = analyzeUrl.getErrStrResponse(throwable)
@@ -590,7 +580,7 @@ object WebBook {
             }
             AppLog.putReaderDebug(
                 "[TOC] getChapterListFlow首次HTTP完成: 耗时${System.currentTimeMillis() - tHttp}ms, " +
-                        "res.url='${res.url}', body.len=${res.body?.length ?: -1}, code=${res.code()}"
+                    "res.url='${res.url}', body.len=${res.body?.length ?: -1}, code=${res.code()}",
             )
             checkRedirect(bookSource, res)
             BookChapterList.analyzeChapterListFlow(
@@ -599,7 +589,7 @@ object WebBook {
                 baseUrl = book.tocUrl,
                 redirectUrl = res.url,
                 body = res.body,
-                isFromBookInfo = isFromBookInfo
+                isFromBookInfo = isFromBookInfo,
             )
         }
     }
@@ -630,16 +620,14 @@ object WebBook {
         start: CoroutineStart = CoroutineStart.DEFAULT,
         executeContext: CoroutineContext = Dispatchers.Main,
         semaphore: Semaphore? = null,
-    ): Coroutine<String> {
-        return Coroutine.async(
-            scope,
-            context,
-            start = start,
-            executeContext = executeContext,
-            semaphore = semaphore
-        ) {
-            getContentAwait(bookSource, book, bookChapter, nextChapterUrl, needSave)
-        }
+    ): Coroutine<String> = Coroutine.async(
+        scope,
+        context,
+        start = start,
+        executeContext = executeContext,
+        semaphore = semaphore,
+    ) {
+        getContentAwait(bookSource, book, bookChapter, nextChapterUrl, needSave)
     }
 
     /**
@@ -665,12 +653,16 @@ object WebBook {
         book: Book,
         bookChapter: BookChapter,
         nextChapterUrl: String? = null,
-        needSave: Boolean = true
+        needSave: Boolean = true,
     ): String {
         FlowLogRecorder.setOperation(bookSource.bookSourceUrl, "正文")
         if (bookSource.isJsSource()) {
             return JsSourceBook.getContentAwait(
-                bookSource, book, bookChapter, nextChapterUrl, needSave
+                bookSource,
+                book,
+                bookChapter,
+                nextChapterUrl,
+                needSave,
             )
         }
         val contentRule = bookSource.getContentRule()
@@ -691,7 +683,7 @@ object WebBook {
                 redirectUrl = bookChapter.getAbsoluteURL(),
                 body = book.tocHtml,
                 nextChapterUrl = nextChapterUrl,
-                needSave = needSave
+                needSave = needSave,
             )
         } else {
             val analyzeUrl = AnalyzeUrl(
@@ -700,16 +692,16 @@ object WebBook {
                 source = bookSource,
                 ruleData = book,
                 chapter = bookChapter,
-                coroutineContext = currentCoroutineContext()
+                coroutineContext = currentCoroutineContext(),
             )
             analyzeUrl.localDebug = Debug.isLocalDebug(bookSource.bookSourceUrl)
             val checkJs = bookSource.loginCheckJs
             val res = kotlin.runCatching {
                 analyzeUrl.getStrResponseAwait(
                     jsStr = contentRule.webJs,
-                    sourceRegex = contentRule.sourceRegex
+                    sourceRegex = contentRule.sourceRegex,
                 ).let {
-                    if (!checkJs.isNullOrBlank()) { //检测书源是否已登录
+                    if (!checkJs.isNullOrBlank()) { // 检测书源是否已登录
                         analyzeUrl.evalJS(checkJs, it) as StrResponse
                     } else {
                         it
@@ -740,7 +732,7 @@ object WebBook {
                 redirectUrl = res.url,
                 body = res.body,
                 nextChapterUrl = nextChapterUrl,
-                needSave = needSave
+                needSave = needSave,
             )
         }
     }
@@ -751,7 +743,7 @@ object WebBook {
         book: Book,
         bookChapter: BookChapter,
         nextChapterUrl: String? = null,
-        callback: LazyContentCallback? = null
+        callback: LazyContentCallback? = null,
     ): Pair<String, LazyContentManager?> {
         FlowLogRecorder.setOperation(bookSource.bookSourceUrl, "正文(懒加载)")
         val contentRule = bookSource.getContentRule()
@@ -773,7 +765,7 @@ object WebBook {
                 redirectUrl = bookChapter.getAbsoluteURL(),
                 body = book.tocHtml,
                 nextChapterUrl = nextChapterUrl,
-                callback = callback
+                callback = callback,
             )
         } else {
             val analyzeUrl = AnalyzeUrl(
@@ -782,14 +774,14 @@ object WebBook {
                 source = bookSource,
                 ruleData = book,
                 chapter = bookChapter,
-                coroutineContext = currentCoroutineContext()
+                coroutineContext = currentCoroutineContext(),
             )
             analyzeUrl.localDebug = Debug.isLocalDebug(bookSource.bookSourceUrl)
             val checkJs = bookSource.loginCheckJs
             val res = kotlin.runCatching {
                 analyzeUrl.getStrResponseAwait(
                     jsStr = contentRule.webJs,
-                    sourceRegex = contentRule.sourceRegex
+                    sourceRegex = contentRule.sourceRegex,
                 ).let {
                     if (!checkJs.isNullOrBlank()) {
                         analyzeUrl.evalJS(checkJs, it) as StrResponse
@@ -823,7 +815,7 @@ object WebBook {
                 redirectUrl = res.url,
                 body = res.body,
                 nextChapterUrl = nextChapterUrl,
-                callback = callback
+                callback = callback,
             )
         }
     }
@@ -881,9 +873,10 @@ object WebBook {
         return kotlin.runCatching {
             currentCoroutineContext().ensureActive()
             searchBookAwait(
-                bookSource, name,
+                bookSource,
+                name,
                 filter = { fName, fAuthor, _ -> fName == name && fAuthor == author },
-                shouldBreak = { it > 0 }
+                shouldBreak = { it > 0 },
             ).firstOrNull()?.let { searchBook ->
                 currentCoroutineContext().ensureActive()
                 return@runCatching searchBook.toBook()
@@ -911,5 +904,4 @@ object WebBook {
             }
         }
     }
-
 }

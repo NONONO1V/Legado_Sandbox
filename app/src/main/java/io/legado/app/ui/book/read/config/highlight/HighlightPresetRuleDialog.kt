@@ -127,57 +127,55 @@ private fun PresetRuleCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
-
-                    Column(modifier = Modifier.fillMaxWidth()) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = item.name,
-                                    style = MaterialTheme.typography.bodyLarge.copy(
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        fontFamily = fonts.heading,
-                                    ),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                                Text(
-                                    text = item.displayPattern(),
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        fontFamily = fonts.body,
-                                    ),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.padding(top = AppSpacing.xxs),
-                                )
-                            }
-                            FilledIconButton(
-                                onClick = onAdd,
-                                modifier = Modifier.size(32.dp),
-                            ) {
-                                Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.add), tint = MaterialTheme.colorScheme.onPrimary)
-                            }
-                        }
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = stringResource(R.string.preview),
+                            text = item.name,
+                            style = MaterialTheme.typography.bodyLarge.copy(
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontFamily = fonts.heading,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        Text(
+                            text = item.displayPattern(),
                             style = MaterialTheme.typography.bodySmall.copy(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 fontFamily = fonts.body,
                             ),
-                            modifier = Modifier.padding(top = AppSpacing.sm),
-                        )
-                        HighlightRulePreviewBlock(
-                            rule = item,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.padding(top = AppSpacing.xxs),
-                            minHeight = 0.dp,
-                            textSize = MaterialTheme.typography.bodyMedium.fontSize,
-                            contentPadding = AppSpacing.sm,
-                            containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                            showBorder = false,
-                            maxLines = 3,
                         )
                     }
-
+                    FilledIconButton(
+                        onClick = onAdd,
+                        modifier = Modifier.size(32.dp),
+                    ) {
+                        Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.add), tint = MaterialTheme.colorScheme.onPrimary)
+                    }
+                }
+                Text(
+                    text = stringResource(R.string.preview),
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontFamily = fonts.body,
+                    ),
+                    modifier = Modifier.padding(top = AppSpacing.sm),
+                )
+                HighlightRulePreviewBlock(
+                    rule = item,
+                    modifier = Modifier.padding(top = AppSpacing.xxs),
+                    minHeight = 0.dp,
+                    textSize = MaterialTheme.typography.bodyMedium.fontSize,
+                    contentPadding = AppSpacing.sm,
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                    showBorder = false,
+                    maxLines = 3,
+                )
+            }
         }
     }
 }

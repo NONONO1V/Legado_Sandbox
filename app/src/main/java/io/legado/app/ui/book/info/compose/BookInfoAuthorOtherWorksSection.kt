@@ -266,7 +266,6 @@ private fun AuthorOtherWorksStateLine(
     text: String,
     modifier: Modifier = Modifier,
 ) {
-
     Text(
         text = text,
         modifier = modifier

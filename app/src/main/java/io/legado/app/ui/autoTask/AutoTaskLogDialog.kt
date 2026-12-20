@@ -1,8 +1,8 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.autoTask
 import androidx.compose.material3.ExperimentalMaterial3Api
 
-import android.os.Bundle
 import android.view.ViewGroup
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
@@ -79,24 +79,24 @@ private fun AutoTaskLogContent(
 
     Column(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         TopAppBar(
-                title = { Text(text = title, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                navigationIcon = {
-                        IconButton(onClick = onDismiss) {
-                            Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
-                        }
-                    },
-                actions = {
-                        IconButton(onClick = {
-                            AutoTask.update(taskId) {
-                                it.copy(lastLog = null, lastError = null, lastResult = null)
-                            }
-                            message = notRunText
-                            lastRunAt = 0L
-                        }) {
-                            Icon(imageVector = Icons.Outlined.FormatClear, contentDescription = stringResource(R.string.clear))
-                        }
-                    },
-            )
+            title = { Text(text = title, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+            navigationIcon = {
+                IconButton(onClick = onDismiss) {
+                    Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                }
+            },
+            actions = {
+                IconButton(onClick = {
+                    AutoTask.update(taskId) {
+                        it.copy(lastLog = null, lastError = null, lastResult = null)
+                    }
+                    message = notRunText
+                    lastRunAt = 0L
+                }) {
+                    Icon(imageVector = Icons.Outlined.FormatClear, contentDescription = stringResource(R.string.clear))
+                }
+            },
+        )
         Column(
             modifier = Modifier
                 .fillMaxWidth()

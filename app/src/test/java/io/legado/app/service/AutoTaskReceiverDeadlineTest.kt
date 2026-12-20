@@ -18,9 +18,13 @@ class AutoTaskReceiverDeadlineTest {
         val count = AtomicInteger()
         try {
             val guard = AutoTaskReceiverDeadline(
-                finish = { count.incrementAndGet(); completed.countDown() },
+                finish = {
+                    count.incrementAndGet()
+                    completed.countDown()
+                },
                 onTimeout = { timedOut.countDown() },
-                timeoutMs = 20, timer = timer,
+                timeoutMs = 20,
+                timer = timer,
             )
             // Deliberately never complete the worker; the watchdog runs independently.
             assertTrue(completed.await(3, TimeUnit.SECONDS))
@@ -40,8 +44,12 @@ class AutoTaskReceiverDeadlineTest {
         val count = AtomicInteger()
         val timedOut = AtomicInteger()
         try {
-            val guard = AutoTaskReceiverDeadline({ count.incrementAndGet() }, { timedOut.incrementAndGet() },
-                timeoutMs = 60_000, timer = timer)
+            val guard = AutoTaskReceiverDeadline(
+                { count.incrementAndGet() },
+                { timedOut.incrementAndGet() },
+                timeoutMs = 60_000,
+                timer = timer,
+            )
             assertFalse(guard.isFinished)
             guard.complete()
             guard.complete()
@@ -58,8 +66,15 @@ class AutoTaskReceiverDeadlineTest {
         val timer = Executors.newSingleThreadScheduledExecutor()
         val count = AtomicInteger()
         try {
-            val guard = AutoTaskReceiverDeadline({ count.incrementAndGet(); error("callback failure") }, {},
-                timeoutMs = 60_000, timer = timer)
+            val guard = AutoTaskReceiverDeadline(
+                {
+                    count.incrementAndGet()
+                    error("callback failure")
+                },
+                {},
+                timeoutMs = 60_000,
+                timer = timer,
+            )
             guard.complete()
             guard.complete()
             assertEquals(1, count.get())

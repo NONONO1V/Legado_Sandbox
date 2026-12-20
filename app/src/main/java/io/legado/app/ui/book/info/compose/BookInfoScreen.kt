@@ -1,4 +1,5 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.book.info.compose
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.Scaffold
@@ -76,7 +77,6 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.IconButton
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.ui.graphics.Color
@@ -136,7 +136,6 @@ fun BookInfoScreen(
     actions: BookInfoActions,
     modifier: Modifier = Modifier,
 ) {
-
     // 当前简介 TextView（文本形态才有），供根布局在按下时清选中态——
     // 对应旧宿主 dispatchTouchEvent 的 initIntroView + currentFocus 判定。
     // 持 MutableState 本身（不用 by 委托）：简介分支要往这里注册/反注册，
@@ -171,23 +170,23 @@ fun BookInfoScreen(
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
             topBar = {
                 TopAppBar(
-                        colors = TopAppBarDefaults.topAppBarColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                        ),
-                        // 旧版 TitleBar 的 app:title="@string/book_info"：静态「书籍信息」
-                        title = { Text(text = stringResource(R.string.book_info), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                        navigationIcon = {
-                            IconButton(onClick = actions.onBackClick) {
-                                Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                            }
-                        },
-                        // 旧 book_info.xml 19 个可动作项（3 项 ifRoom 图标 + 16 项 overflow），
-                        // 详见 BookInfoTopBarActions；迁移到 M3 TopAppBar 时不能漏挂此槽位，
-                        // 漏挂会让右侧自定义按钮 / 编辑 / 分享 / 更多图标全部消失。
-                        actions = {
-                            BookInfoTopBarActions(controller = controller, actions = actions)
-                        },
-                    )
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    ),
+                    // 旧版 TitleBar 的 app:title="@string/book_info"：静态「书籍信息」
+                    title = { Text(text = stringResource(R.string.book_info), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                    navigationIcon = {
+                        IconButton(onClick = actions.onBackClick) {
+                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        }
+                    },
+                    // 旧 book_info.xml 19 个可动作项（3 项 ifRoom 图标 + 16 项 overflow），
+                    // 详见 BookInfoTopBarActions；迁移到 M3 TopAppBar 时不能漏挂此槽位，
+                    // 漏挂会让右侧自定义按钮 / 编辑 / 分享 / 更多图标全部消失。
+                    actions = {
+                        BookInfoTopBarActions(controller = controller, actions = actions)
+                    },
+                )
             },
             // 方向三：底部操作栏常驻，横竖屏同一布局（旧横屏双栏与内嵌动作栏已删除）
             bottomBar = { BookInfoBottomBar(controller = controller, actions = actions) },
@@ -295,7 +294,6 @@ private fun BookInfoHeader(
     actions: BookInfoActions,
     modifier: Modifier = Modifier,
 ) {
-
     val fonts = LocalAppFonts.current
     val book = controller.book ?: return
     Column(modifier = modifier.fillMaxWidth()) {
@@ -454,7 +452,6 @@ private fun BookInfoIntroCard(
     onToggle: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-
     val fonts = LocalAppFonts.current
     // 书籍未加载：旧 showBookIntro 尚未执行，整卡不渲染
     if (book == null) return
@@ -559,135 +556,137 @@ private fun BookInfoInfoPanel(
     val showRow2 = group != null || tag != null
     Surface(
         modifier = modifier
-        .padding(horizontal = AppDimens.screenPadding)
-        .padding(top = AppSpacing.sm, bottom = AppSpacing.sm),
+            .padding(horizontal = AppDimens.screenPadding)
+            .padding(top = AppSpacing.sm, bottom = AppSpacing.sm),
         color = MaterialTheme.colorScheme.surfaceContainer,
         shape = MaterialTheme.shapes.medium,
     ) {
         Column {
-
-        if (row1Title != null) {
-            ListItem(
-                headlineContent = {
-                    Text(
-                        text = row1Title,
-                        style = MaterialTheme.typography.bodyMedium.copy(
-                            color = MaterialTheme.colorScheme.onSurface,
-                            fontWeight = FontWeight.Medium,
-                        ),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                },
-                supportingContent = (row1Subtitle)?.takeIf { it.isNotBlank() }?.let { sub -> {
-                    Text(
-                        text = sub,
-                        style = MaterialTheme.typography.bodySmall.copy(
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        ),
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                } },
-                leadingContent = {
-                    Icon(
-                        imageVector = if (showTocEntry) Icons.Outlined.Navigation else Icons.Outlined.History,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(AppIcons.md),
-                    )
-                },
-                trailingContent = {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        if (readRecord != null) {
-                        TextButton(onClick = actions.onReadRecordClick, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.view_read_record)) }
-                    }
-                    }
-                },
-                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                modifier = Modifier.clickable(
-                    enabled = true,
-                    onClick = { (if (showTocEntry) actions.onTocClick else null)?.invoke() },
-                ),
-            )
-        }
-        if (showRow2) {
-            ListItem(
-                headlineContent = {
-                    Text(
-                        text = group ?: stringResource(R.string.no_group),
-                        style = MaterialTheme.typography.bodyMedium.copy(
-                            color = MaterialTheme.colorScheme.onSurface,
-                            fontWeight = FontWeight.Medium,
-                        ),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                },
-                supportingContent = (tag)?.takeIf { it.isNotBlank() }?.let { sub -> {
-                    Text(
-                        text = sub,
-                        style = MaterialTheme.typography.bodySmall.copy(
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        ),
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                } },
-                leadingContent = {
-                    Icon(
-                        imageVector = Icons.Outlined.LibraryBooks,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(AppIcons.md),
-                    )
-                },
-                trailingContent = {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        if (tag != null) {
-                        TextButton(onClick = actions.onSetTagClick, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.set_book_tag)) }
-                    }
-                    }
-                },
-                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                modifier = Modifier.clickable(
-                    enabled = true,
-                    onClick = { (actions.onChangeGroupClick)?.invoke() },
-                ),
-            )
-        }
-        ListItem(
-            headlineContent = {
-                Text(
-                    text = stringResource(R.string.origin_show, book.originName),
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        color = MaterialTheme.colorScheme.onSurface,
-                        fontWeight = FontWeight.Medium,
+            if (row1Title != null) {
+                ListItem(
+                    headlineContent = {
+                        Text(
+                            text = row1Title,
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontWeight = FontWeight.Medium,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
+                    supportingContent = (row1Subtitle)?.takeIf { it.isNotBlank() }?.let { sub ->
+                        {
+                            Text(
+                                text = sub,
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                ),
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    },
+                    leadingContent = {
+                        Icon(
+                            imageVector = if (showTocEntry) Icons.Outlined.Navigation else Icons.Outlined.History,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(AppIcons.md),
+                        )
+                    },
+                    trailingContent = {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            if (readRecord != null) {
+                                TextButton(onClick = actions.onReadRecordClick, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.view_read_record)) }
+                            }
+                        }
+                    },
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                    modifier = Modifier.clickable(
+                        enabled = true,
+                        onClick = { (if (showTocEntry) actions.onTocClick else null)?.invoke() },
                     ),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
                 )
-            },
-            leadingContent = {
-                Icon(
-                    imageVector = Icons.Outlined.Public,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(AppIcons.md),
+            }
+            if (showRow2) {
+                ListItem(
+                    headlineContent = {
+                        Text(
+                            text = group ?: stringResource(R.string.no_group),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontWeight = FontWeight.Medium,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
+                    supportingContent = (tag)?.takeIf { it.isNotBlank() }?.let { sub ->
+                        {
+                            Text(
+                                text = sub,
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                ),
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    },
+                    leadingContent = {
+                        Icon(
+                            imageVector = Icons.Outlined.LibraryBooks,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(AppIcons.md),
+                        )
+                    },
+                    trailingContent = {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            if (tag != null) {
+                                TextButton(onClick = actions.onSetTagClick, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.set_book_tag)) }
+                            }
+                        }
+                    },
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                    modifier = Modifier.clickable(
+                        enabled = true,
+                        onClick = { (actions.onChangeGroupClick)?.invoke() },
+                    ),
                 )
-            },
-            trailingContent = {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = actions.onChangeSourceClick, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.change_origin)) }
-
-                }
-            },
-            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-            modifier = Modifier.clickable(
-                enabled = true,
-                onClick = { (actions.onOriginClick)?.invoke() },
-            ),
-        )
+            }
+            ListItem(
+                headlineContent = {
+                    Text(
+                        text = stringResource(R.string.origin_show, book.originName),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
+                leadingContent = {
+                    Icon(
+                        imageVector = Icons.Outlined.Public,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(AppIcons.md),
+                    )
+                },
+                trailingContent = {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        TextButton(onClick = actions.onChangeSourceClick, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.change_origin)) }
+                    }
+                },
+                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                modifier = Modifier.clickable(
+                    enabled = true,
+                    onClick = { (actions.onOriginClick)?.invoke() },
+                ),
+            )
         }
     }
 }
@@ -720,7 +719,6 @@ private fun BookInfoBottomBar(
     actions: BookInfoActions,
     modifier: Modifier = Modifier,
 ) {
-
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -749,11 +747,15 @@ private fun BookInfoBottomBar(
                 inBookshelf = controller.inBookshelf,
                 onClick = actions.onShelfClick,
             )
-            Button(onClick = actions.onReadClick, modifier = Modifier.weight(1f).height(36.dp)) { Text(text = if (controller.inBookshelf) {
-                    stringResource(R.string.continue_read)
-                } else {
-                    stringResource(R.string.start_read)
-                }) }
+            Button(onClick = actions.onReadClick, modifier = Modifier.weight(1f).height(36.dp)) {
+                Text(
+                    text = if (controller.inBookshelf) {
+                        stringResource(R.string.continue_read)
+                    } else {
+                        stringResource(R.string.start_read)
+                    },
+                )
+            }
         }
     }
 }
@@ -773,7 +775,6 @@ private fun BookInfoShelfButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-
     val fonts = LocalAppFonts.current
     Column(
         modifier = modifier

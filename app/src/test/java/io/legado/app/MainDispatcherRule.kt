@@ -20,7 +20,7 @@ import org.junit.runner.Description
  * ```
  */
 class MainDispatcherRule(
-    val dispatcher: TestDispatcher
+    val dispatcher: TestDispatcher,
 ) : TestWatcher() {
 
     override fun starting(description: Description) {

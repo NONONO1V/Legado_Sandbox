@@ -168,8 +168,10 @@ object ReaderInfoTemplate {
 
             val token = template.substring(index, close + 1)
             val touchesOuterBrace =
-                index > 0 && template[index - 1] == '{' ||
-                    close + 1 < template.length && template[close + 1] == '}'
+                index > 0 &&
+                    template[index - 1] == '{' ||
+                    close + 1 < template.length &&
+                    template[close + 1] == '}'
             when {
                 containsNestedBraces || touchesOuterBrace -> text.append(token)
                 token == BOOK_NAME || token == BOOK_NAME_EN -> text.append(values.bookName)

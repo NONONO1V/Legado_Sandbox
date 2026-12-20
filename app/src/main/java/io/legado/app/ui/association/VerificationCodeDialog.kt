@@ -142,7 +142,7 @@ class VerificationCodeDialog() : BaseComposeDialogFragment() {
                 )
             },
             buttons = {
-                                TextButton(onClick = dismiss) {
+                TextButton(onClick = dismiss) {
                     Text(text = stringResource(R.string.cancel))
                 }
                 Spacer(modifier = Modifier.width(AppSpacing.sm))

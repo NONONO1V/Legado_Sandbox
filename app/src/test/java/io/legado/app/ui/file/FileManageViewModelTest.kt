@@ -50,7 +50,7 @@ class FileManageViewModelTest {
 
         assertEquals(
             listOf("sub", "a.txt", "b.txt"),
-            viewModel.files.value.map { it.name }
+            viewModel.files.value.map { it.name },
         )
         assertTrue(viewModel.subDocsFlow.value.isEmpty())
         assertEquals(rootDir, viewModel.currentDir)
@@ -68,7 +68,7 @@ class FileManageViewModelTest {
         assertEquals(subDir, viewModel.currentDir)
         assertEquals(
             listOf(subDir, File(subDir, "inner.txt")),
-            viewModel.files.value
+            viewModel.files.value,
         )
     }
 
@@ -85,7 +85,7 @@ class FileManageViewModelTest {
         assertTrue(viewModel.subDocsFlow.value.isEmpty())
         assertEquals(
             listOf("sub", "a.txt", "b.txt"),
-            viewModel.files.value.map { it.name }
+            viewModel.files.value.map { it.name },
         )
     }
 
@@ -121,7 +121,7 @@ class FileManageViewModelTest {
         assertTrue(viewModel.subDocsFlow.value.isEmpty())
         assertEquals(
             listOf("sub", "a.txt", "b.txt"),
-            viewModel.files.value.map { it.name }
+            viewModel.files.value.map { it.name },
         )
     }
 
@@ -137,7 +137,7 @@ class FileManageViewModelTest {
         viewModel.updateSearchQuery("")
         assertEquals(
             listOf("sub", "a.txt", "b.txt"),
-            viewModel.files.value.map { it.name }
+            viewModel.files.value.map { it.name },
         )
     }
 
@@ -206,7 +206,7 @@ class FileManageViewModelTest {
 
         assertEquals(
             listOf(subDir, File(subDir, "note.txt")),
-            viewModel.files.value
+            viewModel.files.value,
         )
     }
 

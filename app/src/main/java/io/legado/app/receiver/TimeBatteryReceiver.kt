@@ -8,7 +8,6 @@ import android.os.BatteryManager
 import io.legado.app.constant.EventBus
 import io.legado.app.utils.postEvent
 
-
 class TimeBatteryReceiver : BroadcastReceiver() {
 
     val filter = IntentFilter().apply {
@@ -27,5 +26,4 @@ class TimeBatteryReceiver : BroadcastReceiver() {
             }
         }
     }
-
 }

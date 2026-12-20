@@ -17,18 +17,15 @@ class TextMateColorScheme2(themeRegistry: ThemeRegistry, themeModel: ThemeModel)
          * @param themeRegistry 主题注册器
          * @return 配色方案实例
          */
-        fun create(themeRegistry: ThemeRegistry): TextMateColorScheme2 {
-            return create(ThemeRegistry.getInstance(), themeRegistry.currentThemeModel)
-        }
+        fun create(themeRegistry: ThemeRegistry): TextMateColorScheme2 = create(ThemeRegistry.getInstance(), themeRegistry.currentThemeModel)
+
         /**
          * 创建配色方案实例
          * @param themeRegistry 主题注册器
          * @param themeModel 主题模型
          * @return 配色方案实例
          */
-        fun create(themeRegistry: ThemeRegistry, themeModel: ThemeModel): TextMateColorScheme2 {
-            return TextMateColorScheme2(themeRegistry, themeModel)
-        }
+        fun create(themeRegistry: ThemeRegistry, themeModel: ThemeModel): TextMateColorScheme2 = TextMateColorScheme2(themeRegistry, themeModel)
     }
 
     /**
@@ -37,10 +34,11 @@ class TextMateColorScheme2(themeRegistry: ThemeRegistry, themeModel: ThemeModel)
      */
     override fun applyDefault() {
         super.applyDefault()
-        if (isDark)
+        if (isDark) {
             applyDarkThemeColors()
-        else
+        } else {
             applyLightThemeColors()
+        }
     }
 
     /**

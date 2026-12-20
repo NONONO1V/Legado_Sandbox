@@ -112,98 +112,96 @@ private fun FlowLogCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
-
-                    Column(
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable { expanded = !expanded },
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text(
-                                        text = "请求 #${requestId.take(8)}",
-                                        style = MaterialTheme.typography.bodyLarge.copy(
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            fontFamily = LocalAppFonts.current.body,
-                                            fontWeight = FontWeight.Bold,
-                                        ),
-                                    )
-                                    Spacer(modifier = Modifier.width(8.dp))
-                                    Icon(imageVector = if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, contentDescription = if (expanded) "收缩" else "展开", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                                }
-                                firstLog.sourceName?.let { sourceName ->
-                                    Text(
-                                        text = sourceName,
-                                        style = MaterialTheme.typography.bodySmall.copy(
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            fontFamily = LocalAppFonts.current.body,
-                                        ),
-                                    )
-                                }
-                            }
-
-                            Column(horizontalAlignment = Alignment.End) {
-                                Text(
-                                    text = firstLog.formatTime(),
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        fontFamily = LocalAppFonts.current.body,
-                                    ),
-                                )
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text(
-                                        text = "${logs.size}条",
-                                        style = MaterialTheme.typography.bodySmall.copy(
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            fontFamily = LocalAppFonts.current.body,
-                                        ),
-                                    )
-                                    Spacer(modifier = Modifier.width(8.dp))
-                                    Text(
-                                        text = DebugLogUtils.formatDuration(totalDuration) ?: "",
-                                        style = MaterialTheme.typography.bodySmall.copy(
-                                            fontFamily = LocalAppFonts.current.body,
-                                            color = if (isSuccess) {
-                                                MaterialTheme.colorScheme.primary
-                                            } else {
-                                                MaterialTheme.colorScheme.error
-                                            },
-                                        ),
-                                    )
-                                }
-                            }
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { expanded = !expanded },
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = "请求 #${requestId.take(8)}",
+                                style = MaterialTheme.typography.bodyLarge.copy(
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    fontFamily = LocalAppFonts.current.body,
+                                    fontWeight = FontWeight.Bold,
+                                ),
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Icon(imageVector = if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, contentDescription = if (expanded) "收缩" else "展开", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
-
-                        if (expanded) {
-                            Spacer(modifier = Modifier.height(12.dp))
-
-                            displayLogs.forEachIndexed { index, log ->
-                                TimelineItem(
-                                    log = log,
-                                    isLast = index == displayLogs.size - 1 && !hasMore,
-                                    onClick = { onLogClick(log) },
-                                )
-                            }
-
-                            if (hasMore) {
-                                Spacer(modifier = Modifier.height(8.dp))
-                                Text(
-                                    text = "还有 $remainingCount 条日志，点击任意条目查看详情",
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        color = MaterialTheme.colorScheme.primary,
-                                        fontFamily = LocalAppFonts.current.body,
-                                    ),
-                                    modifier = Modifier.padding(start = 44.dp),
-                                )
-                            }
+                        firstLog.sourceName?.let { sourceName ->
+                            Text(
+                                text = sourceName,
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    fontFamily = LocalAppFonts.current.body,
+                                ),
+                            )
                         }
                     }
 
+                    Column(horizontalAlignment = Alignment.End) {
+                        Text(
+                            text = firstLog.formatTime(),
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                fontFamily = LocalAppFonts.current.body,
+                            ),
+                        )
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = "${logs.size}条",
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    fontFamily = LocalAppFonts.current.body,
+                                ),
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = DebugLogUtils.formatDuration(totalDuration) ?: "",
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    fontFamily = LocalAppFonts.current.body,
+                                    color = if (isSuccess) {
+                                        MaterialTheme.colorScheme.primary
+                                    } else {
+                                        MaterialTheme.colorScheme.error
+                                    },
+                                ),
+                            )
+                        }
+                    }
+                }
+
+                if (expanded) {
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    displayLogs.forEachIndexed { index, log ->
+                        TimelineItem(
+                            log = log,
+                            isLast = index == displayLogs.size - 1 && !hasMore,
+                            onClick = { onLogClick(log) },
+                        )
+                    }
+
+                    if (hasMore) {
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            text = "还有 $remainingCount 条日志，点击任意条目查看详情",
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                color = MaterialTheme.colorScheme.primary,
+                                fontFamily = LocalAppFonts.current.body,
+                            ),
+                            modifier = Modifier.padding(start = 44.dp),
+                        )
+                    }
+                }
+            }
         }
     }
 }

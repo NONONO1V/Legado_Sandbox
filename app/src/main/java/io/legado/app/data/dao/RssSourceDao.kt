@@ -44,21 +44,21 @@ interface RssSourceDao {
 
     @Query(
         """SELECT * FROM rssSources
-        where sourceName like '%' || :key || '%' 
-        or sourceUrl like '%' || :key || '%' 
+        where sourceName like '%' || :key || '%'
+        or sourceUrl like '%' || :key || '%'
         or sourceGroup like '%' || :key || '%'
         or sourceComment like '%' || :key || '%'
-        order by customOrder"""
+        order by customOrder""",
     )
     fun flowSearch(key: String): Flow<List<RssSource>>
 
     @Query(
-        """SELECT * FROM rssSources 
+        """SELECT * FROM rssSources
         where (sourceGroup = :key
-        or sourceGroup like :key || ',%' 
+        or sourceGroup like :key || ',%'
         or sourceGroup like  '%,' || :key
         or sourceGroup like  '%,' || :key || ',%')
-        order by customOrder"""
+        order by customOrder""",
     )
     fun flowGroupSearch(key: String): Flow<List<RssSource>>
 
@@ -75,23 +75,23 @@ interface RssSourceDao {
     fun flowNoGroup(): Flow<List<RssSource>>
 
     @Query(
-        """SELECT * FROM rssSources 
-        where enabled = 1 
-        and (sourceName like '%' || :searchKey || '%' 
-            or sourceGroup like '%' || :searchKey || '%' 
+        """SELECT * FROM rssSources
+        where enabled = 1
+        and (sourceName like '%' || :searchKey || '%'
+            or sourceGroup like '%' || :searchKey || '%'
             or sourceUrl like '%' || :searchKey || '%'
-            or sourceComment like '%' || :searchKey || '%') 
-        order by customOrder"""
+            or sourceComment like '%' || :searchKey || '%')
+        order by customOrder""",
     )
     fun flowEnabled(searchKey: String): Flow<List<RssSource>>
 
     @Query(
-        """SELECT * FROM rssSources 
+        """SELECT * FROM rssSources
         where enabled = 1 and (sourceGroup = :searchKey
-        or sourceGroup like :searchKey || ',%' 
+        or sourceGroup like :searchKey || ',%'
         or sourceGroup like  '%,' || :searchKey
-        or sourceGroup like  '%,' || :searchKey || ',%') 
-        order by customOrder"""
+        or sourceGroup like  '%,' || :searchKey || ',%')
+        order by customOrder""",
     )
     fun flowEnabledByGroup(searchKey: String): Flow<List<RssSource>>
 
@@ -154,16 +154,11 @@ interface RssSourceDao {
 
     fun allGroups(): List<String> = dealGroups(allGroupsUnProcessed)
 
-    fun flowGroups(): Flow<List<String>> {
-        return flowGroupsUnProcessed().map { list ->
-            dealGroups(list)
-        }.flowOn(IO)
-    }
+    fun flowGroups(): Flow<List<String>> = flowGroupsUnProcessed().map { list ->
+        dealGroups(list)
+    }.flowOn(IO)
 
-    fun flowEnabledGroups(): Flow<List<String>> {
-        return flowEnabledGroupsUnProcessed().map { list ->
-            dealGroups(list)
-        }.flowOn(IO)
-    }
-
+    fun flowEnabledGroups(): Flow<List<String>> = flowEnabledGroupsUnProcessed().map { list ->
+        dealGroups(list)
+    }.flowOn(IO)
 }

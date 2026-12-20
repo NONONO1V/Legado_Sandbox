@@ -17,7 +17,6 @@ import io.legado.app.ui.shwidget.FragmentDialogSurface
 import io.legado.app.ui.shwidget.setupFragmentDialogWindow
 import io.legado.app.constant.EventBus
 import io.legado.app.constant.PreferKey
-import io.legado.app.data.appDb
 import io.legado.app.service.BaseReadAloudService
 import io.legado.app.ui.config.compose.ConfigRow
 import io.legado.app.ui.config.compose.ConfigRowKind
@@ -25,7 +24,6 @@ import io.legado.app.ui.config.compose.ConfigSection
 import io.legado.app.ui.config.compose.ConfigSettingsScreen
 import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.AppSpacing
-import io.legado.app.utils.fromJsonObject
 import io.legado.app.utils.postEvent
 import io.legado.app.utils.putPrefBoolean
 import io.legado.app.utils.getPrefBoolean
@@ -112,9 +110,7 @@ class ReadAloudConfigDialog :
         version++
     }
 
-    private fun readTtsEngineSummary(): String {
-        return TtsEngineStore.activeEngineName() ?: getString(R.string.speak_engine)
-    }
+    private fun readTtsEngineSummary(): String = TtsEngineStore.activeEngineName() ?: getString(R.string.speak_engine)
 }
 
 /** 与旧版 `res/xml/pref_config_aloud.xml` 一一对应，顺序不变 */

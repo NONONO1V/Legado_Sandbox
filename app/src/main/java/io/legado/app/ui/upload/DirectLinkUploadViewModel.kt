@@ -5,7 +5,6 @@ import androidx.lifecycle.viewModelScope
 import io.legado.app.base.BaseViewModel
 import io.legado.app.data.entities.DirectLinkUploadRule
 import io.legado.app.data.entities.UploadHistory
-import io.legado.app.data.entities.UploadHistoryWithRule
 import io.legado.app.help.DirectLinkUpload
 import io.legado.app.model.upload.DirectLinkUploadRepository
 import io.legado.app.model.upload.UploadStats
@@ -83,7 +82,7 @@ class DirectLinkUploadViewModel(application: Application) : BaseViewModel(applic
         fileName: String,
         file: Any,
         contentType: String,
-        rule: DirectLinkUploadRule? = null
+        rule: DirectLinkUploadRule? = null,
     ) {
         execute {
             _uploadState.value = UploadState.Uploading(0)
@@ -102,8 +101,8 @@ class DirectLinkUploadViewModel(application: Application) : BaseViewModel(applic
                         uploadUrl = uploadRule.uploadUrl,
                         downloadUrlRule = uploadRule.downloadUrlRule,
                         summary = uploadRule.summary,
-                        compress = uploadRule.compress
-                    )
+                        compress = uploadRule.compress,
+                    ),
                 )
 
                 val duration = System.currentTimeMillis() - startTime
@@ -116,7 +115,7 @@ class DirectLinkUploadViewModel(application: Application) : BaseViewModel(applic
                     downloadUrl = downloadUrl,
                     ruleId = uploadRule.id,
                     ruleSummary = uploadRule.summary,
-                    success = true
+                    success = true,
                 )
 
                 repository.addHistory(history)
@@ -136,7 +135,7 @@ class DirectLinkUploadViewModel(application: Application) : BaseViewModel(applic
                     ruleId = uploadRule.id,
                     ruleSummary = uploadRule.summary,
                     success = false,
-                    errorMsg = e.localizedMessage
+                    errorMsg = e.localizedMessage,
                 )
 
                 repository.addHistory(history)
@@ -160,8 +159,8 @@ class DirectLinkUploadViewModel(application: Application) : BaseViewModel(applic
                     uploadUrl = rule.uploadUrl,
                     downloadUrlRule = rule.downloadUrlRule,
                     summary = rule.summary,
-                    compress = rule.compress
-                )
+                    compress = rule.compress,
+                ),
             )
 
             _uploadState.value = UploadState.TestSuccess(result)
@@ -211,18 +210,16 @@ class DirectLinkUploadViewModel(application: Application) : BaseViewModel(applic
     /**
      * 拷贝规则到剪贴板
      * 将规则转换为JSON格式并复制到系统剪贴板
-     * 
+     *
      * @param rule 要拷贝的规则
      * @return JSON字符串
      */
-    fun copyRule(rule: DirectLinkUploadRule): String {
-        return GSON.toJson(rule)
-    }
+    fun copyRule(rule: DirectLinkUploadRule): String = GSON.toJson(rule)
 
     /**
      * 从剪贴板粘贴规则
      * 解析JSON格式的规则并添加到数据库，相同 uploadUrl 的去重
-     * 
+     *
      * @param json JSON格式的规则字符串
      */
     fun pasteRule(json: String) {
@@ -242,7 +239,7 @@ class DirectLinkUploadViewModel(application: Application) : BaseViewModel(applic
                 uploadCount = 0,
                 lastUsedTime = 0,
                 createTime = System.currentTimeMillis(),
-                updateTime = System.currentTimeMillis()
+                updateTime = System.currentTimeMillis(),
             )
             repository.addRule(newRule)
             _uiState.value = UiState.Success("粘贴规则成功")
@@ -259,13 +256,11 @@ class DirectLinkUploadViewModel(application: Application) : BaseViewModel(applic
         _stats.value = repository.getUploadStats()
     }
 
-    private fun getFileSize(file: Any): Long {
-        return when (file) {
-            is java.io.File -> file.length()
-            is ByteArray -> file.size.toLong()
-            is String -> file.toByteArray().size.toLong()
-            else -> 0L
-        }
+    private fun getFileSize(file: Any): Long = when (file) {
+        is java.io.File -> file.length()
+        is ByteArray -> file.size.toLong()
+        is String -> file.toByteArray().size.toLong()
+        else -> 0L
     }
 
     sealed class UiState {

@@ -37,7 +37,7 @@ internal data class TtsWebSocketConfig(
     val idleTimeoutSeconds: Int = 15,
     val finishGraceMillis: Int = 0,
     val maxAudioBytes: Int = DEFAULT_MAX_AUDIO_BYTES,
-    val pcm: TtsPcmConfig? = null
+    val pcm: TtsPcmConfig? = null,
 ) {
     companion object {
         const val DEFAULT_MAX_AUDIO_BYTES = 32 * 1024 * 1024
@@ -52,25 +52,23 @@ internal data class TtsWebSocketTextRule(
     val audioPath: String? = null,
     val audioEncoding: String? = null,
     val finish: Boolean = false,
-    val errorPath: String? = null
+    val errorPath: String? = null,
 )
 
 internal data class TtsWebSocketTextResult(
     val sendMessages: List<String> = emptyList(),
     val audioChunks: List<ByteArray> = emptyList(),
     val finished: Boolean = false,
-    val error: String? = null
+    val error: String? = null,
 )
 
 internal class TtsWebSocketProtocol(
-    private val config: TtsWebSocketConfig
+    private val config: TtsWebSocketConfig,
 ) {
 
     fun openMessages(): List<String> = config.openMessages
 
-    fun binaryAudio(bytes: ByteArray): ByteArray? {
-        return bytes.takeIf { config.binaryAudio && it.isNotEmpty() }
-    }
+    fun binaryAudio(bytes: ByteArray): ByteArray? = bytes.takeIf { config.binaryAudio && it.isNotEmpty() }
 
     fun onText(message: String): TtsWebSocketTextResult {
         val root = runCatching { JsonParser.parseString(message) }.getOrNull()
@@ -109,7 +107,7 @@ internal class TtsWebSocketProtocol(
             sendMessages = sendMessages,
             audioChunks = audioChunks,
             finished = finished,
-            error = error
+            error = error,
         )
     }
 }
@@ -119,7 +117,7 @@ internal object TtsWebSocketEngineClient {
     suspend fun execute(
         engine: TtsEngineSetting,
         request: TtsScriptEngineClient.TtsScriptRequest,
-        coroutineContext: CoroutineContext
+        coroutineContext: CoroutineContext,
     ): Response = withContext(coroutineContext) {
         ConcurrentRateLimiter(engine).getConcurrentRecord()
         val config = request.webSocketConfig
@@ -138,7 +136,7 @@ internal object TtsWebSocketEngineClient {
                     config = config,
                     httpRequest = httpRequest,
                     onAudio = input::offer,
-                    onWebSocket = webSocketRef::set
+                    onWebSocket = webSocketRef::set,
                 )
                 input.finish()
             } catch (e: Throwable) {
@@ -170,7 +168,7 @@ internal object TtsWebSocketEngineClient {
         config: TtsWebSocketConfig,
         httpRequest: Request,
         onAudio: (ByteArray) -> Unit,
-        onWebSocket: (WebSocket) -> Unit = {}
+        onWebSocket: (WebSocket) -> Unit = {},
     ) {
         val protocol = TtsWebSocketProtocol(config)
         val client = createWebSocketClient(okHttpClient, config.connectTimeoutSeconds)
@@ -237,10 +235,8 @@ internal object TtsWebSocketEngineClient {
             return result.finished
         }
 
-        suspend fun receiveEvent(timeoutMillis: Long, timeoutMessage: String): WebSocketEvent {
-            return withTimeoutOrNull(timeoutMillis.coerceAtLeast(1L)) { events.receive() }
-                ?: throw NoStackTraceException(timeoutMessage)
-        }
+        suspend fun receiveEvent(timeoutMillis: Long, timeoutMessage: String): WebSocketEvent = withTimeoutOrNull(timeoutMillis.coerceAtLeast(1L)) { events.receive() }
+            ?: throw NoStackTraceException(timeoutMessage)
 
         try {
             while (!finished) {
@@ -254,9 +250,9 @@ internal object TtsWebSocketEngineClient {
                 val phaseRemaining = when {
                     !opened -> config.connectTimeoutSeconds.safeSeconds(15) * 1000L - elapsedMillis
                     !receivedAudio -> config.firstAudioTimeoutSeconds.safeSeconds(15) * 1000L -
-                            (now - openedAt) / 1_000_000L
+                        (now - openedAt) / 1_000_000L
                     else -> config.idleTimeoutSeconds.safeSeconds(15) * 1000L -
-                            (now - lastAudioAt) / 1_000_000L
+                        (now - lastAudioAt) / 1_000_000L
                 }
                 val timeoutMessage = when {
                     !opened -> "WebSocket TTS 连接超时"
@@ -277,7 +273,7 @@ internal object TtsWebSocketEngineClient {
                             finished = true
                         } else {
                             throw NoStackTraceException(
-                                "WebSocket TTS 连接提前关闭: ${event.code} ${event.reason}".trim()
+                                "WebSocket TTS 连接提前关闭: ${event.code} ${event.reason}".trim(),
                             )
                         }
                     }
@@ -301,7 +297,7 @@ internal object TtsWebSocketEngineClient {
                         result.audioChunks.forEach(::appendAudio)
                     }
                     is WebSocketEvent.Failure -> throw NoStackTraceException(
-                        "WebSocket TTS 连接失败: ${event.error.message}"
+                        "WebSocket TTS 连接失败: ${event.error.message}",
                     )
                     else -> Unit
                 }
@@ -316,41 +312,34 @@ internal object TtsWebSocketEngineClient {
         }
     }
 
-    private fun TtsScriptEngineClient.TtsScriptRequest.toHttpRequest(): Request {
-        return Request.Builder()
-            .url(url)
-            .apply { headers.forEach { (name, value) -> header(name, value) } }
-            .build()
-    }
+    private fun TtsScriptEngineClient.TtsScriptRequest.toHttpRequest(): Request = Request.Builder()
+        .url(url)
+        .apply { headers.forEach { (name, value) -> header(name, value) } }
+        .build()
 
     private fun TtsScriptEngineClient.TtsScriptRequest.streamingContentType(
-        pcm: TtsPcmConfig?
+        pcm: TtsPcmConfig?,
     ): String = if (pcm != null) "audio/wav" else audioContentType ?: "application/octet-stream"
 
     private fun TtsScriptEngineClient.TtsScriptRequest.streamingMediaType(
-        pcm: TtsPcmConfig?
+        pcm: TtsPcmConfig?,
     ) = streamingContentType(pcm).toMediaTypeOrNull()
 
     private const val DEFAULT_TOTAL_TIMEOUT_MILLIS = 60_000L
 
     internal fun createWebSocketClient(
         baseClient: OkHttpClient,
-        connectTimeoutSeconds: Int
-    ): OkHttpClient {
-        return baseClient.newBuilder().apply {
-            // Cronet 等 HTTP 拦截器可能返回脱离 OkHttp Exchange 的 101 响应，
-            // RealWebSocket 此时无法取得升级后的 socket。WebSocket 必须直接走 OkHttp。
-            interceptors().clear()
-            networkInterceptors().clear()
-            connectTimeout(connectTimeoutSeconds.safeSeconds(15), TimeUnit.SECONDS)
-            readTimeout(0, TimeUnit.MILLISECONDS)
-        }.build()
-    }
+        connectTimeoutSeconds: Int,
+    ): OkHttpClient = baseClient.newBuilder().apply {
+        // Cronet 等 HTTP 拦截器可能返回脱离 OkHttp Exchange 的 101 响应，
+        // RealWebSocket 此时无法取得升级后的 socket。WebSocket 必须直接走 OkHttp。
+        interceptors().clear()
+        networkInterceptors().clear()
+        connectTimeout(connectTimeoutSeconds.safeSeconds(15), TimeUnit.SECONDS)
+        readTimeout(0, TimeUnit.MILLISECONDS)
+    }.build()
 
-    private fun Int.safeSeconds(defaultValue: Int): Long {
-        return takeIf { it > 0 }?.coerceAtMost(300)?.toLong() ?: defaultValue.toLong()
-    }
-
+    private fun Int.safeSeconds(defaultValue: Int): Long = takeIf { it > 0 }?.coerceAtMost(300)?.toLong() ?: defaultValue.toLong()
 }
 
 private sealed interface WebSocketEvent {
@@ -386,6 +375,4 @@ private fun JsonElement.elementAtPath(path: String): JsonElement? {
     return current
 }
 
-private fun JsonElement.primitiveText(): String? {
-    return takeIf { it.isJsonPrimitive }?.asString
-}
+private fun JsonElement.primitiveText(): String? = takeIf { it.isJsonPrimitive }?.asString

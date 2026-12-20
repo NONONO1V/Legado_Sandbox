@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.book.read.config
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -145,14 +146,13 @@ internal fun ReadConfigDialogSurface(
     }
     val menuScheme = readMenuColorScheme(bgColor = bg, textColor = textColor)
     LegadoTheme(colorScheme = menuScheme) {
-
         val baseColor = MaterialTheme.colorScheme.surfaceContainerHigh
         val containerColor = if (panelAlpha < 1f) {
             baseColor.copy(alpha = baseColor.alpha * panelAlpha.coerceIn(0f, 1f))
         } else {
             baseColor
         }
-                Surface(
+        Surface(
             modifier = modifier.fillMaxSize(),
             color = containerColor,
             // M3 原生 shapes：随主题圆角档位联动，等价于旧的 RoundedCornerShape(appRadius())
@@ -171,25 +171,26 @@ internal fun ReadConfigDialogSurface(
             },
         ) {
             Column(modifier = Modifier.padding(PaddingValues(0.dp))) {
-
-                            TopAppBar(
-                                    title = { Text(text = title, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                                    navigationIcon = {
-                                                IconButton(onClick = onBack ?: onDismiss) {
-                                                    Icon(imageVector = if (onBack != null) {
-                                                            Icons.Outlined.ChevronLeft
-                                                        } else {
-                                                            Icons.Outlined.Close
-                                                        }, contentDescription = stringResource(
-                                                            if (onBack != null) R.string.back else R.string.close,
-                                                        ))
-                                                }
-                                            },
-                                    actions = { actions?.invoke() },
-                                )
-                            content()
-                            bottomBar?.invoke(this)
-
+                TopAppBar(
+                    title = { Text(text = title, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                    navigationIcon = {
+                        IconButton(onClick = onBack ?: onDismiss) {
+                            Icon(
+                                imageVector = if (onBack != null) {
+                                    Icons.Outlined.ChevronLeft
+                                } else {
+                                    Icons.Outlined.Close
+                                },
+                                contentDescription = stringResource(
+                                    if (onBack != null) R.string.back else R.string.close,
+                                ),
+                            )
+                        }
+                    },
+                    actions = { actions?.invoke() },
+                )
+                content()
+                bottomBar?.invoke(this)
             }
         }
     }

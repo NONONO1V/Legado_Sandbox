@@ -44,11 +44,9 @@ class ExploreBooksUseCase {
         source: BookSource,
         moduleUrl: String?,
         key: String?,
-    ): String {
-        return moduleUrl
-            ?: source.exploreUrl
-            ?: throw NoExploreUrl(source.bookSourceUrl)
-    }
+    ): String = moduleUrl
+        ?: source.exploreUrl
+        ?: throw NoExploreUrl(source.bookSourceUrl)
 
     data class ExploreResult(
         val resolvedUrl: String,

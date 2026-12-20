@@ -99,13 +99,15 @@ class WebService : BaseService() {
             val addressList = NetworkUtils.getLocalIPAddress()
             notificationList.clear()
             if (addressList.any()) {
-                notificationList.addAll(addressList.map { address ->
-                    getString(
-                        R.string.http_ip,
-                        address.hostAddress,
-                        getPort()
-                    )
-                })
+                notificationList.addAll(
+                    addressList.map { address ->
+                        getString(
+                            R.string.http_ip,
+                            address.hostAddress,
+                            getPort(),
+                        )
+                    },
+                )
                 hostAddress = notificationList.first()
             } else {
                 hostAddress = getString(R.string.network_connection_unavailable)
@@ -169,13 +171,15 @@ class WebService : BaseService() {
                 httpServer?.start()
                 webSocketServer?.start(1000 * 30) // 通信超时设置
                 notificationList.clear()
-                notificationList.addAll(addressList.map { address ->
-                    getString(
-                        R.string.http_ip,
-                        address.hostAddress,
-                        getPort()
-                    )
-                })
+                notificationList.addAll(
+                    addressList.map { address ->
+                        getString(
+                            R.string.http_ip,
+                            address.hostAddress,
+                            getPort(),
+                        )
+                    },
+                )
                 if (AppConfig.webServiceAuthEnabled) {
                     val token = AppConfig.webServiceToken
                     val maskedToken = if (token.length > 8) {
@@ -251,12 +255,12 @@ class WebService : BaseService() {
             .setContentTitle(getString(R.string.web_service))
             .setContentText(notificationList.joinToString("\n"))
             .setContentIntent(
-                servicePendingIntent<WebService>("copyHostAddress")
+                servicePendingIntent<WebService>("copyHostAddress"),
             )
         builder.addAction(
             R.drawable.ic_stop_black_24dp,
             getString(R.string.cancel),
-            servicePendingIntent<WebService>(IntentAction.stop)
+            servicePendingIntent<WebService>(IntentAction.stop),
         )
         val notification = builder.build()
         startForeground(NotificationId.WebService, notification)
@@ -274,7 +278,6 @@ class WebService : BaseService() {
                     }
                 }
             }
-
         }
     }
 }

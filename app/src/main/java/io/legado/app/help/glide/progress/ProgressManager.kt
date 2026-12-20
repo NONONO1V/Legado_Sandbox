@@ -42,12 +42,10 @@ object ProgressManager {
         }
     }
 
-    fun getProgressListener(url: String): OnProgressListener? {
-        return if (url.isEmpty() || listenersMap.isEmpty()) {
-            null
-        } else {
-            listenersMap[url]
-        }
+    fun getProgressListener(url: String): OnProgressListener? = if (url.isEmpty() || listenersMap.isEmpty()) {
+        null
+    } else {
+        listenersMap[url]
     }
 
     private fun getUrlNoOption(url: String): String {
@@ -58,5 +56,4 @@ object ProgressManager {
             url
         }
     }
-
 }

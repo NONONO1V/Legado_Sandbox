@@ -25,7 +25,6 @@ import io.legado.app.model.rss.Rss
 import io.legado.app.constant.AppLog
 import io.legado.app.model.debug.ToastContext
 import io.legado.app.model.debug.ToastSourceType
-import io.legado.app.model.debug.ToastRuleType
 import io.legado.app.utils.ACache
 import io.legado.app.utils.toastOnUi
 import io.legado.app.utils.writeBytes
@@ -34,7 +33,6 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.launch
 import splitties.init.appCtx
 import java.util.Date
-
 
 class ReadRssViewModel(application: Application) : BaseViewModel(application) {
     var rssSource: RssSource? = null
@@ -97,7 +95,11 @@ class ReadRssViewModel(application: Application) : BaseViewModel(application) {
                     loadUrl(openUrl, origin)
                 } else if (openUrl != null) {
                     val rssArticle = appDb.rssArticleDao.getByLink(origin, openUrl) ?: RssArticle(
-                        origin, title, title, link = openUrl)
+                        origin,
+                        title,
+                        title,
+                        link = openUrl,
+                    )
                     loadContent(rssArticle, ruleContent)
                 }
             }
@@ -114,7 +116,7 @@ class ReadRssViewModel(application: Application) : BaseViewModel(application) {
             baseUrl = baseUrl,
             source = rssSource,
             coroutineContext = currentCoroutineContext(),
-            hasLoginHeader = false
+            hasLoginHeader = false,
         )
         urlLiveData.postValue(analyzeUrl)
     }
@@ -151,8 +153,8 @@ class ReadRssViewModel(application: Application) : BaseViewModel(application) {
                 "订阅源不存在",
                 ToastContext(
                     activityName = "ReadRssActivity",
-                    sourceType = ToastSourceType.RSS
-                )
+                    sourceType = ToastSourceType.RSS,
+                ),
             )
             return finish.invoke()
         }
@@ -242,17 +244,15 @@ class ReadRssViewModel(application: Application) : BaseViewModel(application) {
         }
     }
 
-    private suspend fun webData2bitmap(data: String): ByteArray? {
-        return if (URLUtil.isValidUrl(data)) {
-            okHttpClient.newCallResponseBody {
-                url(data)
-                headerMap.forEach { (key, value) ->
-                    addHeader(key, value)
-                }
-            }.bytes()
-        } else {
-            Base64.decode(data.split(",").toTypedArray()[1], Base64.DEFAULT)
-        }
+    private suspend fun webData2bitmap(data: String): ByteArray? = if (URLUtil.isValidUrl(data)) {
+        okHttpClient.newCallResponseBody {
+            url(data)
+            headerMap.forEach { (key, value) ->
+                addHeader(key, value)
+            }
+        }.bytes()
+    } else {
+        Base64.decode(data.split(",").toTypedArray()[1], Base64.DEFAULT)
     }
 
     fun clHtml(content: String, style: String?, injectBridge: Boolean = false): String {
@@ -282,8 +282,8 @@ class ReadRssViewModel(application: Application) : BaseViewModel(application) {
                 htmlBuilder.toString()
             }
         } else {
-            val finalStyle = style.takeIf { !it.isNullOrBlank() } ?:
-            "img{max-width:100% !important; width:auto; height:auto;}video{object-fit:fill; max-width:100% !important; width:auto; height:auto;}body{word-wrap:break-word; height:auto;max-width: 100%; width:auto;}"
+            val finalStyle = style.takeIf { !it.isNullOrBlank() }
+                ?: "img{max-width:100% !important; width:auto; height:auto;}video{object-fit:fill; max-width:100% !important; width:auto; height:auto;}body{word-wrap:break-word; height:auto;max-width: 100%; width:auto;}"
             val headEndIndex = htmlBuilder.indexOf("</head>")
             if (headEndIndex >= 0) {
                 htmlBuilder.insert(headEndIndex, "<style>$finalStyle</style>").toString()
@@ -348,5 +348,4 @@ class ReadRssViewModel(application: Application) : BaseViewModel(application) {
         super.onCleared()
         tts?.clearTts()
     }
-
 }

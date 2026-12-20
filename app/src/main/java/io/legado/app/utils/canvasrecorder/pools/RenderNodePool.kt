@@ -14,5 +14,4 @@ class RenderNodePool : BaseObjectPool<RenderNode>(64) {
     }
 
     override fun create(): RenderNode = RenderNode("CanvasRecorder")
-
 }

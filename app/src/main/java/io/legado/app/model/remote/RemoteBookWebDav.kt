@@ -20,7 +20,7 @@ import kotlinx.coroutines.runBlocking
 class RemoteBookWebDav(
     val rootBookUrl: String,
     val authorization: Authorization,
-    val serverID: Long? = null
+    val serverID: Long? = null,
 ) : RemoteBookManager() {
 
     init {
@@ -29,20 +29,19 @@ class RemoteBookWebDav(
         }
     }
 
-
     @Throws(Exception::class)
     override suspend fun getRemoteBookList(path: String): MutableList<RemoteBook> {
         if (!NetworkUtils.isAvailable()) throw NoStackTraceException("网络不可用")
         val remoteBooks = mutableListOf<RemoteBook>()
-        //读取文件列表
+        // 读取文件列表
         val remoteWebDavFileList: List<WebDavFile> = WebDav(path, authorization).listFiles()
-        //转化远程文件信息到本地对象
+        // 转化远程文件信息到本地对象
         remoteWebDavFileList.forEach { webDavFile ->
-            if (webDavFile.isDir
-                || bookFileRegex.matches(webDavFile.displayName)
-                || archiveFileRegex.matches(webDavFile.displayName)
+            if (webDavFile.isDir ||
+                bookFileRegex.matches(webDavFile.displayName) ||
+                archiveFileRegex.matches(webDavFile.displayName)
             ) {
-                //扩展名符合阅读的格式则认为是书籍
+                // 扩展名符合阅读的格式则认为是书籍
                 remoteBooks.add(RemoteBook(webDavFile))
             }
         }
@@ -86,5 +85,4 @@ class RemoteBookWebDav(
         if (!NetworkUtils.isAvailable()) throw NoStackTraceException("网络不可用")
         WebDav(remoteBookUrl, authorization).delete()
     }
-
 }

@@ -143,12 +143,15 @@ class VideoPlayer : StandardGSYVideoPlayer {
     private var isPinching = false
     private var transformListenerAttached = false
     private val scaleGestureDetector by lazy {
-        ScaleGestureDetector(context, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
-            override fun onScale(detector: ScaleGestureDetector): Boolean {
-                setVideoScale(VideoPlay.videoScale * detector.scaleFactor, fromPinch = true)
-                return true
-            }
-        })
+        ScaleGestureDetector(
+            context,
+            object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
+                override fun onScale(detector: ScaleGestureDetector): Boolean {
+                    setVideoScale(VideoPlay.videoScale * detector.scaleFactor, fromPinch = true)
+                    return true
+                }
+            },
+        )
     }
 
     private var mParser: BaseDanmakuParser? = null // 解析器对象

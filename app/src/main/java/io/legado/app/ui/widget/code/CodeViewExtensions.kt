@@ -89,7 +89,7 @@ fun CodeView.addJsPattern() {
 
 /**
  * 为CodeView添加HTML语法高亮
- * 
+ *
  * 包含以下高亮规则：
  * - HTML标签：红色
  * - HTML属性：橙色
@@ -105,10 +105,8 @@ fun CodeView.addHtmlPattern() {
 
 /**
  * 创建关键词自动补全适配器
- * 
+ *
  * @param keywords 关键词数组
  * @return ArrayAdapter 适配器
  */
-fun Context.arrayAdapter(keywords: Array<String>): ArrayAdapter<String> {
-    return ArrayAdapter(this, R.layout.item_1line_text_and_del, R.id.text_view, keywords)
-}
+fun Context.arrayAdapter(keywords: Array<String>): ArrayAdapter<String> = ArrayAdapter(this, R.layout.item_1line_text_and_del, R.id.text_view, keywords)

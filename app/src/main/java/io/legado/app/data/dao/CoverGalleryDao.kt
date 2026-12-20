@@ -24,7 +24,7 @@ interface CoverGalleryDao {
         select * from cover_gallery_groups
         where name like '%' || :query || '%'
         order by `order`, id
-        """
+        """,
     )
     fun flowGroupsWithImages(query: String): Flow<List<CoverGalleryGroupWithImages>>
 

@@ -22,7 +22,7 @@ import java.io.File
 @SuppressLint("DiscouragedPrivateApi")
 fun Context.getSharedPreferences(
     dir: String,
-    fileName: String
+    fileName: String,
 ): SharedPreferences? {
     try {
         // 获取 ContextWrapper对象中的mBase变量。该变量保存了 ContextImpl 对象
@@ -49,9 +49,7 @@ fun Context.getSharedPreferences(
     return null
 }
 
-fun SharedPreferences.getString(key: String): String? {
-    return getString(key, null)
-}
+fun SharedPreferences.getString(key: String): String? = getString(key, null)
 
 fun SharedPreferences.putString(key: String, value: String) {
     edit {
@@ -59,9 +57,7 @@ fun SharedPreferences.putString(key: String, value: String) {
     }
 }
 
-fun SharedPreferences.getBoolean(key: String): Boolean {
-    return getBoolean(key, false)
-}
+fun SharedPreferences.getBoolean(key: String): Boolean = getBoolean(key, false)
 
 fun SharedPreferences.putBoolean(key: String, value: Boolean) {
     edit {
@@ -69,9 +65,7 @@ fun SharedPreferences.putBoolean(key: String, value: Boolean) {
     }
 }
 
-fun SharedPreferences.getInt(key: String): Int {
-    return getInt(key, 0)
-}
+fun SharedPreferences.getInt(key: String): Int = getInt(key, 0)
 
 fun SharedPreferences.putInt(key: String, value: Int) {
     edit {
@@ -79,9 +73,7 @@ fun SharedPreferences.putInt(key: String, value: Int) {
     }
 }
 
-fun SharedPreferences.getLong(key: String): Long {
-    return getLong(key, 0)
-}
+fun SharedPreferences.getLong(key: String): Long = getLong(key, 0)
 
 fun SharedPreferences.putLong(key: String, value: Long) {
     edit {
@@ -89,9 +81,7 @@ fun SharedPreferences.putLong(key: String, value: Long) {
     }
 }
 
-fun SharedPreferences.getFloat(key: String): Float {
-    return getFloat(key, 0f)
-}
+fun SharedPreferences.getFloat(key: String): Float = getFloat(key, 0f)
 
 fun SharedPreferences.putFloat(key: String, value: Float) {
     edit {
@@ -107,7 +97,7 @@ fun SharedPreferences.remove(key: String) {
 
 fun LifecycleOwner.observeSharedPreferences(
     prefs: SharedPreferences = appCtx.defaultSharedPreferences,
-    l: SharedPreferences.OnSharedPreferenceChangeListener
+    l: SharedPreferences.OnSharedPreferenceChangeListener,
 ) {
     val observer = object : DefaultLifecycleObserver {
         override fun onCreate(owner: LifecycleOwner) {

@@ -221,45 +221,50 @@ class KeyboardAssistsConfig : BaseComposeDialogFragment() {
                 mutableStateOf(keyEditor.original?.value.orEmpty())
             }
             AlertDialog(
-    onDismissRequest = { editor = null },
-    title = {
-        Text(text = stringResource(
-                    if (keyEditor.original == null) R.string.add else R.string.edit,
-                ), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-                        OutlinedTextField(value = keyText, onValueChange = { keyText = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = "key") })
-                        Spacer(modifier = Modifier.height(AppSpacing.md))
-                        OutlinedTextField(value = valueText, onValueChange = { valueText = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = "value") })
-    },
-    dismissButton = {
-        TextButton(onClick = { editor = null }) {
-                Text(text = stringResource(R.string.cancel))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = {
-                                    val original = keyEditor.original
-                                    scope.launch(IO) {
-                                        val assist = KeyboardAssist(key = keyText, value = valueText)
-                                        if (original == null) {
-                                            assist.serialNo = appDb.keyboardAssistsDao.maxSerialNo + 1
-                                            appDb.keyboardAssistsDao.insert(assist)
-                                        } else {
-                                            assist.serialNo = original.serialNo
-                                            appDb.keyboardAssistsDao.delete(original)
-                                            appDb.keyboardAssistsDao.insert(assist)
-                                        }
-                                    }
-                                    editor = null
-                                },
-                enabled = keyText.isNotBlank(),
-            ) {
-                Text(text = stringResource(R.string.confirm))
-            }
-    },
-)
+                onDismissRequest = { editor = null },
+                title = {
+                    Text(
+                        text = stringResource(
+                            if (keyEditor.original == null) R.string.add else R.string.edit,
+                        ),
+                        style = MaterialTheme.typography.titleLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                        maxLines = 2,
+                    )
+                },
+                text = {
+                    OutlinedTextField(value = keyText, onValueChange = { keyText = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = "key") })
+                    Spacer(modifier = Modifier.height(AppSpacing.md))
+                    OutlinedTextField(value = valueText, onValueChange = { valueText = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = "value") })
+                },
+                dismissButton = {
+                    TextButton(onClick = { editor = null }) {
+                        Text(text = stringResource(R.string.cancel))
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            val original = keyEditor.original
+                            scope.launch(IO) {
+                                val assist = KeyboardAssist(key = keyText, value = valueText)
+                                if (original == null) {
+                                    assist.serialNo = appDb.keyboardAssistsDao.maxSerialNo + 1
+                                    appDb.keyboardAssistsDao.insert(assist)
+                                } else {
+                                    assist.serialNo = original.serialNo
+                                    appDb.keyboardAssistsDao.delete(original)
+                                    appDb.keyboardAssistsDao.insert(assist)
+                                }
+                            }
+                            editor = null
+                        },
+                        enabled = keyText.isNotBlank(),
+                    ) {
+                        Text(text = stringResource(R.string.confirm))
+                    }
+                },
+            )
         }
     }
 }
@@ -276,9 +281,9 @@ private fun KeyRow(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 0.dp, vertical = AppSpacing.xs)
-        .clip(MaterialTheme.shapes.small)
-        .background(MaterialTheme.colorScheme.surfaceContainerLow)
-        .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.sm),
+            .clip(MaterialTheme.shapes.small)
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.sm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(imageVector = Icons.Outlined.DragIndicator, contentDescription = null, modifier = dragModifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)

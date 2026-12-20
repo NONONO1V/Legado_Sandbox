@@ -27,30 +27,28 @@ object AutoTask {
 
     const val DEFAULT_CRON = "*/30 * * * *"
 
-    fun bookTaskId(bookUrl: String): String {
-        return BOOK_TASK_PREFIX + io.legado.app.utils.MD5Utils.md5Encode16(bookUrl)
-    }
+    fun bookTaskId(bookUrl: String): String = BOOK_TASK_PREFIX + io.legado.app.utils.MD5Utils.md5Encode16(bookUrl)
 
     fun buildBookUpdateScript(
         bookUrl: String,
         notifyEnabled: Boolean = true,
-        cacheEnabled: Boolean = false
+        cacheEnabled: Boolean = false,
     ): String {
         val notify = linkedMapOf<String, Any?>(
             "enable" to notifyEnabled,
-            "minCount" to 1
+            "minCount" to 1,
         )
         val cache = linkedMapOf<String, Any?>(
-            "enable" to cacheEnabled
+            "enable" to cacheEnabled,
         )
         val action = linkedMapOf<String, Any?>(
             "type" to "refreshToc",
             "bookUrl" to bookUrl,
             "notify" to notify,
-            "cache" to cache
+            "cache" to cache,
         )
         val root = linkedMapOf<String, Any?>(
-            "actions" to listOf(action)
+            "actions" to listOf(action),
         )
         val json = io.legado.app.utils.GSON.toJson(root)
         return "var __autoTask = $json;\n__autoTask"
@@ -96,8 +94,7 @@ object AutoTask {
         return sb.toString().take(MAX_LOG_LENGTH)
     }
 
-    private fun formatLogTime(time: Long): String =
-        SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date(time))
+    private fun formatLogTime(time: Long): String = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date(time))
 
     fun start(context: Context) {
         AutoTaskService.start(context)
@@ -112,21 +109,19 @@ object AutoTask {
         AutoTaskService.refresh(context)
     }
 
-    fun buildSource(task: AutoTaskRule): BookSource {
-        return BookSource(
-            bookSourceUrl = "${SOURCE_KEY}:${task.id}",
-            bookSourceName = task.name
-        ).apply {
-            // 任务脚本挂到 mainJs：登录界面 v2（loginUi/loginAction 函数）与登录相关判定都从 mainJs 取
-            mainJs = task.script
-            jsLib = task.jsLib
-            header = task.header
-            concurrentRate = task.concurrentRate
-            enabledCookieJar = task.enabledCookieJar
-            loginUrl = task.loginUrl
-            loginUi = task.loginUi
-            loginCheckJs = task.loginCheckJs
-        }
+    fun buildSource(task: AutoTaskRule): BookSource = BookSource(
+        bookSourceUrl = "${SOURCE_KEY}:${task.id}",
+        bookSourceName = task.name,
+    ).apply {
+        // 任务脚本挂到 mainJs：登录界面 v2（loginUi/loginAction 函数）与登录相关判定都从 mainJs 取
+        mainJs = task.script
+        jsLib = task.jsLib
+        header = task.header
+        concurrentRate = task.concurrentRate
+        enabledCookieJar = task.enabledCookieJar
+        loginUrl = task.loginUrl
+        loginUi = task.loginUi
+        loginCheckJs = task.loginCheckJs
     }
 
     @Synchronized

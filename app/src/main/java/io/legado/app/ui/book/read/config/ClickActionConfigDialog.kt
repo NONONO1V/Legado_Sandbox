@@ -112,7 +112,8 @@ class ClickActionConfigDialog : BaseComposeDialogFragment() {
         // commitAllowingStateLoss），息屏 / 旋转导致的被动关闭直接跳过回弹。
         if (
             arguments?.getBoolean(ARG_RETURN_TO_MORE_CONFIG) == true &&
-            !host.isFinishing && !host.isDestroyed &&
+            !host.isFinishing &&
+            !host.isDestroyed &&
             !host.supportFragmentManager.isStateSaved
         ) {
             host.showMoreSetting()
@@ -126,7 +127,6 @@ class ClickActionConfigDialog : BaseComposeDialogFragment() {
 
     @Composable
     override fun ComposeDialogContent() {
-
         val fonts = LocalAppFonts.current
         val keys = actions.keys.toList()
         val labels = actions.values.toList()

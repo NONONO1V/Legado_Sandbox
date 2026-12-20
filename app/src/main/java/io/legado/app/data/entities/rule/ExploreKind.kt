@@ -11,7 +11,7 @@ data class ExploreKind(
     val chars: List<String?>? = null,
     val default: String? = null,
     var viewName: String? = null,
-    val style: FlexChildStyle? = null
+    val style: FlexChildStyle? = null,
 ) {
 
     @Suppress("ConstPropertyName")
@@ -23,12 +23,9 @@ data class ExploreKind(
         const val button = "button"
         const val toggle = "toggle"
         const val select = "select"
-
     }
 
-    fun style(): FlexChildStyle {
-        return style ?: FlexChildStyle.defaultStyle
-    }
+    fun style(): FlexChildStyle = style ?: FlexChildStyle.defaultStyle
 
     /**
      * 相等判定必须覆盖所有会影响展示与候选的字段。
@@ -42,13 +39,13 @@ data class ExploreKind(
      */
     override fun equals(other: Any?): Boolean {
         if (other is ExploreKind) {
-            return other.title == title
-                    && other.type == type
-                    && other.url == url
-                    && other.action == action
-                    && other.chars == chars
-                    && other.default == default
-                    && other.style == style
+            return other.title == title &&
+                other.type == type &&
+                other.url == url &&
+                other.action == action &&
+                other.chars == chars &&
+                other.default == default &&
+                other.style == style
         }
         return false
     }
@@ -62,5 +59,4 @@ data class ExploreKind(
         result = 31 * result + (style?.hashCode() ?: 0)
         return result
     }
-
 }

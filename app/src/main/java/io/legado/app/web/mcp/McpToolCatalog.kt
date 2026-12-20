@@ -14,7 +14,7 @@ import io.legado.app.R
 data class McpToolModule(
     val id: String,
     @StringRes val titleRes: Int,
-    val toolNames: Set<String>
+    val toolNames: Set<String>,
 )
 
 /**
@@ -44,7 +44,7 @@ object McpToolCatalog {
         McpToolModule(
             id = GENERAL,
             titleRes = R.string.mcp_module_general,
-            toolNames = setOf("legado_ping", "legado_get_api_summary")
+            toolNames = setOf("legado_ping", "legado_get_api_summary"),
         ),
         McpToolModule(
             id = BOOK_SOURCE,
@@ -58,8 +58,8 @@ object McpToolCatalog {
                 "book_source_delete",
                 "book_source_set_enabled",
                 "book_source_debug",
-                "book_search"
-            )
+                "book_search",
+            ),
         ),
         McpToolModule(
             id = EXPLORE,
@@ -68,8 +68,8 @@ object McpToolCatalog {
                 "explore_source_list",
                 "explore_source_set_enabled",
                 "explore_books",
-                "explore_book_info"
-            )
+                "explore_book_info",
+            ),
         ),
         McpToolModule(
             id = RSS,
@@ -101,8 +101,8 @@ object McpToolCatalog {
                 "rss_rule_subscription_get",
                 "rss_rule_subscription_save",
                 "rss_rule_subscription_delete",
-                "rss_rule_subscription_refresh"
-            )
+                "rss_rule_subscription_refresh",
+            ),
         ),
         McpToolModule(
             id = BOOKSHELF,
@@ -160,8 +160,8 @@ object McpToolCatalog {
                 "bookshelf_tag_delete",
                 "bookshelf_tag_visibility_set",
                 "bookshelf_tag_reorder",
-                "bookshelf_smart_tag_set_enabled"
-            )
+                "bookshelf_smart_tag_set_enabled",
+            ),
         ),
         McpToolModule(
             id = SETTINGS,
@@ -182,8 +182,8 @@ object McpToolCatalog {
                 "settings_dict_rule_get",
                 "settings_dict_rule_upsert",
                 "settings_dict_rule_delete",
-                "settings_dict_rule_set_enabled"
-            )
+                "settings_dict_rule_set_enabled",
+            ),
         ),
         McpToolModule(
             id = DEVELOPER,
@@ -194,9 +194,9 @@ object McpToolCatalog {
                 "network_log_clear",
                 "debug_log_list",
                 "debug_log_get",
-                "debug_log_clear"
-            )
-        )
+                "debug_log_clear",
+            ),
+        ),
     )
 
     /** Declared after [modules] so it can be built from it; insertion order follows the catalog. */
@@ -215,6 +215,5 @@ object McpToolCatalog {
 
     fun moduleOf(toolName: String): McpToolModule? = moduleByToolName[toolName]
 
-    fun enabledModules(disabledIds: Set<String>): List<McpToolModule> =
-        modules.filter { it.id !in disabledIds }
+    fun enabledModules(disabledIds: Set<String>): List<McpToolModule> = modules.filter { it.id !in disabledIds }
 }

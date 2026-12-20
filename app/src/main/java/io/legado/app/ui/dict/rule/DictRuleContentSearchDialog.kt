@@ -24,19 +24,19 @@ class DictRuleContentSearchDialog : BaseContentSearchDialog() {
     companion object {
         private val TAB_NAMES = mapOf(
             "base" to "基本",
-            "rule" to "规则"
+            "rule" to "规则",
         )
 
         private val TAB_FIELDS = mapOf(
             "base" to listOf(
                 "name" to "名称",
                 "enabled" to "启用状态",
-                "sortNumber" to "排序"
+                "sortNumber" to "排序",
             ),
             "rule" to listOf(
                 "urlRule" to "URL规则",
-                "showRule" to "显示规则"
-            )
+                "showRule" to "显示规则",
+            ),
         )
     }
 
@@ -65,8 +65,8 @@ class DictRuleContentSearchDialog : BaseContentSearchDialog() {
                                     tabName = TAB_NAMES[tabKey] ?: tabKey,
                                     fieldKey = fieldKey,
                                     fieldName = fieldName,
-                                    value = value
-                                )
+                                    value = value,
+                                ),
                             )
                         }
                     }
@@ -78,7 +78,7 @@ class DictRuleContentSearchDialog : BaseContentSearchDialog() {
 
     override suspend fun performSearch(
         query: String,
-        allItems: List<SourceFieldItem>
+        allItems: List<SourceFieldItem>,
     ): List<SourceFieldItem> {
         return if (searchByRuleField) {
             ContentSearchEngine.searchFields(query, allItems)
@@ -91,9 +91,9 @@ class DictRuleContentSearchDialog : BaseContentSearchDialog() {
                     JsonSearchItem(
                         sourceName = rule.name.ifBlank { "未命名" },
                         sourceUrl = rule.name,
-                        json = json
+                        json = json,
                     )
-                }
+                },
             )
         }
     }
@@ -110,14 +110,12 @@ class DictRuleContentSearchDialog : BaseContentSearchDialog() {
         }
     }
 
-    private fun getFieldValue(rule: DictRule, fieldKey: String): String? {
-        return when (fieldKey) {
-            "name" -> rule.name
-            "enabled" -> if (rule.enabled) "启用" else "禁用"
-            "sortNumber" -> rule.sortNumber.toString()
-            "urlRule" -> rule.urlRule
-            "showRule" -> rule.showRule
-            else -> null
-        }
+    private fun getFieldValue(rule: DictRule, fieldKey: String): String? = when (fieldKey) {
+        "name" -> rule.name
+        "enabled" -> if (rule.enabled) "启用" else "禁用"
+        "sortNumber" -> rule.sortNumber.toString()
+        "urlRule" -> rule.urlRule
+        "showRule" -> rule.showRule
+        else -> null
     }
 }

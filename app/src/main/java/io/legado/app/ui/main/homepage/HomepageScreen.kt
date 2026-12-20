@@ -1,4 +1,5 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.main.homepage
 
 import androidx.appcompat.app.AppCompatActivity
@@ -112,8 +113,6 @@ import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
-import androidx.compose.material.icons.outlined.CheckBox
-import androidx.compose.material.icons.outlined.CheckBoxOutlineBlank
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.GridView
@@ -210,70 +209,70 @@ fun HomepageScreen(
         modifier = Modifier,
         topBar = {
             // 与书架 / 我的页同一口径：壁纸/沉浸下顶栏透明，不挡壁纸
-    val topBarColors = pageTopBarColors(transparentWhenWallpaper = true, elevated = true)
+            val topBarColors = pageTopBarColors(transparentWhenWallpaper = true, elevated = true)
             TopAppBar(
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = topBarColors.containerColor,
-                        scrolledContainerColor = topBarColors.containerColor,
-                        navigationIconContentColor = topBarColors.contentColor,
-                        titleContentColor = topBarColors.contentColor,
-                        actionIconContentColor = topBarColors.contentColor,
-                    ),
-                    title = { Text(text = stringResource(R.string.homepage_title), style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), maxLines = 1) },
-                    navigationIcon = mainTopBarNavIcon(),
-                    actions = {
-                                // 模块管理
-                                IconButton(onClick = { showManageSheet = true }) {
-                                    Icon(imageVector = Icons.Outlined.Settings, contentDescription = stringResource(R.string.homepage_module_manage), modifier = Modifier.size(AppIcons.lg))
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = topBarColors.containerColor,
+                    scrolledContainerColor = topBarColors.containerColor,
+                    navigationIconContentColor = topBarColors.contentColor,
+                    titleContentColor = topBarColors.contentColor,
+                    actionIconContentColor = topBarColors.contentColor,
+                ),
+                title = { Text(text = stringResource(R.string.homepage_title), style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), maxLines = 1) },
+                navigationIcon = mainTopBarNavIcon(),
+                actions = {
+                    // 模块管理
+                    IconButton(onClick = { showManageSheet = true }) {
+                        Icon(imageVector = Icons.Outlined.Settings, contentDescription = stringResource(R.string.homepage_module_manage), modifier = Modifier.size(AppIcons.lg))
+                    }
+                    // 三点菜单（切换布局、帮助等）
+                    Box {
+                        IconButton(onClick = { showOverflowMenu = true }) {
+                            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.homepage_more), modifier = Modifier.size(AppIcons.lg))
+                        }
+                        DropdownMenu(expanded = showOverflowMenu, onDismissRequest = { showOverflowMenu = false }) {
+                            DropdownMenuItem(onClick = {
+                                showOverflowMenu = false
+                                showLayoutMenu = true
+                            }, text = { Text(text = stringResource(R.string.homepage_switch_layout)) })
+                            // 预加载开关（仅在分源Tab模式下显示）
+                            if (layoutMode == 1) {
+                                DropdownMenuItem(text = { Text(stringResource(R.string.homepage_preload)) }, leadingIcon = { Checkbox(checked = preloadMode == 1, onCheckedChange = null) }, onClick = {
+                                    viewModel.setPreloadMode(if (preloadMode == 0) 1 else 0)
+                                    showOverflowMenu = false
+                                })
+                            }
+                            DropdownMenuItem(onClick = {
+                                showOverflowMenu = false
+                                (context as? AppCompatActivity)?.showDialogFragment<AppLogDialog>()
+                            }, text = { Text(text = stringResource(R.string.log)) })
+                            DropdownMenuItem(onClick = {
+                                showOverflowMenu = false
+                                (context as? AppCompatActivity)?.showHelp("homepageHelp")
+                            }, text = { Text(text = stringResource(R.string.homepage_help)) })
+                        }
+                        // 布局选择子菜单
+                        DropdownMenu(expanded = showLayoutMenu, onDismissRequest = { showLayoutMenu = false }) {
+                            DropdownMenuItem(text = { Text(stringResource(R.string.homepage_layout_mixed)) }, leadingIcon = {
+                                if (layoutMode == 0) {
+                                    Icon(imageVector = Icons.Outlined.SpaceDashboard, contentDescription = null)
                                 }
-                                // 三点菜单（切换布局、帮助等）
-                                Box {
-                                    IconButton(onClick = { showOverflowMenu = true }) {
-                                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.homepage_more), modifier = Modifier.size(AppIcons.lg))
-                                    }
-                                    DropdownMenu(expanded = showOverflowMenu, onDismissRequest = { showOverflowMenu = false }) {
-                                        DropdownMenuItem(onClick = {
-                                                showOverflowMenu = false
-                                                showLayoutMenu = true
-                                            }, text = { Text(text = stringResource(R.string.homepage_switch_layout)) })
-                                        // 预加载开关（仅在分源Tab模式下显示）
-                                        if (layoutMode == 1) {
-                                            DropdownMenuItem(text = { Text(stringResource(R.string.homepage_preload)) }, leadingIcon = { Checkbox(checked = preloadMode == 1, onCheckedChange = null) }, onClick = {
-                                                    viewModel.setPreloadMode(if (preloadMode == 0) 1 else 0)
-                                                    showOverflowMenu = false
-                                                })
-                                        }
-                                        DropdownMenuItem(onClick = {
-                                                showOverflowMenu = false
-                                                (context as? AppCompatActivity)?.showDialogFragment<AppLogDialog>()
-                                            }, text = { Text(text = stringResource(R.string.log)) })
-                                        DropdownMenuItem(onClick = {
-                                                showOverflowMenu = false
-                                                (context as? AppCompatActivity)?.showHelp("homepageHelp")
-                                            }, text = { Text(text = stringResource(R.string.homepage_help)) })
-                                    }
-                                    // 布局选择子菜单
-                                    DropdownMenu(expanded = showLayoutMenu, onDismissRequest = { showLayoutMenu = false }) {
-                                        DropdownMenuItem(text = { Text(stringResource(R.string.homepage_layout_mixed)) }, leadingIcon = {
-                                                if (layoutMode == 0) {
-                                                    Icon(imageVector = Icons.Outlined.SpaceDashboard, contentDescription = null)
-                                                }
-                                            }, onClick = {
-                                                viewModel.setLayoutMode(0)
-                                                showLayoutMenu = false
-                                            })
-                                        DropdownMenuItem(text = { Text(stringResource(R.string.homepage_layout_source_tab)) }, leadingIcon = {
-                                                if (layoutMode == 1) {
-                                                    Icon(imageVector = Icons.Outlined.GridView, contentDescription = null)
-                                                }
-                                            }, onClick = {
-                                                viewModel.setLayoutMode(1)
-                                                showLayoutMenu = false
-                                            })
-                                    }
+                            }, onClick = {
+                                viewModel.setLayoutMode(0)
+                                showLayoutMenu = false
+                            })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.homepage_layout_source_tab)) }, leadingIcon = {
+                                if (layoutMode == 1) {
+                                    Icon(imageVector = Icons.Outlined.GridView, contentDescription = null)
                                 }
-                            },
-                )
+                            }, onClick = {
+                                viewModel.setLayoutMode(1)
+                                showLayoutMenu = false
+                            })
+                        }
+                    }
+                },
+            )
         },
     ) { paddingValues ->
         if (uiState.modules.isEmpty() && !uiState.isRefreshing) {
@@ -664,7 +663,6 @@ private fun HomepageModuleItem(
     onBookLongClick: (SearchBook) -> Unit,
     onModuleHeaderClick: (title: String?, sourceUrl: String, exploreUrl: String?) -> Unit,
 ) {
-
     Column(modifier = Modifier.fillMaxWidth()) {
         // 排行榜多 Tab 模式下，获取当前选中 Tab 的 exploreUrl
         val rankingTabState = module.state as? ModuleLoadState.RankingTabs
@@ -961,7 +959,6 @@ private fun RankingTabsModule(
     onArrowClick: (RankingTabData) -> Unit,
     onLoadMore: (Int) -> Unit,
 ) {
-
     val currentTab = tabs.getOrNull(selectedIndex) ?: return
 
     // 为每个 Tab 保存当前页码（用于记忆翻页位置）
@@ -995,9 +992,14 @@ private fun RankingTabsModule(
                 }
                 // 固定位置箭头
                 if (currentTab.exploreUrl != null) {
-                    Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowForward, contentDescription = stringResource(R.string.homepage_more), modifier = Modifier
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Outlined.ArrowForward,
+                        contentDescription = stringResource(R.string.homepage_more),
+                        modifier = Modifier
                             .padding(start = AppSpacing.xs, end = AppSpacing.sm)
-                            .clickable { onArrowClick(currentTab) }.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            .clickable { onArrowClick(currentTab) }.size(18.dp),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             }
         }

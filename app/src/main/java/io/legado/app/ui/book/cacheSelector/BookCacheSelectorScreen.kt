@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.book.cacheSelector
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -87,49 +88,49 @@ fun BookCacheSelectorScreen(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             TopAppBar(
-                    title = { Text(text = stringResource(R.string.bcs_title), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                    navigationIcon = {
-                        IconButton(onClick = onBackClick) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                title = { Text(text = stringResource(R.string.bcs_title), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                navigationIcon = {
+                    IconButton(onClick = onBackClick) {
+                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                    }
+                },
+                actions = {
+                    IconButton(onClick = {
+                        if (searchVisible || searchKey.isNotEmpty()) {
+                            searchKey = ""
+                            searchVisible = false
+                        } else {
+                            searchVisible = true
                         }
-                    },
-                    actions = {
-                                IconButton(onClick = {
-                                    if (searchVisible || searchKey.isNotEmpty()) {
-                                        searchKey = ""
-                                        searchVisible = false
-                                    } else {
-                                        searchVisible = true
-                                    }
-                                }) {
-                                    Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.action_search))
-                                }
-                                IconButton(onClick = onHelpClick) {
-                                    Icon(imageVector = Icons.Outlined.Help, contentDescription = stringResource(R.string.help))
-                                }
-                                // 全选/取消全选：Ghost 底 + accent 文字色（accent 即 primary 槽位）
-                                TextButton(
-                                    onClick = {
-                                        if (visibleAllSelected) {
-                                            viewModel.deselectBooks(visibleBookItems.map { it.book })
-                                        } else {
-                                            viewModel.selectBooks(visibleBookItems.map { it.book })
-                                        }
-                                    },
-                                    colors = ButtonDefaults.textButtonColors(
-                                        contentColor = accentColor,
-                                    ),
-                                ) {
-                                    Text(
-                                        text = if (visibleAllSelected) {
-                                            stringResource(R.string.bcs_deselect_all)
-                                        } else {
-                                            stringResource(R.string.select_all)
-                                        },
-                                    )
-                                }
+                    }) {
+                        Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.action_search))
+                    }
+                    IconButton(onClick = onHelpClick) {
+                        Icon(imageVector = Icons.Outlined.Help, contentDescription = stringResource(R.string.help))
+                    }
+                    // 全选/取消全选：Ghost 底 + accent 文字色（accent 即 primary 槽位）
+                    TextButton(
+                        onClick = {
+                            if (visibleAllSelected) {
+                                viewModel.deselectBooks(visibleBookItems.map { it.book })
+                            } else {
+                                viewModel.selectBooks(visibleBookItems.map { it.book })
+                            }
+                        },
+                        colors = ButtonDefaults.textButtonColors(
+                            contentColor = accentColor,
+                        ),
+                    ) {
+                        Text(
+                            text = if (visibleAllSelected) {
+                                stringResource(R.string.bcs_deselect_all)
+                            } else {
+                                stringResource(R.string.select_all)
                             },
-                )
+                        )
+                    }
+                },
+            )
         },
         bottomBar = {
             // 底栏不另糊 Surface：与缓存管理页同一口径，按钮直接落在页面底色上；
@@ -142,14 +143,21 @@ fun BookCacheSelectorScreen(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Button(onClick = onSaveClick, modifier = Modifier.weight(1f), enabled = selectedCount > 0,
+                Button(
+                    onClick = onSaveClick,
+                    modifier = Modifier.weight(1f),
+                    enabled = selectedCount > 0,
                     colors = ButtonDefaults.buttonColors(
                         containerColor = accentColor,
                         contentColor = MaterialTheme.colorScheme.onPrimary,
                         disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant,
                         disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
-                    )) { Text(text = stringResource(R.string.bcs_save_selection)) }
-                OutlinedButton(onClick = onExportClick, modifier = Modifier.weight(1f), enabled = selectedCount > 0,
+                    ),
+                ) { Text(text = stringResource(R.string.bcs_save_selection)) }
+                OutlinedButton(
+                    onClick = onExportClick,
+                    modifier = Modifier.weight(1f),
+                    enabled = selectedCount > 0,
                     border = BorderStroke(
                         1.dp,
                         if (selectedCount > 0) accentColor else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
@@ -157,7 +165,8 @@ fun BookCacheSelectorScreen(
                     colors = ButtonDefaults.outlinedButtonColors(
                         contentColor = accentColor,
                         disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
-                    )) { Text(text = stringResource(R.string.bcs_export_selected)) }
+                    ),
+                ) { Text(text = stringResource(R.string.bcs_export_selected)) }
             }
         },
     ) { paddingValues ->

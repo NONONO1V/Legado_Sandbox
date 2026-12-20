@@ -211,7 +211,6 @@ private fun ReadMangaMenuTopBar(
     progress: Float,
     modifier: Modifier = Modifier,
 ) {
-
     Column(
         modifier = modifier
             .menuSlide(progress, fromBottom = false)
@@ -340,7 +339,6 @@ private fun MangaMenuMoreButton(
     state: ReadMangaUiState,
     actions: MangaMenuActions,
 ) {
-
     Box {
         IconButton(onClick = { actions.setOverflowOpen(true) }) {
             Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu), tint = MaterialTheme.colorScheme.onSurface)
@@ -362,23 +360,23 @@ private fun MangaMenuOverflow(
         onDismissRequest = { actions.setOverflowOpen(false) },
         modifier = Modifier.heightIn(max = 420.dp),
     ) {
-        DropdownMenuItem(text = { Text(stringResource(R.string.enable_auto_page_scroll)) }, leadingIcon = { Checkbox(checked = menu.autoScrollPage, onCheckedChange = null) }, onClick = {  actions.overflowAction(MangaMenuOverflowAction.AutoPageToggle) })
-        DropdownMenuItem(text = { Text(stringResource(R.string.enable_auto_scroll)) }, leadingIcon = { Checkbox(checked = menu.autoScroll, onCheckedChange = null) }, onClick = {  actions.overflowAction(MangaMenuOverflowAction.AutoScrollToggle) })
+        DropdownMenuItem(text = { Text(stringResource(R.string.enable_auto_page_scroll)) }, leadingIcon = { Checkbox(checked = menu.autoScrollPage, onCheckedChange = null) }, onClick = { actions.overflowAction(MangaMenuOverflowAction.AutoPageToggle) })
+        DropdownMenuItem(text = { Text(stringResource(R.string.enable_auto_scroll)) }, leadingIcon = { Checkbox(checked = menu.autoScroll, onCheckedChange = null) }, onClick = { actions.overflowAction(MangaMenuOverflowAction.AutoScrollToggle) })
         if (menu.autoScrollPage || menu.autoScroll) {
             DropdownMenuItem(onClick = { actions.overflowAction(MangaMenuOverflowAction.AutoSpeed) }, text = { Text(text = stringResource(R.string.manga_auto_page_speed, menu.autoSpeed)) })
         }
         HorizontalDivider()
-        DropdownMenuItem(text = { Text(stringResource(R.string.disable_manga_page_anim)) }, leadingIcon = { Checkbox(checked = menu.pageAnimDisabled, onCheckedChange = null) }, onClick = {  actions.overflowAction(MangaMenuOverflowAction.PageAnimToggle) })
+        DropdownMenuItem(text = { Text(stringResource(R.string.disable_manga_page_anim)) }, leadingIcon = { Checkbox(checked = menu.pageAnimDisabled, onCheckedChange = null) }, onClick = { actions.overflowAction(MangaMenuOverflowAction.PageAnimToggle) })
         // 吸附项只在横向翻页且动画未禁用时出现（旧 upMenu / 点击处理里的 isVisible 联动）
         if (menu.horizontalScroll && !menu.pageAnimDisabled) {
-            DropdownMenuItem(text = { Text(stringResource(R.string.disable_horizontal_page_snap)) }, leadingIcon = { Checkbox(checked = menu.snapDisabled || menu.pageAnimDisabled, onCheckedChange = null) }, onClick = {  actions.overflowAction(MangaMenuOverflowAction.SnapToggle) })
+            DropdownMenuItem(text = { Text(stringResource(R.string.disable_horizontal_page_snap)) }, leadingIcon = { Checkbox(checked = menu.snapDisabled || menu.pageAnimDisabled, onCheckedChange = null) }, onClick = { actions.overflowAction(MangaMenuOverflowAction.SnapToggle) })
         }
         DropdownMenuItem(onClick = { actions.overflowAction(MangaMenuOverflowAction.FooterConfig) }, text = { Text(text = stringResource(R.string.manga_footer_config)) })
-        DropdownMenuItem(text = { Text(stringResource(R.string.manga_epaper)) }, leadingIcon = { Checkbox(checked = menu.epaper, onCheckedChange = null) }, onClick = {  actions.overflowAction(MangaMenuOverflowAction.EpaperToggle) })
+        DropdownMenuItem(text = { Text(stringResource(R.string.manga_epaper)) }, leadingIcon = { Checkbox(checked = menu.epaper, onCheckedChange = null) }, onClick = { actions.overflowAction(MangaMenuOverflowAction.EpaperToggle) })
         if (menu.epaper) {
             DropdownMenuItem(onClick = { actions.overflowAction(MangaMenuOverflowAction.EpaperSetting) }, text = { Text(text = stringResource(R.string.manga_epaper_stting)) })
         }
-        DropdownMenuItem(text = { Text(stringResource(R.string.enable_manga_gray)) }, leadingIcon = { Checkbox(checked = menu.gray, onCheckedChange = null) }, onClick = {  actions.overflowAction(MangaMenuOverflowAction.GrayToggle) })
+        DropdownMenuItem(text = { Text(stringResource(R.string.enable_manga_gray)) }, leadingIcon = { Checkbox(checked = menu.gray, onCheckedChange = null) }, onClick = { actions.overflowAction(MangaMenuOverflowAction.GrayToggle) })
     }
 }
 
@@ -412,7 +410,6 @@ private fun ReadMangaMenuBottomPanel(
     progress: Float,
     modifier: Modifier = Modifier,
 ) {
-
     Column(
         modifier = modifier
             .menuSlide(progress, fromBottom = true)
@@ -439,9 +436,15 @@ private fun ReadMangaMenuBottomPanel(
                 modifier = Modifier.padding(end = AppSpacing.xl),
                 onClick = actions.prevChapter,
             )
-            Slider(value = state.menu.seekValue.toFloat(), onValueChange = { actions.skipToPage(it.roundToInt()) }, modifier = Modifier
+            Slider(
+                value = state.menu.seekValue.toFloat(),
+                onValueChange = { actions.skipToPage(it.roundToInt()) },
+                modifier = Modifier
                     .weight(1f)
-                    .padding(horizontal = AppSpacing.xs), valueRange = 0f..(state.menu.seekCount - 1).coerceAtLeast(1).toFloat(), enabled = state.menu.seekCount > 1,)
+                    .padding(horizontal = AppSpacing.xs),
+                valueRange = 0f..(state.menu.seekCount - 1).coerceAtLeast(1).toFloat(),
+                enabled = state.menu.seekCount > 1,
+            )
             ChapterStepButton(
                 text = stringResource(R.string.next_chapter),
                 enabled = state.menu.nextEnabled,
@@ -504,7 +507,6 @@ private fun MenuActionItem(
     active: Boolean = false,
     onClick: () -> Unit,
 ) {
-
     val contentColor = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
     Column(
         modifier = modifier

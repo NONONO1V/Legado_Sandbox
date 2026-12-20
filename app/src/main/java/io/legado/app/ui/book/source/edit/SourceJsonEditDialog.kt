@@ -44,15 +44,13 @@ class SourceJsonEditDialog() : BaseContentEditDialog() {
         loadJson()
     }
 
-    override fun onSave(content: String): Boolean {
-        return try {
-            JsonParser.parseString(content)
-            (activity as? Callback)?.onSourceJsonSaved(content)
-            true
-        } catch (e: Exception) {
-            showError("${getString(R.string.json_format)}\n${e.message}")
-            false
-        }
+    override fun onSave(content: String): Boolean = try {
+        JsonParser.parseString(content)
+        (activity as? Callback)?.onSourceJsonSaved(content)
+        true
+    } catch (e: Exception) {
+        showError("${getString(R.string.json_format)}\n${e.message}")
+        false
     }
 
     override fun onReset() {

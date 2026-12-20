@@ -23,31 +23,27 @@ data class RssReadRecord(
     /**阅读进度**/
     @ColumnInfo(defaultValue = "0")
     var durPos: Int = 0,
-    var pubDate: String? = null
+    var pubDate: String? = null,
 ) {
-    fun toRssArticle(): RssArticle {
-        return RssArticle(
-            title = title ?: "",
-            origin = origin,
-            link = record,
-            sort = sort,
-            image = image,
-            type = type,
-            durPos = durPos,
-            pubDate = pubDate
-        )
-    }
+    fun toRssArticle(): RssArticle = RssArticle(
+        title = title ?: "",
+        origin = origin,
+        link = record,
+        sort = sort,
+        image = image,
+        type = type,
+        durPos = durPos,
+        pubDate = pubDate,
+    )
 
-    fun toStar(): RssStar {
-        return RssStar(
-            title = title ?: "",
-            origin = origin,
-            link = record,
-            sort = sort,
-            image = image,
-            type = type,
-            durPos = durPos,
-            pubDate = pubDate
-        )
-    }
+    fun toStar(): RssStar = RssStar(
+        title = title ?: "",
+        origin = origin,
+        link = record,
+        sort = sort,
+        image = image,
+        type = type,
+        durPos = durPos,
+        pubDate = pubDate,
+    )
 }

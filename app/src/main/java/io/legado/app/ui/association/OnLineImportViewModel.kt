@@ -30,7 +30,7 @@ class OnLineImportViewModel(app: Application) : BaseAssociationViewModel(app) {
             success.invoke(it)
         }.onError {
             errorLive.postValue(
-                it.localizedMessage ?: context.getString(R.string.unknown_error)
+                it.localizedMessage ?: context.getString(R.string.unknown_error),
             )
         }
     }
@@ -49,7 +49,7 @@ class OnLineImportViewModel(app: Application) : BaseAssociationViewModel(app) {
             success.invoke(it)
         }.onError {
             errorLive.postValue(
-                it.localizedMessage ?: context.getString(R.string.unknown_error)
+                it.localizedMessage ?: context.getString(R.string.unknown_error),
             )
         }
     }
@@ -70,7 +70,7 @@ class OnLineImportViewModel(app: Application) : BaseAssociationViewModel(app) {
         }.onError {
             finally.invoke(
                 context.getString(R.string.error),
-                it.localizedMessage ?: context.getString(R.string.unknown_error)
+                it.localizedMessage ?: context.getString(R.string.unknown_error),
             )
         }
     }
@@ -87,7 +87,8 @@ class OnLineImportViewModel(app: Application) : BaseAssociationViewModel(app) {
             }
             when (rs.contentType()) {
                 "application/zip".toMediaType(),
-                "application/octet-stream".toMediaType() -> {
+                "application/octet-stream".toMediaType(),
+                -> {
                     importReadConfig(rs.bytes(), finally)
                 }
                 else -> {
@@ -95,7 +96,7 @@ class OnLineImportViewModel(app: Application) : BaseAssociationViewModel(app) {
                     val file = FileUtils.createFileIfNotExist(
                         appCtx.externalCache,
                         "download",
-                        "scheme_import_cache.json"
+                        "scheme_import_cache.json",
                     )
                     file.outputStream().use { out ->
                         inputStream.use {
@@ -107,5 +108,4 @@ class OnLineImportViewModel(app: Application) : BaseAssociationViewModel(app) {
             }
         }
     }
-
 }

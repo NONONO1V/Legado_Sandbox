@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.rss.read
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -149,89 +150,92 @@ private fun ReadRssTopBar(
     state: ReadRssUiState,
     actions: ReadRssActions,
 ) {
-
     var menuOpen by remember { mutableStateOf(false) }
 
     TopAppBar(
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainer,
-            ),
-            title = { Text(text = state.title.ifBlank { stringResource(R.string.loading) }, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-            navigationIcon = {
-                IconButton(onClick = actions.onBack) {
-                    Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back), modifier = Modifier.size(AppIcons.lg))
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        ),
+        title = { Text(text = state.title.ifBlank { stringResource(R.string.loading) }, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+        navigationIcon = {
+            IconButton(onClick = actions.onBack) {
+                Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back), modifier = Modifier.size(AppIcons.lg))
+            }
+        },
+        actions = {
+            IconButton(onClick = actions.onRefresh) {
+                Icon(imageVector = Icons.Outlined.Refresh, contentDescription = stringResource(R.string.refresh), modifier = Modifier.size(AppIcons.lg))
+            }
+            IconButton(onClick = actions.onOpenFind) {
+                Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.query_content), modifier = Modifier.size(AppIcons.lg))
+            }
+            IconButton(onClick = actions.onFavorite) {
+                Icon(
+                    imageVector = Icons.Outlined.Star,
+                    contentDescription = stringResource(R.string.favorite),
+                    // 已收藏用主色，未收藏跟随顶栏前景色（Lucide 只有描边星，靠取色区分两态）
+                    tint = if (state.isFavorite) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        LocalContentColor.current
+                    },
+                    modifier = Modifier.size(AppIcons.lg),
+                )
+            }
+            Box {
+                IconButton(onClick = { menuOpen = true }) {
+                    Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu), modifier = Modifier.size(AppIcons.lg))
                 }
-            },
-            actions = {
-                IconButton(onClick = actions.onRefresh) {
-                    Icon(imageVector = Icons.Outlined.Refresh, contentDescription = stringResource(R.string.refresh), modifier = Modifier.size(AppIcons.lg))
-                }
-                IconButton(onClick = actions.onOpenFind) {
-                    Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.query_content), modifier = Modifier.size(AppIcons.lg))
-                }
-                IconButton(onClick = actions.onFavorite) {
-                    Icon(
-                        imageVector = Icons.Outlined.Star,
-                        contentDescription = stringResource(R.string.favorite),
-                        // 已收藏用主色，未收藏跟随顶栏前景色（Lucide 只有描边星，靠取色区分两态）
-                        tint = if (state.isFavorite) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            LocalContentColor.current
-                        },
-                        modifier = Modifier.size(AppIcons.lg),
-                    )
-                }
-                Box {
-                    IconButton(onClick = { menuOpen = true }) {
-                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu), modifier = Modifier.size(AppIcons.lg))
-                    }
-                    DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-                        DropdownMenuItem(onClick = {
-                                menuOpen = false
-                                actions.onShare()
-                            }, text = { Text(text = stringResource(R.string.share)) })
-                        DropdownMenuItem(onClick = {
-                                menuOpen = false
-                                actions.onReadAloud()
-                            }, text = { Text(text = stringResource(
+                DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                    DropdownMenuItem(onClick = {
+                        menuOpen = false
+                        actions.onShare()
+                    }, text = { Text(text = stringResource(R.string.share)) })
+                    DropdownMenuItem(onClick = {
+                        menuOpen = false
+                        actions.onReadAloud()
+                    }, text = {
+                        Text(
+                            text = stringResource(
                                 if (state.ttsPlaying) R.string.aloud_stop else R.string.read_aloud,
-                            )) })
-                        if (state.canLogin) {
-                            DropdownMenuItem(onClick = {
-                                    menuOpen = false
-                                    actions.onLogin()
-                                }, text = { Text(text = stringResource(R.string.login)) })
-                        }
-                        HorizontalDivider()
+                            ),
+                        )
+                    })
+                    if (state.canLogin) {
                         DropdownMenuItem(onClick = {
-                                menuOpen = false
-                                actions.onOpenInBrowser()
-                            }, text = { Text(text = stringResource(R.string.open_in_browser)) })
-                        DropdownMenuItem(onClick = {
-                                menuOpen = false
-                                actions.onReadRecord()
-                            }, text = { Text(text = stringResource(R.string.read_record)) })
-                        DropdownMenuItem(onClick = {
-                                menuOpen = false
-                                actions.onEditSource()
-                            }, text = { Text(text = stringResource(R.string.edit_source)) })
-                        DropdownMenuItem(onClick = {
-                                menuOpen = false
-                                actions.onViewCookie()
-                            }, text = { Text(text = stringResource(R.string.view_cookie)) })
-                        DropdownMenuItem(onClick = {
-                                menuOpen = false
-                                actions.onShowLog()
-                            }, text = { Text(text = stringResource(R.string.log)) })
-                        DropdownMenuItem(onClick = {
-                                menuOpen = false
-                                actions.onToggleWebDebug()
-                            }, text = { Text(text = stringResource(R.string.web_debug)) })
+                            menuOpen = false
+                            actions.onLogin()
+                        }, text = { Text(text = stringResource(R.string.login)) })
                     }
+                    HorizontalDivider()
+                    DropdownMenuItem(onClick = {
+                        menuOpen = false
+                        actions.onOpenInBrowser()
+                    }, text = { Text(text = stringResource(R.string.open_in_browser)) })
+                    DropdownMenuItem(onClick = {
+                        menuOpen = false
+                        actions.onReadRecord()
+                    }, text = { Text(text = stringResource(R.string.read_record)) })
+                    DropdownMenuItem(onClick = {
+                        menuOpen = false
+                        actions.onEditSource()
+                    }, text = { Text(text = stringResource(R.string.edit_source)) })
+                    DropdownMenuItem(onClick = {
+                        menuOpen = false
+                        actions.onViewCookie()
+                    }, text = { Text(text = stringResource(R.string.view_cookie)) })
+                    DropdownMenuItem(onClick = {
+                        menuOpen = false
+                        actions.onShowLog()
+                    }, text = { Text(text = stringResource(R.string.log)) })
+                    DropdownMenuItem(onClick = {
+                        menuOpen = false
+                        actions.onToggleWebDebug()
+                    }, text = { Text(text = stringResource(R.string.web_debug)) })
                 }
-            },
-        )
+            }
+        },
+    )
 }
 
 /**
@@ -247,7 +251,6 @@ private fun ReadRssFindBar(
     actions: ReadRssActions,
     modifier: Modifier = Modifier,
 ) {
-
     val focusRequester = remember { FocusRequester() }
 
     // 输入框拿到焦点就会自己拉起输入法（旧版是 showSoftInput），无需再手动 show

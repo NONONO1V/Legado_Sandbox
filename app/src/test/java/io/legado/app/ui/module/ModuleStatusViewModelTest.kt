@@ -9,8 +9,7 @@ import org.junit.Test
  */
 class ModuleStatusViewModelTest {
 
-    private fun items(status: ModuleRunStatus) =
-        listOf(ModuleStatusItem(name = "Web 服务", status = status))
+    private fun items(status: ModuleRunStatus) = listOf(ModuleStatusItem(name = "Web 服务", status = status))
 
     @Test
     fun `初始值来自快照提供者`() {

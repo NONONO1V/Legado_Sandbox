@@ -17,16 +17,14 @@ object RhinoDebugAdapter : Debugger {
         // 不需要处理编译事件
     }
 
-    override fun getFrame(cx: Context, script: DebuggableScript): DebugFrame {
-        return ScriptDebugFrame
-    }
+    override fun getFrame(cx: Context, script: DebuggableScript): DebugFrame = ScriptDebugFrame
 
     private object ScriptDebugFrame : DebugFrame {
         override fun onEnter(
             cx: Context,
             activation: VarScope,
             thisObj: Scriptable,
-            args: Array<Any?>
+            args: Array<Any?>,
         ) {
             if (cx is RhinoContext) {
                 cx.currentScriptLine = -1

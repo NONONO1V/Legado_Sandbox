@@ -73,7 +73,7 @@ class BiliDanmukuParser : BaseDanmakuParser() {
             uri: String?,
             localName: String,
             qName: String?,
-            attributes: Attributes
+            attributes: Attributes,
         ) {
             var tagName: String = (if (localName.length != 0) localName else qName)!!
             tagName = tagName.lowercase(Locale.getDefault()).trim { it <= ' ' }
@@ -135,11 +135,12 @@ class BiliDanmukuParser : BaseDanmakuParser() {
 
                 // initial specail danmaku data
                 val text = item!!.text.toString().trim { it <= ' ' }
-                if (item!!.getType() == BaseDanmaku.TYPE_SPECIAL && text.startsWith("[")
-                    && text.endsWith("]")
+                if (item!!.getType() == BaseDanmaku.TYPE_SPECIAL &&
+                    text.startsWith("[") &&
+                    text.endsWith("]")
                 ) {
-                    //text = text.substring(1, text.length() - 1);
-                    var textArr: Array<String?>? = null //text.split(",", -1);
+                    // text = text.substring(1, text.length() - 1);
+                    var textArr: Array<String?>? = null // text.split(",", -1);
                     try {
                         val jsonArray = JSONArray(text)
                         textArr = arrayOfNulls<String>(jsonArray.length())
@@ -210,7 +211,7 @@ class BiliDanmukuParser : BaseDanmakuParser() {
                         translationDuration,
                         translationStartDelay,
                         mDispScaleX,
-                        mDispScaleY
+                        mDispScaleY,
                     )
                     mContext.mDanmakuFactory.fillAlphaData(item, beginAlpha, endAlpha, alphaDuraion)
 
@@ -221,10 +222,10 @@ class BiliDanmukuParser : BaseDanmakuParser() {
                         }
                     }
                     if (textArr.size >= 13) {
-                        //TODO 字体 textArr[12]
+                        // TODO 字体 textArr[12]
                     }
                     if (textArr.size >= 14) {
-                        //TODO 是否有动画缓冲(easing)
+                        // TODO 是否有动画缓冲(easing)
                     }
                     if (textArr.size >= 15) {
                         // 路径数据
@@ -244,8 +245,10 @@ class BiliDanmukuParser : BaseDanmakuParser() {
                                     points[i]!![1] = pointArray[1]!!.toFloat()
                                 }
                                 DanmakuFactory.fillLinePathData(
-                                    item, points, mDispScaleX,
-                                    mDispScaleY
+                                    item,
+                                    points,
+                                    mDispScaleX,
+                                    mDispScaleY,
                                 )
                             }
                         }
@@ -270,13 +273,9 @@ class BiliDanmukuParser : BaseDanmakuParser() {
             }
             return title
         }
-
-
     }
 
-    private fun isPercentageNumber(number: Float): Boolean {
-        return number >= 0f && number <= 1f
-    }
+    private fun isPercentageNumber(number: Float): Boolean = number >= 0f && number <= 1f
 
     override fun setDisplayer(disp: IDisplayer?): BaseDanmakuParser {
         super.setDisplayer(disp)

@@ -61,7 +61,7 @@ private const val MinTimeoutSeconds = 0L
  * 「搜索 / 发现」全关时详情区整体不可用且清空下级勾选；详情关则目录、正文关；
  * 目录关则正文关。启用态由当前勾选直接派生，避免旧版重新勾选后忘记恢复 enabled 的死角。
  */
-class CheckSourceConfig() : BaseComposeDialogFragment() {
+class CheckSourceConfig : BaseComposeDialogFragment() {
 
     override fun onStart() {
         super.onStart()
@@ -102,42 +102,42 @@ class CheckSourceConfig() : BaseComposeDialogFragment() {
             maxHeightFraction = DialogMaxHeightFraction,
             title = stringResource(R.string.check_source_config),
             buttons = {
-                                TextButton(onClick = dismiss) {
+                TextButton(onClick = dismiss) {
                     Text(text = stringResource(R.string.cancel))
                 }
                 Spacer(modifier = Modifier.width(AppSpacing.sm))
                 Button(onClick = {
-                        val host = this@CheckSourceConfig
-                        val seconds = timeoutText.toLongOrNull()
-                        when {
-                            timeoutText.isBlank() -> {
-                                host.toastOnUi(
-                                    "${host.getString(R.string.timeout)}" +
-                                        host.getString(R.string.cannot_empty)
-                                )
-                            }
-                            seconds == null || seconds <= MinTimeoutSeconds -> {
-                                host.toastOnUi(
-                                    "${host.getString(R.string.timeout)}" +
-                                        host.getString(R.string.less_than) +
-                                        "$MinTimeoutSeconds${host.getString(R.string.seconds)}"
-                                )
-                            }
-                            else -> {
-                                CheckSource.timeout = seconds * 1000
-                                CheckSource.wSourceComment = wSourceComment
-                                CheckSource.checkDomain = domain
-                                CheckSource.checkSearch = search
-                                CheckSource.checkDiscovery = discovery
-                                CheckSource.checkInfo = info
-                                CheckSource.checkCategory = category
-                                CheckSource.checkContent = content
-                                CheckSource.putConfig()
-                                host.putPrefString(PreferKey.checkSource, CheckSource.summary)
-                                dismiss()
-                            }
+                    val host = this@CheckSourceConfig
+                    val seconds = timeoutText.toLongOrNull()
+                    when {
+                        timeoutText.isBlank() -> {
+                            host.toastOnUi(
+                                "${host.getString(R.string.timeout)}" +
+                                    host.getString(R.string.cannot_empty),
+                            )
                         }
-                    }) {
+                        seconds == null || seconds <= MinTimeoutSeconds -> {
+                            host.toastOnUi(
+                                "${host.getString(R.string.timeout)}" +
+                                    host.getString(R.string.less_than) +
+                                    "$MinTimeoutSeconds${host.getString(R.string.seconds)}",
+                            )
+                        }
+                        else -> {
+                            CheckSource.timeout = seconds * 1000
+                            CheckSource.wSourceComment = wSourceComment
+                            CheckSource.checkDomain = domain
+                            CheckSource.checkSearch = search
+                            CheckSource.checkDiscovery = discovery
+                            CheckSource.checkInfo = info
+                            CheckSource.checkCategory = category
+                            CheckSource.checkContent = content
+                            CheckSource.putConfig()
+                            host.putPrefString(PreferKey.checkSource, CheckSource.summary)
+                            dismiss()
+                        }
+                    }
+                }) {
                     Text(text = stringResource(R.string.confirm))
                 }
             },
@@ -148,10 +148,13 @@ class CheckSourceConfig() : BaseComposeDialogFragment() {
                     .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(AppSpacing.md),
             ) {
-                OutlinedTextField(value = timeoutText, onValueChange = { input -> timeoutText = input.filter { it in '0'..'9' } },
+                OutlinedTextField(
+                    value = timeoutText,
+                    onValueChange = { input -> timeoutText = input.filter { it in '0'..'9' } },
                     modifier = Modifier.fillMaxWidth(),
                     placeholder = { Text(text = stringResource(R.string.check_source_timeout)) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),)
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                )
                 CheckItem(
                     label = stringResource(R.string.write_source_comment),
                     checked = wSourceComment,

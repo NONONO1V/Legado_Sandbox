@@ -25,5 +25,4 @@ class NoChildScrollNestedScrollView @JvmOverloads constructor(
         }
         return super.computeScrollDeltaToGetChildRectOnScreen(rect)
     }
-
 }

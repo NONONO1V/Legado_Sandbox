@@ -88,7 +88,7 @@ interface ReadRecordDao {
             "FROM readRecordDetail GROUP BY deviceId, bookName, bookAuthor) detail_sums " +
             "ON readRecord.deviceId = detail_sums.deviceId " +
             "AND readRecord.bookName = detail_sums.bookName " +
-            "AND readRecord.bookAuthor = detail_sums.bookAuthor"
+            "AND readRecord.bookAuthor = detail_sums.bookAuthor",
     )
     fun getCalculatedTotalReadTime(): Flow<Long>
 
@@ -176,13 +176,13 @@ interface ReadRecordDao {
             "WHERE (:query = '' OR bookName LIKE '%' || :query || '%' OR bookAuthor LIKE '%' || :query || '%') " +
             "AND (:dateFilter IS NULL OR date(startTime / 1000, 'unixepoch', 'localtime') = :dateFilter) " +
             "AND (:beforeTimestamp IS NULL OR startTime < :beforeTimestamp) " +
-            "ORDER BY startTime DESC LIMIT :limit"
+            "ORDER BY startTime DESC LIMIT :limit",
     )
     suspend fun getFilteredSessionsBefore(
         query: String,
         dateFilter: String?,
         beforeTimestamp: Long?,
-        limit: Int
+        limit: Int,
     ): List<ReadRecordSession>
 
     @Query("SELECT * FROM readRecordSession WHERE deviceId = :deviceId AND bookName = :bookName AND bookAuthor = :bookAuthor ORDER BY startTime DESC")
@@ -197,7 +197,7 @@ interface ReadRecordDao {
     @Query(
         "SELECT * FROM readRecordSession " +
             "WHERE deviceId = :deviceId AND bookName = :bookName AND bookAuthor = :bookAuthor " +
-            "AND startTime = :startTime AND endTime = :endTime AND words = :words LIMIT 1"
+            "AND startTime = :startTime AND endTime = :endTime AND words = :words LIMIT 1",
     )
     suspend fun getSessionExact(
         deviceId: String,
@@ -205,7 +205,7 @@ interface ReadRecordDao {
         bookAuthor: String,
         startTime: Long,
         endTime: Long,
-        words: Long
+        words: Long,
     ): ReadRecordSession?
 
     @Query("SELECT DISTINCT deviceId, bookName, bookAuthor FROM readRecordSession")
@@ -228,7 +228,7 @@ interface ReadRecordDao {
      */
     @Query(
         "SELECT date, COUNT(*) as readCount, SUM(readTime) as totalReadTime " +
-            "FROM readRecordDetail GROUP BY date"
+            "FROM readRecordDetail GROUP BY date",
     )
     fun getDailyStats(): Flow<List<DailyReadStat>>
 
@@ -243,7 +243,7 @@ interface ReadRecordDao {
      */
     @Query(
         "SELECT COUNT(*) FROM (SELECT DISTINCT deviceId, bookName, bookAuthor " +
-            "FROM readRecordDetail WHERE date = :date)"
+            "FROM readRecordDetail WHERE date = :date)",
     )
     fun getBookCountByDate(date: String): Flow<Int>
 
@@ -255,10 +255,13 @@ interface ReadRecordDao {
         "SELECT * FROM readRecordDetail " +
             "WHERE (:query = '' OR bookName LIKE '%' || :query || '%' OR bookAuthor LIKE '%' || :query || '%') " +
             "AND (:dateFilter IS NULL OR date = :dateFilter) " +
-            "ORDER BY date DESC, readTime DESC LIMIT :limit OFFSET :offset"
+            "ORDER BY date DESC, readTime DESC LIMIT :limit OFFSET :offset",
     )
     suspend fun getFilteredDetailsPage(
-        query: String, dateFilter: String?, limit: Int, offset: Int
+        query: String,
+        dateFilter: String?,
+        limit: Int,
+        offset: Int,
     ): List<ReadRecordDetail>
 
     /**
@@ -269,10 +272,13 @@ interface ReadRecordDao {
         "SELECT * FROM readRecordSession " +
             "WHERE (:query = '' OR bookName LIKE '%' || :query || '%' OR bookAuthor LIKE '%' || :query || '%') " +
             "AND (:dateFilter IS NULL OR date(startTime / 1000, 'unixepoch', 'localtime') = :dateFilter) " +
-            "ORDER BY startTime DESC LIMIT :limit OFFSET :offset"
+            "ORDER BY startTime DESC LIMIT :limit OFFSET :offset",
     )
     suspend fun getFilteredSessionsPage(
-        query: String, dateFilter: String?, limit: Int, offset: Int
+        query: String,
+        dateFilter: String?,
+        limit: Int,
+        offset: Int,
     ): List<ReadRecordSession>
 
     /**
@@ -289,7 +295,7 @@ interface ReadRecordDao {
             "FROM readRecordDetail GROUP BY deviceId, bookName, bookAuthor) d " +
             "ON r.deviceId = d.deviceId AND r.bookName = d.bookName AND r.bookAuthor = d.bookAuthor " +
             "WHERE (:query = '' OR r.bookName LIKE '%' || :query || '%' OR r.bookAuthor LIKE '%' || :query || '%') " +
-            "ORDER BY r.lastRead DESC"
+            "ORDER BY r.lastRead DESC",
     )
     fun getRecordsWithDetailTime(query: String): Flow<List<ReadRecord>>
 
@@ -307,7 +313,7 @@ interface ReadRecordDao {
             "WHERE d.date = :date " +
             "AND (:query = '' OR d.bookName LIKE '%' || :query || '%' OR d.bookAuthor LIKE '%' || :query || '%') " +
             "GROUP BY d.deviceId, d.bookName, d.bookAuthor " +
-            "ORDER BY MAX(d.lastReadTime) DESC"
+            "ORDER BY MAX(d.lastReadTime) DESC",
     )
     fun getRecordsByDate(query: String, date: String): Flow<List<ReadRecord>>
 
@@ -319,7 +325,7 @@ interface ReadRecordDao {
         "SELECT COALESCE(MAX(" +
             "COALESCE((SELECT readTime FROM readRecord WHERE deviceId = :deviceId AND bookName = :bookName AND bookAuthor = :bookAuthor), 0), " +
             "COALESCE((SELECT SUM(readTime) FROM readRecordDetail WHERE deviceId = :deviceId AND bookName = :bookName AND bookAuthor = :bookAuthor), 0)" +
-            "), 0)"
+            "), 0)",
     )
     fun getBookReadTimeCalculated(deviceId: String, bookName: String, bookAuthor: String): Flow<Long>
 
@@ -348,7 +354,7 @@ interface ReadRecordDao {
 data class BookReadTime(
     val bookName: String,
     val bookAuthor: String,
-    val totalReadTime: Long
+    val totalReadTime: Long,
 )
 
 /**
@@ -357,7 +363,7 @@ data class BookReadTime(
 data class DailyReadStat(
     val date: String,
     val readCount: Int,
-    val totalReadTime: Long
+    val totalReadTime: Long,
 )
 
 /**
@@ -366,5 +372,5 @@ data class DailyReadStat(
 data class SessionIdentity(
     val deviceId: String,
     val bookName: String,
-    val bookAuthor: String
+    val bookAuthor: String,
 )

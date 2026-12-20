@@ -5,8 +5,7 @@ import com.script.rhino.JavaObjectWrapFactory
 import org.htmlunit.corejs.javascript.Scriptable
 import org.htmlunit.corejs.javascript.VarScope
 
-class NativeBaseSource(scope: VarScope?, javaObject: Any, staticType: Class<*>?) :
-    CatchableNativeJavaObject(scope, javaObject, staticType) {
+class NativeBaseSource(scope: VarScope?, javaObject: Any, staticType: Class<*>?) : CatchableNativeJavaObject(scope, javaObject, staticType) {
 
     override fun has(name: String, start: Scriptable): Boolean {
         if (name != "setVariable" && name.length > 3 && name.startsWith("set")) {
@@ -31,7 +30,7 @@ class NativeBaseSource(scope: VarScope?, javaObject: Any, staticType: Class<*>?)
     override fun put(
         name: String,
         start: Scriptable,
-        value: Any?
+        value: Any?,
     ) {
         if (name == "variable") {
             super.put(name, start, value)
@@ -43,5 +42,4 @@ class NativeBaseSource(scope: VarScope?, javaObject: Any, staticType: Class<*>?)
             NativeBaseSource(scope, javaObject, staticType)
         }
     }
-
 }

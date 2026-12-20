@@ -27,7 +27,7 @@ class ConcurrentRateLimiter(source: BaseSource?) {
                                 record?.time ?: System.currentTimeMillis(),
                                 accessLimit,
                                 interval,
-                                record?.frequency ?: 0
+                                record?.frequency ?: 0,
                             )
                         }
                         concurrentRate.toInt() > 0 -> {
@@ -35,7 +35,7 @@ class ConcurrentRateLimiter(source: BaseSource?) {
                                 record?.time ?: System.currentTimeMillis(),
                                 1,
                                 concurrentRate.toInt(),
-                                record?.frequency ?: 0
+                                record?.frequency ?: 0,
                             )
                         }
                         else -> record
@@ -84,12 +84,18 @@ class ConcurrentRateLimiter(source: BaseSource?) {
                 if (idx > 0) {
                     val limit = rate.take(idx).toDouble()
                     val ms = rate.substring(idx + 1).toDouble()
-                    if (limit <= 0 || ms <= 0) Double.POSITIVE_INFINITY
-                    else limit * 1000.0 / ms
+                    if (limit <= 0 || ms <= 0) {
+                        Double.POSITIVE_INFINITY
+                    } else {
+                        limit * 1000.0 / ms
+                    }
                 } else {
                     val ms = rate.toDouble()
-                    if (ms <= 0) Double.POSITIVE_INFINITY
-                    else 1000.0 / ms
+                    if (ms <= 0) {
+                        Double.POSITIVE_INFINITY
+                    } else {
+                        1000.0 / ms
+                    }
                 }
             } catch (_: NumberFormatException) {
                 Double.POSITIVE_INFINITY
@@ -112,14 +118,16 @@ class ConcurrentRateLimiter(source: BaseSource?) {
         /**
          * 将 ConcurrentRecord 还原为并发率字符串
          */
-        private fun recordToRate(record: ConcurrentRecord): String {
-            return if (record.accessLimit > 1) "${record.accessLimit}/${record.interval}"
-            else record.interval.toString()
+        private fun recordToRate(record: ConcurrentRecord): String = if (record.accessLimit > 1) {
+            "${record.accessLimit}/${record.interval}"
+        } else {
+            record.interval.toString()
         }
     }
 
     private val source: BaseSource? = source
     private val key = source?.getKey()
+
     /**
      * 开始访问,并发判断
      * 每次调用实时读取 source?.concurrentRate，确保外部对 BookSource 对象并发率的修改即时生效
@@ -153,17 +161,17 @@ class ConcurrentRateLimiter(source: BaseSource?) {
         } ?: return null
         if (isNewRecord) return fetchRecord
         val waitTime: Long = synchronized(fetchRecord) {
-            //并发控制为 次数/毫秒 , 非并发实际为1/毫秒
+            // 并发控制为 次数/毫秒 , 非并发实际为1/毫秒
             val nextTime = fetchRecord.time + fetchRecord.interval.toLong()
             val nowTime = System.currentTimeMillis()
             if (nowTime >= nextTime) {
-                //已经过了限制时间,重置开始时间
+                // 已经过了限制时间,重置开始时间
                 fetchRecord.time = nowTime
                 fetchRecord.frequency = 1
                 return@synchronized 0
             }
             if (fetchRecord.frequency < fetchRecord.accessLimit) {
-                fetchRecord.frequency ++
+                fetchRecord.frequency++
                 return@synchronized 0
             } else {
                 return@synchronized nextTime - nowTime
@@ -172,7 +180,7 @@ class ConcurrentRateLimiter(source: BaseSource?) {
         if (waitTime > 0) {
             throw ConcurrentException(
                 "根据并发率还需等待${waitTime}毫秒才可以访问",
-                waitTime = waitTime
+                waitTime = waitTime,
             )
         }
         return fetchRecord
@@ -210,5 +218,4 @@ class ConcurrentRateLimiter(source: BaseSource?) {
         getConcurrentRecordBlocking()
         return block()
     }
-
 }

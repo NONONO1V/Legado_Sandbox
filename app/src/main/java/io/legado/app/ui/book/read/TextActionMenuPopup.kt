@@ -151,38 +151,36 @@ fun TextActionMenuPopup(
             focusable = false,
         ),
     ) {
-                Surface(
+        Surface(
             modifier = Modifier,
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
             shape = RoundedCornerShape(12.dp),
             border = if (1.dp > 0.dp) BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant) else null,
         ) {
             Column(modifier = Modifier.padding(PaddingValues(5.dp))) {
-
-                            if (expanded) {
-                                // 展开态：全部竖排，无「更多」按钮
-                                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                    items.forEach { item -> MenuRow(item, onItemClick, onItemLongClick) }
-                                }
-                            } else {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(2.dp),
-                                ) {
-                                    FlowRow(
-                                        horizontalArrangement = Arrangement.spacedBy(2.dp),
-                                        verticalArrangement = Arrangement.spacedBy(2.dp),
-                                    ) {
-                                        visibleItems.forEach { item ->
-                                            MenuRow(item, onItemClick, onItemLongClick)
-                                        }
-                                    }
-                                    if (items.size > visibleCount) {
-                                        MoreButton(expanded = false, onClick = { onExpandedChange(true) })
-                                    }
-                                }
+                if (expanded) {
+                    // 展开态：全部竖排，无「更多」按钮
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        items.forEach { item -> MenuRow(item, onItemClick, onItemLongClick) }
+                    }
+                } else {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(2.dp),
+                    ) {
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(2.dp),
+                            verticalArrangement = Arrangement.spacedBy(2.dp),
+                        ) {
+                            visibleItems.forEach { item ->
+                                MenuRow(item, onItemClick, onItemLongClick)
                             }
-
+                        }
+                        if (items.size > visibleCount) {
+                            MoreButton(expanded = false, onClick = { onExpandedChange(true) })
+                        }
+                    }
+                }
             }
         }
     }

@@ -1,6 +1,5 @@
 package io.legado.app.ui.book.read.config
 
-import android.os.Bundle
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -79,7 +78,6 @@ class ScriptTtsEngineDialog : BaseComposeDialogFragment() {
 
     @Composable
     override fun ComposeDialogContent() {
-
         val fonts = LocalAppFonts.current
         val initialEngines = remember { TtsEngineStore.engines() }
         var engines by remember { mutableStateOf(initialEngines) }
@@ -95,7 +93,7 @@ class ScriptTtsEngineDialog : BaseComposeDialogFragment() {
             mutableStateOf(
                 initialEngines.mapNotNull { engine ->
                     engine.activeVoiceId?.let { engine.id to it }
-                }.toMap()
+                }.toMap(),
             )
         }
 
@@ -121,27 +119,25 @@ class ScriptTtsEngineDialog : BaseComposeDialogFragment() {
             maxHeightFraction = AppDimens.PANEL_MAX_HEIGHT_FRACTION,
             title = stringResource(R.string.speak_engine),
             buttons = {
-                                TextButton(onClick = ::dismiss) {
+                TextButton(onClick = ::dismiss) {
                     Text(text = stringResource(R.string.cancel))
                 }
                 Spacer(modifier = Modifier.width(AppSpacing.sm))
                 Button(onClick = {
-
-
-                        engines.forEach { engine ->
-                            TtsEngineStore.saveEngine(
-                                engine.copy(
-                                    optionValues = optionTexts[engine.id].orEmpty(),
-                                    activeVoiceId = voiceIds[engine.id] ?: engine.activeVoiceId
-                                )
-                            )
-                        }
-                        if (selectedId.isNotBlank()) {
-                            TtsEngineStore.selectEngine(selectedId)
-                            notifyEngineChanged()
-                        }
-                        dismiss()
-                    }) {
+                    engines.forEach { engine ->
+                        TtsEngineStore.saveEngine(
+                            engine.copy(
+                                optionValues = optionTexts[engine.id].orEmpty(),
+                                activeVoiceId = voiceIds[engine.id] ?: engine.activeVoiceId,
+                            ),
+                        )
+                    }
+                    if (selectedId.isNotBlank()) {
+                        TtsEngineStore.selectEngine(selectedId)
+                        notifyEngineChanged()
+                    }
+                    dismiss()
+                }) {
                     Text(text = stringResource(R.string.confirm))
                 }
             },
@@ -229,7 +225,6 @@ private fun EngineCard(
     onOptionChange: (String, String) -> Unit,
     onVoiceChange: (String) -> Unit,
 ) {
-
     val fonts = LocalAppFonts.current
     // 同一时刻只展开一个下拉，避免多个 Popup 叠加
     var expandedSelectKey by remember { mutableStateOf<String?>(null) }
@@ -238,126 +233,123 @@ private fun EngineCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
-
-                    Column {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            RadioButton(selected = selected, onClick = onSelect)
-                            Spacer(Modifier.padding(horizontal = AppSpacing.xs))
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = engine.name,
-                                    style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface, fontFamily = fonts.body),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                                Text(
-                                    text = engine.url.ifBlank { "脚本引擎" },
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        fontFamily = fonts.body,
-                                    ),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            }
-                            Switch(checked = engine.enabled, onCheckedChange = onEnabledChange)
-                            IconButton(onClick = onExpand) {
-                                Icon(imageVector = Icons.Outlined.ExpandMore, contentDescription = stringResource(R.string.speak_engine), modifier = Modifier.graphicsLayer { rotationZ = if (expanded) 180f else 0f }, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                            }
-                        }
-                        if (expanded) {
-                            Spacer(Modifier.height(AppSpacing.sm))
-                            options.forEach { option ->
-                                val key = option.safeKey
-                                val currentValue = optionValues[key] ?: option.defaultValue.orEmpty()
-                                when (option.normalizedType) {
-                                    "select" -> {
-                                        val values = option.safeValues
-                                        if (values.isEmpty()) {
-                                            // 声明了 select 但脚本没给候选，回退成普通输入框
-                                            OptionLabel(option.displayLabel)
-                                            Spacer(Modifier.height(AppSpacing.xs))
-                                            OutlinedTextField(value = currentValue, onValueChange = { onOptionChange(key, it) }, modifier = Modifier.fillMaxWidth())
-                                        } else {
-                                            M3Select(
-                                                value = values.firstOrNull { it.value == currentValue }?.label
-                                                    ?: currentValue.ifBlank { values.first().label },
-                                                expanded = expandedSelectKey == key,
-                                                onExpandedChange = { open ->
-                                                    expandedSelectKey = if (open) key else null
-                                                },
-                                                modifier = Modifier.fillMaxWidth(),
-                                                label = { OptionLabel(option.displayLabel) },
-                                            ) { dismiss ->
-                                                values.forEach { item ->
-                                                    DropdownMenuItem(onClick = {
-                                                            onOptionChange(key, item.value)
-                                                            dismiss()
-                                                        }, text = { Text(text = item.label) })
-                                                }
-                                            }
+            Column {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    RadioButton(selected = selected, onClick = onSelect)
+                    Spacer(Modifier.padding(horizontal = AppSpacing.xs))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = engine.name,
+                            style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface, fontFamily = fonts.body),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        Text(
+                            text = engine.url.ifBlank { "脚本引擎" },
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                fontFamily = fonts.body,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    Switch(checked = engine.enabled, onCheckedChange = onEnabledChange)
+                    IconButton(onClick = onExpand) {
+                        Icon(imageVector = Icons.Outlined.ExpandMore, contentDescription = stringResource(R.string.speak_engine), modifier = Modifier.graphicsLayer { rotationZ = if (expanded) 180f else 0f }, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+                if (expanded) {
+                    Spacer(Modifier.height(AppSpacing.sm))
+                    options.forEach { option ->
+                        val key = option.safeKey
+                        val currentValue = optionValues[key] ?: option.defaultValue.orEmpty()
+                        when (option.normalizedType) {
+                            "select" -> {
+                                val values = option.safeValues
+                                if (values.isEmpty()) {
+                                    // 声明了 select 但脚本没给候选，回退成普通输入框
+                                    OptionLabel(option.displayLabel)
+                                    Spacer(Modifier.height(AppSpacing.xs))
+                                    OutlinedTextField(value = currentValue, onValueChange = { onOptionChange(key, it) }, modifier = Modifier.fillMaxWidth())
+                                } else {
+                                    M3Select(
+                                        value = values.firstOrNull { it.value == currentValue }?.label
+                                            ?: currentValue.ifBlank { values.first().label },
+                                        expanded = expandedSelectKey == key,
+                                        onExpandedChange = { open ->
+                                            expandedSelectKey = if (open) key else null
+                                        },
+                                        modifier = Modifier.fillMaxWidth(),
+                                        label = { OptionLabel(option.displayLabel) },
+                                    ) { dismiss ->
+                                        values.forEach { item ->
+                                            DropdownMenuItem(onClick = {
+                                                onOptionChange(key, item.value)
+                                                dismiss()
+                                            }, text = { Text(text = item.label) })
                                         }
                                     }
-                                    "boolean" -> {
-                                        OptionLabel(option.displayLabel)
-                                        Spacer(Modifier.height(AppSpacing.xs))
-                                        Switch(checked = currentValue.equals("true", ignoreCase = true), onCheckedChange = { checked ->
-                                                onOptionChange(key, checked.toString())
-                                            },)
-                                    }
-                                    else -> {
-                                        // 标签独立写在输入框上方：输入框的 placeholder 叠加在输入框内，
-                                        // 有默认值时标签与值挤在一起，看起来像乱码。
-                                        OptionLabel(option.displayLabel)
-                                        Spacer(Modifier.height(AppSpacing.xs))
-                                        M3Input(
-                                            value = currentValue,
-                                            onValueChange = { onOptionChange(key, it) },
-                                            modifier = Modifier.fillMaxWidth(),
-                                            isPassword = option.normalizedType == "password",
-                                        )
-                                    }
                                 }
-                                Spacer(Modifier.height(AppSpacing.sm))
                             }
-                            if (voices.isNotEmpty()) {
+                            "boolean" -> {
+                                OptionLabel(option.displayLabel)
+                                Spacer(Modifier.height(AppSpacing.xs))
+                                Switch(checked = currentValue.equals("true", ignoreCase = true), onCheckedChange = { checked ->
+                                    onOptionChange(key, checked.toString())
+                                })
+                            }
+                            else -> {
+                                // 标签独立写在输入框上方：输入框的 placeholder 叠加在输入框内，
+                                // 有默认值时标签与值挤在一起，看起来像乱码。
+                                OptionLabel(option.displayLabel)
+                                Spacer(Modifier.height(AppSpacing.xs))
+                                M3Input(
+                                    value = currentValue,
+                                    onValueChange = { onOptionChange(key, it) },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    isPassword = option.normalizedType == "password",
+                                )
+                            }
+                        }
+                        Spacer(Modifier.height(AppSpacing.sm))
+                    }
+                    if (voices.isNotEmpty()) {
+                        Text(
+                            text = stringResource(R.string.tts_voice),
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                fontFamily = fonts.body,
+                            ),
+                        )
+                        voices.forEach { voice ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                RadioButton(selected = voice.id == selectedVoiceId, onClick = { onVoiceChange(voice.id) })
+                                Spacer(Modifier.padding(horizontal = AppSpacing.xs))
                                 Text(
-                                    text = stringResource(R.string.tts_voice),
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    text = voice.name,
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        color = MaterialTheme.colorScheme.onSurface,
                                         fontFamily = fonts.body,
                                     ),
                                 )
-                                voices.forEach { voice ->
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                    ) {
-                                        RadioButton(selected = voice.id == selectedVoiceId, onClick = { onVoiceChange(voice.id) })
-                                        Spacer(Modifier.padding(horizontal = AppSpacing.xs))
-                                        Text(
-                                            text = voice.name,
-                                            style = MaterialTheme.typography.bodyMedium.copy(
-                                                color = MaterialTheme.colorScheme.onSurface,
-                                                fontFamily = fonts.body,
-                                            ),
-                                        )
-                                    }
-                                }
                             }
                         }
                     }
-
+                }
+            }
         }
     }
 }
 
 @Composable
 private fun OptionLabel(text: String) {
-
     val fonts = LocalAppFonts.current
     Text(
         text = text,

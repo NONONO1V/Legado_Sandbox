@@ -38,10 +38,9 @@ internal class AutoTaskDiagnosticJournal(
         const val MAX_LINE_BYTES = 16 * 1024
         private val dateFormat = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSSXXX")
 
-        fun format(serviceId: String, event: String, details: String, at: Long): String =
-            "${dateFormat.format(Instant.ofEpochMilli(at).atZone(ZoneId.systemDefault()))} " +
-                "[AutoTaskDiag] service=${singleLine(serviceId, 100)} " +
-                "event=${singleLine(event, 80)} ${singleLine(details, 3_500)}"
+        fun format(serviceId: String, event: String, details: String, at: Long): String = "${dateFormat.format(Instant.ofEpochMilli(at).atZone(ZoneId.systemDefault()))} " +
+            "[AutoTaskDiag] service=${singleLine(serviceId, 100)} " +
+            "event=${singleLine(event, 80)} ${singleLine(details, 3_500)}"
 
         fun singleLine(value: String, limit: Int): String = buildString {
             value.take(limit).forEach {

@@ -12,8 +12,8 @@ import androidx.room.PrimaryKey
     indices = [
         Index(value = ["type"]),
         Index(value = ["key"]),
-        Index(value = ["expireAt"])
-    ]
+        Index(value = ["expireAt"]),
+    ],
 )
 data class SourceRecycleBin(
     @PrimaryKey(autoGenerate = true)
@@ -24,6 +24,5 @@ data class SourceRecycleBin(
     var groupName: String? = null,
     var payload: String = "",
     var deletedAt: Long = 0,
-    var expireAt: Long = 0
+    var expireAt: Long = 0,
 )
-

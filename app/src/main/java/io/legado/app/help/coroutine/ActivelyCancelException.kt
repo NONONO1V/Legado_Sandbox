@@ -8,5 +8,4 @@ class ActivelyCancelException : CancellationException() {
         stackTrace = emptyArray()
         return this
     }
-
 }

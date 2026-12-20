@@ -115,7 +115,6 @@ open class ChangeBookSourceViewModel(application: Application) : BaseViewModel(a
             override fun upAdapter() {
                 trySend(arrayOf(searchBooks))
             }
-
         }
 
         getDbSearchBooks().let {
@@ -263,10 +262,12 @@ open class ChangeBookSourceViewModel(application: Application) : BaseViewModel(a
         val loadToc = AppConfig.changeSourceLoadToc
         val loadWordCount = AppConfig.changeSourceLoadWordCount
         val resultBooks = WebBook.searchBookAwait(
-            source, name,
+            source,
+            name,
             filter = { fName, fAuthor, _ ->
                 fName == name && (!checkAuthor || fAuthor.contains(author))
-            })
+            },
+        )
         resultBooks.forEach { searchBook ->
             when {
                 loadInfo || loadToc || loadWordCount -> {
@@ -287,7 +288,7 @@ open class ChangeBookSourceViewModel(application: Application) : BaseViewModel(a
         if (AppConfig.changeSourceLoadToc || AppConfig.changeSourceLoadWordCount) {
             loadBookToc(source, book)
         } else {
-            //从详情页里获取最新章节
+            // 从详情页里获取最新章节
             val searchBook = book.toSearchBook()
             searchCallback?.searchSuccess(searchBook)
         }
@@ -315,7 +316,7 @@ open class ChangeBookSourceViewModel(application: Application) : BaseViewModel(a
     private suspend fun loadBookWordCount(
         source: BookSource,
         book: Book,
-        chapters: List<BookChapter>
+        chapters: List<BookChapter>,
     ) = coroutineScope {
         val chapterIndex = if (fromReadBookActivity) {
             BookHelp.getDurChapter(oldBook!!, chapters)
@@ -333,7 +334,7 @@ open class ChangeBookSourceViewModel(application: Application) : BaseViewModel(a
             var content = WebBook.getContentAwait(source, book, bookChapter, nextChapterUrl, false)
             content = contentProcessor.getContent(oldBook!!, bookChapter, content, false).toString()
             val len = content.length
-            len to "[${chapterIndex + 1}] ${title}\n字数：${len}"
+            len to "[${chapterIndex + 1}] ${title}\n字数：$len"
         } catch (t: Throwable) {
             if (t is CancellationException) throw t
             -1 to "[${chapterIndex + 1}] ${title}\n获取字数失败：${t.localizedMessage}"
@@ -396,27 +397,35 @@ open class ChangeBookSourceViewModel(application: Application) : BaseViewModel(a
         }
     }
 
-    private fun getDbSearchBooks(): List<SearchBook> {
-        return if (screenKey.isEmpty()) {
-            if (AppConfig.changeSourceCheckAuthor) {
-                appDb.searchBookDao.changeSourceByGroup(
-                    name, author, AppConfig.searchGroup
-                )
-            } else {
-                appDb.searchBookDao.changeSourceByGroup(
-                    name, "", AppConfig.searchGroup
-                )
-            }
+    private fun getDbSearchBooks(): List<SearchBook> = if (screenKey.isEmpty()) {
+        if (AppConfig.changeSourceCheckAuthor) {
+            appDb.searchBookDao.changeSourceByGroup(
+                name,
+                author,
+                AppConfig.searchGroup,
+            )
         } else {
-            if (AppConfig.changeSourceCheckAuthor) {
-                appDb.searchBookDao.changeSourceSearch(
-                    name, author, screenKey, AppConfig.searchGroup
-                )
-            } else {
-                appDb.searchBookDao.changeSourceSearch(
-                    name, "", screenKey, AppConfig.searchGroup
-                )
-            }
+            appDb.searchBookDao.changeSourceByGroup(
+                name,
+                "",
+                AppConfig.searchGroup,
+            )
+        }
+    } else {
+        if (AppConfig.changeSourceCheckAuthor) {
+            appDb.searchBookDao.changeSourceSearch(
+                name,
+                author,
+                screenKey,
+                AppConfig.searchGroup,
+            )
+        } else {
+            appDb.searchBookDao.changeSourceSearch(
+                name,
+                "",
+                screenKey,
+                AppConfig.searchGroup,
+            )
         }
     }
 
@@ -451,7 +460,7 @@ open class ChangeBookSourceViewModel(application: Application) : BaseViewModel(a
     fun getToc(
         book: Book,
         onSuccess: (toc: List<BookChapter>, source: BookSource) -> Unit,
-        onError: (e: Throwable) -> Unit
+        onError: (e: Throwable) -> Unit,
     ): Coroutine<Pair<List<BookChapter>, BookSource>> {
         return execute {
             val toc = tocMap[book.primaryStr()]
@@ -469,16 +478,14 @@ open class ChangeBookSourceViewModel(application: Application) : BaseViewModel(a
         }
     }
 
-    suspend fun getToc(book: Book): Result<Pair<List<BookChapter>, BookSource>> {
-        return kotlin.runCatching {
-            val source = appDb.bookSourceDao.getBookSource(book.origin)
-                ?: throw NoStackTraceException("书源不存在")
-            if (book.tocUrl.isEmpty()) {
-                WebBook.getBookInfoAwait(source, book)
-            }
-            val toc = WebBook.getChapterListAwait(source, book).getOrThrow()
-            Pair(toc, source)
+    suspend fun getToc(book: Book): Result<Pair<List<BookChapter>, BookSource>> = kotlin.runCatching {
+        val source = appDb.bookSourceDao.getBookSource(book.origin)
+            ?: throw NoStackTraceException("书源不存在")
+        if (book.tocUrl.isEmpty()) {
+            WebBook.getBookInfoAwait(source, book)
         }
+        val toc = WebBook.getChapterListAwait(source, book).getOrThrow()
+        Pair(toc, source)
     }
 
     fun disableSource(searchBook: SearchBook) {
@@ -533,7 +540,7 @@ open class ChangeBookSourceViewModel(application: Application) : BaseViewModel(a
 
     fun autoChangeSource(
         bookType: Int?,
-        onSuccess: (book: Book, toc: List<BookChapter>, source: BookSource) -> Unit
+        onSuccess: (book: Book, toc: List<BookChapter>, source: BookSource) -> Unit,
     ) {
         execute {
             searchBooks.forEach {
@@ -560,9 +567,7 @@ open class ChangeBookSourceViewModel(application: Application) : BaseViewModel(a
         }
     }
 
-    fun getBookScore(searchBook: SearchBook): Int {
-        return SourceConfig.getBookScore(searchBook.origin, searchBook.name, searchBook.author)
-    }
+    fun getBookScore(searchBook: SearchBook): Int = SourceConfig.getBookScore(searchBook.origin, searchBook.name, searchBook.author)
 
     private fun getChapterNum(wordCountText: String?): Int {
         wordCountText ?: return -1
@@ -574,7 +579,5 @@ open class ChangeBookSourceViewModel(application: Application) : BaseViewModel(a
         fun searchSuccess(searchBook: SearchBook)
 
         fun upAdapter()
-
     }
-
 }

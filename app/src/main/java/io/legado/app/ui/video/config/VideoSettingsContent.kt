@@ -34,16 +34,10 @@ import androidx.compose.ui.text.font.FontWeight
 import io.legado.app.ui.theme.AppSpacing
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ChevronRight
-import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
-import io.legado.app.ui.theme.AppIcons
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.ui.Alignment
 import androidx.compose.material3.Button
 
@@ -86,7 +80,7 @@ fun VideoSettingsContent(
         title = stringResource(R.string.config_settings),
         buttons = {
             // 只有一个确认按钮，仍走统一口径（dismissText = null 不渲染取消）
-                        Button(onClick = onDismiss) {
+            Button(onClick = onDismiss) {
                 Text(text = stringResource(R.string.confirm))
             }
         },
@@ -103,320 +97,318 @@ fun VideoSettingsContent(
                 shape = MaterialTheme.shapes.medium,
             ) {
                 Column {
-
-                Text(
-                    text = stringResource(R.string.video_play_settings),
-                    style = MaterialTheme.typography.labelMedium.copy(
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontWeight = FontWeight.Medium,
-                    ),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(
-                            start = AppSpacing.lg,
-                            top = AppSpacing.sm,
-                            end = AppSpacing.lg,
-                            bottom = AppSpacing.xxs,
+                    Text(
+                        text = stringResource(R.string.video_play_settings),
+                        style = MaterialTheme.typography.labelMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontWeight = FontWeight.Medium,
                         ),
-                )
-                val rows = buildList {
-                    add(
-                        switchSetting(
-                            title = stringResource(R.string.auto_play),
-                            checked = autoPlay,
-                        ) {
-                            autoPlay = it
-                            VideoPlay.autoPlay = it
-                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(
+                                start = AppSpacing.lg,
+                                top = AppSpacing.sm,
+                                end = AppSpacing.lg,
+                                bottom = AppSpacing.xxs,
+                            ),
                     )
-                    if (autoPlay) {
+                    val rows = buildList {
                         add(
                             switchSetting(
-                                title = stringResource(R.string.start_full),
-                                checked = startFull,
+                                title = stringResource(R.string.auto_play),
+                                checked = autoPlay,
                             ) {
-                                startFull = it
-                                VideoPlay.startFull = it
+                                autoPlay = it
+                                VideoPlay.autoPlay = it
                             },
                         )
-                    }
-                    add(
-                        switchSetting(
-                            title = stringResource(R.string.full_bottom_progress),
-                            checked = fullBottomProgressBar,
-                        ) {
-                            fullBottomProgressBar = it
-                            VideoPlay.fullBottomProgressBar = it
-                        },
-                    )
-                    add(
-                        switchSetting(
-                            title = stringResource(R.string.mute_play),
-                            checked = mutePlay,
-                        ) {
-                            mutePlay = it
-                            VideoPlay.mutePlay = it
-                            postEvent(EventBus.VIDEO_CONFIG_CHANGED, true)
-                        },
-                    )
-                    add(
-                        clickSetting(
-                            title = stringResource(R.string.press_speed),
-                            summary = stringResource(
-                                R.string.press_speed_summary,
-                                longPressSpeed / 10.0f,
-                            ),
-                        ) {
-                            InputNumberDialog(context, true)
-                                .setTitle(context.getString(R.string.press_speed))
-                                .setMaxValue(60)
-                                .setMinValue(5)
-                                .setValue(longPressSpeed)
-                                .setCustomButton(R.string.btn_default_s) {
-                                    VideoPlay.longPressSpeed = 30
-                                    longPressSpeed = 30
-                                }
-                                .show { value ->
-                                    VideoPlay.longPressSpeed = value
-                                    longPressSpeed = value
-                                }
-                        },
-                    )
-                    add(
-                        switchSetting(
-                            title = stringResource(R.string.double_tap_seek_enabled),
-                            checked = doubleTapSeekEnabled,
-                        ) {
-                            doubleTapSeekEnabled = it
-                            VideoPlay.doubleTapSeekEnabled = it
-                        },
-                    )
-                    if (doubleTapSeekEnabled) {
+                        if (autoPlay) {
+                            add(
+                                switchSetting(
+                                    title = stringResource(R.string.start_full),
+                                    checked = startFull,
+                                ) {
+                                    startFull = it
+                                    VideoPlay.startFull = it
+                                },
+                            )
+                        }
+                        add(
+                            switchSetting(
+                                title = stringResource(R.string.full_bottom_progress),
+                                checked = fullBottomProgressBar,
+                            ) {
+                                fullBottomProgressBar = it
+                                VideoPlay.fullBottomProgressBar = it
+                            },
+                        )
+                        add(
+                            switchSetting(
+                                title = stringResource(R.string.mute_play),
+                                checked = mutePlay,
+                            ) {
+                                mutePlay = it
+                                VideoPlay.mutePlay = it
+                                postEvent(EventBus.VIDEO_CONFIG_CHANGED, true)
+                            },
+                        )
                         add(
                             clickSetting(
-                                title = stringResource(R.string.double_tap_seek_seconds),
+                                title = stringResource(R.string.press_speed),
                                 summary = stringResource(
-                                    R.string.double_tap_seek_seconds_summary,
-                                    doubleTapSeekSeconds,
+                                    R.string.press_speed_summary,
+                                    longPressSpeed / 10.0f,
                                 ),
                             ) {
-                                InputNumberDialog(context)
-                                    .setTitle(context.getString(R.string.double_tap_seek_seconds))
+                                InputNumberDialog(context, true)
+                                    .setTitle(context.getString(R.string.press_speed))
                                     .setMaxValue(60)
                                     .setMinValue(5)
-                                    .setValue(doubleTapSeekSeconds)
+                                    .setValue(longPressSpeed)
                                     .setCustomButton(R.string.btn_default_s) {
-                                        VideoPlay.doubleTapSeekSeconds = 10
-                                        doubleTapSeekSeconds = 10
+                                        VideoPlay.longPressSpeed = 30
+                                        longPressSpeed = 30
                                     }
                                     .show { value ->
-                                        VideoPlay.doubleTapSeekSeconds = value
-                                        doubleTapSeekSeconds = value
+                                        VideoPlay.longPressSpeed = value
+                                        longPressSpeed = value
                                     }
+                            },
+                        )
+                        add(
+                            switchSetting(
+                                title = stringResource(R.string.double_tap_seek_enabled),
+                                checked = doubleTapSeekEnabled,
+                            ) {
+                                doubleTapSeekEnabled = it
+                                VideoPlay.doubleTapSeekEnabled = it
+                            },
+                        )
+                        if (doubleTapSeekEnabled) {
+                            add(
+                                clickSetting(
+                                    title = stringResource(R.string.double_tap_seek_seconds),
+                                    summary = stringResource(
+                                        R.string.double_tap_seek_seconds_summary,
+                                        doubleTapSeekSeconds,
+                                    ),
+                                ) {
+                                    InputNumberDialog(context)
+                                        .setTitle(context.getString(R.string.double_tap_seek_seconds))
+                                        .setMaxValue(60)
+                                        .setMinValue(5)
+                                        .setValue(doubleTapSeekSeconds)
+                                        .setCustomButton(R.string.btn_default_s) {
+                                            VideoPlay.doubleTapSeekSeconds = 10
+                                            doubleTapSeekSeconds = 10
+                                        }
+                                        .show { value ->
+                                            VideoPlay.doubleTapSeekSeconds = value
+                                            doubleTapSeekSeconds = value
+                                        }
+                                },
+                            )
+                        }
+                        add(
+                            switchSetting(
+                                title = stringResource(R.string.quick_jump_buttons_enabled),
+                                checked = quickJumpButtonsEnabled,
+                            ) {
+                                quickJumpButtonsEnabled = it
+                                VideoPlay.quickJumpButtonsEnabled = it
+                                postEvent(EventBus.VIDEO_CONFIG_CHANGED, true)
+                            },
+                        )
+                        if (quickJumpButtonsEnabled) {
+                            add(
+                                clickSetting(
+                                    title = stringResource(R.string.quick_jump_minutes_a),
+                                    summary = stringResource(
+                                        R.string.quick_jump_minutes_summary,
+                                        quickJumpMinutesA,
+                                    ),
+                                ) {
+                                    InputNumberDialog(context)
+                                        .setTitle(context.getString(R.string.quick_jump_minutes_a))
+                                        .setMaxValue(60)
+                                        .setMinValue(1)
+                                        .setValue(quickJumpMinutesA)
+                                        .setCustomButton(R.string.btn_default_s) {
+                                            VideoPlay.quickJumpMinutesA = 5
+                                            quickJumpMinutesA = 5
+                                            // A 的绝对值不能小于 B
+                                            if (abs(quickJumpMinutesB) > 5) {
+                                                VideoPlay.quickJumpMinutesB = 5
+                                                quickJumpMinutesB = 5
+                                            }
+                                        }
+                                        .show { value ->
+                                            VideoPlay.quickJumpMinutesA = value
+                                            quickJumpMinutesA = value
+                                            if (abs(value) < abs(quickJumpMinutesB)) {
+                                                VideoPlay.quickJumpMinutesB = abs(value)
+                                                quickJumpMinutesB = abs(value)
+                                            }
+                                            postEvent(EventBus.VIDEO_CONFIG_CHANGED, true)
+                                        }
+                                },
+                            )
+                            add(
+                                clickSetting(
+                                    title = stringResource(R.string.quick_jump_minutes_b),
+                                    summary = stringResource(
+                                        R.string.quick_jump_minutes_summary,
+                                        quickJumpMinutesB,
+                                    ),
+                                ) {
+                                    InputNumberDialog(context)
+                                        .setTitle(context.getString(R.string.quick_jump_minutes_b))
+                                        .setMaxValue(60)
+                                        .setMinValue(1)
+                                        .setValue(quickJumpMinutesB)
+                                        .setCustomButton(R.string.btn_default_s) {
+                                            VideoPlay.quickJumpMinutesB = 1
+                                            quickJumpMinutesB = 1
+                                            if (abs(quickJumpMinutesA) < 1) {
+                                                VideoPlay.quickJumpMinutesA = 1
+                                                quickJumpMinutesA = 1
+                                            }
+                                        }
+                                        .show { value ->
+                                            VideoPlay.quickJumpMinutesB = value
+                                            quickJumpMinutesB = value
+                                            if (abs(value) > abs(quickJumpMinutesA)) {
+                                                VideoPlay.quickJumpMinutesA = abs(value)
+                                                quickJumpMinutesA = abs(value)
+                                            }
+                                            postEvent(EventBus.VIDEO_CONFIG_CHANGED, true)
+                                        }
+                                },
+                            )
+                        }
+                        add(
+                            switchSetting(
+                                title = stringResource(R.string.skip_intro_outro_enabled),
+                                checked = skipIntroOutroEnabled,
+                            ) {
+                                skipIntroOutroEnabled = it
+                                VideoPlay.skipIntroOutroEnabled = it
+                                postEvent(EventBus.VIDEO_CONFIG_CHANGED, true)
+                            },
+                        )
+                        if (skipIntroOutroEnabled) {
+                            add(
+                                clickSetting(
+                                    title = stringResource(R.string.skip_intro_seconds),
+                                    summary = stringResource(
+                                        R.string.skip_seconds_summary,
+                                        skipIntroSeconds,
+                                    ),
+                                ) {
+                                    InputNumberDialog(context)
+                                        .setTitle(context.getString(R.string.skip_intro_seconds))
+                                        .setMaxValue(300)
+                                        .setMinValue(5)
+                                        .setValue(skipIntroSeconds)
+                                        .setCustomButton(R.string.btn_default_s) {
+                                            VideoPlay.skipIntroSeconds = 30
+                                            skipIntroSeconds = 30
+                                        }
+                                        .show { value ->
+                                            VideoPlay.skipIntroSeconds = value
+                                            skipIntroSeconds = value
+                                        }
+                                },
+                            )
+                            add(
+                                clickSetting(
+                                    title = stringResource(R.string.skip_outro_seconds),
+                                    summary = stringResource(
+                                        R.string.skip_seconds_summary,
+                                        skipOutroSeconds,
+                                    ),
+                                ) {
+                                    InputNumberDialog(context)
+                                        .setTitle(context.getString(R.string.skip_outro_seconds))
+                                        .setMaxValue(300)
+                                        .setMinValue(5)
+                                        .setValue(skipOutroSeconds)
+                                        .setCustomButton(R.string.btn_default_s) {
+                                            VideoPlay.skipOutroSeconds = 30
+                                            skipOutroSeconds = 30
+                                        }
+                                        .show { value ->
+                                            VideoPlay.skipOutroSeconds = value
+                                            skipOutroSeconds = value
+                                        }
+                                },
+                            )
+                        }
+                        add(
+                            switchSetting(
+                                title = stringResource(R.string.left_slide_brightness_enabled),
+                                checked = leftSlideBrightnessEnabled,
+                            ) {
+                                leftSlideBrightnessEnabled = it
+                                VideoPlay.leftSlideBrightnessEnabled = it
+                            },
+                        )
+                        add(
+                            switchSetting(
+                                title = stringResource(R.string.right_slide_volume_enabled),
+                                checked = rightSlideVolumeEnabled,
+                            ) {
+                                rightSlideVolumeEnabled = it
+                                VideoPlay.rightSlideVolumeEnabled = it
                             },
                         )
                     }
-                    add(
-                        switchSetting(
-                            title = stringResource(R.string.quick_jump_buttons_enabled),
-                            checked = quickJumpButtonsEnabled,
-                        ) {
-                            quickJumpButtonsEnabled = it
-                            VideoPlay.quickJumpButtonsEnabled = it
-                            postEvent(EventBus.VIDEO_CONFIG_CHANGED, true)
-                        },
-                    )
-                    if (quickJumpButtonsEnabled) {
-                        add(
-                            clickSetting(
-                                title = stringResource(R.string.quick_jump_minutes_a),
-                                summary = stringResource(
-                                    R.string.quick_jump_minutes_summary,
-                                    quickJumpMinutesA,
-                                ),
-                            ) {
-                                InputNumberDialog(context)
-                                    .setTitle(context.getString(R.string.quick_jump_minutes_a))
-                                    .setMaxValue(60)
-                                    .setMinValue(1)
-                                    .setValue(quickJumpMinutesA)
-                                    .setCustomButton(R.string.btn_default_s) {
-                                        VideoPlay.quickJumpMinutesA = 5
-                                        quickJumpMinutesA = 5
-                                        // A 的绝对值不能小于 B
-                                        if (abs(quickJumpMinutesB) > 5) {
-                                            VideoPlay.quickJumpMinutesB = 5
-                                            quickJumpMinutesB = 5
-                                        }
-                                    }
-                                    .show { value ->
-                                        VideoPlay.quickJumpMinutesA = value
-                                        quickJumpMinutesA = value
-                                        if (abs(value) < abs(quickJumpMinutesB)) {
-                                            VideoPlay.quickJumpMinutesB = abs(value)
-                                            quickJumpMinutesB = abs(value)
-                                        }
-                                        postEvent(EventBus.VIDEO_CONFIG_CHANGED, true)
-                                    }
-                            },
-                        )
-                        add(
-                            clickSetting(
-                                title = stringResource(R.string.quick_jump_minutes_b),
-                                summary = stringResource(
-                                    R.string.quick_jump_minutes_summary,
-                                    quickJumpMinutesB,
-                                ),
-                            ) {
-                                InputNumberDialog(context)
-                                    .setTitle(context.getString(R.string.quick_jump_minutes_b))
-                                    .setMaxValue(60)
-                                    .setMinValue(1)
-                                    .setValue(quickJumpMinutesB)
-                                    .setCustomButton(R.string.btn_default_s) {
-                                        VideoPlay.quickJumpMinutesB = 1
-                                        quickJumpMinutesB = 1
-                                        if (abs(quickJumpMinutesA) < 1) {
-                                            VideoPlay.quickJumpMinutesA = 1
-                                            quickJumpMinutesA = 1
-                                        }
-                                    }
-                                    .show { value ->
-                                        VideoPlay.quickJumpMinutesB = value
-                                        quickJumpMinutesB = value
-                                        if (abs(value) > abs(quickJumpMinutesA)) {
-                                            VideoPlay.quickJumpMinutesA = abs(value)
-                                            quickJumpMinutesA = abs(value)
-                                        }
-                                        postEvent(EventBus.VIDEO_CONFIG_CHANGED, true)
-                                    }
-                            },
-                        )
+                    rows.forEachIndexed { index, item ->
+                        // 行数会随开关增减，用 key 固定身份，避免按压态/涟漪留在错位的行上
+                        key(item.title) {
+                            VideoSettingRow(item = item, showDivider = index != rows.lastIndex)
+                        }
                     }
-                    add(
-                        switchSetting(
-                            title = stringResource(R.string.skip_intro_outro_enabled),
-                            checked = skipIntroOutroEnabled,
-                        ) {
-                            skipIntroOutroEnabled = it
-                            VideoPlay.skipIntroOutroEnabled = it
-                            postEvent(EventBus.VIDEO_CONFIG_CHANGED, true)
-                        },
-                    )
-                    if (skipIntroOutroEnabled) {
-                        add(
-                            clickSetting(
-                                title = stringResource(R.string.skip_intro_seconds),
-                                summary = stringResource(
-                                    R.string.skip_seconds_summary,
-                                    skipIntroSeconds,
-                                ),
-                            ) {
-                                InputNumberDialog(context)
-                                    .setTitle(context.getString(R.string.skip_intro_seconds))
-                                    .setMaxValue(300)
-                                    .setMinValue(5)
-                                    .setValue(skipIntroSeconds)
-                                    .setCustomButton(R.string.btn_default_s) {
-                                        VideoPlay.skipIntroSeconds = 30
-                                        skipIntroSeconds = 30
-                                    }
-                                    .show { value ->
-                                        VideoPlay.skipIntroSeconds = value
-                                        skipIntroSeconds = value
-                                    }
-                            },
-                        )
-                        add(
-                            clickSetting(
-                                title = stringResource(R.string.skip_outro_seconds),
-                                summary = stringResource(
-                                    R.string.skip_seconds_summary,
-                                    skipOutroSeconds,
-                                ),
-                            ) {
-                                InputNumberDialog(context)
-                                    .setTitle(context.getString(R.string.skip_outro_seconds))
-                                    .setMaxValue(300)
-                                    .setMinValue(5)
-                                    .setValue(skipOutroSeconds)
-                                    .setCustomButton(R.string.btn_default_s) {
-                                        VideoPlay.skipOutroSeconds = 30
-                                        skipOutroSeconds = 30
-                                    }
-                                    .show { value ->
-                                        VideoPlay.skipOutroSeconds = value
-                                        skipOutroSeconds = value
-                                    }
-                            },
-                        )
-                    }
-                    add(
-                        switchSetting(
-                            title = stringResource(R.string.left_slide_brightness_enabled),
-                            checked = leftSlideBrightnessEnabled,
-                        ) {
-                            leftSlideBrightnessEnabled = it
-                            VideoPlay.leftSlideBrightnessEnabled = it
-                        },
-                    )
-                    add(
-                        switchSetting(
-                            title = stringResource(R.string.right_slide_volume_enabled),
-                            checked = rightSlideVolumeEnabled,
-                        ) {
-                            rightSlideVolumeEnabled = it
-                            VideoPlay.rightSlideVolumeEnabled = it
-                        },
-                    )
                 }
-                rows.forEachIndexed { index, item ->
-                    // 行数会随开关增减，用 key 固定身份，避免按压态/涟漪留在错位的行上
-                    key(item.title) {
-                        VideoSettingRow(item = item, showDivider = index != rows.lastIndex)
-                    }
-                }
-                }
-    }
+            }
 
             Spacer(modifier = Modifier.height(AppDimens.panelSpacing))
 
             // 弹窗内的分组面板不铺主题卡片背景图：图叠在弹窗底上会糊，只保留底色/圆角/描边
             Surface(
-        modifier = Modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        shape = MaterialTheme.shapes.medium,
-    ) {
-    Column {
-
-                Text(
-                    text = stringResource(R.string.video_cache_settings),
-                    style = MaterialTheme.typography.labelMedium.copy(
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontWeight = FontWeight.Medium,
-                    ),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(
-                            start = AppSpacing.lg,
-                            top = AppSpacing.sm,
-                            end = AppSpacing.lg,
-                            bottom = AppSpacing.xxs,
+                modifier = Modifier.fillMaxWidth(),
+                color = MaterialTheme.colorScheme.surfaceContainer,
+                shape = MaterialTheme.shapes.medium,
+            ) {
+                Column {
+                    Text(
+                        text = stringResource(R.string.video_cache_settings),
+                        style = MaterialTheme.typography.labelMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontWeight = FontWeight.Medium,
                         ),
-                )
-                VideoSettingRow(
-                    item = switchSetting(
-                        title = stringResource(R.string.video_play_cache),
-                        checked = playCacheEnabled,
-                        summary = stringResource(R.string.video_play_cache_summary),
-                    ) {
-                        playCacheEnabled = it
-                        VideoPlay.playCacheEnabled = it
-                    },
-                    showDivider = false,
-                )
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(
+                                start = AppSpacing.lg,
+                                top = AppSpacing.sm,
+                                end = AppSpacing.lg,
+                                bottom = AppSpacing.xxs,
+                            ),
+                    )
+                    VideoSettingRow(
+                        item = switchSetting(
+                            title = stringResource(R.string.video_play_cache),
+                            checked = playCacheEnabled,
+                            summary = stringResource(R.string.video_play_cache_summary),
+                        ) {
+                            playCacheEnabled = it
+                            VideoPlay.playCacheEnabled = it
+                        },
+                        showDivider = false,
+                    )
                 }
-    }
+            }
         }
     }
 }
@@ -469,29 +461,31 @@ private fun VideoSettingRow(item: VideoSettingItem, showDivider: Boolean) {
                 overflow = TextOverflow.Ellipsis,
             )
         },
-        supportingContent = (item.summary)?.takeIf { it.isNotBlank() }?.let { sub -> {
-            Text(
-                text = sub,
-                style = MaterialTheme.typography.bodySmall.copy(
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                ),
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-        } },
+        supportingContent = (item.summary)?.takeIf { it.isNotBlank() }?.let { sub ->
+            {
+                Text(
+                    text = sub,
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    ),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        },
         trailingContent = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (onCheckedChange != null) {
-                Switch(checked = item.checked, onCheckedChange = onCheckedChange)
-            }
+                    Switch(checked = item.checked, onCheckedChange = onCheckedChange)
+                }
             }
         },
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
         modifier = Modifier.clickable(
             enabled = true,
             onClick = {
-            item.onClick?.invoke() ?: onCheckedChange?.invoke(!item.checked)
-        },
+                item.onClick?.invoke() ?: onCheckedChange?.invoke(!item.checked)
+            },
         ),
     )
 }

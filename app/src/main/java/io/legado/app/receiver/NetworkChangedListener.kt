@@ -71,7 +71,5 @@ class NetworkChangedListener(private val context: Context) {
         override fun onReceive(context: Context, intent: Intent) {
             onNetworkChanged?.invoke()
         }
-
     }
-
 }

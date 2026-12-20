@@ -50,23 +50,17 @@ object DebugLogUtils {
     }
 
     /** 格式化时间戳为完整日期时间 */
-    fun formatFullTime(timestamp: Long): String {
-        return timeFormatter.get()!!.format(Date(timestamp))
-    }
+    fun formatFullTime(timestamp: Long): String = timeFormatter.get()!!.format(Date(timestamp))
 
     /** 格式化时间戳为短时间（时:分:秒.毫秒） */
-    fun formatShortTime(timestamp: Long): String {
-        return shortTimeFormatter.get()!!.format(Date(timestamp))
-    }
+    fun formatShortTime(timestamp: Long): String = shortTimeFormatter.get()!!.format(Date(timestamp))
 
     /** 格式化耗时为人类可读文本（支持 null 输入） */
-    fun formatDuration(ms: Long?): String? {
-        return ms?.let {
-            when {
-                it < 1000 -> "${it}ms"
-                it < 60000 -> "${it / 1000.0}s"
-                else -> "${it / 60000}m ${it % 60000 / 1000}s"
-            }
+    fun formatDuration(ms: Long?): String? = ms?.let {
+        when {
+            it < 1000 -> "${it}ms"
+            it < 60000 -> "${it / 1000.0}s"
+            else -> "${it / 60000}m ${it % 60000 / 1000}s"
         }
     }
 }
@@ -87,8 +81,8 @@ fun highlightText(text: String, query: String): AnnotatedString {
             withStyle(
                 SpanStyle(
                     background = Color.Yellow.copy(alpha = 0.3f),
-                    fontWeight = FontWeight.Bold
-                )
+                    fontWeight = FontWeight.Bold,
+                ),
             ) {
                 append(text.substring(foundIndex, foundIndex + query.length))
             }

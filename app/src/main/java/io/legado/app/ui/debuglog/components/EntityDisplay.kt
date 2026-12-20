@@ -326,56 +326,54 @@ private fun EntityCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
-
-                    Column(modifier = Modifier.fillMaxWidth()) {
-                        // 标题栏
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable { onToggle() }
-                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)),
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 12.dp, vertical = 10.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Text(
-                                    text = title,
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        color = MaterialTheme.colorScheme.primary,
-                                        fontFamily = LocalAppFonts.current.body,
-                                        fontWeight = FontWeight.SemiBold,
-                                    ),
-                                )
-                                Text(
-                                    text = "$fieldCount 字段",
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        fontFamily = LocalAppFonts.current.body,
-                                    ),
-                                )
-                            }
-                        }
-
-                        // 内容区
-                        AnimatedVisibility(
-                            visible = expanded,
-                            enter = expandVertically(),
-                            exit = shrinkVertically(),
-                        ) {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(12.dp),
-                            ) {
-                                content()
-                            }
-                        }
+            Column(modifier = Modifier.fillMaxWidth()) {
+                // 标题栏
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { onToggle() }
+                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)),
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 12.dp, vertical = 10.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            text = title,
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.primary,
+                                fontFamily = LocalAppFonts.current.body,
+                                fontWeight = FontWeight.SemiBold,
+                            ),
+                        )
+                        Text(
+                            text = "$fieldCount 字段",
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                fontFamily = LocalAppFonts.current.body,
+                            ),
+                        )
                     }
+                }
 
+                // 内容区
+                AnimatedVisibility(
+                    visible = expanded,
+                    enter = expandVertically(),
+                    exit = shrinkVertically(),
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(12.dp),
+                    ) {
+                        content()
+                    }
+                }
+            }
         }
     }
 }

@@ -18,15 +18,18 @@ object ImageUtils {
      * @return 解密失败返回Null 解密规则为空不处理
      */
     fun decode(
-        src: String, bytes: ByteArray, isCover: Boolean,
-        source: BaseSource?, book: Book? = null
+        src: String,
+        bytes: ByteArray,
+        isCover: Boolean,
+        source: BaseSource?,
+        book: Book? = null,
     ): ByteArray? {
         val ruleJs = getRuleJs(source, isCover)
         if (ruleJs.isNullOrBlank()) return bytes
         // data URL 里通常已是书源规则自己内联好的成品图片（常见做法：JS 里下载并解密后 base64 成 data URL），
         // 再套一次解密规则会二次解密把图片打坏（Ac_fun 源就是异或两次导致正文图片全部解不出来）。
         if (src.startsWith("data:", ignoreCase = true) && isImageBytes(bytes)) return bytes
-        //解密库hutool.crypto ByteArray|InputStream -> ByteArray
+        // 解密库hutool.crypto ByteArray|InputStream -> ByteArray
         val decoded = kotlin.runCatching {
             source?.evalJS(ruleJs) {
                 put("book", book)
@@ -43,8 +46,11 @@ object ImageUtils {
     }
 
     fun decode(
-        src: String, inputStream: InputStream, isCover: Boolean,
-        source: BaseSource?, book: Book? = null
+        src: String,
+        inputStream: InputStream,
+        isCover: Boolean,
+        source: BaseSource?,
+        book: Book? = null,
     ): InputStream? {
         val ruleJs = getRuleJs(source, isCover)
         if (ruleJs.isNullOrBlank()) return inputStream
@@ -53,7 +59,7 @@ object ImageUtils {
         if (src.startsWith("data:", ignoreCase = true) && isImageBytes(original)) {
             return ByteArrayInputStream(original)
         }
-        //解密库hutool.crypto ByteArray|InputStream -> ByteArray
+        // 解密库hutool.crypto ByteArray|InputStream -> ByteArray
         val decoded = kotlin.runCatching {
             source?.evalJS(ruleJs) {
                 put("book", book)
@@ -68,9 +74,7 @@ object ImageUtils {
         return ByteArrayInputStream(decoded)
     }
 
-    fun skipDecode(source: BaseSource?, isCover: Boolean): Boolean {
-        return getRuleJs(source, isCover).isNullOrBlank()
-    }
+    fun skipDecode(source: BaseSource?, isCover: Boolean): Boolean = getRuleJs(source, isCover).isNullOrBlank()
 
     /**
      * 按文件头判断字节是否已经是可识别的图片。
@@ -90,9 +94,17 @@ object ImageUtils {
         if (at(0) == 'B'.code && at(1) == 'M'.code) return true
         if (bytes.size >= 12) {
             // WebP: RIFF....WEBP
-            if (at(0) == 'R'.code && at(1) == 'I'.code && at(2) == 'F'.code && at(3) == 'F'.code &&
-                at(8) == 'W'.code && at(9) == 'E'.code && at(10) == 'B'.code && at(11) == 'P'.code
-            ) return true
+            if (at(0) == 'R'.code &&
+                at(1) == 'I'.code &&
+                at(2) == 'F'.code &&
+                at(3) == 'F'.code &&
+                at(8) == 'W'.code &&
+                at(9) == 'E'.code &&
+                at(10) == 'B'.code &&
+                at(11) == 'P'.code
+            ) {
+                return true
+            }
             // HEIF / AVIF: 4 字节长度 + ftyp
             if (at(4) == 'f'.code && at(5) == 't'.code && at(6) == 'y'.code && at(7) == 'p'.code) return true
         }
@@ -104,16 +116,17 @@ object ImageUtils {
     }
 
     private fun getRuleJs(
-        source: BaseSource?, isCover: Boolean
-    ): String? {
-        return when (source) {
-            is BookSource ->
-                if (isCover) source.coverDecodeJs
-                else source.getContentRule().imageDecode
+        source: BaseSource?,
+        isCover: Boolean,
+    ): String? = when (source) {
+        is BookSource ->
+            if (isCover) {
+                source.coverDecodeJs
+            } else {
+                source.getContentRule().imageDecode
+            }
 
-            is RssSource -> source.coverDecodeJs
-            else -> null
-        }
+        is RssSource -> source.coverDecodeJs
+        else -> null
     }
-
 }

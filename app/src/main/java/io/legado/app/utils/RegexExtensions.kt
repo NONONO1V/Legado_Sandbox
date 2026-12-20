@@ -31,7 +31,7 @@ fun CharSequence.replace(
     replacement: String,
     timeout: Long,
     chapter: BookChapter? = null,
-    book: ReplaceBook? = null
+    book: ReplaceBook? = null,
 ): String {
     val charSequence = this@replace
     val isJs = replacement.startsWith("@js:")

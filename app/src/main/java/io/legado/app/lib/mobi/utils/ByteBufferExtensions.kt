@@ -30,26 +30,18 @@ fun ByteBuffer.readUInt16Array(offset: Int, len: Int): IntArray {
     }
 }
 
-fun ByteBuffer.readString(len: Int): String {
-    return String(readByteArray(len))
-}
+fun ByteBuffer.readString(len: Int): String = String(readByteArray(len))
 
-fun ByteBuffer.readString(offset: Int, len: Int): String {
-    return String(readByteArray(offset, len))
-}
+fun ByteBuffer.readString(offset: Int, len: Int): String = String(readByteArray(offset, len))
 
-fun ByteBuffer.readString(offset: Int, len: Int, charset: Charset): String {
-    return String(readByteArray(offset, len), charset)
-}
+fun ByteBuffer.readString(offset: Int, len: Int, charset: Charset): String = String(readByteArray(offset, len), charset)
 
 fun ByteBuffer.readUInt8(offset: Int): Int {
     position(offset)
     return get() and 0xFF
 }
 
-fun ByteBuffer.readUInt8(): Int {
-    return get() and 0xFF
-}
+fun ByteBuffer.readUInt8(): Int = get() and 0xFF
 
 fun ByteBuffer.readUInt16(offset: Int): Int {
     position(offset)
@@ -61,12 +53,9 @@ fun ByteBuffer.readUInt32(offset: Int): Int {
     return getInt()
 }
 
-fun ByteBuffer.readUInt32(): Int {
-    return getInt()
-}
+fun ByteBuffer.readUInt32(): Int = getInt()
 
 fun ByteBuffer.readUInt64(offset: Int): Long {
     position(offset)
     return getLong()
 }
-

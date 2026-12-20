@@ -221,7 +221,6 @@ class ReadWebSearchPanel @JvmOverloads constructor(
 
     @Composable
     private fun PanelContent() {
-
         val density = LocalDensity.current
         // 遮罩层：点空白处收起（旧版是面板根视图的 OnClickListener）
         val scrimInteraction = remember { MutableInteractionSource() }
@@ -338,13 +337,13 @@ class ReadWebSearchPanel @JvmOverloads constructor(
                 }
                 DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
                     DropdownMenuItem(onClick = {
-                            menuExpanded = false
-                            pooledWebView?.realWebView?.reload()
-                        }, text = { Text(text = stringResource(R.string.refresh)) })
+                        menuExpanded = false
+                        pooledWebView?.realWebView?.reload()
+                    }, text = { Text(text = stringResource(R.string.refresh)) })
                     DropdownMenuItem(onClick = {
-                            menuExpanded = false
-                            engineSheetVisible = true
-                        }, text = { Text(text = stringResource(R.string.edit)) })
+                        menuExpanded = false
+                        engineSheetVisible = true
+                    }, text = { Text(text = stringResource(R.string.edit)) })
                 }
             }
         }
@@ -453,7 +452,6 @@ class ReadWebSearchPanel @JvmOverloads constructor(
         onDelete: () -> Unit,
         modifier: Modifier = Modifier,
     ) {
-
         Column(
             modifier = modifier
                 .fillMaxWidth()
@@ -501,9 +499,13 @@ class ReadWebSearchPanel @JvmOverloads constructor(
                 horizontalArrangement = Arrangement.End,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                TextButton(onClick = onSetDefault, modifier = Modifier.height(32.dp), enabled = !isDefault) { Text(text = stringResource(
-                        if (isDefault) R.string.text_default else R.string.engine_set_default,
-                    )) }
+                TextButton(onClick = onSetDefault, modifier = Modifier.height(32.dp), enabled = !isDefault) {
+                    Text(
+                        text = stringResource(
+                            if (isDefault) R.string.text_default else R.string.engine_set_default,
+                        ),
+                    )
+                }
                 TextButton(onClick = onEdit, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.edit)) }
                 TextButton(
                     onClick = onDelete,
@@ -524,80 +526,84 @@ class ReadWebSearchPanel @JvmOverloads constructor(
         var name by remember(editor) { mutableStateOf(editor.engine.title) }
         var url by remember(editor) { mutableStateOf(editor.engine.url) }
         AlertDialog(
-    onDismissRequest = { engineEditor = null },
-    title = {
-        Text(text = stringResource(
-                if (editor.index >= 0) R.string.edit else R.string.web_search_engine_add,
-            ), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-                    OutlinedTextField(value = name, onValueChange = { name = it }, placeholder = { Text(text = stringResource(R.string.web_search_engine_name)) })
-                    Spacer(modifier = Modifier.height(AppSpacing.sm))
-                    OutlinedTextField(value = url, onValueChange = { url = it }, singleLine = false, maxLines = 3, placeholder = { Text(text = stringResource(R.string.web_search_engine_url_hint)) })
-                    Spacer(modifier = Modifier.height(AppSpacing.md))
-                    Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
-                        FilledTonalButton(onClick = {
-                                name = bingTitle
-                                url = SearchEngine.BING_TEMPLATE.url
-                            }, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.web_search_engine_bing)) }
-                        FilledTonalButton(onClick = {
-                                name = baiduTitle
-                                url = SearchEngine.BAIDU_TEMPLATE.url
-                            }, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.web_search_engine_baidu)) }
-                    }
-    },
-    dismissButton = {
-        TextButton(onClick = { engineEditor = null }) {
-                Text(text = stringResource(R.string.cancel))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = { saveEngine(editor.index, name, url) },
-            ) {
-                Text(text = stringResource(R.string.action_save))
-            }
-    },
-)
+            onDismissRequest = { engineEditor = null },
+            title = {
+                Text(
+                    text = stringResource(
+                        if (editor.index >= 0) R.string.edit else R.string.web_search_engine_add,
+                    ),
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                    maxLines = 2,
+                )
+            },
+            text = {
+                OutlinedTextField(value = name, onValueChange = { name = it }, placeholder = { Text(text = stringResource(R.string.web_search_engine_name)) })
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                OutlinedTextField(value = url, onValueChange = { url = it }, singleLine = false, maxLines = 3, placeholder = { Text(text = stringResource(R.string.web_search_engine_url_hint)) })
+                Spacer(modifier = Modifier.height(AppSpacing.md))
+                Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
+                    FilledTonalButton(onClick = {
+                        name = bingTitle
+                        url = SearchEngine.BING_TEMPLATE.url
+                    }, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.web_search_engine_bing)) }
+                    FilledTonalButton(onClick = {
+                        name = baiduTitle
+                        url = SearchEngine.BAIDU_TEMPLATE.url
+                    }, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.web_search_engine_baidu)) }
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { engineEditor = null }) {
+                    Text(text = stringResource(R.string.cancel))
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = { saveEngine(editor.index, name, url) },
+                ) {
+                    Text(text = stringResource(R.string.action_save))
+                }
+            },
+        )
     }
 
     @Composable
     private fun DeleteEngineDialog(target: IndexedEngine) {
         AlertDialog(
-    onDismissRequest = { pendingDelete = null },
-    title = {
-        Text(text = stringResource(R.string.web_search_engine_delete_title), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                    Text(
-                        text = stringResource(R.string.web_search_engine_delete_confirm, target.engine.title),
-                        style = MaterialTheme.typography.bodyMedium.copy(
-                            color = MaterialTheme.colorScheme.onSurface,
-                            fontFamily = LocalAppFonts.current.body,
-                        ),
-                    )
-    },
-    dismissButton = {
-        TextButton(onClick = { pendingDelete = null }) {
-                Text(text = stringResource(R.string.cancel))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = {
-                                deleteEngineAt(target.index)
-                                pendingDelete = null
-                            },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.error,
-                    contentColor = MaterialTheme.colorScheme.onError,
-                ),
-            ) {
-                Text(text = stringResource(R.string.delete))
-            }
-    },
-)
+            onDismissRequest = { pendingDelete = null },
+            title = {
+                Text(text = stringResource(R.string.web_search_engine_delete_title), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+            },
+            text = {
+                Text(
+                    text = stringResource(R.string.web_search_engine_delete_confirm, target.engine.title),
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        color = MaterialTheme.colorScheme.onSurface,
+                        fontFamily = LocalAppFonts.current.body,
+                    ),
+                )
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingDelete = null }) {
+                    Text(text = stringResource(R.string.cancel))
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        deleteEngineAt(target.index)
+                        pendingDelete = null
+                    },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError,
+                    ),
+                ) {
+                    Text(text = stringResource(R.string.delete))
+                }
+            },
+        )
     }
 
     // endregion

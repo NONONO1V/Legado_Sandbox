@@ -6,10 +6,10 @@ import androidx.room.PrimaryKey
 
 /**
  * URL访问记录实体类
- * 
+ *
  * 用于记录应用内所有网络请求的详细信息，包括请求URL、响应状态、耗时等。
  * 数据存储在 Room 数据库的 url_records 表中。
- * 
+ *
  * @property id 主键，自增
  * @property url 完整的请求URL
  * @property domain 请求的域名，用于按域名筛选
@@ -35,5 +35,5 @@ data class UrlRecord(
     val responseCode: Int = 0,
     val duration: Long = 0,
     val requestBody: String? = null,
-    val errorMsg: String? = null
+    val errorMsg: String? = null,
 )

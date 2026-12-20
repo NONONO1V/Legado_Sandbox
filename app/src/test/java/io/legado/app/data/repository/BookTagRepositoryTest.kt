@@ -214,8 +214,8 @@ class BookTagRepositoryTest {
 
         val result = repository.assignTag("A", listOf("u1", "u2", "missing"), selected = true)
 
-        assertEquals(1, result.updated)   // u2 真的写入了
-        assertEquals(2, result.skipped)   // u1 已有标签、missing 不存在
+        assertEquals(1, result.updated) // u2 真的写入了
+        assertEquals(2, result.skipped) // u1 已有标签、missing 不存在
         verify { bookDao.updateCustomTag("u2", "A") }
         verify(exactly = 0) { bookDao.updateCustomTag("u1", any()) }
     }

@@ -40,7 +40,7 @@ import java.util.concurrent.TimeUnit
 @Suppress("unused", "MemberVisibilityCanBePrivate")
 open class WebDav(
     val path: String,
-    val authorization: Authorization
+    val authorization: Authorization,
 ) {
     companion object {
 
@@ -79,7 +79,6 @@ open class WebDav(
 
         private const val DEFAULT_CONTENT_TYPE = "application/octet-stream"
     }
-
 
     private val url: URL = URL(CustomUrl(path).getUrl())
     private val httpUrl: String? by lazy {
@@ -121,10 +120,8 @@ open class WebDav(
      * 获取当前url文件信息
      */
     @Throws(WebDavException::class)
-    suspend fun getWebDavFile(): WebDavFile? {
-        return propFindResponse(depth = 0)?.let {
-            parseBody(it).firstOrNull()
-        }
+    suspend fun getWebDavFile(): WebDavFile? = propFindResponse(depth = 0)?.let {
+        parseBody(it).firstOrNull()
     }
 
     /**
@@ -147,7 +144,7 @@ open class WebDav(
     @Throws(WebDavException::class)
     private suspend fun propFindResponse(
         propsList: List<String> = emptyList(),
-        depth: Int = 1
+        depth: Int = 1,
     ): String? {
         val requestProps = StringBuilder()
         for (p in propsList) {
@@ -186,7 +183,7 @@ open class WebDav(
         val urlStr = httpUrl ?: return list
         val baseUrl = NetworkUtils.getBaseUrl(urlStr)
         for (element in elements) {
-            //依然是优化支持 caddy 自建的 WebDav ，其目录后缀都为“/”, 所以删除“/”的判定，不然无法获取该目录项
+            // 依然是优化支持 caddy 自建的 WebDav ，其目录后缀都为“/”, 所以删除“/”的判定，不然无法获取该目录项
             val href = element.findNS("href", ns)[0].text()
             val hrefDecode = URLDecoder.decodeForPath(href, Charsets.UTF_8)
             val fileName = hrefDecode.removeSuffix("/").substringAfterLast("/")
@@ -228,7 +225,7 @@ open class WebDav(
                     size = size,
                     contentType = contentType,
                     resourceType = resourceType,
-                    lastModify = lastModify
+                    lastModify = lastModify,
                 )
                 list.add(webDavFile)
             } catch (e: MalformedURLException) {
@@ -258,18 +255,16 @@ open class WebDav(
     /**
      * 检查用户名密码是否有效
      */
-    suspend fun check(): Boolean {
-        return kotlin.runCatching {
-            webDavClient.newCallResponse {
-                url(url)
-                addHeader("Depth", "0")
-                val requestBody = EXISTS.toRequestBody("application/xml".toMediaType())
-                method("PROPFIND", requestBody)
-            }.use { it.code != 401 }
-        }.onFailure {
-            currentCoroutineContext().ensureActive()
-        }.getOrDefault(true)
-    }
+    suspend fun check(): Boolean = kotlin.runCatching {
+        webDavClient.newCallResponse {
+            url(url)
+            addHeader("Depth", "0")
+            val requestBody = EXISTS.toRequestBody("application/xml".toMediaType())
+            method("PROPFIND", requestBody)
+        }.use { it.code != 401 }
+    }.onFailure {
+        currentCoroutineContext().ensureActive()
+    }.getOrDefault(true)
 
     /**
      * 根据自己的URL，在远程处创建对应的文件夹
@@ -277,7 +272,7 @@ open class WebDav(
      */
     suspend fun makeAsDir(): Boolean {
         val url = httpUrl ?: return false
-        //防止报错
+        // 防止报错
         return kotlin.runCatching {
             if (!exists()) {
                 webDavClient.newCallResponse {
@@ -315,10 +310,8 @@ open class WebDav(
      * 下载文件,返回ByteArray
      */
     @Throws(WebDavException::class)
-    suspend fun download(): ByteArray {
-        return downloadInputStream().use {
-            it.readBytes()
-        }
+    suspend fun download(): ByteArray = downloadInputStream().use {
+        it.readBytes()
     }
 
     /**
@@ -409,7 +402,7 @@ open class WebDav(
      */
     suspend fun delete(): Boolean {
         val url = httpUrl ?: return false
-        //防止报错
+        // 防止报错
         return kotlin.runCatching {
             webDavClient.newCallResponse {
                 url(url)
@@ -447,11 +440,10 @@ open class WebDav(
             val message = document.getElementsByTag("s:message").firstOrNull()?.text()
             if (exception == "ObjectNotFound") {
                 throw ObjectNotFoundException(
-                    message ?: "$path doesn't exist. code:${response.code}"
+                    message ?: "$path doesn't exist. code:${response.code}",
                 )
             }
             throw WebDavException(message ?: "未知错误 code:${response.code}")
         }
     }
-
 }

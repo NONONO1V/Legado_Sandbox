@@ -26,7 +26,7 @@ class HighlightRuleEditViewModel(application: Application) : BaseViewModel(appli
         if (initialized) return
         editingRule = sourceRule?.copy() ?: HighlightRule(
             group = defaultGroup ?: HighlightRuleGroupStore.DEFAULT_GROUP,
-            scope = defaultScope
+            scope = defaultScope,
         )
         isRegexMode = editingRule.isRegex
         groupItems = HighlightRuleRepository.loadGroups(context)

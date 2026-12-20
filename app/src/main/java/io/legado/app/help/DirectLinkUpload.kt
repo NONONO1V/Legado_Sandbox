@@ -27,7 +27,7 @@ object DirectLinkUpload {
         fileName: String,
         file: Any,
         contentType: String,
-        rule: Rule = getRule()
+        rule: Rule = getRule(),
     ): String {
         val result = upLoadWithSize(fileName, file, contentType, rule)
         return result.first
@@ -35,7 +35,7 @@ object DirectLinkUpload {
 
     /**
      * 上传文件并返回下载链接和文件大小
-     * 
+     *
      * @return Pair<下载链接, 文件大小>
      */
     @Throws(NoStackTraceException::class)
@@ -43,7 +43,7 @@ object DirectLinkUpload {
         fileName: String,
         file: Any,
         contentType: String,
-        rule: Rule = getRule()
+        rule: Rule = getRule(),
     ): Pair<String, Long> {
         val url = rule.uploadUrl
         if (url.isBlank()) {
@@ -57,7 +57,7 @@ object DirectLinkUpload {
         var mFile = file
         var mContentType = contentType
         var fileSize = 0L
-        
+
         // 计算文件大小（压缩前）
         fileSize = when (file) {
             is File -> file.length()
@@ -65,7 +65,7 @@ object DirectLinkUpload {
             is String -> file.toByteArray().size.toLong()
             else -> GSON.toJson(file).toByteArray().size.toLong()
         }
-        
+
         if (rule.compress && contentType != "application/zip") {
             mFileName = "$fileName.zip"
             mContentType = "application/zip"
@@ -105,14 +105,12 @@ object DirectLinkUpload {
     val defaultRules: List<Rule> by lazy {
         val json = String(
             appCtx.assets.open("defaultData${File.separator}directLinkUpload.json")
-                .readBytes()
+                .readBytes(),
         )
         GSON.fromJsonArray<Rule>(json).getOrThrow()
     }
 
-    fun getRule(): Rule {
-        return getConfig() ?: defaultRules[0]
-    }
+    fun getRule(): Rule = getConfig() ?: defaultRules[0]
 
     fun getConfig(): Rule? {
         val json = ACache.get(cacheDir = false).getAsString(ruleFileName)
@@ -127,27 +125,19 @@ object DirectLinkUpload {
         ACache.get(cacheDir = false).remove(ruleFileName)
     }
 
-    fun getSummary(): String {
-        return getRule().summary
-    }
+    fun getSummary(): String = getRule().summary
 
-    fun getExpiryDate(): Int {
-        return getRule().expiryDate
-    }
+    fun getExpiryDate(): Int = getRule().expiryDate
 
     @Keep
     data class Rule(
-        var uploadUrl: String, //创建分享链接
-        var downloadUrlRule: String, //下载链接规则
-        var summary: String, //注释
-        var compress: Boolean = false, //是否压缩
-        var expiryDate: Int = 0, //有效期/天
+        var uploadUrl: String, // 创建分享链接
+        var downloadUrlRule: String, // 下载链接规则
+        var summary: String, // 注释
+        var compress: Boolean = false, // 是否压缩
+        var expiryDate: Int = 0, // 有效期/天
     ) {
 
-        override fun toString(): String {
-            return summary
-        }
-
+        override fun toString(): String = summary
     }
-
 }

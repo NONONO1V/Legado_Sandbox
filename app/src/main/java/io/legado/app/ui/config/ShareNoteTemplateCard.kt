@@ -4,7 +4,6 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -77,112 +76,110 @@ internal fun ShareNoteTemplateItemCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
-
-                    Column {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            ShareNoteTemplatePreview(
-                                modifier = Modifier
-                                    .width(60.dp)
-                                    .height(84.dp),
-                                previewFile = previewFile,
+            Column {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    ShareNoteTemplatePreview(
+                        modifier = Modifier
+                            .width(60.dp)
+                            .height(84.dp),
+                        previewFile = previewFile,
+                    )
+                    Spacer(modifier = Modifier.width(AppSpacing.md))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = entry.meta.name,
+                                style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface).copy(fontWeight = FontWeight.SemiBold),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f, fill = false),
                             )
-                            Spacer(modifier = Modifier.width(AppSpacing.md))
-                            Column(modifier = Modifier.weight(1f)) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text(
-                                        text = entry.meta.name,
-                                        style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface).copy(fontWeight = FontWeight.SemiBold),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                        modifier = Modifier.weight(1f, fill = false),
-                                    )
-                                    if (isActive) {
-                                        Spacer(modifier = Modifier.width(AppSpacing.sm))
-                                        Text(
-                                            text = stringResource(R.string.share_note_applied),
-                                            style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant).copy(
-                                                color = MaterialTheme.colorScheme.primary,
-                                            ),
-                                            maxLines = 1,
-                                        )
-                                    }
-                                }
+                            if (isActive) {
+                                Spacer(modifier = Modifier.width(AppSpacing.sm))
                                 Text(
-                                    text = buildInfoText(
-                                        entry = entry,
-                                        builtinLabel = stringResource(R.string.share_note_source_builtin),
-                                        localLabel = stringResource(R.string.share_note_source_local),
+                                    text = stringResource(R.string.share_note_applied),
+                                    style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant).copy(
+                                        color = MaterialTheme.colorScheme.primary,
                                     ),
-                                    style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.padding(top = AppSpacing.xs),
+                                    maxLines = 1,
                                 )
                             }
                         }
-                        Spacer(modifier = Modifier.height(AppSpacing.sm))
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.End,
-                            verticalAlignment = Alignment.CenterVertically,
+                        Text(
+                            text = buildInfoText(
+                                entry = entry,
+                                builtinLabel = stringResource(R.string.share_note_source_builtin),
+                                localLabel = stringResource(R.string.share_note_source_local),
+                            ),
+                            style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(top = AppSpacing.xs),
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    TextButton(
+                        onClick = onApply,
+                        colors = ButtonDefaults.textButtonColors(
+                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        ),
+                    ) {
+                        Text(
+                            text = if (isActive) {
+                                stringResource(R.string.share_note_applied)
+                            } else {
+                                stringResource(R.string.apply)
+                            },
+                        )
+                    }
+                    TextButton(
+                        onClick = onEdit,
+                        enabled = canEdit,
+                        colors = ButtonDefaults.textButtonColors(
+                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f),
+                        ),
+                    ) {
+                        Text(text = stringResource(R.string.edit))
+                    }
+                    Box {
+                        TextButton(
+                            onClick = { moreMenuExpanded = true },
+                            colors = ButtonDefaults.textButtonColors(
+                                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            ),
                         ) {
-                            TextButton(
-                                onClick = onApply,
-                                colors = ButtonDefaults.textButtonColors(
-                                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                ),
-                            ) {
-                                Text(
-                                    text = if (isActive) {
-                                        stringResource(R.string.share_note_applied)
-                                    } else {
-                                        stringResource(R.string.apply)
-                                    },
-                                )
-                            }
-                            TextButton(
-                                onClick = onEdit,
-                                enabled = canEdit,
-                                colors = ButtonDefaults.textButtonColors(
-                                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f),
-                                ),
-                            ) {
-                                Text(text = stringResource(R.string.edit))
-                            }
-                            Box {
-                                TextButton(
-                                    onClick = { moreMenuExpanded = true },
-                                    colors = ButtonDefaults.textButtonColors(
-                                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    ),
-                                ) {
-                                    Text(text = stringResource(R.string.more))
-                                }
-                                DropdownMenu(expanded = moreMenuExpanded, onDismissRequest = { moreMenuExpanded = false }) {
-                                    moreActions.forEach { action ->
-                                        DropdownMenuItem(
-                                            text = { Text(action.label) },
-                                            colors = if (action.danger) {
-                                                MenuDefaults.itemColors(
-                                                    textColor = MaterialTheme.colorScheme.error,
-                                                    leadingIconColor = MaterialTheme.colorScheme.error,
-                                                    trailingIconColor = MaterialTheme.colorScheme.error,
-                                                )
-                                            } else {
-                                                MenuDefaults.itemColors()
-                                            },
-                                            onClick = { action.onClick() },
+                            Text(text = stringResource(R.string.more))
+                        }
+                        DropdownMenu(expanded = moreMenuExpanded, onDismissRequest = { moreMenuExpanded = false }) {
+                            moreActions.forEach { action ->
+                                DropdownMenuItem(
+                                    text = { Text(action.label) },
+                                    colors = if (action.danger) {
+                                        MenuDefaults.itemColors(
+                                            textColor = MaterialTheme.colorScheme.error,
+                                            leadingIconColor = MaterialTheme.colorScheme.error,
+                                            trailingIconColor = MaterialTheme.colorScheme.error,
                                         )
-                                    }
-                                }
+                                    } else {
+                                        MenuDefaults.itemColors()
+                                    },
+                                    onClick = { action.onClick() },
+                                )
                             }
                         }
                     }
-
+                }
+            }
         }
     }
 }
@@ -203,66 +200,64 @@ internal fun ShareNoteStyleQuickCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
-
-                    Column {
-                        Text(
-                            text = stringResource(R.string.share_note_style),
-                            style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface).copy(fontWeight = FontWeight.SemiBold),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
+            Column {
+                Text(
+                    text = stringResource(R.string.share_note_style),
+                    style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface).copy(fontWeight = FontWeight.SemiBold),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    text = stringResource(R.string.share_note_style_summary),
+                    style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant).copy(lineHeight = 17.sp),
+                    modifier = Modifier.padding(top = AppSpacing.xs),
+                )
+                Spacer(modifier = Modifier.size(10.dp))
+                Text(
+                    text = stringResource(R.string.share_note_palette),
+                    style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant).copy(fontWeight = FontWeight.Medium),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                // 数量多的分类走横向滚动标签片行（同调试日志分类标签），不自己搓胶囊
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
+                ) {
+                    ShareNoteTemplateManager.stylePalettes.forEach { stylePalette ->
+                        FilterChip(
+                            selected = stylePalette.id == shareStyle.paletteId,
+                            onClick = { onStyleChange(shareStyle.copy(paletteId = stylePalette.id)) },
+                            border = null,
+                            label = { Text(text = stylePalette.name, style = MaterialTheme.typography.labelMedium, maxLines = 1) },
                         )
-                        Text(
-                            text = stringResource(R.string.share_note_style_summary),
-                            style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant).copy(lineHeight = 17.sp),
-                            modifier = Modifier.padding(top = AppSpacing.xs),
-                        )
-                        Spacer(modifier = Modifier.size(10.dp))
-                        Text(
-                            text = stringResource(R.string.share_note_palette),
-                            style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant).copy(fontWeight = FontWeight.Medium),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                        // 数量多的分类走横向滚动标签片行（同调试日志分类标签），不自己搓胶囊
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .horizontalScroll(rememberScrollState()),
-                            horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
-                        ) {
-                            ShareNoteTemplateManager.stylePalettes.forEach { stylePalette ->
-                                FilterChip(
-                                    selected = stylePalette.id == shareStyle.paletteId,
-                                    onClick = { onStyleChange(shareStyle.copy(paletteId = stylePalette.id)) },
-                                    border = null,
-                                    label = { Text(text = stylePalette.name, style = MaterialTheme.typography.labelMedium, maxLines = 1) },
-                                )
-                            }
-                        }
-                        Spacer(modifier = Modifier.size(AppSpacing.sm))
-                        Text(
-                            text = stringResource(R.string.share_note_font),
-                            style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant).copy(fontWeight = FontWeight.Medium),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .horizontalScroll(rememberScrollState()),
-                            horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
-                        ) {
-                            ShareNoteTemplateManager.fontFamilies.forEach { font ->
-                                FilterChip(
-                                    selected = font == shareStyle.fontFamily,
-                                    onClick = { onStyleChange(shareStyle.copy(fontFamily = font)) },
-                                    border = null,
-                                    label = { Text(text = ShareNoteTemplateManager.fontLabel(font), style = MaterialTheme.typography.labelMedium, maxLines = 1) },
-                                )
-                            }
-                        }
                     }
-
+                }
+                Spacer(modifier = Modifier.size(AppSpacing.sm))
+                Text(
+                    text = stringResource(R.string.share_note_font),
+                    style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant).copy(fontWeight = FontWeight.Medium),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
+                ) {
+                    ShareNoteTemplateManager.fontFamilies.forEach { font ->
+                        FilterChip(
+                            selected = font == shareStyle.fontFamily,
+                            onClick = { onStyleChange(shareStyle.copy(fontFamily = font)) },
+                            border = null,
+                            label = { Text(text = ShareNoteTemplateManager.fontLabel(font), style = MaterialTheme.typography.labelMedium, maxLines = 1) },
+                        )
+                    }
+                }
+            }
         }
     }
 }

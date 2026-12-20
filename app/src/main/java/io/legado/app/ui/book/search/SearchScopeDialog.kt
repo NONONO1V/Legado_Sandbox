@@ -1,4 +1,5 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.book.search
 
 import androidx.compose.foundation.layout.Box
@@ -102,11 +103,13 @@ class SearchScopeDialog : BaseComposeDialogFragment() {
         // 不需要旧版那套 lifecycle + invalidationTracker 包装与 500ms 节流。
         val sources by remember(tab, query) {
             if (tab == TabSource) {
-                (if (query.isBlank()) {
-                    appDb.bookSourceDao.flowAll()
-                } else {
-                    appDb.bookSourceDao.flowSearch(query)
-                }).flowOn(IO).catch {
+                (
+                    if (query.isBlank()) {
+                        appDb.bookSourceDao.flowAll()
+                    } else {
+                        appDb.bookSourceDao.flowSearch(query)
+                    }
+                    ).flowOn(IO).catch {
                     AppLog.put("搜索范围界面获取书源失败\n${it.localizedMessage}", it)
                     emit(emptyList())
                 }.conflate()
@@ -116,11 +119,12 @@ class SearchScopeDialog : BaseComposeDialogFragment() {
         }.collectAsStateWithLifecycle(emptyList())
 
         val rowCount = if (tab == TabGroup) groups.size else sources.size
-        val allSelected = rowCount > 0 && if (tab == TabGroup) {
-            groups.all { it in selectedGroups }
-        } else {
-            sources.all { it.bookSourceUrl in selectedSourceUrls }
-        }
+        val allSelected = rowCount > 0 &&
+            if (tab == TabGroup) {
+                groups.all { it in selectedGroups }
+            } else {
+                sources.all { it.bookSourceUrl in selectedSourceUrls }
+            }
 
         FragmentDialogSurface(
             onDismiss = dismiss,
@@ -130,44 +134,48 @@ class SearchScopeDialog : BaseComposeDialogFragment() {
             title = stringResource(R.string.search_scope),
             buttons = {
                 TextButton(onClick = {
-                        if (tab == TabGroup) {
-                            selectedGroups = if (allSelected) emptySet() else groups.toSet()
+                    if (tab == TabGroup) {
+                        selectedGroups = if (allSelected) emptySet() else groups.toSet()
+                    } else {
+                        selectedSourceUrls = if (allSelected) {
+                            emptySet()
                         } else {
-                            selectedSourceUrls = if (allSelected) {
-                                emptySet()
-                            } else {
-                                sources.mapTo(HashSet()) { it.bookSourceUrl }
-                            }
+                            sources.mapTo(HashSet()) { it.bookSourceUrl }
                         }
-                    }) { Text(text = stringResource(
-                        if (allSelected) R.string.un_select_all else R.string.select_all
-                    )) }
+                    }
+                }) {
+                    Text(
+                        text = stringResource(
+                            if (allSelected) R.string.un_select_all else R.string.select_all,
+                        ),
+                    )
+                }
                 Spacer(modifier = Modifier.weight(1f))
-                                TextButton(onClick = dismiss) {
+                TextButton(onClick = dismiss) {
                     Text(text = stringResource(R.string.cancel))
                 }
                 Spacer(modifier = Modifier.width(AppSpacing.sm))
                 Button(onClick = {
-                        scope.launch {
-                            val parts = withContext(IO) {
-                                if (tab == TabGroup) {
-                                    groups
-                                        .filter { it in selectedGroups }
-                                        .flatMap { appDb.bookSourceDao.getPartByGroup(it) }
-                                } else {
-                                    sources.filter { it.bookSourceUrl in selectedSourceUrls }
-                                }
+                    scope.launch {
+                        val parts = withContext(IO) {
+                            if (tab == TabGroup) {
+                                groups
+                                    .filter { it in selectedGroups }
+                                    .flatMap { appDb.bookSourceDao.getPartByGroup(it) }
+                            } else {
+                                sources.filter { it.bookSourceUrl in selectedSourceUrls }
                             }
-                            host.callback.onSearchScopeOk(
-                                if (parts.isEmpty()) {
-                                    SearchScope("")
-                                } else {
-                                    SearchScope.fromSources(parts)
-                                }
-                            )
-                            dismiss()
                         }
-                    }) {
+                        host.callback.onSearchScopeOk(
+                            if (parts.isEmpty()) {
+                                SearchScope("")
+                            } else {
+                                SearchScope.fromSources(parts)
+                            },
+                        )
+                        dismiss()
+                    }
+                }) {
                     Text(text = stringResource(R.string.confirm))
                 }
             },

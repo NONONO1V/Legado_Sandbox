@@ -53,9 +53,8 @@ class SelectImageContract : ActivityResultContract<Int?, SelectImageContract.Res
 
     data class Result(
         val requestCode: Int?,
-        val uri: Uri? = null
+        val uri: Uri? = null,
     )
-
 }
 
 /**
@@ -66,8 +65,7 @@ class SelectImageContract : ActivityResultContract<Int?, SelectImageContract.Res
  *
  * @return 选中的图片 URI 列表，未选择时返回空列表
  */
-class SelectMultipleImagesContract :
-    ActivityResultContract<Int?, List<Uri>>() {
+class SelectMultipleImagesContract : ActivityResultContract<Int?, List<Uri>>() {
 
     private val delegate = ActivityResultContracts.PickMultipleVisualMedia()
     private var useFallback = false
@@ -104,7 +102,6 @@ class SelectMultipleImagesContract :
         }
         return result
     }
-
 }
 
 /**
@@ -114,8 +111,7 @@ class SelectMultipleImagesContract :
  * @param input 可选的 Intent 配置 lambda
  * @return ActivityResult
  */
-class StartActivityContract(private val cls: Class<*>) :
-    ActivityResultContract<(Intent.() -> Unit)?, ActivityResult>() {
+class StartActivityContract(private val cls: Class<*>) : ActivityResultContract<(Intent.() -> Unit)?, ActivityResult>() {
 
     override fun createIntent(context: Context, input: (Intent.() -> Unit)?): Intent {
         val intent = Intent(context, cls)
@@ -126,9 +122,7 @@ class StartActivityContract(private val cls: Class<*>) :
     }
 
     override fun parseResult(
-        resultCode: Int, intent: Intent?
-    ): ActivityResult {
-        return ActivityResult(resultCode, intent)
-    }
-
+        resultCode: Int,
+        intent: Intent?,
+    ): ActivityResult = ActivityResult(resultCode, intent)
 }

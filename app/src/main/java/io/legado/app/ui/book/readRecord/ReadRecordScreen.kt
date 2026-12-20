@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.book.readRecord
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -132,45 +133,44 @@ fun ReadRecordScreen(
 
     if (showDeleteConfirm && pendingDeleteAction != null) {
         AlertDialog(
-    onDismissRequest = {
+            onDismissRequest = {
                 showDeleteConfirm = false
                 pendingDeleteAction = null
             },
-    title = {
-        Text(text = stringResource(R.string.rr_confirm_delete), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
+            title = {
+                Text(text = stringResource(R.string.rr_confirm_delete), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+            },
+            text = {
+                Text(
+                    text = stringResource(R.string.rr_confirm_delete_msg),
+                    style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
+                )
+                Row(
+                    modifier = Modifier.padding(top = AppSpacing.md),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Checkbox(checked = skipDeleteConfirm, onCheckedChange = { skipDeleteConfirm = it })
+                    Spacer(modifier = Modifier.width(AppSpacing.sm))
                     Text(
-                        text = stringResource(R.string.rr_confirm_delete_msg),
-                        style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
+                        text = stringResource(R.string.rr_dont_show_again),
+                        style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
                     )
-                    Row(
-                        modifier = Modifier.padding(top = AppSpacing.md),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Checkbox(checked = skipDeleteConfirm, onCheckedChange = { skipDeleteConfirm = it })
-                        Spacer(modifier = Modifier.width(AppSpacing.sm))
-                        Text(
-                            text = stringResource(R.string.rr_dont_show_again),
-                            style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
-                        )
-                    }
-    },
-    dismissButton = {
-        TextButton(onClick = {
-                                showDeleteConfirm = false
-                                pendingDeleteAction = null
-                            }) { Text(text = stringResource(R.string.cancel)) }
-    },
-    confirmButton = {
-        Button(onClick = {
-                                pendingDeleteAction?.invoke()
-                                showDeleteConfirm = false
-                                pendingDeleteAction = null
-                            }) { Text(text = stringResource(R.string.delete)) }
-    },
-)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    showDeleteConfirm = false
+                    pendingDeleteAction = null
+                }) { Text(text = stringResource(R.string.cancel)) }
+            },
+            confirmButton = {
+                Button(onClick = {
+                    pendingDeleteAction?.invoke()
+                    showDeleteConfirm = false
+                    pendingDeleteAction = null
+                }) { Text(text = stringResource(R.string.delete)) }
+            },
+        )
     }
 
     if (showMergeDialog && selectedRecord != null) {
@@ -179,72 +179,71 @@ fun ReadRecordScreen(
         }.value
 
         AlertDialog(
-    onDismissRequest = { showMergeDialog = false },
-    title = {
-        Text(text = stringResource(R.string.rr_merge_same_name), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                    if (candidates.isEmpty()) {
-                        Text(
-                            text = stringResource(R.string.rr_no_merge_candidates),
-                            style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
-                        )
-                    } else {
-                        Text(
-                            text = stringResource(R.string.rr_select_merge_target, selectedRecord!!.bookName),
-                            style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
-                        )
-                        Spacer(modifier = Modifier.height(AppSpacing.sm))
-                        // 同名书可能很多，候选列表自身限高滚动，避免撑破弹窗高度
-                        Column(
-                            modifier = Modifier
-                                .heightIn(max = AppDimens.readRecordMergeCandidatesMaxHeight)
-                                .verticalScroll(rememberScrollState()),
-                        ) {
-                            candidates.forEach { record ->
-                                Text(
-                                    text = "· ${record.bookName} - ${record.bookAuthor.ifBlank { stringResource(R.string.rr_unknown_author) }}",
-                                    style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
-                                    modifier = Modifier.padding(vertical = AppSpacing.xxs),
-                                )
-                            }
+            onDismissRequest = { showMergeDialog = false },
+            title = {
+                Text(text = stringResource(R.string.rr_merge_same_name), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+            },
+            text = {
+                if (candidates.isEmpty()) {
+                    Text(
+                        text = stringResource(R.string.rr_no_merge_candidates),
+                        style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                    )
+                } else {
+                    Text(
+                        text = stringResource(R.string.rr_select_merge_target, selectedRecord!!.bookName),
+                        style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
+                    )
+                    Spacer(modifier = Modifier.height(AppSpacing.sm))
+                    // 同名书可能很多，候选列表自身限高滚动，避免撑破弹窗高度
+                    Column(
+                        modifier = Modifier
+                            .heightIn(max = AppDimens.readRecordMergeCandidatesMaxHeight)
+                            .verticalScroll(rememberScrollState()),
+                    ) {
+                        candidates.forEach { record ->
+                            Text(
+                                text = "· ${record.bookName} - ${record.bookAuthor.ifBlank { stringResource(R.string.rr_unknown_author) }}",
+                                style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                                modifier = Modifier.padding(vertical = AppSpacing.xxs),
+                            )
                         }
                     }
-    },
-    dismissButton = {
-        TextButton(onClick = { showMergeDialog = false }) { Text(text = stringResource(R.string.cancel)) }
-    },
-    confirmButton = {
-        Button(onClick = {
-                                viewModel.mergeReadRecords(selectedRecord!!, candidates)
-                                showMergeDialog = false
-                            }, enabled = candidates.isNotEmpty()) { Text(text = stringResource(R.string.rr_merge)) }
-    },
-)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showMergeDialog = false }) { Text(text = stringResource(R.string.cancel)) }
+            },
+            confirmButton = {
+                Button(onClick = {
+                    viewModel.mergeReadRecords(selectedRecord!!, candidates)
+                    showMergeDialog = false
+                }, enabled = candidates.isNotEmpty()) { Text(text = stringResource(R.string.rr_merge)) }
+            },
+        )
     }
 
     if (showMergeAllDialog) {
-                AlertDialog(
+        AlertDialog(
             onDismissRequest = { showMergeAllDialog = false },
             title = { Text(text = stringResource(R.string.rr_merge_all_same_name)) },
             text = { Text(text = stringResource(R.string.rr_merge_all_confirm)) },
             confirmButton = {
                 TextButton(
                     onClick = {
-                            viewModel.mergeAllSameNameRecords { mergedCount ->
+                        viewModel.mergeAllSameNameRecords { mergedCount ->
                             android.widget.Toast.makeText(
-                            context,
-                            if (mergedCount > 0) {
-                            context.getString(R.string.rr_merge_all_done, mergedCount)
-                            } else {
-                            context.getString(R.string.rr_merge_all_none)
-                            },
-                            android.widget.Toast.LENGTH_SHORT,
+                                context,
+                                if (mergedCount > 0) {
+                                    context.getString(R.string.rr_merge_all_done, mergedCount)
+                                } else {
+                                    context.getString(R.string.rr_merge_all_none)
+                                },
+                                android.widget.Toast.LENGTH_SHORT,
                             ).show()
-                            }
-                            showMergeAllDialog = false
-                            },
+                        }
+                        showMergeAllDialog = false
+                    },
                     colors = ButtonDefaults.textButtonColors(
                         contentColor = MaterialTheme.colorScheme.error,
                     ),
@@ -268,103 +267,118 @@ fun ReadRecordScreen(
                 // 选择态与详情页统一走原生顶栏：返回图标换成关闭，
                 // 标题显示已选条数，操作区在顶栏内（与回收站等页同一口径）
                 TopAppBar(
-                        colors = TopAppBarDefaults.topAppBarColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                        ),
-                        title = { Text(text = stringResource(R.string.rr_selected_items, state.selectedRecords.size), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                        navigationIcon = {
-                            IconButton(onClick = { viewModel.exitSelectionMode() }) {
-                                Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.rr_cancel_selection))
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    ),
+                    title = { Text(text = stringResource(R.string.rr_selected_items, state.selectedRecords.size), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                    navigationIcon = {
+                        IconButton(onClick = { viewModel.exitSelectionMode() }) {
+                            Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.rr_cancel_selection))
+                        }
+                    },
+                    actions = {
+                        IconButton(onClick = { viewModel.selectAllRecords(displayMode) }) {
+                            Icon(imageVector = Icons.Outlined.Checklist, contentDescription = stringResource(R.string.select_all))
+                        }
+                        IconButton(onClick = {
+                            if (state.selectedRecords.isNotEmpty()) {
+                                pendingDeleteAction = { viewModel.deleteSelectedRecords() }
+                                showDeleteConfirm = true
                             }
-                        },
-                        actions = {
-                                        IconButton(onClick = { viewModel.selectAllRecords(displayMode) }) {
-                                            Icon(imageVector = Icons.Outlined.Checklist, contentDescription = stringResource(R.string.select_all))
-                                        }
-                                        IconButton(onClick = {
-                                            if (state.selectedRecords.isNotEmpty()) {
-                                                pendingDeleteAction = { viewModel.deleteSelectedRecords() }
-                                                showDeleteConfirm = true
-                                            }
-                                        }) {
-                                            Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.rr_delete_selected))
-                                        }
-                                    },
-                    )
+                        }) {
+                            Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.rr_delete_selected))
+                        }
+                    },
+                )
             } else {
                 TopAppBar(
-                        colors = TopAppBarDefaults.topAppBarColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                        ),
-                        title = { Column {
-                                    Text(text = stringResource(R.string.read_record), style = MaterialTheme.typography.titleLarge, maxLines = 1)
-                                    Text(text = when (displayMode) {
-                                        DisplayMode.AGGREGATE -> stringResource(R.string.rr_aggregate_view)
-                                        DisplayMode.TIMELINE -> stringResource(R.string.rr_timeline_view)
-                                        DisplayMode.LATEST -> stringResource(R.string.rr_latest_read)
-                                        DisplayMode.READ_TIME -> stringResource(R.string.rr_read_duration)
-                                    }, style = MaterialTheme.typography.labelSmall, maxLines = 1)
-                                } },
-                        navigationIcon = {
-                            IconButton(onClick = onBackClick) {
-                                Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    ),
+                    title = {
+                        Column {
+                            Text(text = stringResource(R.string.read_record), style = MaterialTheme.typography.titleLarge, maxLines = 1)
+                            Text(
+                                text = when (displayMode) {
+                                    DisplayMode.AGGREGATE -> stringResource(R.string.rr_aggregate_view)
+                                    DisplayMode.TIMELINE -> stringResource(R.string.rr_timeline_view)
+                                    DisplayMode.LATEST -> stringResource(R.string.rr_latest_read)
+                                    DisplayMode.READ_TIME -> stringResource(R.string.rr_read_duration)
+                                },
+                                style = MaterialTheme.typography.labelSmall,
+                                maxLines = 1,
+                            )
+                        }
+                    },
+                    navigationIcon = {
+                        IconButton(onClick = onBackClick) {
+                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        }
+                    },
+                    actions = {
+                        IconButton(onClick = { showSearch = !showSearch }) {
+                            Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
+                        }
+                        IconButton(onClick = { showCalendar = true }) {
+                            Icon(imageVector = Icons.Outlined.CalendarMonth, contentDescription = stringResource(R.string.rr_calendar))
+                        }
+                        IconButton(onClick = {
+                            viewModel.setDisplayMode(
+                                when (displayMode) {
+                                    DisplayMode.AGGREGATE -> DisplayMode.TIMELINE
+                                    DisplayMode.TIMELINE -> DisplayMode.LATEST
+                                    DisplayMode.LATEST -> DisplayMode.READ_TIME
+                                    DisplayMode.READ_TIME -> DisplayMode.AGGREGATE
+                                },
+                            )
+                        }) {
+                            Icon(
+                                imageVector = when (displayMode) {
+                                    DisplayMode.AGGREGATE -> Icons.Outlined.Timeline
+                                    DisplayMode.TIMELINE -> Icons.Outlined.List
+                                    DisplayMode.LATEST -> Icons.Outlined.AutoAwesome
+                                    DisplayMode.READ_TIME -> Icons.Outlined.Schedule
+                                },
+                                contentDescription = stringResource(R.string.rr_switch_view),
+                            )
+                        }
+                        Box {
+                            IconButton(onClick = { showOverflowMenu = true }) {
+                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu))
                             }
-                        },
-                        actions = {
-                                        IconButton(onClick = { showSearch = !showSearch }) {
-                                            Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
-                                        }
-                                        IconButton(onClick = { showCalendar = true }) {
-                                            Icon(imageVector = Icons.Outlined.CalendarMonth, contentDescription = stringResource(R.string.rr_calendar))
-                                        }
-                                        IconButton(onClick = {
-                                            viewModel.setDisplayMode(
-                                                when (displayMode) {
-                                                    DisplayMode.AGGREGATE -> DisplayMode.TIMELINE
-                                                    DisplayMode.TIMELINE -> DisplayMode.LATEST
-                                                    DisplayMode.LATEST -> DisplayMode.READ_TIME
-                                                    DisplayMode.READ_TIME -> DisplayMode.AGGREGATE
-                                                },
-                                            )
-                                        }) {
-                                            Icon(imageVector = when (displayMode) {
-                                                    DisplayMode.AGGREGATE -> Icons.Outlined.Timeline
-                                                    DisplayMode.TIMELINE -> Icons.Outlined.List
-                                                    DisplayMode.LATEST -> Icons.Outlined.AutoAwesome
-                                                    DisplayMode.READ_TIME -> Icons.Outlined.Schedule
-                                                },
-                                                contentDescription = stringResource(R.string.rr_switch_view),)
-                                        }
-                                        Box {
-                                            IconButton(onClick = { showOverflowMenu = true }) {
-                                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu))
-                                            }
-                                            DropdownMenu(expanded = showOverflowMenu, onDismissRequest = { showOverflowMenu = false }) {
-                                                DropdownMenuItem(text = { Text(if (enableReadRecord) {
-                                                        stringResource(R.string.rr_close_record)
-                                                    } else {
-                                                        stringResource(R.string.rr_open_record)
-                                                    }) }, leadingIcon = {
-                                                        Icon(imageVector = if (enableReadRecord) {
-                                                                Icons.Outlined.VisibilityOff
-                                                            } else {
-                                                                Icons.Outlined.Visibility
-                                                            }, contentDescription = null)
-                                                    }, onClick = {
-                                                        viewModel.setEnableReadRecord(!enableReadRecord)
-                                                        showOverflowMenu = false
-                                                    })
-                                                HorizontalDivider()
-                                                DropdownMenuItem(text = { Text(stringResource(R.string.rr_merge_all_same_name)) }, leadingIcon = {
-                                                        Icon(imageVector = Icons.Outlined.MergeType, contentDescription = null)
-                                                    }, onClick = {
-                                                        showOverflowMenu = false
-                                                        showMergeAllDialog = true
-                                                    })
-                                            }
-                                        }
-                                    },
-                    )
+                            DropdownMenu(expanded = showOverflowMenu, onDismissRequest = { showOverflowMenu = false }) {
+                                DropdownMenuItem(text = {
+                                    Text(
+                                        if (enableReadRecord) {
+                                            stringResource(R.string.rr_close_record)
+                                        } else {
+                                            stringResource(R.string.rr_open_record)
+                                        },
+                                    )
+                                }, leadingIcon = {
+                                    Icon(
+                                        imageVector = if (enableReadRecord) {
+                                            Icons.Outlined.VisibilityOff
+                                        } else {
+                                            Icons.Outlined.Visibility
+                                        },
+                                        contentDescription = null,
+                                    )
+                                }, onClick = {
+                                    viewModel.setEnableReadRecord(!enableReadRecord)
+                                    showOverflowMenu = false
+                                })
+                                HorizontalDivider()
+                                DropdownMenuItem(text = { Text(stringResource(R.string.rr_merge_all_same_name)) }, leadingIcon = {
+                                    Icon(imageVector = Icons.Outlined.MergeType, contentDescription = null)
+                                }, onClick = {
+                                    showOverflowMenu = false
+                                    showMergeAllDialog = true
+                                })
+                            }
+                        }
+                    },
+                )
             }
         },
     ) { paddingValues ->
@@ -801,7 +815,6 @@ private fun TimelineSessionView(
     onLongClick: () -> Unit,
     onDelete: () -> Unit,
 ) {
-
     val timeFormat = remember { SimpleDateFormat("HH:mm", Locale.getDefault()) }
     val startTime = timeFormat.format(Date(session.startTime))
     val deleteAction = rememberSwipeDeleteAction(onDelete)
@@ -975,7 +988,6 @@ private fun TimelineSessionRow(
  */
 @Composable
 private fun Modifier.recordCardDecoration(): Modifier {
-
     val shape = RoundedCornerShape(appRadius())
     return this
         .clip(shape)
@@ -1199,18 +1211,18 @@ private fun LatestRecordItem(
                     }
                     DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
                         DropdownMenuItem(text = { Text(stringResource(R.string.rr_merge_same_name)) }, leadingIcon = {
-                                Icon(imageVector = Icons.Outlined.MergeType, contentDescription = null)
-                            }, onClick = {
-                                onMerge()
-                                showMenu = false
-                            })
+                            Icon(imageVector = Icons.Outlined.MergeType, contentDescription = null)
+                        }, onClick = {
+                            onMerge()
+                            showMenu = false
+                        })
                         HorizontalDivider()
                         DropdownMenuItem(text = { Text(stringResource(R.string.delete)) }, leadingIcon = {
-                                Icon(imageVector = Icons.Outlined.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error)
-                            }, onClick = {
-                                onDelete()
-                                showMenu = false
-                            })
+                            Icon(imageVector = Icons.Outlined.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error)
+                        }, onClick = {
+                            onDelete()
+                            showMenu = false
+                        })
                     }
                 }
             }

@@ -1,6 +1,5 @@
 package io.legado.app.utils
 
-
 /**
  * Search the data byte array for the first occurrence
  * of the byte array pattern.

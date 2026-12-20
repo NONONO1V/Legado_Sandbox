@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -74,82 +73,81 @@ fun NumberPickerDialog(
     var inputText by remember { mutableStateOf(currentValue.toString()) }
 
     AlertDialog(
-    onDismissRequest = onDismissRequest,
-    title = {
-        Text(text = title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                Column(modifier = Modifier.fillMaxWidth()) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
-                    ) {
-                        StepButton(
-                            icon = Icons.Outlined.Remove,
-                            enabled = currentValue > minValue,
-                            onClick = {
-                                currentValue = (currentValue - step).coerceAtLeast(minValue)
-                                inputText = currentValue.toString()
-                            },
-                        )
-                        M3Input(
-                            value = inputText,
-                            onValueChange = { input ->
-                                inputText = input
-                                input.toIntOrNull()?.let { parsed ->
-                                    currentValue = parsed.coerceIn(minValue, maxValue)
-                                }
-                            },
-                            modifier = Modifier.weight(1f),
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                            textStyle = MaterialTheme.typography.titleLarge.copy(
-                                textAlign = TextAlign.Center,
-                                fontFamily = LocalAppFonts.current.mono,
-                            ),
-                        )
-                        StepButton(
-                            icon = Icons.Outlined.Add,
-                            enabled = currentValue < maxValue,
-                            onClick = {
-                                currentValue = (currentValue + step).coerceAtMost(maxValue)
-                                inputText = currentValue.toString()
-                            },
-                        )
-                    }
-                    Spacer(modifier = Modifier.height(AppSpacing.sm))
-                    Text(
-                        text = "$minValue - $maxValue",
-                        style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
-                        modifier = Modifier.fillMaxWidth(),
+        onDismissRequest = onDismissRequest,
+        title = {
+            Text(text = title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
+                ) {
+                    StepButton(
+                        icon = Icons.Outlined.Remove,
+                        enabled = currentValue > minValue,
+                        onClick = {
+                            currentValue = (currentValue - step).coerceAtLeast(minValue)
+                            inputText = currentValue.toString()
+                        },
+                    )
+                    M3Input(
+                        value = inputText,
+                        onValueChange = { input ->
+                            inputText = input
+                            input.toIntOrNull()?.let { parsed ->
+                                currentValue = parsed.coerceIn(minValue, maxValue)
+                            }
+                        },
+                        modifier = Modifier.weight(1f),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        textStyle = MaterialTheme.typography.titleLarge.copy(
+                            textAlign = TextAlign.Center,
+                            fontFamily = LocalAppFonts.current.mono,
+                        ),
+                    )
+                    StepButton(
+                        icon = Icons.Outlined.Add,
+                        enabled = currentValue < maxValue,
+                        onClick = {
+                            currentValue = (currentValue + step).coerceAtMost(maxValue)
+                            inputText = currentValue.toString()
+                        },
                     )
                 }
-    },
-    dismissButton = {
-        TextButton(
-                        onClick = onDismissRequest,
-                    ) {
-                        Text(text = stringResource(R.string.cancel))
-                    }
-    },
-    confirmButton = {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-                Button(
-                        onClick = { onConfirm(currentValue) },
-                    ) {
-                        Text(text = stringResource(R.string.confirm))
-                    }
-                if (onReset != null) {
-                        // 「默认」靠左：旧 View 版的自定义按钮就在这个位置
-                        TextButton(
-                            onClick = onReset,
-                        ) {
-                            Text(text = stringResource(R.string.btn_default_s))
-                        }
-                        Spacer(modifier = Modifier.weight(1f))
-                    }
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                Text(
+                    text = "$minValue - $maxValue",
+                    style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                    modifier = Modifier.fillMaxWidth(),
+                )
             }
-    },
-)
+        },
+        dismissButton = {
+            TextButton(
+                onClick = onDismissRequest,
+            ) {
+                Text(text = stringResource(R.string.cancel))
+            }
+        },
+        confirmButton = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Button(
+                    onClick = { onConfirm(currentValue) },
+                ) {
+                    Text(text = stringResource(R.string.confirm))
+                }
+                if (onReset != null) {
+                    // 「默认」靠左：旧 View 版的自定义按钮就在这个位置
+                    TextButton(
+                        onClick = onReset,
+                    ) {
+                        Text(text = stringResource(R.string.btn_default_s))
+                    }
+                    Spacer(modifier = Modifier.weight(1f))
+                }
+            }
+        },
+    )
 }

@@ -46,28 +46,27 @@ fun HandleFileScreen(
     onDismiss: () -> Unit,
 ) {
     AlertDialog(
-    onDismissRequest = onDismiss,
-    title = {
-        Text(text = title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                LazyColumn(
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    // 用下标做 key：value 由 `otherActions` 传入，不保证唯一，撞 key 会直接崩
-                    itemsIndexed(options, key = { index, _ -> index }) { _, item ->
-                        HandleFileOptionRow(
-                            label = item.title,
-                            onClick = { onItemClick(item) },
-                        )
-                    }
+        onDismissRequest = onDismiss,
+        title = {
+            Text(text = title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            LazyColumn(
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                // 用下标做 key：value 由 `otherActions` 传入，不保证唯一，撞 key 会直接崩
+                itemsIndexed(options, key = { index, _ -> index }) { _, item ->
+                    HandleFileOptionRow(
+                        label = item.title,
+                        onClick = { onItemClick(item) },
+                    )
                 }
-    },
-    confirmButton = {
-        TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.confirm)) }
-    },
-)
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.confirm)) }
+        },
+    )
 }
 
 /**

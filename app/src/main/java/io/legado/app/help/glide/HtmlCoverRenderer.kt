@@ -84,7 +84,7 @@ object HtmlCoverRenderer {
                 setInitialScale(100)
                 measure(
                     View.MeasureSpec.makeMeasureSpec(RENDER_WIDTH, View.MeasureSpec.EXACTLY),
-                    View.MeasureSpec.makeMeasureSpec(RENDER_HEIGHT, View.MeasureSpec.EXACTLY)
+                    View.MeasureSpec.makeMeasureSpec(RENDER_HEIGHT, View.MeasureSpec.EXACTLY),
                 )
                 layout(0, 0, RENDER_WIDTH, RENDER_HEIGHT)
             }
@@ -106,7 +106,7 @@ object HtmlCoverRenderer {
 
             webView.measure(
                 View.MeasureSpec.makeMeasureSpec(RENDER_WIDTH, View.MeasureSpec.EXACTLY),
-                View.MeasureSpec.makeMeasureSpec(RENDER_HEIGHT, View.MeasureSpec.EXACTLY)
+                View.MeasureSpec.makeMeasureSpec(RENDER_HEIGHT, View.MeasureSpec.EXACTLY),
             )
             webView.layout(0, 0, RENDER_WIDTH, RENDER_HEIGHT)
             val bitmap = createBitmap(RENDER_WIDTH, RENDER_HEIGHT)

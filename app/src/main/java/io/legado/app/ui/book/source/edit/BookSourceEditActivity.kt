@@ -336,8 +336,7 @@ class BookSourceEditActivity :
         )
     }
 
-    private fun fieldLabel(field: BookEditField): String =
-        if (field.labelRes != 0) getString(field.labelRes) else field.literalLabel
+    private fun fieldLabel(field: BookEditField): String = if (field.labelRes != 0) getString(field.labelRes) else field.literalLabel
 
     /** 源信息：代码行数取 JSON 的实际行数，文件大小取序列化字节数。 */
     private fun showSourceInfo() {

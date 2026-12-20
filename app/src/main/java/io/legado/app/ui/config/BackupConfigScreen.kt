@@ -1071,30 +1071,29 @@ private fun TextInputDialog(
 ) {
     var value by remember { mutableStateOf(initialValue) }
     AlertDialog(
-    onDismissRequest = onDismissRequest,
-    title = {
-        Text(text = title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                M3Input(
-                    value = value,
-                    onValueChange = { value = it },
-                    isPassword = isPassword,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-    },
-    dismissButton = {
-        TextButton(onClick = onDismissRequest) {
+        onDismissRequest = onDismissRequest,
+        title = {
+            Text(text = title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            M3Input(
+                value = value,
+                onValueChange = { value = it },
+                isPassword = isPassword,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        },
+        dismissButton = {
+            TextButton(onClick = onDismissRequest) {
                 Text(text = stringResource(R.string.cancel))
             }
-    },
-    confirmButton = {
-        Button(
+        },
+        confirmButton = {
+            Button(
                 onClick = { onConfirm(value) },
             ) {
                 Text(text = stringResource(R.string.confirm))
             }
-    },
-)
+        },
+    )
 }

@@ -204,8 +204,7 @@ data class M3ThemeRoles(
             }
             if (light.isEmpty() && dark.isEmpty()) return null
             // 交给 GSON 按 @SerializedName 还原；未知键（如 surfaceTint）自动忽略。
-            fun toRoles(map: Map<String, String>): M3ThemeRoles =
-                GSON.fromJsonObject<M3ThemeRoles>(GSON.toJson(map)).getOrDefault(M3ThemeRoles())
+            fun toRoles(map: Map<String, String>): M3ThemeRoles = GSON.fromJsonObject<M3ThemeRoles>(GSON.toJson(map)).getOrDefault(M3ThemeRoles())
             return toRoles(light) to toRoles(dark)
         }
 

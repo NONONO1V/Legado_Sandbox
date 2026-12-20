@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.association
 import androidx.compose.material3.ExperimentalMaterial3Api
 
@@ -111,17 +112,16 @@ fun ImportSourceOverflowMenu(
     onExpandedChange: (Boolean) -> Unit,
     actions: List<ImportMenuAction>,
 ) {
-
     DropdownMenu(expanded = expanded, onDismissRequest = { onExpandedChange(false) }) {
         actions.forEach { action ->
             DropdownMenuItem(text = { Text(action.text) }, leadingIcon = {
-                        if (action.checked != null) {
-                            Checkbox(checked = action.checked == true, onCheckedChange = null)
-                        }
-                    }, onClick = {
-                    action.onClick()
-                    if (action.checked != null) onExpandedChange(true)
-                })
+                if (action.checked != null) {
+                    Checkbox(checked = action.checked == true, onCheckedChange = null)
+                }
+            }, onClick = {
+                action.onClick()
+                if (action.checked != null) onExpandedChange(true)
+            })
         }
     }
 }
@@ -166,21 +166,20 @@ fun ImportSourceDialog(
     onLocate: ((Int) -> Unit)? = null,
     titleActions: (@Composable () -> Unit)? = null,
 ) {
-
     Column(
         modifier = modifier
             .fillMaxWidth()
             .background(MaterialTheme.colorScheme.background),
     ) {
         TopAppBar(
-                title = { Text(text = title, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                navigationIcon = {
-                        IconButton(onClick = onDismiss) {
-                            Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
-                        }
-                    },
-                actions = { titleActions?.invoke() },
-            )
+            title = { Text(text = title, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+            navigationIcon = {
+                IconButton(onClick = onDismiss) {
+                    Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                }
+            },
+            actions = { titleActions?.invoke() },
+        )
 
         // 高度上限交给这个 Box；里面的 LazyColumn 只吃内容高度，条目少时窗口跟着变矮
         Box(
@@ -189,9 +188,11 @@ fun ImportSourceDialog(
                 .heightIn(min = 120.dp, max = ImportListMaxHeight),
         ) {
             when {
-                loading -> CircularProgressIndicator(modifier = Modifier
+                loading -> CircularProgressIndicator(
+                    modifier = Modifier
                         .align(Alignment.Center)
-                        .padding(AppSpacing.xl))
+                        .padding(AppSpacing.xl),
+                )
 
                 errorMessage != null -> Text(
                     text = errorMessage,
@@ -292,7 +293,6 @@ private fun ImportSourceFooter(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-
     val allSelected = rows.isNotEmpty() && selectedCount == rows.size
     val selectText = stringResource(
         if (allSelected) R.string.select_cancel_count else R.string.select_all_count,
@@ -349,59 +349,63 @@ fun ImportGroupDialog(
     var append by remember { mutableStateOf(false) }
 
     AlertDialog(
-    onDismissRequest = onDismissRequest,
-    title = {
-        Text(text = stringResource(R.string.diy_edit_source_group), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                Column(modifier = Modifier.fillMaxWidth()) {
+        onDismissRequest = onDismissRequest,
+        title = {
+            Text(text = stringResource(R.string.diy_edit_source_group), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.add_group),
+                            style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
+                        )
+                        Text(
+                            text = stringResource(R.string.custom_group_summary),
+                            style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                            modifier = Modifier.padding(top = 2.dp),
+                        )
+                    }
+                    Checkbox(checked = append, onCheckedChange = { append = it })
+                }
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = { name = it },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = AppSpacing.md),
+                    placeholder = { Text(text = stringResource(R.string.group_name)) },
+                )
+                if (groups.isNotEmpty()) {
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = AppSpacing.sm)
+                            .horizontalScroll(rememberScrollState()),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = stringResource(R.string.add_group),
-                                style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
+                        groups.forEach { group ->
+                            FilterChip(
+                                selected = group == name,
+                                onClick = { name = group },
+                                modifier = Modifier.padding(end = AppSpacing.xs),
+                                border = null,
+                                label = { Text(text = group, style = MaterialTheme.typography.labelMedium, maxLines = 1) },
                             )
-                            Text(
-                                text = stringResource(R.string.custom_group_summary),
-                                style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
-                                modifier = Modifier.padding(top = 2.dp),
-                            )
-                        }
-                        Checkbox(checked = append, onCheckedChange = { append = it })
-                    }
-                    OutlinedTextField(value = name, onValueChange = { name = it }, modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = AppSpacing.md), placeholder = { Text(text = stringResource(R.string.group_name)) })
-                    if (groups.isNotEmpty()) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(top = AppSpacing.sm)
-                                .horizontalScroll(rememberScrollState()),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            groups.forEach { group ->
-                                FilterChip(
-                                    selected = group == name,
-                                    onClick = { name = group },
-                                    modifier = Modifier.padding(end = AppSpacing.xs),
-                                    border = null,
-                                    label = { Text(text = group, style = MaterialTheme.typography.labelMedium, maxLines = 1) },
-                                )
-                            }
                         }
                     }
                 }
-    },
-    dismissButton = {
-        TextButton(onClick = onDismissRequest) { Text(text = stringResource(R.string.cancel)) }
-    },
-    confirmButton = {
-        Button(onClick = { onConfirm(name, append) }) { Text(text = stringResource(R.string.confirm)) }
-    },
-)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismissRequest) { Text(text = stringResource(R.string.cancel)) }
+        },
+        confirmButton = {
+            Button(onClick = { onConfirm(name, append) }) { Text(text = stringResource(R.string.confirm)) }
+        },
+    )
 }

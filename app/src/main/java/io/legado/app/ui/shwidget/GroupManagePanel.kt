@@ -102,103 +102,100 @@ fun GroupManagePanel(
     onReorder: ((List<GroupManageRow>) -> Unit)? = null,
     editor: (@Composable () -> Unit)? = null,
 ) {
-        Surface(
+    Surface(
         modifier = modifier.fillMaxSize(),
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
         shape = MaterialTheme.shapes.small,
         border = if (1.dp > 0.dp) BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant) else null,
     ) {
         Column(modifier = Modifier.padding(PaddingValues(AppSpacing.lg))) {
-
-                            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = title,
-                                style = MaterialTheme.typography.titleLarge.copy(color = MaterialTheme.colorScheme.primary),
-                                maxLines = 2,
-                            )
-                        }
-                                        IconButton(onClick = onAdd) {
-                                            Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.add), tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(AppIcons.md))
-                                        }
-
-                    }
-                    Spacer(modifier = Modifier.height(AppSpacing.md))
-                    if (editor != null) {
-                        editor()
-                        Spacer(modifier = Modifier.height(AppSpacing.sm))
-                    }
-                    Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
-                        if (rows.isEmpty()) {
-                            run {
-                                val emptyModifier: Modifier = Modifier.fillMaxSize()
-                                val emptyIcon: (@Composable () -> Unit)? = null
-                                val emptyTitle: String? = stringResource(R.string.empty)
-                                val emptyDescription: String? = null
-                                val emptyTitleColor: Color? = null
-                                val emptyActions: (@Composable () -> Unit)? = null
-                                Column(
-                                    modifier = emptyModifier.padding(horizontal = AppSpacing.xxl, vertical = AppSpacing.xxl),
-                                    horizontalAlignment = Alignment.CenterHorizontally,
-                                    verticalArrangement = Arrangement.Center,
-                                ) {
-                                    if (emptyIcon != null) {
-                                        Box(modifier = Modifier.padding(bottom = AppSpacing.lg)) {
-                                            emptyIcon()
-                                        }
-                                    }
-                                    if (emptyTitle != null) {
-                                        Text(
-                                            text = emptyTitle,
-                                            style = MaterialTheme.typography.titleMedium.copy(textAlign = TextAlign.Center),
-                                            color = emptyTitleColor ?: MaterialTheme.colorScheme.onSurface,
-                                        )
-                                    }
-                                    if (emptyTitle != null && emptyDescription != null) {
-                                        Spacer(modifier = Modifier.height(AppSpacing.sm))
-                                    }
-                                    if (emptyDescription != null) {
-                                        Text(
-                                            text = emptyDescription,
-                                            style = MaterialTheme.typography.bodyMedium.copy(textAlign = TextAlign.Center),
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        )
-                                    }
-                                    if (emptyActions != null) {
-                                        Spacer(modifier = Modifier.height(AppSpacing.lg))
-                                        emptyActions()
-                                    }
+            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.titleLarge.copy(color = MaterialTheme.colorScheme.primary),
+                        maxLines = 2,
+                    )
+                }
+                IconButton(onClick = onAdd) {
+                    Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.add), tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(AppIcons.md))
+                }
+            }
+            Spacer(modifier = Modifier.height(AppSpacing.md))
+            if (editor != null) {
+                editor()
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+            }
+            Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                if (rows.isEmpty()) {
+                    run {
+                        val emptyModifier: Modifier = Modifier.fillMaxSize()
+                        val emptyIcon: (@Composable () -> Unit)? = null
+                        val emptyTitle: String? = stringResource(R.string.empty)
+                        val emptyDescription: String? = null
+                        val emptyTitleColor: Color? = null
+                        val emptyActions: (@Composable () -> Unit)? = null
+                        Column(
+                            modifier = emptyModifier.padding(horizontal = AppSpacing.xxl, vertical = AppSpacing.xxl),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center,
+                        ) {
+                            if (emptyIcon != null) {
+                                Box(modifier = Modifier.padding(bottom = AppSpacing.lg)) {
+                                    emptyIcon()
                                 }
                             }
-                        } else if (draggable && onReorder != null) {
-                            ReorderableGroupList(
-                                rows = rows,
-                                onEdit = onEdit,
-                                onDelete = onDelete,
-                                onVisibleChange = onVisibleChange,
-                                onReorder = onReorder,
-                            )
-                        } else {
-                            GroupList(
-                                rows = rows,
-                                onEdit = onEdit,
-                                onDelete = onDelete,
-                                onVisibleChange = onVisibleChange,
-                            )
+                            if (emptyTitle != null) {
+                                Text(
+                                    text = emptyTitle,
+                                    style = MaterialTheme.typography.titleMedium.copy(textAlign = TextAlign.Center),
+                                    color = emptyTitleColor ?: MaterialTheme.colorScheme.onSurface,
+                                )
+                            }
+                            if (emptyTitle != null && emptyDescription != null) {
+                                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                            }
+                            if (emptyDescription != null) {
+                                Text(
+                                    text = emptyDescription,
+                                    style = MaterialTheme.typography.bodyMedium.copy(textAlign = TextAlign.Center),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            if (emptyActions != null) {
+                                Spacer(modifier = Modifier.height(AppSpacing.lg))
+                                emptyActions()
+                            }
                         }
                     }
-                    Spacer(modifier = Modifier.height(AppSpacing.md))
-                    // 按钮行走弹窗统一口径；这里没有「取消/确定」语义（改动即时写库），只留一个关闭
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.End,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                                    Button(onClick = onClose) {
-                            Text(text = stringResource(R.string.close))
-                        }
-                    }
-
+                } else if (draggable && onReorder != null) {
+                    ReorderableGroupList(
+                        rows = rows,
+                        onEdit = onEdit,
+                        onDelete = onDelete,
+                        onVisibleChange = onVisibleChange,
+                        onReorder = onReorder,
+                    )
+                } else {
+                    GroupList(
+                        rows = rows,
+                        onEdit = onEdit,
+                        onDelete = onDelete,
+                        onVisibleChange = onVisibleChange,
+                    )
+                }
+            }
+            Spacer(modifier = Modifier.height(AppSpacing.md))
+            // 按钮行走弹窗统一口径；这里没有「取消/确定」语义（改动即时写库），只留一个关闭
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Button(onClick = onClose) {
+                    Text(text = stringResource(R.string.close))
+                }
+            }
         }
     }
 }
@@ -340,9 +337,9 @@ private fun GroupRow(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 0.dp, vertical = AppSpacing.xs)
-        .clip(MaterialTheme.shapes.small)
-        .background(MaterialTheme.colorScheme.surfaceContainerLow)
-        .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.sm),
+            .clip(MaterialTheme.shapes.small)
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.sm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (showDragHandle) {

@@ -121,7 +121,6 @@ fun FragmentDialogSurface(
     buttons: (@Composable RowScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-
     val shape: Shape = if (bottomAligned) {
         // 贴底面板只圆朝里的那一侧，下缘与屏幕齐平
         RoundedCornerShape(topStart = appRadius(), topEnd = appRadius())
@@ -150,13 +149,9 @@ fun FragmentDialogSurface(
             Alignment.Center
         },
     ) {
-                Surface(
+        Surface(
             modifier = modifier
-
-
                 .clickable(interactionSource = null, indication = null, onClick = {})
-
-
                 .widthIn(min = minWidth, max = maxWidth)
                 .fillMaxWidth(widthFraction)
                 .then(
@@ -173,10 +168,6 @@ fun FragmentDialogSurface(
                         Modifier
                     },
                 )
-
-
-
-
                 .then(
                     if (bottomAligned) {
                         Modifier.heightIn(
@@ -192,39 +183,37 @@ fun FragmentDialogSurface(
             border = if (borderWidth > 0.dp) BorderStroke(borderWidth, MaterialTheme.colorScheme.outlineVariant) else null,
         ) {
             Column(modifier = Modifier.padding(contentPadding)) {
-
-                            if (title != null) {
-                                                Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                    Column(modifier = Modifier.weight(1f)) {
-                                        Text(
-                                            text = title,
-                                            style = MaterialTheme.typography.titleLarge.copy(color = MaterialTheme.colorScheme.primary),
-                                            maxLines = 2,
-                                        )
-                                        if (subtitle != null) {
-                                            Spacer(modifier = Modifier.height(AppSpacing.xxs))
-                                            Text(
-                                                text = subtitle,
-                                                style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
-                                                maxLines = 2,
-                                            )
-                                        }
-                                    }
-                                    titleActions?.invoke(this)
-                                }
-                                Spacer(modifier = Modifier.height(AppSpacing.md))
-                            }
-                            content()
-                            if (buttons != null) {
-                                Spacer(modifier = Modifier.height(AppSpacing.lg))
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.End,
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    content = buttons,
+                if (title != null) {
+                    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = title,
+                                style = MaterialTheme.typography.titleLarge.copy(color = MaterialTheme.colorScheme.primary),
+                                maxLines = 2,
+                            )
+                            if (subtitle != null) {
+                                Spacer(modifier = Modifier.height(AppSpacing.xxs))
+                                Text(
+                                    text = subtitle,
+                                    style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                                    maxLines = 2,
                                 )
                             }
-
+                        }
+                        titleActions?.invoke(this)
+                    }
+                    Spacer(modifier = Modifier.height(AppSpacing.md))
+                }
+                content()
+                if (buttons != null) {
+                    Spacer(modifier = Modifier.height(AppSpacing.lg))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.End,
+                        verticalAlignment = Alignment.CenterVertically,
+                        content = buttons,
+                    )
+                }
             }
         }
     }

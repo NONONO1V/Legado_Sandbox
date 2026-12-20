@@ -141,8 +141,8 @@ class ExploreKindQueryDialog() : BaseComposeDialogFragment() {
             title = host.sourceName,
         ) {
             OutlinedTextField(value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(), leadingIcon = {
-                    Icon(imageVector = Icons.Outlined.Search, contentDescription = null)
-                }, placeholder = { Text(text = stringResource(R.string.search)) })
+                Icon(imageVector = Icons.Outlined.Search, contentDescription = null)
+            }, placeholder = { Text(text = stringResource(R.string.search)) })
             Spacer(modifier = Modifier.height(AppSpacing.sm))
             when {
                 kinds == null -> {

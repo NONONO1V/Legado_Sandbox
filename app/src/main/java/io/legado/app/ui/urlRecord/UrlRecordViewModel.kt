@@ -18,7 +18,7 @@ import splitties.init.appCtx
 
 /**
  * URL记录界面ViewModel
- * 
+ *
  * 负责管理URL记录的数据状态和业务逻辑：
  * - 观察URL记录数据变化
  * - 管理域名、来源、方法列表用于筛选
@@ -31,7 +31,7 @@ class UrlRecordViewModel(application: Application) : BaseViewModel(application) 
     val uiState: StateFlow<UrlRecordUIState> = _uiState.asStateFlow()
 
     val recordCount = MutableStateFlow(0)
-    
+
     private val _domains = MutableStateFlow<List<String>>(emptyList())
     val domains: StateFlow<List<String>> = _domains.asStateFlow()
 
@@ -48,7 +48,7 @@ class UrlRecordViewModel(application: Application) : BaseViewModel(application) 
     private var domainCoroutine: Coroutine<Unit>? = null
     private var sourceNameCoroutine: Coroutine<Unit>? = null
     private var methodCoroutine: Coroutine<Unit>? = null
-    
+
     var currentDomain: String? = null
         private set
 
@@ -127,7 +127,7 @@ class UrlRecordViewModel(application: Application) : BaseViewModel(application) 
                 sourceName = currentSourceName,
                 method = currentMethod,
                 success = currentSuccess,
-                keyword = searchViewQuery
+                keyword = searchViewQuery,
             )
                 .onStart {
                     _uiState.value = UrlRecordUIState.Loading
@@ -202,41 +202,33 @@ class UrlRecordViewModel(application: Application) : BaseViewModel(application) 
     /**
      * 是否有激活的筛选条件
      */
-    fun hasActiveFilters(): Boolean {
-        return currentDomain != null || 
-               currentSourceName != null || 
-               currentMethod != null || 
-               currentSuccess != null ||
-               !searchViewQuery.isNullOrEmpty()
-    }
+    fun hasActiveFilters(): Boolean = currentDomain != null ||
+        currentSourceName != null ||
+        currentMethod != null ||
+        currentSuccess != null ||
+        !searchViewQuery.isNullOrEmpty()
 
     /**
      * 清除所有URL记录
      */
-    suspend fun clearAll(): Int {
-        return withContext(Dispatchers.IO) {
-            appDb.urlRecordDao.deleteAll()
-        }
+    suspend fun clearAll(): Int = withContext(Dispatchers.IO) {
+        appDb.urlRecordDao.deleteAll()
     }
 
     /**
      * 删除指定天数之前的记录
      */
-    suspend fun deleteOldRecords(days: Int): Int {
-        return withContext(Dispatchers.IO) {
-            val timestamp = System.currentTimeMillis() - days * 24L * 60 * 60 * 1000
-            appDb.urlRecordDao.deleteOldRecords(timestamp)
-        }
+    suspend fun deleteOldRecords(days: Int): Int = withContext(Dispatchers.IO) {
+        val timestamp = System.currentTimeMillis() - days * 24L * 60 * 60 * 1000
+        appDb.urlRecordDao.deleteOldRecords(timestamp)
     }
 
     /**
      * 获取指定天数之前的记录数
      */
-    suspend fun getOldRecordsCount(days: Int): Int {
-        return withContext(Dispatchers.IO) {
-            val timestamp = System.currentTimeMillis() - days * 24L * 60 * 60 * 1000
-            appDb.urlRecordDao.getOldRecordsCount(timestamp)
-        }
+    suspend fun getOldRecordsCount(days: Int): Int = withContext(Dispatchers.IO) {
+        val timestamp = System.currentTimeMillis() - days * 24L * 60 * 60 * 1000
+        appDb.urlRecordDao.getOldRecordsCount(timestamp)
     }
 
     /**

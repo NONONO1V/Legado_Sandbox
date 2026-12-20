@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.config.covergallery
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -163,33 +164,35 @@ fun CoverGalleryScreen(
     // （ConfirmDialog 会多画一个取消按钮）
     messageDialog?.let { dialog ->
         AlertDialog(
-    onDismissRequest = { viewModel.dismissMessageDialog() },
-    title = {
-        Text(text = dialog.title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                    Text(
-                        text = dialog.message,
-                        style = MaterialTheme.typography.bodyMedium.copy(
-                            color = secondaryTextColor,
-                            fontFamily = LocalAppFonts.current.body,
-                        ),
-                    )
-    },
-    confirmButton = {
-        TextButton(onClick = { viewModel.dismissMessageDialog() }, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.confirm)) }
-    },
-    containerColor = elevatedContainerColor,
-)
+            onDismissRequest = { viewModel.dismissMessageDialog() },
+            title = {
+                Text(text = dialog.title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+            },
+            text = {
+                Text(
+                    text = dialog.message,
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        color = secondaryTextColor,
+                        fontFamily = LocalAppFonts.current.body,
+                    ),
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { viewModel.dismissMessageDialog() }, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.confirm)) }
+            },
+            containerColor = elevatedContainerColor,
+        )
     }
 
     editGroup?.let { groupWithImages ->
         GroupNameDialog(
             initialName = groupWithImages.group.name,
             title = stringResource(
-                if (groupWithImages.group.id == 0L) R.string.cover_gallery_add_group
-                else R.string.cover_gallery_rename_group,
+                if (groupWithImages.group.id == 0L) {
+                    R.string.cover_gallery_add_group
+                } else {
+                    R.string.cover_gallery_rename_group
+                },
             ),
             onDismiss = { editGroup = null },
             onConfirm = { name ->
@@ -242,51 +245,51 @@ fun CoverGalleryScreen(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             TopAppBar(
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    ),
-                    title = { Text(text = stringResource(R.string.cover_gallery), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                    navigationIcon = {
-                        IconButton(onClick = onBackClick) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                ),
+                title = { Text(text = stringResource(R.string.cover_gallery), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                navigationIcon = {
+                    IconButton(onClick = onBackClick) {
+                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                    }
+                },
+                actions = {
+                    IconButton(onClick = {
+                        selectImportZip.launch {
+                            requestCode = 3002
+                            mode = HandleFileContract.FILE
+                            title = context.getString(R.string.import_zip)
+                            allowExtensions = arrayOf("zip")
                         }
-                    },
-                    actions = {
-                                IconButton(onClick = {
-                                        selectImportZip.launch {
-                                            requestCode = 3002
-                                            mode = HandleFileContract.FILE
-                                            title = context.getString(R.string.import_zip)
-                                            allowExtensions = arrayOf("zip")
-                                        }
-                                    }) {
-                                    Icon(imageVector = Icons.Outlined.Download, contentDescription = stringResource(R.string.import_zip))
-                                }
-                                IconButton(onClick = { showSearch = !showSearch }) {
-                                    Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
-                                }
-                                IconButton(onClick = {
-                                        editGroup = CoverGalleryGroupWithImages(
-                                            group = CoverGalleryGroup(),
-                                            images = emptyList(),
-                                        )
-                                    }) {
-                                    Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.add_group))
-                                }
-                                IconButton(onClick = {
-                                        (context as? AppCompatActivity)?.showDialogFragment(
-                                            HelpDocDialog.newInstance(
-                                                // 没有选择栏，标题直接写文档主题，不泛泛写「帮助」
-                                                context.getString(R.string.cover_gallery),
-                                                context.getString(R.string.cover_gallery_help_body),
-                                                null,
-                                            ),
-                                        )
-                                    }) {
-                                    Icon(imageVector = Icons.Outlined.Help, contentDescription = stringResource(R.string.help))
-                                }
-                            },
-                )
+                    }) {
+                        Icon(imageVector = Icons.Outlined.Download, contentDescription = stringResource(R.string.import_zip))
+                    }
+                    IconButton(onClick = { showSearch = !showSearch }) {
+                        Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
+                    }
+                    IconButton(onClick = {
+                        editGroup = CoverGalleryGroupWithImages(
+                            group = CoverGalleryGroup(),
+                            images = emptyList(),
+                        )
+                    }) {
+                        Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.add_group))
+                    }
+                    IconButton(onClick = {
+                        (context as? AppCompatActivity)?.showDialogFragment(
+                            HelpDocDialog.newInstance(
+                                // 没有选择栏，标题直接写文档主题，不泛泛写「帮助」
+                                context.getString(R.string.cover_gallery),
+                                context.getString(R.string.cover_gallery_help_body),
+                                null,
+                            ),
+                        )
+                    }) {
+                        Icon(imageVector = Icons.Outlined.Help, contentDescription = stringResource(R.string.help))
+                    }
+                },
+            )
         },
     ) { paddingValues ->
         Column(
@@ -458,109 +461,114 @@ private fun CoverGalleryGroupCard(
         colors = CardDefaults.cardColors(containerColor = pageCardContainerColor()),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
-
-                    Column {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Icon(imageVector = Icons.Outlined.Star, contentDescription = null, tint = if (group.isDefault) pageAccentColor() else pageMutedIconTint())
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Column(modifier = Modifier.weight(1f)) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text(
-                                        text = group.name,
-                                        style = MaterialTheme.typography.bodyLarge.copy(
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            fontFamily = LocalAppFonts.current.body,
-                                            fontWeight = FontWeight.Medium,
-                                        ),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                    if (group.isDefault) {
-                                        Spacer(modifier = Modifier.width(8.dp))
-                                        Text(
-                                            text = stringResource(R.string.cover_gallery_default_random),
-                                            style = MaterialTheme.typography.bodySmall.copy(
-                                                color = pageAccentColor(),
-                                                fontFamily = LocalAppFonts.current.body,
-                                            ),
-                                        )
-                                    }
-                                }
+            Column {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(imageVector = Icons.Outlined.Star, contentDescription = null, tint = if (group.isDefault) pageAccentColor() else pageMutedIconTint())
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = group.name,
+                                style = MaterialTheme.typography.bodyLarge.copy(
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    fontFamily = LocalAppFonts.current.body,
+                                    fontWeight = FontWeight.Medium,
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            if (group.isDefault) {
+                                Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = stringResource(R.string.cover_gallery_image_count, images.size),
+                                    text = stringResource(R.string.cover_gallery_default_random),
                                     style = MaterialTheme.typography.bodySmall.copy(
-                                        color = pageSecondaryTextColor(),
+                                        color = pageAccentColor(),
                                         fontFamily = LocalAppFonts.current.body,
                                     ),
                                 )
                             }
-                            IconButton(onClick = onAddImage) {
-                            Icon(imageVector = Icons.Outlined.AddPhotoAlternate, contentDescription = stringResource(R.string.cover_gallery_add_image), tint = pageAccentColor())
-                            }
-                            Box {
-                                IconButton(onClick = { showMenu = true }) {
-                                    Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more), tint = pageMutedIconTint())
-                                }
-                                // 下拉菜单内部自贴 eInkGrayscale，调用方不要再传 modifier
-                                DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
-                                    DropdownMenuItem(text = { Text(stringResource(
-                                            if (group.isDefault) R.string.cover_gallery_unset_default
-                                            else R.string.cover_gallery_set_default,
-                                        )) }, leadingIcon = {
-                                            Icon(imageVector = if (group.isDefault) Icons.Outlined.Close else Icons.Outlined.Check, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
-                                        }, onClick = {
-                                            if (group.isDefault) onUnsetDefault() else onSetDefault()
-                                        })
-                                    if (group.isDefault) {
-                                        DropdownMenuItem(text = { Text(stringResource(R.string.cover_gallery_rerandomize)) }, leadingIcon = {
-                                                Icon(imageVector = Icons.Outlined.Casino, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
-                                            }, onClick = onRerandomize)
-                                    }
-                                    DropdownMenuItem(text = { Text(stringResource(R.string.cover_gallery_export_as_zip)) }, leadingIcon = {
-                                            Icon(imageVector = Icons.Outlined.Upload, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
-                                        }, onClick = onExportZip)
-                                    DropdownMenuItem(text = { Text(stringResource(R.string.cover_gallery_upload_webdav)) }, leadingIcon = {
-                                            Icon(imageVector = Icons.Outlined.Upload, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
-                                        }, onClick = onUploadZip)
-                                    DropdownMenuItem(text = { Text(stringResource(R.string.cover_gallery_rename)) }, leadingIcon = {
-                                            Icon(imageVector = Icons.Outlined.Edit, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
-                                        }, onClick = onRename)
-                                    DropdownMenuItem(text = { Text(stringResource(R.string.cover_gallery_delete_group)) }, leadingIcon = {
-                                            Icon(imageVector = Icons.Outlined.DeleteSweep, contentDescription = null, tint = MaterialTheme.colorScheme.error)
-                                        }, onClick = onDeleteGroup, colors = MenuDefaults.itemColors(textColor = MaterialTheme.colorScheme.error, leadingIconColor = MaterialTheme.colorScheme.error, trailingIconColor = MaterialTheme.colorScheme.error))
-                                }
-                            }
                         }
-
-                        Spacer(modifier = Modifier.height(10.dp))
-
-                        if (images.isEmpty()) {
-                            FilledTonalButton(
-                                onClick = onAddImage,
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.AddPhotoAlternate,
-                                    contentDescription = null,
-                                    tint = LocalContentColor.current,
+                        Text(
+                            text = stringResource(R.string.cover_gallery_image_count, images.size),
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                color = pageSecondaryTextColor(),
+                                fontFamily = LocalAppFonts.current.body,
+                            ),
+                        )
+                    }
+                    IconButton(onClick = onAddImage) {
+                        Icon(imageVector = Icons.Outlined.AddPhotoAlternate, contentDescription = stringResource(R.string.cover_gallery_add_image), tint = pageAccentColor())
+                    }
+                    Box {
+                        IconButton(onClick = { showMenu = true }) {
+                            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more), tint = pageMutedIconTint())
+                        }
+                        // 下拉菜单内部自贴 eInkGrayscale，调用方不要再传 modifier
+                        DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
+                            DropdownMenuItem(text = {
+                                Text(
+                                    stringResource(
+                                        if (group.isDefault) {
+                                            R.string.cover_gallery_unset_default
+                                        } else {
+                                            R.string.cover_gallery_set_default
+                                        },
+                                    ),
                                 )
-                                Spacer(modifier = Modifier.width(AppSpacing.xs))
-                                Text(stringResource(R.string.cover_gallery_add_image), maxLines = 1)
+                            }, leadingIcon = {
+                                Icon(imageVector = if (group.isDefault) Icons.Outlined.Close else Icons.Outlined.Check, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
+                            }, onClick = {
+                                if (group.isDefault) onUnsetDefault() else onSetDefault()
+                            })
+                            if (group.isDefault) {
+                                DropdownMenuItem(text = { Text(stringResource(R.string.cover_gallery_rerandomize)) }, leadingIcon = {
+                                    Icon(imageVector = Icons.Outlined.Casino, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
+                                }, onClick = onRerandomize)
                             }
-                        } else {
-                            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                items(images, key = { it.id }) { image ->
-                                    CoverImageThumb(
-                                        image = image,
-                                        onDelete = { onDeleteImage(image) },
-                                    )
-                                }
-                            }
+                            DropdownMenuItem(text = { Text(stringResource(R.string.cover_gallery_export_as_zip)) }, leadingIcon = {
+                                Icon(imageVector = Icons.Outlined.Upload, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
+                            }, onClick = onExportZip)
+                            DropdownMenuItem(text = { Text(stringResource(R.string.cover_gallery_upload_webdav)) }, leadingIcon = {
+                                Icon(imageVector = Icons.Outlined.Upload, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
+                            }, onClick = onUploadZip)
+                            DropdownMenuItem(text = { Text(stringResource(R.string.cover_gallery_rename)) }, leadingIcon = {
+                                Icon(imageVector = Icons.Outlined.Edit, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
+                            }, onClick = onRename)
+                            DropdownMenuItem(text = { Text(stringResource(R.string.cover_gallery_delete_group)) }, leadingIcon = {
+                                Icon(imageVector = Icons.Outlined.DeleteSweep, contentDescription = null, tint = MaterialTheme.colorScheme.error)
+                            }, onClick = onDeleteGroup, colors = MenuDefaults.itemColors(textColor = MaterialTheme.colorScheme.error, leadingIconColor = MaterialTheme.colorScheme.error, trailingIconColor = MaterialTheme.colorScheme.error))
                         }
                     }
+                }
 
+                Spacer(modifier = Modifier.height(10.dp))
+
+                if (images.isEmpty()) {
+                    FilledTonalButton(
+                        onClick = onAddImage,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.AddPhotoAlternate,
+                            contentDescription = null,
+                            tint = LocalContentColor.current,
+                        )
+                        Spacer(modifier = Modifier.width(AppSpacing.xs))
+                        Text(stringResource(R.string.cover_gallery_add_image), maxLines = 1)
+                    }
+                } else {
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        items(images, key = { it.id }) { image ->
+                            CoverImageThumb(
+                                image = image,
+                                onDelete = { onDeleteImage(image) },
+                            )
+                        }
+                    }
+                }
+            }
         }
     }
 }

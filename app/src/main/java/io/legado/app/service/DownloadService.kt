@@ -59,7 +59,7 @@ class DownloadService : BaseService() {
             this,
             downloadReceiver,
             IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE),
-            ContextCompat.RECEIVER_EXPORTED
+            ContextCompat.RECEIVER_EXPORTED,
         )
     }
 
@@ -73,7 +73,7 @@ class DownloadService : BaseService() {
             IntentAction.start -> startDownload(
                 intent.getStringExtra("url"),
                 intent.getStringExtra("fileName"),
-                intent.getStringExtra("sourceUrl")
+                intent.getStringExtra("sourceUrl"),
             )
 
             IntentAction.play -> {
@@ -120,9 +120,12 @@ class DownloadService : BaseService() {
             val notificationId = NotificationId.Download + downloads.size
             downloads[downloadId] = DownloadInfo(url, fileName, notificationId)
             DownloadState.addTask(
-                downloadId, url, fileName, notificationId,
+                downloadId,
+                url,
+                fileName,
+                notificationId,
                 sourceUrl = sourceUrl ?: "",
-                downloadUrl = url
+                downloadUrl = url,
             )
             AppLog.put("📥开始下载: $fileName\nURL: $url")
             queryState()
@@ -237,7 +240,7 @@ class DownloadService : BaseService() {
                             "${downloadInfo.fileName} $status",
                             max,
                             progress,
-                            downloadInfo.startTime
+                            downloadInfo.startTime,
                         )
                     }
                 } while (cursor.moveToNext())
@@ -279,7 +282,7 @@ class DownloadService : BaseService() {
         content: String,
         max: Int,
         progress: Int,
-        startTime: Long
+        startTime: Long,
     ) {
         val notificationBuilder = NotificationCompat.Builder(this, AppConst.channelIdDownload)
             .setSmallIcon(R.drawable.ic_download)
@@ -289,12 +292,12 @@ class DownloadService : BaseService() {
             .setContentIntent(
                 servicePendingIntent<DownloadService>(IntentAction.play, downloadId.toInt()) {
                     putExtra("downloadId", downloadId)
-                }
+                },
             )
             .setDeleteIntent(
                 servicePendingIntent<DownloadService>(IntentAction.stop, downloadId.toInt()) {
                     putExtra("downloadId", downloadId)
-                }
+                },
             )
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setGroup(groupKey)
@@ -309,7 +312,6 @@ class DownloadService : BaseService() {
         val url: String,
         val fileName: String,
         val notificationId: Int,
-        val startTime: Long = System.currentTimeMillis()
+        val startTime: Long = System.currentTimeMillis(),
     )
-
 }

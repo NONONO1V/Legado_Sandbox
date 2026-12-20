@@ -18,7 +18,7 @@ sealed interface SourceUsedApiUiState {
     /** 加载完成 */
     data class Ready(
         val sourceName: String,
-        val categories: List<ApiCategory>
+        val categories: List<ApiCategory>,
     ) : SourceUsedApiUiState
 
     /** 书源不存在或加载失败 */

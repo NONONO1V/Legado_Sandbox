@@ -91,11 +91,9 @@ import androidx.compose.material.icons.outlined.Save
 class AutoTaskEditActivity : BaseComposeActivity() {
 
     companion object {
-        fun startIntent(context: Context, id: String? = null): Intent {
-            return Intent(context, AutoTaskEditActivity::class.java).apply {
-                if (!id.isNullOrBlank()) {
-                    putExtra("id", id)
-                }
+        fun startIntent(context: Context, id: String? = null): Intent = Intent(context, AutoTaskEditActivity::class.java).apply {
+            if (!id.isNullOrBlank()) {
+                putExtra("id", id)
             }
         }
     }
@@ -272,7 +270,7 @@ class AutoTaskEditActivity : BaseComposeActivity() {
                         IconButton(onClick = {
                             doSave { rule ->
                                 startActivity(
-                                    AutoTaskDebugActivity.startIntent(this@AutoTaskEditActivity, rule.id)
+                                    AutoTaskDebugActivity.startIntent(this@AutoTaskEditActivity, rule.id),
                                 )
                             }
                         }) {
@@ -497,11 +495,17 @@ class AutoTaskEditActivity : BaseComposeActivity() {
                             setPadding(fieldPadding, fieldPadding, fieldPadding, fieldPadding)
                             addTextChangedListener(object : TextWatcher {
                                 override fun beforeTextChanged(
-                                    s: CharSequence?, start: Int, count: Int, after: Int,
+                                    s: CharSequence?,
+                                    start: Int,
+                                    count: Int,
+                                    after: Int,
                                 ) = Unit
 
                                 override fun onTextChanged(
-                                    s: CharSequence?, start: Int, before: Int, count: Int,
+                                    s: CharSequence?,
+                                    start: Int,
+                                    before: Int,
+                                    count: Int,
                                 ) = Unit
 
                                 override fun afterTextChanged(s: Editable?) {

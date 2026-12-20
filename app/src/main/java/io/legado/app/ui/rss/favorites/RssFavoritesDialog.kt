@@ -105,17 +105,17 @@ class RssFavoritesDialog() : BaseComposeDialogFragment() {
                 }
             },
             buttons = {
-                                TextButton(onClick = dismiss) {
+                TextButton(onClick = dismiss) {
                     Text(text = stringResource(R.string.cancel))
                 }
                 Spacer(modifier = Modifier.width(AppSpacing.sm))
                 Button(onClick = {
-                        this@RssFavoritesDialog.callback?.updateFavorite(
-                            title.takeIf { it.isNotBlank() } ?: originTitle,
-                            group.takeIf { it.isNotBlank() } ?: originGroup,
-                        )
-                        dismiss()
-                    }) {
+                    this@RssFavoritesDialog.callback?.updateFavorite(
+                        title.takeIf { it.isNotBlank() } ?: originTitle,
+                        group.takeIf { it.isNotBlank() } ?: originGroup,
+                    )
+                    dismiss()
+                }) {
                     Text(text = stringResource(R.string.confirm))
                 }
             },
@@ -132,17 +132,17 @@ class RssFavoritesDialog() : BaseComposeDialogFragment() {
         }
 
         if (confirmDelete) {
-                        AlertDialog(
+            AlertDialog(
                 onDismissRequest = { confirmDelete = false },
                 title = { Text(text = stringResource(R.string.delete)) },
                 text = { Text(text = stringResource(R.string.sure_del)) },
                 confirmButton = {
                     TextButton(
                         onClick = {
-                                confirmDelete = false
-                                this@RssFavoritesDialog.callback?.deleteFavorite()
-                                dismiss()
-                                },
+                            confirmDelete = false
+                            this@RssFavoritesDialog.callback?.deleteFavorite()
+                            dismiss()
+                        },
                         colors = ButtonDefaults.textButtonColors(
                             contentColor = MaterialTheme.colorScheme.error,
                         ),
@@ -159,6 +159,5 @@ class RssFavoritesDialog() : BaseComposeDialogFragment() {
         fun updateFavorite(title: String?, group: String?)
 
         fun deleteFavorite()
-
     }
 }

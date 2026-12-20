@@ -18,7 +18,7 @@ import io.legado.app.utils.dpToPx
 
 class BatteryViewOrgin @JvmOverloads constructor(
     context: Context,
-    attrs: AttributeSet? = null
+    attrs: AttributeSet? = null,
 ) : AppCompatTextView(context, attrs) {
     private val batteryTypeface by lazy {
         Typeface.createFromAsset(context.assets, "font/number.ttf")
@@ -98,14 +98,14 @@ class BatteryViewOrgin @JvmOverloads constructor(
             batteryStart,
             2.dpToPx(),
             batteryEnd,
-            height - 2.dpToPx()
+            height - 2.dpToPx(),
         )
         val dj = (outFrame.bottom - outFrame.top) / 3
         polar.set(
             batteryEnd,
             outFrame.top + dj,
             batteryEnd + 2.dpToPx(),
-            outFrame.bottom - dj
+            outFrame.bottom - dj,
         )
         val cornerRadius = 2.dpToPx().toFloat()
         val polarRadius = 1.dpToPx().toFloat()
@@ -118,7 +118,7 @@ class BatteryViewOrgin @JvmOverloads constructor(
             polar.bottom.toFloat(),
             polarRadius,
             polarRadius,
-            batteryPaint
+            batteryPaint,
         )
 
         batteryPaint.style = Paint.Style.STROKE
@@ -129,7 +129,7 @@ class BatteryViewOrgin @JvmOverloads constructor(
             outFrame.bottom.toFloat(),
             cornerRadius,
             cornerRadius,
-            batteryPaint
+            batteryPaint,
         )
     }
 

@@ -14,9 +14,7 @@ class RestorePlanTest {
 
     private val dirs = mutableListOf<File>()
 
-    private fun tempDir(): File {
-        return Files.createTempDirectory("restore-plan").toFile().also { dirs.add(it) }
-    }
+    private fun tempDir(): File = Files.createTempDirectory("restore-plan").toFile().also { dirs.add(it) }
 
     private fun writeManifest(dir: File, vararg names: String) {
         val entries = names.map { name ->

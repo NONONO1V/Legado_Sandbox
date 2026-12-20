@@ -112,7 +112,7 @@ class ReaderInfoBarView @JvmOverloads constructor(
                 val textWidth = paint.measureText(text)
                 (width / 2f).coerceIn(
                     paddingLeft + insetLeft + cutoutInsetLeft + textWidth / 2,
-                    width - paddingRight - insetRight - cutoutInsetRight - textWidth / 2
+                    width - paddingRight - insetRight - cutoutInsetRight - textWidth / 2,
                 )
             }
 
@@ -182,23 +182,21 @@ class ReaderInfoBarView @JvmOverloads constructor(
         val maxTextHeight = innerHeight * 0.8f
         val scaleFactor = min(
             maxTextHeight / textBounds.height(),
-            calculateMaxWidthScale()
+            calculateMaxWidthScale(),
         )
         paint.textSize = testTextSize * scaleFactor
 
         paint.getTextBounds(text, 0, text.length, textBounds)
     }
 
-    private fun calculateMaxWidthScale(): Float {
-        return when (textInfoAlignment) {
-            ALIGN_CENTER -> {
-                val availableWidth = innerWidth - cutoutInsetLeft - cutoutInsetRight
-                val requiredWidth = paint.measureText(text)
-                if (requiredWidth > availableWidth) availableWidth / requiredWidth else 1f
-            }
-
-            else -> 1f
+    private fun calculateMaxWidthScale(): Float = when (textInfoAlignment) {
+        ALIGN_CENTER -> {
+            val availableWidth = innerWidth - cutoutInsetLeft - cutoutInsetRight
+            val requiredWidth = paint.measureText(text)
+            if (requiredWidth > availableWidth) availableWidth / requiredWidth else 1f
         }
+
+        else -> 1f
     }
 
     private fun Canvas.drawTextOutline(text: String, x: Float, y: Float) {
@@ -226,7 +224,7 @@ class ReaderInfoBarView @JvmOverloads constructor(
             left + bodyWidth,
             top + iconHeight * 0.32f,
             right,
-            top + iconHeight * 0.68f
+            top + iconHeight * 0.68f,
         )
 
         val foregroundStrokeWidth = 1f.dpToPx()
@@ -251,7 +249,7 @@ class ReaderInfoBarView @JvmOverloads constructor(
                 left + fillPadding,
                 top + fillPadding,
                 left + fillPadding + fillWidth,
-                top + iconHeight - fillPadding
+                top + iconHeight - fillPadding,
             )
             batteryPaint.color = colorText
             batteryPaint.style = Paint.Style.FILL

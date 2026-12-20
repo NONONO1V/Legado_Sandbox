@@ -50,7 +50,7 @@ class CheckSourceActivity : BaseComposeActivity() {
                 startActivity<BookSourceDebugActivity> {
                     putExtra("key", sourceUrl)
                 }
-            }
+            },
         )
     }
 }

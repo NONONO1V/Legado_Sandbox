@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.config.coverhtml
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -56,7 +57,6 @@ import androidx.compose.material.icons.outlined.DeleteSweep
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -94,21 +94,21 @@ fun CoverHtmlTemplateListScreen(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             TopAppBar(
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    ),
-                    title = { Text(text = stringResource(R.string.cover_html_template), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                    navigationIcon = {
-                        IconButton(onClick = onBackClick) {
-                            Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
-                        }
-                    },
-                    actions = {
-                                IconButton(onClick = { onEditTemplate(null) }) {
-                                    Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.add))
-                                }
-                            },
-                )
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                ),
+                title = { Text(text = stringResource(R.string.cover_html_template), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                navigationIcon = {
+                    IconButton(onClick = onBackClick) {
+                        Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                    }
+                },
+                actions = {
+                    IconButton(onClick = { onEditTemplate(null) }) {
+                        Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.add))
+                    }
+                },
+            )
         },
     ) { paddingValues ->
         if (templateList.isEmpty()) {
@@ -197,7 +197,6 @@ private fun TemplateItem(
     onEdit: () -> Unit,
     onDelete: () -> Unit,
 ) {
-
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -205,69 +204,68 @@ private fun TemplateItem(
         colors = CardDefaults.cardColors(containerColor = containerColor),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(appRadius()))
-                            .clickable(
-                                interactionSource = null,
-                                indication = ripple(color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface),
-                                onClick = onSelect,
-                            )
-                            .padding(12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        // 与 M3 RadioButton 口径一致：点整颗都触发 onSelect（含已选中时重复点）
-                        RadioButton(selected = isSelected, onClick = { onSelect() })
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(appRadius()))
+                    .clickable(
+                        interactionSource = null,
+                        indication = ripple(color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface),
+                        onClick = onSelect,
+                    )
+                    .padding(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                // 与 M3 RadioButton 口径一致：点整颗都触发 onSelect（含已选中时重复点）
+                RadioButton(selected = isSelected, onClick = { onSelect() })
 
-                        Spacer(modifier = Modifier.width(12.dp))
+                Spacer(modifier = Modifier.width(12.dp))
 
-                        // 模板信息
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = template.name.ifEmpty { "未命名模板" },
-                                style = MaterialTheme.typography.bodyLarge.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontFamily = LocalAppFonts.current.body,
-                                    fontWeight = FontWeight.Medium,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            Spacer(modifier = Modifier.height(4.dp))
-                            val previewText = template.htmlCode
-                                .replace(Regex("<[^>]*>"), "")
-                                .replace(Regex("\\s+"), " ")
-                                .trim()
-                                .take(50)
-                            Text(
-                                text = if (previewText.isNotBlank()) {
-                                    "$previewText..."
-                                } else {
-                                    stringResource(R.string.cover_html_empty)
-                                },
-                                style = MaterialTheme.typography.bodySmall.copy(
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    fontFamily = LocalAppFonts.current.body,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
+                // 模板信息
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = template.name.ifEmpty { "未命名模板" },
+                        style = MaterialTheme.typography.bodyLarge.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontFamily = LocalAppFonts.current.body,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    val previewText = template.htmlCode
+                        .replace(Regex("<[^>]*>"), "")
+                        .replace(Regex("\\s+"), " ")
+                        .trim()
+                        .take(50)
+                    Text(
+                        text = if (previewText.isNotBlank()) {
+                            "$previewText..."
+                        } else {
+                            stringResource(R.string.cover_html_empty)
+                        },
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontFamily = LocalAppFonts.current.body,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
 
-                        Spacer(modifier = Modifier.width(12.dp))
+                Spacer(modifier = Modifier.width(12.dp))
 
-                        // 编辑按钮
-                        IconButton(onClick = onEdit, modifier = Modifier.size(40.dp)) {
-                            Icon(imageVector = Icons.Outlined.Edit, contentDescription = "编辑", modifier = Modifier.size(22.dp), tint = MaterialTheme.colorScheme.primary)
-                        }
+                // 编辑按钮
+                IconButton(onClick = onEdit, modifier = Modifier.size(40.dp)) {
+                    Icon(imageVector = Icons.Outlined.Edit, contentDescription = "编辑", modifier = Modifier.size(22.dp), tint = MaterialTheme.colorScheme.primary)
+                }
 
-                        // 删除按钮
-                        IconButton(onClick = onDelete, modifier = Modifier.size(40.dp)) {
-                            Icon(imageVector = Icons.Outlined.DeleteSweep, contentDescription = "删除", modifier = Modifier.size(22.dp), tint = MaterialTheme.colorScheme.error)
-                        }
-                    }
-
+                // 删除按钮
+                IconButton(onClick = onDelete, modifier = Modifier.size(40.dp)) {
+                    Icon(imageVector = Icons.Outlined.DeleteSweep, contentDescription = "删除", modifier = Modifier.size(22.dp), tint = MaterialTheme.colorScheme.error)
+                }
+            }
         }
     }
 }

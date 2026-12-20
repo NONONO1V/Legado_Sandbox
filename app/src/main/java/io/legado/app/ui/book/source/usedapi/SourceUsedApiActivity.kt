@@ -1,6 +1,5 @@
 package io.legado.app.ui.book.source.usedapi
 
-import android.os.Bundle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -31,7 +30,7 @@ class SourceUsedApiActivity : BaseComposeActivity() {
         SourceUsedApiScreen(
             uiState = uiState,
             sourceUrl = intent.getStringExtra("sourceUrl").orEmpty(),
-            onBackClick = { finish() }
+            onBackClick = { finish() },
         )
     }
 }

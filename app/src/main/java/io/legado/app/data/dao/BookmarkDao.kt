@@ -13,7 +13,7 @@ interface BookmarkDao {
     @get:Query(
         """
         select * from bookmarks order by bookName collate localized, bookAuthor collate localized, chapterIndex, chapterPos
-    """
+    """,
     )
     val all: List<Bookmark>
 
@@ -24,65 +24,65 @@ interface BookmarkDao {
     fun flowAll(): Flow<List<Bookmark>>
 
     @Query(
-        """SELECT * FROM bookmarks 
+        """SELECT * FROM bookmarks
         where bookName like '%'||:key||'%' or bookAuthor like '%'||:key||'%'
         or chapterName like '%'||:key||'%' or bookText like '%'||:key||'%'
         or content like '%'||:key||'%'
-        order by bookName collate localized, bookAuthor collate localized, chapterIndex, chapterPos"""
+        order by bookName collate localized, bookAuthor collate localized, chapterIndex, chapterPos""",
     )
     fun flowSearchAll(key: String): Flow<List<Bookmark>>
 
     @Query(
-        """select * from bookmarks 
-        where bookName = :bookName and bookAuthor = :bookAuthor 
-        order by chapterIndex"""
+        """select * from bookmarks
+        where bookName = :bookName and bookAuthor = :bookAuthor
+        order by chapterIndex""",
     )
     fun flowByBook(bookName: String, bookAuthor: String): Flow<List<Bookmark>>
 
     @Query(
-        """SELECT * FROM bookmarks 
-        where bookName = :bookName and bookAuthor = :bookAuthor 
+        """SELECT * FROM bookmarks
+        where bookName = :bookName and bookAuthor = :bookAuthor
         and (chapterName like '%'||:key||'%' or content like '%'||:key||'%')
-        order by chapterIndex"""
+        order by chapterIndex""",
     )
     fun flowSearch(bookName: String, bookAuthor: String, key: String): Flow<List<Bookmark>>
 
     @Query(
-        """select * from bookmarks 
-        where bookName = :bookName and bookAuthor = :bookAuthor 
-        order by chapterIndex"""
+        """select * from bookmarks
+        where bookName = :bookName and bookAuthor = :bookAuthor
+        order by chapterIndex""",
     )
     fun getByBook(bookName: String, bookAuthor: String): List<Bookmark>
 
     @Query(
-        """SELECT * FROM bookmarks 
-        where bookName = :bookName and bookAuthor = :bookAuthor 
+        """SELECT * FROM bookmarks
+        where bookName = :bookName and bookAuthor = :bookAuthor
         and (chapterName like '%'||:key||'%' or content like '%'||:key||'%')
-        order by chapterIndex"""
+        order by chapterIndex""",
     )
     fun search(bookName: String, bookAuthor: String, key: String): List<Bookmark>
 
     @Query(
-        """SELECT * FROM bookmarks 
-        where bookName = :bookName and bookAuthor = :bookAuthor 
+        """SELECT * FROM bookmarks
+        where bookName = :bookName and bookAuthor = :bookAuthor
         and chapterName like '%'||:key||'%'
-        order by chapterIndex"""
+        order by chapterIndex""",
     )
     fun flowSearchChapter(bookName: String, bookAuthor: String, key: String): Flow<List<Bookmark>>
 
     @Query(
-        """SELECT * FROM bookmarks 
-        where bookName = :bookName and bookAuthor = :bookAuthor 
+        """SELECT * FROM bookmarks
+        where bookName = :bookName and bookAuthor = :bookAuthor
         and bookText like '%'||:key||'%'
-        order by chapterIndex"""
+        order by chapterIndex""",
     )
     fun flowSearchBookText(bookName: String, bookAuthor: String, key: String): Flow<List<Bookmark>>
 
     @Query(
-        """SELECT * FROM bookmarks 
-        where bookName = :bookName and bookAuthor = :bookAuthor 
+        """SELECT * FROM bookmarks
+        where bookName = :bookName and bookAuthor = :bookAuthor
         and content like '%'||:key||'%'
-        order by chapterIndex"""
+        order by chapterIndex""",
     )
     fun flowSearchContent(bookName: String, bookAuthor: String, key: String): Flow<List<Bookmark>>
 
@@ -97,5 +97,4 @@ interface BookmarkDao {
 
     @Query("delete from bookmarks")
     fun deleteAll()
-
 }

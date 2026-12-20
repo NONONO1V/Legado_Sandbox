@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.book.search
 import androidx.compose.material3.ExperimentalMaterial3Api
 
@@ -188,13 +189,13 @@ private fun SearchTopBar(
     focusRequester: FocusRequester,
     onFocusChanged: (Boolean) -> Unit,
 ) {
-
     val fonts = LocalAppFonts.current
     TopAppBar(
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainer,
-            ),
-            title = { Row(verticalAlignment = Alignment.CenterVertically) {
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        ),
+        title = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 M3Input(
                     value = state.query,
                     onValueChange = actions.onQueryChange,
@@ -223,16 +224,17 @@ private fun SearchTopBar(
                     ),
                     focusRequester = focusRequester,
                 )
-            } },
-            navigationIcon = {
-                IconButton(onClick = actions.onBack) {
-                    Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                }
-            },
-            actions = {
-                SearchOverflowMenu(state = state, actions = actions)
-            },
-        )
+            }
+        },
+        navigationIcon = {
+            IconButton(onClick = actions.onBack) {
+                Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+            }
+        },
+        actions = {
+            SearchOverflowMenu(state = state, actions = actions)
+        },
+    )
 }
 
 @Composable
@@ -257,17 +259,17 @@ private fun SearchOverflowMenu(
             DropdownMenuItem(text = { Text(stringResource(R.string.search_scope)) }, enabled = false, onClick = {})
             // 已选范围里的分组 / 书源：点一下去掉（旧版 group1）
             state.scopeNames.take(MenuScopeNameLimit).forEach { name ->
-                DropdownMenuItem(text = { Text(name) }, leadingIcon = { Checkbox(checked = true, onCheckedChange = null) }, onClick = {  actions.onRemoveScope(name) })
+                DropdownMenuItem(text = { Text(name) }, leadingIcon = { Checkbox(checked = true, onCheckedChange = null) }, onClick = { actions.onRemoveScope(name) })
             }
             if (state.scopeNames.size > MenuScopeNameLimit) {
                 DropdownMenuItem(onClick = {}, enabled = false, text = { Text(text = "...+${state.scopeNames.size - MenuScopeNameLimit}") })
             }
             // 「全部书源」+ 未选中的分组：点一下切到那一项（旧版 group2，单选语义）
-            DropdownMenuItem(text = { Text(stringResource(R.string.all_source)) }, leadingIcon = { Checkbox(checked = state.scopeIsAll, onCheckedChange = null) }, onClick = {  actions.onClearScope() })
+            DropdownMenuItem(text = { Text(stringResource(R.string.all_source)) }, leadingIcon = { Checkbox(checked = state.scopeIsAll, onCheckedChange = null) }, onClick = { actions.onClearScope() })
             // 分组模式与书源模式下都列出未选中的分组：点一项就把范围换成它（旧版 group2）
             state.groups.forEach { group ->
                 if (!state.scopeNames.contains(group)) {
-                    DropdownMenuItem(text = { Text(group) }, leadingIcon = { Checkbox(checked = false, onCheckedChange = null) }, onClick = {  actions.onSelectScope(group) })
+                    DropdownMenuItem(text = { Text(group) }, leadingIcon = { Checkbox(checked = false, onCheckedChange = null) }, onClick = { actions.onSelectScope(group) })
                 }
             }
         }
@@ -293,7 +295,6 @@ private fun SearchProgressChip(
     state: SearchUiState,
     actions: SearchActions,
 ) {
-
     val fonts = LocalAppFonts.current
     Row(
         modifier = Modifier
@@ -371,7 +372,6 @@ private fun SearchInputHelp(
     state: SearchUiState,
     actions: SearchActions,
 ) {
-
     val fonts = LocalAppFonts.current
     val sectionStyle = MaterialTheme.typography.bodyMedium.copy(
         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -482,8 +482,10 @@ private fun SearchResultList(
             val info = listState.layoutInfo
             (info.visibleItemsInfo.lastOrNull()?.index ?: -1) to info.totalItemsCount
         }.distinctUntilChanged().collect { (lastVisible, total) ->
-            if (total > 0 && lastVisible >= total - 2 &&
-                listState.canScrollBackward && !listState.canScrollForward
+            if (total > 0 &&
+                lastVisible >= total - 2 &&
+                listState.canScrollBackward &&
+                !listState.canScrollForward
             ) {
                 actions.onLoadMore()
             }
@@ -498,7 +500,6 @@ private fun SearchFab(
     state: SearchUiState,
     actions: SearchActions,
 ) {
-
     val mode = state.fabMode
     if (mode == SearchFabMode.None) return
     Box(
@@ -520,13 +521,17 @@ private fun SearchFab(
                 ),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(imageVector = if (mode == SearchFabMode.Stop) {
+            Icon(
+                imageVector = if (mode == SearchFabMode.Stop) {
                     Icons.Outlined.CheckBoxOutlineBlank
                 } else {
                     Icons.Outlined.PlayArrow
-                }, contentDescription = stringResource(
+                },
+                contentDescription = stringResource(
                     if (mode == SearchFabMode.Stop) R.string.stop else R.string.search,
-                ), tint = MaterialTheme.colorScheme.onPrimary)
+                ),
+                tint = MaterialTheme.colorScheme.onPrimary,
+            )
         }
     }
 }
@@ -553,66 +558,64 @@ private fun FontSizeDialog(
 ) {
     var value by remember { mutableFloatStateOf(state.progressFontSize.toFloat()) }
     AlertDialog(
-    onDismissRequest = actions.onDismissDialog,
-    title = {
-        Text(text = stringResource(R.string.search_progress_font_size), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                Text(
-                    text = stringResource(R.string.current_value, value.roundToInt()),
-                    modifier = Modifier.fillMaxWidth(),
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        color = MaterialTheme.colorScheme.onSurface,
-                        fontFamily = LocalAppFonts.current.body,
-                        textAlign = TextAlign.Center,
-                    ),
-                )
-                Slider(value = value, onValueChange = { value = it }, modifier = Modifier.padding(vertical = AppSpacing.md), valueRange = FontSizeMin.toFloat()..FontSizeMax.toFloat(), steps = FontSizeMax - FontSizeMin - 1)
-                TextButton(onClick = {
-                        value = FontSizeDefault.toFloat()
-                        actions.onResetFontSize()
-                    }) { Text(text = stringResource(R.string.reset_default)) }
-    },
-    dismissButton = {
-        TextButton(onClick = actions.onDismissDialog) {
+        onDismissRequest = actions.onDismissDialog,
+        title = {
+            Text(text = stringResource(R.string.search_progress_font_size), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            Text(
+                text = stringResource(R.string.current_value, value.roundToInt()),
+                modifier = Modifier.fillMaxWidth(),
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontFamily = LocalAppFonts.current.body,
+                    textAlign = TextAlign.Center,
+                ),
+            )
+            Slider(value = value, onValueChange = { value = it }, modifier = Modifier.padding(vertical = AppSpacing.md), valueRange = FontSizeMin.toFloat()..FontSizeMax.toFloat(), steps = FontSizeMax - FontSizeMin - 1)
+            TextButton(onClick = {
+                value = FontSizeDefault.toFloat()
+                actions.onResetFontSize()
+            }) { Text(text = stringResource(R.string.reset_default)) }
+        },
+        dismissButton = {
+            TextButton(onClick = actions.onDismissDialog) {
                 Text(text = stringResource(R.string.cancel))
             }
-    },
-    confirmButton = {
-        Button(
+        },
+        confirmButton = {
+            Button(
                 onClick = { actions.onCommitFontSize(value.roundToInt()) },
             ) {
                 Text(text = stringResource(R.string.confirm))
             }
-    },
-)
+        },
+    )
 }
 
 @Composable
 private fun ClearHistoryDialog(actions: SearchActions) {
     AlertDialog(
-    onDismissRequest = actions.onDismissDialog,
-    title = {
-        Text(text = stringResource(R.string.clear), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                Text(
-                    text = stringResource(R.string.sure_clear_search_history),
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        color = MaterialTheme.colorScheme.onSurface,
-                        fontFamily = LocalAppFonts.current.body,
-                    ),
-                )
-    },
-    dismissButton = {
-        TextButton(onClick = actions.onDismissDialog) {
+        onDismissRequest = actions.onDismissDialog,
+        title = {
+            Text(text = stringResource(R.string.clear), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            Text(
+                text = stringResource(R.string.sure_clear_search_history),
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontFamily = LocalAppFonts.current.body,
+                ),
+            )
+        },
+        dismissButton = {
+            TextButton(onClick = actions.onDismissDialog) {
                 Text(text = stringResource(R.string.cancel))
             }
-    },
-    confirmButton = {
-        Button(
+        },
+        confirmButton = {
+            Button(
                 onClick = actions.onConfirmClearHistory,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.error,
@@ -621,8 +624,8 @@ private fun ClearHistoryDialog(actions: SearchActions) {
             ) {
                 Text(text = stringResource(R.string.confirm))
             }
-    },
-)
+        },
+    )
 }
 
 @Composable
@@ -636,31 +639,30 @@ private fun EmptyResultDialog(
         stringResource(R.string.search_empty_all_message, state.scopeDisplay)
     }
     AlertDialog(
-    onDismissRequest = actions.onDismissDialog,
-    title = {
-        Text(text = stringResource(R.string.search_empty_result_title), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                Text(
-                    text = message,
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        color = MaterialTheme.colorScheme.onSurface,
-                        fontFamily = LocalAppFonts.current.body,
-                    ),
-                )
-    },
-    dismissButton = {
-        TextButton(onClick = actions.onDismissDialog) {
+        onDismissRequest = actions.onDismissDialog,
+        title = {
+            Text(text = stringResource(R.string.search_empty_result_title), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            Text(
+                text = message,
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontFamily = LocalAppFonts.current.body,
+                ),
+            )
+        },
+        dismissButton = {
+            TextButton(onClick = actions.onDismissDialog) {
                 Text(text = stringResource(R.string.cancel))
             }
-    },
-    confirmButton = {
-        Button(
+        },
+        confirmButton = {
+            Button(
                 onClick = actions.onFixEmptyResult,
             ) {
                 Text(text = stringResource(R.string.confirm))
             }
-    },
-)
+        },
+    )
 }

@@ -13,7 +13,7 @@ object ContentSearchEngine {
     suspend fun searchFields(
         query: String,
         items: List<SourceFieldItem>,
-        contextChars: Int = DEFAULT_CONTEXT_CHARS
+        contextChars: Int = DEFAULT_CONTEXT_CHARS,
     ): List<SourceFieldItem> {
         if (query.isEmpty()) return emptyList()
         val queryLower = query.lowercase()
@@ -25,7 +25,7 @@ object ContentSearchEngine {
         sourceItems: List<SourceFieldItem>,
         jsonItems: List<JsonSearchItem>,
         contextChars: Int = DEFAULT_CONTEXT_CHARS,
-        fieldName: String = "JSON全文"
+        fieldName: String = "JSON全文",
     ): List<SourceFieldItem> {
         if (query.isEmpty()) return emptyList()
         val queryLower = query.lowercase()
@@ -47,9 +47,9 @@ object ContentSearchEngine {
                         fieldKey = "json",
                         fieldName = fieldName,
                         value = contextText,
-                        fullValue = jsonItem.json
+                        fullValue = jsonItem.json,
                     )
-                }
+                },
             )
         }
 
@@ -59,7 +59,7 @@ object ContentSearchEngine {
     private suspend fun List<SourceFieldItem>.flatMapMatches(
         queryLower: String,
         queryLen: Int,
-        contextChars: Int
+        contextChars: Int,
     ): List<SourceFieldItem> {
         val results = mutableListOf<SourceFieldItem>()
         for (item in this) {
@@ -67,7 +67,7 @@ object ContentSearchEngine {
             results.addAll(
                 item.value.findMatchContexts(queryLower, queryLen, contextChars) { contextText ->
                     item.copy(value = contextText)
-                }
+                },
             )
         }
         return results
@@ -77,7 +77,7 @@ object ContentSearchEngine {
         queryLower: String,
         queryLen: Int,
         contextChars: Int,
-        buildResult: (String) -> T
+        buildResult: (String) -> T,
     ): List<T> {
         val sourceText = this
         val valueLower = sourceText.lowercase()
@@ -111,5 +111,5 @@ object ContentSearchEngine {
 data class JsonSearchItem(
     val sourceName: String,
     val sourceUrl: String,
-    val json: String
+    val json: String,
 )

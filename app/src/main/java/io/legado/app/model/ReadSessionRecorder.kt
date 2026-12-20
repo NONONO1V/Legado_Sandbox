@@ -39,7 +39,7 @@ object ReadSessionRecorder {
         bookName: String,
         bookAuthor: String,
         chapterTitle: String,
-        now: Long = System.currentTimeMillis()
+        now: Long = System.currentTimeMillis(),
     ) {
         val open = openSession
         if (open != null && isSameBook(open, deviceId, bookName, bookAuthor)) {
@@ -54,7 +54,7 @@ object ReadSessionRecorder {
             bookAuthor = bookAuthor,
             startTime = now,
             endTime = now,
-            durChapterTitle = chapterTitle
+            durChapterTitle = chapterTitle,
         )
     }
 
@@ -68,7 +68,7 @@ object ReadSessionRecorder {
         bookName: String,
         bookAuthor: String,
         chapterTitle: String,
-        now: Long = System.currentTimeMillis()
+        now: Long = System.currentTimeMillis(),
     ) {
         var open = openSession
         if (open == null || !isSameBook(open, deviceId, bookName, bookAuthor)) {
@@ -81,7 +81,7 @@ object ReadSessionRecorder {
                 bookAuthor = bookAuthor,
                 startTime = now,
                 endTime = now,
-                durChapterTitle = chapterTitle
+                durChapterTitle = chapterTitle,
             )
             openSession = open
         }
@@ -92,7 +92,7 @@ object ReadSessionRecorder {
         }
         openSession = open.copy(
             endTime = maxOf(open.endTime, now),
-            durChapterTitle = chapterTitle.ifBlank { open.durChapterTitle }
+            durChapterTitle = chapterTitle.ifBlank { open.durChapterTitle },
         )
     }
 
@@ -108,12 +108,10 @@ object ReadSessionRecorder {
         session: ReadRecordSession,
         deviceId: String,
         bookName: String,
-        bookAuthor: String
-    ): Boolean {
-        return session.deviceId == deviceId &&
-            session.bookName == bookName &&
-            session.bookAuthor == bookAuthor
-    }
+        bookAuthor: String,
+    ): Boolean = session.deviceId == deviceId &&
+        session.bookName == bookName &&
+        session.bookAuthor == bookAuthor
 
     private fun saveLocked(session: ReadRecordSession) {
         // 无有效时长的空会话直接丢弃，避免产生 0 秒碎片

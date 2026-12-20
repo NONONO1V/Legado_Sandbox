@@ -34,9 +34,7 @@ internal fun ExploreKind.staticTitle(): ExploreKindTitle {
 }
 
 /** 对齐原实现的"单引号字面量"判定：长度 3..19 且首尾都是单引号 */
-internal fun String.isQuotedLiteral(): Boolean {
-    return length in 3..19 && first() == '\'' && last() == '\''
-}
+internal fun String.isQuotedLiteral(): Boolean = length in 3..19 && first() == '\'' && last() == '\''
 
 /**
  * 分类展示文案：静态标题直接返回，需要求值的用 [produceState] 求值。
@@ -71,13 +69,11 @@ internal fun rememberKindName(
  *
  * @param default 样式未命中任何分支时的兜底对齐：url/button/toggle/select 居中、text 靠左。
  */
-internal fun FlexChildStyle.horizontalAlignment(default: Alignment.Horizontal): Alignment.Horizontal {
-    return when (layout_justifySelf) {
-        "flex_start", "start" -> Alignment.Start
-        "flex_end", "end", "right" -> Alignment.End
-        "center" -> Alignment.CenterHorizontally
-        else -> default
-    }
+internal fun FlexChildStyle.horizontalAlignment(default: Alignment.Horizontal): Alignment.Horizontal = when (layout_justifySelf) {
+    "flex_start", "start" -> Alignment.Start
+    "flex_end", "end", "right" -> Alignment.End
+    "center" -> Alignment.CenterHorizontally
+    else -> default
 }
 
 /** html 载荷前缀：走 WebView 渲染 */
@@ -87,9 +83,7 @@ internal const val HTML_KIND_USE_WEB = "<useweb>"
 internal const val HTML_KIND_USE_HTML = "<usehtml>"
 
 /** 是否是需要渲染的 html 载荷（而不是普通链接/文案） */
-internal fun String.isHtmlPayload(): Boolean {
-    return startsWith(HTML_KIND_USE_HTML) || startsWith(HTML_KIND_USE_WEB)
-}
+internal fun String.isHtmlPayload(): Boolean = startsWith(HTML_KIND_USE_HTML) || startsWith(HTML_KIND_USE_WEB)
 
 /**
  * toggle / select 的候选项列表。
@@ -97,24 +91,18 @@ internal fun String.isHtmlPayload(): Boolean {
  * 书源没配 `chars` 时用原实现的占位文案提示规则写错了；配了空数组时也走占位，
  * 避免后面按下标取值时崩在书源作者写错的规则上。
  */
-internal fun ExploreKind.charsOrDefault(): List<String> {
-    return chars?.filterNotNull()?.takeIf { it.isNotEmpty() } ?: listOf("chars", "is null")
-}
+internal fun ExploreKind.charsOrDefault(): List<String> = chars?.filterNotNull()?.takeIf { it.isNotEmpty() } ?: listOf("chars", "is null")
 
 /** 分类项在自己那一格里的对齐，翻译成 `Box` 的 contentAlignment */
-internal fun Alignment.Horizontal.toBoxAlignment(): Alignment {
-    return when (this) {
-        Alignment.Start -> Alignment.CenterStart
-        Alignment.End -> Alignment.CenterEnd
-        else -> Alignment.Center
-    }
+internal fun Alignment.Horizontal.toBoxAlignment(): Alignment = when (this) {
+    Alignment.Start -> Alignment.CenterStart
+    Alignment.End -> Alignment.CenterEnd
+    else -> Alignment.Center
 }
 
 /** 分类项文本的对齐，翻译成 `TextAlign` */
-internal fun Alignment.Horizontal.toTextAlign(): TextAlign {
-    return when (this) {
-        Alignment.Start -> TextAlign.Start
-        Alignment.End -> TextAlign.End
-        else -> TextAlign.Center
-    }
+internal fun Alignment.Horizontal.toTextAlign(): TextAlign = when (this) {
+    Alignment.Start -> TextAlign.Start
+    Alignment.End -> TextAlign.End
+    else -> TextAlign.Center
 }

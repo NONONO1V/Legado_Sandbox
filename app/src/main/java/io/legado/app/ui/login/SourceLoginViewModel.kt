@@ -54,7 +54,7 @@ class SourceLoginViewModel(application: Application) : BaseViewModel(application
                         ?: throw NoStackTraceException("没有参数")
                     val type = intent.getStringExtra("type")
                     source = when (type) {
-                        "bookSource" ->  appDb.bookSourceDao.getBookSource(sourceKey)
+                        "bookSource" -> appDb.bookSourceDao.getBookSource(sourceKey)
                         "rssSource" -> appDb.rssSourceDao.getByKey(sourceKey)
                         "autoTask" -> {
                             // 定时任务的虚拟源：按任务 id 实时构建，登录信息存 CacheManager（按任务 key 隔离）
@@ -73,7 +73,7 @@ class SourceLoginViewModel(application: Application) : BaseViewModel(application
             headerMap = runScriptWithContext {
                 source?.getHeaderMap(true) ?: emptyMap()
             }
-            source?.let{ loginInfo = it.getLoginInfoMap() }
+            source?.let { loginInfo = it.getLoginInfoMap() }
             source
         }.onSuccess {
             if (it != null) {
@@ -86,5 +86,4 @@ class SourceLoginViewModel(application: Application) : BaseViewModel(application
             AppLog.put("登录 UI 初始化失败\n$it", it, true)
         }
     }
-
 }

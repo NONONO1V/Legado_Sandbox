@@ -6,7 +6,6 @@ import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.MutableLiveData
 import io.legado.app.base.BaseViewModel
 import io.legado.app.constant.AppLog
-import io.legado.app.data.appDb
 import io.legado.app.data.entities.UploadHistory
 import io.legado.app.help.DirectLinkUpload
 import io.legado.app.model.upload.DirectLinkUploadRepository
@@ -23,15 +22,15 @@ class HandleFileViewModel(application: Application) : BaseViewModel(application)
         fileName: String,
         file: Any,
         contentType: String,
-        success: (url: String) -> Unit
+        success: (url: String) -> Unit,
     ) {
         execute {
             repository.importDefaultRules()
             val rule = repository.getDefaultRule()
                 ?: throw IllegalStateException("没有可用的上传规则")
-            
+
             val startTime = System.currentTimeMillis()
-            
+
             try {
                 // 使用新方法获取下载链接和文件大小
                 val (downloadUrl, fileSize) = DirectLinkUpload.upLoadWithSize(
@@ -42,33 +41,33 @@ class HandleFileViewModel(application: Application) : BaseViewModel(application)
                         uploadUrl = rule.uploadUrl,
                         downloadUrlRule = rule.downloadUrlRule,
                         summary = rule.summary,
-                        compress = rule.compress
-                    )
+                        compress = rule.compress,
+                    ),
                 )
-                
+
                 val duration = System.currentTimeMillis() - startTime
-                
+
                 val history = UploadHistory(
                     fileName = fileName,
-                    fileSize = fileSize,  // 使用从上传方法返回的文件大小
+                    fileSize = fileSize, // 使用从上传方法返回的文件大小
                     contentType = contentType,
                     duration = duration,
                     downloadUrl = downloadUrl,
                     ruleId = rule.id,
                     ruleSummary = rule.summary,
-                    success = true
+                    success = true,
                 )
-                
+
                 repository.addHistory(history)
                 repository.incrementUploadCount(rule.id)
-                
+
                 downloadUrl
             } catch (e: Exception) {
                 val duration = System.currentTimeMillis() - startTime
-                
+
                 // 失败时也要计算文件大小
                 val fileSize = getFileSize(file)
-                
+
                 val history = UploadHistory(
                     fileName = fileName,
                     fileSize = fileSize,
@@ -78,11 +77,11 @@ class HandleFileViewModel(application: Application) : BaseViewModel(application)
                     ruleId = rule.id,
                     ruleSummary = rule.summary,
                     success = false,
-                    errorMsg = e.localizedMessage
+                    errorMsg = e.localizedMessage,
                 )
-                
+
                 repository.addHistory(history)
-                
+
                 throw e
             }
         }.onSuccess {
@@ -93,42 +92,40 @@ class HandleFileViewModel(application: Application) : BaseViewModel(application)
             errorLiveData.postValue(it.localizedMessage)
         }
     }
-    
+
     /**
      * 获取文件大小
      * 支持多种文件类型：File、ByteArray、String、其他对象（转为JSON）
-     * 
+     *
      * @param file 文件对象
      * @return 文件大小（字节）
      */
-    private fun getFileSize(file: Any): Long {
-        return when (file) {
-            is File -> {
-                val size = file.length()
-                android.util.Log.d("HandleFileViewModel", "File type: File, size: $size")
+    private fun getFileSize(file: Any): Long = when (file) {
+        is File -> {
+            val size = file.length()
+            android.util.Log.d("HandleFileViewModel", "File type: File, size: $size")
+            size
+        }
+        is ByteArray -> {
+            val size = file.size.toLong()
+            android.util.Log.d("HandleFileViewModel", "File type: ByteArray, size: $size")
+            size
+        }
+        is String -> {
+            val size = file.toByteArray().size.toLong()
+            android.util.Log.d("HandleFileViewModel", "File type: String, size: $size")
+            size
+        }
+        else -> {
+            // 其他类型转换为JSON后计算大小
+            try {
+                val json = GSON.toJson(file)
+                val size = json.toByteArray().size.toLong()
+                android.util.Log.d("HandleFileViewModel", "File type: ${file::class.simpleName}, JSON size: $size")
                 size
-            }
-            is ByteArray -> {
-                val size = file.size.toLong()
-                android.util.Log.d("HandleFileViewModel", "File type: ByteArray, size: $size")
-                size
-            }
-            is String -> {
-                val size = file.toByteArray().size.toLong()
-                android.util.Log.d("HandleFileViewModel", "File type: String, size: $size")
-                size
-            }
-            else -> {
-                // 其他类型转换为JSON后计算大小
-                try {
-                    val json = GSON.toJson(file)
-                    val size = json.toByteArray().size.toLong()
-                    android.util.Log.d("HandleFileViewModel", "File type: ${file::class.simpleName}, JSON size: $size")
-                    size
-                } catch (e: Exception) {
-                    android.util.Log.e("HandleFileViewModel", "Failed to calculate size for type: ${file::class.simpleName}", e)
-                    0L
-                }
+            } catch (e: Exception) {
+                android.util.Log.e("HandleFileViewModel", "Failed to calculate size for type: ${file::class.simpleName}", e)
+                0L
             }
         }
     }
@@ -160,5 +157,4 @@ class HandleFileViewModel(application: Application) : BaseViewModel(application)
             success.invoke(it)
         }
     }
-
 }

@@ -3,12 +3,12 @@ package io.legado.app.service
 import android.content.Context
 import android.os.PowerManager
 import java.util.concurrent.Executors
-import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.sync.Mutex
 
 /** Shared across service recreation: a cancelled but non-cooperative script cannot overlap a new batch. */
 internal object AutoTaskExecutionGuard {
     val mutex = Mutex()
+
     @Volatile var owner: String? = null
     val watchdog = Executors.newSingleThreadScheduledExecutor { action ->
         Thread(action, "AutoTaskExecutionDeadline").apply { isDaemon = true }

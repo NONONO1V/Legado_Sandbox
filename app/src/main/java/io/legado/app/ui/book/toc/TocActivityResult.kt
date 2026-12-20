@@ -7,10 +7,8 @@ import androidx.activity.result.contract.ActivityResultContract
 
 class TocActivityResult : ActivityResultContract<String, Array<Any>?>() {
 
-    override fun createIntent(context: Context, input: String): Intent {
-        return Intent(context, TocActivity::class.java)
-            .putExtra("bookUrl", input)
-    }
+    override fun createIntent(context: Context, input: String): Intent = Intent(context, TocActivity::class.java)
+        .putExtra("bookUrl", input)
 
     override fun parseResult(resultCode: Int, intent: Intent?): Array<Any>? {
         if (resultCode == RESULT_OK) {
@@ -20,7 +18,7 @@ class TocActivityResult : ActivityResultContract<String, Array<Any>?>() {
                     it.getIntExtra("chapterPos", 0),
                     it.getBooleanExtra("chapterChanged", false),
                     it.getIntExtra("durVolumeIndex", 0),
-                    it.getIntExtra("chapterInVolumeIndex", 0)
+                    it.getIntExtra("chapterInVolumeIndex", 0),
                 )
             }
         }

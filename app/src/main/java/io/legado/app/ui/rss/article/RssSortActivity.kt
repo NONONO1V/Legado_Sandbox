@@ -41,7 +41,9 @@ import kotlinx.coroutines.withContext
  * - 多分类并存（ViewPager + 每页一个 Fragment）改成「标签条 + 单分类内容」，切分类重新加载；
  * - 旧版那套 `RssArticlesFragment` / 5 个 Adapter / 手写多行标签全部删除。
  */
-class RssSortActivity : BaseComposeActivity(), VariableDialog.Callback {
+class RssSortActivity :
+    BaseComposeActivity(),
+    VariableDialog.Callback {
 
     private val viewModel by viewModels<RssSortViewModel>()
     private val articlesViewModel by viewModels<RssArticlesViewModel>()

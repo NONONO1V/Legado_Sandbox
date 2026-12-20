@@ -15,7 +15,6 @@ import io.legado.app.help.config.AppConfig
 import java.io.File
 import java.io.InputStream
 
-
 @Suppress("unused")
 @GlideModule
 class LegadoGlideModule : AppGlideModule() {
@@ -24,17 +23,17 @@ class LegadoGlideModule : AppGlideModule() {
         registry.replace(
             GlideUrl::class.java,
             InputStream::class.java,
-            OkHttpModeLoaderFactory
+            OkHttpModeLoaderFactory,
         )
         registry.prepend(
             String::class.java,
             InputStream::class.java,
-            LegadoDataUrlLoader.Factory()
+            LegadoDataUrlLoader.Factory(),
         )
         registry.prepend(
             String::class.java,
             File::class.java,
-            FilePathLoader.Factory()
+            FilePathLoader.Factory(),
         )
     }
 

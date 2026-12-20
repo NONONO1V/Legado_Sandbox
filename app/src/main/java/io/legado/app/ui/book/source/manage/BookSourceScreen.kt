@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.book.source.manage
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.height
@@ -67,7 +68,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.CheckBox
 import androidx.compose.material.icons.outlined.CheckBoxOutlineBlank
 import androidx.compose.material.icons.outlined.Code
@@ -244,81 +244,81 @@ fun BookSourceScreen(
         topBar = {
             Column {
                 TopAppBar(
-                        colors = TopAppBarDefaults.topAppBarColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                        ),
-                        title = { Text(text = stringResource(R.string.book_source), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                        navigationIcon = {
-                                        IconButton(onClick = onBackClick) {
-                                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                                        }
-                                    },
-                        actions = {
-                                        Box {
-                                            IconButton(onClick = { sortMenuExpanded = true }) {
-                                                Icon(imageVector = Icons.Outlined.SortByAlpha, contentDescription = stringResource(R.string.sort))
-                                            }
-                                            SortMenu(
-                                                expanded = sortMenuExpanded,
-                                                sort = sort,
-                                                sortAscending = sortAscending,
-                                                onDismissRequest = { sortMenuExpanded = false },
-                                                onSortChange = {
-                                                    sortMenuExpanded = false
-                                                    onSortChange(it)
-                                                },
-                                                onSortAscendingChange = onSortAscendingChange,
-                                            )
-                                        }
-                                        Box {
-                                            IconButton(onClick = { groupMenuExpanded = true }) {
-                                                Icon(imageVector = Icons.Outlined.FilterList, contentDescription = stringResource(R.string.menu_action_group))
-                                            }
-                                            GroupMenu(
-                                                expanded = groupMenuExpanded,
-                                                groups = groups,
-                                                enabledKey = stringResource(R.string.enabled),
-                                                disabledKey = stringResource(R.string.disabled),
-                                                loginKey = stringResource(R.string.need_login),
-                                                noGroupKey = stringResource(R.string.no_group),
-                                                enabledExploreKey = stringResource(R.string.enabled_explore),
-                                                disabledExploreKey = stringResource(R.string.disabled_explore),
-                                                notInBookshelfKey = stringResource(R.string.not_in_bookshelf),
-                                                onDismissRequest = { groupMenuExpanded = false },
-                                                onGroupManageClick = {
-                                                    groupMenuExpanded = false
-                                                    onGroupManageClick()
-                                                },
-                                                onFilterClick = { key ->
-                                                    groupMenuExpanded = false
-                                                    onQueryChange(key)
-                                                },
-                                            )
-                                        }
-                                        IconButton(onClick = onAddClick) {
-                                            Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.add_book_source))
-                                        }
-                                        IconButton(onClick = onAddJsSourceClick) {
-                                            Icon(imageVector = Icons.Outlined.Code, contentDescription = stringResource(R.string.js_source_new))
-                                        }
-                                        Box {
-                                            IconButton(onClick = { menuExpanded = true }) {
-                                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
-                                            }
-                                            OverflowMenu(
-                                                expanded = menuExpanded,
-                                                groupByDomain = groupByDomain,
-                                                onDismissRequest = { menuExpanded = false },
-                                                onImportLocalClick = onImportLocalClick,
-                                                onImportOnlineClick = onImportOnlineClick,
-                                                onImportQrClick = onImportQrClick,
-                                                onGroupByDomainChange = onGroupByDomainChange,
-                                                onContentQueryClick = onContentQueryClick,
-                                                onHelpClick = onHelpClick,
-                                            )
-                                        }
-                                    },
-                    )
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    ),
+                    title = { Text(text = stringResource(R.string.book_source), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                    navigationIcon = {
+                        IconButton(onClick = onBackClick) {
+                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        }
+                    },
+                    actions = {
+                        Box {
+                            IconButton(onClick = { sortMenuExpanded = true }) {
+                                Icon(imageVector = Icons.Outlined.SortByAlpha, contentDescription = stringResource(R.string.sort))
+                            }
+                            SortMenu(
+                                expanded = sortMenuExpanded,
+                                sort = sort,
+                                sortAscending = sortAscending,
+                                onDismissRequest = { sortMenuExpanded = false },
+                                onSortChange = {
+                                    sortMenuExpanded = false
+                                    onSortChange(it)
+                                },
+                                onSortAscendingChange = onSortAscendingChange,
+                            )
+                        }
+                        Box {
+                            IconButton(onClick = { groupMenuExpanded = true }) {
+                                Icon(imageVector = Icons.Outlined.FilterList, contentDescription = stringResource(R.string.menu_action_group))
+                            }
+                            GroupMenu(
+                                expanded = groupMenuExpanded,
+                                groups = groups,
+                                enabledKey = stringResource(R.string.enabled),
+                                disabledKey = stringResource(R.string.disabled),
+                                loginKey = stringResource(R.string.need_login),
+                                noGroupKey = stringResource(R.string.no_group),
+                                enabledExploreKey = stringResource(R.string.enabled_explore),
+                                disabledExploreKey = stringResource(R.string.disabled_explore),
+                                notInBookshelfKey = stringResource(R.string.not_in_bookshelf),
+                                onDismissRequest = { groupMenuExpanded = false },
+                                onGroupManageClick = {
+                                    groupMenuExpanded = false
+                                    onGroupManageClick()
+                                },
+                                onFilterClick = { key ->
+                                    groupMenuExpanded = false
+                                    onQueryChange(key)
+                                },
+                            )
+                        }
+                        IconButton(onClick = onAddClick) {
+                            Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.add_book_source))
+                        }
+                        IconButton(onClick = onAddJsSourceClick) {
+                            Icon(imageVector = Icons.Outlined.Code, contentDescription = stringResource(R.string.js_source_new))
+                        }
+                        Box {
+                            IconButton(onClick = { menuExpanded = true }) {
+                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                            }
+                            OverflowMenu(
+                                expanded = menuExpanded,
+                                groupByDomain = groupByDomain,
+                                onDismissRequest = { menuExpanded = false },
+                                onImportLocalClick = onImportLocalClick,
+                                onImportOnlineClick = onImportOnlineClick,
+                                onImportQrClick = onImportQrClick,
+                                onGroupByDomainChange = onGroupByDomainChange,
+                                onContentQueryClick = onContentQueryClick,
+                                onHelpClick = onHelpClick,
+                            )
+                        }
+                    },
+                )
                 AppSearchBar(
                     query = query,
                     onQueryChange = onQueryChange,
@@ -640,7 +640,9 @@ private fun MenuItem(
                     Checkbox(checked = checked == true, onCheckedChange = null)
                 }
             }
-        } else null,
+        } else {
+            null
+        },
         onClick = onClick,
     )
 }
@@ -672,7 +674,6 @@ private fun BookSourceItem(
     sort: BookSourceSort,
     dragModifier: Modifier,
 ) {
-
     var itemMenuExpanded by remember { mutableStateOf(false) }
     // 引用一次刷新计数：校验消息存在 Debug 的 HashMap 里，不走快照系统，
     // 只能靠 Activity 侧自增的这个计数触发重组（旧版是 300ms 一次 notifyItemRangeChanged）
@@ -702,9 +703,9 @@ private fun BookSourceItem(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.xs)
-        .clip(MaterialTheme.shapes.small)
-        .background(MaterialTheme.colorScheme.surfaceContainerLow)
-        .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.xs),
+                .clip(MaterialTheme.shapes.small)
+                .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.xs),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (canDrag) {

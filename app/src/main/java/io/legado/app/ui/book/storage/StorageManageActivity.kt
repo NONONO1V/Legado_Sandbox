@@ -32,7 +32,7 @@ class StorageManageActivity : BaseComposeActivity() {
      * 缓存任务在后台服务里跑，界面靠事件跟着刷新，否则缓存下完列表还停在"已缓存 0/1"
      */
     override fun observeLiveBus() {
-        //两个事件都订阅：进度事件带书地址，状态事件有时不带
+        // 两个事件都订阅：进度事件带书地址，状态事件有时不带
         observeEvent<String>(EventBus.UP_DOWNLOAD) {
             if (it.isNotBlank()) cacheViewModel.refreshItem(it)
         }
@@ -73,7 +73,7 @@ class StorageManageActivity : BaseComposeActivity() {
                     putExtra(FileManageActivity.EXTRA_INITIAL_PATH, path)
                 }
             },
-            onEvent = ::handleEvent
+            onEvent = ::handleEvent,
         )
     }
 

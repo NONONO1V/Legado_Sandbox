@@ -11,8 +11,7 @@ import io.legado.app.utils.ColorUtils
 import io.legado.app.utils.dpToPx
 import io.legado.app.utils.getCompatColor
 
-class AccentStrokeTextView(context: Context, attrs: AttributeSet) :
-    AppCompatTextView(context, attrs) {
+class AccentStrokeTextView(context: Context, attrs: AttributeSet) : AppCompatTextView(context, attrs) {
 
     private var radius = 3.dpToPx()
     private val isBottomBackground: Boolean
@@ -53,8 +52,7 @@ class AccentStrokeTextView(context: Context, attrs: AttributeSet) :
             Selector.colorBuild()
                 .setDefaultColor(accentColor)
                 .setDisabledColor(disableColor)
-                .create()
+                .create(),
         )
     }
-
 }

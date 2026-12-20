@@ -94,7 +94,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.lang.ref.WeakReference
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -1076,15 +1075,15 @@ class BookInfoActivity :
         BookInfoScreen(controller = controller, actions = actions)
         val confirm = simpleConfirm
         if (confirm != null) {
-                        AlertDialog(
+            AlertDialog(
                 onDismissRequest = { simpleConfirm = null },
                 title = { Text(text = confirm.title) },
                 text = { Text(text = confirm.message) },
                 confirmButton = {
                     TextButton(onClick = {
-                                simpleConfirm = null
-                                confirm.onConfirm()
-                                }) {
+                        simpleConfirm = null
+                        confirm.onConfirm()
+                    }) {
                         Text(text = confirm.confirmText)
                     }
                 },
@@ -1099,54 +1098,53 @@ class BookInfoActivity :
         if (bookToDelete != null) {
             var deleteFile by remember { mutableStateOf(LocalConfig.deleteBookOriginal) }
             AlertDialog(
-    onDismissRequest = { deleteBookConfirm = null },
-    title = {
-        Text(text = stringResource(R.string.draw), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                        Text(
-                            text = stringResource(R.string.sure_del),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontFamily = LocalAppFonts.current.body,
-                            ),
-                        )
-                        if (bookToDelete.isLocal) {
-                            Spacer(modifier = Modifier.height(AppSpacing.md))
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Checkbox(checked = deleteFile, onCheckedChange = { deleteFile = it })
-                                Spacer(modifier = Modifier.width(AppSpacing.sm))
-                                Text(
-                                    text = stringResource(R.string.delete_book_file),
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        fontFamily = LocalAppFonts.current.body,
-                                    ),
-                                )
-                            }
+                onDismissRequest = { deleteBookConfirm = null },
+                title = {
+                    Text(text = stringResource(R.string.draw), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+                },
+                text = {
+                    Text(
+                        text = stringResource(R.string.sure_del),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontFamily = LocalAppFonts.current.body,
+                        ),
+                    )
+                    if (bookToDelete.isLocal) {
+                        Spacer(modifier = Modifier.height(AppSpacing.md))
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Checkbox(checked = deleteFile, onCheckedChange = { deleteFile = it })
+                            Spacer(modifier = Modifier.width(AppSpacing.sm))
+                            Text(
+                                text = stringResource(R.string.delete_book_file),
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    fontFamily = LocalAppFonts.current.body,
+                                ),
+                            )
                         }
-    },
-    dismissButton = {
-        TextButton(onClick = { deleteBookConfirm = null }) {
-                Text(text = stringResource(R.string.no))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = {
-                                    deleteBookConfirm = null
-                                    performDeleteBook(bookToDelete, deleteFile)
-                                },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.error,
-                    contentColor = MaterialTheme.colorScheme.onError,
-                ),
-            ) {
-                Text(text = stringResource(R.string.yes))
-            }
-    },
-)
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { deleteBookConfirm = null }) {
+                        Text(text = stringResource(R.string.no))
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            deleteBookConfirm = null
+                            performDeleteBook(bookToDelete, deleteFile)
+                        },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.error,
+                            contentColor = MaterialTheme.colorScheme.onError,
+                        ),
+                    ) {
+                        Text(text = stringResource(R.string.yes))
+                    }
+                },
+            )
         }
     }
 }

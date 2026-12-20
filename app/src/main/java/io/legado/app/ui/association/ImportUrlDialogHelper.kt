@@ -41,7 +41,7 @@ object ImportUrlDialogHelper {
         lifecycleOwner: LifecycleOwner,
         cacheUrls: MutableList<String>,
         onUrlsChanged: (List<String>) -> Unit,
-        openBrowser: (String) -> Unit
+        openBrowser: (String) -> Unit,
     ): DialogImportUrlBinding {
         var checkJob: Job? = null
         return DialogImportUrlBinding.inflate(layoutInflater).apply {
@@ -86,7 +86,7 @@ object ImportUrlDialogHelper {
                                 R.drawable.ic_signal_green
                             } else {
                                 R.drawable.ic_signal_red
-                            }
+                            },
                         )
                     }
                 }
@@ -100,17 +100,15 @@ object ImportUrlDialogHelper {
      * @param url 待检测的URL
      * @return 是否连接成功
      */
-    private suspend fun checkUrlConnection(url: String): Boolean {
-        return withContext(IO) {
-            try {
-                val request = Request.Builder().url(url).head().build()
-                okHttpClient.newCall(request).execute().use { response ->
-                    response.isSuccessful
-                }
-            } catch (e: Exception) {
-                AppLog.put("URL连接检测失败: $url", e, dialogName = "URL导入")
-                false
+    private suspend fun checkUrlConnection(url: String): Boolean = withContext(IO) {
+        try {
+            val request = Request.Builder().url(url).head().build()
+            okHttpClient.newCall(request).execute().use { response ->
+                response.isSuccessful
             }
+        } catch (e: Exception) {
+            AppLog.put("URL连接检测失败: $url", e, dialogName = "URL导入")
+            false
         }
     }
 }

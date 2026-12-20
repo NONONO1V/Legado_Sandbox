@@ -46,7 +46,6 @@ import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.legado.app.R
@@ -273,10 +272,7 @@ private fun FieldTip(text: String) {
 
 /** 卡片统一内边距：左右取主题卡片口径，上下用 12dp（旧版 12/14dp） */
 @Composable
-private fun cardPadding(): PaddingValues {
-
-    return PaddingValues(horizontal = AppSpacing.lg, vertical = AppSpacing.md)
-}
+private fun cardPadding(): PaddingValues = PaddingValues(horizontal = AppSpacing.lg, vertical = AppSpacing.md)
 
 // ---------- 基本信息 ----------
 
@@ -309,132 +305,130 @@ private fun InfoCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
-
-                    Column(modifier = Modifier.fillMaxWidth()) {
-                        FieldLabel(stringResource(R.string.highlight_rule_keyword_label))
-                        Spacer(modifier = Modifier.height(AppSpacing.sm))
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            OutlinedTextField(value = texts.pattern, onValueChange = { onTextsChange(texts.copy(pattern = it)) }, modifier = Modifier.weight(1f), isError = patternError != null, placeholder = { Text(text = stringResource(R.string.highlight_rule_keyword_hint)) })
-                            Spacer(modifier = Modifier.width(AppSpacing.sm))
-                            // 正则开关：按下即切模式，文字随模式变（旧版是同一个 TextView 换文案换色）
-                            if (isRegexMode) {
-                                Button(onClick = onToggleRegex) {
-                                    Text(text = stringResource(R.string.explore_block_rule_regex_mode))
-                                }
-                            } else {
-                                OutlinedButton(onClick = onToggleRegex) {
-                                    Text(text = stringResource(R.string.explore_block_rule_keyword_mode))
-                                }
-                            }
+            Column(modifier = Modifier.fillMaxWidth()) {
+                FieldLabel(stringResource(R.string.highlight_rule_keyword_label))
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    OutlinedTextField(value = texts.pattern, onValueChange = { onTextsChange(texts.copy(pattern = it)) }, modifier = Modifier.weight(1f), isError = patternError != null, placeholder = { Text(text = stringResource(R.string.highlight_rule_keyword_hint)) })
+                    Spacer(modifier = Modifier.width(AppSpacing.sm))
+                    // 正则开关：按下即切模式，文字随模式变（旧版是同一个 TextView 换文案换色）
+                    if (isRegexMode) {
+                        Button(onClick = onToggleRegex) {
+                            Text(text = stringResource(R.string.explore_block_rule_regex_mode))
                         }
-                        if (patternError != null) {
-                            Spacer(modifier = Modifier.height(AppSpacing.xs))
-                            Text(
-                                text = patternError,
-                                style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant).copy(
-                                    color = MaterialTheme.colorScheme.error,
-                                ),
-                                modifier = Modifier.fillMaxWidth(),
-                            )
-                        }
-
-                        Spacer(modifier = Modifier.height(AppSpacing.md))
-                        FieldLabel(stringResource(R.string.highlight_rule_name))
-                        Spacer(modifier = Modifier.height(AppSpacing.sm))
-                        OutlinedTextField(value = texts.name, onValueChange = { onTextsChange(texts.copy(name = it)) }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.highlight_rule_name_hint)) })
-
-                        Spacer(modifier = Modifier.height(AppSpacing.md))
-                        FieldLabel(stringResource(R.string.highlight_rule_group_label))
-                        Spacer(modifier = Modifier.height(AppSpacing.sm))
-                        M3Select(
-                            value = rule.group,
-                            expanded = openSelect == SelectKey.Group,
-                            onExpandedChange = { openSelect = if (it) SelectKey.Group else null },
-                            modifier = Modifier.fillMaxWidth(),
-                        ) { dismiss ->
-                            groups.forEach { group ->
-                                DropdownMenuItem(onClick = {
-                                        dismiss()
-                                        onRuleChange(rule.copy(group = group))
-                                    }, text = { Text(text = group) })
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(AppSpacing.md))
-                        FieldLabel(stringResource(R.string.highlight_rule_target_label))
-                        Spacer(modifier = Modifier.height(AppSpacing.sm))
-                        M3Select(
-                            value = targetOptions[rule.targetScope.coerceIn(0, 2)],
-                            expanded = openSelect == SelectKey.Target,
-                            onExpandedChange = { openSelect = if (it) SelectKey.Target else null },
-                            modifier = Modifier.fillMaxWidth(),
-                        ) { dismiss ->
-                            targetOptions.forEachIndexed { index, label ->
-                                DropdownMenuItem(onClick = {
-                                        dismiss()
-                                        onRuleChange(rule.copy(targetScope = index))
-                                    }, text = { Text(text = label) })
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(AppSpacing.md))
-                        FieldLabel(stringResource(R.string.highlight_rule_scope))
-                        Spacer(modifier = Modifier.height(AppSpacing.sm))
-                        OutlinedTextField(value = texts.scope, onValueChange = { onTextsChange(texts.copy(scope = it)) }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.highlight_rule_scope_hint)) })
-
-                        Spacer(modifier = Modifier.height(AppSpacing.md))
-                        FieldLabel(stringResource(R.string.highlight_rule_exclude_scope))
-                        Spacer(modifier = Modifier.height(AppSpacing.sm))
-                        OutlinedTextField(value = texts.excludeScope, onValueChange = { onTextsChange(texts.copy(excludeScope = it)) }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.highlight_rule_exclude_scope_hint)) })
-
-                        Spacer(modifier = Modifier.height(AppSpacing.md))
-                        FieldLabel(stringResource(R.string.highlight_rule_layout_scope))
-                        Spacer(modifier = Modifier.height(AppSpacing.sm))
-                        // M3 原生只读字段：点整字段拉起多选对话框，不再自绘描边框
-                        OutlinedTextField(
-                            value = layoutScopeLabel(rule.layoutScope),
-                            onValueChange = {},
-                            readOnly = true,
-                            singleLine = true,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable { onPickLayoutScope() },
-                            textStyle = MaterialTheme.typography.bodyMedium.copy(
-                                fontFamily = LocalAppFonts.current.body,
-                            ),
-                        )
-
-                        Spacer(modifier = Modifier.height(AppSpacing.md))
-                        FieldLabel(stringResource(R.string.highlight_rule_theme_scope))
-                        Spacer(modifier = Modifier.height(AppSpacing.sm))
-                        M3Select(
-                            value = themeOptions[themeScopeIndex(rule.themeScope)],
-                            expanded = openSelect == SelectKey.ThemeScope,
-                            onExpandedChange = { openSelect = if (it) SelectKey.ThemeScope else null },
-                            modifier = Modifier.fillMaxWidth(),
-                        ) { dismiss ->
-                            themeOptions.forEachIndexed { index, label ->
-                                DropdownMenuItem(onClick = {
-                                        dismiss()
-                                        onRuleChange(rule.copy(themeScope = themeScopeOf(index)))
-                                    }, text = { Text(text = label) })
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(AppSpacing.md))
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text(
-                                text = stringResource(R.string.highlight_rule_enable),
-                                style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
-                                modifier = Modifier.weight(1f),
-                            )
-                            Switch(checked = rule.enabled, onCheckedChange = { onRuleChange(rule.copy(enabled = it)) })
+                    } else {
+                        OutlinedButton(onClick = onToggleRegex) {
+                            Text(text = stringResource(R.string.explore_block_rule_keyword_mode))
                         }
                     }
+                }
+                if (patternError != null) {
+                    Spacer(modifier = Modifier.height(AppSpacing.xs))
+                    Text(
+                        text = patternError,
+                        style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant).copy(
+                            color = MaterialTheme.colorScheme.error,
+                        ),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
 
+                Spacer(modifier = Modifier.height(AppSpacing.md))
+                FieldLabel(stringResource(R.string.highlight_rule_name))
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                OutlinedTextField(value = texts.name, onValueChange = { onTextsChange(texts.copy(name = it)) }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.highlight_rule_name_hint)) })
+
+                Spacer(modifier = Modifier.height(AppSpacing.md))
+                FieldLabel(stringResource(R.string.highlight_rule_group_label))
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                M3Select(
+                    value = rule.group,
+                    expanded = openSelect == SelectKey.Group,
+                    onExpandedChange = { openSelect = if (it) SelectKey.Group else null },
+                    modifier = Modifier.fillMaxWidth(),
+                ) { dismiss ->
+                    groups.forEach { group ->
+                        DropdownMenuItem(onClick = {
+                            dismiss()
+                            onRuleChange(rule.copy(group = group))
+                        }, text = { Text(text = group) })
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(AppSpacing.md))
+                FieldLabel(stringResource(R.string.highlight_rule_target_label))
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                M3Select(
+                    value = targetOptions[rule.targetScope.coerceIn(0, 2)],
+                    expanded = openSelect == SelectKey.Target,
+                    onExpandedChange = { openSelect = if (it) SelectKey.Target else null },
+                    modifier = Modifier.fillMaxWidth(),
+                ) { dismiss ->
+                    targetOptions.forEachIndexed { index, label ->
+                        DropdownMenuItem(onClick = {
+                            dismiss()
+                            onRuleChange(rule.copy(targetScope = index))
+                        }, text = { Text(text = label) })
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(AppSpacing.md))
+                FieldLabel(stringResource(R.string.highlight_rule_scope))
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                OutlinedTextField(value = texts.scope, onValueChange = { onTextsChange(texts.copy(scope = it)) }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.highlight_rule_scope_hint)) })
+
+                Spacer(modifier = Modifier.height(AppSpacing.md))
+                FieldLabel(stringResource(R.string.highlight_rule_exclude_scope))
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                OutlinedTextField(value = texts.excludeScope, onValueChange = { onTextsChange(texts.copy(excludeScope = it)) }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.highlight_rule_exclude_scope_hint)) })
+
+                Spacer(modifier = Modifier.height(AppSpacing.md))
+                FieldLabel(stringResource(R.string.highlight_rule_layout_scope))
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                // M3 原生只读字段：点整字段拉起多选对话框，不再自绘描边框
+                OutlinedTextField(
+                    value = layoutScopeLabel(rule.layoutScope),
+                    onValueChange = {},
+                    readOnly = true,
+                    singleLine = true,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { onPickLayoutScope() },
+                    textStyle = MaterialTheme.typography.bodyMedium.copy(
+                        fontFamily = LocalAppFonts.current.body,
+                    ),
+                )
+
+                Spacer(modifier = Modifier.height(AppSpacing.md))
+                FieldLabel(stringResource(R.string.highlight_rule_theme_scope))
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                M3Select(
+                    value = themeOptions[themeScopeIndex(rule.themeScope)],
+                    expanded = openSelect == SelectKey.ThemeScope,
+                    onExpandedChange = { openSelect = if (it) SelectKey.ThemeScope else null },
+                    modifier = Modifier.fillMaxWidth(),
+                ) { dismiss ->
+                    themeOptions.forEachIndexed { index, label ->
+                        DropdownMenuItem(onClick = {
+                            dismiss()
+                            onRuleChange(rule.copy(themeScope = themeScopeOf(index)))
+                        }, text = { Text(text = label) })
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(AppSpacing.md))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = stringResource(R.string.highlight_rule_enable),
+                        style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
+                        modifier = Modifier.weight(1f),
+                    )
+                    Switch(checked = rule.enabled, onCheckedChange = { onRuleChange(rule.copy(enabled = it)) })
+                }
+            }
         }
     }
 }
@@ -488,36 +482,34 @@ private fun CssCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
-
-                    Column(modifier = Modifier.fillMaxWidth()) {
-                        FieldLabel(stringResource(R.string.highlight_rule_css_label))
-                        Spacer(modifier = Modifier.height(4.dp))
-                        FieldTip(
-                            stringResource(
-                                if (hasCss) {
-                                    R.string.highlight_rule_css_active_tip
-                                } else {
-                                    R.string.highlight_rule_css_tip
-                                },
-                            ),
-                        )
-                        Spacer(modifier = Modifier.height(AppSpacing.sm))
-                        OutlinedTextField(
-                            value = rule.css ?: rule.toCssText(),
-                            // 空串也写回：它表示"显式不用 CSS"，与 null（显示投影）是两种状态
-                            onValueChange = { text -> onRuleChange(rule.copy(css = text)) },
-                            modifier = Modifier.fillMaxWidth(),
-                            placeholder = { Text(stringResource(R.string.highlight_rule_css_hint)) },
-                            minLines = 5,
-                            maxLines = 10,
-                        )
+            Column(modifier = Modifier.fillMaxWidth()) {
+                FieldLabel(stringResource(R.string.highlight_rule_css_label))
+                Spacer(modifier = Modifier.height(4.dp))
+                FieldTip(
+                    stringResource(
                         if (hasCss) {
-                            Spacer(modifier = Modifier.height(AppSpacing.sm))
-                            // 从「已接管」退回「投影」的唯一入口：清空只是不用 CSS，重置才是回到自动生成的文本
-                            OutlinedButton(onClick = { onRuleChange(rule.copy(css = null)) }, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.highlight_rule_css_reset)) }
-                        }
-                    }
-
+                            R.string.highlight_rule_css_active_tip
+                        } else {
+                            R.string.highlight_rule_css_tip
+                        },
+                    ),
+                )
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                OutlinedTextField(
+                    value = rule.css ?: rule.toCssText(),
+                    // 空串也写回：它表示"显式不用 CSS"，与 null（显示投影）是两种状态
+                    onValueChange = { text -> onRuleChange(rule.copy(css = text)) },
+                    modifier = Modifier.fillMaxWidth(),
+                    placeholder = { Text(stringResource(R.string.highlight_rule_css_hint)) },
+                    minLines = 5,
+                    maxLines = 10,
+                )
+                if (hasCss) {
+                    Spacer(modifier = Modifier.height(AppSpacing.sm))
+                    // 从「已接管」退回「投影」的唯一入口：清空只是不用 CSS，重置才是回到自动生成的文本
+                    OutlinedButton(onClick = { onRuleChange(rule.copy(css = null)) }, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.highlight_rule_css_reset)) }
+                }
+            }
         }
     }
 }
@@ -557,216 +549,214 @@ private fun StyleCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
-
-                    Column(modifier = Modifier.fillMaxWidth()) {
-                        FieldLabel(stringResource(R.string.highlight_rule_font_label))
-                        Spacer(modifier = Modifier.height(AppSpacing.sm))
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            // M3 原生只读字段：点字段或「选择」都拉起字体选择弹窗，不再自绘描边框
-                            OutlinedTextField(
-                                value = rule.fontDisplayName().ifBlank {
-                                    stringResource(R.string.highlight_rule_font_hint)
-                                },
-                                onValueChange = {},
-                                readOnly = true,
-                                singleLine = true,
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .clickable { onPickFont() },
-                                textStyle = MaterialTheme.typography.bodyMedium.copy(
-                                    fontFamily = LocalAppFonts.current.body,
-                                    color = if (rule.font.isNullOrBlank()) {
-                                        MaterialTheme.colorScheme.onSurfaceVariant
-                                    } else {
-                                        MaterialTheme.colorScheme.onSurface
-                                    },
-                                ),
-                            )
-                            Spacer(modifier = Modifier.width(AppSpacing.sm))
-                            OutlinedButton(onClick = onPickFont, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.highlight_rule_pick)) }
-                        }
-                        Spacer(modifier = Modifier.height(AppSpacing.xs))
-                        FieldTip(stringResource(R.string.highlight_rule_font_tip))
-
-                        Spacer(modifier = Modifier.height(AppSpacing.md))
-                        FieldLabel(stringResource(R.string.highlight_rule_text_color))
-                        Spacer(modifier = Modifier.height(AppSpacing.sm))
-                        ColorField(
-                            color = rule.textColor,
-                            text = texts.textColor,
-                            onTextChange = { onTextsChange(texts.copy(textColor = it)) },
-                            onPick = { onPickColor(HighlightRuleColorTarget.Text, rule.textColor ?: Color.Black.toArgb()) },
-                        )
-
-                        Spacer(modifier = Modifier.height(AppSpacing.md))
-                        FieldLabel(stringResource(R.string.highlight_rule_underline_color))
-                        Spacer(modifier = Modifier.height(AppSpacing.sm))
-                        ColorField(
-                            color = rule.underlineColor,
-                            text = texts.underlineColor,
-                            onTextChange = { onTextsChange(texts.copy(underlineColor = it)) },
-                            onPick = {
-                                onPickColor(
-                                    HighlightRuleColorTarget.Underline,
-                                    rule.underlineColor ?: Color.Black.toArgb(),
-                                )
+            Column(modifier = Modifier.fillMaxWidth()) {
+                FieldLabel(stringResource(R.string.highlight_rule_font_label))
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    // M3 原生只读字段：点字段或「选择」都拉起字体选择弹窗，不再自绘描边框
+                    OutlinedTextField(
+                        value = rule.fontDisplayName().ifBlank {
+                            stringResource(R.string.highlight_rule_font_hint)
+                        },
+                        onValueChange = {},
+                        readOnly = true,
+                        singleLine = true,
+                        modifier = Modifier
+                            .weight(1f)
+                            .clickable { onPickFont() },
+                        textStyle = MaterialTheme.typography.bodyMedium.copy(
+                            fontFamily = LocalAppFonts.current.body,
+                            color = if (rule.font.isNullOrBlank()) {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            } else {
+                                MaterialTheme.colorScheme.onSurface
                             },
+                        ),
+                    )
+                    Spacer(modifier = Modifier.width(AppSpacing.sm))
+                    OutlinedButton(onClick = onPickFont, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.highlight_rule_pick)) }
+                }
+                Spacer(modifier = Modifier.height(AppSpacing.xs))
+                FieldTip(stringResource(R.string.highlight_rule_font_tip))
+
+                Spacer(modifier = Modifier.height(AppSpacing.md))
+                FieldLabel(stringResource(R.string.highlight_rule_text_color))
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                ColorField(
+                    color = rule.textColor,
+                    text = texts.textColor,
+                    onTextChange = { onTextsChange(texts.copy(textColor = it)) },
+                    onPick = { onPickColor(HighlightRuleColorTarget.Text, rule.textColor ?: Color.Black.toArgb()) },
+                )
+
+                Spacer(modifier = Modifier.height(AppSpacing.md))
+                FieldLabel(stringResource(R.string.highlight_rule_underline_color))
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                ColorField(
+                    color = rule.underlineColor,
+                    text = texts.underlineColor,
+                    onTextChange = { onTextsChange(texts.copy(underlineColor = it)) },
+                    onPick = {
+                        onPickColor(
+                            HighlightRuleColorTarget.Underline,
+                            rule.underlineColor ?: Color.Black.toArgb(),
                         )
+                    },
+                )
 
-                        Spacer(modifier = Modifier.height(AppSpacing.md))
-                        FieldLabel(stringResource(R.string.highlight_rule_underline_mode))
-                        Spacer(modifier = Modifier.height(AppSpacing.sm))
-                        M3Select(
-                            value = underlineOptions[rule.underlineMode.coerceIn(0, 8)],
-                            expanded = openSelect == SelectKey.UnderlineMode,
-                            onExpandedChange = { openSelect = if (it) SelectKey.UnderlineMode else null },
-                            modifier = Modifier.fillMaxWidth(),
-                        ) { dismiss ->
-                            underlineOptions.forEachIndexed { index, label ->
-                                DropdownMenuItem(onClick = {
-                                        dismiss()
-                                        onRuleChange(rule.copy(underlineMode = index))
-                                    }, text = { Text(text = label) })
-                            }
-                        }
+                Spacer(modifier = Modifier.height(AppSpacing.md))
+                FieldLabel(stringResource(R.string.highlight_rule_underline_mode))
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                M3Select(
+                    value = underlineOptions[rule.underlineMode.coerceIn(0, 8)],
+                    expanded = openSelect == SelectKey.UnderlineMode,
+                    onExpandedChange = { openSelect = if (it) SelectKey.UnderlineMode else null },
+                    modifier = Modifier.fillMaxWidth(),
+                ) { dismiss ->
+                    underlineOptions.forEachIndexed { index, label ->
+                        DropdownMenuItem(onClick = {
+                            dismiss()
+                            onRuleChange(rule.copy(underlineMode = index))
+                        }, text = { Text(text = label) })
+                    }
+                }
 
-                        Spacer(modifier = Modifier.height(AppSpacing.md))
-                        FieldLabel(stringResource(R.string.highlight_rule_underline_width_label))
-                        Spacer(modifier = Modifier.height(AppSpacing.sm))
-                        StepperField(
-                            text = texts.underlineWidth,
-                            placeholder = "1.0",
-                            unit = "dp",
-                            step = 0.5f,
-                            range = 0.1f..10f,
-                            fallback = 1f,
-                            fractionDigits = 1,
-                            onTextChange = { onTextsChange(texts.copy(underlineWidth = it)) },
-                        )
+                Spacer(modifier = Modifier.height(AppSpacing.md))
+                FieldLabel(stringResource(R.string.highlight_rule_underline_width_label))
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                StepperField(
+                    text = texts.underlineWidth,
+                    placeholder = "1.0",
+                    unit = "dp",
+                    step = 0.5f,
+                    range = 0.1f..10f,
+                    fallback = 1f,
+                    fractionDigits = 1,
+                    onTextChange = { onTextsChange(texts.copy(underlineWidth = it)) },
+                )
 
-                        Spacer(modifier = Modifier.height(AppSpacing.sm))
-                        FieldLabel(stringResource(R.string.highlight_rule_underline_offset_label))
-                        Spacer(modifier = Modifier.height(AppSpacing.sm))
-                        StepperField(
-                            text = texts.underlineOffset,
-                            placeholder = "2",
-                            unit = "dp",
-                            step = 1f,
-                            range = 0f..20f,
-                            fallback = 2f,
-                            fractionDigits = 0,
-                            onTextChange = { onTextsChange(texts.copy(underlineOffset = it)) },
-                        )
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                FieldLabel(stringResource(R.string.highlight_rule_underline_offset_label))
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                StepperField(
+                    text = texts.underlineOffset,
+                    placeholder = "2",
+                    unit = "dp",
+                    step = 1f,
+                    range = 0f..20f,
+                    fallback = 2f,
+                    fractionDigits = 0,
+                    onTextChange = { onTextsChange(texts.copy(underlineOffset = it)) },
+                )
 
-                        // SVG 路径只在「自定义 SVG」这一档出现，与旧版 ll_svg_path 的显隐口径一致
-                        if (rule.underlineMode == 5) {
-                            Spacer(modifier = Modifier.height(AppSpacing.md))
-                            FieldLabel(stringResource(R.string.highlight_rule_svg_path_label))
-                            Spacer(modifier = Modifier.height(AppSpacing.sm))
-                            OutlinedTextField(value = texts.svgPath, onValueChange = { onTextsChange(texts.copy(svgPath = it)) }, modifier = Modifier.fillMaxWidth(), singleLine = false, maxLines = 3, placeholder = { Text(text = stringResource(R.string.highlight_rule_svg_path_hint)) })
-                            Spacer(modifier = Modifier.height(AppSpacing.xs))
-                            FieldTip(stringResource(R.string.highlight_rule_svg_path_tip))
-                        }
+                // SVG 路径只在「自定义 SVG」这一档出现，与旧版 ll_svg_path 的显隐口径一致
+                if (rule.underlineMode == 5) {
+                    Spacer(modifier = Modifier.height(AppSpacing.md))
+                    FieldLabel(stringResource(R.string.highlight_rule_svg_path_label))
+                    Spacer(modifier = Modifier.height(AppSpacing.sm))
+                    OutlinedTextField(value = texts.svgPath, onValueChange = { onTextsChange(texts.copy(svgPath = it)) }, modifier = Modifier.fillMaxWidth(), singleLine = false, maxLines = 3, placeholder = { Text(text = stringResource(R.string.highlight_rule_svg_path_hint)) })
+                    Spacer(modifier = Modifier.height(AppSpacing.xs))
+                    FieldTip(stringResource(R.string.highlight_rule_svg_path_tip))
+                }
 
-                        Spacer(modifier = Modifier.height(AppSpacing.md))
-                        FieldLabel(stringResource(R.string.highlight_rule_bg_label))
-                        Spacer(modifier = Modifier.height(AppSpacing.sm))
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            BgSwatch(
-                                bgImage = rule.bgImage,
-                                bgColor = rule.bgColor,
-                                onPick = {
-                                    onPickColor(
-                                        HighlightRuleColorTarget.Background,
-                                        rule.bgColor ?: Color.Black.toArgb(),
-                                    )
-                                },
+                Spacer(modifier = Modifier.height(AppSpacing.md))
+                FieldLabel(stringResource(R.string.highlight_rule_bg_label))
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    BgSwatch(
+                        bgImage = rule.bgImage,
+                        bgColor = rule.bgColor,
+                        onPick = {
+                            onPickColor(
+                                HighlightRuleColorTarget.Background,
+                                rule.bgColor ?: Color.Black.toArgb(),
                             )
-                            Spacer(modifier = Modifier.width(AppSpacing.sm))
-                            OutlinedTextField(value = texts.bgImage, onValueChange = { onTextsChange(texts.copy(bgImage = it)) }, modifier = Modifier.weight(1f), placeholder = { Text(text = stringResource(R.string.highlight_rule_bg_hint)) })
-                            Spacer(modifier = Modifier.width(AppSpacing.sm))
-                            OutlinedButton(onClick = onPickBgImage, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.highlight_rule_pick)) }
-                        }
-                        Spacer(modifier = Modifier.height(AppSpacing.xs))
-                        FieldTip(stringResource(R.string.highlight_rule_bg_tip))
+                        },
+                    )
+                    Spacer(modifier = Modifier.width(AppSpacing.sm))
+                    OutlinedTextField(value = texts.bgImage, onValueChange = { onTextsChange(texts.copy(bgImage = it)) }, modifier = Modifier.weight(1f), placeholder = { Text(text = stringResource(R.string.highlight_rule_bg_hint)) })
+                    Spacer(modifier = Modifier.width(AppSpacing.sm))
+                    OutlinedButton(onClick = onPickBgImage, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.highlight_rule_pick)) }
+                }
+                Spacer(modifier = Modifier.height(AppSpacing.xs))
+                FieldTip(stringResource(R.string.highlight_rule_bg_tip))
 
-                        Spacer(modifier = Modifier.height(AppSpacing.md))
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            FieldLabel(stringResource(R.string.highlight_rule_bg_fit_label))
-                            Spacer(modifier = Modifier.width(AppSpacing.md))
-                            M3Select(
-                                value = fitOptions[rule.bgImageFit.coerceIn(0, 3)],
-                                expanded = openSelect == SelectKey.BgFit,
-                                onExpandedChange = { openSelect = if (it) SelectKey.BgFit else null },
-                                modifier = Modifier.weight(1f),
-                            ) { dismiss ->
-                                fitOptions.forEachIndexed { index, label ->
-                                    DropdownMenuItem(onClick = {
-                                            dismiss()
-                                            onRuleChange(rule.copy(bgImageFit = index))
-                                        }, text = { Text(text = label) })
-                                }
-                            }
-                        }
-
-                        // 九宫格调整入口：适配方式为九宫格且已设背景图时才出现
-                        if (rule.bgImageFit == 3 && !rule.bgImage.isNullOrBlank()) {
-                            Spacer(modifier = Modifier.height(AppSpacing.sm))
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clip(RoundedCornerShape(appRadius()))
-                                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                                    .clickable { onOpenNineSlice() }
-                                    .padding(horizontal = AppSpacing.md, vertical = AppSpacing.sm),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                FieldLabel(stringResource(R.string.highlight_rule_np_title))
-                                Spacer(modifier = Modifier.width(AppSpacing.sm))
-                                Text(
-                                    text = nineSliceSummary(rule),
-                                    style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
-                                    modifier = Modifier.weight(1f),
-                                )
-                                Text(
-                                    text = stringResource(R.string.highlight_rule_np_adjust),
-                                    style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface).copy(
-                                        color = MaterialTheme.colorScheme.primary,
-                                    ),
-                                )
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(AppSpacing.md))
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            FieldLabel(stringResource(R.string.highlight_rule_bg_scale_label))
-                            Spacer(modifier = Modifier.width(AppSpacing.md))
-                            Slider(
-                                value = rule.bgImageScale.coerceIn(0.1f, 5f),
-                                // 旧版 SeekBar 是 50 格 = 0.1 倍一格，连续拖动也按 0.1 取整
-                                onValueChange = {
-                                    onRuleChange(
-                                        rule.copy(bgImageScale = ((it * 10f).roundToInt() / 10f).coerceIn(0.1f, 5f)),
-                                    )
-                                },
-                                modifier = Modifier.weight(1f),
-                                valueRange = 0.1f..5f,
-                            )
-                            Spacer(modifier = Modifier.width(AppSpacing.sm))
-                            Text(
-                                text = "${rule.bgImageScale.coerceIn(0.1f, 5f).formatNumber()}x",
-                                style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface).copy(textAlign = TextAlign.Center),
-                                modifier = Modifier.width(40.dp),
-                            )
+                Spacer(modifier = Modifier.height(AppSpacing.md))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    FieldLabel(stringResource(R.string.highlight_rule_bg_fit_label))
+                    Spacer(modifier = Modifier.width(AppSpacing.md))
+                    M3Select(
+                        value = fitOptions[rule.bgImageFit.coerceIn(0, 3)],
+                        expanded = openSelect == SelectKey.BgFit,
+                        onExpandedChange = { openSelect = if (it) SelectKey.BgFit else null },
+                        modifier = Modifier.weight(1f),
+                    ) { dismiss ->
+                        fitOptions.forEachIndexed { index, label ->
+                            DropdownMenuItem(onClick = {
+                                dismiss()
+                                onRuleChange(rule.copy(bgImageFit = index))
+                            }, text = { Text(text = label) })
                         }
                     }
+                }
 
+                // 九宫格调整入口：适配方式为九宫格且已设背景图时才出现
+                if (rule.bgImageFit == 3 && !rule.bgImage.isNullOrBlank()) {
+                    Spacer(modifier = Modifier.height(AppSpacing.sm))
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(appRadius()))
+                            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                            .clickable { onOpenNineSlice() }
+                            .padding(horizontal = AppSpacing.md, vertical = AppSpacing.sm),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        FieldLabel(stringResource(R.string.highlight_rule_np_title))
+                        Spacer(modifier = Modifier.width(AppSpacing.sm))
+                        Text(
+                            text = nineSliceSummary(rule),
+                            style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                            modifier = Modifier.weight(1f),
+                        )
+                        Text(
+                            text = stringResource(R.string.highlight_rule_np_adjust),
+                            style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface).copy(
+                                color = MaterialTheme.colorScheme.primary,
+                            ),
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(AppSpacing.md))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    FieldLabel(stringResource(R.string.highlight_rule_bg_scale_label))
+                    Spacer(modifier = Modifier.width(AppSpacing.md))
+                    Slider(
+                        value = rule.bgImageScale.coerceIn(0.1f, 5f),
+                        // 旧版 SeekBar 是 50 格 = 0.1 倍一格，连续拖动也按 0.1 取整
+                        onValueChange = {
+                            onRuleChange(
+                                rule.copy(bgImageScale = ((it * 10f).roundToInt() / 10f).coerceIn(0.1f, 5f)),
+                            )
+                        },
+                        modifier = Modifier.weight(1f),
+                        valueRange = 0.1f..5f,
+                    )
+                    Spacer(modifier = Modifier.width(AppSpacing.sm))
+                    Text(
+                        text = "${rule.bgImageScale.coerceIn(0.1f, 5f).formatNumber()}x",
+                        style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface).copy(textAlign = TextAlign.Center),
+                        modifier = Modifier.width(40.dp),
+                    )
+                }
+            }
         }
     }
 }
@@ -789,7 +779,6 @@ private fun ColorField(
 /** 纯色块：无值时退到 muted 底 + border 描边，不写死灰度常量 */
 @Composable
 private fun ColorSwatch(color: Int?, modifier: Modifier = Modifier, size: Dp = 26.dp) {
-
     val shape = RoundedCornerShape(8.dp)
     Box(
         modifier = modifier
@@ -906,25 +895,23 @@ private fun SpacingCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
-
-                    Column(modifier = Modifier.fillMaxWidth()) {
-                        FieldLabel(stringResource(R.string.highlight_rule_letter_spacing_label))
-                        Spacer(modifier = Modifier.height(AppSpacing.xs))
-                        FieldTip(stringResource(R.string.highlight_rule_letter_spacing_tip))
-                        Spacer(modifier = Modifier.height(AppSpacing.sm))
-                        SpacingRow(
-                            label = stringResource(R.string.highlight_rule_letter_spacing_before),
-                            text = texts.letterSpacingBefore,
-                            onTextChange = { onTextsChange(texts.copy(letterSpacingBefore = it)) },
-                        )
-                        Spacer(modifier = Modifier.height(AppSpacing.xs))
-                        SpacingRow(
-                            label = stringResource(R.string.highlight_rule_letter_spacing_after),
-                            text = texts.letterSpacingAfter,
-                            onTextChange = { onTextsChange(texts.copy(letterSpacingAfter = it)) },
-                        )
-                    }
-
+            Column(modifier = Modifier.fillMaxWidth()) {
+                FieldLabel(stringResource(R.string.highlight_rule_letter_spacing_label))
+                Spacer(modifier = Modifier.height(AppSpacing.xs))
+                FieldTip(stringResource(R.string.highlight_rule_letter_spacing_tip))
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                SpacingRow(
+                    label = stringResource(R.string.highlight_rule_letter_spacing_before),
+                    text = texts.letterSpacingBefore,
+                    onTextChange = { onTextsChange(texts.copy(letterSpacingBefore = it)) },
+                )
+                Spacer(modifier = Modifier.height(AppSpacing.xs))
+                SpacingRow(
+                    label = stringResource(R.string.highlight_rule_letter_spacing_after),
+                    text = texts.letterSpacingAfter,
+                    onTextChange = { onTextsChange(texts.copy(letterSpacingAfter = it)) },
+                )
+            }
         }
     }
 }
@@ -968,35 +955,33 @@ private fun LineSpacingCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
-
-                    Column(modifier = Modifier.fillMaxWidth()) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text(
-                                text = stringResource(R.string.highlight_rule_line_spacing_label),
-                                style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
-                                modifier = Modifier.weight(1f),
-                            )
-                            Switch(checked = rule.lineSpacingEnabled, onCheckedChange = { onRuleChange(rule.copy(lineSpacingEnabled = it)) })
-                        }
-                        Spacer(modifier = Modifier.height(AppSpacing.xs))
-                        FieldTip(stringResource(R.string.highlight_rule_line_spacing_tip))
-                        Spacer(modifier = Modifier.height(AppSpacing.sm))
-                        SpacingRow(
-                            label = stringResource(R.string.highlight_rule_line_spacing_top),
-                            text = texts.lineSpacingTop,
-                            onTextChange = { onTextsChange(texts.copy(lineSpacingTop = it)) },
-                        )
-                        Spacer(modifier = Modifier.height(AppSpacing.xs))
-                        SpacingRow(
-                            label = stringResource(R.string.highlight_rule_line_spacing_bottom),
-                            text = texts.lineSpacingBottom,
-                            onTextChange = { onTextsChange(texts.copy(lineSpacingBottom = it)) },
-                        )
-                    }
-
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = stringResource(R.string.highlight_rule_line_spacing_label),
+                        style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
+                        modifier = Modifier.weight(1f),
+                    )
+                    Switch(checked = rule.lineSpacingEnabled, onCheckedChange = { onRuleChange(rule.copy(lineSpacingEnabled = it)) })
+                }
+                Spacer(modifier = Modifier.height(AppSpacing.xs))
+                FieldTip(stringResource(R.string.highlight_rule_line_spacing_tip))
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                SpacingRow(
+                    label = stringResource(R.string.highlight_rule_line_spacing_top),
+                    text = texts.lineSpacingTop,
+                    onTextChange = { onTextsChange(texts.copy(lineSpacingTop = it)) },
+                )
+                Spacer(modifier = Modifier.height(AppSpacing.xs))
+                SpacingRow(
+                    label = stringResource(R.string.highlight_rule_line_spacing_bottom),
+                    text = texts.lineSpacingBottom,
+                    onTextChange = { onTextsChange(texts.copy(lineSpacingBottom = it)) },
+                )
+            }
         }
     }
 }
@@ -1016,21 +1001,19 @@ private fun PreviewCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
-
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .onGloballyPositioned {
-                                onBottomInContent(it.positionInParent().y + it.size.height)
-                            },
-                    ) {
-                        FieldLabel(stringResource(R.string.highlight_rule_preview_label))
-                        Spacer(modifier = Modifier.height(AppSpacing.sm))
-                        OutlinedTextField(value = texts.sampleText, onValueChange = { onTextsChange(texts.copy(sampleText = it)) }, modifier = Modifier.fillMaxWidth(), singleLine = false, maxLines = 4, placeholder = { Text(text = stringResource(R.string.highlight_rule_preview_tip)) })
-                        Spacer(modifier = Modifier.height(AppSpacing.sm))
-                        RulePreview(rule = rule)
-                    }
-
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .onGloballyPositioned {
+                        onBottomInContent(it.positionInParent().y + it.size.height)
+                    },
+            ) {
+                FieldLabel(stringResource(R.string.highlight_rule_preview_label))
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                OutlinedTextField(value = texts.sampleText, onValueChange = { onTextsChange(texts.copy(sampleText = it)) }, modifier = Modifier.fillMaxWidth(), singleLine = false, maxLines = 4, placeholder = { Text(text = stringResource(R.string.highlight_rule_preview_tip)) })
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                RulePreview(rule = rule)
+            }
         }
     }
 }
@@ -1038,7 +1021,6 @@ private fun PreviewCard(
 /** 悬浮预览：原卡滑出视口时贴在滚动区底部，内容与卡片里那份同源 */
 @Composable
 private fun FloatingPreview(rule: HighlightRule) {
-
     OutlinedCard(
         modifier = Modifier
             .fillMaxWidth()
@@ -1047,16 +1029,14 @@ private fun FloatingPreview(rule: HighlightRule) {
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
-
-                    Column(modifier = Modifier.fillMaxWidth()) {
-                        Text(
-                            text = stringResource(R.string.highlight_rule_preview_floating),
-                            style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
-                        )
-                        Spacer(modifier = Modifier.height(AppSpacing.xs))
-                        RulePreview(rule = rule, minHeight = 56.dp)
-                    }
-
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    text = stringResource(R.string.highlight_rule_preview_floating),
+                    style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
+                )
+                Spacer(modifier = Modifier.height(AppSpacing.xs))
+                RulePreview(rule = rule, minHeight = 56.dp)
+            }
         }
     }
 }

@@ -47,9 +47,7 @@ class ContentEditDialog : BaseContentEditDialog() {
     private var editingChapter by mutableStateOf<BookChapter?>(null)
     private var titleDraft by mutableStateOf("")
 
-    override fun getTitle(): CharSequence {
-        return ReadBook.curTextChapter?.title ?: getString(R.string.edit_content)
-    }
+    override fun getTitle(): CharSequence = ReadBook.curTextChapter?.title ?: getString(R.string.edit_content)
 
     override fun getSourceType(): String = "chapterContent"
 
@@ -171,8 +169,10 @@ class ContentEditDialog : BaseContentEditDialog() {
                 if (reset) {
                     content = null
                     BookHelp.delContent(book, chapter)
-                    if (!book.isLocal) ReadBook.bookSource?.let { bookSource ->
-                        WebBook.getContentAwait(bookSource, book, chapter)
+                    if (!book.isLocal) {
+                        ReadBook.bookSource?.let { bookSource ->
+                            WebBook.getContentAwait(bookSource, book, chapter)
+                        }
                     }
                 }
 
@@ -180,9 +180,9 @@ class ContentEditDialog : BaseContentEditDialog() {
                 val bookSource = ReadBook.bookSource
                 if (bookSource != null && bookSource.nextPageLazyLoad) {
                     val textChapter = ReadBook.curTextChapter
-                    if (textChapter != null
-                        && textChapter.chapter.index == chapter.index
-                        && !textChapter.isFullyLoaded()
+                    if (textChapter != null &&
+                        textChapter.chapter.index == chapter.index &&
+                        !textChapter.isFullyLoaded()
                     ) {
                         return@execute "[已开启下一页懒加载，加载完成后可编辑]"
                     }

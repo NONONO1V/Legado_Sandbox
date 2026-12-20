@@ -85,7 +85,8 @@ import splitties.systemservices.wifiManager
 /**
  * 朗读服务
  */
-abstract class BaseReadAloudService : BaseService(),
+abstract class BaseReadAloudService :
+    BaseService(),
     AudioManager.OnAudioFocusChangeListener {
 
     companion object {
@@ -115,7 +116,7 @@ abstract class BaseReadAloudService : BaseService(),
         var lastTtsChapterIndex: Int = -1
             private set
 
-        //多线程变量可见性，Kotlin1.9+支持
+        // 多线程变量可见性，Kotlin1.9+支持
         @Volatile
         @JvmStatic
         var activeChapterIndex: Int = -1
@@ -161,13 +162,9 @@ abstract class BaseReadAloudService : BaseService(),
         var pendingChapterSwitchIndex: Int? = null
             private set
 
-        fun isPlay(): Boolean {
-            return isRun && !pause
-        }
+        fun isPlay(): Boolean = isRun && !pause
 
-        fun isActiveBook(bookUrl: String?): Boolean {
-            return isRun && !bookUrl.isNullOrEmpty() && activeBookUrl == bookUrl
-        }
+        fun isActiveBook(bookUrl: String?): Boolean = isRun && !bookUrl.isNullOrEmpty() && activeBookUrl == bookUrl
 
         fun markPendingChapterSwitch(chapterIndex: Int) {
             if (isRun) {
@@ -175,9 +172,7 @@ abstract class BaseReadAloudService : BaseService(),
             }
         }
 
-        fun hasPendingChapterSwitch(): Boolean {
-            return pendingChapterSwitchIndex != null
-        }
+        fun hasPendingChapterSwitch(): Boolean = pendingChapterSwitchIndex != null
 
         fun shouldIgnoreProgressSync(currentChapterIndex: Int, ttsChapterIndex: Int): Boolean {
             val pendingIndex = pendingChapterSwitchIndex ?: return false
@@ -197,7 +192,6 @@ abstract class BaseReadAloudService : BaseService(),
         }
 
         private const val TAG = "BaseReadAloudService"
-
     }
 
     private fun captureSessionFromForeground() {
@@ -246,16 +240,12 @@ abstract class BaseReadAloudService : BaseService(),
             ?: activeChapterTitle
     }
 
-    private fun nextChapterUrl(book: Book, chapter: BookChapter): String? {
-        return appDb.bookChapterDao.getChapter(book.bookUrl, chapter.index + 1)?.url
-    }
+    private fun nextChapterUrl(book: Book, chapter: BookChapter): String? = appDb.bookChapterDao.getChapter(book.bookUrl, chapter.index + 1)?.url
 
-    private fun getCachedNextSessionTextChapter(chapterIndex: Int): TextChapter? {
-        return if (cachedNextTextChapterIndex == chapterIndex) {
-            cachedNextTextChapter
-        } else {
-            null
-        }
+    private fun getCachedNextSessionTextChapter(chapterIndex: Int): TextChapter? = if (cachedNextTextChapterIndex == chapterIndex) {
+        cachedNextTextChapter
+    } else {
+        null
     }
 
     private fun cacheNextSessionTextChapter(chapterIndex: Int, textChapter: TextChapter?) {
@@ -273,7 +263,7 @@ abstract class BaseReadAloudService : BaseService(),
         val candidates = listOf(
             ReadBook.curTextChapter,
             ReadBook.nextTextChapter,
-            ReadBook.prevTextChapter
+            ReadBook.prevTextChapter,
         )
         return candidates.firstOrNull {
             it?.chapter?.index == chapterIndex && it.isCompleted
@@ -301,7 +291,7 @@ abstract class BaseReadAloudService : BaseService(),
         val displayTitle = chapter.getDisplayTitle(
             contentProcessor.getTitleReplaceRules(),
             book.getUseReplaceRule(),
-            replaceBook = book.toReplaceBook()
+            replaceBook = book.toReplaceBook(),
         )
         val contents = contentProcessor.getContent(book, chapter, rawContent, includeTitle = false)
         currentCoroutineContext().ensureActive()
@@ -311,7 +301,7 @@ abstract class BaseReadAloudService : BaseService(),
             chapter,
             displayTitle,
             contents,
-            sessionChapterSize
+            sessionChapterSize,
         )
         for (page in textChapter.layoutChannel) {
             currentCoroutineContext().ensureActive()
@@ -419,7 +409,7 @@ abstract class BaseReadAloudService : BaseService(),
         nowSpeak = textChapter.getParagraphNum(readAloudNumber + 1, readAloudByPage) - 1
         if (!readAloudByPage && startPos == 0 && !toLast) {
             pos = page.chapterPosition -
-                    textChapter.paragraphs[nowSpeak].chapterPosition
+                textChapter.paragraphs[nowSpeak].chapterPosition
         }
         if (toLast) {
             toLast = false
@@ -427,7 +417,7 @@ abstract class BaseReadAloudService : BaseService(),
             nowSpeak = contentList.lastIndex
             if (page.paragraphs.size == 1) {
                 pos = page.chapterPosition -
-                        textChapter.paragraphs[nowSpeak].chapterPosition
+                    textChapter.paragraphs[nowSpeak].chapterPosition
             }
         }
         paragraphStartPos = pos
@@ -555,7 +545,8 @@ abstract class BaseReadAloudService : BaseService(),
         observeSharedPreferences { _, key ->
             when (key) {
                 PreferKey.ignoreAudioFocus,
-                PreferKey.pauseReadAloudWhilePhoneCalls -> {
+                PreferKey.pauseReadAloudWhilePhoneCalls,
+                -> {
                     initPhoneStateListener()
                 }
             }
@@ -606,7 +597,7 @@ abstract class BaseReadAloudService : BaseService(),
             IntentAction.play -> newReadAloud(
                 intent.getBooleanExtra("play", true),
                 intent.getIntExtra("pageIndex", ReadBook.durPageIndex),
-                intent.getIntExtra("startPos", 0)
+                intent.getIntExtra("startPos", 0),
             )
 
             IntentAction.pause -> pauseReadAloud()
@@ -740,8 +731,8 @@ abstract class BaseReadAloudService : BaseService(),
                     val paragraphs = it.getParagraphs(true)
                     if (!paragraphs[nowSpeak].isParagraphEnd) readAloudNumber--
                 }
-                if (pageIndex + 1 < it.pageSize
-                    && readAloudNumber >= it.getReadLength(pageIndex + 1)
+                if (pageIndex + 1 < it.pageSize &&
+                    readAloudNumber >= it.getReadLength(pageIndex + 1)
                 ) {
                     pageIndex++
                 }
@@ -839,9 +830,9 @@ abstract class BaseReadAloudService : BaseService(),
                 .addCustomAction(
                     "ACTION_ADD_TIMER",
                     getString(R.string.set_timer),
-                    R.drawable.ic_time_add_24dp
+                    R.drawable.ic_time_add_24dp,
                 )
-                .build()
+                .build(),
         )
     }
 
@@ -852,7 +843,7 @@ abstract class BaseReadAloudService : BaseService(),
     private fun initMediaSession() {
         mediaSessionCompat.setFlags(
             MediaSessionCompat.FLAG_HANDLES_MEDIA_BUTTONS or
-                    MediaSessionCompat.FLAG_HANDLES_TRANSPORT_CONTROLS
+                MediaSessionCompat.FLAG_HANDLES_TRANSPORT_CONTROLS,
         )
         mediaSessionCompat.setCallback(object : MediaSessionCompat.Callback() {
             override fun onPlay() {
@@ -887,14 +878,13 @@ abstract class BaseReadAloudService : BaseService(),
                 if (action == "ACTION_ADD_TIMER") addTimer()
             }
 
-            override fun onMediaButtonEvent(mediaButtonEvent: Intent): Boolean {
-                return MediaButtonReceiver.handleIntent(
-                    this@BaseReadAloudService, mediaButtonEvent
-                )
-            }
+            override fun onMediaButtonEvent(mediaButtonEvent: Intent): Boolean = MediaButtonReceiver.handleIntent(
+                this@BaseReadAloudService,
+                mediaButtonEvent,
+            )
         })
         mediaSessionCompat.setMediaButtonReceiver(
-            broadcastPendingIntent<MediaButtonReceiver>(Intent.ACTION_MEDIA_BUTTON)
+            broadcastPendingIntent<MediaButtonReceiver>(Intent.ACTION_MEDIA_BUTTON),
         )
         mediaSessionCompat.isActive = true
     }
@@ -904,11 +894,11 @@ abstract class BaseReadAloudService : BaseService(),
             pause -> getString(R.string.read_aloud_pause)
             timeMinute > 0 -> getString(
                 R.string.read_aloud_timer,
-                timeMinute
+                timeMinute,
             )
             chapterCount > 0 -> getString(
                 R.string.read_aloud_timer_chapter,
-                chapterCount
+                chapterCount,
             )
             else -> getString(R.string.read_aloud_t)
         }
@@ -986,18 +976,19 @@ abstract class BaseReadAloudService : BaseService(),
             pause -> getString(R.string.read_aloud_pause)
             timeMinute > 0 -> getString(
                 R.string.read_aloud_timer,
-                timeMinute
+                timeMinute,
             )
             chapterCount > 0 -> getString(
                 R.string.read_aloud_timer_chapter,
-                chapterCount
+                chapterCount,
             )
             else -> getString(R.string.read_aloud_t)
         }
         nTitle += ": ${activeBookName ?: getString(R.string.read_aloud)}"
         var nSubtitle = activeChapterTitle
-        if (nSubtitle.isNullOrBlank())
+        if (nSubtitle.isNullOrBlank()) {
             nSubtitle = getString(R.string.read_aloud_s)
+        }
         val builder = NotificationCompat
             .Builder(this, AppConst.channelIdReadAloud)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
@@ -1012,7 +1003,7 @@ abstract class BaseReadAloudService : BaseService(),
             .setContentIntent(
                 activityPendingIntent<ReadBookActivity>("activity") {
                     activeBookUrl?.let { putExtra("bookUrl", it) }
-                }
+                },
             )
             .setVibrate(null)
             .setSound(null)
@@ -1022,39 +1013,40 @@ abstract class BaseReadAloudService : BaseService(),
         builder.addAction(
             R.drawable.ic_skip_previous,
             getString(R.string.previous_chapter),
-            aloudServicePendingIntent(IntentAction.prev)
+            aloudServicePendingIntent(IntentAction.prev),
         )
         if (pause) {
             builder.addAction(
                 R.drawable.ic_play_24dp,
                 getString(R.string.resume),
-                aloudServicePendingIntent(IntentAction.resume)
+                aloudServicePendingIntent(IntentAction.resume),
             )
         } else {
             builder.addAction(
                 R.drawable.ic_pause_24dp,
                 getString(R.string.pause),
-                aloudServicePendingIntent(IntentAction.pause)
+                aloudServicePendingIntent(IntentAction.pause),
             )
         }
         builder.addAction(
             R.drawable.ic_skip_next,
             getString(R.string.next_chapter),
-            aloudServicePendingIntent(IntentAction.next)
+            aloudServicePendingIntent(IntentAction.next),
         )
         builder.addAction(
             R.drawable.ic_stop_black_24dp,
             getString(R.string.stop),
-            aloudServicePendingIntent(IntentAction.stop)
+            aloudServicePendingIntent(IntentAction.stop),
         )
         builder.addAction(
             R.drawable.ic_time_add_24dp,
             getString(R.string.set_timer),
-            aloudServicePendingIntent(IntentAction.addTimer)
+            aloudServicePendingIntent(IntentAction.addTimer),
         )
-        builder.setStyle(androidx.media.app.NotificationCompat.MediaStyle()
-            .setShowActionsInCompactView(0, 1, 2)
-            .setMediaSession(mediaSessionCompat.sessionToken)
+        builder.setStyle(
+            androidx.media.app.NotificationCompat.MediaStyle()
+                .setShowActionsInCompactView(0, 1, 2)
+                .setMediaSession(mediaSessionCompat.sessionToken),
         )
         return builder
     }
@@ -1070,7 +1062,7 @@ abstract class BaseReadAloudService : BaseService(),
                 startForeground(NotificationId.ReadAloudService, notification.build())
             } catch (e: Exception) {
                 AppLog.put("创建朗读通知出错,${e.localizedMessage}", e, true)
-                //创建通知出错不结束服务就会崩溃,服务必须绑定通知
+                // 创建通知出错不结束服务就会崩溃,服务必须绑定通知
                 stopSelf()
             }
         }
@@ -1086,8 +1078,8 @@ abstract class BaseReadAloudService : BaseService(),
     open fun nextChapter() {
         AppLog.putDebug("${ReadBook.curTextChapter?.chapter?.title} 朗读结束跳转下一章并朗读")
         resumeReadAloudInternal()
-        AppLog.putDebug("${activeChapterTitle} 朗读结束跳转下一章并朗读")
-        
+        AppLog.putDebug("$activeChapterTitle 朗读结束跳转下一章并朗读")
+
         // 检查章节定时：如果设置了章节定时，每次切换到下一章时减少计数
         if (chapterCount > 0) {
             chapterCount--
@@ -1099,7 +1091,7 @@ abstract class BaseReadAloudService : BaseService(),
                 return
             }
         }
-        
+
         changeChapter((sessionBook?.durChapterIndex ?: return) + 1, toLastParagraph = false)
     }
 
@@ -1179,5 +1171,4 @@ abstract class BaseReadAloudService : BaseService(),
             }
         }
     }
-
 }

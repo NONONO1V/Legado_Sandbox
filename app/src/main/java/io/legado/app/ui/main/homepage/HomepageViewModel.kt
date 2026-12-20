@@ -8,9 +8,7 @@ import io.legado.app.base.BaseViewModel
 import io.legado.app.data.appDb
 import io.legado.app.data.entities.BookSource
 import io.legado.app.data.entities.BookSourceExploreLite
-import io.legado.app.data.entities.RssArticle
 import io.legado.app.data.entities.RssSource
-import io.legado.app.data.entities.RssSourceLite
 import io.legado.app.data.entities.SearchBook
 import io.legado.app.data.repository.HomepageModulesRepository
 import io.legado.app.domain.gateway.HomepageModulesGateway
@@ -29,7 +27,6 @@ import io.legado.app.help.source.sortUrls
 import io.legado.app.model.rss.Rss
 import io.legado.app.utils.GSON
 import io.legado.app.utils.fromJsonArray
-import io.legado.app.utils.fromJsonObject
 import io.legado.app.utils.stackTraceStr
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -39,7 +36,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -81,7 +77,7 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
         val layout: Int,
         val preload: Int,
         val sets: List<HomepageSourceManageUi>,
-        val tabIndex: Int
+        val tabIndex: Int,
     )
 
     companion object {
@@ -91,8 +87,10 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
 
         /** 将自定义集 ID 转换为 URL 格式 */
         fun customSetUrl(id: String) = "$CUSTOM_SET_URL_PREFIX$id"
+
         /** 判断 URL 是否为自定义集 */
         fun isCustomSetUrl(url: String) = url.startsWith(CUSTOM_SET_URL_PREFIX)
+
         /** 从 URL 中提取自定义集 ID */
         fun customSetIdFromUrl(url: String): String = url.removePrefix(CUSTOM_SET_URL_PREFIX)
 
@@ -100,15 +98,12 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
          * 判断模块是否为无限流类型（瀑布流或无限网格）
          * 无限流模块每个集仅允许存在一个
          */
-        fun isInfinite(type: String?, layoutConfig: String?): Boolean {
-            return type == HomepageModuleType.Waterfall.key
-                    || type == HomepageModuleType.InfiniteGrid.key
-        }
+        fun isInfinite(type: String?, layoutConfig: String?): Boolean = type == HomepageModuleType.Waterfall.key ||
+            type == HomepageModuleType.InfiniteGrid.key
 
         /** 从书源的 homepageModules JSON 解析模块定义列表 */
-        private fun parseModuleDefs(sourceUrl: String, json: String): List<ModuleDef> =
-            GSON.fromJsonArray<ModuleDef>(json).getOrDefault(emptyList())
-                .map { it.copy(sourceUrl = sourceUrl) }
+        private fun parseModuleDefs(sourceUrl: String, json: String): List<ModuleDef> = GSON.fromJsonArray<ModuleDef>(json).getOrDefault(emptyList())
+            .map { it.copy(sourceUrl = sourceUrl) }
 
         /** 计算 JSON 字符串的 MD5 哈希值，用于增量同步的变更检测 */
         private fun jsonHash(json: String): String {
@@ -138,9 +133,9 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
 
     private val loadJobs = ConcurrentHashMap<String, Job>()
 
-
     private val _isRefreshing = MutableStateFlow(false)
     private val _refreshingSetName = MutableStateFlow<String?>(null)
+
     /** 刷新期间需要加载的模块 ID 集合，确保加载与完成检测使用同一份清单 */
     private val _refreshingModuleIds = MutableStateFlow<Set<String>>(emptySet())
     private val _isManageMode = MutableStateFlow(false)
@@ -149,9 +144,10 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
     private val _bookSourcesCache = MutableStateFlow<Map<String, BookSourceExploreLite>>(emptyMap())
     private val _rssSourceNames = MutableStateFlow<Map<String, String>>(emptyMap())
     private val _layoutConfigCache = MutableStateFlow<Map<String, Map<String, String>>>(emptyMap())
-    
+
     /** 当前选中的书源集Tab索引（用于分源Tab模式下的预加载控制） */
     private val _currentTabIndex = MutableStateFlow(0)
+
     /** 当前选中的书源集列表（用于分源Tab模式下的预加载控制） */
     private val _currentSets = MutableStateFlow<List<HomepageSourceManageUi>>(emptyList())
 
@@ -182,7 +178,7 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
         _bookSourcesCache,
         customSetsSync,
         // 将 _configVersion 纳入 combine，确保 hiddenSetUrls 变化时触发重算
-        combine(_layoutConfigCache, _configVersion) { cache, _ -> cache }
+        combine(_layoutConfigCache, _configVersion) { cache, _ -> cache },
     ) { grouped, contentStates, sourcesCache, customSets, configCache ->
         val setNames = customSets.associate { it.id to it.name }
         val sortedSetIds = customSets.sortedBy { it.sortOrder }.map { it.id }
@@ -213,7 +209,7 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
                     customSetId = module.customSetId,
                     layoutConfig = module.layoutConfig,
                     state = contentStates[module.id] ?: ModuleLoadState.Loading,
-                    config = configMap
+                    config = configMap,
                 )
             }
         }
@@ -221,7 +217,7 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
 
     private val displayModulesFlow = combine(
         rawModulesFlow,
-        BookshelfMatcher.version
+        BookshelfMatcher.version,
     ) { modules, _ ->
         modules.map { module ->
             updateModuleShelfState(module) { item ->
@@ -240,30 +236,42 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
      */
     private fun updateModuleShelfState(
         module: HomepageModuleUi,
-        resolveState: (HomepageBookItemUi) -> BookShelfState
+        resolveState: (HomepageBookItemUi) -> BookShelfState,
     ): HomepageModuleUi {
         val state = module.state
         return when (state) {
             is ModuleLoadState.Loaded -> {
-                module.copy(state = state.copy(
-                    books = state.books.map { item ->
-                        val newShelfState = resolveState(item)
-                        if (item.shelfState == newShelfState) item
-                        else item.copy(shelfState = newShelfState)
-                    }
-                ))
+                module.copy(
+                    state = state.copy(
+                        books = state.books.map { item ->
+                            val newShelfState = resolveState(item)
+                            if (item.shelfState == newShelfState) {
+                                item
+                            } else {
+                                item.copy(shelfState = newShelfState)
+                            }
+                        },
+                    ),
+                )
             }
             is ModuleLoadState.RankingTabs -> {
-                module.copy(state = state.copy(
-                    tabs = state.tabs.map { tab ->
-                        val books = tab.books ?: return@map tab
-                        tab.copy(books = books.map { item ->
-                            val newShelfState = resolveState(item)
-                            if (item.shelfState == newShelfState) item
-                            else item.copy(shelfState = newShelfState)
-                        })
-                    }
-                ))
+                module.copy(
+                    state = state.copy(
+                        tabs = state.tabs.map { tab ->
+                            val books = tab.books ?: return@map tab
+                            tab.copy(
+                                books = books.map { item ->
+                                    val newShelfState = resolveState(item)
+                                    if (item.shelfState == newShelfState) {
+                                        item
+                                    } else {
+                                        item.copy(shelfState = newShelfState)
+                                    }
+                                },
+                            )
+                        },
+                    ),
+                )
             }
             else -> module
         }
@@ -287,7 +295,7 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
      *
      * 使用 customSetsSync（同步读取）替代 customSetsFlow（异步 Room Flow），
      * 确保拖动排序后集列表能即时反映最新顺序，解决异步发射延迟问题。
-     * 
+     *
      * 将 _configVersion 纳入 combine，确保 hiddenSetUrls 变化时触发重算，
      * 解决开关切换后 isSelected 状态不更新的问题。
      */
@@ -318,7 +326,7 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
     val browseSourcesFlow = combine(
         _bookSourcesCache,
         allModulesCache,
-        _configVersion
+        _configVersion,
     ) { sources, modules, _ ->
         // 保持 flowExploreSources() 查询的 customOrder 排序，不重新排序
         sources.values.map { source ->
@@ -348,7 +356,7 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
         browseSourcesFlow,
         allModulesCache,
         _bookSourcesCache,
-        _rssSourceNames
+        _rssSourceNames,
     ) { sets, browseSources, modules, sources, rssNames ->
         val sourceNames = sources.values.associate { it.bookSourceUrl to it.bookSourceName } + rssNames
         val allJoined = modules.map { mod ->
@@ -381,7 +389,7 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
         displayModulesFlow,
         _isRefreshing,
         _isManageMode,
-        manageStateFlow
+        manageStateFlow,
     ) { modules, isRefreshing, isManageMode, manageState ->
         HomepageUiState(
             modules = modules,
@@ -438,17 +446,17 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
                 layoutMode,
                 preloadMode,
                 _currentSets,
-                _currentTabIndex
+                _currentTabIndex,
             ) { modules, layout, preload, sets, tabIndex ->
                 ModuleLoadParams(modules, layout, preload, sets, tabIndex)
             }.collect { params ->
                 // 计算应该加载的模块ID集合
                 val shouldLoadIds = computeShouldLoadModuleIds(
-                    params.modules, 
-                    params.layout, 
-                    params.preload
+                    params.modules,
+                    params.layout,
+                    params.preload,
                 )
-                
+
                 params.modules.forEach { ui ->
                     if (ui.state is ModuleLoadState.Loading && loadJobs[ui.globalId]?.isActive != true) {
                         // 刷新期间只加载目标集的模块，正常浏览时由预加载机制控制
@@ -495,7 +503,6 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
                 }
             }
         }
-
     }
 
     override fun onCleared() {
@@ -523,9 +530,13 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
                 if (existing.sourceJsonHash == newHash) continue
                 toUpsert.add(
                     existing.copy(
-                        type = def.type, title = def.title, args = def.args, url = def.url,
-                        sourceJsonHash = newHash, syncedAt = System.currentTimeMillis()
-                    )
+                        type = def.type,
+                        title = def.title,
+                        args = def.args,
+                        url = def.url,
+                        sourceJsonHash = newHash,
+                        syncedAt = System.currentTimeMillis(),
+                    ),
                 )
             } else {
                 toUpsert.add(
@@ -541,8 +552,8 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
                         customSetId = "src_${source.bookSourceUrl}",
                         sortOrder = i,
                         sourceJsonHash = newHash,
-                        syncedAt = System.currentTimeMillis()
-                    )
+                        syncedAt = System.currentTimeMillis(),
+                    ),
                 )
             }
         }
@@ -594,7 +605,7 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
                     exploreUrl = url.ifBlank { null },
                     page = 1,
                     hasMore = true,
-                    isLoadingMore = false
+                    isLoadingMore = false,
                 )
             }
             _moduleContentStates.update { it + (module.id to ModuleLoadState.RankingTabs(initialTabs)) }
@@ -645,25 +656,29 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
                         sourceUrl = module.sourceUrl,
                         moduleUrl = effectiveUrl,
                         args = module.args,
-                        page = 1
+                        page = 1,
                     )
                     result.books to result.hasMore
                 }
             }.onSuccess { (books, hasMore) ->
                 _moduleContentStates.update {
-                    it + (module.id to ModuleLoadState.Loaded(
-                        books = books.map { book ->
-                            HomepageBookItemUi(
-                                book = book,
-                                shelfState = BookshelfMatcher.getState(
-                                    book.name, book.author, book.bookUrl
+                    it + (
+                        module.id to ModuleLoadState.Loaded(
+                            books = books.map { book ->
+                                HomepageBookItemUi(
+                                    book = book,
+                                    shelfState = BookshelfMatcher.getState(
+                                        book.name,
+                                        book.author,
+                                        book.bookUrl,
+                                    ),
                                 )
-                            )
-                        },
-                        hasMore = hasMore,
-                        page = 1,
-                        isLoadingMore = false
-                    ))
+                            },
+                            hasMore = hasMore,
+                            page = 1,
+                            isLoadingMore = false,
+                        )
+                        )
                 }
             }.onFailure { e ->
                 _moduleContentStates.update { it + (module.id to ModuleLoadState.Error(e.stackTraceStr)) }
@@ -680,7 +695,7 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
             kotlin.runCatching {
                 val module = gateway.getById(globalId) ?: throw Exception("Module not found")
                 val isRanking = module.type == HomepageModuleType.Ranking.key ||
-                        module.type == HomepageModuleType.GridRanking.key
+                    module.type == HomepageModuleType.GridRanking.key
                 val effectiveUrl = if (isRanking) {
                     parseRankingCategories(module.args)?.firstOrNull()?.second?.ifBlank { null }
                         ?: module.url
@@ -691,7 +706,7 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
                     sourceUrl = module.sourceUrl,
                     moduleUrl = effectiveUrl,
                     args = module.args,
-                    page = nextPage
+                    page = nextPage,
                 )
             }.onSuccess { result ->
                 _moduleContentStates.update { states ->
@@ -701,17 +716,21 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
                         HomepageBookItemUi(
                             book = book,
                             shelfState = BookshelfMatcher.getState(
-                                book.name, book.author, book.bookUrl
-                            )
+                                book.name,
+                                book.author,
+                                book.bookUrl,
+                            ),
                         )
                     }
                     val finalHasMore = if (deduped.isEmpty()) false else result.hasMore
-                    states + (globalId to ModuleLoadState.Loaded(
-                        books = lastState.books + deduped,
-                        hasMore = finalHasMore,
-                        isLoadingMore = false,
-                        page = nextPage
-                    ))
+                    states + (
+                        globalId to ModuleLoadState.Loaded(
+                            books = lastState.books + deduped,
+                            hasMore = finalHasMore,
+                            isLoadingMore = false,
+                            page = nextPage,
+                        )
+                        )
                 }
             }.onFailure { e ->
                 _moduleContentStates.update { states ->
@@ -730,8 +749,7 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
         }
     }
 
-    fun onKindUrlClick(sourceUrl: String, url: String, title: String) =
-        _effects.tryEmit(HomepageEffect.NavigateToExploreShow(title, sourceUrl, url))
+    fun onKindUrlClick(sourceUrl: String, url: String, title: String) = _effects.tryEmit(HomepageEffect.NavigateToExploreShow(title, sourceUrl, url))
 
     /**
      * 切换排行榜 Tab 时按需加载当前选中分类的内容（懒加载优化）
@@ -785,7 +803,7 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
         index: Int,
         title: String,
         url: String,
-        page: Int = 1
+        page: Int = 1,
     ) {
         val jobKey = "${moduleId}_tab_$index"
         // 取消之前的加载任务
@@ -813,7 +831,7 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
                         sourceUrl = sourceUrl,
                         moduleUrl = url.ifBlank { null },
                         args = null,
-                        page = page
+                        page = page,
                     )
                     result.books
                 }
@@ -821,8 +839,10 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
                     HomepageBookItemUi(
                         book = book,
                         shelfState = BookshelfMatcher.getState(
-                            book.name, book.author, book.bookUrl
-                        )
+                            book.name,
+                            book.author,
+                            book.bookUrl,
+                        ),
                     )
                 }
             }.onSuccess { bookItems ->
@@ -839,7 +859,7 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
                         page = page,
                         hasMore = hasMore,
                         isLoadingMore = false,
-                        errorMessage = null
+                        errorMessage = null,
                     )
                     states + (moduleId to current.copy(tabs = updatedTabs))
                 }
@@ -849,7 +869,7 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
                     val updatedTabs = current.tabs.toMutableList()
                     updatedTabs[index] = updatedTabs[index].copy(
                         errorMessage = e.stackTraceStr,
-                        isLoadingMore = false
+                        isLoadingMore = false,
                     )
                     states + (moduleId to current.copy(tabs = updatedTabs))
                 }
@@ -880,7 +900,7 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
             updatedTabs[tabIndex] = updatedTabs[tabIndex].copy(
                 isLoadingMore = true,
                 hasMore = true,
-                errorMessage = null
+                errorMessage = null,
             )
             states + (globalId to current.copy(tabs = updatedTabs))
         }
@@ -895,7 +915,7 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
                 index = tabIndex,
                 title = tab.title,
                 url = tab.exploreUrl ?: "",
-                page = nextPage
+                page = nextPage,
             )
         }
     }
@@ -939,19 +959,19 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
      */
     private suspend fun ensureSetForSource(sourceUrl: String, sourceName: String): String {
         val setId = "src_$sourceUrl"
-        if (gateway.getCustomSetById(setId) == null) gateway.upsertCustomSet(
-            CustomSetItem(id = setId, name = sourceName)
-        )
+        if (gateway.getCustomSetById(setId) == null) {
+            gateway.upsertCustomSet(
+                CustomSetItem(id = setId, name = sourceName),
+            )
+        }
         return setId
     }
 
-    fun getCurrentBookShelfState(book: SearchBook): BookShelfState {
-        return BookshelfMatcher.getState(
-            name = book.name,
-            author = book.author,
-            bookUrl = book.bookUrl
-        )
-    }
+    fun getCurrentBookShelfState(book: SearchBook): BookShelfState = BookshelfMatcher.getState(
+        name = book.name,
+        author = book.author,
+        bookUrl = book.bookUrl,
+    )
 
     fun onAddToShelf(book: SearchBook) {
         execute {
@@ -971,8 +991,8 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
                     book.author,
                     book.bookUrl,
                     book.origin,
-                    book.coverUrl
-                )
+                    book.coverUrl,
+                ),
             )
         }
     }
@@ -980,7 +1000,7 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
     fun onModuleHeaderClick(sourceUrl: String, exploreUrl: String?, title: String?) {
         viewModelScope.launch {
             _effects.emit(
-                HomepageEffect.NavigateToExploreShow(title, sourceUrl, exploreUrl)
+                HomepageEffect.NavigateToExploreShow(title, sourceUrl, exploreUrl),
             )
         }
     }
@@ -1002,22 +1022,22 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
     private fun computeShouldLoadModuleIds(
         modules: List<HomepageModuleUi>,
         layoutMode: Int,
-        preloadMode: Int
+        preloadMode: Int,
     ): Set<String> {
         // 混合列表模式：加载所有模块
         if (layoutMode == 0) {
             return modules.map { it.globalId }.toSet()
         }
-        
+
         // 分源Tab模式：根据预加载设置过滤
         val currentSets = _currentSets.value
         val currentTabIndex = _currentTabIndex.value
-        
+
         if (currentSets.isEmpty()) {
             // 没有集信息时，不加载任何模块，等待 SourceTabLayout 更新后再加载
             return emptySet()
         }
-        
+
         // 计算要加载的集索引范围
         val indicesToLoad = if (preloadMode == 1) {
             // 预加载开启：当前集 + 相邻集（前后各一个）
@@ -1028,12 +1048,12 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
             // 预加载关闭：仅当前集
             listOf(currentTabIndex.coerceIn(0, currentSets.lastIndex))
         }
-        
+
         // 获取要加载的集的 sourceUrl
         val setUrlsToLoad = indicesToLoad.mapNotNull { index ->
             currentSets.getOrNull(index)?.sourceUrl
         }
-        
+
         // 过滤出属于这些集的模块
         return modules.filter { module ->
             // 检查模块是否属于要加载的集
@@ -1147,23 +1167,25 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
                 gateway.setEnabled(globalId, true)
                 gateway.setCustomSetId(globalId, effectiveSetId)
             } else {
-                gateway.upsertAll(listOf(
-                    ModuleItem(
-                        id = globalId,
-                        sourceUrl = sourceUrl,
-                        moduleKey = def.key,
-                        type = def.type,
-                        title = def.title,
-                        args = def.args,
-                        layoutConfig = def.layoutConfig,
-                        url = def.url,
-                        isEnabled = true,
-                        customSetId = effectiveSetId,
-                        isUserCreated = true,
-                        sortOrder = allModulesCache.value.count { it.customSetId == effectiveSetId },
-                        syncedAt = System.currentTimeMillis()
-                    )
-                ))
+                gateway.upsertAll(
+                    listOf(
+                        ModuleItem(
+                            id = globalId,
+                            sourceUrl = sourceUrl,
+                            moduleKey = def.key,
+                            type = def.type,
+                            title = def.title,
+                            args = def.args,
+                            layoutConfig = def.layoutConfig,
+                            url = def.url,
+                            isEnabled = true,
+                            customSetId = effectiveSetId,
+                            isUserCreated = true,
+                            sortOrder = allModulesCache.value.count { it.customSetId == effectiveSetId },
+                            syncedAt = System.currentTimeMillis(),
+                        ),
+                    ),
+                )
             }
             notifyConfigChanged()
         }
@@ -1178,23 +1200,25 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
             }
             val key = def.key.ifBlank { "custom_${System.currentTimeMillis()}" }
             val globalId = ModuleDef.globalIdOf(sourceUrl, key, effectiveSetId)
-            gateway.upsertAll(listOf(
-                ModuleItem(
-                    id = globalId,
-                    sourceUrl = sourceUrl,
-                    moduleKey = key,
-                    type = def.type,
-                    title = def.title,
-                    args = def.args,
-                    layoutConfig = def.layoutConfig,
-                    url = def.url,
-                    isEnabled = true,
-                    customSetId = effectiveSetId,
-                    isUserCreated = true,
-                    sortOrder = allModulesCache.value.count { it.customSetId == effectiveSetId },
-                    syncedAt = System.currentTimeMillis()
-                )
-            ))
+            gateway.upsertAll(
+                listOf(
+                    ModuleItem(
+                        id = globalId,
+                        sourceUrl = sourceUrl,
+                        moduleKey = key,
+                        type = def.type,
+                        title = def.title,
+                        args = def.args,
+                        layoutConfig = def.layoutConfig,
+                        url = def.url,
+                        isEnabled = true,
+                        customSetId = effectiveSetId,
+                        isUserCreated = true,
+                        sortOrder = allModulesCache.value.count { it.customSetId == effectiveSetId },
+                        syncedAt = System.currentTimeMillis(),
+                    ),
+                ),
+            )
             notifyConfigChanged()
         }
     }
@@ -1203,7 +1227,7 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
         sourceUrl: String,
         setId: String?,
         title: String,
-        kindTitles: List<String>
+        kindTitles: List<String>,
     ) {
         viewModelScope.launch {
             // 确保书源集存在（自动创建以书源命名的集）
@@ -1213,21 +1237,23 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
             }
             val key = "bg_${System.currentTimeMillis()}"
             val globalId = ModuleDef.globalIdOf(sourceUrl, key, effectiveSetId)
-            gateway.upsertAll(listOf(
-                ModuleItem(
-                    id = globalId,
-                    sourceUrl = sourceUrl,
-                    moduleKey = key,
-                    type = HomepageModuleType.ButtonGroup.key,
-                    title = title,
-                    args = GSON.toJson(kindTitles.map { mapOf("t" to it, "u" to "") }),
-                    isEnabled = true,
-                    customSetId = effectiveSetId,
-                    isUserCreated = true,
-                    sortOrder = allModulesCache.value.count { it.customSetId == effectiveSetId },
-                    syncedAt = System.currentTimeMillis()
-                )
-            ))
+            gateway.upsertAll(
+                listOf(
+                    ModuleItem(
+                        id = globalId,
+                        sourceUrl = sourceUrl,
+                        moduleKey = key,
+                        type = HomepageModuleType.ButtonGroup.key,
+                        title = title,
+                        args = GSON.toJson(kindTitles.map { mapOf("t" to it, "u" to "") }),
+                        isEnabled = true,
+                        customSetId = effectiveSetId,
+                        isUserCreated = true,
+                        sortOrder = allModulesCache.value.count { it.customSetId == effectiveSetId },
+                        syncedAt = System.currentTimeMillis(),
+                    ),
+                ),
+            )
             notifyConfigChanged()
         }
     }
@@ -1273,9 +1299,11 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
      */
     private suspend fun ensureRssSetForSource(sourceUrl: String, sourceName: String): String {
         val setId = "rss_$sourceUrl"
-        if (gateway.getCustomSetById(setId) == null) gateway.upsertCustomSet(
-            CustomSetItem(id = setId, name = sourceName)
-        )
+        if (gateway.getCustomSetById(setId) == null) {
+            gateway.upsertCustomSet(
+                CustomSetItem(id = setId, name = sourceName),
+            )
+        }
         return setId
     }
 
@@ -1299,23 +1327,25 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
             }
             val key = def.key.ifBlank { "rss_${System.currentTimeMillis()}" }
             val globalId = ModuleDef.globalIdOf(sourceUrl, key, effectiveSetId)
-            gateway.upsertAll(listOf(
-                ModuleItem(
-                    id = globalId,
-                    sourceUrl = sourceUrl,
-                    moduleKey = key,
-                    type = def.type,
-                    title = def.title,
-                    args = def.args,
-                    layoutConfig = def.layoutConfig,
-                    url = def.url,
-                    isEnabled = true,
-                    customSetId = effectiveSetId,
-                    isUserCreated = true,
-                    sortOrder = allModulesCache.value.count { it.customSetId == effectiveSetId },
-                    syncedAt = System.currentTimeMillis()
-                )
-            ))
+            gateway.upsertAll(
+                listOf(
+                    ModuleItem(
+                        id = globalId,
+                        sourceUrl = sourceUrl,
+                        moduleKey = key,
+                        type = def.type,
+                        title = def.title,
+                        args = def.args,
+                        layoutConfig = def.layoutConfig,
+                        url = def.url,
+                        isEnabled = true,
+                        customSetId = effectiveSetId,
+                        isUserCreated = true,
+                        sortOrder = allModulesCache.value.count { it.customSetId == effectiveSetId },
+                        syncedAt = System.currentTimeMillis(),
+                    ),
+                ),
+            )
             notifyConfigChanged()
         }
     }
@@ -1334,7 +1364,7 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
         sourceUrl: String,
         setId: String?,
         title: String,
-        kindTitles: List<String>
+        kindTitles: List<String>,
     ) {
         viewModelScope.launch {
             // 确保订阅源集存在（自动创建以订阅源命名的集）
@@ -1344,21 +1374,23 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
             }
             val key = "bg_${System.currentTimeMillis()}"
             val globalId = ModuleDef.globalIdOf(sourceUrl, key, effectiveSetId)
-            gateway.upsertAll(listOf(
-                ModuleItem(
-                    id = globalId,
-                    sourceUrl = sourceUrl,
-                    moduleKey = key,
-                    type = HomepageModuleType.ButtonGroup.key,
-                    title = title,
-                    args = GSON.toJson(kindTitles.map { mapOf("t" to it, "u" to "") }),
-                    isEnabled = true,
-                    customSetId = effectiveSetId,
-                    isUserCreated = true,
-                    sortOrder = allModulesCache.value.count { it.customSetId == effectiveSetId },
-                    syncedAt = System.currentTimeMillis()
-                )
-            ))
+            gateway.upsertAll(
+                listOf(
+                    ModuleItem(
+                        id = globalId,
+                        sourceUrl = sourceUrl,
+                        moduleKey = key,
+                        type = HomepageModuleType.ButtonGroup.key,
+                        title = title,
+                        args = GSON.toJson(kindTitles.map { mapOf("t" to it, "u" to "") }),
+                        isEnabled = true,
+                        customSetId = effectiveSetId,
+                        isUserCreated = true,
+                        sortOrder = allModulesCache.value.count { it.customSetId == effectiveSetId },
+                        syncedAt = System.currentTimeMillis(),
+                    ),
+                ),
+            )
             notifyConfigChanged()
         }
     }
@@ -1377,7 +1409,7 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
         setId: String?,
         title: String,
         categories: List<Pair<String, String>>,
-        rankingType: String = HomepageModuleType.Ranking.key
+        rankingType: String = HomepageModuleType.Ranking.key,
     ) {
         viewModelScope.launch {
             val effectiveSetId = setId ?: run {
@@ -1387,21 +1419,23 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
             val key = "rg_${System.currentTimeMillis()}"
             val globalId = ModuleDef.globalIdOf(sourceUrl, key, effectiveSetId)
             val args = categories.map { mapOf("t" to it.first, "u" to it.second) }
-            gateway.upsertAll(listOf(
-                ModuleItem(
-                    id = globalId,
-                    sourceUrl = sourceUrl,
-                    moduleKey = key,
-                    type = rankingType,
-                    title = title,
-                    args = GSON.toJson(args),
-                    isEnabled = true,
-                    customSetId = effectiveSetId,
-                    isUserCreated = true,
-                    sortOrder = allModulesCache.value.count { it.customSetId == effectiveSetId },
-                    syncedAt = System.currentTimeMillis()
-                )
-            ))
+            gateway.upsertAll(
+                listOf(
+                    ModuleItem(
+                        id = globalId,
+                        sourceUrl = sourceUrl,
+                        moduleKey = key,
+                        type = rankingType,
+                        title = title,
+                        args = GSON.toJson(args),
+                        isEnabled = true,
+                        customSetId = effectiveSetId,
+                        isUserCreated = true,
+                        sortOrder = allModulesCache.value.count { it.customSetId == effectiveSetId },
+                        syncedAt = System.currentTimeMillis(),
+                    ),
+                ),
+            )
             notifyConfigChanged()
         }
     }
@@ -1414,7 +1448,7 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
         setId: String?,
         title: String,
         categories: List<Pair<String, String>>,
-        rankingType: String = HomepageModuleType.Ranking.key
+        rankingType: String = HomepageModuleType.Ranking.key,
     ) {
         viewModelScope.launch {
             val effectiveSetId = setId ?: run {
@@ -1424,21 +1458,23 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
             val key = "rg_${System.currentTimeMillis()}"
             val globalId = ModuleDef.globalIdOf(sourceUrl, key, effectiveSetId)
             val args = categories.map { mapOf("t" to it.first, "u" to it.second) }
-            gateway.upsertAll(listOf(
-                ModuleItem(
-                    id = globalId,
-                    sourceUrl = sourceUrl,
-                    moduleKey = key,
-                    type = rankingType,
-                    title = title,
-                    args = GSON.toJson(args),
-                    isEnabled = true,
-                    customSetId = effectiveSetId,
-                    isUserCreated = true,
-                    sortOrder = allModulesCache.value.count { it.customSetId == effectiveSetId },
-                    syncedAt = System.currentTimeMillis()
-                )
-            ))
+            gateway.upsertAll(
+                listOf(
+                    ModuleItem(
+                        id = globalId,
+                        sourceUrl = sourceUrl,
+                        moduleKey = key,
+                        type = rankingType,
+                        title = title,
+                        args = GSON.toJson(args),
+                        isEnabled = true,
+                        customSetId = effectiveSetId,
+                        isUserCreated = true,
+                        sortOrder = allModulesCache.value.count { it.customSetId == effectiveSetId },
+                        syncedAt = System.currentTimeMillis(),
+                    ),
+                ),
+            )
             notifyConfigChanged()
         }
     }
@@ -1491,25 +1527,27 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
             if (isInfinite(def.type, def.layoutConfig)) {
                 val hasOther = allModulesCache.value.any {
                     it.customSetId == targetSetId &&
-                            it.id != globalId &&
-                            isInfinite(it.type, it.layoutConfig)
+                        it.id != globalId &&
+                        isInfinite(it.type, it.layoutConfig)
                 }
                 if (hasOther) {
                     _effects.tryEmit(HomepageEffect.ShowSnackbar("每个集只能有一个无限流模块"))
                     return@launch
                 }
             }
-            gateway.upsertAll(listOf(
-                existing.copy(
-                    customTitle = def.title.takeIf { it != existing.title },
-                    type = def.type,
-                    url = def.url,
-                    args = def.args,
-                    layoutConfig = def.layoutConfig,
-                    isUserCreated = true,
-                    syncedAt = System.currentTimeMillis()
-                )
-            ))
+            gateway.upsertAll(
+                listOf(
+                    existing.copy(
+                        customTitle = def.title.takeIf { it != existing.title },
+                        type = def.type,
+                        url = def.url,
+                        args = def.args,
+                        layoutConfig = def.layoutConfig,
+                        isUserCreated = true,
+                        syncedAt = System.currentTimeMillis(),
+                    ),
+                ),
+            )
             notifyConfigChanged()
         }
     }
@@ -1605,7 +1643,7 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
         viewModelScope.launch {
             // 判断是否为书源集（src_ 前缀）或订阅源集（rss_ 前缀）
             val isSourceSet = id.startsWith("src_") || id.startsWith("rss_")
-            
+
             if (isSourceSet) {
                 // 源集：提取源URL，删除所有来自该源的模块
                 val sourceUrl = id.removePrefix("src_").removePrefix("rss_")
@@ -1666,16 +1704,18 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
                     gateway.setEnabled(newId, true)
                 } else {
                     // 在目标集中创建新副本，不删除原模块
-                    gateway.upsertAll(listOf(
-                        existing.copy(
-                            id = newId,
-                            customSetId = customSetId,
-                            isEnabled = true,
-                            isUserCreated = true,
-                            sortOrder = allModulesCache.value.count { it.customSetId == customSetId },
-                            syncedAt = System.currentTimeMillis()
-                        )
-                    ))
+                    gateway.upsertAll(
+                        listOf(
+                            existing.copy(
+                                id = newId,
+                                customSetId = customSetId,
+                                isEnabled = true,
+                                isUserCreated = true,
+                                sortOrder = allModulesCache.value.count { it.customSetId == customSetId },
+                                syncedAt = System.currentTimeMillis(),
+                            ),
+                        ),
+                    )
                 }
             }
             notifyConfigChanged()
@@ -1686,10 +1726,9 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
      * 去除 HTML 标签得到纯文本；fromHtml 的带 flags 版本 API 24+ 才有，低版本用单参数旧接口
      */
     @Suppress("DEPRECATION")
-    private fun htmlToPlainText(html: String): String =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            Html.fromHtml(html, Html.FROM_HTML_MODE_LEGACY).toString().trim()
-        } else {
-            Html.fromHtml(html).toString().trim()
-        }
+    private fun htmlToPlainText(html: String): String = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+        Html.fromHtml(html, Html.FROM_HTML_MODE_LEGACY).toString().trim()
+    } else {
+        Html.fromHtml(html).toString().trim()
+    }
 }

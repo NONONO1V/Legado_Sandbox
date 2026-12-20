@@ -64,7 +64,7 @@ object RhinoClassShutter : ClassShutter {
 
     private val bookSourceProtectedClassNames = setOf(
         "android.webkit.CookieManager",
-        "android.webkit.CookieSyncManager"
+        "android.webkit.CookieSyncManager",
     )
 
     private val bookSourcePolicyDepth = ThreadLocal<Int>()
@@ -188,12 +188,14 @@ object RhinoClassShutter : ClassShutter {
             is okio.FileSystem,
             is okio.FileHandle,
             is okio.Path,
-            is android.content.Context -> return false
+            is android.content.Context,
+            -> return false
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             when (obj) {
                 is FileSystem,
-                is Path -> return false
+                is Path,
+                -> return false
             }
         }
         return !protectedClassNamesMatcher.match(obj.javaClass.name)
@@ -211,7 +213,7 @@ object RhinoClassShutter : ClassShutter {
     fun <T> withBookSourceClassPolicy(
         enabled: Boolean,
         sourceLabel: String? = null,
-        block: () -> T
+        block: () -> T,
     ): T {
         if (!enabled) return block()
         val previousDepth = bookSourcePolicyDepth.get() ?: 0
@@ -252,14 +254,12 @@ object RhinoClassShutter : ClassShutter {
         }
     }
 
-    fun wrapJavaClass(scope: VarScope, javaClass: Class<*>): Scriptable {
-        return when (javaClass) {
-            System::class.java -> {
-                ProtectedNativeJavaClass(scope, javaClass, systemClassProtectedName)
-            }
-
-            else -> ProtectedNativeJavaClass(scope, javaClass)
+    fun wrapJavaClass(scope: VarScope, javaClass: Class<*>): Scriptable = when (javaClass) {
+        System::class.java -> {
+            ProtectedNativeJavaClass(scope, javaClass, systemClassProtectedName)
         }
+
+        else -> ProtectedNativeJavaClass(scope, javaClass)
     }
 
     override fun visibleToScripts(fullClassName: String): Boolean {
@@ -283,5 +283,4 @@ object RhinoClassShutter : ClassShutter {
         }
         return true
     }
-
 }

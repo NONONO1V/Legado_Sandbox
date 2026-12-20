@@ -19,9 +19,7 @@ internal object AutoTaskBatchPolicy {
      * 首次执行（[lastRunAt] 为 0）时以当前时刻减去宽限期为基准；否则以上次执行时间为基准，
      * 这样长时间未运行的任务会立即到期。
      */
-    fun resolveBaseTime(lastRunAt: Long, now: Long): Long {
-        return if (lastRunAt > 0L) lastRunAt else now - FIRST_RUN_GRACE_MS
-    }
+    fun resolveBaseTime(lastRunAt: Long, now: Long): Long = if (lastRunAt > 0L) lastRunAt else now - FIRST_RUN_GRACE_MS
 
     /**
      * 判断任务此刻是否到期。
@@ -52,5 +50,4 @@ internal object AutoTaskBatchPolicy {
         }
         return false
     }
-
 }

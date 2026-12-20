@@ -1,5 +1,5 @@
 @file:Suppress("unused")
-//事件总线扩展函数
+// 事件总线扩展函数
 /**
  * 事件总线扩展函数
  *
@@ -13,6 +13,7 @@
  * 支持三种组件订阅：AppCompatActivity、Fragment、LifecycleService
  * 支持粘性事件：observeEventSticky 可接收订阅前已发送的事件
  */
+
 package io.legado.app.utils
 
 import androidx.appcompat.app.AppCompatActivity
@@ -25,9 +26,7 @@ import com.jeremyliao.liveeventbus.core.Observable
 /**
  * 获取指定 tag 和类型的事件 Observable，用于手动调用 observe/removeObserver 等高级操作
  */
-inline fun <reified EVENT> eventObservable(tag: String): Observable<EVENT> {
-    return LiveEventBus.get(tag, EVENT::class.java)
-}
+inline fun <reified EVENT> eventObservable(tag: String): Observable<EVENT> = LiveEventBus.get(tag, EVENT::class.java)
 
 /**
  * 立即发送事件，所有订阅该 tag 的观察者都会收到通知
@@ -59,7 +58,7 @@ inline fun <reified EVENT> postEventOrderly(tag: String, event: EVENT) {
  */
 inline fun <reified EVENT> AppCompatActivity.observeEvent(
     vararg tags: String,
-    noinline observer: (EVENT) -> Unit
+    noinline observer: (EVENT) -> Unit,
 ) {
     val o = Observer<EVENT> {
         observer(it)
@@ -75,7 +74,7 @@ inline fun <reified EVENT> AppCompatActivity.observeEvent(
  */
 inline fun <reified EVENT> AppCompatActivity.observeEventSticky(
     vararg tags: String,
-    noinline observer: (EVENT) -> Unit
+    noinline observer: (EVENT) -> Unit,
 ) {
     val o = Observer<EVENT> {
         observer(it)
@@ -92,7 +91,7 @@ inline fun <reified EVENT> AppCompatActivity.observeEventSticky(
  */
 inline fun <reified EVENT> Fragment.observeEvent(
     vararg tags: String,
-    noinline observer: (EVENT) -> Unit
+    noinline observer: (EVENT) -> Unit,
 ) {
     val o = Observer<EVENT> {
         observer(it)
@@ -107,7 +106,7 @@ inline fun <reified EVENT> Fragment.observeEvent(
  */
 inline fun <reified EVENT> Fragment.observeEventSticky(
     vararg tags: String,
-    noinline observer: (EVENT) -> Unit
+    noinline observer: (EVENT) -> Unit,
 ) {
     val o = Observer<EVENT> {
         observer(it)
@@ -124,7 +123,7 @@ inline fun <reified EVENT> Fragment.observeEventSticky(
  */
 inline fun <reified EVENT> LifecycleService.observeEvent(
     vararg tags: String,
-    noinline observer: (EVENT) -> Unit
+    noinline observer: (EVENT) -> Unit,
 ) {
     val o = Observer<EVENT> {
         observer(it)
@@ -139,7 +138,7 @@ inline fun <reified EVENT> LifecycleService.observeEvent(
  */
 inline fun <reified EVENT> LifecycleService.observeEventSticky(
     vararg tags: String,
-    noinline observer: (EVENT) -> Unit
+    noinline observer: (EVENT) -> Unit,
 ) {
     val o = Observer<EVENT> {
         observer(it)

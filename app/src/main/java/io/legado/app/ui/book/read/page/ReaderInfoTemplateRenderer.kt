@@ -142,7 +142,9 @@ private class BatteryIconDrawable(
 
     private val metrics = appCtx.resources.displayMetrics
     private val textSizePx = TypedValue.applyDimension(
-        TypedValue.COMPLEX_UNIT_SP, textSizeSp, metrics
+        TypedValue.COMPLEX_UNIT_SP,
+        textSizeSp,
+        metrics,
     )
     private val scale = ((textSizePx / (11f * metrics.scaledDensity)) * 0.95f).coerceIn(0.66f, 1.9f)
     private val iconWidth = (28f * metrics.density * scale).roundToInt()
@@ -153,8 +155,10 @@ private class BatteryIconDrawable(
     private val fillStartOffset = 4.2f * metrics.density * scale
     private val fillCorner = 1f * metrics.density * scale
     private val levelTextSize = textSizePx * 0.73f
+
     /** 原实现给图标设了 0.76 透明度，少了这一步图标会比原来更实、更抢眼 */
     private val iconAlpha = (255 * 0.76f).roundToInt()
+
     /** 原布局里电量数字整体略偏左、偏上（marginEnd 2.4dp / marginBottom 0.8dp） */
     private val levelTextMarginEnd = 2.4f * metrics.density * scale
     private val levelTextMarginBottom = 0.8f * metrics.density * scale
@@ -221,7 +225,10 @@ private class BatteryIconDrawable(
         iconDrawable.setBounds(0, 0, sourceWidth, sourceHeight)
         val saveCount = canvas.save()
         canvas.clipRect(
-            iconMarginStart, iconTop, iconMarginStart + iconWidth, iconTop + iconHeight
+            iconMarginStart,
+            iconTop,
+            iconMarginStart + iconWidth,
+            iconTop + iconHeight,
         )
         canvas.translate(iconMarginStart + iconWidth / 2f, iconTop + iconHeight / 2f)
         canvas.scale(cropScale, cropScale)
@@ -247,7 +254,13 @@ private class BatteryIconDrawable(
         val left = iconMarginStart + fillStartOffset
         val top = iconTop + (iconHeight - fillHeight) / 2f
         canvas.drawRoundRect(
-            left, top, left + fillWidth, top + fillHeight, fillCorner, fillCorner, paint
+            left,
+            top,
+            left + fillWidth,
+            top + fillHeight,
+            fillCorner,
+            fillCorner,
+            paint,
         )
     }
 

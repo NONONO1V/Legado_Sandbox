@@ -20,7 +20,7 @@ import java.security.MessageDigest
  * @param containerAspectRatio 容器宽高比，封面场景通常为 3f / 4f
  */
 class AdaptiveCoverTransformation(
-    private val containerAspectRatio: Float
+    private val containerAspectRatio: Float,
 ) : BitmapTransformation() {
 
     /**
@@ -34,7 +34,7 @@ class AdaptiveCoverTransformation(
         pool: BitmapPool,
         toTransform: Bitmap,
         outWidth: Int,
-        outHeight: Int
+        outHeight: Int,
     ): Bitmap {
         if (outWidth <= 0 || outHeight <= 0) return toTransform
 
@@ -65,7 +65,7 @@ class AdaptiveCoverTransformation(
         pool: BitmapPool,
         toTransform: Bitmap,
         outWidth: Int,
-        outHeight: Int
+        outHeight: Int,
     ): Bitmap {
         val scaleX = outWidth.toFloat() / toTransform.width
         val scaleY = outHeight.toFloat() / toTransform.height
@@ -87,6 +87,6 @@ class AdaptiveCoverTransformation(
     }
 
     override fun updateDiskCacheKey(messageDigest: MessageDigest) {
-        messageDigest.update("adaptive_cover_${containerAspectRatio}".toByteArray())
+        messageDigest.update("adaptive_cover_$containerAspectRatio".toByteArray())
     }
 }

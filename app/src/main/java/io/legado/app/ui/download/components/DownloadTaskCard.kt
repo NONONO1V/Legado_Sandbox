@@ -86,168 +86,166 @@ fun DownloadTaskCard(
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
         ) {
             Column(modifier = Modifier.padding(AppSpacing.lg)) {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        // 状态图标
+                        StatusIcon(task.status, modifier = Modifier.size(AppIcons.lg))
 
-                            Column(
-                                modifier = Modifier.fillMaxWidth(),
-                            ) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
-                                    // 状态图标
-                                    StatusIcon(task.status, modifier = Modifier.size(AppIcons.lg))
+                        Spacer(modifier = Modifier.width(AppSpacing.md))
 
-                                    Spacer(modifier = Modifier.width(AppSpacing.md))
-
-                                    // 文件名和状态信息
-                                    Column(modifier = Modifier.weight(1f)) {
-                                        Text(
-                                            text = task.fileName,
-                                            style = MaterialTheme.typography.bodyLarge.copy(
-                                                fontFamily = LocalAppFonts.current.body,
-                                                color = MaterialTheme.colorScheme.onSurface,
-                                                fontWeight = FontWeight.Medium,
-                                            ),
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                        )
-                                        Spacer(modifier = Modifier.height(AppSpacing.xs))
-                                        Row(verticalAlignment = Alignment.CenterVertically) {
-                                            // 状态文本
-                                            Text(
-                                                text = getStatusText(task.status),
-                                                style = MaterialTheme.typography.bodySmall.copy(
-                                                    fontFamily = LocalAppFonts.current.body,
-                                                    color = getStatusColor(task.status),
-                                                ),
-                                            )
-                                            // 下载中显示进度百分比
-                                            if (task.status == DownloadStatus.RUNNING) {
-                                                Spacer(modifier = Modifier.width(AppSpacing.sm))
-                                                Text(
-                                                    text = "${task.progress}%",
-                                                    style = MaterialTheme.typography.bodySmall.copy(
-                                                        fontFamily = LocalAppFonts.current.mono,
-                                                        color = MaterialTheme.colorScheme.primary,
-                                                        fontWeight = FontWeight.Medium,
-                                                    ),
-                                                )
-                                            }
-                                            // 显示文件总大小
-                                            if (task.totalSize > 0) {
-                                                Spacer(modifier = Modifier.width(AppSpacing.sm))
-                                                Text(
-                                                    text = ConvertUtils.formatFileSize(task.totalSize.toLong()),
-                                                    style = MaterialTheme.typography.bodySmall.copy(
-                                                        fontFamily = LocalAppFonts.current.body,
-                                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                    ),
-                                                )
-                                            }
-                                        }
-                                    }
-
-                                    // 操作按钮
-                                    when (task.status) {
-                                        DownloadStatus.RUNNING, DownloadStatus.PENDING -> {
-                                            // 取消按钮
-                                            IconButton(onClick = onCancelClick) {
-                                                Icon(imageVector = Icons.Outlined.Pause, contentDescription = stringResource(R.string.cancel), tint = MaterialTheme.colorScheme.error)
-                                            }
-                                        }
-                                        DownloadStatus.PAUSED -> {
-                                            // 继续按钮
-                                            IconButton(onClick = onRetryClick) {
-                                                Icon(imageVector = Icons.Outlined.PlayArrow, contentDescription = stringResource(R.string.download_resume), tint = MaterialTheme.colorScheme.primary)
-                                            }
-                                        }
-                                        DownloadStatus.FAILED -> {
-                                            // 重试按钮
-                                            IconButton(onClick = onRetryClick) {
-                                                Icon(imageVector = Icons.Outlined.Refresh, contentDescription = stringResource(R.string.retry), tint = MaterialTheme.colorScheme.primary)
-                                            }
-                                        }
-                                        DownloadStatus.SUCCESSFUL -> {
-                                            // 删除按钮移至 PopupMenu
-                                        }
-                                    }
-                                }
-
-                                // 下载中或等待中显示进度条
-                                if (task.status == DownloadStatus.RUNNING || task.status == DownloadStatus.PENDING) {
-                                    Spacer(modifier = Modifier.height(AppSpacing.md))
-                                    LinearProgressIndicator(
-                                        progress = { task.progress / 100f },
-                                        modifier = Modifier.fillMaxWidth(),
+                        // 文件名和状态信息
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = task.fileName,
+                                style = MaterialTheme.typography.bodyLarge.copy(
+                                    fontFamily = LocalAppFonts.current.body,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    fontWeight = FontWeight.Medium,
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            Spacer(modifier = Modifier.height(AppSpacing.xs))
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                // 状态文本
+                                Text(
+                                    text = getStatusText(task.status),
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        fontFamily = LocalAppFonts.current.body,
+                                        color = getStatusColor(task.status),
+                                    ),
+                                )
+                                // 下载中显示进度百分比
+                                if (task.status == DownloadStatus.RUNNING) {
+                                    Spacer(modifier = Modifier.width(AppSpacing.sm))
+                                    Text(
+                                        text = "${task.progress}%",
+                                        style = MaterialTheme.typography.bodySmall.copy(
+                                            fontFamily = LocalAppFonts.current.mono,
+                                            color = MaterialTheme.colorScheme.primary,
+                                            fontWeight = FontWeight.Medium,
+                                        ),
                                     )
                                 }
-
-                                // 下载中显示速度 + 已下载/总大小
-                                if (task.status == DownloadStatus.RUNNING && task.downloadedSize > 0 && task.totalSize > 0) {
-                                    Spacer(modifier = Modifier.height(AppSpacing.sm))
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.SpaceBetween,
-                                    ) {
-                                        Text(
-                                            text = "${ConvertUtils.formatFileSize(task.downloadedSize.toLong())} / ${ConvertUtils.formatFileSize(task.totalSize.toLong())}",
-                                            style = MaterialTheme.typography.bodySmall.copy(
-                                                fontFamily = LocalAppFonts.current.body,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            ),
-                                        )
-                                        if (task.speed > 0) {
-                                            Text(
-                                                text = "${formatSpeed(task.speed)}/s",
-                                                style = MaterialTheme.typography.bodySmall.copy(
-                                                    fontFamily = LocalAppFonts.current.body,
-                                                    color = MaterialTheme.colorScheme.primary,
-                                                    fontWeight = FontWeight.Medium,
-                                                ),
-                                            )
-                                        }
-                                    }
-                                }
-
-                                // 来源信息
-                                if (task.sourceUrl.isNotEmpty() || task.downloadUrl.isNotEmpty()) {
-                                    Spacer(modifier = Modifier.height(AppSpacing.sm))
-                                    if (task.sourceUrl.isNotEmpty()) {
-                                        Text(
-                                            text = stringResource(R.string.download_source_label, task.sourceUrl),
-                                            style = MaterialTheme.typography.bodySmall.copy(
-                                                fontFamily = LocalAppFonts.current.body,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                                            ),
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                            modifier = Modifier.fillMaxWidth(),
-                                        )
-                                    }
-                                    if (task.downloadUrl.isNotEmpty()) {
-                                        Text(
-                                            text = stringResource(R.string.download_link_label, task.downloadUrl),
-                                            style = MaterialTheme.typography.bodySmall.copy(
-                                                fontFamily = LocalAppFonts.current.body,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                                            ),
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                            modifier = Modifier.fillMaxWidth(),
-                                        )
-                                    }
-                                }
-
-                                // 操作菜单（仅已完成状态）
-                                DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
-                                    DropdownMenuItem(text = { Text(stringResource(R.string.download_open_file)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.OpenInNew, contentDescription = null, tint = iconTintForeground()) }, onClick = { onOpenFileClick() })
-                                    DropdownMenuItem(text = { Text(stringResource(R.string.download_open_folder)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.Folder, contentDescription = null, tint = iconTintForeground()) }, onClick = { onOpenFolderClick() })
-                                    DropdownMenuItem(text = { Text(stringResource(R.string.download_copy_path)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = null, tint = iconTintForeground()) }, onClick = { onCopyPathClick() })
-                                    HorizontalDivider()
-                                    DropdownMenuItem(text = { Text(stringResource(R.string.delete)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.Delete, contentDescription = null, tint = iconTintForeground()) }, onClick = { onCancelClick() })
+                                // 显示文件总大小
+                                if (task.totalSize > 0) {
+                                    Spacer(modifier = Modifier.width(AppSpacing.sm))
+                                    Text(
+                                        text = ConvertUtils.formatFileSize(task.totalSize.toLong()),
+                                        style = MaterialTheme.typography.bodySmall.copy(
+                                            fontFamily = LocalAppFonts.current.body,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        ),
+                                    )
                                 }
                             }
+                        }
 
+                        // 操作按钮
+                        when (task.status) {
+                            DownloadStatus.RUNNING, DownloadStatus.PENDING -> {
+                                // 取消按钮
+                                IconButton(onClick = onCancelClick) {
+                                    Icon(imageVector = Icons.Outlined.Pause, contentDescription = stringResource(R.string.cancel), tint = MaterialTheme.colorScheme.error)
+                                }
+                            }
+                            DownloadStatus.PAUSED -> {
+                                // 继续按钮
+                                IconButton(onClick = onRetryClick) {
+                                    Icon(imageVector = Icons.Outlined.PlayArrow, contentDescription = stringResource(R.string.download_resume), tint = MaterialTheme.colorScheme.primary)
+                                }
+                            }
+                            DownloadStatus.FAILED -> {
+                                // 重试按钮
+                                IconButton(onClick = onRetryClick) {
+                                    Icon(imageVector = Icons.Outlined.Refresh, contentDescription = stringResource(R.string.retry), tint = MaterialTheme.colorScheme.primary)
+                                }
+                            }
+                            DownloadStatus.SUCCESSFUL -> {
+                                // 删除按钮移至 PopupMenu
+                            }
+                        }
+                    }
+
+                    // 下载中或等待中显示进度条
+                    if (task.status == DownloadStatus.RUNNING || task.status == DownloadStatus.PENDING) {
+                        Spacer(modifier = Modifier.height(AppSpacing.md))
+                        LinearProgressIndicator(
+                            progress = { task.progress / 100f },
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+
+                    // 下载中显示速度 + 已下载/总大小
+                    if (task.status == DownloadStatus.RUNNING && task.downloadedSize > 0 && task.totalSize > 0) {
+                        Spacer(modifier = Modifier.height(AppSpacing.sm))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Text(
+                                text = "${ConvertUtils.formatFileSize(task.downloadedSize.toLong())} / ${ConvertUtils.formatFileSize(task.totalSize.toLong())}",
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    fontFamily = LocalAppFonts.current.body,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                ),
+                            )
+                            if (task.speed > 0) {
+                                Text(
+                                    text = "${formatSpeed(task.speed)}/s",
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        fontFamily = LocalAppFonts.current.body,
+                                        color = MaterialTheme.colorScheme.primary,
+                                        fontWeight = FontWeight.Medium,
+                                    ),
+                                )
+                            }
+                        }
+                    }
+
+                    // 来源信息
+                    if (task.sourceUrl.isNotEmpty() || task.downloadUrl.isNotEmpty()) {
+                        Spacer(modifier = Modifier.height(AppSpacing.sm))
+                        if (task.sourceUrl.isNotEmpty()) {
+                            Text(
+                                text = stringResource(R.string.download_source_label, task.sourceUrl),
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    fontFamily = LocalAppFonts.current.body,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
+                        if (task.downloadUrl.isNotEmpty()) {
+                            Text(
+                                text = stringResource(R.string.download_link_label, task.downloadUrl),
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    fontFamily = LocalAppFonts.current.body,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
+                    }
+
+                    // 操作菜单（仅已完成状态）
+                    DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
+                        DropdownMenuItem(text = { Text(stringResource(R.string.download_open_file)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.OpenInNew, contentDescription = null, tint = iconTintForeground()) }, onClick = { onOpenFileClick() })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.download_open_folder)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.Folder, contentDescription = null, tint = iconTintForeground()) }, onClick = { onOpenFolderClick() })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.download_copy_path)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = null, tint = iconTintForeground()) }, onClick = { onCopyPathClick() })
+                        HorizontalDivider()
+                        DropdownMenuItem(text = { Text(stringResource(R.string.delete)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.Delete, contentDescription = null, tint = iconTintForeground()) }, onClick = { onCancelClick() })
+                    }
+                }
             }
         }
     }

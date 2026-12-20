@@ -64,9 +64,7 @@ class HuffcdicDecompressor(
                 buffer.get(data)
                 dictionary.add(CDICEntry(data, decompressed))
             }
-
         }
-
     }
 
     override fun decompress(data: ByteArray): ByteArray {
@@ -113,7 +111,6 @@ class HuffcdicDecompressor(
             }
 
             bos.write(entry.data)
-
         }
 
         return bos.toByteArray()
@@ -129,5 +126,4 @@ class HuffcdicDecompressor(
         }
         return value
     }
-
 }

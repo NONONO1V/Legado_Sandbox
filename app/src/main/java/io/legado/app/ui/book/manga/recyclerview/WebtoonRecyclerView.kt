@@ -15,7 +15,6 @@ import androidx.recyclerview.widget.RecyclerView
 import io.legado.app.utils.findCenterViewPosition
 import kotlin.math.abs
 
-
 class WebtoonRecyclerView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
@@ -55,9 +54,7 @@ class WebtoonRecyclerView @JvmOverloads constructor(
     }
 
     @SuppressLint("ClickableViewAccessibility")
-    override fun onTouchEvent(e: MotionEvent): Boolean {
-        return detector.onTouchEvent(e) || super.onTouchEvent(e)
-    }
+    override fun onTouchEvent(e: MotionEvent): Boolean = detector.onTouchEvent(e) || super.onTouchEvent(e)
 
     override fun onScrolled(dx: Int, dy: Int) {
         super.onScrolled(dx, dy)
@@ -86,7 +83,7 @@ class WebtoonRecyclerView @JvmOverloads constructor(
         dy: Int,
         consumed: IntArray?,
         offsetInWindow: IntArray?,
-        type: Int
+        type: Int,
     ): Boolean {
         val position = findCenterViewPosition()
         mNestedPreScrollListener?.onPreScrollListener(this, dx, dy, position)

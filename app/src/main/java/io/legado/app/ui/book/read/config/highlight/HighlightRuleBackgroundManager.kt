@@ -44,27 +44,21 @@ object HighlightRuleBackgroundManager {
         return targetFile.absolutePath
     }
 
-    fun getUsedFiles(context: Context, rules: List<HighlightRule>): List<File> {
-        return rules
-            .mapNotNull { it.bgImage }
-            .asSequence()
-            .filter { it.isNotBlank() && !it.startsWith("assets://") }
-            .map(::File)
-            .filter { it.exists() && it.isFile }
-            .distinctBy { it.absolutePath }
-            .toList()
-    }
+    fun getUsedFiles(context: Context, rules: List<HighlightRule>): List<File> = rules
+        .mapNotNull { it.bgImage }
+        .asSequence()
+        .filter { it.isNotBlank() && !it.startsWith("assets://") }
+        .map(::File)
+        .filter { it.exists() && it.isFile }
+        .distinctBy { it.absolutePath }
+        .toList()
 
     fun cleanupUnused(context: Context, rules: List<HighlightRule>) {
         val usedPaths = rules.mapNotNull { it.bgImage }.toSet()
         TextLine.cleanupUnusedBgImages(context, usedPaths)
     }
 
-    fun copyToInternal(context: Context, sourcePath: String): String? {
-        return TextLine.copyBgImageToInternal(context, sourcePath)
-    }
+    fun copyToInternal(context: Context, sourcePath: String): String? = TextLine.copyBgImageToInternal(context, sourcePath)
 
-    fun getBitmap(path: String): Bitmap? {
-        return TextLine.getBgBitmap(path)
-    }
+    fun getBitmap(path: String): Bitmap? = TextLine.getBgBitmap(path)
 }

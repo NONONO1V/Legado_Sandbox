@@ -45,28 +45,27 @@ fun ValidationErrorDetailDialog(
     }
 
     AlertDialog(
-    onDismissRequest = onDismiss,
-    title = {
-        Text(text = result.fileName, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-
-                // scrollbarOutset：面板内边距 16dp，滚动条要顶到面板边缘，否则会压在这段文字的右端
-                ScrollArea(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 320.dp),
-                    scrollbarOutset = AppSpacing.lg,
-                ) {
-                    Text(
-                        text = message,
-                        style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
-    },
-    confirmButton = {
-        Button(onClick = onDismiss) { Text(text = stringResource(R.string.confirm)) }
-    },
-)
+        onDismissRequest = onDismiss,
+        title = {
+            Text(text = result.fileName, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            // scrollbarOutset：面板内边距 16dp，滚动条要顶到面板边缘，否则会压在这段文字的右端
+            ScrollArea(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = 320.dp),
+                scrollbarOutset = AppSpacing.lg,
+            ) {
+                Text(
+                    text = message,
+                    style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        },
+        confirmButton = {
+            Button(onClick = onDismiss) { Text(text = stringResource(R.string.confirm)) }
+        },
+    )
 }

@@ -27,7 +27,7 @@ class AppConfigTest {
     @Test
     fun debugLogOnlyCategoriesFilterAllWhenSerializingAndParsing() {
         val serialized = DebugLogOnlyConfig.serializeCategories(
-            setOf(DebugCategory.ALL, DebugCategory.SOURCE)
+            setOf(DebugCategory.ALL, DebugCategory.SOURCE),
         )
         val parsed = DebugLogOnlyConfig.parseCategories("ALL,$serialized")
 

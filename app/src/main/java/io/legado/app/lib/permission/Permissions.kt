@@ -78,7 +78,7 @@ object Permissions {
             WRITE_CALL_LOG,
             ADD_VOICEMAIL,
             USE_SIP,
-            PROCESS_OUTGOING_CALLS
+            PROCESS_OUTGOING_CALLS,
         )
 
         val SENSORS = arrayOf(BODY_SENSORS)
@@ -88,11 +88,9 @@ object Permissions {
             RECEIVE_SMS,
             READ_SMS,
             RECEIVE_WAP_PUSH,
-            RECEIVE_MMS
+            RECEIVE_MMS,
         )
     }
 
-    fun isManageExternalStorage(): Boolean {
-        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
-    }
+    fun isManageExternalStorage(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
 }

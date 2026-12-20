@@ -1,4 +1,5 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.book.storage.components
 
 import io.legado.app.ui.theme.appRadius
@@ -65,7 +66,6 @@ fun CacheChapterDialog(
     onCacheSelected: () -> Unit,
     onDeleteSelected: () -> Unit,
 ) {
-
     val shape = RoundedCornerShape(appRadius())
     Dialog(onDismissRequest = onDismiss) {
         val chapterListState = rememberLazyListState()
@@ -77,11 +77,14 @@ fun CacheChapterDialog(
                 .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                 .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape),
         ) {
-                        Row(modifier = Modifier.padding(
+            Row(
+                modifier = Modifier.padding(
                     start = AppDimens.screenPadding,
                     top = AppDimens.screenPadding,
                     end = AppDimens.screenPadding,
-                ).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                ).fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = stringResource(R.string.cache_manage_chapters),

@@ -770,11 +770,9 @@ object Restore {
         }
     }
 
-    private fun snapshotChapters(): Map<String, List<BookChapter>> {
-        return appDb.bookDao.all.associate { book ->
-            book.bookUrl to appDb.bookChapterDao.getChapterList(book.bookUrl)
-        }.filterValues { it.isNotEmpty() }
-    }
+    private fun snapshotChapters(): Map<String, List<BookChapter>> = appDb.bookDao.all.associate { book ->
+        book.bookUrl to appDb.bookChapterDao.getChapterList(book.bookUrl)
+    }.filterValues { it.isNotEmpty() }
 
     /**
      * 覆盖恢复后，为包内没有目录的书籍回填恢复前的章节。

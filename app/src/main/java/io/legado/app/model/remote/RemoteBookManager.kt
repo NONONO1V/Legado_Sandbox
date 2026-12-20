@@ -34,5 +34,4 @@ abstract class RemoteBookManager {
      */
     @Throws(Exception::class)
     abstract suspend fun delete(remoteBookUrl: String)
-
 }

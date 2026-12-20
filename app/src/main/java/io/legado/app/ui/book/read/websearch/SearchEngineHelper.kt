@@ -8,7 +8,7 @@ import io.legado.app.utils.putPrefString
 
 /**
  * 搜索引擎存储帮助类
- * 
+ *
  * 负责搜索引擎配置的持久化存储和读取
  * 使用 SharedPreferences 存储 JSON 格式的搜索引擎列表
  */
@@ -25,7 +25,7 @@ object SearchEngineHelper {
         val obj = json.asJsonObject
         SearchEngine(
             title = obj.get("title")?.takeIf { !it.isJsonNull }?.asString ?: "",
-            url = obj.get("url")?.takeIf { !it.isJsonNull }?.asString ?: ""
+            url = obj.get("url")?.takeIf { !it.isJsonNull }?.asString ?: "",
         )
     }
 
@@ -36,7 +36,7 @@ object SearchEngineHelper {
 
     /**
      * 加载搜索引擎列表
-     * 
+     *
      * @param context Android Context
      * @return 搜索引擎列表，如果存储为空则返回默认列表
      */
@@ -56,7 +56,7 @@ object SearchEngineHelper {
 
     /**
      * 保存搜索引擎列表
-     * 
+     *
      * @param context Android Context
      * @param engines 搜索引擎列表
      */
@@ -66,17 +66,15 @@ object SearchEngineHelper {
 
     /**
      * 获取默认搜索引擎 URL
-     * 
+     *
      * @param context Android Context
      * @return 默认搜索引擎 URL，如果没有设置则返回 null
      */
-    fun getDefaultEngineUrl(context: Context): String? {
-        return context.getPrefString(DEFAULT_ENGINE_PREF_KEY)
-    }
+    fun getDefaultEngineUrl(context: Context): String? = context.getPrefString(DEFAULT_ENGINE_PREF_KEY)
 
     /**
      * 保存默认搜索引擎 URL
-     * 
+     *
      * @param context Android Context
      * @param url 默认搜索引擎 URL
      */
@@ -86,7 +84,7 @@ object SearchEngineHelper {
 
     /**
      * 获取默认搜索引擎在列表中的索引
-     * 
+     *
      * @param context Android Context
      * @param engines 搜索引擎列表
      * @return 默认搜索引擎的索引，如果没有匹配则返回 0
@@ -100,7 +98,7 @@ object SearchEngineHelper {
     /**
      * 确保默认搜索引擎有效
      * 如果当前默认搜索引擎不在列表中，则设置为列表中的第一个
-     * 
+     *
      * @param context Android Context
      * @param engines 搜索引擎列表
      */
@@ -113,7 +111,7 @@ object SearchEngineHelper {
 
     /**
      * 判断某个搜索引擎是否为默认搜索引擎
-     * 
+     *
      * @param context Android Context
      * @param position 搜索引擎在列表中的位置
      * @param engine 搜索引擎对象

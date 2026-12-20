@@ -19,11 +19,11 @@ object SvgPathParser {
 
     private fun parseInternal(svgPath: String): Path? {
         if (svgPath.isBlank()) return null
-        
+
         val path = Path()
         val tokens = tokenize(svgPath)
         if (tokens.isEmpty()) return null
-        
+
         var currentX = 0f
         var currentY = 0f
         var startX = 0f
@@ -32,10 +32,10 @@ object SvgPathParser {
         var lastControlY = 0f
         var lastCommand = ""
         var index = 0
-        
+
         while (index < tokens.size) {
             val token = tokens[index]
-            
+
             when (token) {
                 "M" -> {
                     index++
@@ -302,7 +302,7 @@ object SvgPathParser {
                         val sweepFlag = tokens[index + 4].toIntOrNull() ?: 0
                         val x = if (isRelative) currentX + (tokens[index + 5].toFloatOrNull() ?: 0f) else tokens[index + 5].toFloatOrNull() ?: currentX
                         val y = if (isRelative) currentY + (tokens[index + 6].toFloatOrNull() ?: 0f) else tokens[index + 6].toFloatOrNull() ?: currentY
-                        
+
                         drawArc(path, currentX, currentY, x, y, arcRx, arcRy, xAxisRotation, largeArcFlag == 1, sweepFlag == 1)
                         currentX = x
                         currentY = y
@@ -322,18 +322,18 @@ object SvgPathParser {
                 }
             }
         }
-        
+
         return path
     }
-    
+
     private fun tokenize(svgPath: String): List<String> {
         val tokens = mutableListOf<String>()
         val sb = StringBuilder()
         var i = 0
-        
+
         while (i < svgPath.length) {
             val c = svgPath[i]
-            
+
             when {
                 c.isWhitespace() || c == ',' -> {
                     if (sb.isNotEmpty()) {
@@ -368,50 +368,51 @@ object SvgPathParser {
             }
             i++
         }
-        
+
         if (sb.isNotEmpty()) {
             tokens.add(sb.toString())
         }
-        
+
         return tokens
     }
-    
-    private fun isCommand(token: String): Boolean {
-        return token.length == 1 && token[0].isLetter()
-    }
-    
+
+    private fun isCommand(token: String): Boolean = token.length == 1 && token[0].isLetter()
+
     private fun drawArc(
         path: Path,
-        x1: Float, y1: Float,
-        x2: Float, y2: Float,
-        arcRx: Float, arcRy: Float,
+        x1: Float,
+        y1: Float,
+        x2: Float,
+        y2: Float,
+        arcRx: Float,
+        arcRy: Float,
         phi: Float,
         largeArc: Boolean,
-        sweep: Boolean
+        sweep: Boolean,
     ) {
         if (arcRx == 0f || arcRy == 0f) {
             path.lineTo(x2, y2)
             return
         }
-        
+
         var localRx = arcRx
         var localRy = arcRy
-        
+
         val phiRad = Math.toRadians(phi.toDouble())
         val cosPhi = cos(phiRad).toFloat()
         val sinPhi = sin(phiRad).toFloat()
-        
+
         val dx = (x1 - x2) / 2f
         val dy = (y1 - y2) / 2f
-        
+
         val x1p = cosPhi * dx + sinPhi * dy
         val y1p = -sinPhi * dx + cosPhi * dy
-        
+
         var rxSq = localRx * localRx
         var rySq = localRy * localRy
         val x1pSq = x1p * x1p
         val y1pSq = y1p * y1p
-        
+
         var cr = x1pSq / rxSq + y1pSq / rySq
         if (cr > 1f) {
             val sqrtCr = kotlin.math.sqrt(cr.toDouble()).toFloat()
@@ -420,35 +421,37 @@ object SvgPathParser {
             rxSq = localRx * localRx
             rySq = localRy * localRy
         }
-        
+
         val rq = rxSq * rySq - rxSq * y1pSq - rySq * x1pSq
         val cq = rxSq * y1pSq + rySq * x1pSq
         val sqrtVal = kotlin.math.sqrt(kotlin.math.max(0.0, rq.toDouble()) / kotlin.math.max(1e-10, cq.toDouble())).toFloat()
         val sign = if (largeArc != sweep) 1f else -1f
         val cxp = sign * sqrtVal * (localRx * y1p / localRy)
         val cyp = -sign * sqrtVal * (localRy * x1p / localRx)
-        
+
         val cx = cosPhi * cxp - sinPhi * cyp + (x1 + x2) / 2f
         val cy = sinPhi * cxp + cosPhi * cyp + (y1 + y2) / 2f
-        
+
         val theta1 = angle(1f, 0f, (x1p - cxp) / localRx, (y1p - cyp) / localRy)
         var dtheta = angle(
-            (x1p - cxp) / localRx, (y1p - cyp) / localRy,
-            (-x1p - cxp) / localRx, (-y1p - cyp) / localRy
+            (x1p - cxp) / localRx,
+            (y1p - cyp) / localRy,
+            (-x1p - cxp) / localRx,
+            (-y1p - cyp) / localRy,
         )
-        
+
         if (!sweep && dtheta > 0) dtheta -= 360f
         if (sweep && dtheta < 0) dtheta += 360f
-        
+
         val sweepAngle = dtheta
         path.arcTo(
             android.graphics.RectF(cx - localRx, cy - localRy, cx + localRx, cy + localRy),
             theta1,
             sweepAngle,
-            false
+            false,
         )
     }
-    
+
     private fun angle(ux: Float, uy: Float, vx: Float, vy: Float): Float {
         val n = kotlin.math.sqrt((ux * ux + uy * uy).toDouble()) * kotlin.math.sqrt((vx * vx + vy * vy).toDouble())
         val c = (ux * vx + uy * vy) / kotlin.math.max(n, 1e-10)

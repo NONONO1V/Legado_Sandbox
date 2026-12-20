@@ -107,14 +107,12 @@ data class BackupManifest(
             return crc.value
         }
 
-        fun fileEntry(name: String, kind: String, file: File): BackupManifestEntry {
-            return BackupManifestEntry(
-                name = name,
-                kind = kind,
-                size = file.length(),
-                crc32 = crc32(file),
-            )
-        }
+        fun fileEntry(name: String, kind: String, file: File): BackupManifestEntry = BackupManifestEntry(
+            name = name,
+            kind = kind,
+            size = file.length(),
+            crc32 = crc32(file),
+        )
 
         fun dirEntry(name: String, dir: File): BackupManifestEntry {
             var size = 0L

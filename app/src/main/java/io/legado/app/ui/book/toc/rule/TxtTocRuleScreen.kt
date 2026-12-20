@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.book.toc.rule
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.WindowInsets
@@ -36,7 +37,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import io.legado.app.R
 import io.legado.app.data.entities.TxtTocRule
@@ -179,192 +179,192 @@ fun TxtTocRuleScreen(
     // 卡片内容内边距归零。卡片默认 AppSpacing.lg(16dp) 的内缩会让整列比旧版
     // （match_parent + padding 16dp）窄一圈；归零后内容距屏幕边 16dp，与旧版等价。
     // 只覆盖布局槽位，配色仍走外层 setLegadoContent 提供的 M3 角色色。
-        Scaffold(
-            containerColor = Color.Transparent,
-            contentWindowInsets = WindowInsets(0, 0, 0, 0),
-            modifier = modifier,
-            topBar = {
-                Column {
-                    TopAppBar(
-                            colors = TopAppBarDefaults.topAppBarColors(
-                                containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                            ),
-                            title = { Text(text = stringResource(R.string.txt_toc_rule), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                            navigationIcon = {
-                                                IconButton(onClick = onBackClick) {
-                                                    Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                                                }
-                                            },
-                            actions = {
-                                                IconButton(onClick = onAddClick) {
-                                                    Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.add))
-                                                }
-                                                Box {
-                                                    IconButton(onClick = { menuExpanded = true }) {
-                                                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
-                                                    }
-                                                    DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
-                                                        DropdownMenuItem(text = { Text(text = stringResource(R.string.import_local)) }, onClick = {
-                                                            menuExpanded = false
-                                                            onImportLocalClick()
-                                                        })
-                                                        DropdownMenuItem(text = { Text(text = stringResource(R.string.import_on_line)) }, onClick = {
-                                                            menuExpanded = false
-                                                            onImportOnlineClick()
-                                                        })
-                                                        DropdownMenuItem(text = { Text(text = stringResource(R.string.import_by_qr_code)) }, onClick = {
-                                                            menuExpanded = false
-                                                            onImportQrClick()
-                                                        })
-                                                        DropdownMenuItem(text = { Text(text = stringResource(R.string.import_default_rule)) }, onClick = {
-                                                            menuExpanded = false
-                                                            onImportDefaultClick()
-                                                        })
-                                                        DropdownMenuItem(text = { Text(text = stringResource(R.string.content_query)) }, onClick = {
-                                                            menuExpanded = false
-                                                            onContentQueryClick()
-                                                        })
-                                                        DropdownMenuItem(text = { Text(text = stringResource(R.string.help)) }, onClick = {
-                                                            menuExpanded = false
-                                                            onHelpClick()
-                                                        })
-                                                    }
-                                                }
-                                            },
-                        )
-                    AppSearchBar(
-                        query = query,
-                        onQueryChange = onQueryChange,
-                        hint = stringResource(R.string.txt_toc_rule_search),
-                    )
-                }
-            },
-            bottomBar = {
-                TxtTocRuleSelectActionBar(
-                    rules = rules,
-                    selectedIds = selectedIds,
-                    onSelectionChange = onSelectionChange,
-                    onDeleteSelection = onDeleteSelection,
-                    onEnableSelection = onEnableSelection,
-                    onDisableSelection = onDisableSelection,
-                    onExportSelection = onExportSelection,
-                )
-            },
-        ) { paddingValues ->
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues),
-                // 空态列自身不带 fillMaxSize，靠外层 Box 把它摆到内容区正中
-                contentAlignment = Alignment.Center,
-            ) {
-                if (localRules.isEmpty()) {
-                    run {
-                        val emptyModifier: Modifier = Modifier
-                        val emptyIcon: (@Composable () -> Unit)? = null
-                        val emptyTitle: String? = stringResource(R.string.empty)
-                        val emptyDescription: String? = null
-                        val emptyTitleColor: Color? = null
-                        val emptyActions: (@Composable () -> Unit)? = null
-                        Column(
-                            modifier = emptyModifier.padding(horizontal = AppSpacing.xxl, vertical = AppSpacing.xxl),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.Center,
-                        ) {
-                            if (emptyIcon != null) {
-                                Box(modifier = Modifier.padding(bottom = AppSpacing.lg)) {
-                                    emptyIcon()
-                                }
+    Scaffold(
+        containerColor = Color.Transparent,
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
+        modifier = modifier,
+        topBar = {
+            Column {
+                TopAppBar(
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    ),
+                    title = { Text(text = stringResource(R.string.txt_toc_rule), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                    navigationIcon = {
+                        IconButton(onClick = onBackClick) {
+                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        }
+                    },
+                    actions = {
+                        IconButton(onClick = onAddClick) {
+                            Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.add))
+                        }
+                        Box {
+                            IconButton(onClick = { menuExpanded = true }) {
+                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
                             }
-                            if (emptyTitle != null) {
-                                Text(
-                                    text = emptyTitle,
-                                    style = MaterialTheme.typography.titleMedium.copy(textAlign = TextAlign.Center),
-                                    color = emptyTitleColor ?: MaterialTheme.colorScheme.onSurface,
-                                )
-                            }
-                            if (emptyTitle != null && emptyDescription != null) {
-                                Spacer(modifier = Modifier.height(AppSpacing.sm))
-                            }
-                            if (emptyDescription != null) {
-                                Text(
-                                    text = emptyDescription,
-                                    style = MaterialTheme.typography.bodyMedium.copy(textAlign = TextAlign.Center),
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                            if (emptyActions != null) {
-                                Spacer(modifier = Modifier.height(AppSpacing.lg))
-                                emptyActions()
+                            DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
+                                DropdownMenuItem(text = { Text(text = stringResource(R.string.import_local)) }, onClick = {
+                                    menuExpanded = false
+                                    onImportLocalClick()
+                                })
+                                DropdownMenuItem(text = { Text(text = stringResource(R.string.import_on_line)) }, onClick = {
+                                    menuExpanded = false
+                                    onImportOnlineClick()
+                                })
+                                DropdownMenuItem(text = { Text(text = stringResource(R.string.import_by_qr_code)) }, onClick = {
+                                    menuExpanded = false
+                                    onImportQrClick()
+                                })
+                                DropdownMenuItem(text = { Text(text = stringResource(R.string.import_default_rule)) }, onClick = {
+                                    menuExpanded = false
+                                    onImportDefaultClick()
+                                })
+                                DropdownMenuItem(text = { Text(text = stringResource(R.string.content_query)) }, onClick = {
+                                    menuExpanded = false
+                                    onContentQueryClick()
+                                })
+                                DropdownMenuItem(text = { Text(text = stringResource(R.string.help)) }, onClick = {
+                                    menuExpanded = false
+                                    onHelpClick()
+                                })
                             }
                         }
-                    }
-                } else {
-                    LazyColumn(
-                        state = lazyListState,
-                        modifier = Modifier
-                            .fillMaxSize()
-                            // 起手区限定在行左侧 16~50dp，与旧版 setSlideArea(16, 50) 一致：
-                            // 行右侧是开关与按钮，从那儿拖动不该触发框选
-                            .dragSelect(
-                                state = lazyListState,
-                                itemCount = { localRules.size },
-                                isSelected = { index ->
-                                    val rule = localRules.getOrNull(index)
-                                    rule != null && rule.id in selectedIds
-                                },
-                                onSelectChange = { index, select ->
-                                    val rule = localRules.getOrNull(index)
-                                    if (rule != null) {
-                                        onSelectionChange(
-                                            if (select) selectedIds + rule.id else selectedIds - rule.id,
-                                        )
-                                    }
-                                },
-                                slideAreaStartDp = 16f,
-                                slideAreaEndDp = 50f,
-                                enabled = { !reorderableState.isAnyItemDragging },
-                                onDragStateChange = { dragSelecting = it },
-                            ),
-                        contentPadding = PaddingValues(bottom = navigationBarBottomInset),
+                    },
+                )
+                AppSearchBar(
+                    query = query,
+                    onQueryChange = onQueryChange,
+                    hint = stringResource(R.string.txt_toc_rule_search),
+                )
+            }
+        },
+        bottomBar = {
+            TxtTocRuleSelectActionBar(
+                rules = rules,
+                selectedIds = selectedIds,
+                onSelectionChange = onSelectionChange,
+                onDeleteSelection = onDeleteSelection,
+                onEnableSelection = onEnableSelection,
+                onDisableSelection = onDisableSelection,
+                onExportSelection = onExportSelection,
+            )
+        },
+    ) { paddingValues ->
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues),
+            // 空态列自身不带 fillMaxSize，靠外层 Box 把它摆到内容区正中
+            contentAlignment = Alignment.Center,
+        ) {
+            if (localRules.isEmpty()) {
+                run {
+                    val emptyModifier: Modifier = Modifier
+                    val emptyIcon: (@Composable () -> Unit)? = null
+                    val emptyTitle: String? = stringResource(R.string.empty)
+                    val emptyDescription: String? = null
+                    val emptyTitleColor: Color? = null
+                    val emptyActions: (@Composable () -> Unit)? = null
+                    Column(
+                        modifier = emptyModifier.padding(horizontal = AppSpacing.xxl, vertical = AppSpacing.xxl),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
                     ) {
-                        items(localRules, key = { it.id }) { rule ->
-                            ReorderableItem(reorderableState, key = rule.id) { isDragging ->
-                                TxtTocRuleItem(
-                                    rule = rule,
-                                    selected = rule.id in selectedIds,
-                                    canDrag = canDrag,
-                                    selectEnabled = !dragSelecting,
-                                    onSelectToggle = {
-                                        onSelectionChange(
-                                            if (rule.id in selectedIds) {
-                                                selectedIds - rule.id
-                                            } else {
-                                                selectedIds + rule.id
-                                            },
-                                        )
-                                    },
-                                    onEnabledChange = { onEnabledChange(rule, it) },
-                                    onEdit = { onEdit(rule) },
-                                    onToTop = { onToTop(rule) },
-                                    onToBottom = { onToBottom(rule) },
-                                    onDelete = { onDelete(rule) },
-                                    dragModifier = Modifier
-                                        .zIndex(if (isDragging) 1f else 0f)
-                                        .then(
-                                            if (canDrag) {
-                                                Modifier.longPressDraggableHandle()
-                                            } else {
-                                                Modifier
-                                            },
-                                        ),
-                                )
+                        if (emptyIcon != null) {
+                            Box(modifier = Modifier.padding(bottom = AppSpacing.lg)) {
+                                emptyIcon()
                             }
+                        }
+                        if (emptyTitle != null) {
+                            Text(
+                                text = emptyTitle,
+                                style = MaterialTheme.typography.titleMedium.copy(textAlign = TextAlign.Center),
+                                color = emptyTitleColor ?: MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
+                        if (emptyTitle != null && emptyDescription != null) {
+                            Spacer(modifier = Modifier.height(AppSpacing.sm))
+                        }
+                        if (emptyDescription != null) {
+                            Text(
+                                text = emptyDescription,
+                                style = MaterialTheme.typography.bodyMedium.copy(textAlign = TextAlign.Center),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        if (emptyActions != null) {
+                            Spacer(modifier = Modifier.height(AppSpacing.lg))
+                            emptyActions()
+                        }
+                    }
+                }
+            } else {
+                LazyColumn(
+                    state = lazyListState,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        // 起手区限定在行左侧 16~50dp，与旧版 setSlideArea(16, 50) 一致：
+                        // 行右侧是开关与按钮，从那儿拖动不该触发框选
+                        .dragSelect(
+                            state = lazyListState,
+                            itemCount = { localRules.size },
+                            isSelected = { index ->
+                                val rule = localRules.getOrNull(index)
+                                rule != null && rule.id in selectedIds
+                            },
+                            onSelectChange = { index, select ->
+                                val rule = localRules.getOrNull(index)
+                                if (rule != null) {
+                                    onSelectionChange(
+                                        if (select) selectedIds + rule.id else selectedIds - rule.id,
+                                    )
+                                }
+                            },
+                            slideAreaStartDp = 16f,
+                            slideAreaEndDp = 50f,
+                            enabled = { !reorderableState.isAnyItemDragging },
+                            onDragStateChange = { dragSelecting = it },
+                        ),
+                    contentPadding = PaddingValues(bottom = navigationBarBottomInset),
+                ) {
+                    items(localRules, key = { it.id }) { rule ->
+                        ReorderableItem(reorderableState, key = rule.id) { isDragging ->
+                            TxtTocRuleItem(
+                                rule = rule,
+                                selected = rule.id in selectedIds,
+                                canDrag = canDrag,
+                                selectEnabled = !dragSelecting,
+                                onSelectToggle = {
+                                    onSelectionChange(
+                                        if (rule.id in selectedIds) {
+                                            selectedIds - rule.id
+                                        } else {
+                                            selectedIds + rule.id
+                                        },
+                                    )
+                                },
+                                onEnabledChange = { onEnabledChange(rule, it) },
+                                onEdit = { onEdit(rule) },
+                                onToTop = { onToTop(rule) },
+                                onToBottom = { onToBottom(rule) },
+                                onDelete = { onDelete(rule) },
+                                dragModifier = Modifier
+                                    .zIndex(if (isDragging) 1f else 0f)
+                                    .then(
+                                        if (canDrag) {
+                                            Modifier.longPressDraggableHandle()
+                                        } else {
+                                            Modifier
+                                        },
+                                    ),
+                            )
                         }
                     }
                 }
             }
         }
+    }
 }
 
 /** 一条规则：勾选框 + 名称 + 示例 + 启用开关 + 编辑 + 更多 */
@@ -382,7 +382,6 @@ private fun TxtTocRuleItem(
     onDelete: () -> Unit,
     dragModifier: Modifier,
 ) {
-
     var itemMenuExpanded by remember { mutableStateOf(false) }
     Row(
         modifier = Modifier
@@ -391,9 +390,9 @@ private fun TxtTocRuleItem(
             // 抓手图标作为首个子元素需要有起手留白，归零内边距会让它贴到卡片边缘、
             // 比搜索框图标靠左一圈，视觉上错位。
             .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.xs)
-        .clip(MaterialTheme.shapes.small)
-        .background(MaterialTheme.colorScheme.surfaceContainerLow)
-        .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.xs),
+            .clip(MaterialTheme.shapes.small)
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (canDrag) {

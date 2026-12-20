@@ -14,21 +14,20 @@ import org.junit.Test
  */
 class BookGroupScopeTest {
 
-    private fun info(url: String, type: Int, group: Long = 0L, customTag: String? = null) =
-        BookTagInfo(
-            bookUrl = url,
-            name = url,
-            author = "author",
-            customTag = customTag,
-            type = type,
-            group = group,
-            origin = "",
-            totalChapterNum = 0,
-            durChapterIndex = 0,
-            durChapterPos = 0,
-            lastCheckCount = 0,
-            canUpdate = true,
-        )
+    private fun info(url: String, type: Int, group: Long = 0L, customTag: String? = null) = BookTagInfo(
+        bookUrl = url,
+        name = url,
+        author = "author",
+        customTag = customTag,
+        type = type,
+        group = group,
+        origin = "",
+        totalChapterNum = 0,
+        durChapterIndex = 0,
+        durChapterPos = 0,
+        lastCheckCount = 0,
+        canUpdate = true,
+    )
 
     private val online = info("online", BookType.text, group = 0L)
     private val inGroup1 = info("g1", BookType.text, group = 1L)

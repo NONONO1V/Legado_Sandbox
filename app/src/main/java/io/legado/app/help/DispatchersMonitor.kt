@@ -43,17 +43,18 @@ object DispatchersMonitor {
     @OptIn(ExperimentalCoroutinesApi::class)
     private fun monitor(dispatcher: CoroutineDispatcher) {
         scope.launch {
-            while (isActive) select {
-                launch {
-                    withContext(dispatcher) {
-                        delay(3000)
+            while (isActive) {
+                select {
+                    launch {
+                        withContext(dispatcher) {
+                            delay(3000)
+                        }
+                    }.onJoin {}
+                    onTimeout(5000) {
+                        LogUtils.d(TAG, "Dispatcher $dispatcher is timed out waiting for for 5000ms.")
                     }
-                }.onJoin {}
-                onTimeout(5000) {
-                    LogUtils.d(TAG, "Dispatcher $dispatcher is timed out waiting for for 5000ms.")
                 }
             }
         }
     }
-
 }

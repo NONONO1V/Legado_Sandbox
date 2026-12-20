@@ -77,5 +77,4 @@ class TxtTocRuleViewModel(app: Application) : BaseViewModel(app) {
             appDb.txtTocRuleDao.insert(*array)
         }
     }
-
 }

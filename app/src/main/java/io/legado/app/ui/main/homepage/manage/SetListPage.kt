@@ -182,67 +182,65 @@ private fun SetItem(
     onDelete: () -> Unit,
     dragModifier: Modifier,
 ) {
-
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .then(dragModifier)
-        .clickable(onClick = { (onClick)?.invoke() }),
+            .clickable(onClick = { (onClick)?.invoke() }),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                // 拖拽手柄图标（整卡长按即可拖，这里只是给个可见的提示）
+                Icon(imageVector = Icons.Outlined.DragIndicator, contentDescription = stringResource(R.string.homepage_drag_sort), modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Spacer(modifier = Modifier.width(AppSpacing.sm))
+                // 集名称和模块数量
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = set.sourceName,
+                        style = MaterialTheme.typography.bodyLarge.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        // 拖拽手柄图标（整卡长按即可拖，这里只是给个可见的提示）
-                        Icon(imageVector = Icons.Outlined.DragIndicator, contentDescription = stringResource(R.string.homepage_drag_sort), modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Spacer(modifier = Modifier.width(AppSpacing.sm))
-                        // 集名称和模块数量
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = set.sourceName,
-                                style = MaterialTheme.typography.bodyLarge.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontWeight = FontWeight.Medium,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            Row(
-                                horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.homepage_module_count, set.moduleCount),
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    ),
-                                    maxLines = 1,
-                                )
-                                // 集类型标识标签
-                                val typeLabel = when (set.sourceType) {
-                                    "book" -> "书源集"
-                                    "rss" -> "订阅源集"
-                                    else -> null
-                                }
-                                if (typeLabel != null) {
-                                    SetTypeBadge(text = typeLabel)
-                                }
-                            }
+                        Text(
+                            text = stringResource(R.string.homepage_module_count, set.moduleCount),
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            ),
+                            maxLines = 1,
+                        )
+                        // 集类型标识标签
+                        val typeLabel = when (set.sourceType) {
+                            "book" -> "书源集"
+                            "rss" -> "订阅源集"
+                            else -> null
                         }
-                        // 重命名按钮
-                        IconButton(onClick = onRename) {
-                            Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.homepage_rename), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        if (typeLabel != null) {
+                            SetTypeBadge(text = typeLabel)
                         }
-                        // 删除按钮
-                        IconButton(onClick = onDelete) {
-                            Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.homepage_delete), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                        // 启用/禁用开关
-                        Switch(checked = set.isSelected, onCheckedChange = onToggle)
                     }
-
+                }
+                // 重命名按钮
+                IconButton(onClick = onRename) {
+                    Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.homepage_rename), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                // 删除按钮
+                IconButton(onClick = onDelete) {
+                    Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.homepage_delete), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                // 启用/禁用开关
+                Switch(checked = set.isSelected, onCheckedChange = onToggle)
+            }
         }
     }
 }
@@ -255,7 +253,6 @@ private fun SetItem(
  */
 @Composable
 private fun SetTypeBadge(text: String) {
-
     Box(
         modifier = Modifier
             .background(color = MaterialTheme.colorScheme.secondaryContainer, shape = RoundedCornerShape(999.dp))

@@ -23,8 +23,7 @@ import androidx.core.util.size
  * 通用的adapter 可添加header，footer，以及不同类型item
  */
 @Suppress("unused", "MemberVisibilityCanBePrivate")
-abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Context) :
-    RecyclerView.Adapter<ItemViewHolder>() {
+abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Context) : RecyclerView.Adapter<ItemViewHolder>() {
 
     val inflater: LayoutInflater = LayoutInflater.from(context)
 
@@ -115,10 +114,10 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
     fun setItems(
         items: List<ITEM>?,
         itemCallback: DiffUtil.ItemCallback<ITEM>,
-        skipDiff: Boolean = false
+        skipDiff: Boolean = false,
     ) {
         kotlin.runCatching {
-            if (!isResumed) { //全量标记更新
+            if (!isResumed) { // 全量标记更新
                 setItems(items)
                 return@runCatching
             }
@@ -127,13 +126,9 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
             val headerCount = getHeaderCount()
             val footerCount = getFooterCount()
             val callback = object : DiffUtil.Callback() {
-                override fun getOldListSize(): Int {
-                    return itemCount
-                }
+                override fun getOldListSize(): Int = itemCount
 
-                override fun getNewListSize(): Int {
-                    return itemsSize + headerCount + footerCount
-                }
+                override fun getNewListSize(): Int = itemsSize + headerCount + footerCount
 
                 override fun areItemsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
                     val oldItem = oldItems.getOrNull(oldItemPosition - headerCount)
@@ -145,7 +140,7 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
 
                 override fun areContentsTheSame(
                     oldItemPosition: Int,
-                    newItemPosition: Int
+                    newItemPosition: Int,
                 ): Boolean {
                     val oldItem = oldItems.getOrNull(oldItemPosition - headerCount)
                         ?: return true
@@ -169,8 +164,10 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
             diffJob?.cancel()
             val generation = ++diffGeneration
             diffJob = Coroutine.async {
-                val diffResult = if (skipDiff) withTimeoutOrNullAsync(500L) {
-                    DiffUtil.calculateDiff(callback, itemsSize < 2000)
+                val diffResult = if (skipDiff) {
+                    withTimeoutOrNullAsync(500L) {
+                        DiffUtil.calculateDiff(callback, itemsSize < 2000)
+                    }
                 } else {
                     DiffUtil.calculateDiff(callback, itemsSize < 2000)
                 }
@@ -323,7 +320,7 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
                 notifyItemRangeChanged(
                     fromPosition + getHeaderCount(),
                     toPosition - fromPosition + 1,
-                    payloads
+                    payloads,
                 )
             }
         }
@@ -348,9 +345,7 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
      */
     fun getActualItemCount() = items.size
 
-
     fun getHeaderCount() = headerItems.size
-
 
     fun getFooterCount() = footerItems.size
 
@@ -378,7 +373,6 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
     }
 
     open fun onCurrentListChanged() {
-
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = when {
@@ -403,7 +397,7 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
     override fun onBindViewHolder(
         holder: ItemViewHolder,
         position: Int,
-        payloads: MutableList<Any>
+        payloads: MutableList<Any>,
     ) {
         if (!isHeader(holder.layoutPosition) && !isFooter(holder.layoutPosition)) {
             registerListener(holder, (holder.binding as VB))
@@ -444,14 +438,12 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
         val manager = recyclerView.layoutManager
         if (manager is GridLayoutManager) {
             manager.spanSizeLookup = object : GridLayoutManager.SpanSizeLookup() {
-                override fun getSpanSize(position: Int): Int {
-                    return getSpanSize(getItemViewType(position), position)
-                }
+                override fun getSpanSize(position: Int): Int = getSpanSize(getItemViewType(position), position)
             }
         }
     }
 
-    fun upResumed(isResumed : Boolean) {
+    fun upResumed(isResumed: Boolean) {
         if (!isResumed) {
             diffJob?.cancel()
             diffJob = null
@@ -495,7 +487,7 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
         holder: ItemViewHolder,
         binding: VB,
         item: ITEM,
-        payloads: MutableList<Any>
+        payloads: MutableList<Any>,
     )
 
     /**
@@ -508,9 +500,4 @@ abstract class RecyclerAdapter<ITEM, VB : ViewBinding>(protected val context: Co
         const val TYPE_FOOTER_VIEW = Int.MAX_VALUE - 999
         private val handler by lazy { buildMainHandler() }
     }
-
 }
-
-
-
-

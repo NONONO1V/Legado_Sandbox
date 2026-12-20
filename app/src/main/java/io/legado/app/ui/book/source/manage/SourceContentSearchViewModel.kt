@@ -24,7 +24,7 @@ class SourceContentSearchViewModel(application: Application) : BaseViewModel(app
                 Triple(
                     source.bookSourceName,
                     source.bookSourceUrl,
-                    GSON.toJsonTree(source).asJsonObject
+                    GSON.toJsonTree(source).asJsonObject,
                 )
             }
         }.onSuccess {

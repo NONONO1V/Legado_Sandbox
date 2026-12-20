@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.config.navbar.appearance
 import androidx.compose.material3.ExperimentalMaterial3Api
 
@@ -64,19 +65,18 @@ fun NavBarIconGalleryScreen(
     onEdit: (NavBarIconSet) -> Unit,
     onBack: () -> Unit,
 ) {
-
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                ),
-                title = { Text(text = stringResource(R.string.nav_bar_icon), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                navigationIcon = {
-                        IconButton(onClick = onBack) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                        }
-                    },
-            )
+            colors = TopAppBarDefaults.topAppBarColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer,
+            ),
+            title = { Text(text = stringResource(R.string.nav_bar_icon), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+            navigationIcon = {
+                IconButton(onClick = onBack) {
+                    Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                }
+            },
+        )
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
@@ -134,63 +134,59 @@ private fun NavBarIconSetCard(
     onDelete: (NavBarIconSet) -> Unit,
     onEdit: (NavBarIconSet) -> Unit,
 ) {
-
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Column(modifier = Modifier.padding(AppSpacing.lg)) {
-
-                    Column(modifier = Modifier.padding(AppSpacing.md)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                text = set.name,
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontFamily = LocalAppFonts.current.body,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.weight(1f),
-                            )
-                            if (set.isActive) {
-                                Spacer(modifier = Modifier.width(AppSpacing.sm))
-                                Text(
-                                    text = stringResource(R.string.nav_bar_icon_set_active),
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        color = MaterialTheme.colorScheme.primary,
-                                        fontFamily = LocalAppFonts.current.body,
-                                    ),
-                                )
-                            }
+            Column(modifier = Modifier.padding(AppSpacing.md)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = set.name,
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontFamily = LocalAppFonts.current.body,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
+                    )
+                    if (set.isActive) {
+                        Spacer(modifier = Modifier.width(AppSpacing.sm))
+                        Text(
+                            text = stringResource(R.string.nav_bar_icon_set_active),
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                color = MaterialTheme.colorScheme.primary,
+                                fontFamily = LocalAppFonts.current.body,
+                            ),
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                NavBarIconSetPreview(set = set)
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (set.isActive) {
+                        GalleryAction(text = stringResource(R.string.nav_bar_icon_set_edit)) {
+                            onEdit(set)
                         }
-                        Spacer(modifier = Modifier.height(AppSpacing.sm))
-                        NavBarIconSetPreview(set = set)
-                        Spacer(modifier = Modifier.height(AppSpacing.sm))
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            if (set.isActive) {
-                                GalleryAction(text = stringResource(R.string.nav_bar_icon_set_edit)) {
-                                    onEdit(set)
-                                }
-                            } else {
-                                GalleryAction(text = stringResource(R.string.nav_bar_icon_set_activate)) {
-                                    onActivate(set)
-                                }
-                            }
-                            Spacer(modifier = Modifier.weight(1f))
-                            GalleryAction(text = stringResource(R.string.nav_bar_icon_set_delete)) {
-                                onDelete(set)
-                            }
+                    } else {
+                        GalleryAction(text = stringResource(R.string.nav_bar_icon_set_activate)) {
+                            onActivate(set)
                         }
                     }
-
+                    Spacer(modifier = Modifier.weight(1f))
+                    GalleryAction(text = stringResource(R.string.nav_bar_icon_set_delete)) {
+                        onDelete(set)
+                    }
+                }
+            }
         }
     }
 }
 
 @Composable
 private fun GalleryAction(text: String, onClick: () -> Unit) {
-
     Text(
         text = text,
         style = MaterialTheme.typography.bodyMedium.copy(
@@ -210,7 +206,6 @@ private fun GalleryAction(text: String, onClick: () -> Unit) {
 
 @Composable
 private fun NavBarIconSetPreview(set: NavBarIconSet) {
-
     val context = LocalContext.current
     val tempConfig = remember(set.icons) { NavigationBarConfig(icons = set.icons) }
     Row(

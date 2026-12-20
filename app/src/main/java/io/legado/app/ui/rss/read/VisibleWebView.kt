@@ -8,7 +8,7 @@ import io.legado.app.R
 
 class VisibleWebView(
     context: Context,
-    attrs: AttributeSet? = null
+    attrs: AttributeSet? = null,
 ) : WebView(context, attrs) {
 
     override fun onWindowVisibilityChanged(visibility: Int) {
@@ -28,5 +28,4 @@ class VisibleWebView(
         }
         return super.requestRectangleOnScreen(rectangle, immediate)
     }
-
 }

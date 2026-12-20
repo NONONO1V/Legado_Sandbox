@@ -31,13 +31,9 @@ class CustomUrl(url: String) {
         return this
     }
 
-    fun getUrl(): String {
-        return mUrl
-    }
+    fun getUrl(): String = mUrl
 
-    fun getAttr(): Map<String, Any> {
-        return attribute
-    }
+    fun getAttr(): Map<String, Any> = attribute
 
     override fun toString(): String {
         if (attribute.isEmpty()) {
@@ -45,5 +41,4 @@ class CustomUrl(url: String) {
         }
         return mUrl + "," + GSON.toJson(attribute)
     }
-
 }

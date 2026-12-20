@@ -229,7 +229,6 @@ private fun ReadMenuTopBar(
     onAction: (ReadMenuAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -418,7 +417,11 @@ private fun ReadMenuActionButton(
                 .clip(CircleShape)
                 .combinedClickable(
                     onClick = { onItemClick(entry.id) },
-                    onLongClick = if (hasSubmenu) { { expanded = true } } else null,
+                    onLongClick = if (hasSubmenu) {
+                        { expanded = true }
+                    } else {
+                        null
+                    },
                     interactionSource = remember { MutableInteractionSource() },
                     indication = ripple(color = MaterialTheme.colorScheme.onBackground),
                 ),
@@ -455,7 +458,6 @@ private fun ReadMenuBottomPanel(
     onAction: (ReadMenuAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-
     Column(modifier = modifier.fillMaxWidth()) {
         // FAB 行浮在面板上方（旧版 ll_floating_button：四个 FAB 之间用等权 Space 撑满整行）
         Row(
@@ -534,7 +536,6 @@ private fun BrightnessStrip(
     onAction: (ReadMenuAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-
     Column(
         modifier = modifier
             .width(BrightnessStripWidth)
@@ -587,10 +588,16 @@ private fun ChapterProgressRow(
         )
         // 进度条下面不再放「第 xx / xx 章 / 第 xx / xx 页」：一章内的页码对翻章没帮助，
         // 且这行已经顶着「目录 / 朗读 / 界面 / 设置」，多一行会把底栏顶高
-        Slider(value = state.pageProgress.toFloat(), onValueChange = { onAction(ReadMenuAction.SeekPage(it.roundToInt())) }, modifier = Modifier
+        Slider(
+            value = state.pageProgress.toFloat(),
+            onValueChange = { onAction(ReadMenuAction.SeekPage(it.roundToInt())) },
+            modifier = Modifier
                 .weight(1f)
-                .padding(horizontal = AppSpacing.xs), valueRange = 0f..state.pageMax.coerceAtLeast(1).toFloat(), enabled = state.pageMax > 0,
-            onValueChangeFinished = { onAction(ReadMenuAction.SeekPageCommit) },)
+                .padding(horizontal = AppSpacing.xs),
+            valueRange = 0f..state.pageMax.coerceAtLeast(1).toFloat(),
+            enabled = state.pageMax > 0,
+            onValueChangeFinished = { onAction(ReadMenuAction.SeekPageCommit) },
+        )
         ChapterStepButton(
             text = stringResource(R.string.next_chapter),
             enabled = state.nextChapterEnabled,
@@ -752,7 +759,6 @@ private fun ReadMenuMoreButton(
     entries: List<ReadMenuEntry>,
     onItemClick: (Int) -> Unit,
 ) {
-
     var rootExpanded by remember { mutableStateOf(false) }
     var subMenu by remember { mutableStateOf<ReadMenuEntry?>(null) }
     // 顶栏已用图标表达的项不再重复出现在下拉里
@@ -807,13 +813,12 @@ private fun ReadMenuDropItem(
     onOpenSubmenu: (ReadMenuEntry) -> Unit,
     onItemClick: (Int) -> Unit,
 ) {
-
     when {
         entry.submenu.isNotEmpty() -> DropdownMenuItem(text = { Text(entry.title) }, trailingIcon = {
-                Icon(imageVector = Icons.Outlined.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-            }, onClick = { onOpenSubmenu(entry) })
+            Icon(imageVector = Icons.Outlined.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        }, onClick = { onOpenSubmenu(entry) })
 
-        entry.checkable -> DropdownMenuItem(text = { Text(entry.title) }, leadingIcon = { Checkbox(checked = entry.checked, onCheckedChange = null) }, onClick = {  onItemClick(entry.id) })
+        entry.checkable -> DropdownMenuItem(text = { Text(entry.title) }, leadingIcon = { Checkbox(checked = entry.checked, onCheckedChange = null) }, onClick = { onItemClick(entry.id) })
 
         else -> DropdownMenuItem(text = { Text(text = entry.title) }, onClick = { onItemClick(entry.id) })
     }

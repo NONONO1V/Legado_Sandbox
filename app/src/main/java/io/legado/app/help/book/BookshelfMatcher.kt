@@ -3,7 +3,6 @@ package io.legado.app.help.book
 import io.legado.app.data.appDb
 import io.legado.app.data.dao.ShelfKey
 import io.legado.app.domain.model.BookShelfState
-import io.legado.app.help.coroutine.Coroutine
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -91,14 +90,12 @@ object BookshelfMatcher {
      *         当 author 为空时，仅按书名匹配以兼容旧逻辑）、
      *         [BookShelfState.NOT_IN_SHELF]（不在书架）
      */
-    fun getState(name: String, author: String, bookUrl: String?): BookShelfState {
-        return when {
-            bookUrl != null && bookUrl in bookUrlKeys -> BookShelfState.IN_SHELF
-            (name to author) in nameAuthorKeys -> BookShelfState.SAME_NAME_AUTHOR
-            // 兼容旧逻辑：当搜索结果 author 为空时，仅按书名匹配
-            author.isBlank() && name in nameOnlyKeys -> BookShelfState.SAME_NAME_AUTHOR
-            else -> BookShelfState.NOT_IN_SHELF
-        }
+    fun getState(name: String, author: String, bookUrl: String?): BookShelfState = when {
+        bookUrl != null && bookUrl in bookUrlKeys -> BookShelfState.IN_SHELF
+        (name to author) in nameAuthorKeys -> BookShelfState.SAME_NAME_AUTHOR
+        // 兼容旧逻辑：当搜索结果 author 为空时，仅按书名匹配
+        author.isBlank() && name in nameOnlyKeys -> BookShelfState.SAME_NAME_AUTHOR
+        else -> BookShelfState.NOT_IN_SHELF
     }
 
     /**

@@ -27,7 +27,7 @@ class RssSourceContentSearchDialog : BaseContentSearchDialog() {
             "base" to "基础",
             "start" to "启动",
             "list" to "列表",
-            "webview" to "正文"
+            "webview" to "正文",
         )
 
         private val TAB_FIELDS = mapOf(
@@ -44,13 +44,13 @@ class RssSourceContentSearchDialog : BaseContentSearchDialog() {
                 "header" to "请求头",
                 "variableComment" to "变量说明",
                 "concurrentRate" to "并发率",
-                "jsLib" to "jsLib"
+                "jsLib" to "jsLib",
             ),
             "start" to listOf(
                 "startHtml" to "启动页HTML",
                 "startStyle" to "启动页样式",
                 "startJs" to "启动页JS",
-                "preloadJs" to "预注入JS"
+                "preloadJs" to "预注入JS",
             ),
             "list" to listOf(
                 "ruleArticles" to "列表规则",
@@ -59,7 +59,7 @@ class RssSourceContentSearchDialog : BaseContentSearchDialog() {
                 "rulePubDate" to "时间规则",
                 "ruleDescription" to "描述规则",
                 "ruleImage" to "图片URL规则",
-                "ruleLink" to "链接规则"
+                "ruleLink" to "链接规则",
             ),
             "webview" to listOf(
                 "ruleContent" to "正文规则",
@@ -67,8 +67,8 @@ class RssSourceContentSearchDialog : BaseContentSearchDialog() {
                 "injectJs" to "注入JS",
                 "shouldOverrideUrlLoading" to "URL拦截",
                 "contentWhitelist" to "白名单",
-                "contentBlacklist" to "黑名单"
-            )
+                "contentBlacklist" to "黑名单",
+            ),
         )
     }
 
@@ -88,16 +88,18 @@ class RssSourceContentSearchDialog : BaseContentSearchDialog() {
                     for ((fieldKey, fieldName) in fields) {
                         val value = getFieldValue(source, fieldKey) ?: continue
                         if (value.isNotBlank()) {
-                            items.add(SourceFieldItem(
-                                sourceName = source.sourceName,
-                                sourceUrl = source.sourceUrl,
-                                tabKey = tabKey,
-                                tabName = TAB_NAMES[tabKey] ?: tabKey,
-                                fieldKey = fieldKey,
-                                fieldName = fieldName,
-                                value = value,
-                                sourceGroup = source.sourceGroup
-                            ))
+                            items.add(
+                                SourceFieldItem(
+                                    sourceName = source.sourceName,
+                                    sourceUrl = source.sourceUrl,
+                                    tabKey = tabKey,
+                                    tabName = TAB_NAMES[tabKey] ?: tabKey,
+                                    fieldKey = fieldKey,
+                                    fieldName = fieldName,
+                                    value = value,
+                                    sourceGroup = source.sourceGroup,
+                                ),
+                            )
                         }
                     }
                 }
@@ -118,9 +120,9 @@ class RssSourceContentSearchDialog : BaseContentSearchDialog() {
                     JsonSearchItem(
                         sourceName = source.sourceName,
                         sourceUrl = source.sourceUrl,
-                        json = json
+                        json = json,
                     )
-                }
+                },
             )
         }
     }
@@ -145,39 +147,37 @@ class RssSourceContentSearchDialog : BaseContentSearchDialog() {
         }
     }
 
-    private fun getFieldValue(source: RssSource, fieldKey: String): String? {
-        return when (fieldKey) {
-            "sourceUrl" -> source.sourceUrl
-            "sourceName" -> source.sourceName
-            "sourceGroup" -> source.sourceGroup
-            "sourceComment" -> source.sourceComment
-            "searchUrl" -> source.searchUrl
-            "sortUrl" -> source.sortUrl
-            "loginUrl" -> source.loginUrl
-            "loginUi" -> source.loginUi
-            "loginCheckJs" -> source.loginCheckJs
-            "header" -> source.header
-            "variableComment" -> source.variableComment
-            "concurrentRate" -> source.concurrentRate
-            "jsLib" -> source.jsLib
-            "startHtml" -> source.startHtml
-            "startStyle" -> source.startStyle
-            "startJs" -> source.startJs
-            "preloadJs" -> source.preloadJs
-            "ruleArticles" -> source.ruleArticles
-            "ruleNextPage" -> source.ruleNextPage
-            "ruleTitle" -> source.ruleTitle
-            "rulePubDate" -> source.rulePubDate
-            "ruleDescription" -> source.ruleDescription
-            "ruleImage" -> source.ruleImage
-            "ruleLink" -> source.ruleLink
-            "ruleContent" -> source.ruleContent
-            "style" -> source.style
-            "injectJs" -> source.injectJs
-            "shouldOverrideUrlLoading" -> source.shouldOverrideUrlLoading
-            "contentWhitelist" -> source.contentWhitelist
-            "contentBlacklist" -> source.contentBlacklist
-            else -> null
-        }
+    private fun getFieldValue(source: RssSource, fieldKey: String): String? = when (fieldKey) {
+        "sourceUrl" -> source.sourceUrl
+        "sourceName" -> source.sourceName
+        "sourceGroup" -> source.sourceGroup
+        "sourceComment" -> source.sourceComment
+        "searchUrl" -> source.searchUrl
+        "sortUrl" -> source.sortUrl
+        "loginUrl" -> source.loginUrl
+        "loginUi" -> source.loginUi
+        "loginCheckJs" -> source.loginCheckJs
+        "header" -> source.header
+        "variableComment" -> source.variableComment
+        "concurrentRate" -> source.concurrentRate
+        "jsLib" -> source.jsLib
+        "startHtml" -> source.startHtml
+        "startStyle" -> source.startStyle
+        "startJs" -> source.startJs
+        "preloadJs" -> source.preloadJs
+        "ruleArticles" -> source.ruleArticles
+        "ruleNextPage" -> source.ruleNextPage
+        "ruleTitle" -> source.ruleTitle
+        "rulePubDate" -> source.rulePubDate
+        "ruleDescription" -> source.ruleDescription
+        "ruleImage" -> source.ruleImage
+        "ruleLink" -> source.ruleLink
+        "ruleContent" -> source.ruleContent
+        "style" -> source.style
+        "injectJs" -> source.injectJs
+        "shouldOverrideUrlLoading" -> source.shouldOverrideUrlLoading
+        "contentWhitelist" -> source.contentWhitelist
+        "contentBlacklist" -> source.contentBlacklist
+        else -> null
     }
 }

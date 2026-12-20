@@ -16,7 +16,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 internal data class TtsPcmConfig(
     val sampleRate: Int,
     val channels: Int = 1,
-    val bitsPerSample: Int = 16
+    val bitsPerSample: Int = 16,
 ) {
     fun wavHeader(): ByteArray {
         val safeSampleRate = sampleRate.coerceIn(8_000, 384_000)
@@ -49,12 +49,12 @@ internal data class TtsSseConfig(
     val finishOnEof: Boolean = true,
     val textRules: List<TtsWebSocketTextRule> = emptyList(),
     val maxAudioBytes: Int = TtsWebSocketConfig.DEFAULT_MAX_AUDIO_BYTES,
-    val pcm: TtsPcmConfig? = null
+    val pcm: TtsPcmConfig? = null,
 )
 
 internal class TtsChunkedInputStream(
     prefix: ByteArray = byteArrayOf(),
-    private val onCloseStream: () -> Unit = {}
+    private val onCloseStream: () -> Unit = {},
 ) : InputStream() {
 
     private sealed interface Event {
@@ -120,19 +120,17 @@ internal class TtsChunkedInputStream(
         }
     }
 
-    private fun takeEvent(): Event {
-        return try {
-            events.take()
-        } catch (e: InterruptedException) {
-            Thread.currentThread().interrupt()
-            throw IOException("TTS 音频流读取被中断", e)
-        }
+    private fun takeEvent(): Event = try {
+        events.take()
+    } catch (e: InterruptedException) {
+        Thread.currentThread().interrupt()
+        throw IOException("TTS 音频流读取被中断", e)
     }
 }
 
 internal class TtsStreamingResponseBody(
     private val mediaType: MediaType?,
-    inputStream: InputStream
+    inputStream: InputStream,
 ) : ResponseBody() {
     private val bufferedSource by lazy { inputStream.source().buffer() }
 
@@ -147,7 +145,7 @@ internal object TtsSseEngineClient {
 
     fun transform(
         response: Response,
-        request: TtsScriptEngineClient.TtsScriptRequest
+        request: TtsScriptEngineClient.TtsScriptRequest,
     ): Response {
         val config = request.sseConfig
             ?: throw NoStackTraceException("SSE 合成请求缺少 stream 配置")
@@ -166,11 +164,11 @@ internal object TtsSseEngineClient {
 
 internal class TtsSseAudioInputStream(
     private val source: BufferedSource,
-    private val config: TtsSseConfig
+    private val config: TtsSseConfig,
 ) : InputStream() {
 
     private val protocol = TtsWebSocketProtocol(
-        TtsWebSocketConfig(textRules = config.textRules)
+        TtsWebSocketConfig(textRules = config.textRules),
     )
     private val chunks = ArrayDeque<ByteArray>()
     private var current = config.pcm?.wavHeader() ?: byteArrayOf()
@@ -252,16 +250,12 @@ internal class TtsSseAudioInputStream(
     }
 }
 
-internal fun Int.safeMaxAudioBytes(): Long {
-    return takeIf { it > 0 }
-        ?.coerceAtMost(128 * 1024 * 1024)
-        ?.toLong()
-        ?: TtsWebSocketConfig.DEFAULT_MAX_AUDIO_BYTES.toLong()
-}
+internal fun Int.safeMaxAudioBytes(): Long = takeIf { it > 0 }
+    ?.coerceAtMost(128 * 1024 * 1024)
+    ?.toLong()
+    ?: TtsWebSocketConfig.DEFAULT_MAX_AUDIO_BYTES.toLong()
 
-private fun Throwable.asIOException(): IOException {
-    return this as? IOException ?: IOException(message ?: javaClass.simpleName, this)
-}
+private fun Throwable.asIOException(): IOException = this as? IOException ?: IOException(message ?: javaClass.simpleName, this)
 
 private fun ByteArray.putAscii(offset: Int, value: String) {
     value.forEachIndexed { index, char -> this[offset + index] = char.code.toByte() }

@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.book.searchContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Spacer
@@ -133,27 +134,27 @@ fun SearchContentScreen(
         topBar = {
             Column {
                 TopAppBar(
-                        colors = TopAppBarDefaults.topAppBarColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                        ),
-                        title = { Text(text = stringResource(R.string.search), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                        navigationIcon = {
-                                        IconButton(onClick = actions.onBack) {
-                                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                                        }
-                                    },
-                        actions = {
-                                        Box {
-                                            IconButton(onClick = { menuExpanded = true }) {
-                                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu))
-                                            }
-                                            DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
-                                                DropdownMenuItem(text = { Text(stringResource(R.string.replace)) }, leadingIcon = { Checkbox(checked = state.replaceEnabled, onCheckedChange = null) }, onClick = {  actions.onToggleReplace() })
-                                                DropdownMenuItem(text = { Text(stringResource(R.string.regex)) }, leadingIcon = { Checkbox(checked = state.regexReplace, onCheckedChange = null) }, onClick = {  actions.onToggleRegex() })
-                                            }
-                                        }
-                                    },
-                    )
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    ),
+                    title = { Text(text = stringResource(R.string.search), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                    navigationIcon = {
+                        IconButton(onClick = actions.onBack) {
+                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        }
+                    },
+                    actions = {
+                        Box {
+                            IconButton(onClick = { menuExpanded = true }) {
+                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu))
+                            }
+                            DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
+                                DropdownMenuItem(text = { Text(stringResource(R.string.replace)) }, leadingIcon = { Checkbox(checked = state.replaceEnabled, onCheckedChange = null) }, onClick = { actions.onToggleReplace() })
+                                DropdownMenuItem(text = { Text(stringResource(R.string.regex)) }, leadingIcon = { Checkbox(checked = state.regexReplace, onCheckedChange = null) }, onClick = { actions.onToggleRegex() })
+                            }
+                        }
+                    },
+                )
                 AppSearchBar(
                     query = state.query,
                     onQueryChange = actions.onQueryChange,
@@ -215,12 +216,12 @@ fun SearchContentScreen(
                         Icon(imageVector = Icons.Outlined.ExpandLess, contentDescription = stringResource(R.string.go_to_top), modifier = Modifier.size(20.dp))
                     }
                     IconButton(onClick = {
-                            scope.launch {
-                                if (state.results.isNotEmpty()) {
-                                    listState.scrollToItem(state.results.lastIndex)
-                                }
+                        scope.launch {
+                            if (state.results.isNotEmpty()) {
+                                listState.scrollToItem(state.results.lastIndex)
                             }
-                        }) {
+                        }
+                    }) {
                         Icon(imageVector = Icons.Outlined.ExpandMore, contentDescription = stringResource(R.string.go_to_bottom), modifier = Modifier.size(20.dp))
                     }
                 }

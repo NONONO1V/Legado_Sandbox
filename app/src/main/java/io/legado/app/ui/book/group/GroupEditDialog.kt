@@ -59,15 +59,11 @@ import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.TextButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ChevronRight
-import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import io.legado.app.ui.theme.AppIcons
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.Surface
 import androidx.compose.foundation.layout.padding
@@ -171,7 +167,7 @@ class GroupEditDialog() : BaseComposeDialogFragment() {
             it.groupId > 0 || it.groupId == Long.MIN_VALUE
         } ?: false
 
-                Surface(
+        Surface(
             modifier = Modifier
                 .fillMaxWidth()
                 .eInkGrayscale(),
@@ -180,168 +176,163 @@ class GroupEditDialog() : BaseComposeDialogFragment() {
             border = if (1.dp > 0.dp) BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant) else null,
         ) {
             Column(modifier = Modifier.padding(PaddingValues(AppSpacing.lg))) {
-
-                                        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = stringResource(
-                                    if (editingGroup != null) R.string.group_edit else R.string.add_group,
-                                ),
-                                        style = MaterialTheme.typography.titleLarge.copy(color = MaterialTheme.colorScheme.primary),
-                                        maxLines = 2,
-                                    )
+                Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(
+                                if (editingGroup != null) R.string.group_edit else R.string.add_group,
+                            ),
+                            style = MaterialTheme.typography.titleLarge.copy(color = MaterialTheme.colorScheme.primary),
+                            maxLines = 2,
+                        )
+                    }
+                    if (canDelete) {
+                        TextButton(
+                            onClick = { confirmDelete = true },
+                            colors = ButtonDefaults.textButtonColors(
+                                contentColor = MaterialTheme.colorScheme.error,
+                            ),
+                        ) {
+                            Text(text = stringResource(R.string.delete))
+                        }
+                    }
+                }
+                Spacer(modifier = Modifier.height(AppSpacing.md))
+                Row(modifier = Modifier.fillMaxWidth()) {
+                    Box(
+                        modifier = Modifier
+                            .size(width = 90.dp, height = 126.dp)
+                            .clip(RoundedCornerShape(AppDimens.bookCoverCornerRadius))
+                            .clickable {
+                                if (coverPath.isNullOrBlank()) {
+                                    launchSelectImage()
+                                } else {
+                                    coverMenuExpanded = true
                                 }
-                                                    if (canDelete) {
-                                                        TextButton(
-                                                            onClick = { confirmDelete = true },
-                                                            colors = ButtonDefaults.textButtonColors(
-                                                                contentColor = MaterialTheme.colorScheme.error,
-                                                            ),
-                                                        ) {
-                                                            Text(text = stringResource(R.string.delete))
-                                                        }
-                                                    }
-
-                            }
-                            Spacer(modifier = Modifier.height(AppSpacing.md))
-                            Row(modifier = Modifier.fillMaxWidth()) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(width = 90.dp, height = 126.dp)
-                                        .clip(RoundedCornerShape(AppDimens.bookCoverCornerRadius))
-                                        .clickable {
-                                            if (coverPath.isNullOrBlank()) {
-                                                launchSelectImage()
-                                            } else {
-                                                coverMenuExpanded = true
-                                            }
-                                        },
-                                ) {
-                                    BookCoverPlaceholder(
-                                        name = groupName.ifBlank { stringResource(R.string.group_name) },
-                                        author = null,
-                                        modifier = Modifier.fillMaxSize(),
-                                    )
-                                    if (!coverPath.isNullOrBlank()) {
-                                        AppImage(
-                                            model = coverPath,
-                                            contentDescription = stringResource(R.string.img_cover),
-                                            modifier = Modifier.fillMaxSize(),
-                                        )
-                                    }
-                                    DropdownMenu(expanded = coverMenuExpanded, onDismissRequest = { coverMenuExpanded = false }) {
-                                        DropdownMenuItem(onClick = {
-                                                coverMenuExpanded = false
-                                                launchSelectImage()
-                                            }, text = { Text(text = stringResource(R.string.select_image)) })
-                                        DropdownMenuItem(text = { Text(stringResource(R.string.delete)) }, onClick = {
-                                                coverMenuExpanded = false
-                                                coverPath = null
-                                            }, colors = MenuDefaults.itemColors(textColor = MaterialTheme.colorScheme.error, leadingIconColor = MaterialTheme.colorScheme.error, trailingIconColor = MaterialTheme.colorScheme.error))
-                                    }
-                                }
-                                Spacer(modifier = Modifier.width(AppSpacing.md))
-                                Column(modifier = Modifier.weight(1f)) {
-                                    OutlinedTextField(value = groupName, onValueChange = { groupName = it }, placeholder = { Text(text = stringResource(R.string.group_name)) })
-                                    Spacer(modifier = Modifier.height(AppSpacing.sm))
-                                    M3Select(
-                                        value = sortOptions.getOrElse(sortIndex) { sortOptions[0] },
-                                        expanded = sortExpanded,
-                                        onExpandedChange = { sortExpanded = it },
-                                        modifier = Modifier.fillMaxWidth(),
-                                        label = {
-                                            Text(
-                                                text = stringResource(R.string.sort),
-                                                style = MaterialTheme.typography.bodySmall.copy(
-                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                    fontFamily = LocalAppFonts.current.body,
-                                                ),
-                                            )
-                                        },
-                                    ) {
-                                        sortOptions.forEachIndexed { index, label ->
-                                            DropdownMenuItem(text = { Text(label) }, leadingIcon = { RadioButton(selected = index == sortIndex, onClick = {}) }, onClick = {
-                                                    sortIndex = index
-                                                    sortExpanded = false
-                                                })
-                                        }
-                                    }
-                                }
-                            }
-                            Spacer(modifier = Modifier.height(AppSpacing.sm))
-                            ListItem(
-                                headlineContent = {
-                                    Text(
-                                        text = stringResource(R.string.allow_drop_down_refresh),
-                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            fontWeight = FontWeight.Medium,
-                                        ),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                },
-                                trailingContent = {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Switch(checked = enableRefresh, onCheckedChange = { enableRefresh = it })
-
-                                    }
-                                },
-                                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                                modifier = Modifier,
+                            },
+                    ) {
+                        BookCoverPlaceholder(
+                            name = groupName.ifBlank { stringResource(R.string.group_name) },
+                            author = null,
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                        if (!coverPath.isNullOrBlank()) {
+                            AppImage(
+                                model = coverPath,
+                                contentDescription = stringResource(R.string.img_cover),
+                                modifier = Modifier.fillMaxSize(),
                             )
-                            ListItem(
-                                headlineContent = {
-                                    Text(
-                                        text = stringResource(R.string.only_update_read),
-                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            fontWeight = FontWeight.Medium,
-                                        ),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                },
-                                trailingContent = {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Switch(checked = onlyUpdateRead, onCheckedChange = { onlyUpdateRead = it })
-
-                                    }
-                                },
-                                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                                modifier = Modifier,
-                            )
-                            Spacer(modifier = Modifier.height(AppSpacing.md))
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.End,
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                                TextButton(onClick = { dismiss() }) {
-                                    Text(text = stringResource(R.string.cancel))
-                                }
-                                Spacer(modifier = Modifier.width(AppSpacing.sm))
-                                Button(onClick = ::save, enabled = groupName.isNotBlank()) {
-                                    Text(text = stringResource(R.string.confirm))
-                                }
+                        }
+                        DropdownMenu(expanded = coverMenuExpanded, onDismissRequest = { coverMenuExpanded = false }) {
+                            DropdownMenuItem(onClick = {
+                                coverMenuExpanded = false
+                                launchSelectImage()
+                            }, text = { Text(text = stringResource(R.string.select_image)) })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.delete)) }, onClick = {
+                                coverMenuExpanded = false
+                                coverPath = null
+                            }, colors = MenuDefaults.itemColors(textColor = MaterialTheme.colorScheme.error, leadingIconColor = MaterialTheme.colorScheme.error, trailingIconColor = MaterialTheme.colorScheme.error))
+                        }
+                    }
+                    Spacer(modifier = Modifier.width(AppSpacing.md))
+                    Column(modifier = Modifier.weight(1f)) {
+                        OutlinedTextField(value = groupName, onValueChange = { groupName = it }, placeholder = { Text(text = stringResource(R.string.group_name)) })
+                        Spacer(modifier = Modifier.height(AppSpacing.sm))
+                        M3Select(
+                            value = sortOptions.getOrElse(sortIndex) { sortOptions[0] },
+                            expanded = sortExpanded,
+                            onExpandedChange = { sortExpanded = it },
+                            modifier = Modifier.fillMaxWidth(),
+                            label = {
+                                Text(
+                                    text = stringResource(R.string.sort),
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        fontFamily = LocalAppFonts.current.body,
+                                    ),
+                                )
+                            },
+                        ) {
+                            sortOptions.forEachIndexed { index, label ->
+                                DropdownMenuItem(text = { Text(label) }, leadingIcon = { RadioButton(selected = index == sortIndex, onClick = {}) }, onClick = {
+                                    sortIndex = index
+                                    sortExpanded = false
+                                })
                             }
-
+                        }
+                    }
+                }
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                ListItem(
+                    headlineContent = {
+                        Text(
+                            text = stringResource(R.string.allow_drop_down_refresh),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontWeight = FontWeight.Medium,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
+                    trailingContent = {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Switch(checked = enableRefresh, onCheckedChange = { enableRefresh = it })
+                        }
+                    },
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                    modifier = Modifier,
+                )
+                ListItem(
+                    headlineContent = {
+                        Text(
+                            text = stringResource(R.string.only_update_read),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontWeight = FontWeight.Medium,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
+                    trailingContent = {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Switch(checked = onlyUpdateRead, onCheckedChange = { onlyUpdateRead = it })
+                        }
+                    },
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                    modifier = Modifier,
+                )
+                Spacer(modifier = Modifier.height(AppSpacing.md))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    TextButton(onClick = { dismiss() }) {
+                        Text(text = stringResource(R.string.cancel))
+                    }
+                    Spacer(modifier = Modifier.width(AppSpacing.sm))
+                    Button(onClick = ::save, enabled = groupName.isNotBlank()) {
+                        Text(text = stringResource(R.string.confirm))
+                    }
+                }
             }
         }
 
         if (confirmDelete) {
-                        AlertDialog(
+            AlertDialog(
                 onDismissRequest = { confirmDelete = false },
                 title = { Text(text = stringResource(R.string.delete)) },
                 text = { Text(text = stringResource(R.string.sure_del)) },
                 confirmButton = {
                     TextButton(
                         onClick = {
-                                confirmDelete = false
-                                editingGroup?.let {
+                            confirmDelete = false
+                            editingGroup?.let {
                                 viewModel.delGroup(it) { dismiss() }
-                                }
-                                },
+                            }
+                        },
                         colors = ButtonDefaults.textButtonColors(
                             contentColor = MaterialTheme.colorScheme.error,
                         ),

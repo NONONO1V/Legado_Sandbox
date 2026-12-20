@@ -127,7 +127,8 @@ class BookSourceEditViewModel(application: Application) : BaseViewModel(applicat
      * Compose 侧复选框由 state 驱动，这里只要不改 state 就会自动回弹，不需要反向操作控件。
      */
     fun onFlagChange(flag: BookEditFlag, value: Boolean) {
-        if (flag == BookEditFlag.NextPageLazyLoad && value &&
+        if (flag == BookEditFlag.NextPageLazyLoad &&
+            value &&
             _uiState.value.values[BookEditField.ContentNextContentUrl].isNullOrBlank()
         ) {
             context.toastOnUi(
@@ -227,8 +228,7 @@ class BookSourceEditViewModel(application: Application) : BaseViewModel(applicat
             else -> BookSourceType.default
         }
 
-        fun text(field: BookEditField): String? =
-            state.values[field].takeIf { !it.isNullOrBlank() }
+        fun text(field: BookEditField): String? = state.values[field].takeIf { !it.isNullOrBlank() }
 
         fun complete(field: BookEditField, preRule: String? = null, type: Int = 1): String? {
             val value = text(field)

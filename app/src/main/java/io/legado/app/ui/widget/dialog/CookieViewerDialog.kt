@@ -108,13 +108,13 @@ class CookieViewerDialog() : BaseComposeDialogFragment() {
                     Icon(imageVector = Icons.Outlined.Refresh, contentDescription = stringResource(R.string.refresh))
                 }
                 IconButton(onClick = {
-                        val clipboard = context.getSystemService(
-                            Context.CLIPBOARD_SERVICE,
-                        ) as ClipboardManager
-                        val allCookies = cookies.joinToString("\n")
-                        clipboard.setPrimaryClip(ClipData.newPlainText("Cookies", allCookies))
-                        context.toastOnUi(R.string.copy_complete)
-                    }) {
+                    val clipboard = context.getSystemService(
+                        Context.CLIPBOARD_SERVICE,
+                    ) as ClipboardManager
+                    val allCookies = cookies.joinToString("\n")
+                    clipboard.setPrimaryClip(ClipData.newPlainText("Cookies", allCookies))
+                    context.toastOnUi(R.string.copy_complete)
+                }) {
                     Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = stringResource(R.string.copy_all))
                 }
             },

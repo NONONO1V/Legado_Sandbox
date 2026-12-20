@@ -72,12 +72,12 @@ class CheckSourceService : BaseService() {
             .setOnlyAlertOnce(true)
             .setContentTitle(getString(R.string.check_book_source))
             .setContentIntent(
-                activityPendingIntent<BookSourceActivity>("activity")
+                activityPendingIntent<BookSourceActivity>("activity"),
             )
             .addAction(
                 R.drawable.ic_stop_black_24dp,
                 getString(R.string.cancel),
-                servicePendingIntent<CheckSourceService>(IntentAction.stop)
+                servicePendingIntent<CheckSourceService>(IntentAction.stop),
             )
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
     }
@@ -128,7 +128,7 @@ class CheckSourceService : BaseService() {
                     R.string.progress_show,
                     it.bookSourceName,
                     finishCount,
-                    originSize
+                    originSize,
                 )
                 upNotification()
                 appDb.bookSourceDao.update(it)
@@ -173,7 +173,7 @@ class CheckSourceService : BaseService() {
             if (CheckSource.wSourceComment) {
                 source.addErrorComment(it)
             }
-            Debug.updateFinalMessage(source.bookSourceUrl, "校验失败:${errorMessage}")
+            Debug.updateFinalMessage(source.bookSourceUrl, "校验失败:$errorMessage")
         }
         source.respondTime = Debug.getRespondTime(source.bookSourceUrl)
 
@@ -187,7 +187,7 @@ class CheckSourceService : BaseService() {
             isSuccess = isSuccess,
             respondTime = source.respondTime,
             message = if (isSuccess) null else finalMessage,
-            errorType = errorType
+            errorType = errorType,
         )
     }
 
@@ -207,18 +207,16 @@ class CheckSourceService : BaseService() {
         }
     }
 
-    private suspend fun isDomainReachable(domain: String): Boolean {
-        return kotlin.runCatching {
-            withTimeout(ReadConstants.DOMAIN_CHECK_TIMEOUT_MS) {
-                val url = URI(domain.substringBefore("#"))
-                val port = url.port.takeIf { it > 0 } ?: 80
-                Socket().use { socket ->
-                    socket.connect(InetSocketAddress(url.host, port), ReadConstants.SOCKET_CONNECT_TIMEOUT_MS)
-                    true
-                }
+    private suspend fun isDomainReachable(domain: String): Boolean = kotlin.runCatching {
+        withTimeout(ReadConstants.DOMAIN_CHECK_TIMEOUT_MS) {
+            val url = URI(domain.substringBefore("#"))
+            val port = url.port.takeIf { it > 0 } ?: 80
+            Socket().use { socket ->
+                socket.connect(InetSocketAddress(url.host, port), ReadConstants.SOCKET_CONNECT_TIMEOUT_MS)
+                true
             }
-        }.getOrDefault(false)
-    }
+        }
+    }.getOrDefault(false)
 
     private suspend fun doCheckSource(source: BookSource) {
         Debug.startChecking(source)
@@ -226,20 +224,19 @@ class CheckSourceService : BaseService() {
         if (CheckSource.wSourceComment) {
             source.removeErrorComment()
         }
-        //检测源地址可访问性
+        // 检测源地址可访问性
         if (CheckSource.checkDomain) {
             val domain = source.bookSourceUrl
             if (!domain.startsWith("http", ignoreCase = true)) {
                 throw NoStackTraceException("源地址不是http链接")
-            }
-            else if (isDomainReachable(domain)) {
+            } else if (isDomainReachable(domain)) {
                 source.removeGroup("域名失效")
             } else {
                 source.addGroup("域名失效")
                 throw NoStackTraceException("源地址不可访问")
             }
         }
-        //校验搜索书籍
+        // 校验搜索书籍
         if (CheckSource.checkSearch) {
             val searchWord = source.getCheckKeyword(CheckSource.keyword)
             if (!source.searchUrl.isNullOrBlank()) {
@@ -255,7 +252,7 @@ class CheckSourceService : BaseService() {
                 source.addGroup("搜索链接规则为空")
             }
         }
-        //校验发现书籍
+        // 校验发现书籍
         if (CheckSource.checkDiscovery && !source.exploreUrl.isNullOrBlank()) {
             val url = source.exploreKinds().firstOrNull {
                 !it.url.isNullOrBlank()
@@ -287,14 +284,14 @@ class CheckSourceService : BaseService() {
             if (!CheckSource.checkInfo) {
                 return
             }
-            //校验详情
+            // 校验详情
             if (book.tocUrl.isBlank()) {
                 WebBook.getBookInfoAwait(source, book)
             }
             if (!CheckSource.checkCategory || source.bookSourceType == BookSourceType.file) {
                 return
             }
-            //校验目录
+            // 校验目录
             val toc = WebBook.getChapterListAwait(source, book).getOrThrow().asSequence()
                 .filter { !(it.isVolume && it.url.startsWith(it.title)) }
                 .take(ReadConstants.TOC_CHECK_CHAPTER_COUNT)
@@ -303,13 +300,13 @@ class CheckSourceService : BaseService() {
             if (!CheckSource.checkContent) {
                 return
             }
-            //校验正文
+            // 校验正文
             WebBook.getContentAwait(
                 bookSource = source,
                 book = book,
                 bookChapter = toc.first(),
                 nextChapterUrl = nextChapterUrl,
-                needSave = false
+                needSave = false,
             )
         }.onFailure {
             val bookType = if (isSearchBook) "搜索" else "发现"
@@ -341,5 +338,4 @@ class CheckSourceService : BaseService() {
         postEvent(EventBus.CHECK_SOURCE, notificationMsg)
         startForeground(NotificationId.CheckSourceService, notificationBuilder.build())
     }
-
 }

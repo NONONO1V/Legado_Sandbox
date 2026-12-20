@@ -27,7 +27,7 @@ enum class DownloadTab(@StringRes val labelRes: Int) {
     DOWNLOADING(R.string.download_tab_downloading),
     PAUSED(R.string.download_tab_paused),
     COMPLETED(R.string.download_tab_completed),
-    FAILED(R.string.download_tab_failed)
+    FAILED(R.string.download_tab_failed),
 }
 
 /**
@@ -51,7 +51,7 @@ sealed interface DownloadEvent {
 class DownloadManageViewModel(
     private val taskSource: DownloadTaskSource = DownloadTaskSource.Default,
     private val commander: DownloadCommander = DownloadCommander.Default,
-    private val downloadsDir: () -> String = DefaultDownloadsDir
+    private val downloadsDir: () -> String = DefaultDownloadsDir,
 ) : ViewModel() {
 
     // 关键事件（打开文件/文件夹、复制路径）：UNLIMITED 缓冲，事件不允许丢失（§4.1）
@@ -73,7 +73,8 @@ class DownloadManageViewModel(
 
     // 过滤后的任务列表
     val filteredTasks: StateFlow<List<DownloadTask>> = combine(
-        _tasks, _selectedTab
+        _tasks,
+        _selectedTab,
     ) { tasks, tab ->
         when (tab) {
             DownloadTab.ALL -> tasks

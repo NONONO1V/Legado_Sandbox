@@ -276,41 +276,45 @@ class ChangeBookSourceDialog() : BaseComposeDialogFragment() {
                 onMenuDismiss = { optionsMenuExpanded = false },
             ) {
                 DropdownMenuItem(onClick = {
-                        vm.startOrStopSearch()
-                        optionsMenuExpanded = false
-                    }, text = { Text(text = stringResource(
-                        if (isLoading) R.string.stop else R.string.refresh
-                    )) })
+                    vm.startOrStopSearch()
+                    optionsMenuExpanded = false
+                }, text = {
+                    Text(
+                        text = stringResource(
+                            if (isLoading) R.string.stop else R.string.refresh,
+                        ),
+                    )
+                })
                 DropdownMenuItem(onClick = {
-                        host.startActivity<BookSourceActivity>()
-                        optionsMenuExpanded = false
-                    }, text = { Text(text = stringResource(R.string.book_source_manage)) })
+                    host.startActivity<BookSourceActivity>()
+                    optionsMenuExpanded = false
+                }, text = { Text(text = stringResource(R.string.book_source_manage)) })
                 DropdownMenuItem(onClick = {
-                        vm.startRefreshList()
-                        optionsMenuExpanded = false
-                    }, text = { Text(text = stringResource(R.string.refresh_list)) })
+                    vm.startRefreshList()
+                    optionsMenuExpanded = false
+                }, text = { Text(text = stringResource(R.string.refresh_list)) })
                 DropdownMenuItem(text = { Text(stringResource(R.string.checkAuthor)) }, leadingIcon = { Checkbox(checked = checkAuthor, onCheckedChange = null) }, onClick = {
-                        checkAuthor = (!checkAuthor)
-                        AppConfig.changeSourceCheckAuthor = (!checkAuthor)
-                        vm.refresh()
-                    })
+                    checkAuthor = (!checkAuthor)
+                    AppConfig.changeSourceCheckAuthor = (!checkAuthor)
+                    vm.refresh()
+                })
                 DropdownMenuItem(text = { Text(stringResource(R.string.load_info)) }, leadingIcon = { Checkbox(checked = loadInfo, onCheckedChange = null) }, onClick = {
-                        loadInfo = (!loadInfo)
-                        AppConfig.changeSourceLoadInfo = (!loadInfo)
-                    })
+                    loadInfo = (!loadInfo)
+                    AppConfig.changeSourceLoadInfo = (!loadInfo)
+                })
                 DropdownMenuItem(text = { Text(stringResource(R.string.load_toc)) }, leadingIcon = { Checkbox(checked = loadToc, onCheckedChange = null) }, onClick = {
-                        loadToc = (!loadToc)
-                        AppConfig.changeSourceLoadToc = (!loadToc)
-                    })
+                    loadToc = (!loadToc)
+                    AppConfig.changeSourceLoadToc = (!loadToc)
+                })
                 DropdownMenuItem(text = { Text(stringResource(R.string.load_word_count)) }, leadingIcon = { Checkbox(checked = loadWordCount, onCheckedChange = null) }, onClick = {
-                        loadWordCount = (!loadWordCount)
-                        AppConfig.changeSourceLoadWordCount = (!loadWordCount)
-                        vm.onLoadWordCountChecked((!loadWordCount))
-                    })
+                    loadWordCount = (!loadWordCount)
+                    AppConfig.changeSourceLoadWordCount = (!loadWordCount)
+                    vm.onLoadWordCountChecked((!loadWordCount))
+                })
                 DropdownMenuItem(text = { Text(stringResource(R.string.show_score)) }, leadingIcon = { Checkbox(checked = showScore, onCheckedChange = null) }, onClick = {
-                        showScore = (!showScore)
-                        AppConfig.changeSourceShowScore = (!showScore)
-                    })
+                    showScore = (!showScore)
+                    AppConfig.changeSourceShowScore = (!showScore)
+                })
                 DropdownMenuItem(text = { Text(stringResource(R.string.group)) }, enabled = false, onClick = {})
                 Column {
                     DropdownMenuItem(text = { Text(stringResource(R.string.all_source)) }, leadingIcon = { RadioButton(selected = searchGroup.isEmpty(), onClick = {}) }, onClick = { selectGroup("") })
@@ -319,9 +323,9 @@ class ChangeBookSourceDialog() : BaseComposeDialogFragment() {
                     }
                 }
                 DropdownMenuItem(onClick = {
-                        optionsMenuExpanded = false
-                        dismiss()
-                    }, text = { Text(text = stringResource(R.string.close)) })
+                    optionsMenuExpanded = false
+                    dismiss()
+                }, text = { Text(text = stringResource(R.string.close)) })
             }
 
             if (searchBooks.isEmpty()) {
@@ -610,54 +614,54 @@ private fun MigrateModeDialog(
     val labelStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = fonts.body, color = MaterialTheme.colorScheme.onSurface)
 
     AlertDialog(
-    onDismissRequest = onDismissRequest,
-    title = {
-        Text(text = stringResource(R.string.change_source_migrate_dialog_title), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-        // text 槽不是 Column 作用域，多个直接子组件会重叠；套 Column 纵向排布
-        Column {
-            Text(
-                text = stringResource(R.string.change_source_migrate_summary, cachedCount),
-                style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
-            )
-            Spacer(Modifier.height(AppSpacing.md))
-            MigrateOption(
-                title = stringResource(R.string.change_source_migrate_none),
-                desc = stringResource(R.string.change_source_migrate_none_desc),
-                checked = selected == SourceChangeCacheMigrator.MODE_NONE,
-                labelStyle = labelStyle,
-                onClick = { selected = SourceChangeCacheMigrator.MODE_NONE },
-            )
-            MigrateOption(
-                title = stringResource(R.string.change_source_migrate_index),
-                desc = stringResource(R.string.change_source_migrate_index_desc),
-                checked = selected == SourceChangeCacheMigrator.MODE_INDEX,
-                labelStyle = labelStyle,
-                onClick = { selected = SourceChangeCacheMigrator.MODE_INDEX },
-            )
-            MigrateOption(
-                title = stringResource(R.string.change_source_migrate_title),
-                desc = stringResource(R.string.change_source_migrate_title_desc),
-                checked = selected == SourceChangeCacheMigrator.MODE_TITLE,
-                labelStyle = labelStyle,
-                onClick = { selected = SourceChangeCacheMigrator.MODE_TITLE },
-            )
-        }
-    },
-    dismissButton = {
-        TextButton(onClick = onDismissRequest) {
+        onDismissRequest = onDismissRequest,
+        title = {
+            Text(text = stringResource(R.string.change_source_migrate_dialog_title), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
+        },
+        text = {
+            // text 槽不是 Column 作用域，多个直接子组件会重叠；套 Column 纵向排布
+            Column {
+                Text(
+                    text = stringResource(R.string.change_source_migrate_summary, cachedCount),
+                    style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                )
+                Spacer(Modifier.height(AppSpacing.md))
+                MigrateOption(
+                    title = stringResource(R.string.change_source_migrate_none),
+                    desc = stringResource(R.string.change_source_migrate_none_desc),
+                    checked = selected == SourceChangeCacheMigrator.MODE_NONE,
+                    labelStyle = labelStyle,
+                    onClick = { selected = SourceChangeCacheMigrator.MODE_NONE },
+                )
+                MigrateOption(
+                    title = stringResource(R.string.change_source_migrate_index),
+                    desc = stringResource(R.string.change_source_migrate_index_desc),
+                    checked = selected == SourceChangeCacheMigrator.MODE_INDEX,
+                    labelStyle = labelStyle,
+                    onClick = { selected = SourceChangeCacheMigrator.MODE_INDEX },
+                )
+                MigrateOption(
+                    title = stringResource(R.string.change_source_migrate_title),
+                    desc = stringResource(R.string.change_source_migrate_title_desc),
+                    checked = selected == SourceChangeCacheMigrator.MODE_TITLE,
+                    labelStyle = labelStyle,
+                    onClick = { selected = SourceChangeCacheMigrator.MODE_TITLE },
+                )
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismissRequest) {
                 Text(text = stringResource(R.string.cancel))
             }
-    },
-    confirmButton = {
-        Button(
+        },
+        confirmButton = {
+            Button(
                 onClick = { onConfirm(selected) },
             ) {
                 Text(text = stringResource(R.string.confirm))
             }
-    },
-)
+        },
+    )
 }
 
 @Composable

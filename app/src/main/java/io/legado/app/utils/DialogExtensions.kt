@@ -1,11 +1,6 @@
 package io.legado.app.utils
 
-import android.app.Activity
 import android.app.Dialog
-import android.os.Build
-import android.view.View
-import android.view.WindowInsets
-import android.view.WindowInsetsController
 import android.view.WindowManager
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.WindowCompat
@@ -54,7 +49,7 @@ fun Dialog.setLayout(widthMix: Float, heightMix: Float) {
     val dm = context.windowManager.windowSize
     window?.setLayout(
         (dm.widthPixels * widthMix).toInt(),
-        (dm.heightPixels * heightMix).toInt()
+        (dm.heightPixels * heightMix).toInt(),
     )
 }
 
@@ -66,7 +61,7 @@ fun Dialog.setLayout(width: Int, heightMix: Float) {
     val dm = context.windowManager.windowSize
     window?.setLayout(
         width,
-        (dm.heightPixels * heightMix).toInt()
+        (dm.heightPixels * heightMix).toInt(),
     )
 }
 
@@ -78,7 +73,7 @@ fun Dialog.setLayout(widthMix: Float, height: Int) {
     val dm = context.windowManager.windowSize
     window?.setLayout(
         (dm.widthPixels * widthMix).toInt(),
-        height
+        height,
     )
 }
 

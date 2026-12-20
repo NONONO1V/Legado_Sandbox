@@ -38,15 +38,13 @@ private val DialogMaxWidth = 480.dp
  * [Book.save] 直接落库；若改成 arguments 传 Parcelable 副本，宿主对象就不会更新。
  * 进程重建后引用丢失时不再抛异常，直接关闭面板。
  */
-class AudioSkipCredits() : BaseComposeDialogFragment() {
+class AudioSkipCredits : BaseComposeDialogFragment() {
 
     companion object {
         private var bookRef: WeakReference<Book>? = null
 
-        fun newInstance(book: Book): AudioSkipCredits {
-            return AudioSkipCredits().apply {
-                bookRef = WeakReference(book)
-            }
+        fun newInstance(book: Book): AudioSkipCredits = AudioSkipCredits().apply {
+            bookRef = WeakReference(book)
         }
     }
 

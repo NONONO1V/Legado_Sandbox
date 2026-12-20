@@ -62,5 +62,7 @@ internal class AutoTaskContinuationStore(context: Context) {
     fun hasPending(): Boolean = synchronized(lock) { load().isNotEmpty() }
     fun clear() = synchronized(lock) { save(emptyMap()) }
 
-    companion object { private val lock = Any() }
+    companion object {
+        private val lock = Any()
+    }
 }

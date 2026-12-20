@@ -36,6 +36,7 @@ object RhinoScriptEngine {
 
     private const val UNKNOWN_SOURCE_NAME = "<Unknown source>"
     private val sourceId = AtomicLong()
+
     // ponytail: 256 recent scripts; use size-weighted eviction if large sources cause pressure.
     private val sourceCache = LruCache<String, String>(256)
 
@@ -53,20 +54,16 @@ object RhinoScriptEngine {
     }
 
     @Throws(ScriptException::class)
-    fun eval(js: String, scope: VarScope): Any? {
-        return eval(StringReader(js), scope, null)
-    }
+    fun eval(js: String, scope: VarScope): Any? = eval(StringReader(js), scope, null)
 
     @Throws(ScriptException::class)
-    fun eval(js: String, scope: VarScope, coroutineContext: CoroutineContext?): Any? {
-        return eval(StringReader(js), scope, coroutineContext)
-    }
+    fun eval(js: String, scope: VarScope, coroutineContext: CoroutineContext?): Any? = eval(StringReader(js), scope, coroutineContext)
 
     @Throws(ScriptException::class)
     fun eval(
         reader: Reader,
         scope: VarScope,
-        coroutineContext: CoroutineContext? = null
+        coroutineContext: CoroutineContext? = null,
     ): Any? {
         val cx = Context.enter() as RhinoContext
         val previousCoroutineContext = cx.coroutineContext
@@ -101,9 +98,7 @@ object RhinoScriptEngine {
     }
 
     @Throws(ScriptException::class)
-    suspend fun evalSuspend(js: String, scope: VarScope): Any? {
-        return evalSuspend(StringReader(js), scope)
-    }
+    suspend fun evalSuspend(js: String, scope: VarScope): Any? = evalSuspend(StringReader(js), scope)
 
     @Throws(ContinuationPending::class)
     suspend fun evalSuspend(reader: Reader, scope: VarScope): Any? {
@@ -171,9 +166,7 @@ object RhinoScriptEngine {
     }
 
     @Throws(ScriptException::class)
-    fun compile(script: String): CompiledScript {
-        return this.compile(StringReader(script) as Reader)
-    }
+    fun compile(script: String): CompiledScript = this.compile(StringReader(script) as Reader)
 
     @Throws(ScriptException::class)
     fun compile(script: Reader): CompiledScript {
@@ -288,9 +281,7 @@ object RhinoScriptEngine {
         }.trimEnd()
     }
 
-    internal fun topLevelThis(scope: VarScope): Scriptable {
-        return ScriptableObject.getTopLevelScope(scope).globalThis
-    }
+    internal fun topLevelThis(scope: VarScope): Scriptable = ScriptableObject.getTopLevelScope(scope).globalThis
 
     init {
         ContextFactory.initGlobal(object : ContextFactory() {
@@ -334,7 +325,7 @@ object RhinoScriptEngine {
                 cx: Context,
                 scope: VarScope,
                 thisObj: Scriptable?,
-                args: Array<Any>
+                args: Array<Any>,
             ): Any? {
                 try {
                     ensureScriptRunAllowed(cx)
@@ -348,7 +339,7 @@ object RhinoScriptEngine {
                 script: Script,
                 cx: Context,
                 scope: VarScope,
-                thisObj: Scriptable?
+                thisObj: Scriptable?,
             ): Any? {
                 try {
                     ensureScriptRunAllowed(cx)
@@ -368,5 +359,4 @@ object RhinoScriptEngine {
             }
         })
     }
-
 }

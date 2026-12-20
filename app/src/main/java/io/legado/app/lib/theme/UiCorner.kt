@@ -19,33 +19,23 @@ import io.legado.app.utils.dpToPx
 object UiCorner {
 
     /** 获取面板圆角值 */
-    fun panelRadius(context: Context): Float {
-        return context.resources.getDimension(R.dimen.ui_panel_radius)
-    }
+    fun panelRadius(context: Context): Float = context.resources.getDimension(R.dimen.ui_panel_radius)
 
     /** 获取按钮圆角值 */
-    fun actionRadius(context: Context): Float {
-        return context.resources.getDimension(R.dimen.ui_action_radius)
-    }
+    fun actionRadius(context: Context): Float = context.resources.getDimension(R.dimen.ui_action_radius)
 
     /** 生成纯色圆角矩形 Drawable */
-    fun rounded(color: Int, radius: Float): GradientDrawable {
-        return GradientDrawable().apply {
-            shape = GradientDrawable.RECTANGLE
-            cornerRadius = radius
-            setColor(color)
-        }
+    fun rounded(color: Int, radius: Float): GradientDrawable = GradientDrawable().apply {
+        shape = GradientDrawable.RECTANGLE
+        cornerRadius = radius
+        setColor(color)
     }
 
-    fun opaqueRounded(color: Int, radius: Float): GradientDrawable {
-        return rounded(color, radius)
-    }
+    fun opaqueRounded(color: Int, radius: Float): GradientDrawable = rounded(color, radius)
 
     /** 生成带描边的面板圆角 Drawable */
-    fun panelRounded(context: Context, color: Int, radius: Float): Drawable {
-        return rounded(color, radius).apply {
-            setStroke(1.dpToPx(), panelStrokeColor(color))
-        }
+    fun panelRounded(context: Context, color: Int, radius: Float): Drawable = rounded(color, radius).apply {
+        setStroke(1.dpToPx(), panelStrokeColor(color))
     }
 
     /**
@@ -64,12 +54,10 @@ object UiCorner {
     }
 
     /** 生成按钮按压/选中状态选择器 Drawable */
-    fun actionSelector(defaultColor: Int, pressedColor: Int, radius: Float): StateListDrawable {
-        return StateListDrawable().apply {
-            addState(intArrayOf(android.R.attr.state_pressed), rounded(pressedColor, radius))
-            addState(intArrayOf(android.R.attr.state_selected), rounded(pressedColor, radius))
-            addState(intArrayOf(), opaqueRounded(defaultColor, radius))
-        }
+    fun actionSelector(defaultColor: Int, pressedColor: Int, radius: Float): StateListDrawable = StateListDrawable().apply {
+        addState(intArrayOf(android.R.attr.state_pressed), rounded(pressedColor, radius))
+        addState(intArrayOf(android.R.attr.state_selected), rounded(pressedColor, radius))
+        addState(intArrayOf(), opaqueRounded(defaultColor, radius))
     }
 
     private fun panelStrokeColor(color: Int): Int {

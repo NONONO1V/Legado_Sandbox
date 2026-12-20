@@ -8,14 +8,14 @@ import io.legado.app.model.debug.VariableStorage
 
 /**
  * JS缓存管理器包装类
- * 
+ *
  * 用于在JS中追踪 cache.get() / cache.put() 操作
  * 包装 CacheManager 的功能，并添加调试日志记录
  */
 @Keep
 @Suppress("unused")
 class JsCacheManager(
-    private val source: BaseSource? = null
+    private val source: BaseSource? = null,
 ) {
     @JavascriptInterface
     fun put(key: String, value: String): String {
@@ -26,7 +26,7 @@ class JsCacheManager(
             key = key,
             value = value,
             oldValue = oldValue,
-            storage = VariableStorage.SOURCE
+            storage = VariableStorage.SOURCE,
         )
         return value
     }
@@ -40,7 +40,7 @@ class JsCacheManager(
             key = key,
             value = value,
             oldValue = oldValue,
-            storage = VariableStorage.SOURCE
+            storage = VariableStorage.SOURCE,
         )
         return value
     }
@@ -53,7 +53,7 @@ class JsCacheManager(
                 source = source,
                 key = key,
                 value = value,
-                storage = VariableStorage.SOURCE
+                storage = VariableStorage.SOURCE,
             )
         }
         return value
@@ -71,10 +71,10 @@ class JsCacheManager(
                         operationType = io.legado.app.model.debug.VariableOperationType.DELETE,
                         key = key,
                         oldValue = oldValue,
-                        storage = VariableStorage.SOURCE
-                    )
+                        storage = VariableStorage.SOURCE,
+                    ),
                 ),
-                message = "删除缓存 $key"
+                message = "删除缓存 $key",
             )
         }
     }
@@ -85,9 +85,7 @@ class JsCacheManager(
     }
 
     @JavascriptInterface
-    fun getFromMemory(key: String): Any? {
-        return CacheManager.getFromMemory(key)
-    }
+    fun getFromMemory(key: String): Any? = CacheManager.getFromMemory(key)
 
     @JavascriptInterface
     fun deleteMemory(key: String) {
@@ -102,7 +100,7 @@ class JsCacheManager(
                 source = source,
                 key = key,
                 value = value.toString(),
-                storage = VariableStorage.SOURCE
+                storage = VariableStorage.SOURCE,
             )
         }
         return value
@@ -116,7 +114,7 @@ class JsCacheManager(
                 source = source,
                 key = key,
                 value = value.toString(),
-                storage = VariableStorage.SOURCE
+                storage = VariableStorage.SOURCE,
             )
         }
         return value
@@ -130,7 +128,7 @@ class JsCacheManager(
                 source = source,
                 key = key,
                 value = value.toString(),
-                storage = VariableStorage.SOURCE
+                storage = VariableStorage.SOURCE,
             )
         }
         return value

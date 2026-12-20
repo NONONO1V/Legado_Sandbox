@@ -10,7 +10,7 @@ import io.legado.app.utils.dpToPx
 @Suppress("unused", "MemberVisibilityCanBePrivate")
 class LabelsBar @JvmOverloads constructor(
     context: Context,
-    attrs: AttributeSet? = null
+    attrs: AttributeSet? = null,
 ) : LinearLayout(context, attrs) {
 
     private val unUsedViews = arrayListOf<TextView>()

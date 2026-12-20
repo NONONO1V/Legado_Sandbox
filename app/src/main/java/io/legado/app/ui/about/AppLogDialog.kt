@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.about
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -79,7 +80,6 @@ class AppLogDialog : BaseComposeDialogFragment() {
 
 @Composable
 private fun AppLogContent(onDismiss: () -> Unit) {
-
     var logs by remember { mutableStateOf(AppLog.logs) }
     var searching by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
@@ -96,36 +96,41 @@ private fun AppLogContent(onDismiss: () -> Unit) {
             .background(MaterialTheme.colorScheme.background),
     ) {
         TopAppBar(
-                title = { Text(text = stringResource(R.string.log), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                navigationIcon = {
-                        IconButton(onClick = onDismiss) {
-                            Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
-                        }
-                    },
-                actions = {
-                        IconButton(onClick = {
-                                searching = !searching
-                                if (!searching) query = ""
-                            }) {
-                            Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
-                        }
-                        IconButton(onClick = {
-                                AppLog.clear()
-                                logs = AppLog.logs
-                            }) {
-                            Icon(imageVector = Icons.Outlined.FormatClear, contentDescription = stringResource(R.string.clear))
-                        }
-                    },
-            )
+            title = { Text(text = stringResource(R.string.log), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+            navigationIcon = {
+                IconButton(onClick = onDismiss) {
+                    Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                }
+            },
+            actions = {
+                IconButton(onClick = {
+                    searching = !searching
+                    if (!searching) query = ""
+                }) {
+                    Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
+                }
+                IconButton(onClick = {
+                    AppLog.clear()
+                    logs = AppLog.logs
+                }) {
+                    Icon(imageVector = Icons.Outlined.FormatClear, contentDescription = stringResource(R.string.clear))
+                }
+            },
+        )
         if (searching) {
-            OutlinedTextField(value = query, onValueChange = { query = it }, modifier = Modifier
+            OutlinedTextField(
+                value = query,
+                onValueChange = { query = it },
+                modifier = Modifier
                     .fillMaxWidth()
                     .padding(
                         start = AppSpacing.md,
                         end = AppSpacing.md,
                         top = AppSpacing.xs,
                         bottom = AppSpacing.xs,
-                    ), placeholder = { Text(text = stringResource(R.string.search)) })
+                    ),
+                placeholder = { Text(text = stringResource(R.string.search)) },
+            )
         }
         // 过滤后一条都不剩：走统一空态，别留一片空白
         if (visible.isEmpty()) {
@@ -215,7 +220,6 @@ private fun LogRow(
     hasDetail: Boolean,
     onClick: () -> Unit,
 ) {
-
     val fonts = LocalAppFonts.current
     Column(
         modifier = Modifier

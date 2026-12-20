@@ -1,4 +1,5 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
+
 package io.legado.app.ui.widget.dialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 
@@ -267,8 +268,14 @@ class BottomWebViewDialog() :
             if (radius > 0) {
                 sheet.background = android.graphics.drawable.GradientDrawable().apply {
                     cornerRadii = floatArrayOf(
-                        radius, radius, radius, radius,
-                        0f, 0f, 0f, 0f,
+                        radius,
+                        radius,
+                        radius,
+                        radius,
+                        0f,
+                        0f,
+                        0f,
+                        0f,
                     )
                 }
                 sheet.clipToOutline = true
@@ -954,13 +961,13 @@ private fun BottomWebViewContent(
     ) {
         if (!title.isNullOrBlank()) {
             TopAppBar(
-                    title = { Text(text = title, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                    navigationIcon = {
-                                IconButton(onClick = onDismiss) {
-                                    Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
-                                }
-                            },
-                )
+                title = { Text(text = title, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                navigationIcon = {
+                    IconButton(onClick = onDismiss) {
+                        Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                    }
+                },
+            )
         }
         Box(
             modifier = Modifier

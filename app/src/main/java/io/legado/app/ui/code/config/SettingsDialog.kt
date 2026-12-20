@@ -49,7 +49,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import io.legado.app.ui.theme.AppIcons
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.ui.Alignment
 
 private const val DialogWidthRatio = 0.9f
@@ -83,7 +82,7 @@ private val FlagOptions = listOf(
  * 与旧版的两处收敛：构造函数不再持有 `Context` 与 `CallBack`（Fragment 不该跨重建持宿主引用），
  * 改由 `activity as? CallBack` 取；六个 checkbox 从横向两行三列改成纵向六行，避免窄屏挤压。
  */
-class SettingsDialog() : BaseComposeDialogFragment() {
+class SettingsDialog : BaseComposeDialogFragment() {
 
     private val initialFlags = AppConfig.editNonPrintable
     private var pendingFlags by mutableIntStateOf(initialFlags)
@@ -133,16 +132,18 @@ class SettingsDialog() : BaseComposeDialogFragment() {
                             overflow = TextOverflow.Ellipsis,
                         )
                     },
-                    supportingContent = (stringResource(R.string.font_size, fontScale))?.takeIf { it.isNotBlank() }?.let { sub -> {
-                        Text(
-                            text = sub,
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            ),
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    } },
+                    supportingContent = (stringResource(R.string.font_size, fontScale))?.takeIf { it.isNotBlank() }?.let { sub ->
+                        {
+                            Text(
+                                text = sub,
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                ),
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    },
                     trailingContent = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
@@ -173,29 +174,28 @@ class SettingsDialog() : BaseComposeDialogFragment() {
                     },
                     trailingContent = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                        Switch(checked = autoComplete, onCheckedChange = { checked ->
+                            Switch(checked = autoComplete, onCheckedChange = { checked ->
                                 autoComplete = checked
                                 this@SettingsDialog.putPrefBoolean(
                                     PreferKey.editAutoComplete,
                                     checked,
                                 )
                                 callback?.upEdit(autoComplete = checked)
-                            },)
-
+                            })
                         }
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                     modifier = Modifier.clickable(
                         enabled = true,
                         onClick = {
-                        val checked = !autoComplete
-                        autoComplete = checked
-                        this@SettingsDialog.putPrefBoolean(
-                            PreferKey.editAutoComplete,
-                            checked,
-                        )
-                        callback?.upEdit(autoComplete = checked)
-                    },
+                            val checked = !autoComplete
+                            autoComplete = checked
+                            this@SettingsDialog.putPrefBoolean(
+                                PreferKey.editAutoComplete,
+                                checked,
+                            )
+                            callback?.upEdit(autoComplete = checked)
+                        },
                     ),
                 )
                 Spacer(modifier = Modifier.height(AppSpacing.sm))
@@ -223,8 +223,7 @@ class SettingsDialog() : BaseComposeDialogFragment() {
                         },
                         trailingContent = {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                            Checkbox(checked = checked, onCheckedChange = { toggleFlag(option.flag, it) })
-
+                                Checkbox(checked = checked, onCheckedChange = { toggleFlag(option.flag, it) })
                             }
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),

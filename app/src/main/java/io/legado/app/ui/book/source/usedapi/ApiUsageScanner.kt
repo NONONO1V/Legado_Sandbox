@@ -2,7 +2,6 @@ package io.legado.app.ui.book.source.usedapi
 
 import com.google.gson.JsonArray
 import com.google.gson.JsonElement
-import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import com.google.gson.JsonPrimitive
 
@@ -17,7 +16,7 @@ enum class ApiType {
     FUNCTION,
 
     /** 源对象方法，`source.xxx()` 调用 */
-    SOURCE_METHOD
+    SOURCE_METHOD,
 }
 
 /**
@@ -30,7 +29,7 @@ enum class ApiType {
 data class ApiUsageLocation(
     val tabKey: String,
     val fieldKey: String,
-    val snippet: String
+    val snippet: String,
 )
 
 /**
@@ -43,7 +42,7 @@ data class ApiUsageLocation(
 data class ApiItem(
     val name: String,
     val used: Boolean,
-    val locations: List<ApiUsageLocation> = emptyList()
+    val locations: List<ApiUsageLocation> = emptyList(),
 )
 
 /**
@@ -54,7 +53,7 @@ data class ApiItem(
  */
 data class ApiCategory(
     val type: ApiType,
-    val items: List<ApiItem>
+    val items: List<ApiItem>,
 ) {
     /** 该分类下命中的数量 */
     val usedCount: Int
@@ -82,28 +81,28 @@ object ApiUsageScanner {
         "base" to setOf(
             "bookSourceUrl", "bookSourceName", "bookSourceGroup", "bookSourceComment",
             "loginUrl", "loginUi", "loginCheckJs", "coverDecodeJs", "bookUrlPattern",
-            "header", "variableComment", "concurrentRate", "jsLib"
+            "header", "variableComment", "concurrentRate", "jsLib",
         ),
         "search" to setOf(
             "searchUrl", "checkKeyWord", "bookList", "name", "author", "kind",
-            "wordCount", "lastChapter", "intro", "coverUrl", "bookUrl"
+            "wordCount", "lastChapter", "intro", "coverUrl", "bookUrl",
         ),
         "explore" to setOf(
             "exploreUrl", "bookList", "name", "author", "kind", "wordCount",
-            "lastChapter", "intro", "coverUrl", "bookUrl"
+            "lastChapter", "intro", "coverUrl", "bookUrl",
         ),
         "info" to setOf(
             "init", "name", "author", "kind", "wordCount", "lastChapter", "intro",
-            "coverUrl", "tocUrl", "canReName", "downloadUrls"
+            "coverUrl", "tocUrl", "canReName", "downloadUrls",
         ),
         "toc" to setOf(
             "preUpdateJs", "preCheckJs", "chapterList", "chapterName", "formatJs",
-            "isVolume", "updateTime", "isVip", "isPay", "nextTocUrl"
+            "isVolume", "updateTime", "isVip", "isPay", "nextTocUrl",
         ),
         "content" to setOf(
             "content", "nextContentUrl", "subContent", "replaceRegex", "ChapterName",
-            "sourceRegex", "imageStyle", "imageDecode", "webJs", "payAction", "callBackJs"
-        )
+            "sourceRegex", "imageStyle", "imageDecode", "webJs", "payAction", "callBackJs",
+        ),
     )
 
     /** JSON 中规则子对象 key → 编辑器 tabKey */
@@ -112,7 +111,7 @@ object ApiUsageScanner {
         "ruleExplore" to "explore",
         "ruleBookInfo" to "info",
         "ruleToc" to "toc",
-        "ruleContent" to "content"
+        "ruleContent" to "content",
     )
 
     /**
@@ -133,23 +132,23 @@ object ApiUsageScanner {
         return listOf(
             ApiCategory(
                 ApiType.VARIABLE,
-                matchItems(BuiltInApiCatalog.bindingVariables, ApiType.VARIABLE, locationsByKey)
+                matchItems(BuiltInApiCatalog.bindingVariables, ApiType.VARIABLE, locationsByKey),
             ),
             ApiCategory(
                 ApiType.FUNCTION,
-                matchItems(BuiltInApiCatalog.javaMethods, ApiType.FUNCTION, locationsByKey)
+                matchItems(BuiltInApiCatalog.javaMethods, ApiType.FUNCTION, locationsByKey),
             ),
             ApiCategory(
                 ApiType.SOURCE_METHOD,
-                matchItems(BuiltInApiCatalog.sourceMethods, ApiType.SOURCE_METHOD, locationsByKey)
-            )
+                matchItems(BuiltInApiCatalog.sourceMethods, ApiType.SOURCE_METHOD, locationsByKey),
+            ),
         )
     }
 
     private fun matchItems(
         names: List<String>,
         type: ApiType,
-        locationsByKey: Map<String, List<ApiUsageLocation>>
+        locationsByKey: Map<String, List<ApiUsageLocation>>,
     ): List<ApiItem> = names
         .map { name ->
             val locations = locationsByKey[locationKey(type, name)].orEmpty()
@@ -188,7 +187,7 @@ object ApiUsageScanner {
         element: JsonElement?,
         tabKey: String,
         fieldKey: String,
-        out: MutableList<FieldText>
+        out: MutableList<FieldText>,
     ) {
         when (element) {
             is JsonPrimitive -> {
@@ -221,8 +220,8 @@ object ApiUsageScanner {
                                 ApiUsageLocation(
                                     tabKey = field.tabKey,
                                     fieldKey = field.fieldKey,
-                                    snippet = makeSnippet(field.text, match.range)
-                                )
+                                    snippet = makeSnippet(field.text, match.range),
+                                ),
                             )
                     }
                 }
@@ -251,20 +250,17 @@ object ApiUsageScanner {
     /**
      * 绑定变量正则：变量名前不能是词字符/`.`/`$`，后随 `.`、`[`、`(`、空白或常见 JS 运算符。
      */
-    private fun variableRegex(name: String): Regex =
-        Regex("(?<![.\\w$])${Regex.escape(name)}(?=[.\\[(\\s=+\\-*/%&|!,?;<>}\\])])")
+    private fun variableRegex(name: String): Regex = Regex("(?<![.\\w$])${Regex.escape(name)}(?=[.\\[(\\s=+\\-*/%&|!,?;<>}\\])])")
 
     /**
      * 函数正则：方法名前不能是词字符/`$`，后随 `(`（`java.ajax(` 中 `.` 前亦命中）。
      */
-    private fun functionRegex(name: String): Regex =
-        Regex("(?<![\\w$])${Regex.escape(name)}\\s*\\(")
+    private fun functionRegex(name: String): Regex = Regex("(?<![\\w$])${Regex.escape(name)}\\s*\\(")
 
     /**
      * 源对象方法正则：`source` 后随 `.` 与方法名与 `(`。
      */
-    private fun sourceMethodRegex(name: String): Regex =
-        Regex("(?<![\\w$])source\\s*\\.\\s*${Regex.escape(name)}\\s*\\(")
+    private fun sourceMethodRegex(name: String): Regex = Regex("(?<![\\w$])source\\s*\\.\\s*${Regex.escape(name)}\\s*\\(")
 
     private fun regexOf(type: ApiType, name: String): Regex = when (type) {
         ApiType.VARIABLE -> variableRegex(name)
@@ -278,6 +274,6 @@ object ApiUsageScanner {
     private data class FieldText(
         val tabKey: String,
         val fieldKey: String,
-        val text: String
+        val text: String,
     )
 }

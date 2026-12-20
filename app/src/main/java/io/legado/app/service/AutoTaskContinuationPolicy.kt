@@ -20,8 +20,7 @@ internal object AutoTaskContinuationPolicy {
     }
 
     /** Unstarted tasks come first, then the oldest interrupted attempt: slow scripts cannot starve the tail. */
-    fun orderedIds(pending: Map<String, AutoTaskPendingAttempt>): List<String> =
-        pending.entries.sortedWith(compareBy({ it.value.attemptedAt }, { it.key })).map { it.key }
+    fun orderedIds(pending: Map<String, AutoTaskPendingAttempt>): List<String> = pending.entries.sortedWith(compareBy({ it.value.attemptedAt }, { it.key })).map { it.key }
 }
 
 /** These limits do not reset when onStartCommand is delivered again to the same short service. */
@@ -31,6 +30,5 @@ internal object AutoTaskExecutionBudget {
     const val SERVICE_BUDGET_MS = 150_000L
     const val WAKE_LOCK_MS = 155_000L
 
-    fun remaining(createdAt: Long, now: Long): Long =
-        (SERVICE_BUDGET_MS - (now - createdAt).coerceAtLeast(0)).coerceIn(0, SERVICE_BUDGET_MS)
+    fun remaining(createdAt: Long, now: Long): Long = (SERVICE_BUDGET_MS - (now - createdAt).coerceAtLeast(0)).coerceIn(0, SERVICE_BUDGET_MS)
 }

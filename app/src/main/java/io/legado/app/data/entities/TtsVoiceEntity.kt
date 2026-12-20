@@ -7,7 +7,7 @@ import androidx.room.Index
 @Entity(
     tableName = "ttsVoices",
     primaryKeys = ["engineId", "id"],
-    indices = [Index(value = ["engineId"])]
+    indices = [Index(value = ["engineId"])],
 )
 data class TtsVoiceEntity(
     var engineId: String = "",
@@ -22,5 +22,5 @@ data class TtsVoiceEntity(
     @ColumnInfo(defaultValue = "{}")
     var extraJson: String = "{}",
     @ColumnInfo(defaultValue = "0")
-    var updatedAt: Long = 0L
+    var updatedAt: Long = 0L,
 )

@@ -54,7 +54,9 @@ import androidx.compose.material3.TextButton
  * - `DragSelectTouchHelper` 的滑动框选 → 自研的 `dragSelect`
  * - 顶栏的 AppCompat 菜单与动态 SubMenu → Screen 里的 DropdownMenu
  */
-class TxtTocRuleActivity : BaseComposeActivity(), TxtTocRuleEditDialog.Callback {
+class TxtTocRuleActivity :
+    BaseComposeActivity(),
+    TxtTocRuleEditDialog.Callback {
 
     private val viewModel by viewModels<TxtTocRuleViewModel>()
 
@@ -171,16 +173,16 @@ class TxtTocRuleActivity : BaseComposeActivity(), TxtTocRuleEditDialog.Callback 
         )
         val confirm = deleteConfirm
         if (confirm != null) {
-                        AlertDialog(
+            AlertDialog(
                 onDismissRequest = { deleteConfirm = null },
                 title = { Text(text = getString(R.string.draw)) },
                 text = { Text(text = confirm.first) },
                 confirmButton = {
                     TextButton(
                         onClick = {
-                                confirm.second()
-                                deleteConfirm = null
-                                },
+                            confirm.second()
+                            deleteConfirm = null
+                        },
                         colors = ButtonDefaults.textButtonColors(
                             contentColor = MaterialTheme.colorScheme.error,
                         ),

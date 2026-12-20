@@ -8,7 +8,6 @@ import io.legado.app.BuildConfig
 import io.legado.app.base.BaseViewModel
 import io.legado.app.constant.AppLog
 import io.legado.app.data.appDb
-import io.legado.app.data.entities.Book
 import io.legado.app.data.entities.BookSource
 import io.legado.app.data.entities.SearchBook
 import io.legado.app.domain.model.BookShelfState
@@ -28,11 +27,11 @@ import io.legado.app.help.source.exploreKinds
 import io.legado.app.data.entities.rule.ExploreKind
 import java.util.concurrent.ConcurrentHashMap
 
-
 @OptIn(ExperimentalCoroutinesApi::class)
 class ExploreShowViewModel(application: Application) : BaseViewModel(application) {
     companion object {
         private val pageQueryRegex = Regex("""([?&]page=)(\d+)""", RegexOption.IGNORE_CASE)
+
         /** 预加载缓存的最大数量，避免OOM */
         private const val MAX_PRELOAD_CACHE_SIZE = 10
     }
@@ -44,25 +43,33 @@ class ExploreShowViewModel(application: Application) : BaseViewModel(application
     val errorTopLiveData = MutableLiveData<String>()
     val pageLiveData = MutableLiveData<Int>()
     val addAllToShelfResult = MutableLiveData<Int>()
+
     /** 屏蔽规则变化后通知UI全量刷新书籍列表 */
     val blockRulesRefreshData = MutableLiveData<List<SearchBook>>()
+
     /** 屏蔽数量变化通知UI更新进度指示器 */
     val blockedCountData = MutableLiveData<Int>()
+
     /** 实际匹配到书籍的规则列表，用于"开启屏蔽规则后起效的规则"展示 */
     val matchedRulesData = MutableLiveData<List<BlockRule>>()
     val booksCount: Int get() = books.size
+
     /** 所有发现分类列表，用于Tab显示 */
     val exploreKindsData = MutableLiveData<List<ExploreKind>>()
+
     /** 预加载的分类数据缓存（分类URL -> 书籍列表） */
     private val preloadCache = ConcurrentHashMap<String, List<SearchBook>>()
     private var bookSource: BookSource? = null
     private var exploreUrl: String? = null
     private var page = 1
     private var books = linkedSetOf<SearchBook>()
+
     /** 原始未过滤的书籍列表，用于屏蔽规则变化时重新过滤 */
     private var allBooks = linkedSetOf<SearchBook>()
+
     /** 获取原始未过滤书籍列表的副本 */
     val allBooksList: List<SearchBook> get() = allBooks.toList()
+
     /** 当前书源URL，用于屏蔽规则过滤 */
     var currentSourceUrl: String = ""
 
@@ -73,7 +80,7 @@ class ExploreShowViewModel(application: Application) : BaseViewModel(application
      */
     private var loadGeneration = 0
 
-    //订阅 BookshelfMatcher 刷新信号，转发为 upAdapterLiveData
+    // 订阅 BookshelfMatcher 刷新信号，转发为 upAdapterLiveData
     init {
         viewModelScope.launch {
             BookshelfMatcher.refreshSignal.collect {
@@ -81,7 +88,7 @@ class ExploreShowViewModel(application: Application) : BaseViewModel(application
             }
         }
     }
-    
+
     /**
      * ViewModel初始化数据
      */
@@ -234,6 +241,7 @@ class ExploreShowViewModel(application: Application) : BaseViewModel(application
             pageLiveData.postValue(page)
         }
     }
+
     /**
      * 网络请求核心逻辑
      */
@@ -297,7 +305,9 @@ class ExploreShowViewModel(application: Application) : BaseViewModel(application
         currentSourceUrl = sourceUrl
         BlockRuleStore.invalidateCache()
         val result = BlockRuleStore.filterAndCollectMatched(
-            getApplication(), allBooks.toList(), sourceUrl
+            getApplication(),
+            allBooks.toList(),
+            sourceUrl,
         )
         books = linkedSetOf<SearchBook>().apply { addAll(result.filteredBooks) }
         blockedCountData.postValue(allBooks.size - books.size)
@@ -305,13 +315,9 @@ class ExploreShowViewModel(application: Application) : BaseViewModel(application
         blockRulesRefreshData.postValue(books.toList())
     }
 
-    fun isInBookShelf(book: SearchBook): Boolean {
-        return BookshelfMatcher.isInShelf(book.bookUrl, book.name, book.author)
-    }
+    fun isInBookShelf(book: SearchBook): Boolean = BookshelfMatcher.isInShelf(book.bookUrl, book.name, book.author)
 
-    fun getBookShelfState(book: SearchBook): BookShelfState {
-        return BookshelfMatcher.getState(book.name, book.author, book.bookUrl)
-    }
+    fun getBookShelfState(book: SearchBook): BookShelfState = BookshelfMatcher.getState(book.name, book.author, book.bookUrl)
 
     fun addAllToShelf(groupId: Long) {
         execute {
@@ -320,17 +326,17 @@ class ExploreShowViewModel(application: Application) : BaseViewModel(application
                 addAllToShelfResult.postValue(0)
                 return@execute
             }
-            
+
             val bookEntities = booksToAdd.mapIndexed { index, searchBook ->
                 searchBook.toBook().apply {
                     this.group = groupId
                     this.order = index
                 }
             }
-            
+
             appDb.bookDao.insert(*bookEntities.toTypedArray())
             // BookshelfMatcher 会通过 flowShelfKeys() 自动感知 DB 变化并刷新
-            
+
             addAllToShelfResult.postValue(booksToAdd.size)
         }.onError {
             AppLog.put("批量加入书架失败", it)
@@ -362,7 +368,7 @@ class ExploreShowViewModel(application: Application) : BaseViewModel(application
         newUrl: String,
         exploreName: String? = null,
         preload: Boolean = false,
-        allKinds: List<ExploreKind>? = null
+        allKinds: List<ExploreKind>? = null,
     ) {
         execute {
             loadGeneration++
@@ -429,7 +435,7 @@ class ExploreShowViewModel(application: Application) : BaseViewModel(application
                 allKinds.getOrNull(index)?.url?.let { urlsToKeep.add(it) }
             }
             urlsToKeep.add(currentUrl)
-            
+
             preloadCache.keys.removeAll { !urlsToKeep.contains(it) }
         }
 
@@ -456,7 +462,7 @@ class ExploreShowViewModel(application: Application) : BaseViewModel(application
                         val filtered = BlockRuleStore.filterBooks(
                             getApplication(),
                             searchBooks,
-                            currentSourceUrl
+                            currentSourceUrl,
                         )
                         preloadCache[url] = filtered
                     }
@@ -478,9 +484,7 @@ class ExploreShowViewModel(application: Application) : BaseViewModel(application
     /**
      * 检查是否有预加载缓存
      */
-    fun hasPreloadCache(url: String): Boolean {
-        return preloadCache.containsKey(url)
-    }
+    fun hasPreloadCache(url: String): Boolean = preloadCache.containsKey(url)
 
     /**
      * 清除预加载缓存
@@ -488,5 +492,4 @@ class ExploreShowViewModel(application: Application) : BaseViewModel(application
     fun clearPreloadCache() {
         preloadCache.clear()
     }
-
 }
