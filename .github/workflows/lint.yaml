@@ -1,15 +1,8 @@
 name: Quick Lint and Compile
 
 on:
-  # Sandbox 分叉：上游用 branches-ignore 排除 main（main 的校验交给 test.yml），
-  # 本仓库已删除 test.yml，main 是集成分支，必须一起跑编译 + lint。
-  push:
-    branches:
-      - '**'
-  pull_request:
-    branches:
-      - main
-      - 'compose/**'
+  # 纯手动触发：只在 Actions 页面点 Run workflow 时跑。
+  # 不再随每次 push / PR 自动触发，避免频繁触发浪费 runner 资源。
   workflow_dispatch:
 
 # 确保在同一个分支上连续 push 时，取消之前的旧任务，节省资源

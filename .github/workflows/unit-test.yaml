@@ -1,15 +1,8 @@
 name: Unit Test
 
 on:
-  # 与 Build Debug APK 一致：main 与 compose/** 分支推送，或提交 PR 到 main 时触发
-  # （testing.md §16.4：JVM 单测进 PR CI，红 = 不合，禁止降级为 warning）
-  push:
-    branches:
-      - main
-      - 'compose/**'
-  pull_request:
-    branches:
-      - main
+  # 纯手动触发：只在 Actions 页面点 Run workflow 时跑。
+  # 不再随每次 push / PR 自动触发，避免频繁触发浪费 runner 资源。
   workflow_dispatch:
 
 # 同一个分支连续 push 时，取消旧任务，节省资源

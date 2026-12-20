@@ -1,15 +1,8 @@
 name: Build Debug APK
 
 on:
-  # Sandbox 分叉：main 是集成分支，compose/** 是迁移工作分支。
-  # 上游原本只认 test 分支（历史包袱，本仓库没有 test 分支），改为两者都触发。
-  push:
-    branches:
-      - main
-      - 'compose/**'
-  pull_request:
-    branches:
-      - main
+  # 纯手动触发：只在 Actions 页面点 Run workflow 时跑。
+  # 不再随每次 push / PR 自动触发，避免频繁触发浪费 runner 资源。
   workflow_dispatch:
 
 # 同一个分支连续 push 时，取消旧任务，节省资源
