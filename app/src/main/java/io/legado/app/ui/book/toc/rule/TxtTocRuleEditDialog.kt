@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -24,7 +23,7 @@ import io.legado.app.constant.AppLog
 import io.legado.app.data.appDb
 import io.legado.app.data.entities.TxtTocRule
 import io.legado.app.lib.dialogs.alert
-import io.legado.app.ui.widget.components.M3CodeInput
+import io.legado.app.ui.widget.components.M3Input
 import io.legado.app.ui.shwidget.FragmentDialogSurface
 import io.legado.app.ui.shwidget.jsSyntaxPatterns
 import io.legado.app.ui.shwidget.setupFragmentDialogWindow
@@ -44,7 +43,6 @@ import java.util.regex.PatternSyntaxException
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
@@ -55,6 +53,8 @@ import androidx.compose.material.icons.outlined.Save
 private const val DialogWidthFraction = 0.95f
 private const val DialogMaxHeightFraction = 0.9f
 private val DialogMaxWidth = 960.dp
+/** 替换规则框的最大行数：横线形态的多行输入框，语法高亮由 M3Input 的 syntaxPatterns 提供 */
+private const val TxtTocCodeMaxLines = 12
 
 /**
  * TXT 目录规则编辑。
@@ -161,21 +161,33 @@ class TxtTocRuleEditDialog() : BaseComposeDialogFragment() {
                 verticalArrangement = Arrangement.spacedBy(AppSpacing.md),
             ) {
                 FieldLabel(stringResource(R.string.name))
-                OutlinedTextField(value = host.ruleName, onValueChange = { host.ruleName = it }, modifier = Modifier.fillMaxWidth())
+                M3Input(
+                    value = host.ruleName,
+                    onValueChange = { host.ruleName = it },
+                    modifier = Modifier.fillMaxWidth(),
+                )
                 FieldLabel(stringResource(R.string.regex))
-                OutlinedTextField(value = host.ruleRegex, onValueChange = { host.ruleRegex = it }, modifier = Modifier.fillMaxWidth())
+                M3Input(
+                    value = host.ruleRegex,
+                    onValueChange = { host.ruleRegex = it },
+                    modifier = Modifier.fillMaxWidth(),
+                )
                 FieldLabel(stringResource(R.string.replace_to_js))
-                M3CodeInput(
+                // 横线形态的规则框：语法高亮走 M3Input 的 syntaxPatterns，与书源编辑页同口径
+                M3Input(
                     value = host.ruleReplacement,
                     onValueChange = { host.ruleReplacement = it },
-                    patterns = patterns,
-                    minHeight = 200,
-                    // 外层表单滚动会以无限高度测子项，代码框内部自带 verticalScroll；
-                    // 夹出有界上限，否则 Compose 直接抛无限高度约束异常
-                    modifier = Modifier.heightIn(max = 200.dp),
+                    singleLine = false,
+                    maxLines = TxtTocCodeMaxLines,
+                    syntaxPatterns = patterns,
+                    modifier = Modifier.fillMaxWidth(),
                 )
                 FieldLabel(stringResource(R.string.example))
-                OutlinedTextField(value = host.ruleExample, onValueChange = { host.ruleExample = it }, modifier = Modifier.fillMaxWidth())
+                M3Input(
+                    value = host.ruleExample,
+                    onValueChange = { host.ruleExample = it },
+                    modifier = Modifier.fillMaxWidth(),
+                )
             }
         }
     }

@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -25,12 +27,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.legado.app.R
 import io.legado.app.base.BaseComposeDialogFragment
 import io.legado.app.ui.code.CodeEditActivity
 import io.legado.app.ui.code.CodeEditLauncher
 import io.legado.app.ui.widget.components.M3CodeInput
+import io.legado.app.ui.widget.components.M3Input
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.utils.sendToClip
 import io.legado.app.utils.setLayout
@@ -42,12 +46,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.Button
 import androidx.compose.material3.Text
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.TextButton
@@ -58,10 +59,10 @@ import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material3.TopAppBar
 import androidx.compose.foundation.clickable
 import io.legado.app.ui.theme.AppIcons
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.Surface
 import androidx.compose.foundation.layout.Column
 
@@ -303,53 +304,70 @@ abstract class BaseContentEditDialog : BaseComposeDialogFragment() {
             matches.getOrNull(activeMatch)?.let { revealRequest = it.first }
         }
 
-                Surface(
+        Surface(
             modifier = Modifier.fillMaxSize(),
             color = MaterialTheme.colorScheme.background,
             shape = RectangleShape,
-            border = if (1.dp > 0.dp) BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant) else null,
         ) {
-            Column(modifier = Modifier.padding(PaddingValues(0.dp))) {
+            Column(modifier = Modifier.fillMaxSize()) {
 
-                            TopAppBar(
-                                    title = { Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable(enabled = onTitleClick != null) { onTitleClick?.invoke() }) {
-                                                Text(text = currentTitle(), style = MaterialTheme.typography.titleLarge, maxLines = 1)
-                                                Icon(imageVector = Icons.Outlined.ExpandMore, contentDescription = null, modifier = Modifier.size(AppIcons.md))
-                                            } },
-                                    navigationIcon = {
-                                                IconButton(onClick = { closeDialog() }) {
-                                                    Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
-                                                }
-                                            },
-                                    actions = {
-                                                IconButton(onClick = { searchVisible = !searchVisible }) {
-                                                    Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
-                                                }
-                                                if (showFullscreenEdit) {
-                                                    IconButton(onClick = { openCodeEditor() }) {
-                                                        Icon(imageVector = Icons.Outlined.Code, contentDescription = stringResource(R.string.edit_content))
-                                                    }
-                                                }
-                                                if (!isReadOnly) {
-                                                    Button(onClick = { saveFromUi() }, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.action_save)) }
-                                                }
-                                                IconButton(onClick = { moreExpanded = true }) {
-                                                    Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
-                                                }
-                                                DropdownMenu(expanded = moreExpanded, onDismissRequest = { moreExpanded = false }) {
-                                                    if (!isReadOnly) {
-                                                        DropdownMenuItem(onClick = {
-                                                                moreExpanded = false
-                                                                onReset()
-                                                            }, text = { Text(text = stringResource(R.string.reset)) })
-                                                    }
-                                                    DropdownMenuItem(onClick = {
-                                                            moreExpanded = false
-                                                            copyAll()
-                                                        }, text = { Text(text = stringResource(R.string.copy_all)) })
-                                                }
-                                            },
-                                )
+        TopAppBar(
+            title = {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.clickable(enabled = onTitleClick != null) { onTitleClick?.invoke() },
+                ) {
+                    Text(
+                        text = currentTitle(),
+                        style = MaterialTheme.typography.titleLarge,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false),
+                    )
+                    Spacer(modifier = Modifier.width(AppSpacing.xs))
+                    Icon(
+                        imageVector = Icons.Outlined.ExpandMore,
+                        contentDescription = null,
+                        modifier = Modifier.size(AppIcons.md),
+                    )
+                }
+            },
+            navigationIcon = {
+                IconButton(onClick = { closeDialog() }) {
+                    Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                }
+            },
+            actions = {
+                IconButton(onClick = { searchVisible = !searchVisible }) {
+                    Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
+                }
+                if (showFullscreenEdit) {
+                    IconButton(onClick = { openCodeEditor() }) {
+                        Icon(imageVector = Icons.Outlined.Code, contentDescription = stringResource(R.string.edit_content))
+                    }
+                }
+                if (!isReadOnly) {
+                    IconButton(onClick = { saveFromUi() }) {
+                        Icon(imageVector = Icons.Outlined.Save, contentDescription = stringResource(R.string.action_save))
+                    }
+                }
+                IconButton(onClick = { moreExpanded = true }) {
+                    Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                }
+                DropdownMenu(expanded = moreExpanded, onDismissRequest = { moreExpanded = false }) {
+                    if (!isReadOnly) {
+                        DropdownMenuItem(onClick = {
+                            moreExpanded = false
+                            onReset()
+                        }, text = { Text(text = stringResource(R.string.reset)) })
+                    }
+                    DropdownMenuItem(onClick = {
+                        moreExpanded = false
+                        copyAll()
+                    }, text = { Text(text = stringResource(R.string.copy_all)) })
+                }
+            },
+        )
 
                             if (searchVisible) {
                                 SearchBar(
@@ -385,6 +403,7 @@ abstract class BaseContentEditDialog : BaseComposeDialogFragment() {
                                         end = AppSpacing.sm,
                                         bottom = AppSpacing.sm,
                                     ),
+                                    outlined = false,
                                 )
                                 if (loadingState) {
                                     CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
@@ -431,9 +450,17 @@ private fun SearchBar(
             .padding(horizontal = AppSpacing.md, vertical = AppSpacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        OutlinedTextField(value = query, onValueChange = onQueryChange, modifier = Modifier.weight(1f), keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), leadingIcon = {
+        M3Input(
+            value = query,
+            onValueChange = onQueryChange,
+            modifier = Modifier.weight(1f),
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+            leadingIcon = {
                 Icon(imageVector = Icons.Outlined.Search, contentDescription = null, modifier = Modifier.size(16.dp))
-            }, placeholder = { Text(text = stringResource(R.string.search)) })
+            },
+            placeholder = stringResource(R.string.search),
+        )
         // 与旧版口径一致：没有命中且有关键词时显示 0，关键词为空时留白
         Text(
             text = if (total == 0 && query.isNotEmpty()) "0" else if (total > 0) {

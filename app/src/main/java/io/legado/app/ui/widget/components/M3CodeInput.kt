@@ -109,6 +109,7 @@ fun M3CodeInput(
     activeMatchSpan: IntRange? = null,
     revealOffset: Int? = null,
     contentPadding: PaddingValues = PaddingValues(AppSpacing.sm),
+    outlined: Boolean = true,
 ) {
     /*
      * 文本由调用方持有（外部是唯一真相），但**选区与输入法组字必须留在本组件内**。
@@ -149,6 +150,7 @@ fun M3CodeInput(
         activeMatchSpan = activeMatchSpan,
         revealOffset = revealOffset,
         contentPadding = contentPadding,
+        outlined = outlined,
     )
 }
 
@@ -171,6 +173,7 @@ private fun M3CodeInputContent(
     activeMatchSpan: IntRange? = null,
     revealOffset: Int? = null,
     contentPadding: PaddingValues = PaddingValues(AppSpacing.sm),
+    outlined: Boolean = true,
 ) {
     val colors = MaterialTheme.colorScheme
     val shape = MaterialTheme.shapes.small
@@ -202,13 +205,21 @@ private fun M3CodeInputContent(
         scrollState.animateScrollTo((lineTop - viewportHeightPx / 3f).roundToInt().coerceAtLeast(0))
     }
 
+    // outlined=false 时去掉卡片描边与浅灰底，正文直接落在弹窗背景上（M3 原生编辑区观感）；
+    // 滚动条、裁剪、padding、尺寸约束不变。默认 true 保持其它调用点外观不变。
+    val containerModifier = if (outlined) {
+        Modifier
+            .clip(shape)
+            .background(colors.surfaceContainerLow)
+            .border(1.dp, colors.outlineVariant, shape)
+    } else {
+        Modifier
+    }
     Box(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = minHeight.dp)
-            .clip(shape)
-            .background(colors.surfaceContainerLow)
-            .border(1.dp, colors.outlineVariant, shape)
+            .then(containerModifier)
             .padding(contentPadding)
             .onSizeChanged { viewportHeightPx = it.height },
     ) {

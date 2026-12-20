@@ -1,6 +1,5 @@
 package io.legado.app.ui.book.read
 
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 
 import android.app.Application
@@ -28,10 +27,11 @@ import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.compose.material3.TextButton
+import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 
 /**
  * 书籍正文内容编辑。
@@ -104,29 +104,35 @@ class ContentEditDialog : BaseContentEditDialog() {
     override fun ContentOverlay() {
         val chapter = editingChapter ?: return
         AlertDialog(
-    onDismissRequest = { editingChapter = null },
-    title = {
-        Text(text = stringResource(R.string.edit), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
-    },
-    text = {
-                    OutlinedTextField(value = titleDraft, onValueChange = { titleDraft = it })
-    },
-    dismissButton = {
-        TextButton(onClick = { editingChapter = null }) {
-                Text(text = stringResource(R.string.cancel))
-            }
-    },
-    confirmButton = {
-        Button(
-                onClick = {
-                                editingChapter = null
-                                renameChapter(chapter, titleDraft)
-                            },
-            ) {
-                Text(text = stringResource(R.string.confirm))
-            }
-    },
-)
+            onDismissRequest = { editingChapter = null },
+            title = {
+                Text(text = stringResource(R.string.edit))
+            },
+            text = {
+                M3Input(
+                    value = titleDraft,
+                    onValueChange = { titleDraft = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    label = { Text(text = stringResource(R.string.name)) },
+                )
+            },
+            dismissButton = {
+                TextButton(onClick = { editingChapter = null }) {
+                    Text(text = stringResource(R.string.cancel))
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        editingChapter = null
+                        renameChapter(chapter, titleDraft)
+                    },
+                ) {
+                    Text(text = stringResource(R.string.confirm))
+                }
+            },
+        )
     }
 
     private fun saveChapter(content: String) {
