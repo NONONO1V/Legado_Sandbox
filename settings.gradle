@@ -2,7 +2,7 @@ pluginManagement {
     repositories {
         // 插件解析只走官方仓库：google() 的 content filter 含 com.google.*，
         // KSP(com.google.devtools.ksp) 会被捕获；前置国内镜像会干扰其解析，
-        // 导致 CI 报 "Plugin not found"。国内镜像仅用于下方依赖下载加速。
+        // 导致 CI 报 "Plugin not found"。依赖下载阶段的国内镜像仅在本地启用（见下方）。
         google {
             content {
                 includeGroupByRegex("com\\.android.*")
@@ -35,9 +35,13 @@ dependencyResolutionManagement {
                 includeModule("org.htmlunit", "htmlunit-core-js")
             }
         }
-        //国内镜像（优先，加速 material-icons-extended 等 androidx 依赖下载）
-        maven { url 'https://maven.aliyun.com/repository/google' }
-        maven { url 'https://maven.aliyun.com/repository/public' }
+        //国内镜像：仅本地开发启用，加速 material-icons-extended 等 androidx 依赖下载。
+        //CI（GITHUB_ACTIONS）下禁用：阿里云 google 镜像偶发 502，Gradle 遇 5xx 会直接
+        //失败、不回退到后面的 google()/mavenCentral()，导致三个工作流同时变红。
+        if (!System.getenv('GITHUB_ACTIONS')) {
+            maven { url 'https://maven.aliyun.com/repository/google' }
+            maven { url 'https://maven.aliyun.com/repository/public' }
+        }
         //原仓库
         google {
             content {
