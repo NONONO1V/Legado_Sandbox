@@ -467,7 +467,7 @@ CompositionLocalProvider(LocalTopBarContentColor provides topBarColors.contentCo
 - **必须**：`NestedScrollView` 的 `setOnTouchListener` 下滑关页改用 `Modifier.nestedScroll` + `NestedScrollConnection.onPostScroll`：判 `source == UserInput && available.y > 0f && scrollState.value == 0` 累加位移，过阈值才调回调，并**返回 `Offset.Zero` 不消费**，否则滚动手感跟着变。旧版 `dy > abs(dx) * 1.3f` 的横向抑制不用搬——`available` 只带纵向未消费量，横向手势到不了这里。阈值用 `LocalDensity` 换 px，回调经 `rememberUpdatedState` 持有，`remember(scrollState, threshold)` 建连接对象，别把回调 lambda 当 key。
 - **必须**：页面自己就是某个全局浮层的入口时（朗读页之于朗读迷你栏），先查 `BaseComposeActivity` 上有没有对应开关钩子；没有就补一个 `open fun` 默认读 `AppConfig`，本页 `override` 关掉，`ComposeActivitySupport` 里的通用宿主改转调宿主钩子。否则那层浮层会压住本页底栏。
 - **必须**：「勾选即生效 + 确认再落一次」的双写弹窗合并成确认一次提交：勾选与滑块值都留在弹窗本地，`onConfirm` 一次交全部参数，宿主写完配置再触发重读（`pause → upXxx → resume`）。中途关窗不留半截状态。
-- **必须**：内容超屏的整页滚动列用 `Modifier.fillMaxWidth()` + `verticalScroll`，不要 `fillMaxSize()`——后者把高度钉在父约束上，`verticalScroll` 的测量与 `navigationBarsPadding` 都会跟着跑偏。
+- **必须**：内容超屏的整页滚动列用 `Modifier.fillMaxWidth()` + `verticalScroll`，不要 `fillMaxSize()`——后者把高度钉在上一级约束上，`verticalScroll` 的测量与 `navigationBarsPadding` 都会跟着跑偏。
 - **顺手**：`BasicText` 没有 `textAlign` 参数，对齐写进 `style.copy(textAlign = …)`；主线程阻塞的查库（`getChapterCount` 之类）挪进 `lifecycleScope.launch` + `withContext(Dispatchers.IO)`。
 
 ### 7.19 搜索框顶栏、动态范围菜单与「可见性 ≠ 可用性」（2026-11-14 第 49 批）
@@ -512,14 +512,14 @@ CompositionLocalProvider(LocalTopBarContentColor provides topBarColors.contentCo
 
 > 视频播放页：顶栏、菜单、信息区、章节条全换 Compose，播放器与简介容器仍是 View 实例。适用于「内容是一个活了很久、内部还有自绘子 View 的第三方控件」的页面（同型：第 43 批代码编辑页、第 46 批内置浏览器、第 51 批订阅阅读页）。
 
-- **必须**：控件自己算的尺寸要搬进状态。旧版写 `playerView.layoutParams.height = …`，进了 Compose 之后 `AndroidView` 会用自己的父约束覆盖 View 的 `layoutParams`，写进去当场被冲掉、表现为「播放器永远是初始高度」。做法是 `computeXxxHeight()` 算出 `Dp` 写进 uiState，屏里 `AndroidView(modifier = Modifier.height(state.playerHeight))`；首帧前先把默认比例算好，别留 `0.dp`。
+- **必须**：控件自己算的尺寸要搬进状态。旧版写 `playerView.layoutParams.height = …`，进了 Compose 之后 `AndroidView` 会用上一级的约束覆盖 View 的 `layoutParams`，写进去当场被冲掉、表现为「播放器永远是初始高度」。做法是 `computeXxxHeight()` 算出 `Dp` 写进 uiState，屏里 `AndroidView(modifier = Modifier.height(state.playerHeight))`；首帧前先把默认比例算好，别留 `0.dp`。
 - **必须**：进程级单例（`object` 持有的一堆 `var`）不能直接当状态读，收一个 `refreshState()` 把要画的字段整体 `copy` 进 uiState，所有「改完字段再手动写控件」的调用点换成它。**例外字段单独排除**：由事件总线 / 启动参数写入的 `title` 若也用单例值兜底，会把章节名冲掉。
 - **必须**：options menu 四件套（`onCompatCreateOptionsMenu` / `onPrepareOptionsMenu` / `onMenuOpened` / `onCompatOptionsItemSelected`）整体换成 `ShTopBar` 的常驻图标位 + 溢出菜单 + 一个枚举分发。旧版靠 `onPrepareOptionsMenu` / `onMenuOpened` 现算的可见性，改成 uiState 上的布尔字段，菜单声明处直接 `if (state.xxxVisible)`。
 - **必须**：`RecyclerView` + 自定义 `Adapter` 换 `LazyRow` 时，选中态交给 uiState，适配器里那对 `notifyItemChanged` / `updateSelectedPosition` 直接删。旧版 `LinearSmoothScroller` + `postDelayed(200)` 的定位换成 `LaunchedEffect(list, index) { state.animateScrollToItem(index) }`——Lazy 列表组合完成即可滚动，不再需要等布局。
 - **必须**：`View.longSnackbar(...)` 这类接收者是 View 的扩展，在 Compose 页没有「根 View」可用，改用 `window.decorView` 承载。
 - **必须**：`supportActionBar?.hide()` 与成组的 `gone()` / `visible()` 换成「不画顶栏 / 不进组合」。Compose 没有 INVISIBLE，只有「画」与「不画」；全屏这类场景本来就由第三方控件在自己的窗口层绘制，Compose 侧收起即可。
 - **顺手**：像 `ScrollTextView`（自带惯性滚动 + `maxLines` 折叠）这种控件别试图用 `BasicText` 重写，保留 View 容器整块塞进 `weight`。判断标准是「它自己有 `onTouchEvent` / `OverScroller`」，有就留。
-- **顺手**：长命 View 手工构造（`XxxView(context)`）时，它在被加入视图树之前 `layoutParams` 是 `null`——旧代码里读 `view.layoutParams.width` 的地方（XML inflate 时父布局已给过）会直接 NPE，构造后要显式赋一个 `ViewGroup.LayoutParams`，或干脆把那段逻辑改成状态驱动。
+- **顺手**：长命 View 手工构造（`XxxView(context)`）时，它在被加入视图树之前 `layoutParams` 是 `null`——旧代码里读 `view.layoutParams.width` 的地方（XML inflate 时上一级布局已给过）会直接 NPE，构造后要显式赋一个 `ViewGroup.LayoutParams`，或干脆把那段逻辑改成状态驱动。
 
 ### 7.23 手工搭 View 树喂给 AndroidView（2026-11-14 第 53 批）
 
@@ -631,7 +631,7 @@ CompositionLocalProvider(LocalTopBarContentColor provides topBarColors.contentCo
 - **必须**：`ShTopBar` 自带 `showDivider = true` 的底部分割线，紧跟其后的 `ShTabs` **既不能只给水平 padding，也不能只给 top**。写 `padding(horizontal = …, vertical = …)`，`vertical` 取 `AppDimens.manageTabTopPadding`(10dp) 或 `AppSpacing.sm`(8dp)。`top = 0` 让轨道贴线；只给 `top` 则变成上宽下窄，轨道下沿直接压到列表边界（编辑配色页首版返修就是这个）。带 `ShTopBar` 的三页（存储 / 下载 / 编辑配色）统一取 10dp，书源 API / RSS 收藏页取 `AppSpacing.sm`(8dp)。
 - **必须**：Tab 的 `bottom` 与紧随列表的 `contentPadding(top)` **二选一**。两者都给会把同一条区段间隔叠成 10 + 8 + 8dp；`ThemeTokensEditScreen` 把列表 `top` 归 0，只留 `bottom = AppSpacing.xl` 给末组卡片，输入框自身的 `vertical = sm` 属控件内边距、不参与这层计算。书源 API / RSS 收藏页的 `padding(horizontal, vertical = sm)` 是同款上下对称口径。三页都把列表 `top` 归 0；存储 / 下载两页原本的 `top = AppDimens.cardSpacing`(12dp) 必须删掉，否则叠成 10+12dp。
 - **必须**：`padding(start, top, end)` 的单侧 `top` 写法已全部退场，三页统一上下对称。存储 / 下载两页的 Tab 下方其实也没有替它留白的固定区块：下载页 Tab 挂在 `AppScaffold.topBar`、下面直接是任务列表；存储页 Tab 在内容 `Column` 里、下面是列表或 `AppSearchBar`。别再以「下方有固定区块自带间距」为由退回单侧写法。
-- **必须**：水平缩进跟**本页**内容走，不跟兄弟页走。`ThemeTokensEditScreen` 的主题名输入框、分组卡片、底部分组导航都是 `AppSpacing.md`(12dp)，Tab 就保持 12dp；其它页用 `AppDimens.screenPadding`(16dp) 是那些页自己的一套，跨页抄一个值会让本页唯一一个元素错位。
+- **必须**：水平缩进跟**本页**内容走，不跟同级页走。`ThemeTokensEditScreen` 的主题名输入框、分组卡片、底部分组导航都是 `AppSpacing.md`(12dp)，Tab 就保持 12dp；其它页用 `AppDimens.screenPadding`(16dp) 是那些页自己的一套，跨页抄一个值会让本页唯一一个元素错位。
 - **顺手**：改间距只动调用点的 `modifier`，别改 `ShTabs` 组件默认值——它有 10 多个调用方，弹窗里的 Tab 本来就贴着标题，统一加 top 会撑高所有弹层。
 - **核查口径**：判断「位置不对」先量**上下两侧**的间距与页面内其它元素的对齐轴，再决定放错的是哪一层；只量一侧容易修出另一种不对称。`ShTabs` 钉在内容区上方不随列表滚动是对的，`ShInput`（主题名）随内容滚动也是该页的既定设计，别为了「对齐」把它挪上去。
 

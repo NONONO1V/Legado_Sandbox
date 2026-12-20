@@ -444,7 +444,7 @@ class AudioPlayActivity :
         viewModel.update { copy(addToShelfPrompt = book.name) }
     }
 
-    /** 已经做过退出询问，直接走父类收尾。 */
+    /** 已经做过退出询问，直接走上一级类收尾。 */
     private fun finishWithoutPrompt() {
         exitPrompted = true
         finishDirectly()

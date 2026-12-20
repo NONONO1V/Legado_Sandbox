@@ -54,7 +54,7 @@ enum class VideoMenuAction {
  * @param hasBook 是否有书。单 URL 直链与订阅源视频为 false——旧版把 `data` 与
  *   `chaptersContainer` 整块 INVISIBLE，这里是整块不画
  * @param playerHeight 播放器高度。旧版直接写 `playerView.layoutParams.height`；
- *   进了 Compose 之后 View 的 `layoutParams` 会被父约束覆盖，高度必须由状态驱动
+ *   进了 Compose 之后 View 的 `layoutParams` 会被上一级约束覆盖，高度必须由状态驱动
  * @param fullScreen 是否横屏全屏。全屏画面由 gsy 在自己的窗口层挂克隆实例绘制，
  *   Compose 只负责收起顶栏 / 信息区 / 章节条（旧版是 `supportActionBar?.hide()` 加三个 `gone()`）
  * @param quickJumpVisible 快进快退按钮条。可见性只有「配置开 且 非全屏」两条——订阅源视频与

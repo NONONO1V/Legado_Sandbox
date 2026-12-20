@@ -149,7 +149,7 @@ object RhinoScriptEngine {
         return unwrapReturnValue(ret)
     }
 
-    /** 全新一套标准对象顶层作用域,可作 chainTo 的父层复用 */
+    /** 全新一套标准对象顶层作用域,可作 chainTo 的上一级作用域复用 */
     fun newStandardTopLevel(): TopLevel {
         val cx = Context.enter()
         try {

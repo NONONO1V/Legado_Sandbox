@@ -113,7 +113,7 @@ import java.lang.ref.WeakReference
  *
  * ## 播放器高度的来源
  *
- * 旧版直接写 `playerView.layoutParams.height`。进了 Compose 之后 `AndroidView` 会用父约束
+ * 旧版直接写 `playerView.layoutParams.height`。进了 Compose 之后 `AndroidView` 会用上一级的约束
  * 覆盖 View 的 `layoutParams`，所以高度必须反过来由状态驱动：
  * 调用 [computePlayerHeight] 算出 dp 写进 [VideoPlayerUiState.playerHeight]。
  */

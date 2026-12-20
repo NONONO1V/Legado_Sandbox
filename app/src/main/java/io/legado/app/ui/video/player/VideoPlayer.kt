@@ -589,7 +589,7 @@ class VideoPlayer : StandardGSYVideoPlayer {
         }
         // 初始化全屏快捷跳转按钮
         initQuickJumpButtons()
-        // initView 是在父类构造期间调用的，此时子类自己的字段还没初始化，
+        // initView 是在上一级类构造期间调用的，此时本类自己的字段还没初始化，
         // 用到这些字段的装配（设置面板、全屏控件、画面变换）必须延后到视图挂载后
         post {
             initSettingsPanel()

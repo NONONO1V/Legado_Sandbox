@@ -764,7 +764,7 @@ TextFieldValue>`（照 `HttpTtsEditDialog`），普通字段用 `BasicTextField`
   本批经用户复编译通过，无报错；静态校验覆盖括号净值、完整包路径比对、
   资源消费方零残留、XML 合法性与行尾。
 
-- 换源两兄弟（2026-11-11，继续 compose 第 20 批）：
+- 两个换源功能（2026-11-11，继续 compose 第 20 批）：
   `ui/book/changesource/ChangeBookSourceDialog` 与
   `ChangeChapterSourceDialog` 一起收口到 [BaseComposeDialogFragment] +
   [FragmentDialogSurface] 的满屏形态（`widthFraction = 1f` / `heightFraction = 1f`，
@@ -1304,7 +1304,7 @@ DiffRecyclerAdapter`，单章版还多一条目录 RecyclerView 与整层 `clToc
   `ImportBookActivity`(330) 与 `RemoteBookActivity`(259) 继承 `BaseImportBookActivity`，布局由**基类**
   inflate，子类自己既没有 `Binding::inflate` 也没有 `setContentView(`，所以只按 View 证据枚举会整族漏掉
   （`ReadBookActivity` 就是全仓最大的一页，前一版「22 个 / 14107 行」漏了它）。补充判据：对「有
-  `class XxxActivity` 但既无 Compose 标记也无 inflate 证据」的文件，要看它的父类是不是 View 基类。
+  `class XxxActivity` 但既无 Compose 标记也无 inflate 证据」的文件，要看它的上一级类是不是 View 基类。
 
   第 35 批前是 23 个 / 14371 行，迁掉 `FileAssociationActivity`(264) 后独立页为 22 个 / 14107 行；
   补上上面三个子类页才是全量真值 25 个 / 17564 行。第 36 批再迁掉两个源调试页
@@ -2641,7 +2641,7 @@ lint 基线 1991 → **1987**：删掉 `activity_rss_read.xml` 的 `UselessParen
   `binding.playerView`（XML inflate）改为手工 `VideoPlayer(this)`——gsy 在 `init()` 里按
   `getLayoutId()` 自己 inflate 控制条，与带 `attrs` 的构造等价。
 - **播放器高度必须搬进状态**。旧版 `setupPlayerView` / `onPrepared` 直接写
-  `playerView.layoutParams.height`；进了 Compose 之后 `AndroidView` 会用自己的父约束覆盖
+  `playerView.layoutParams.height`；进了 Compose 之后 `AndroidView` 会用上一级的约束覆盖
   View 的 `layoutParams`，写进去当场被冲掉。改成 `computePlayerHeight(w, h)` 算出 dp 写进
   `VideoPlayerUiState.playerHeight`，屏里 `AndroidView(modifier = Modifier.height(playerHeight))`。
   首帧先给 16:9（旧 XML 是 `wrap_content` + `tools:layout_height="300dp"`，实际高度由代码算）。

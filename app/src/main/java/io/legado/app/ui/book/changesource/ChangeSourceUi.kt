@@ -57,7 +57,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 
 /**
- * 换源两兄弟（整书 [ChangeBookSourceDialog] / 单章 [ChangeChapterSourceDialog]）共用的
+ * 两个换源功能（整书 [ChangeBookSourceDialog] / 单章 [ChangeChapterSourceDialog]）共用的
  * 顶栏、当前源磁贴、结果卡片与底栏。
  *
  * 旧版两个弹窗各自持有一个 Toolbar + `item_change_source.xml` 的 `RecyclerAdapter`，

@@ -26,7 +26,7 @@ class ScriptBindings : TopLevel(newIsolateGlobal()) {
     }
 
     /**
-     * 把本作用域挂到 [parent] 之下:父层定义(jsLib/CryptoJS 共享库或
+     * 把本作用域挂到 [parent] 之下:上一级定义(jsLib/CryptoJS 共享库或
      * 全新标准对象)对本作用域可读,写入仍落本作用域。
      */
     fun chainTo(parent: TopLevel, sharedGlobalState: SharedGlobalStateHandle? = null) {

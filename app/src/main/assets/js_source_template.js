@@ -63,7 +63,7 @@ var config = {
   concurrentRate: "",
   enabledCookieJar: false,
   // jsLib 共享库（可选）：普通 JS 文本，或 legado.js.library/1 结构化包。
-  // 库内顶层函数/变量对主脚本可见（父作用域链）；库内函数默认拿不到 java/source，
+  // 库内顶层函数/变量对主脚本可见（上一级作用域链）；库内函数默认拿不到 java/source，
   // 需要时按参考实现写法：const { java, source } = this;（以实际测试为准）。
   // 库内数据资源（不参与求值）用 java.getJsLibResource("名字") 读取。
   jsLib: "",

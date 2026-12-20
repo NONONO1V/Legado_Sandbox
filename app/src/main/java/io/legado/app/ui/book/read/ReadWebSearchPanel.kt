@@ -196,7 +196,7 @@ class ReadWebSearchPanel @JvmOverloads constructor(
      */
     fun onDestroy() {
         pooledWebView?.let {
-            // 先摘出视图树再回收，避免池里留着一个还挂在父节点上的实例
+            // 先摘出视图树再回收，避免池里留着一个还挂在上一级节点上的实例
             webViewHost.removeAllViews()
             WebViewPool.release(it)
         }

@@ -200,7 +200,7 @@ class JsSourceEngine(
             values["cache"] = CacheManager
             args.forEach { (key, value) -> values[key] = value }
         }
-        // 有 jsLib 时用它当父作用域；否则退化成「只有内置 CryptoJS」的共享作用域
+        // 有 jsLib 时用它当上一级作用域；否则退化成「只有内置 CryptoJS」的共享作用域
         val sharedScope = source.getShareScope(coroutineContext)
             ?: SharedJsScope.getCryptoScope(
                 scopeNamespace = source.getKey(),

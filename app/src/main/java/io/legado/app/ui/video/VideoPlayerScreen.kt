@@ -118,7 +118,7 @@ fun VideoPlayerScreen(
         },
     ) { paddingValues ->
         Column(modifier = Modifier.fillMaxSize().padding(paddingValues)) {
-            // 高度由状态驱动：AndroidView 会用自己的父约束覆盖 View 的 layoutParams，
+            // 高度由状态驱动：AndroidView 会用上一级的约束覆盖 View 的 layoutParams，
             // 旧版那种「直接改 playerView.layoutParams.height」在 Compose 里不生效
             AndroidView(
                 factory = { playerView },

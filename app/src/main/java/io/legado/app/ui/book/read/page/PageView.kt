@@ -188,7 +188,7 @@ class PageView(context: Context) : FrameLayout(context) {
 
     /**
      * 在常显的 vwRoot 上统一消费顶部系统栏（含小窗 captionBar）与刘海屏安全区，
-     * 避免 vwStatusBar 隐藏后漏收 Insets 以及父子视图 Insets 分发时序竞态。
+     * 避免 vwStatusBar 隐藏后漏收 Insets 以及上下级视图 Insets 分发时序竞态。
      */
     private fun applyWindowInsets(
         windowInsets: WindowInsetsCompat,

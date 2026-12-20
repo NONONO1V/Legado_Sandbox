@@ -56,8 +56,8 @@ fun ScrollArea(
         )
         // 拖柄覆在内容之上；外推只挪滚动条本身，padding 建立的 3dp 留白不跟着变宽。
         // matchParentSize 让轨道只匹配 Box 的实际高度、不参与测量——否则 VerticalScrollbar
-        // 内部的 fillMaxHeight 会把 wrapContent 的父容器（弹窗面板）撑到 maxHeight 上限，
-        // 表现就是登录弹窗内容没几行却占满整屏。父级高度由内容 Column 决定。
+        // 内部的 fillMaxHeight 会把 wrapContent 的上一级容器（弹窗面板）撑到 maxHeight 上限，
+        // 表现就是登录弹窗内容没几行却占满整屏。上一级高度由内容 Column 决定。
         Box(Modifier.matchParentSize()) {
             VerticalScrollbar(
                 state = state,
