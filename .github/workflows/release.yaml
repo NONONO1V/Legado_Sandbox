@@ -1,0 +1,95 @@
+name: Release
+
+on:
+  # 手动发版：在 Actions 页面点 Run workflow 即可，无需输入版本号。
+  # 版本号沿用项目规则（app/build.gradle 的 releaseTime）：3.yy.MMddHH，GMT+8。
+  # tag 严格等于版本号（如 3.26.122018），从构建产物的 APK 文件名反推，
+  # 保证与 APK 内的 versionName 一致——若改用 workflow 触发时刻单独算时间，
+  # 跨小时构建时 tag 会与 APK 版本不符。
+  workflow_dispatch:
+
+permissions:
+  # softprops/action-gh-release 需要 contents: write 才能创建 tag 和 Release。
+  # GITHUB_TOKEN 默认只读，不开会报 403。
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # release-notes 需要 compare 基线
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: 17
+
+      - name: Cache Gradle Dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Release APK
+        run: |
+          chmod +x gradlew
+          # 签名用仓库自带的 .github/workflows/legado.jks（build.gradle 已默认读取），
+          # 无需额外 Secrets；release 任务会启用 ABI 分拆，产出 3 个 APK。
+          ./gradlew assembleAppSandboxRelease --parallel --daemon
+
+      - name: Resolve version from APK
+        # 从产物文件名反推 versionName：legado_3.26.122018_universal.apk -> 3.26.122018
+        # 避免用 workflow 触发时刻另算时间，导致 tag 与 APK 版本在跨小时构建时不一致。
+        run: |
+          set -euo pipefail
+          APK_DIR="app/build/outputs/apk/appSandbox/release"
+          APK=$(find "$APK_DIR" -maxdepth 1 -name 'legado_*_universal.apk' | head -n 1)
+          if [ -z "$APK" ]; then
+            echo "未找到 universal release APK，构建产物异常"
+            exit 1
+          fi
+          VERSION=$(basename "$APK" | sed -E 's/^legado_(.+)_universal\.apk$/\1/')
+          # tag 严格等于版本号（不加 v 前缀），如 3.26.122018
+          TAG="${VERSION}"
+          echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
+          echo "TAG=${TAG}" >> "$GITHUB_ENV"
+          echo "解析到版本号: ${VERSION}, tag: ${TAG}"
+
+      - name: Setup Node (release notes)
+        uses: actions/setup-node@v5
+        with:
+          node-version: 20
+
+      - name: Generate release notes
+        # 生成「本次发布的贡献者」章节，失败不阻塞发版（脚本自身降级处理）。
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          node .github/scripts/release-notes.mjs --out release-notes-contributors.md
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          # tag 不存在时 action 会在当前提交自动创建，无需手动 git push tag。
+          tag_name: ${{ env.TAG }}
+          name: ${{ env.TAG }}
+          body_path: release-notes-contributors.md
+          generate_release_notes: true
+          files: app/build/outputs/apk/appSandbox/release/*.apk
+          fail_on_unmatched_files: true
