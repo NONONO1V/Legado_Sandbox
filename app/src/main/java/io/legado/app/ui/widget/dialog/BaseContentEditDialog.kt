@@ -350,20 +350,24 @@ abstract class BaseContentEditDialog : BaseComposeDialogFragment() {
                                 Icon(imageVector = Icons.Outlined.Save, contentDescription = stringResource(R.string.action_save))
                             }
                         }
-                        IconButton(onClick = { moreExpanded = true }) {
-                            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
-                        }
-                        DropdownMenu(expanded = moreExpanded, onDismissRequest = { moreExpanded = false }) {
-                            if (!isReadOnly) {
+                        // DropdownMenu 是 Popup，锚点取自身在上一级布局中的位置。必须与触发按钮
+                        // 包进同一个 Box，否则在 Dialog 窗口里锚点会算到顶栏外，菜单浮到正文中间。
+                        Box {
+                            IconButton(onClick = { moreExpanded = true }) {
+                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                            }
+                            DropdownMenu(expanded = moreExpanded, onDismissRequest = { moreExpanded = false }) {
+                                if (!isReadOnly) {
+                                    DropdownMenuItem(onClick = {
+                                        moreExpanded = false
+                                        onReset()
+                                    }, text = { Text(text = stringResource(R.string.reset)) })
+                                }
                                 DropdownMenuItem(onClick = {
                                     moreExpanded = false
-                                    onReset()
-                                }, text = { Text(text = stringResource(R.string.reset)) })
+                                    copyAll()
+                                }, text = { Text(text = stringResource(R.string.copy_all)) })
                             }
-                            DropdownMenuItem(onClick = {
-                                moreExpanded = false
-                                copyAll()
-                            }, text = { Text(text = stringResource(R.string.copy_all)) })
                         }
                     },
                 )
