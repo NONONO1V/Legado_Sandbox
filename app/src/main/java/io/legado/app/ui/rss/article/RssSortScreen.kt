@@ -105,6 +105,8 @@ fun RssSortScreen(
                 showExpand = sortTitles.size >= SortExpandThreshold,
                 onExpand = { showSortPicker = true },
             )
+            // 分类标签条与文章列表之间的行间距（与发现页/订阅主页同口径）
+            Spacer(Modifier.height(AppDimens.exploreShowTabRowSpacing))
         }
         // 下拉刷新要吃掉平台 overscroll：不置空 LocalOverscrollFactory，位移会被
         // 平台的拉伸弧先消费，onPostScroll 收到的 available 恒为 0，指示器不动

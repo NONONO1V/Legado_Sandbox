@@ -54,6 +54,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.Search
@@ -485,6 +486,7 @@ private fun ModernExploreHeader(
                                 showMoreMenu = false
                                 onEditSource()
                             }, text = { Text(text = stringResource(R.string.edit)) })
+                        HorizontalDivider()
                         DropdownMenuItem(onClick = {
                                 showMoreMenu = false
                                 onSwitchLegacy()

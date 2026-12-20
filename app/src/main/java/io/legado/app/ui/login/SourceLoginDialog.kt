@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.FlowRowScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -849,7 +850,7 @@ private fun SourceLoginContent(
 }
 
 @Composable
-private fun LoginRow(
+private fun FlowRowScope.LoginRow(
     row: RowUi,
     value: String,
     label: String,
@@ -858,13 +859,16 @@ private fun LoginRow(
     onRowValueChange: (RowUi, String) -> Unit,
     onRowAction: (RowUi, Boolean) -> Unit,
 ) {
+    // alignSelf 是交叉轴对齐，FlowRow 的交叉轴是垂直方向；auto/未声明时不设置，
+    // 维持 FlowRow 默认的顶部对齐，行为与接入前一致。
+    val crossAxis = row.style().crossAxisAlign()?.let { Modifier.align(it) } ?: Modifier
     when (row.type) {
         RowUi.Type.text, RowUi.Type.password -> LoginInput(
             row = row,
             value = value,
             label = label,
             enabled = enabled,
-            modifier = row.widthModifier(),
+            modifier = row.widthModifier().then(crossAxis),
             align = row.style().contentAlign(),
             onValueChange = onInputChange,
             onAction = onRowAction,
@@ -875,25 +879,28 @@ private fun LoginRow(
             value = value,
             label = label,
             enabled = enabled,
-            modifier = row.widthModifier(),
+            modifier = row.widthModifier().then(crossAxis),
+            align = row.style().contentAlign(),
             onSelect = onRowValueChange,
         )
 
-        // chip 类行随内容自适应，不再吃 widthModifier 的百分比/整行宽度：
-        // 被拉宽的 chip 会把 label 与尾图标挤到一侧、右侧留大片空白，是"显得散"的根因之一。
+        // chip 类行同样读书源 style 的百分比/整行宽度（layout_flexBasisPercent / flexGrow），
+        // 与 text/select 同口径；对齐读 justifySelf，未声明时沿用格内居中，避免拉宽后 label 挤到一侧。
         RowUi.Type.toggle -> LoginToggle(
             row = row,
             value = value,
             label = label,
             enabled = enabled,
-            modifier = Modifier,
+            modifier = row.widthModifier().then(crossAxis),
+            align = row.style().contentAlign(fallback = TextAlign.Center),
             onTap = onRowAction,
         )
 
         else -> LoginAction(
             text = label,
             enabled = enabled,
-            modifier = Modifier,
+            modifier = row.widthModifier().then(crossAxis),
+            align = row.style().contentAlign(fallback = TextAlign.Center),
             onTap = { onRowAction(row, false) },
             onLongTap = { onRowAction(row, true) },
         )
@@ -970,6 +977,7 @@ private fun LoginSelect(
     label: String,
     enabled: Boolean,
     modifier: Modifier,
+    align: TextAlign,
     onSelect: (RowUi, String) -> Unit,
 ) {
     val options = remember(row.chars) { row.chars?.filterNotNull().orEmpty() }
@@ -993,6 +1001,7 @@ private fun LoginSelect(
         onExpandedChange = { expanded = it },
         modifier = modifier,
         enabled = enabled && options.isNotEmpty(),
+        textAlign = align,
         label = labelContent,
     ) {
         options.forEach { option ->
@@ -1026,6 +1035,7 @@ private fun LoginToggle(
     label: String,
     enabled: Boolean,
     modifier: Modifier,
+    align: TextAlign,
     onTap: (RowUi, Boolean) -> Unit,
 ) {
     var lastTap by remember(row.name) { mutableStateOf(0L) }
@@ -1049,7 +1059,15 @@ private fun LoginToggle(
         ),
         enabled = enabled,
         label = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = when (align) {
+                    TextAlign.Center -> Arrangement.Center
+                    TextAlign.End -> Arrangement.End
+                    else -> Arrangement.Start
+                },
+            ) {
                 Text(
                     text = label,
                     maxLines = 1,
@@ -1093,6 +1111,7 @@ private fun LoginAction(
     text: String,
     enabled: Boolean,
     modifier: Modifier,
+    align: TextAlign,
     onTap: () -> Unit,
     onLongTap: () -> Unit,
 ) {
@@ -1117,6 +1136,8 @@ private fun LoginAction(
         label = {
             Text(
                 text = text,
+                modifier = Modifier.fillMaxWidth(),
+                textAlign = align,
                 fontWeight = FontWeight.Medium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -1217,10 +1238,21 @@ private fun RowUi.widthModifier(): Modifier {
     }
 }
 
-private fun FlexChildStyle.contentAlign(): TextAlign = when (layout_justifySelf) {
-    "center" -> TextAlign.Center
-    "flex_end", "right" -> TextAlign.End
-    else -> TextAlign.Start
+/** `justifySelf` → 文本对齐；auto/未声明时由调用方给定兜底（输入框左对齐、chip 居中） */
+private fun FlexChildStyle.contentAlign(fallback: TextAlign = TextAlign.Start): TextAlign =
+    when (layout_justifySelf) {
+        "center" -> TextAlign.Center
+        "flex_end", "right" -> TextAlign.End
+        "flex_start", "left" -> TextAlign.Start
+        else -> fallback
+    }
+
+/** `alignSelf` → FlowRow 交叉轴（垂直）对齐；auto/baseline/stretch 无对应，返回 null 维持默认 */
+private fun FlexChildStyle.crossAxisAlign(): Alignment.Vertical? = when (layout_alignSelf) {
+    "flex_start" -> Alignment.Top
+    "flex_end" -> Alignment.Bottom
+    "center" -> Alignment.CenterVertically
+    else -> null
 }
 
 private fun RowUi.displayLabel(labels: Map<String, String>): String =

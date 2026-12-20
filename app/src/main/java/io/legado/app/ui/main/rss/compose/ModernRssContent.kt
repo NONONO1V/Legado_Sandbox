@@ -45,6 +45,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.MoreVert
@@ -58,6 +59,8 @@ data class RssMoreMenuItem(
     val id: Int,
     val title: String,
     val visible: Boolean = true,
+    /** 该项上方插入分割线（如「切换旧版」与前一组功能项分隔） */
+    val dividerBefore: Boolean = false,
 )
 
 /** 分类/分组展开弹窗的数量阈值（对齐参考分支与发现页的 EXPAND_THRESHOLD） */
@@ -295,6 +298,9 @@ private fun ModernRssSourceRow(
                     }
                     DropdownMenu(expanded = showMoreMenu, onDismissRequest = { showMoreMenu = false }) {
                         moreMenuItems().filter { it.visible }.forEach { item ->
+                            if (item.dividerBefore) {
+                                HorizontalDivider()
+                            }
                             DropdownMenuItem(onClick = {
                                     showMoreMenu = false
                                     onMenuItem(item.id)

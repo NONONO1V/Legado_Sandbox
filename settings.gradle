@@ -1,9 +1,8 @@
 pluginManagement {
     repositories {
-        //国内镜像（优先）
-        maven { url 'https://maven.aliyun.com/repository/google' }
-        maven { url 'https://maven.aliyun.com/repository/public' }
-        maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+        // 插件解析只走官方仓库：google() 的 content filter 含 com.google.*，
+        // KSP(com.google.devtools.ksp) 会被捕获；前置国内镜像会干扰其解析，
+        // 导致 CI 报 "Plugin not found"。国内镜像仅用于下方依赖下载加速。
         google {
             content {
                 includeGroupByRegex("com\\.android.*")

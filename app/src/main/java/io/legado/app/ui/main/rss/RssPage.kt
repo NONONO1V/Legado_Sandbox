@@ -299,7 +299,7 @@ class RssPageState(private val host: MainActivity) {
             RssMoreMenuItem(MENU_ID_BLOCK_RULE, host.getString(R.string.explore_block_rule)),
             RssMoreMenuItem(MENU_ID_READ_RECORD, host.getString(R.string.read_record)),
             RssMoreMenuItem(MENU_ID_CLEAR, host.getString(R.string.clear)),
-            RssMoreMenuItem(MENU_ID_SWITCH_LEGACY, host.getString(R.string.switch_to_old_rss)),
+            RssMoreMenuItem(MENU_ID_SWITCH_LEGACY, host.getString(R.string.switch_to_old_rss), dividerBefore = true),
         )
     }
 

@@ -429,7 +429,11 @@ fun RssSourceEditScreen(
                     }
                 }
 
-                PrimaryScrollableTabRow(selectedTabIndex = state.tabIndex) {
+                PrimaryScrollableTabRow(
+                    selectedTabIndex = state.tabIndex,
+                    // 不用 M3 默认 52dp 左留白，让首个 Tab 与上方属性区、下方字段行左对齐
+                    edgePadding = 0.dp,
+                ) {
                     tabLabels.forEachIndexed { index, label ->
                         Tab(
                             selected = index == state.tabIndex,

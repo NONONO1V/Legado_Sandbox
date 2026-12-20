@@ -10,11 +10,13 @@ import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import io.legado.app.ui.theme.AppIcons
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ExpandMore
@@ -40,6 +42,7 @@ import androidx.compose.material.icons.outlined.ExpandMore
  * @param expanded 是否展开
  * @param onExpandedChange 展开状态变更回调（点击 anchor 由 M3 menuAnchor 处理；菜单外点击/返回会收到 `false`）
  * @param label 字段标签（可选），透传给 TextField 的浮动 label 槽
+ * @param textAlign 选中值的水平对齐（可选）；null 时不改主题默认对齐，非 null 时只覆盖对齐、沿用主题字号
  * @param showMenu true（默认）时点击 anchor 展开菜单；false 时只回调 [onExpandedChange]、不渲染菜单
  * @param content 菜单内容，典型是若干原生 [DropdownMenuItem]；参数 `dismiss` 供手动收起
  */
@@ -52,9 +55,15 @@ fun M3Select(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     label: (@Composable () -> Unit)? = null,
+    textAlign: TextAlign? = null,
     showMenu: Boolean = true,
     content: @Composable ColumnScope.(dismiss: () -> Unit) -> Unit,
 ) {
+    // 在 composable 上下文先取出主题默认 TextStyle，再按 textAlign 决定是否只覆盖对齐。
+    // 不把 LocalTextStyle.current 放进 let 的 lambda，避免 composable getter 的类型推断歧义。
+    val resolvedTextStyle = LocalTextStyle.current.let { base ->
+        if (textAlign != null) base.copy(textAlign = textAlign) else base
+    }
     ExposedDropdownMenuBox(
         expanded = expanded && showMenu,
         onExpandedChange = onExpandedChange,
@@ -69,6 +78,7 @@ fun M3Select(
             readOnly = true,
             enabled = enabled,
             singleLine = true,
+            textStyle = resolvedTextStyle,
             label = label,
             trailingIcon = {
                 Icon(
