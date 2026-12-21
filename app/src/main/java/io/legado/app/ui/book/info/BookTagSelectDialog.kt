@@ -42,7 +42,7 @@ import java.util.Locale
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.Text
 import androidx.compose.material3.Button
 import androidx.compose.material3.TextButton
@@ -171,7 +171,7 @@ class BookTagSelectDialog() : BaseComposeDialogFragment() {
                 ),
             )
             Spacer(modifier = Modifier.height(AppSpacing.xs))
-            OutlinedTextField(value = newTagInput, onValueChange = { newTagInput = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.bookshelf_tag_new_hint)) })
+            M3Input(value = newTagInput, onValueChange = { newTagInput = it }, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.bookshelf_tag_new_hint))
             Spacer(modifier = Modifier.height(AppSpacing.md))
             Text(
                 text = stringResource(R.string.book_tag_existing),
@@ -181,7 +181,7 @@ class BookTagSelectDialog() : BaseComposeDialogFragment() {
                 ),
             )
             Spacer(modifier = Modifier.height(AppSpacing.xs))
-            OutlinedTextField(value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.bookshelf_tag_search_existing)) })
+            M3Input(value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.bookshelf_tag_search_existing))
             Spacer(modifier = Modifier.height(AppSpacing.sm))
             Box(
                 modifier = Modifier

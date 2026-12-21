@@ -52,7 +52,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.LinearProgressIndicator
@@ -548,7 +548,7 @@ private fun CacheTextInputDialog(
                 )
                 Spacer(modifier = Modifier.height(AppSpacing.md))
             }
-            OutlinedTextField(value = text, onValueChange = { text = it }, placeholder = { Text(text = placeholder) })
+            M3Input(value = text, onValueChange = { text = it }, placeholder = placeholder)
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
@@ -608,10 +608,10 @@ private fun SectionExportDialog(
                         fontFamily = fonts.body,
                     ),
                 )
-                OutlinedTextField(value = fileName, onValueChange = {
+                M3Input(value = fileName, onValueChange = {
                     fileName = it
                     preview = null
-                }, enabled = !allExport, placeholder = { Text(text = "js") })
+                }, enabled = !allExport, placeholder = "js")
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     OutlinedButton(onClick = {
                         preview = actions.onPreviewFileName(dialog.bookUrl, fileName)
@@ -638,7 +638,7 @@ private fun SectionExportDialog(
                         fontFamily = fonts.body,
                     ),
                 )
-                OutlinedTextField(value = size, onValueChange = { size = it }, enabled = !allExport, placeholder = { Text(text = "1") })
+                M3Input(value = size, onValueChange = { size = it }, enabled = !allExport, placeholder = "1")
                 Spacer(modifier = Modifier.height(AppSpacing.sm))
                 Text(
                     text = stringResource(R.string.export_chapter_index),
@@ -647,7 +647,7 @@ private fun SectionExportDialog(
                         fontFamily = fonts.body,
                     ),
                 )
-                OutlinedTextField(value = scope, onValueChange = { scope = it }, enabled = !allExport, placeholder = { Text(text = "1-5,8,10-18") })
+                M3Input(value = scope, onValueChange = { scope = it }, enabled = !allExport, placeholder = "1-5,8,10-18")
             }
         },
         dismissButton = {

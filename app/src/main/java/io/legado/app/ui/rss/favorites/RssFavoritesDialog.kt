@@ -26,7 +26,7 @@ import io.legado.app.ui.shwidget.FragmentDialogSurface
 import io.legado.app.ui.shwidget.setupFragmentDialogWindow
 import io.legado.app.ui.theme.AppSpacing
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.Text
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
@@ -125,9 +125,9 @@ class RssFavoritesDialog() : BaseComposeDialogFragment() {
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState()),
             ) {
-                OutlinedTextField(value = title, onValueChange = { title = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.title)) })
+                M3Input(value = title, onValueChange = { title = it }, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.title))
                 Spacer(modifier = Modifier.height(AppSpacing.md))
-                OutlinedTextField(value = group, onValueChange = { group = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.group_name)) })
+                M3Input(value = group, onValueChange = { group = it }, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.group_name))
             }
         }
 

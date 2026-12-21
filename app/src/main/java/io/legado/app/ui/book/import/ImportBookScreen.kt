@@ -61,7 +61,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.RadioButton
@@ -531,7 +531,7 @@ private fun ImportBookDialogs(
                         ),
                     )
                     Spacer(modifier = Modifier.height(AppSpacing.md))
-                    OutlinedTextField(value = jsText, onValueChange = { jsText = it }, placeholder = { Text(text = "js") })
+                    M3Input(value = jsText, onValueChange = { jsText = it }, placeholder = "js")
                 },
                 dismissButton = {
                     TextButton(onClick = actions.onDismissDialog) {

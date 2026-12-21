@@ -52,6 +52,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.Text
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -359,7 +360,7 @@ private fun SourceDebugFindBar(
             .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        OutlinedTextField(value = state.findQuery, onValueChange = { model.onFindQueryChange(it) }, modifier = Modifier.weight(1f), keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { model.findNext() }), placeholder = { Text(text = stringResource(R.string.source_debug_find_hint)) })
+        M3Input(value = state.findQuery, onValueChange = { model.onFindQueryChange(it) }, modifier = Modifier.weight(1f), keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { model.findNext() }), placeholder = stringResource(R.string.source_debug_find_hint))
         Text(
             text = state.findCountText,
             style = MaterialTheme.typography.bodySmall.copy(

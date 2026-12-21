@@ -52,7 +52,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Button
@@ -198,7 +198,7 @@ class SearchScopeDialog : BaseComposeDialogFragment() {
             }
             Spacer(modifier = Modifier.height(AppSpacing.md))
             if (tab == TabSource) {
-                OutlinedTextField(value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.screen)) })
+                M3Input(value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.screen))
                 Spacer(modifier = Modifier.height(AppSpacing.sm))
             }
             if (rowCount == 0) {

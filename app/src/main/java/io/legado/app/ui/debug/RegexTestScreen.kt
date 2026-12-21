@@ -72,7 +72,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
-import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
@@ -373,13 +373,13 @@ fun RegexTestScreen(
                         Spacer(modifier = Modifier.height(8.dp))
 
                         // 正则表达式输入框
-                        OutlinedTextField(
+                        M3Input(
                             value = pattern,
                             onValueChange = { pattern = it },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .heightIn(min = 60.dp),
-                            placeholder = { Text(text = stringResource(R.string.debug_regex_pattern_hint)) },
+                            placeholder = stringResource(R.string.debug_regex_pattern_hint),
                         )
 
                         Spacer(modifier = Modifier.height(12.dp))
@@ -469,13 +469,13 @@ fun RegexTestScreen(
 
                         Spacer(modifier = Modifier.height(8.dp))
 
-                        OutlinedTextField(
+                        M3Input(
                             value = replacement,
                             onValueChange = { replacement = it },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .heightIn(min = 60.dp),
-                            placeholder = { Text(text = stringResource(R.string.replace_to)) },
+                            placeholder = stringResource(R.string.replace_to),
                         )
                     }
                 }
@@ -498,13 +498,13 @@ fun RegexTestScreen(
 
                         Spacer(modifier = Modifier.height(8.dp))
 
-                        OutlinedTextField(
+                        M3Input(
                             value = input,
                             onValueChange = { input = it },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .heightIn(min = 100.dp),
-                            placeholder = { Text(text = stringResource(R.string.debug_input_hint)) },
+                            placeholder = stringResource(R.string.debug_input_hint),
                         )
                     }
                 }

@@ -50,7 +50,7 @@ import splitties.init.appCtx
 import java.io.FileOutputStream
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
-import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.Text
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -236,7 +236,7 @@ class GroupEditDialog() : BaseComposeDialogFragment() {
                     }
                     Spacer(modifier = Modifier.width(AppSpacing.md))
                     Column(modifier = Modifier.weight(1f)) {
-                        OutlinedTextField(value = groupName, onValueChange = { groupName = it }, placeholder = { Text(text = stringResource(R.string.group_name)) })
+                        M3Input(value = groupName, onValueChange = { groupName = it }, placeholder = stringResource(R.string.group_name))
                         Spacer(modifier = Modifier.height(AppSpacing.sm))
                         M3Select(
                             value = sortOptions.getOrElse(sortIndex) { sortOptions[0] },

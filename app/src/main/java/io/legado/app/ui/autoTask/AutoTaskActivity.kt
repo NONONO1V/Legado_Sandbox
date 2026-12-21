@@ -35,7 +35,7 @@ import io.legado.app.utils.sendToClip
 import io.legado.app.utils.showDialogFragment
 import io.legado.app.utils.splitNotBlank
 import io.legado.app.utils.toastOnUi
-import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.Text
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
@@ -245,7 +245,7 @@ class AutoTaskActivity : BaseComposeActivity() {
                 Text(text = stringResource(R.string.auto_task_batch_cron), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
             },
             text = {
-                OutlinedTextField(value = cron, onValueChange = { cron = it }, modifier = Modifier.fillMaxWidth().padding(horizontal = AppSpacing.md), singleLine = true, placeholder = { Text(text = stringResource(R.string.auto_task_cron)) })
+                M3Input(value = cron, onValueChange = { cron = it }, modifier = Modifier.fillMaxWidth().padding(horizontal = AppSpacing.md), singleLine = true, placeholder = stringResource(R.string.auto_task_cron))
             },
             dismissButton = {
                 TextButton(onClick = onDismiss) {
@@ -284,7 +284,7 @@ class AutoTaskActivity : BaseComposeActivity() {
             },
             text = {
                 Column(modifier = Modifier.padding(horizontal = AppSpacing.md)) {
-                    OutlinedTextField(value = url, onValueChange = { url = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(text = "url") })
+                    M3Input(value = url, onValueChange = { url = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = "url")
                 }
             },
             dismissButton = {

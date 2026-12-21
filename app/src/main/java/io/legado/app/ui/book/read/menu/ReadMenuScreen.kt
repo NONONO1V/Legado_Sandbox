@@ -43,6 +43,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -257,13 +258,14 @@ private fun ReadMenuTopBar(
                 Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back), tint = MaterialTheme.colorScheme.onBackground)
             }
             // 只显示书名（旧版 `titleBar.title = book.name`）：作者不占第二行，
-            // 书名长时由省略号截断。高度对齐同一行的图标按钮（36dp）——书名是这一行
-            // 的主标题，不该比它周围的图标矮一截
+            // 书名长时由省略号截断。字号用 titleLarge（22sp）：中文字符视觉高度与同行的
+            // 24dp 顶栏图标相当；外层 36dp 高度框保证与图标按钮垂直居中对齐
             Text(
                 text = state.bookName,
-                style = MaterialTheme.typography.titleMedium.copy(
+                style = MaterialTheme.typography.titleLarge.copy(
                     color = MaterialTheme.colorScheme.onBackground,
                     fontFamily = LocalAppFonts.current.body,
+                    fontWeight = FontWeight.Medium,
                 ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -582,8 +584,8 @@ private fun ChapterProgressRow(
         ChapterStepButton(
             text = stringResource(R.string.previous_chapter),
             enabled = state.previousChapterEnabled,
-            // 往中间平移一档 xl（20dp）：左边按钮右侧留白，别贴着边缘
-            modifier = Modifier.padding(end = AppSpacing.xl),
+            // 与滑块之间留一档 xs（4dp），别贴着滑块的 thumb
+            modifier = Modifier.padding(end = AppSpacing.xs),
             onClick = { onAction(ReadMenuAction.PreviousChapter) },
         )
         // 进度条下面不再放「第 xx / xx 章 / 第 xx / xx 页」：一章内的页码对翻章没帮助，
@@ -601,8 +603,8 @@ private fun ChapterProgressRow(
         ChapterStepButton(
             text = stringResource(R.string.next_chapter),
             enabled = state.nextChapterEnabled,
-            // 往中间平移一档 xl（20dp）：右边按钮左侧留白，别贴着边缘
-            modifier = Modifier.padding(start = AppSpacing.xl),
+            // 与滑块之间留一档 xs（4dp），别贴着滑块的 thumb
+            modifier = Modifier.padding(start = AppSpacing.xs),
             onClick = { onAction(ReadMenuAction.NextChapter) },
         )
     }

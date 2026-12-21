@@ -87,6 +87,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.LinearProgressIndicator
@@ -330,7 +331,7 @@ class ReadWebSearchPanel @JvmOverloads constructor(
             IconButton(onClick = { if (canGoBack()) goBack() }) {
                 Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back), tint = MaterialTheme.colorScheme.onSurface)
             }
-            OutlinedTextField(value = query, onValueChange = { query = it }, modifier = Modifier.weight(1f), singleLine = true, keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { loadSearch(query) }), placeholder = { Text(text = stringResource(R.string.web_search)) })
+            M3Input(value = query, onValueChange = { query = it }, modifier = Modifier.weight(1f), singleLine = true, keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { loadSearch(query) }), placeholder = stringResource(R.string.web_search))
             Box {
                 IconButton(onClick = { menuExpanded = true }) {
                     Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more), tint = MaterialTheme.colorScheme.onSurface)
@@ -538,7 +539,7 @@ class ReadWebSearchPanel @JvmOverloads constructor(
                 )
             },
             text = {
-                OutlinedTextField(value = name, onValueChange = { name = it }, placeholder = { Text(text = stringResource(R.string.web_search_engine_name)) })
+                M3Input(value = name, onValueChange = { name = it }, placeholder = stringResource(R.string.web_search_engine_name))
                 Spacer(modifier = Modifier.height(AppSpacing.sm))
                 OutlinedTextField(value = url, onValueChange = { url = it }, singleLine = false, maxLines = 3, placeholder = { Text(text = stringResource(R.string.web_search_engine_url_hint)) })
                 Spacer(modifier = Modifier.height(AppSpacing.md))

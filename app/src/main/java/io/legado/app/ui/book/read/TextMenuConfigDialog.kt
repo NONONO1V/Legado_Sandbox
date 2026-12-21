@@ -51,7 +51,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
@@ -345,14 +345,14 @@ fun EditMenuTitleDialog(
                 text = stringResource(R.string.text_menu_edit_name),
                 style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
             )
-            OutlinedTextField(
+            M3Input(
                 value = value,
                 onValueChange = { value = it },
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = AppSpacing.xs),
                 singleLine = true,
-                placeholder = { Text(text = defaultTitle) },
+                placeholder = defaultTitle,
             )
             Text(
                 text = stringResource(R.string.text_menu_edit_name_desc),

@@ -66,6 +66,7 @@ import kotlin.math.roundToInt
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.Text
 import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.Tab
@@ -1379,7 +1380,7 @@ private fun TipInlineEditor(
                     ),
                 ) {
                     if (state.placeholders.isEmpty() && !state.multiline) {
-                        OutlinedTextField(value = text, onValueChange = onTextChange, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(text = state.hint.orEmpty()) })
+                        M3Input(value = text, onValueChange = onTextChange, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = state.hint.orEmpty())
                     } else {
                         OutlinedTextField(value = text, onValueChange = onTextChange, modifier = Modifier.fillMaxWidth(), minLines = 2, maxLines = state.maxLines, placeholder = { Text(text = state.hint.orEmpty()) })
                     }

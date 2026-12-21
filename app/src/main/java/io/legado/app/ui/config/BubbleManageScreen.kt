@@ -58,7 +58,7 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Button
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
@@ -484,11 +484,11 @@ private fun BubbleEditDialog(
         },
         text = {
             Column(modifier = Modifier.fillMaxWidth()) {
-                OutlinedTextField(
+                M3Input(
                     value = config.name,
                     onValueChange = onNameChange,
                     modifier = Modifier.fillMaxWidth(),
-                    placeholder = { Text(text = stringResource(R.string.bubble_name)) },
+                    placeholder = stringResource(R.string.bubble_name),
                 )
                 Spacer(modifier = Modifier.height(AppSpacing.sm))
                 BubbleEditItem(

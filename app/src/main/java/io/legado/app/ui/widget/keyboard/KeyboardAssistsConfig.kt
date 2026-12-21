@@ -55,7 +55,7 @@ import sh.calvin.reorderable.rememberReorderableLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
@@ -233,9 +233,9 @@ class KeyboardAssistsConfig : BaseComposeDialogFragment() {
                     )
                 },
                 text = {
-                    OutlinedTextField(value = keyText, onValueChange = { keyText = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = "key") })
+                    M3Input(value = keyText, onValueChange = { keyText = it }, modifier = Modifier.fillMaxWidth(), placeholder = "key")
                     Spacer(modifier = Modifier.height(AppSpacing.md))
-                    OutlinedTextField(value = valueText, onValueChange = { valueText = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = "value") })
+                    M3Input(value = valueText, onValueChange = { valueText = it }, modifier = Modifier.fillMaxWidth(), placeholder = "value")
                 },
                 dismissButton = {
                     TextButton(onClick = { editor = null }) {

@@ -30,7 +30,7 @@ import io.legado.app.ui.main.homepage.HomepageViewModel
 import io.legado.app.ui.shwidget.ModalBottomSheet
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
@@ -334,7 +334,7 @@ fun HomepageModuleManageSheet(
                     Text(text = stringResource(R.string.homepage_new_custom_set), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
                 },
                 text = {
-                    OutlinedTextField(value = newSetName, onValueChange = { newSetName = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.homepage_set_name)) })
+                    M3Input(value = newSetName, onValueChange = { newSetName = it }, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.homepage_set_name))
                 },
                 dismissButton = {
                     TextButton(onClick = {
@@ -369,7 +369,7 @@ fun HomepageModuleManageSheet(
                     Text(text = stringResource(R.string.homepage_rename_set), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
                 },
                 text = {
-                    OutlinedTextField(value = newName, onValueChange = { newName = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.homepage_new_name)) })
+                    M3Input(value = newName, onValueChange = { newName = it }, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.homepage_new_name))
                 },
                 dismissButton = {
                     TextButton(onClick = { renameSetId = null }) {
@@ -500,7 +500,7 @@ fun HomepageModuleManageSheet(
                     Text(text = stringResource(R.string.homepage_custom_title), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
                 },
                 text = {
-                    OutlinedTextField(value = customTitle, onValueChange = { customTitle = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.homepage_custom_title_hint)) })
+                    M3Input(value = customTitle, onValueChange = { customTitle = it }, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.homepage_custom_title_hint))
                 },
                 dismissButton = {
                     TextButton(onClick = { customSetTitleEdit = null }) {

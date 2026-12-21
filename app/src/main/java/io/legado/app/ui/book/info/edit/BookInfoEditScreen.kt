@@ -45,6 +45,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.RadioButton
 import androidx.compose.foundation.layout.size
@@ -151,9 +152,9 @@ fun BookInfoEditScreen(
                         }
                         Spacer(modifier = Modifier.width(AppSpacing.md))
                         Column(modifier = Modifier.weight(1f)) {
-                            OutlinedTextField(value = state.name, onValueChange = onNameChange, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.book_name)) })
+                            M3Input(value = state.name, onValueChange = onNameChange, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.book_name))
                             Spacer(modifier = Modifier.height(AppSpacing.sm))
-                            OutlinedTextField(value = state.author, onValueChange = onAuthorChange, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.author)) })
+                            M3Input(value = state.author, onValueChange = onAuthorChange, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.author))
                         }
                     }
 
@@ -199,11 +200,11 @@ fun BookInfoEditScreen(
                     Spacer(modifier = Modifier.height(AppSpacing.md))
                     FieldLabel(stringResource(R.string.book_intro))
                     Spacer(modifier = Modifier.height(AppSpacing.xs))
-                    OutlinedTextField(
+                    M3Input(
                         value = state.intro,
                         onValueChange = onIntroChange,
                         modifier = Modifier.fillMaxWidth().weight(1f),
-                        placeholder = { Text(text = stringResource(R.string.book_intro)) },
+                        placeholder = stringResource(R.string.book_intro),
                     )
                 }
             }

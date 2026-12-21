@@ -38,7 +38,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Switch
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
@@ -274,7 +273,7 @@ private fun EngineCard(
                                     // 声明了 select 但脚本没给候选，回退成普通输入框
                                     OptionLabel(option.displayLabel)
                                     Spacer(Modifier.height(AppSpacing.xs))
-                                    OutlinedTextField(value = currentValue, onValueChange = { onOptionChange(key, it) }, modifier = Modifier.fillMaxWidth())
+                                    M3Input(value = currentValue, onValueChange = { onOptionChange(key, it) }, modifier = Modifier.fillMaxWidth())
                                 } else {
                                     M3Select(
                                         value = values.firstOrNull { it.value == currentValue }?.label

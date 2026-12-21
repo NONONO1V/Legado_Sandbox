@@ -37,6 +37,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Tab
@@ -236,14 +237,14 @@ fun ThemeTokensEditScreen(
                         modifier = Modifier.fillMaxWidth().padding(horizontal = AppSpacing.md, vertical = AppSpacing.sm),
                         horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
                     ) {
-                        OutlinedTextField(
+                        M3Input(
                             value = state.name,
                             onValueChange = { onAction(ThemeTokensEditAction.SetName(it)) },
                             label = { Text(stringResource(R.string.application_theme_name)) },
                             singleLine = true,
                             modifier = Modifier.weight(1f),
                         )
-                        OutlinedTextField(
+                        M3Input(
                             value = state.author,
                             onValueChange = { onAction(ThemeTokensEditAction.SetAuthor(it)) },
                             label = { Text(stringResource(R.string.author)) },

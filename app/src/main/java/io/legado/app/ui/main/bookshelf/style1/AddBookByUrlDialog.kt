@@ -1,8 +1,8 @@
 package io.legado.app.ui.main.bookshelf.style1
 
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -12,7 +12,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import io.legado.app.R
+import io.legado.app.ui.widget.components.M3Input
 
 /**
  * 「通过 URL 添加书籍」弹窗（M3 [AlertDialog]）。
@@ -33,13 +35,17 @@ internal fun AddBookByUrlDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.add_book_url)) },
         text = {
-            OutlinedTextField(
+            // 横线形态输入框（M3 Filled TextField，底部一条指示线），与规则/编辑弹窗口径一致。
+            // 多行输入：原 minLines=3 的起始高度用 heightIn(min) 保留，最多 6 行。
+            M3Input(
                 value = url,
                 onValueChange = { url = it },
-                placeholder = { Text(stringResource(R.string.add_book_url_hint)) },
-                minLines = 3,
+                placeholder = stringResource(R.string.add_book_url_hint),
+                singleLine = false,
                 maxLines = 6,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 120.dp),
             )
         },
         confirmButton = {

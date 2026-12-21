@@ -64,6 +64,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Slider
 import androidx.compose.material3.CardDefaults
@@ -336,7 +337,7 @@ private fun InfoCard(
                 Spacer(modifier = Modifier.height(AppSpacing.md))
                 FieldLabel(stringResource(R.string.highlight_rule_name))
                 Spacer(modifier = Modifier.height(AppSpacing.sm))
-                OutlinedTextField(value = texts.name, onValueChange = { onTextsChange(texts.copy(name = it)) }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.highlight_rule_name_hint)) })
+                M3Input(value = texts.name, onValueChange = { onTextsChange(texts.copy(name = it)) }, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.highlight_rule_name_hint))
 
                 Spacer(modifier = Modifier.height(AppSpacing.md))
                 FieldLabel(stringResource(R.string.highlight_rule_group_label))
@@ -375,18 +376,18 @@ private fun InfoCard(
                 Spacer(modifier = Modifier.height(AppSpacing.md))
                 FieldLabel(stringResource(R.string.highlight_rule_scope))
                 Spacer(modifier = Modifier.height(AppSpacing.sm))
-                OutlinedTextField(value = texts.scope, onValueChange = { onTextsChange(texts.copy(scope = it)) }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.highlight_rule_scope_hint)) })
+                M3Input(value = texts.scope, onValueChange = { onTextsChange(texts.copy(scope = it)) }, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.highlight_rule_scope_hint))
 
                 Spacer(modifier = Modifier.height(AppSpacing.md))
                 FieldLabel(stringResource(R.string.highlight_rule_exclude_scope))
                 Spacer(modifier = Modifier.height(AppSpacing.sm))
-                OutlinedTextField(value = texts.excludeScope, onValueChange = { onTextsChange(texts.copy(excludeScope = it)) }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.highlight_rule_exclude_scope_hint)) })
+                M3Input(value = texts.excludeScope, onValueChange = { onTextsChange(texts.copy(excludeScope = it)) }, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.highlight_rule_exclude_scope_hint))
 
                 Spacer(modifier = Modifier.height(AppSpacing.md))
                 FieldLabel(stringResource(R.string.highlight_rule_layout_scope))
                 Spacer(modifier = Modifier.height(AppSpacing.sm))
                 // M3 原生只读字段：点整字段拉起多选对话框，不再自绘描边框
-                OutlinedTextField(
+                M3Input(
                     value = layoutScopeLabel(rule.layoutScope),
                     onValueChange = {},
                     readOnly = true,
@@ -554,7 +555,7 @@ private fun StyleCard(
                 Spacer(modifier = Modifier.height(AppSpacing.sm))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     // M3 原生只读字段：点字段或「选择」都拉起字体选择弹窗，不再自绘描边框
-                    OutlinedTextField(
+                    M3Input(
                         value = rule.fontDisplayName().ifBlank {
                             stringResource(R.string.highlight_rule_font_hint)
                         },
@@ -674,7 +675,7 @@ private fun StyleCard(
                         },
                     )
                     Spacer(modifier = Modifier.width(AppSpacing.sm))
-                    OutlinedTextField(value = texts.bgImage, onValueChange = { onTextsChange(texts.copy(bgImage = it)) }, modifier = Modifier.weight(1f), placeholder = { Text(text = stringResource(R.string.highlight_rule_bg_hint)) })
+                    M3Input(value = texts.bgImage, onValueChange = { onTextsChange(texts.copy(bgImage = it)) }, modifier = Modifier.weight(1f), placeholder = stringResource(R.string.highlight_rule_bg_hint))
                     Spacer(modifier = Modifier.width(AppSpacing.sm))
                     OutlinedButton(onClick = onPickBgImage, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.highlight_rule_pick)) }
                 }
@@ -772,7 +773,7 @@ private fun ColorField(
     Row(verticalAlignment = Alignment.CenterVertically) {
         ColorSwatch(color = color, modifier = Modifier.clickable { onPick() })
         Spacer(modifier = Modifier.width(AppSpacing.sm))
-        OutlinedTextField(value = text, onValueChange = onTextChange, modifier = Modifier.weight(1f), placeholder = { Text(text = stringResource(R.string.highlight_rule_color_unset)) })
+        M3Input(value = text, onValueChange = onTextChange, modifier = Modifier.weight(1f), placeholder = stringResource(R.string.highlight_rule_color_unset))
     }
 }
 

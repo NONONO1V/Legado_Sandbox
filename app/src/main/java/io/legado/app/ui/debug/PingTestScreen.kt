@@ -39,6 +39,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Cancel
 import androidx.compose.material.icons.outlined.CheckBoxOutlineBlank
@@ -184,7 +185,7 @@ fun PingTestScreen(
                                     ),
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
-                                OutlinedTextField(
+                                M3Input(
                                     value = count,
                                     onValueChange = { count = it.filter { c -> c.isDigit() } },
                                     modifier = Modifier.fillMaxWidth(),
@@ -201,7 +202,7 @@ fun PingTestScreen(
                                     ),
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
-                                OutlinedTextField(
+                                M3Input(
                                     value = timeout,
                                     onValueChange = { timeout = it.filter { c -> c.isDigit() } },
                                     modifier = Modifier.fillMaxWidth(),

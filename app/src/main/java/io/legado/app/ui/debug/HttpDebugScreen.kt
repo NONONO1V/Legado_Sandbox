@@ -66,7 +66,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
-import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material.icons.Icons
@@ -345,7 +345,7 @@ fun HttpDebugScreen(
                             }
 
                             // URL输入框
-                            OutlinedTextField(value = url, onValueChange = { url = it }, modifier = Modifier.weight(1f), placeholder = { Text(text = stringResource(R.string.debug_url_hint)) })
+                            M3Input(value = url, onValueChange = { url = it }, modifier = Modifier.weight(1f), placeholder = stringResource(R.string.debug_url_hint))
                         }
                     }
                 }
@@ -410,13 +410,13 @@ fun HttpDebugScreen(
 
                         Spacer(modifier = Modifier.height(8.dp))
 
-                        OutlinedTextField(
+                        M3Input(
                             value = headers,
                             onValueChange = { headers = it },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .heightIn(min = 80.dp),
-                            placeholder = { Text(text = stringResource(R.string.debug_headers_hint)) },
+                            placeholder = stringResource(R.string.debug_headers_hint),
                         )
                     }
                 }
@@ -441,7 +441,7 @@ fun HttpDebugScreen(
 
                             Spacer(modifier = Modifier.height(8.dp))
 
-                            OutlinedTextField(
+                            M3Input(
                                 value = body,
                                 onValueChange = { body = it },
                                 modifier = Modifier

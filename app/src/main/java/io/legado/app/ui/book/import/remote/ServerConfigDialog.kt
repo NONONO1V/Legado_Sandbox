@@ -28,7 +28,6 @@ import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.utils.GSON
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.withContext
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.Button
@@ -132,11 +131,11 @@ class ServerConfigDialog() : BaseComposeDialogFragment() {
                     modifier = Modifier.weight(1f).fillMaxWidth(),
                     contentPadding = PaddingValues(bottom = AppSpacing.sm),
                 ) {
-                    OutlinedTextField(value = name, onValueChange = { name = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.name)) })
+                    M3Input(value = name, onValueChange = { name = it }, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.name))
                     Spacer(modifier = Modifier.height(AppSpacing.sm))
-                    OutlinedTextField(value = url, onValueChange = { url = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.web_dav_url)) })
+                    M3Input(value = url, onValueChange = { url = it }, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.web_dav_url))
                     Spacer(modifier = Modifier.height(AppSpacing.sm))
-                    OutlinedTextField(value = account, onValueChange = { account = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.web_dav_account)) })
+                    M3Input(value = account, onValueChange = { account = it }, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.web_dav_account))
                     Spacer(modifier = Modifier.height(AppSpacing.sm))
                     M3Input(
                         value = password,

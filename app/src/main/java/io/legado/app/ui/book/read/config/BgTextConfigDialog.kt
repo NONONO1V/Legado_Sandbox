@@ -107,7 +107,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Switch
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AddPhotoAlternate
@@ -889,7 +889,7 @@ private fun BgInlineTextInputPanel(
         ),
     ) {
         BgSectionLabel(title)
-        OutlinedTextField(value = text, onValueChange = { text = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(text = placeholder.orEmpty()) })
+        M3Input(value = text, onValueChange = { text = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = placeholder.orEmpty())
         Spacer(Modifier.height(AppSpacing.lg))
         Row(
             horizontalArrangement = Arrangement.End,

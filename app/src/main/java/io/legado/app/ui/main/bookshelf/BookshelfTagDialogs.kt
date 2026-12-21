@@ -17,7 +17,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -88,19 +88,19 @@ internal fun BookTagAddDialog(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(modifier = Modifier.height(AppSpacing.xs))
-        OutlinedTextField(
+        M3Input(
             value = newTagInput,
             onValueChange = { newTagInput = it },
-            placeholder = { Text(stringResource(R.string.bookshelf_tag_new_hint)) },
+            placeholder = stringResource(R.string.bookshelf_tag_new_hint),
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
         if (reusableTags.isNotEmpty()) {
             Spacer(modifier = Modifier.height(AppSpacing.md))
-            OutlinedTextField(
+            M3Input(
                 value = query,
                 onValueChange = { query = it },
-                placeholder = { Text(stringResource(R.string.bookshelf_tag_search_existing)) },
+                placeholder = stringResource(R.string.bookshelf_tag_search_existing),
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -230,10 +230,10 @@ internal fun BookTagAssignmentDialog(
         // 「分组 · 标签」是这一屏的身份，不是可编辑文案，所以拼在这里而不是做成资源
         title = "${assignment.groupName} · ${assignment.tag}",
     ) {
-        OutlinedTextField(
+        M3Input(
             value = query,
             onValueChange = { query = it },
-            placeholder = { Text(stringResource(R.string.bookshelf_tag_search_book)) },
+            placeholder = stringResource(R.string.bookshelf_tag_search_book),
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -387,7 +387,7 @@ internal fun BookTagRenameDialog(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Spacer(modifier = Modifier.height(AppSpacing.md))
-                OutlinedTextField(
+                M3Input(
                     value = newName,
                     onValueChange = { newName = it },
                     label = { Text(stringResource(R.string.bookshelf_tag_rename_label)) },

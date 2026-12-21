@@ -93,9 +93,9 @@ import androidx.compose.material3.TextField
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.UnfoldMore
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Visibility
@@ -888,7 +888,6 @@ private fun FlowRowScope.LoginRow(
             label = label,
             enabled = enabled,
             modifier = row.widthModifier().then(crossAxis),
-            align = row.style().contentAlign(),
             onSelect = onRowValueChange,
         )
 
@@ -989,26 +988,22 @@ private fun LoginSelect(
     label: String,
     enabled: Boolean,
     modifier: Modifier,
-    align: TextAlign,
     onSelect: (RowUi, String) -> Unit,
 ) {
     val options = remember(row.chars) { row.chars?.filterNotNull().orEmpty() }
     var expanded by remember(row.name) { mutableStateOf(false) }
-    // 卡片文案：标签 + 当前值拼一行（该仓库 displayText = "${displayName} $selected"）
-    val displayText = if (value.isNotBlank()) {
-        if (label.isNotBlank()) "$label $value" else value
-    } else {
-        label
-    }
+    // 标签靠左、选中值居中：两段分开渲染，避免整段居中把 label 也推到中间。
+    // 选中值为空时仍传空串走两段布局，保证 label 恒定带 start 留白、不贴边。
     // Box 承载书源 style 折算出的宽度，Surface 填满 Box；下拉菜单锚在此 Box 上
     Box(modifier = modifier) {
         LoginCardButton(
-            text = displayText,
+            text = label,
             selected = false,
             enabled = enabled && options.isNotEmpty(),
             modifier = Modifier.fillMaxWidth(),
-            textAlign = align,
-            trailingIcon = Icons.Default.UnfoldMore,
+            textAlign = TextAlign.Start,
+            centeredValue = value,
+            trailingIcon = Icons.Outlined.ExpandMore,
             onLongTap = null,
             onClick = { expanded = true },
         )
@@ -1019,7 +1014,8 @@ private fun LoginSelect(
             options.forEach { option ->
                 DropdownMenuItem(
                     text = { Text(option) },
-                    leadingIcon = { RadioButton(selected = option == value, onClick = {}) },
+                    // 单选态用原生 RadioButton 只读展示，点击交回菜单项处理（规范 §9.2）
+                    leadingIcon = { RadioButton(selected = option == value, onClick = null) },
                     onClick = {
                         expanded = false
                         onSelect(row, option)
@@ -1114,6 +1110,7 @@ private fun LoginCardButton(
     enabled: Boolean,
     modifier: Modifier,
     textAlign: TextAlign,
+    centeredValue: String? = null,
     trailingIcon: ImageVector,
     onLongTap: (() -> Unit)?,
     onClick: () -> Unit,
@@ -1164,19 +1161,47 @@ private fun LoginCardButton(
                 .padding(vertical = AppSpacing.sm),
             contentAlignment = Alignment.Center,
         ) {
-            Text(
-                text = text,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    // 给尾图标让位（该仓库 KindText 为 18dp）
-                    .padding(end = LoginCardTrailingPadding),
-                textAlign = textAlign,
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.Medium,
-                color = contentColor,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+            if (centeredValue != null) {
+                // select 行：标签靠左留边、选中值居中，两段独立渲染，
+                // 避免整段文字一起居中把 label 也推到中间。
+                Text(
+                    text = text,
+                    modifier = Modifier
+                        .align(Alignment.CenterStart)
+                        .padding(start = LoginCardTrailingPadding),
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Medium,
+                    color = contentColor,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    text = centeredValue,
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .padding(horizontal = LoginCardTrailingPadding),
+                    textAlign = TextAlign.Center,
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Medium,
+                    color = contentColor,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            } else {
+                Text(
+                    text = text,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        // 给尾图标让位（该仓库 KindText 为 18dp）
+                        .padding(end = LoginCardTrailingPadding),
+                    textAlign = textAlign,
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Medium,
+                    color = contentColor,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
             Icon(
                 imageVector = trailingIcon,
                 contentDescription = null,

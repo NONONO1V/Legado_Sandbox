@@ -31,6 +31,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -327,7 +328,7 @@ fun ThemePaletteScreen(
     }
 }
 
-/** 新建 / 重命名弹窗；内部持有 TextFieldValue，避免重组时光标被钉在末尾 */
+/** 新建 / 重命名弹窗；M3Input 内部用 TextFieldState 维护光标，外部持有 String 即可 */
 @Composable
 private fun NameInputDialog(
     title: String,
@@ -335,12 +336,12 @@ private fun NameInputDialog(
     onConfirm: (String) -> Unit,
     onDismissRequest: () -> Unit,
 ) {
-    var fieldValue by remember(initialName) { mutableStateOf(TextFieldValue(initialName)) }
+    var fieldValue by remember(initialName) { mutableStateOf(initialName) }
     AlertDialog(
         onDismissRequest = onDismissRequest,
         title = { Text(title) },
         text = {
-            OutlinedTextField(
+            M3Input(
                 value = fieldValue,
                 onValueChange = { fieldValue = it },
                 singleLine = true,
@@ -348,7 +349,7 @@ private fun NameInputDialog(
             )
         },
         confirmButton = {
-            TextButton(onClick = { onConfirm(fieldValue.text) }) {
+            TextButton(onClick = { onConfirm(fieldValue) }) {
                 Text(stringResource(R.string.confirm))
             }
         },

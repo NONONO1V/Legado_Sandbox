@@ -41,7 +41,7 @@ import io.legado.app.utils.SearchHighlightUtils
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.Text
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
@@ -124,13 +124,13 @@ class ReadRecordDialog() : BaseComposeDialogFragment() {
             },
         ) {
             if (searching) {
-                OutlinedTextField(
+                M3Input(
                     value = query,
                     onValueChange = { query = it },
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = AppSpacing.sm),
-                    placeholder = { Text(text = stringResource(R.string.search)) },
+                    placeholder = stringResource(R.string.search),
                 )
             }
             Box(modifier = Modifier.weight(1f).fillMaxWidth()) {

@@ -29,7 +29,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.Text
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
@@ -135,9 +135,9 @@ class BookmarkDialog() : BaseComposeDialogFragment() {
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState()),
             ) {
-                OutlinedTextField(value = bookText, onValueChange = { bookText = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.content)) })
+                M3Input(value = bookText, onValueChange = { bookText = it }, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.content))
                 Spacer(modifier = Modifier.height(AppSpacing.md))
-                OutlinedTextField(value = content, onValueChange = { content = it }, modifier = Modifier.fillMaxWidth(), placeholder = { Text(text = stringResource(R.string.note_content)) })
+                M3Input(value = content, onValueChange = { content = it }, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.note_content))
             }
         }
 

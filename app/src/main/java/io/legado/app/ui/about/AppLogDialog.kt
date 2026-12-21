@@ -45,7 +45,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
@@ -118,7 +118,7 @@ private fun AppLogContent(onDismiss: () -> Unit) {
             },
         )
         if (searching) {
-            OutlinedTextField(
+            M3Input(
                 value = query,
                 onValueChange = { query = it },
                 modifier = Modifier
@@ -129,7 +129,7 @@ private fun AppLogContent(onDismiss: () -> Unit) {
                         top = AppSpacing.xs,
                         bottom = AppSpacing.xs,
                     ),
-                placeholder = { Text(text = stringResource(R.string.search)) },
+                placeholder = stringResource(R.string.search),
             )
         }
         // 过滤后一条都不剩：走统一空态，别留一片空白

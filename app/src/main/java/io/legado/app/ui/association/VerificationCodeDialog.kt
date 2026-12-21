@@ -50,7 +50,7 @@ import io.legado.app.utils.showDialogFragment
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.Text
 import androidx.compose.material3.Button
 import androidx.compose.material3.TextButton
@@ -175,7 +175,7 @@ class VerificationCodeDialog() : BaseComposeDialogFragment() {
                 }
             }
             Spacer(modifier = Modifier.height(AppSpacing.md))
-            OutlinedTextField(value = code, onValueChange = { code = it }, modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done), keyboardActions = KeyboardActions(onDone = { submit() }), placeholder = { Text(text = stringResource(R.string.verification_code)) })
+            M3Input(value = code, onValueChange = { code = it }, modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done), keyboardActions = KeyboardActions(onDone = { submit() }), placeholder = stringResource(R.string.verification_code))
         }
     }
 }

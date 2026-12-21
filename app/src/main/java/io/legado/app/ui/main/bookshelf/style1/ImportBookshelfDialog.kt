@@ -4,7 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -38,10 +38,10 @@ internal fun ImportBookshelfDialog(
         title = { Text(stringResource(R.string.import_bookshelf)) },
         text = {
             Column(modifier = Modifier.fillMaxWidth()) {
-                OutlinedTextField(
+                M3Input(
                     value = text,
                     onValueChange = { text = it },
-                    placeholder = { Text("url/json") },
+                    placeholder = "url/json",
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )

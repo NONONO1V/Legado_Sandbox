@@ -46,7 +46,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
-import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ContentCopy
@@ -160,7 +160,7 @@ fun TimestampConvertScreen(
                     Spacer(modifier = Modifier.height(8.dp))
 
                     // 时间戳输入框
-                    OutlinedTextField(value = timestamp, onValueChange = { timestamp = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(text = stringResource(R.string.debug_timestamp_hint)) })
+                    M3Input(value = timestamp, onValueChange = { timestamp = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = stringResource(R.string.debug_timestamp_hint))
 
                     Spacer(modifier = Modifier.height(12.dp))
 
@@ -246,7 +246,7 @@ fun TimestampConvertScreen(
                     Spacer(modifier = Modifier.height(8.dp))
 
                     // 日期输入框
-                    OutlinedTextField(value = dateStr, onValueChange = { dateStr = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(text = stringResource(R.string.debug_date_hint)) })
+                    M3Input(value = dateStr, onValueChange = { dateStr = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = stringResource(R.string.debug_date_hint))
 
                     Spacer(modifier = Modifier.height(12.dp))
 

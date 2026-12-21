@@ -96,6 +96,7 @@ fun M3Input(
     singleLine: Boolean = true,
     maxLines: Int = if (singleLine) 1 else Int.MAX_VALUE,
     enabled: Boolean = true,
+    readOnly: Boolean = false,
     isPassword: Boolean = false,
     isError: Boolean = false,
     textStyle: TextStyle? = null,
@@ -213,6 +214,7 @@ fun M3Input(
         ),
         textStyle = resolvedTextStyle,
         enabled = enabled,
+        readOnly = readOnly,
         lineLimits = if (singleLine) {
             TextFieldLineLimits.SingleLine
         } else {

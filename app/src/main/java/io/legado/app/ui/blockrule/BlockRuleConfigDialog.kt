@@ -81,6 +81,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material.icons.Icons
@@ -848,7 +849,7 @@ private fun BlockRuleEditContent(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 // Rule name
-                OutlinedTextField(value = name, onValueChange = { name = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(text = stringResource(R.string.explore_block_rule_name_hint)) })
+                M3Input(value = name, onValueChange = { name = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = stringResource(R.string.explore_block_rule_name_hint))
 
                 // Pattern + regex toggle
                 Row(
@@ -1261,7 +1262,7 @@ private fun BlockRuleGroupManageContent(
                 Text(text = dialog.title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
             },
             text = {
-                OutlinedTextField(value = inputName, onValueChange = { inputName = it }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                M3Input(value = inputName, onValueChange = { inputName = it }, modifier = Modifier.fillMaxWidth(), singleLine = true)
             },
             dismissButton = {
                 TextButton(onClick = { inputDialog = null }) {
@@ -1434,7 +1435,7 @@ private fun BookSourceSelectorDialog(
             } else {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     // 搜索框
-                    OutlinedTextField(value = searchQuery, onValueChange = { searchQuery = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(text = stringResource(R.string.explore_block_rule_search_book_source_hint)) })
+                    M3Input(value = searchQuery, onValueChange = { searchQuery = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = stringResource(R.string.explore_block_rule_search_book_source_hint))
 
                     Spacer(modifier = Modifier.height(8.dp))
 
@@ -1626,7 +1627,7 @@ private fun RssSourceSelectorDialog(
             } else {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     // 搜索框
-                    OutlinedTextField(value = searchQuery, onValueChange = { searchQuery = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(text = stringResource(R.string.explore_block_rule_search_rss_source_hint)) })
+                    M3Input(value = searchQuery, onValueChange = { searchQuery = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = stringResource(R.string.explore_block_rule_search_rss_source_hint))
 
                     Spacer(modifier = Modifier.height(8.dp))
 

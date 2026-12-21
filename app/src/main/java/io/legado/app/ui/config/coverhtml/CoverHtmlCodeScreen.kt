@@ -67,7 +67,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.Text
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.TextButton
@@ -282,7 +282,7 @@ fun CoverHtmlCodeScreen(
                     .padding(16.dp),
             ) {
                 // 模板名称输入
-                OutlinedTextField(value = templateName, onValueChange = { templateName = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(text = stringResource(R.string.cover_html_template_name)) })
+                M3Input(value = templateName, onValueChange = { templateName = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = stringResource(R.string.cover_html_template_name))
 
                 Spacer(modifier = Modifier.height(16.dp))
 
@@ -303,8 +303,8 @@ fun CoverHtmlCodeScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    OutlinedTextField(value = bookName, onValueChange = { bookName = it }, modifier = Modifier.weight(1f), singleLine = true, placeholder = { Text(text = stringResource(R.string.cover_html_book_name)) })
-                    OutlinedTextField(value = author, onValueChange = { author = it }, modifier = Modifier.weight(1f), singleLine = true, placeholder = { Text(text = stringResource(R.string.cover_html_author)) })
+                    M3Input(value = bookName, onValueChange = { bookName = it }, modifier = Modifier.weight(1f), singleLine = true, placeholder = stringResource(R.string.cover_html_book_name))
+                    M3Input(value = author, onValueChange = { author = it }, modifier = Modifier.weight(1f), singleLine = true, placeholder = stringResource(R.string.cover_html_author))
                 }
 
                 Spacer(modifier = Modifier.height(8.dp))

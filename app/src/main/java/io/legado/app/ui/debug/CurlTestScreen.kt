@@ -44,7 +44,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
@@ -188,13 +188,13 @@ fun CurlTestScreen(
                         )
 
                         Spacer(modifier = Modifier.height(8.dp))
-                        OutlinedTextField(
+                        M3Input(
                             value = curlCommand,
                             onValueChange = { curlCommand = it },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .heightIn(min = 100.dp),
-                            placeholder = { Text(text = stringResource(R.string.debug_curl_hint)) },
+                            placeholder = stringResource(R.string.debug_curl_hint),
                         )
 
                         Spacer(modifier = Modifier.height(12.dp))

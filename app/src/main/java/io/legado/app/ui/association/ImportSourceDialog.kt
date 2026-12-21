@@ -47,7 +47,7 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Button
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.foundation.layout.size
@@ -372,13 +372,13 @@ fun ImportGroupDialog(
                     }
                     Checkbox(checked = append, onCheckedChange = { append = it })
                 }
-                OutlinedTextField(
+                M3Input(
                     value = name,
                     onValueChange = { name = it },
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = AppSpacing.md),
-                    placeholder = { Text(text = stringResource(R.string.group_name)) },
+                    placeholder = stringResource(R.string.group_name),
                 )
                 if (groups.isNotEmpty()) {
                     Row(
