@@ -50,6 +50,14 @@ jobs:
           chmod +x gradlew
           # 签名用仓库自带的 .github/workflows/legado.jks（build.gradle 已默认读取），
           # 无需额外 Secrets；release 任务会启用 ABI 分拆，产出 3 个 APK。
+          #
+          # ubuntu-latest runner 约 7GB 内存，而 gradle.properties 默认 -Xmx6g；
+          # 叠加 Kotlin daemon、R8 与 Metaspace 后内存峰值过高，R8 阶段易触发
+          # runner 被回收（日志报 shutdown signal）。这里仅在本 CI 构建临时降到 4g，
+          # runner 是一次性环境，不影响仓库配置与本地构建。
+          sed -i 's/-Xmx6g/-Xmx4g/' gradle.properties
+          # 打印实际生效的堆参数，便于在日志中确认替换成功。
+          grep '^org.gradle.jvmargs' gradle.properties
           ./gradlew assembleAppSandboxRelease --parallel --daemon
 
       - name: Resolve version from APK
