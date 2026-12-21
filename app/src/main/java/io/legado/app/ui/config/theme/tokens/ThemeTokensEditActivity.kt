@@ -18,10 +18,12 @@ import io.legado.app.ui.file.HandleFileContract
 import io.legado.app.ui.theme.M3ThemeRoles
 import io.legado.app.utils.externalFiles
 import io.legado.app.utils.getFile
+import io.legado.app.utils.getPrefString
 import io.legado.app.utils.launch
 import io.legado.app.utils.putPrefString
 import io.legado.app.utils.readUri
 import io.legado.app.utils.toastOnUi
+import java.io.File
 import java.io.FileOutputStream
 import java.util.UUID
 
@@ -49,6 +51,9 @@ class ThemeTokensEditActivity :
 
     /** 选图返回后的落盘目录 */
     private val themeImageDir = "themeImages"
+
+    /** 被清除壁纸的旧路径，保存成功后统一清理；未保存就退出时不删，保证可撤销 */
+    private val pendingClearImages = mutableListOf<String>()
 
     private val selectImage = registerForActivityResult(HandleFileContract()) { result ->
         val key = pendingImageKey
@@ -135,6 +140,8 @@ class ThemeTokensEditActivity :
                 selectImage.launch { mode = HandleFileContract.IMAGE }
             }
 
+            is ThemeTokensEditAction.ClearImage -> clearImage(action.key)
+
             // Reset / Delete 是「用户在确认框点了确定」之后才抛过来的，
             // 到这里直接执行；点确认框本身由顶栏图标 → confirmReset/confirmDelete 登记
             ThemeTokensEditAction.Reset -> resetDraft()
@@ -159,6 +166,50 @@ class ThemeTokensEditActivity :
         } else {
             state.copy(day = field.set(state.day, value))
         }
+    }
+
+    /**
+     * 清除当前模式的壁纸设置：只清草稿字段，图片文件留到保存成功后再删。
+     *
+     * 先把旧路径记入 [pendingClearImages]：用户清掉后若放弃保存，文件仍在，操作可撤销；
+     * 只有点了保存且写盘成功，[cleanupClearedImages] 才会按引用检查删除。
+     */
+    private fun clearImage(key: String) {
+        val roles = if (state.isNight) state.night else state.day
+        val oldPath = roles.backgroundImagePath
+        if (!oldPath.isNullOrBlank()) {
+            pendingClearImages.add(oldPath)
+        }
+        setField(key, null)
+    }
+
+    /**
+     * 保存成功后清理被移除的壁纸文件。
+     *
+     * 口径与 [ApplicationThemeManager] 删除主题时的清理一致，逐层拦截、宁可留文件也不误删：
+     * - 只处理本应用选图落盘的拷贝（[themeImageDir] 目录下的绝对路径），其它路径一律不动；
+     * - 仍被任意主题的日/夜草稿、或当前偏好引用时保留。
+     */
+    private fun cleanupClearedImages() {
+        if (pendingClearImages.isEmpty()) return
+        val imageDir = externalFiles.getFile(themeImageDir).absolutePath
+        val allThemes = ApplicationThemeManager.load()
+        val prefPaths = listOf(
+            getPrefString(PreferKey.bgImage),
+            getPrefString(PreferKey.bgImageN),
+        )
+        pendingClearImages.distinct().forEach { path ->
+            val file = File(path)
+            // 只删本应用 themeImages 目录内的拷贝；用户从相册选的绝对路径不属主题资源
+            if (file.parentFile?.absolutePath != imageDir) return@forEach
+            val stillUsed = allThemes.any {
+                it.dayM3Roles?.backgroundImagePath == path ||
+                    it.nightM3Roles?.backgroundImagePath == path
+            } || path in prefPaths
+            if (stillUsed) return@forEach
+            runCatching { file.delete() }
+        }
+        pendingClearImages.clear()
     }
 
     /**
@@ -279,6 +330,8 @@ class ThemeTokensEditActivity :
                 putPrefString(PreferKey.bgImageFitN, state.night.backgroundImageFit ?: "")
                 ThemeConfig.notifyRecreate()
             }
+            // 配置与偏好都已落盘后再清理被移除的壁纸文件，引用检查才读得到最新状态
+            cleanupClearedImages()
             toastOnUi(R.string.success)
             finish()
         }.onFailure {

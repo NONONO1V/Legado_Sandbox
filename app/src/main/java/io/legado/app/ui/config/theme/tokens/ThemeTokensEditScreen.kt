@@ -37,7 +37,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Tab
@@ -70,6 +69,7 @@ import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Remove
 import androidx.compose.material3.TopAppBarDefaults
 
@@ -154,6 +154,7 @@ sealed interface ThemeTokensEditAction {
     data class SetRadius(val key: String, val ratio: Float?) : ThemeTokensEditAction
     data class SetChoice(val key: String, val value: String?) : ThemeTokensEditAction
     data class PickImage(val key: String) : ThemeTokensEditAction
+    data class ClearImage(val key: String) : ThemeTokensEditAction
     data object Reset : ThemeTokensEditAction
     data object Delete : ThemeTokensEditAction
     data object Save : ThemeTokensEditAction
@@ -237,14 +238,14 @@ fun ThemeTokensEditScreen(
                         modifier = Modifier.fillMaxWidth().padding(horizontal = AppSpacing.md, vertical = AppSpacing.sm),
                         horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
                     ) {
-                        M3Input(
+                        OutlinedTextField(
                             value = state.name,
                             onValueChange = { onAction(ThemeTokensEditAction.SetName(it)) },
                             label = { Text(stringResource(R.string.application_theme_name)) },
                             singleLine = true,
                             modifier = Modifier.weight(1f),
                         )
-                        M3Input(
+                        OutlinedTextField(
                             value = state.author,
                             onValueChange = { onAction(ThemeTokensEditAction.SetAuthor(it)) },
                             label = { Text(stringResource(R.string.author)) },
@@ -407,8 +408,14 @@ private fun ThemeTokenRow(
             )
             // Radius 已在函数开头提前 return 独占整行渲染，此处不会走到
             ThemeTokenKind.Radius -> Unit
-            ThemeTokenKind.Image -> ValueTrailing(imageLabel(field.get(tokens) as? String)) {
-                onAction(ThemeTokensEditAction.PickImage(field.key))
+            ThemeTokenKind.Image -> {
+                val imagePath = field.get(tokens) as? String
+                ImageTrailing(
+                    text = imageLabel(imagePath),
+                    hasImage = !imagePath.isNullOrBlank(),
+                    onPick = { onAction(ThemeTokensEditAction.PickImage(field.key)) },
+                    onClear = { onAction(ThemeTokensEditAction.ClearImage(field.key)) },
+                )
             }
             ThemeTokenKind.Choice -> ChoiceDropdown(
                 label = choiceLabel(field, field.get(tokens) as? String),
@@ -485,6 +492,29 @@ private fun ValueTrailing(text: String, onClick: () -> Unit) {
             modifier = Modifier.widthIn(max = TrailingValueMaxWidth),
         )
         Icon(Icons.Outlined.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(TrailingArrowSize))
+    }
+}
+
+/** 壁纸字段的尾部件：点选图入口；已设置时多一个清除按钮，点了清除壁纸设置 */
+@Composable
+private fun ImageTrailing(
+    text: String,
+    hasImage: Boolean,
+    onPick: () -> Unit,
+    onClear: () -> Unit,
+) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        ValueTrailing(text, onPick)
+        if (hasImage) {
+            IconButton(onClick = onClear, modifier = Modifier.size(StepButtonSize)) {
+                Icon(
+                    Icons.Outlined.Close,
+                    stringResource(R.string.clear),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(TrailingArrowSize),
+                )
+            }
+        }
     }
 }
 
