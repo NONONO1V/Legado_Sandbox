@@ -121,6 +121,10 @@ data class BackupConfigUiState(
     val restoreShowSelector: Boolean = true,
     val onlyLatestBackup: Boolean = false,
     val autoBackup: Boolean = true,
+    /** 自动备份是否包含本地备份（总开关 [autoBackup] 下的子开关） */
+    val autoBackupLocal: Boolean = true,
+    /** 自动备份是否包含 WebDAV 云备份（总开关 [autoBackup] 下的子开关） */
+    val autoBackupCloud: Boolean = true,
     val autoCheckNewBackup: Boolean = true,
     /** 备份忽略项的选项文案，与 [BackupConfigDialog.BackupIgnore] 的下标一一对应 */
     val ignoreLabels: List<String> = emptyList(),
@@ -162,6 +166,9 @@ sealed interface BackupConfigDialog {
 
     /** 备份忽略项多选，[labels] 与 `BackupConfig.ignoreKeys` 同序 */
     data class BackupIgnore(val labels: List<String>) : BackupConfigDialog
+
+    /** 自动备份目标多选：本地 / 云，对应 `AppConfig.autoBackupLocal` / `autoBackupCloud` */
+    data class AutoBackupTargets(val labels: List<String>) : BackupConfigDialog
 
     /** 备份密码输入，[initial] 为已存密码的回显（明文） */
     data class BackupPassword(val initial: String) : BackupConfigDialog
@@ -274,6 +281,11 @@ private val backupConfigSections = listOf(
                 titleRes = R.string.auto_backup_title,
                 summaryRes = R.string.auto_backup_summary,
                 kind = ConfigRowKind.Switch,
+            ),
+            ConfigRow(
+                key = PreferKey.autoBackupTargets,
+                titleRes = R.string.auto_backup_targets_title,
+                summaryRes = R.string.auto_backup_targets_summary,
             ),
             ConfigRow(
                 key = PreferKey.preRestoreSnapshot,
@@ -720,6 +732,14 @@ fun BackupConfigScreen(onBack: () -> Unit) {
                 )
             }
 
+            PreferKey.autoBackupTargets -> {
+                val labels = listOf(
+                    context.getString(R.string.backup_scope_local),
+                    context.getString(R.string.backup_scope_webdav),
+                )
+                uiState = uiState.copy(dialog = BackupConfigDialog.AutoBackupTargets(labels))
+            }
+
             "backup_selector" -> activity?.showDialogFragment(BackupSelectorDialog())
 
             "book_cache_selector" -> {
@@ -766,6 +786,10 @@ fun BackupConfigScreen(onBack: () -> Unit) {
     val keepCountValues = stringArrayResource(R.array.backup_keep_count_values).toList()
     // summaryOverride 不是 @Composable 作用域（它是普通回调），文案必须在这里先解析好
     val passwordUnset = stringResource(R.string.backup_password_unset)
+    val scopeLocalLabel = stringResource(R.string.backup_scope_local)
+    val scopeCloudLabel = stringResource(R.string.backup_scope_webdav)
+    val targetsMasterOff = stringResource(R.string.auto_backup_targets_master_off)
+    val targetsNone = stringResource(R.string.auto_backup_targets_none)
 
     ConfigPageScaffold(
         title = stringResource(R.string.backup_restore),
@@ -832,6 +856,16 @@ fun BackupConfigScreen(onBack: () -> Unit) {
                     // 备份密码只打码，不回显明文；长度钳到 12 颗星（与上游一致）
                     PreferKey.backupPassword ->
                         uiState.backupPasswordSummary ?: passwordUnset
+
+                    // 自动备份目标：按两个子开关拼出当前实际会备份的目标，避免误以为仍在全量备份
+                    PreferKey.autoBackupTargets -> when {
+                        !uiState.autoBackup -> targetsMasterOff
+                        uiState.autoBackupLocal && uiState.autoBackupCloud ->
+                            "$scopeLocalLabel、$scopeCloudLabel"
+                        uiState.autoBackupLocal -> scopeLocalLabel
+                        uiState.autoBackupCloud -> scopeCloudLabel
+                        else -> targetsNone
+                    }
 
                     else -> null
                 }
@@ -970,6 +1004,23 @@ fun BackupConfigScreen(onBack: () -> Unit) {
             onDismissRequest = { uiState = uiState.copy(dialog = null) },
         )
 
+        // 自动备份目标多选：勾选即时写回两个子开关，摘要随状态刷新
+        is BackupConfigDialog.AutoBackupTargets -> MultiChoiceDialog(
+            title = stringResource(R.string.auto_backup_targets_title),
+            options = dialog.labels,
+            checkedIndices = buildSet {
+                if (uiState.autoBackupLocal) add(0)
+                if (uiState.autoBackupCloud) add(1)
+            },
+            onConfirm = { indices ->
+                context.putPrefBoolean(PreferKey.autoBackupLocal, 0 in indices)
+                context.putPrefBoolean(PreferKey.autoBackupCloud, 1 in indices)
+                uiState = uiState.copy(dialog = null)
+                syncUiState()
+            },
+            onDismissRequest = { uiState = uiState.copy(dialog = null) },
+        )
+
         // 密码框遮罩回显；留空提交即清除密码
         is BackupConfigDialog.BackupPassword -> TextInputDialog(
             title = stringResource(R.string.backup_password_t),
@@ -1006,6 +1057,8 @@ private fun BackupConfigUiState.refreshed(context: Context): BackupConfigUiState
     restoreShowSelector = context.getPrefBoolean(PreferKey.restoreShowSelector, true),
     onlyLatestBackup = context.getPrefBoolean(PreferKey.onlyLatestBackup, false),
     autoBackup = context.getPrefBoolean(PreferKey.autoBackup, true),
+    autoBackupLocal = context.getPrefBoolean(PreferKey.autoBackupLocal, true),
+    autoBackupCloud = context.getPrefBoolean(PreferKey.autoBackupCloud, true),
     autoCheckNewBackup = context.getPrefBoolean(PreferKey.autoCheckNewBackup, true),
     restorePolicy = AppConfig.restorePolicyKey,
     preRestoreSnapshot = context.getPrefBoolean(PreferKey.preRestoreSnapshot, true),

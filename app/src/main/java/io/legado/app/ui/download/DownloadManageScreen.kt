@@ -25,6 +25,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.legado.app.R
 import io.legado.app.service.DownloadStatus
+import io.legado.app.service.isInProgress
 import io.legado.app.ui.download.components.DownloadTaskCard
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.AppDimens
@@ -59,8 +60,9 @@ fun DownloadManageScreen(
     val allTasks by viewModel.tasks.collectAsStateWithLifecycle()
     val filteredTasks by viewModel.filteredTasks.collectAsStateWithLifecycle()
     val selectedTab by viewModel.selectedTab.collectAsStateWithLifecycle()
+    val downloadsDirPath by viewModel.downloadsDirPath.collectAsStateWithLifecycle()
 
-    val activeCount = allTasks.count { it.status == DownloadStatus.RUNNING || it.status == DownloadStatus.PENDING }
+    val activeCount = allTasks.count { it.status.isInProgress }
     val completedCount = allTasks.count { it.status == DownloadStatus.SUCCESSFUL }
     val failedCount = allTasks.count { it.status == DownloadStatus.FAILED }
 
@@ -68,9 +70,7 @@ fun DownloadManageScreen(
     val tabLabels = tabs.map { stringResource(it.labelRes) }
     val tabCounts = tabs.map { tab ->
         when (tab) {
-            DownloadTab.ALL -> allTasks.size
-            DownloadTab.DOWNLOADING -> activeCount
-            DownloadTab.PAUSED -> allTasks.count { it.status == DownloadStatus.PAUSED }
+            DownloadTab.IN_PROGRESS -> activeCount
             DownloadTab.COMPLETED -> completedCount
             DownloadTab.FAILED -> failedCount
         }
@@ -150,9 +150,7 @@ fun DownloadManageScreen(
             // 任务列表或空状态
             if (filteredTasks.isEmpty()) {
                 val (emptyTitleRes, emptySubtitleRes) = when (selectedTab) {
-                    DownloadTab.ALL -> R.string.download_empty_all_title to R.string.download_empty_all_subtitle
-                    DownloadTab.DOWNLOADING -> R.string.download_empty_downloading_title to R.string.download_empty_downloading_subtitle
-                    DownloadTab.PAUSED -> R.string.download_empty_paused_title to R.string.download_empty_paused_subtitle
+                    DownloadTab.IN_PROGRESS -> R.string.download_empty_in_progress_title to R.string.download_empty_in_progress_subtitle
                     DownloadTab.COMPLETED -> R.string.download_empty_completed_title to R.string.download_empty_completed_subtitle
                     DownloadTab.FAILED -> R.string.download_empty_failed_title to R.string.download_empty_failed_subtitle
                 }
@@ -198,6 +196,13 @@ fun DownloadManageScreen(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
+                            // 空状态展示下载目录路径，方便用户定位文件（上游功能）
+                            Spacer(modifier = Modifier.height(AppSpacing.sm))
+                            Text(
+                                text = stringResource(R.string.download_path_display, downloadsDirPath),
+                                style = MaterialTheme.typography.bodySmall.copy(textAlign = TextAlign.Center),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                            )
                             if (emptyActions != null) {
                                 Spacer(modifier = Modifier.height(AppSpacing.lg))
                                 emptyActions()

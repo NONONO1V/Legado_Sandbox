@@ -382,9 +382,6 @@ object AppDimens {
     /** 标题行尾部控件之间的间距（对齐原 rotate_loading 的 4dp marginRight） */
     val exploreTitleIconSpacing: Dp = 4.dp
 
-    /** 书源分类区左右内边距（对齐原 8dp 容器 padding + 3dp flexbox padding） */
-    val exploreKindsHorizontalPadding: Dp = 11.dp
-
     /** 分类区与标题行之间的间距（对齐原 flexbox 的 8dp marginTop + 3dp padding） */
     val exploreKindsTopSpacing: Dp = 11.dp
 
@@ -401,6 +398,14 @@ object AppDimens {
 
     /** 分类项左右内边距（原 item_fillet_* 的 12dp，收紧到 8dp 让胶囊内能显示更多文字） */
     val exploreKindHorizontalPadding: Dp = 8.dp
+
+    /**
+     * 分类区 6 列加权网格的行列间距（对齐 MD3-main KindRow / ExploreKindSelectSheet 的 spacedBy(8dp)）。
+     *
+     * 只用于分类区的 span 网格（ExploreKindsContent）；FlexWrapLayout 消费方
+     * （「发现页管理」表单、分组展开弹窗）仍用 [exploreKindSpacing]（14dp 精确 flex 口径），不能混用。
+     */
+    val exploreKindGridSpacing: Dp = 8.dp
 
     /** 分类项上下内边距（对齐 item_fillet_* 的 4dp） */
     val exploreKindVerticalPadding: Dp = 4.dp

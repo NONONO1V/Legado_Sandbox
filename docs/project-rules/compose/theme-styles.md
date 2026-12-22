@@ -5,7 +5,7 @@
 > **2026-12-17 口径更新｜token 体系已删除**：`AppColorTokens` / `LocalAppColorTokens` / `rememberAppColorTokens()` 全量删除，运行时 `tokens.*` 读取清零。下方涉及 `tokens.*` / `Sh*` 的旧条文是迁移期历史记录，不再作为现行规则。Compose 取色统一 `MaterialTheme.colorScheme.*`，View 侧走 `ApplicationThemeManager.appColorScheme()` / `AppThemeColors`，阅读浮层走 `readMenuColorScheme()`；圆角统一三档（方形 0dp / 圆角 12dp / 全圆 20dp）并经 `rememberAppShapes()` 派生 M3 形状。
 > 完整 M3 使用与迁移规范见 [material3.md](./material3.md)；旧 M3 → Sh* 对照文档已删除。
 > **M3 弹窗内容**：`AlertDialog` 的 `text` 槽本身不滚动；放 `Markdown` / `LazyColumn` 时只用 `heightIn(max = …)` 限高，禁止再套 `verticalScroll`——外层滚动会给内层列表无限高度约束，直接抛 `IllegalStateException`。
-> **最后更新**：2026-12-17
+> **最后更新**：2026-12-22
 
 ---
 
@@ -751,3 +751,28 @@ CompositionLocalProvider(LocalTopBarContentColor provides topBarColors.contentCo
 - **底栏外观页特例撤销**：`NavBarAppearanceSheet` 删去局部 `SheetMaxHeightFraction = 0.8f`，改回显式传 `AppDimens.PANEL_MAX_HEIGHT_FRACTION`（现 80%），恢复 `AppDimens` import、清掉「不走全局」的过时注释。内容区 `verticalScroll` 保留——M3 `ModalBottomSheet` 不自带滚动，翻页靠它。
 - **注释同步**：把描述**全局上限**而非局部期望值的注释统一到 80%：`FragmentDialogSurface`（clamp 那道上限）、`ReadConfigDialogSurface`（`@param heightFraction` / `allowFullHeight` / 窗口 clamp）、`MoreConfigDialog`（外壳裁切临界）、`AppDimens` KDoc。`HighlightPresetRuleDialog` 的 `SheetHeightFraction = 0.6f` 是局部期望值，保留数值，只把「统一最高 60%」的措辞改成「期望高度 60%，上限见全局常量（现 80%）」以免误导。
 - **校验**：12 处替换全部命中一次、括号配平、`SheetMaxHeightFraction` 与局部常量零残留、`AppDimens` import 已恢复。未编译，交用户 `assembleDebug` 验证。
+
+### 7.43 数量角标（Badge）：不截断、不被挤压（2026-12-22）
+
+> 背景：Material3 的 `Badge` 只有 content-lambda 重载 `Badge(modifier, containerColor, contentColor, content)`，**没有** `count` / `maxCount` 参数、不内置 "99+" 截断——放进去几位数就显示几位数。角标"显示不全"的根因从来不是截断，而是**布局挤压**：TabRow / Row 在空间不足时压缩子项，把 Badge 挤窄（上游下载管理 tab 已踩过）。
+
+- **禁止**自行给角标数字加截断（"超过 99 显示 99+"）：Badge 不截断，人为截断丢信息，角标数字应是真实数量。
+- **必须** `count <= 0` 时不显示角标，不要显示 "0"。
+- **字体**用 `labelSmall` 档位（§7.4），**颜色**走 `MaterialTheme.colorScheme`（§7.1）；纯数字直接 `count.toString()`，不走 `stringResource`（§7.5 针对需翻译的文案）。
+- **布局（强制）**：角标处于 Tab / 列表项等等宽或空间受限容器时——
+  - 标签 `Text` 必须 `Modifier.weight(1f)` + `maxLines = 1` + `overflow = TextOverflow.Ellipsis`；
+  - `Badge` 不加 `weight`，按内容自然宽度测量；
+  - 空间不足时先省略标签文字，角标数字始终完整。
+- **原理**：TabRow 用统一 tab 宽度（有限约束）重新测量每个 tab，`text` slot 里的 Row 拿到的是有限宽度，`weight` 才生效；外层若是无限宽度约束则 `weight` 失效。
+- **禁止**配合固定高度容器硬裁文字（见 `accessibility.md` §15.4），字号放大时靠省略号而非裁切。
+- **本地现状**：下载管理 tab 当前用 `"label (count)"` 文字形式（见 `ui/download/DownloadManageScreen.kt`），不走 `Badge`，计数拼接在 `stringResource` 之外完成；上面针对 `Badge` 的布局约束在改用 M3 `Badge` 时才适用。存量 `ShCountBadge`（`count <= 0` 自身不渲染）同理遵循「不截断、不显示 0」。
+
+### 7.44 面板容器色：按是否透壁纸分流（2026-12-22）
+
+> 背景：页面是否压在主界面壁纸上，决定成组面板用实色还是半透明。上游调试工具页曾因 `Card` 用实色 `surfaceVariant` + 2dp `elevation` 产生"遮罩感"，改用统一口径后消失；本地调试页不属该场景（见下）。
+
+- **判据只有一条**：面板下方是否透出壁纸——透壁纸走 `pagePanelContainerColor()`（`ui/theme/CommonPageColors.kt`），不透壁纸的独立页面用实色面板（`MaterialTheme.colorScheme.surfaceContainer` 等）。
+- **透壁纸的页面**：容器色走 `pagePanelContainerColor()`，与首页 `GlassCard` 同一口径；禁止自行 `surfaceVariant.copy(alpha = X.f)` 让透明度散落。仍受 §7.2 约束（dimens / shapes 不裸写，圆角经 `composePanelShape()` 取自 `UiCorner`）。
+- **不透壁纸的页面**：`BaseComposeActivity.transparentWindow()` 默认 `false`（窗口不透明），Compose 根不画透明底；这类页面（如 `DebugToolsScreen`）成组面板用实色 `surfaceContainer` 即可，套半透明的 `pagePanelContainerColor()` 反而与不透明窗口背景叠加无意义。
+- **禁止**成组面板默认加 `elevation`（`CardDefaults.cardElevation` / `shadow`）——阴影与色调叠加会加重遮罩感，与首页卡片不一致；确需分层必须注释设计理由并与首页对齐。
+- **口径边界**：`CommonPageColors.kt` 里 `pageCardContainerColor()` / `pageCardElevatedContainerColor()` 取 `surfaceContainerLow` / `surfaceContainerHigh`，`pagePanelContainerColor()` 取 `surfaceContainerLow`（本地已随 M3 token 化改为角色色，不再是上游早期的 `surfaceVariant.copy(alpha=0.7f)` 字面写法）——以代码为准，判断标准仍是「下方是否透壁纸」。
