@@ -104,6 +104,24 @@ object ReadSessionRecorder {
         saveLocked(open)
     }
 
+    /**
+     * 当前未落库会话已持续的时长（毫秒）。
+     * 仅当打开中的会话属于同一本书时返回非零，用于分享笔记等实时口径补齐
+     * 已保存总时长与当前会话之间的差额。会话达 [MAX_SESSION_SPAN] 分段落库后
+     * 续开时 startTime 会更新为上一会话结束点，因此不会与已落库部分重复计算。
+     */
+    @Synchronized
+    fun getOpenSessionElapsed(
+        deviceId: String,
+        bookName: String,
+        bookAuthor: String,
+        now: Long = System.currentTimeMillis(),
+    ): Long {
+        val open = openSession ?: return 0L
+        if (!isSameBook(open, deviceId, bookName, bookAuthor)) return 0L
+        return (now - open.startTime).coerceAtLeast(0L)
+    }
+
     private fun isSameBook(
         session: ReadRecordSession,
         deviceId: String,

@@ -362,7 +362,6 @@ object ReadBook : CoroutineScope by MainScope() {
             return
         }
         val now = System.currentTimeMillis()
-        readStartTime = now
         ReadSessionRecorder.onReadTick(
             deviceId = AppConst.androidId,
             bookName = book.name,

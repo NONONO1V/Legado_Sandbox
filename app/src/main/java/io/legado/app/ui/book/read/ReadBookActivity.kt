@@ -66,6 +66,7 @@ import io.legado.app.lib.theme.accentColor
 import io.legado.app.lib.theme.backgroundColor
 import io.legado.app.model.ReadAloud
 import io.legado.app.model.ReadBook
+import io.legado.app.model.ReadSessionRecorder
 import io.legado.app.model.analyzeRule.AnalyzeRule
 import io.legado.app.model.analyzeRule.AnalyzeRule.Companion.setChapter
 import io.legado.app.model.analyzeRule.AnalyzeRule.Companion.setCoroutineContext
@@ -166,6 +167,7 @@ import kotlinx.coroutines.Dispatchers.Main
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -1385,9 +1387,14 @@ class ReadBookActivity :
     }
 
     private suspend fun currentShareNoteReadTime(book: Book, now: Long): Long {
-        val saved = appDb.readRecordDao.getReadTime(AppConst.androidId, book.name, book.getRealAuthor()) ?: 0L
+        val saved = appDb.readRecordDao.getBookReadTimeCalculated(
+            AppConst.androidId,
+            book.name,
+            book.author,
+        ).first()
+        // 已落库总时长不含当前未收口的会话，补齐从当前会话起点到此刻的时长
         val live = if (AppConfig.enableReadRecord && ReadBook.book?.bookUrl == book.bookUrl) {
-            (now - ReadBook.readStartTime).coerceAtLeast(0L)
+            ReadSessionRecorder.getOpenSessionElapsed(AppConst.androidId, book.name, book.author, now)
         } else {
             0L
         }
