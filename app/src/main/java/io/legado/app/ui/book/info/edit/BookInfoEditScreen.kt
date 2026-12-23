@@ -152,9 +152,9 @@ fun BookInfoEditScreen(
                         }
                         Spacer(modifier = Modifier.width(AppSpacing.md))
                         Column(modifier = Modifier.weight(1f)) {
-                            M3Input(value = state.name, onValueChange = onNameChange, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.book_name))
+                            M3Input(value = state.name, onValueChange = onNameChange, modifier = Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.book_name)) })
                             Spacer(modifier = Modifier.height(AppSpacing.sm))
-                            M3Input(value = state.author, onValueChange = onAuthorChange, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.author))
+                            M3Input(value = state.author, onValueChange = onAuthorChange, modifier = Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.author)) })
                         }
                     }
 

@@ -369,6 +369,28 @@
             android:name=".ui.book.source.debug.BookSourceDebugActivity"
             android:launchMode="singleTop"
             android:screenOrientation="behind" />
+        <!-- AI 书源助手（进程内 MCP 工具桥，不监听端口） -->
+        <activity
+            android:name=".ai.AiSourceAssistantActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="false"
+            android:label="@string/ai_assistant_title" />
+        <activity
+            android:name=".ai.AiProviderManageActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="false"
+            android:label="@string/ai_providers_title" />
+        <activity
+            android:name=".ai.AiProviderEditActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="false"
+            android:label="@string/ai_provider_edit"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ai.AiContextSettingsActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="false"
+            android:label="@string/ai_context_title" />
         <!-- 目录 -->
         <activity
             android:name=".ui.book.toc.TocActivity"

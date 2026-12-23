@@ -360,9 +360,11 @@ private fun BookInfoHeader(
                 // 作者元数据行（旧作者行的入口：点击 / 长按转搜索）
                 Text(
                     text = book.getRealAuthor(),
-                    style = MaterialTheme.typography.bodyMedium.copy(
+                    // 与书名同字号（titleLarge），字重降为 Normal 以区分层级
+                    style = MaterialTheme.typography.titleLarge.copy(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontFamily = fonts.body,
+                        fontWeight = FontWeight.Normal,
                     ),
                     maxLines = 1,
                     modifier = Modifier

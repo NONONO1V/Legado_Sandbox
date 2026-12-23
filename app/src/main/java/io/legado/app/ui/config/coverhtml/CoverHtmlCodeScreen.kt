@@ -282,7 +282,7 @@ fun CoverHtmlCodeScreen(
                     .padding(16.dp),
             ) {
                 // 模板名称输入
-                M3Input(value = templateName, onValueChange = { templateName = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, placeholder = stringResource(R.string.cover_html_template_name))
+                M3Input(value = templateName, onValueChange = { templateName = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, label = { Text(stringResource(R.string.cover_html_template_name)) })
 
                 Spacer(modifier = Modifier.height(16.dp))
 
@@ -303,8 +303,8 @@ fun CoverHtmlCodeScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    M3Input(value = bookName, onValueChange = { bookName = it }, modifier = Modifier.weight(1f), singleLine = true, placeholder = stringResource(R.string.cover_html_book_name))
-                    M3Input(value = author, onValueChange = { author = it }, modifier = Modifier.weight(1f), singleLine = true, placeholder = stringResource(R.string.cover_html_author))
+                    M3Input(value = bookName, onValueChange = { bookName = it }, modifier = Modifier.weight(1f), singleLine = true, label = { Text(stringResource(R.string.cover_html_book_name)) })
+                    M3Input(value = author, onValueChange = { author = it }, modifier = Modifier.weight(1f), singleLine = true, label = { Text(stringResource(R.string.cover_html_author)) })
                 }
 
                 Spacer(modifier = Modifier.height(8.dp))

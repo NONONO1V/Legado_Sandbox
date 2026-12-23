@@ -223,7 +223,7 @@ fun GroupNameEditor(
         M3Input(
             value = value,
             onValueChange = { value = it },
-            placeholder = stringResource(R.string.group_name),
+            label = { Text(stringResource(R.string.group_name)) },
             modifier = Modifier.weight(1f),
         )
         Spacer(modifier = Modifier.width(AppSpacing.sm))

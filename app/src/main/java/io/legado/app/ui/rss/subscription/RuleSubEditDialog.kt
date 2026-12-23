@@ -191,9 +191,9 @@ class RuleSubEditDialog() : BaseComposeDialogFragment() {
                     }
                 }
                 Spacer(modifier = Modifier.height(AppSpacing.sm))
-                M3Input(value = name, onValueChange = { name = it }, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.name))
+                M3Input(value = name, onValueChange = { name = it }, modifier = Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.name)) })
                 Spacer(modifier = Modifier.height(AppSpacing.sm))
-                M3Input(value = url, onValueChange = { url = it }, modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri), placeholder = stringResource(R.string.rule_sub_url))
+                M3Input(value = url, onValueChange = { url = it }, modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri), label = { Text(stringResource(R.string.rule_sub_url)) })
                 Spacer(modifier = Modifier.height(AppSpacing.md))
                 ListItem(
                     headlineContent = {

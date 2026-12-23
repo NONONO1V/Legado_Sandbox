@@ -135,9 +135,9 @@ class BookmarkDialog() : BaseComposeDialogFragment() {
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState()),
             ) {
-                M3Input(value = bookText, onValueChange = { bookText = it }, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.content))
+                M3Input(value = bookText, onValueChange = { bookText = it }, modifier = Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.content)) })
                 Spacer(modifier = Modifier.height(AppSpacing.md))
-                M3Input(value = content, onValueChange = { content = it }, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.note_content))
+                M3Input(value = content, onValueChange = { content = it }, modifier = Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.note_content)) })
             }
         }
 

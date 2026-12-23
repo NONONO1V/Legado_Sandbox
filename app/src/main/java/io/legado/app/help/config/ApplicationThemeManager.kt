@@ -217,8 +217,14 @@ object ApplicationThemeManager {
             .toMutableList()
     }
 
-    /** 获取当前激活的应用主题 ID */
-    fun currentId(context: Context): String = context.getPrefString(currentIdKey).orEmpty()
+    /**
+     * 获取当前激活的应用主题 ID。
+     *
+     * 首次安装 / 删除当前主题后偏好为空，此时回落内置默认主题，确保首装即套用
+     * [builtinConfig] 的 M3 角色色，而不是空角色走官方基线。
+     */
+    fun currentId(context: Context): String =
+        context.getPrefString(currentIdKey).takeUnless { it.isNullOrBlank() } ?: builtinThemeId
 
     /** 按 ID 查找配置 */
     fun find(id: String): Config? = load().firstOrNull { it.id == id }

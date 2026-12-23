@@ -2,6 +2,7 @@ package io.legado.app.ui.main.my
 
 import io.legado.app.R
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Bookmark
 import androidx.compose.material.icons.outlined.Brightness4
 import androidx.compose.material.icons.outlined.BugReport
@@ -40,7 +41,7 @@ import androidx.compose.material.icons.outlined.Tune
  * | 内容与规则 | 书源、目录规则、替换净化、字典规则 |
  * | 外观与主题 | 主题模式、主题设置 |
  * | 数据 | 书签、阅读记录、备份与恢复、精准管理 |
- * | 服务与系统 | 语音配置、Web 服务、其它设置、调试工具（仅调试模式） |
+ * | 服务与系统 | 语音配置、Web 服务、AI 助手、其它设置、调试工具（仅调试模式） |
  * | （无标题） | 关于、退出 |
  *
  * 末组不加标题：只有「关于 / 退出」两行，且组标题会与「关于」行重名出现两次。
@@ -152,6 +153,12 @@ internal object MySettingsCatalog {
                     kind = MySettingsRowKind.WebService,
                     // 整行就是开关，右箭头无意义
                     showChevron = false,
+                ),
+                MySettingsRow(
+                    key = "aiSourceAssistant",
+                    icon = Icons.Outlined.AutoAwesome,
+                    titleRes = R.string.ai_source_assistant,
+                    summaryRes = R.string.ai_source_assistant_desc,
                 ),
                 MySettingsRow(
                     key = "setting",

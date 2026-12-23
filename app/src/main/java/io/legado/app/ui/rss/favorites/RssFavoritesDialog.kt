@@ -125,9 +125,9 @@ class RssFavoritesDialog() : BaseComposeDialogFragment() {
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState()),
             ) {
-                M3Input(value = title, onValueChange = { title = it }, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.title))
+                M3Input(value = title, onValueChange = { title = it }, modifier = Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.title)) })
                 Spacer(modifier = Modifier.height(AppSpacing.md))
-                M3Input(value = group, onValueChange = { group = it }, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.group_name))
+                M3Input(value = group, onValueChange = { group = it }, modifier = Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.group_name)) })
             }
         }
 

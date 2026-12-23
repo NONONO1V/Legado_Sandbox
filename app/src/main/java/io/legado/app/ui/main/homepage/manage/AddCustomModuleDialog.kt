@@ -110,10 +110,10 @@ fun AddCustomModuleDialog(
                     .verticalScroll(rememberScrollState()),
             ) {
                 // 标题输入框
-                M3Input(value = title, onValueChange = { title = it }, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.homepage_title_label))
+                M3Input(value = title, onValueChange = { title = it }, modifier = Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.homepage_title_label)) })
                 Spacer(modifier = Modifier.height(8.dp))
                 // URL 输入框
-                M3Input(value = url, onValueChange = { url = it }, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.homepage_url))
+                M3Input(value = url, onValueChange = { url = it }, modifier = Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.homepage_url)) })
                 Spacer(modifier = Modifier.height(8.dp))
                 // 模块类型选择：使用下拉选择框
                 M3Select(

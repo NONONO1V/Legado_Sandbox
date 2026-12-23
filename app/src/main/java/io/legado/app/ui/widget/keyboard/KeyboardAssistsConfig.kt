@@ -233,9 +233,9 @@ class KeyboardAssistsConfig : BaseComposeDialogFragment() {
                     )
                 },
                 text = {
-                    M3Input(value = keyText, onValueChange = { keyText = it }, modifier = Modifier.fillMaxWidth(), placeholder = "key")
+                    M3Input(value = keyText, onValueChange = { keyText = it }, modifier = Modifier.fillMaxWidth(), label = { Text("key") })
                     Spacer(modifier = Modifier.height(AppSpacing.md))
-                    M3Input(value = valueText, onValueChange = { valueText = it }, modifier = Modifier.fillMaxWidth(), placeholder = "value")
+                    M3Input(value = valueText, onValueChange = { valueText = it }, modifier = Modifier.fillMaxWidth(), label = { Text("value") })
                 },
                 dismissButton = {
                     TextButton(onClick = { editor = null }) {

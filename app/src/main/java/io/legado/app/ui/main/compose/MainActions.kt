@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import androidx.lifecycle.lifecycleScope
 import io.legado.app.R
+import io.legado.app.ai.AiSourceAssistantActivity
 import io.legado.app.constant.PreferKey
 import io.legado.app.data.appDb
 import io.legado.app.data.entities.Book
@@ -708,6 +709,7 @@ class MyMainActions(
                     "txtTocRuleManage" -> host.startActivityTo<TxtTocRuleActivity>()
                     // 语音配置总入口：脚本引擎、API 参数与音色都在这一个弹窗里
                     "voiceConfig" -> host.showDialogFragment(ScriptTtsEngineDialog())
+                    "aiSourceAssistant" -> host.startActivityTo<AiSourceAssistantActivity>()
                     "debugTools" -> host.startActivityTo<DebugToolsActivity>()
                     "bookmark" -> host.startActivityTo<AllBookmarkActivity>()
                     // 精准管理已迁到独立 Activity（不再经 ConfigActivity 分发）

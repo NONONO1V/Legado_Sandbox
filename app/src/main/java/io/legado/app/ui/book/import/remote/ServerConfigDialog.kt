@@ -131,16 +131,16 @@ class ServerConfigDialog() : BaseComposeDialogFragment() {
                     modifier = Modifier.weight(1f).fillMaxWidth(),
                     contentPadding = PaddingValues(bottom = AppSpacing.sm),
                 ) {
-                    M3Input(value = name, onValueChange = { name = it }, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.name))
+                    M3Input(value = name, onValueChange = { name = it }, modifier = Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.name)) })
                     Spacer(modifier = Modifier.height(AppSpacing.sm))
-                    M3Input(value = url, onValueChange = { url = it }, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.web_dav_url))
+                    M3Input(value = url, onValueChange = { url = it }, modifier = Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.web_dav_url)) })
                     Spacer(modifier = Modifier.height(AppSpacing.sm))
-                    M3Input(value = account, onValueChange = { account = it }, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.web_dav_account))
+                    M3Input(value = account, onValueChange = { account = it }, modifier = Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.web_dav_account)) })
                     Spacer(modifier = Modifier.height(AppSpacing.sm))
                     M3Input(
                         value = password,
                         onValueChange = { password = it },
-                        placeholder = stringResource(R.string.web_dav_pw),
+                        label = { Text(stringResource(R.string.web_dav_pw)) },
                         isPassword = true,
                         modifier = Modifier.fillMaxWidth(),
                     )

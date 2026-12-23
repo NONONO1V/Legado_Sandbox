@@ -1,6 +1,7 @@
 package io.legado.app.ui.main.compose
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -128,16 +129,18 @@ private fun LocalPasswordDialog(state: MainHostDialog.LocalPassword) {
         onDismissRequest = state.onDismiss,
         title = { Text(stringResource(R.string.set_local_password)) },
         text = {
-            DialogBody(stringResource(R.string.set_local_password_summary))
-            Spacer(Modifier.height(AppSpacing.md))
-            OutlinedTextField(
-                value = password,
-                onValueChange = { password = it },
-                label = { Text("password") },
-                singleLine = true,
-                visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
-                modifier = Modifier.fillMaxWidth(),
-            )
+            Column {
+                DialogBody(stringResource(R.string.set_local_password_summary))
+                Spacer(Modifier.height(AppSpacing.md))
+                OutlinedTextField(
+                    value = password,
+                    onValueChange = { password = it },
+                    label = { Text("password") },
+                    singleLine = true,
+                    visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
         },
         confirmButton = {
             TextButton(onClick = { state.onConfirm(password) }) {
@@ -197,20 +200,22 @@ private fun ClipboardImportDialog(state: MainHostDialog.ClipboardImport) {
         onDismissRequest = state.onDismiss,
         title = { Text(stringResource(R.string.clipboard_import_confirm)) },
         text = {
-            DialogBody(stringResource(R.string.clipboard_import_confirm_summary))
-            Spacer(Modifier.height(AppSpacing.md))
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable { rememberChoice = !rememberChoice },
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Checkbox(
-                    checked = rememberChoice,
-                    onCheckedChange = { rememberChoice = it },
-                )
-                Spacer(Modifier.width(AppSpacing.sm))
-                DialogBody(stringResource(R.string.clipboard_import_remember))
+            Column {
+                DialogBody(stringResource(R.string.clipboard_import_confirm_summary))
+                Spacer(Modifier.height(AppSpacing.md))
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { rememberChoice = !rememberChoice },
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Checkbox(
+                        checked = rememberChoice,
+                        onCheckedChange = { rememberChoice = it },
+                    )
+                    Spacer(Modifier.width(AppSpacing.sm))
+                    DialogBody(stringResource(R.string.clipboard_import_remember))
+                }
             }
         },
         confirmButton = {

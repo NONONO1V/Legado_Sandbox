@@ -488,7 +488,7 @@ private fun BubbleEditDialog(
                     value = config.name,
                     onValueChange = onNameChange,
                     modifier = Modifier.fillMaxWidth(),
-                    placeholder = stringResource(R.string.bubble_name),
+                    label = { Text(stringResource(R.string.bubble_name)) },
                 )
                 Spacer(modifier = Modifier.height(AppSpacing.sm))
                 BubbleEditItem(

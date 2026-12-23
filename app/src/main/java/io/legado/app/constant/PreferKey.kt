@@ -462,4 +462,28 @@ object PreferKey {
 
     /** 被关闭的智能标签规则 id 集合（黑名单，未记录即开启） */
     const val smartTagsDisabledRules = "smartTagsDisabledRules"
+
+    /** AI 书源助手：凭据来源（openai_compat / workbuddy） */
+    const val aiProviderMode = "aiProviderMode"
+
+    /** AI 书源助手：OpenAI 兼容端点 Base URL */
+    const val aiBaseUrl = "aiBaseUrl"
+
+    /** AI 书源助手：OpenAI 兼容端点模型 ID */
+    const val aiModel = "aiModel"
+
+    /** AI 书源助手：WorkBuddy 账号模型 ID */
+    const val aiWorkBuddyModel = "aiWorkBuddyModel"
+
+    /** AI 助手：提供商列表（JSON） */
+    const val aiProviders = "aiProviders"
+
+    /** AI 助手：当前激活的提供商 ID */
+    const val aiActiveProviderId = "aiActiveProviderId"
+
+    /** AI 助手：上下文窗口上限（tokens） */
+    const val aiContextWindow = "aiContextWindow"
+
+    /** AI 助手：自动压缩阈值百分比，0 表示关闭 */
+    const val aiContextCompactionThreshold = "aiContextCompactionThreshold"
 }

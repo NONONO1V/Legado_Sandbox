@@ -175,7 +175,7 @@ class VerificationCodeDialog() : BaseComposeDialogFragment() {
                 }
             }
             Spacer(modifier = Modifier.height(AppSpacing.md))
-            M3Input(value = code, onValueChange = { code = it }, modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done), keyboardActions = KeyboardActions(onDone = { submit() }), placeholder = stringResource(R.string.verification_code))
+            M3Input(value = code, onValueChange = { code = it }, modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done), keyboardActions = KeyboardActions(onDone = { submit() }), label = { Text(stringResource(R.string.verification_code)) })
         }
     }
 }

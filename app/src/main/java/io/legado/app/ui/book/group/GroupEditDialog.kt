@@ -236,7 +236,7 @@ class GroupEditDialog() : BaseComposeDialogFragment() {
                     }
                     Spacer(modifier = Modifier.width(AppSpacing.md))
                     Column(modifier = Modifier.weight(1f)) {
-                        M3Input(value = groupName, onValueChange = { groupName = it }, placeholder = stringResource(R.string.group_name))
+                        M3Input(value = groupName, onValueChange = { groupName = it }, label = { Text(stringResource(R.string.group_name)) })
                         Spacer(modifier = Modifier.height(AppSpacing.sm))
                         M3Select(
                             value = sortOptions.getOrElse(sortIndex) { sortOptions[0] },
