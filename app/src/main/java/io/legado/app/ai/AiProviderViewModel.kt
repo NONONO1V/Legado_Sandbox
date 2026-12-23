@@ -134,6 +134,7 @@ class AiProviderViewModel(application: Application) : BaseViewModel(application)
             _loading.update { true }
             runCatching { WorkBuddyAuth.listModels() }
                 .onSuccess { list ->
+                    _models.value = list
                     val first = list.firstOrNull().orEmpty()
                     onLoaded(first)
                     _message.value = context.getString(R.string.ai_models_loaded, list.size, first)

@@ -3,9 +3,9 @@ package io.legado.app.ai
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.viewModels
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -120,7 +120,13 @@ class AiProviderEditActivity : BaseComposeActivity() {
                             enabled = !loading,
                             modifier = Modifier.fillMaxWidth(),
                         ) {
-                            Text(stringResource(R.string.ai_load_models))
+                            Text(
+                                if (loading) {
+                                    stringResource(R.string.ai_models_fetching)
+                                } else {
+                                    stringResource(R.string.ai_load_models)
+                                },
+                            )
                         }
                         OutlinedButton(
                             onClick = { viewModel.signOut() },
@@ -217,12 +223,17 @@ class AiProviderEditActivity : BaseComposeActivity() {
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
+                }
+                val showModelField = when (initial.type) {
+                    AiProviderType.WORKBUDDY -> account?.reauthorizationRequired == false
+                    AiProviderType.OPENAI_COMPAT -> apiKey.isNotBlank()
+                }
+                if (showModelField) {
                     if (models.isNotEmpty()) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .horizontalScroll(rememberScrollState()),
+                        FlowRow(
+                            modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs),
+                            verticalArrangement = Arrangement.spacedBy(AppSpacing.xs),
                         ) {
                             for (id in models) {
                                 FilterChip(
@@ -233,12 +244,6 @@ class AiProviderEditActivity : BaseComposeActivity() {
                             }
                         }
                     }
-                }
-                val showModelField = when (initial.type) {
-                    AiProviderType.WORKBUDDY -> account?.reauthorizationRequired == false
-                    AiProviderType.OPENAI_COMPAT -> apiKey.isNotBlank()
-                }
-                if (showModelField) {
                     M3Input(
                         value = model,
                         onValueChange = { model = it },
