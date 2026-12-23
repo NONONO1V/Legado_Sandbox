@@ -1,5 +1,6 @@
 package io.legado.app.ui.association
 
+import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import androidx.activity.viewModels
@@ -19,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.content.IntentCompat
 import androidx.core.os.postDelayed
 import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.lifecycleScope
@@ -144,23 +146,46 @@ class FileAssociationActivity : BaseComposeActivity() {
             loading = false
             unsupported = data
         }
-        intent.data?.let { data ->
-            if (data.isContentScheme() && data.canRead()) {
-                viewModel.dispatchIntent(data)
-            } else {
-                PermissionsCompat.Builder()
-                    .addPermissions(*Permissions.Group.STORAGE)
-                    .rationale(R.string.tip_perm_request_storage)
-                    .onGranted {
-                        viewModel.dispatchIntent(data)
-                    }.onDenied {
-                        toastOnUi("请求存储权限失败。")
-                        handler.postDelayed(2000) {
-                            finish()
-                        }
-                    }.request()
+        dispatchIntent()
+    }
+
+    private fun dispatchIntent() {
+        when (intent.action) {
+            Intent.ACTION_SEND -> {
+                if (isSupportedSharedImportMimeType(intent.type)) {
+                    dispatchSharedIntent()
+                } else {
+                    viewModel.reportInvalidSharedContent()
+                }
             }
-        } ?: finish()
+            else -> intent.data?.let { data ->
+                if (data.isContentScheme() && data.canRead()) {
+                    viewModel.dispatchIntent(data)
+                } else {
+                    PermissionsCompat.Builder()
+                        .addPermissions(*Permissions.Group.STORAGE)
+                        .rationale(R.string.tip_perm_request_storage)
+                        .onGranted {
+                            viewModel.dispatchIntent(data)
+                        }.onDenied {
+                            toastOnUi("请求存储权限失败。")
+                            handler.postDelayed(2000) {
+                                finish()
+                            }
+                        }.request()
+                }
+            } ?: finish()
+        }
+    }
+
+    private fun dispatchSharedIntent() {
+        val uri = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
+        val text = intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString()
+        when {
+            uri != null -> viewModel.dispatchSharedUri(uri)
+            !text.isNullOrBlank() -> viewModel.dispatchSharedText(text)
+            else -> viewModel.reportInvalidSharedContent()
+        }
     }
 
     @Composable
@@ -369,3 +394,21 @@ private fun FileAssociationContent(
         )
     }
 }
+
+internal fun isSupportedSharedImportMimeType(mimeType: String?): Boolean =
+    mimeType.equals("text/plain", ignoreCase = true) ||
+        mimeType.equals("text/*", ignoreCase = true) ||
+        mimeType.equals("application/json", ignoreCase = true) ||
+        mimeType.equals("application/epub+zip", ignoreCase = true) ||
+        mimeType.equals("application/pdf", ignoreCase = true) ||
+        mimeType.equals("application/zip", ignoreCase = true) ||
+        mimeType.equals("application/x-zip-compressed", ignoreCase = true) ||
+        mimeType.equals("application/x-rar-compressed", ignoreCase = true) ||
+        mimeType.equals("application/vnd.rar", ignoreCase = true) ||
+        mimeType.equals("application/x-7z-compressed", ignoreCase = true) ||
+        mimeType.equals("application/mobi", ignoreCase = true) ||
+        mimeType.equals("application/x-mobipocket-ebook", ignoreCase = true) ||
+        mimeType.equals("application/azw", ignoreCase = true) ||
+        mimeType.equals("application/azw3", ignoreCase = true) ||
+        mimeType.equals("application/x-mobi8-ebook", ignoreCase = true) ||
+        mimeType.equals("application/octet-stream", ignoreCase = true)
