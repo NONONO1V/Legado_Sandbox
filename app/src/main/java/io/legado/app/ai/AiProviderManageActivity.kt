@@ -5,26 +5,35 @@ import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.DragIndicator
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material3.AssistChip
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -37,7 +46,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.zIndex
@@ -76,6 +87,7 @@ class AiProviderManageActivity : BaseComposeActivity() {
         var searchVisible by remember { mutableStateOf(false) }
         var query by remember { mutableStateOf("") }
         var pendingDelete by remember { mutableStateOf<AiProviderConfig?>(null) }
+        var actionsExpanded by remember { mutableStateOf(false) }
 
         // 拖拽过程中使用本地顺序，避免流回冲导致跳动；松手后再整体提交一次
         var localProviders by remember(providers) { mutableStateOf(providers) }
@@ -111,24 +123,53 @@ class AiProviderManageActivity : BaseComposeActivity() {
             title = stringResource(R.string.ai_providers_title),
             onBack = { finish() },
             actions = {
-                IconButton(
-                    onClick = {
-                        searchVisible = !searchVisible
-                        if (!searchVisible) query = ""
-                    },
-                ) {
-                    Icon(
-                        imageVector = if (searchVisible) Icons.Outlined.Close else Icons.Outlined.Search,
-                        contentDescription = stringResource(R.string.ai_provider_search),
-                    )
-                }
-                IconButton(onClick = {
-                    startActivity<AiProviderEditActivity>()
-                }) {
-                    Icon(
-                        imageVector = Icons.Outlined.Add,
-                        contentDescription = stringResource(R.string.ai_provider_add),
-                    )
+                Box {
+                    IconButton(onClick = { actionsExpanded = true }) {
+                        Icon(
+                            imageVector = Icons.Outlined.MoreVert,
+                            contentDescription = stringResource(R.string.ai_more_actions),
+                        )
+                    }
+                    DropdownMenu(
+                        expanded = actionsExpanded,
+                        onDismissRequest = { actionsExpanded = false },
+                    ) {
+                        DropdownMenuItem(
+                            text = {
+                                Text(
+                                    stringResource(
+                                        if (searchVisible) R.string.ai_provider_close_search
+                                        else R.string.ai_provider_search,
+                                    ),
+                                )
+                            },
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = if (searchVisible) {
+                                        Icons.Outlined.Close
+                                    } else {
+                                        Icons.Outlined.Search
+                                    },
+                                    contentDescription = null,
+                                )
+                            },
+                            onClick = {
+                                actionsExpanded = false
+                                searchVisible = !searchVisible
+                                if (!searchVisible) query = ""
+                            },
+                        )
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.ai_provider_add)) },
+                            leadingIcon = {
+                                Icon(imageVector = Icons.Outlined.Add, contentDescription = null)
+                            },
+                            onClick = {
+                                actionsExpanded = false
+                                startActivity<AiProviderEditActivity>()
+                            },
+                        )
+                    }
                 }
             },
             searchQuery = if (searchVisible) query else null,
@@ -148,29 +189,60 @@ class AiProviderManageActivity : BaseComposeActivity() {
                 ),
                 verticalArrangement = Arrangement.spacedBy(AppSpacing.sm),
             ) {
-                items(
-                    count = visible.size,
-                    key = { visible[it].id },
-                ) { index ->
-                    val config = visible[index]
-                    ReorderableItem(reorderableState, key = config.id) { isDragging ->
-                        ProviderCard(
-                            config = config,
-                            isActive = config.id == activeId,
-                            hasKey = keyConfigured[config.id] == true,
-                            workBuddyAccount = account,
-                            dragModifier = Modifier
-                                .zIndex(if (isDragging) 1f else 0f)
-                                .then(if (canDrag) Modifier.longPressDraggableHandle() else Modifier),
-                            onEdit = {
-                                startActivity<AiProviderEditActivity> {
-                                    putExtra(AiProviderEditActivity.EXTRA_PROVIDER_ID, config.id)
-                                }
-                            },
-                            onSetActive = { viewModel.setActive(config.id) },
-                            onToggle = { enabled -> viewModel.setEnabled(config.id, enabled) },
-                            onDelete = { pendingDelete = config },
-                        )
+                if (visible.isEmpty()) {
+                    item(key = "empty") {
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = MaterialTheme.shapes.large,
+                            colors = CardDefaults.cardColors(
+                                containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                            ),
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(AppSpacing.xl),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(AppSpacing.sm),
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.Search,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                                Text(
+                                    text = stringResource(R.string.ai_provider_no_results),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
+                    }
+                } else {
+                    items(
+                        count = visible.size,
+                        key = { visible[it].id },
+                    ) { index ->
+                        val config = visible[index]
+                        ReorderableItem(reorderableState, key = config.id) { isDragging ->
+                            ProviderCard(
+                                config = config,
+                                isActive = config.id == activeId,
+                                hasKey = keyConfigured[config.id] == true,
+                                workBuddyAccount = account,
+                                dragModifier = Modifier
+                                    .zIndex(if (isDragging) 1f else 0f)
+                                    .then(if (canDrag) Modifier.longPressDraggableHandle() else Modifier),
+                                onEdit = {
+                                    startActivity<AiProviderEditActivity> {
+                                        putExtra(AiProviderEditActivity.EXTRA_PROVIDER_ID, config.id)
+                                    }
+                                },
+                                onSetActive = { viewModel.setActive(config.id) },
+                                onToggle = { enabled -> viewModel.setEnabled(config.id, enabled) },
+                                onDelete = { pendingDelete = config },
+                            )
+                        }
                     }
                 }
             }
@@ -187,10 +259,15 @@ class AiProviderManageActivity : BaseComposeActivity() {
                     }
                 },
                 endAction = {
-                    TextButton(onClick = {
-                        viewModel.delete(config.id)
-                        pendingDelete = null
-                    }) {
+                    TextButton(
+                        onClick = {
+                            viewModel.delete(config.id)
+                            pendingDelete = null
+                        },
+                        colors = ButtonDefaults.textButtonColors(
+                            contentColor = MaterialTheme.colorScheme.error,
+                        ),
+                    ) {
                         Text(stringResource(R.string.confirm))
                     }
                 },
@@ -217,10 +294,47 @@ private fun ProviderCard(
     onToggle: (Boolean) -> Unit,
     onDelete: () -> Unit,
 ) {
+    val colors = MaterialTheme.colorScheme
+    var menuExpanded by remember(config.id) { mutableStateOf(false) }
+    val providerType = if (config.type == AiProviderType.WORKBUDDY) {
+        stringResource(R.string.ai_provider_workbuddy)
+    } else {
+        stringResource(R.string.ai_provider_openai)
+    }
+    val providerStatus = when (config.type) {
+        AiProviderType.WORKBUDDY -> when {
+            !config.enabled -> stringResource(R.string.ai_provider_disabled)
+            workBuddyAccount == null -> stringResource(R.string.ai_workbuddy_not_signed_in)
+            workBuddyAccount.reauthorizationRequired -> stringResource(R.string.ai_workbuddy_session_expired)
+            else -> stringResource(R.string.ai_workbuddy_signed_in)
+        }
+        AiProviderType.OPENAI_COMPAT -> when {
+            !config.enabled -> stringResource(R.string.ai_provider_disabled)
+            !hasKey -> stringResource(R.string.ai_provider_no_key)
+            else -> null
+        }
+    }
+    val providerStatusColor = if (
+        config.enabled && (
+            (config.type == AiProviderType.OPENAI_COMPAT && !hasKey) ||
+                (config.type == AiProviderType.WORKBUDDY &&
+                    (workBuddyAccount == null || workBuddyAccount.reauthorizationRequired))
+            )
+    ) {
+        colors.error
+    } else {
+        colors.onSurfaceVariant
+    }
+    val enabledLabel = stringResource(R.string.ai_provider_enabled)
+    val dragLabel = stringResource(R.string.homepage_drag_sort)
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .semantics { isTraversalGroup = true },
+        shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            containerColor = if (isActive) colors.secondaryContainer else colors.surfaceContainerLow,
+            contentColor = if (isActive) colors.onSecondaryContainer else colors.onSurface,
         ),
     ) {
         Row(
@@ -230,12 +344,20 @@ private fun ProviderCard(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
         ) {
-            Icon(
-                imageVector = Icons.Outlined.DragIndicator,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = dragModifier.size(AppIcons.sm),
-            )
+            Box(
+                modifier = Modifier
+                    .size(AppSpacing.listItemMinHeight)
+                    .then(dragModifier)
+                    .semantics { contentDescription = dragLabel },
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.DragIndicator,
+                    contentDescription = null,
+                    tint = colors.onSurfaceVariant,
+                    modifier = Modifier.size(AppIcons.sm),
+                )
+            }
             Column(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(AppSpacing.xs),
@@ -247,7 +369,9 @@ private fun ProviderCard(
                     Column(
                         modifier = Modifier
                             .weight(1f)
-                            .clickable(onClick = onEdit),
+                            .heightIn(min = AppSpacing.listItemMinHeight)
+                            .clickable(role = Role.Button, onClick = onEdit),
+                        verticalArrangement = Arrangement.Center,
                     ) {
                         Text(
                             text = config.name,
@@ -263,17 +387,74 @@ private fun ProviderCard(
                         Text(
                             text = subtitle,
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = if (isActive) colors.onSecondaryContainer else colors.onSurfaceVariant,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
-                    val enabledLabel = stringResource(R.string.ai_provider_enabled)
                     Switch(
                         checked = config.enabled,
                         onCheckedChange = onToggle,
                         modifier = Modifier.semantics { contentDescription = enabledLabel },
                     )
+                    if (!config.builtIn || !isActive) {
+                        Box {
+                            IconButton(onClick = { menuExpanded = true }) {
+                                Icon(
+                                    imageVector = Icons.Outlined.MoreVert,
+                                    contentDescription = stringResource(R.string.ai_more_actions),
+                                )
+                            }
+                            DropdownMenu(
+                                expanded = menuExpanded,
+                                onDismissRequest = { menuExpanded = false },
+                            ) {
+                                if (!isActive) {
+                                    DropdownMenuItem(
+                                        text = { Text(stringResource(R.string.ai_provider_set_active)) },
+                                        leadingIcon = {
+                                            Icon(imageVector = Icons.Outlined.Check, contentDescription = null)
+                                        },
+                                        onClick = {
+                                            menuExpanded = false
+                                            onSetActive()
+                                        },
+                                    )
+                                }
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.ai_provider_edit)) },
+                                    leadingIcon = {
+                                        Icon(imageVector = Icons.Outlined.Edit, contentDescription = null)
+                                    },
+                                    onClick = {
+                                        menuExpanded = false
+                                        onEdit()
+                                    },
+                                )
+                                if (!config.builtIn) {
+                                    DropdownMenuItem(
+                                        text = {
+                                            Text(
+                                                text = stringResource(R.string.ai_provider_delete),
+                                                color = colors.error,
+                                            )
+                                        },
+                                        leadingIcon = {
+                                            Icon(
+                                                imageVector = Icons.Outlined.DeleteOutline,
+                                                contentDescription = null,
+                                                tint = colors.error,
+                                            )
+                                        },
+                                        onClick = {
+                                            menuExpanded = false
+                                            onDelete()
+                                        },
+                                    )
+                                }
+                            }
+                        }
+                    }
                 }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -281,56 +462,33 @@ private fun ProviderCard(
                     horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs),
                 ) {
                     if (isActive) {
-                        AssistChip(
-                            onClick = {},
-                            enabled = false,
-                            label = { Text(stringResource(R.string.ai_provider_active)) },
+                        Surface(
+                            shape = MaterialTheme.shapes.small,
+                            color = colors.primary,
+                            contentColor = colors.onPrimary,
+                        ) {
+                            Text(
+                                text = stringResource(R.string.ai_provider_active),
+                                style = MaterialTheme.typography.labelSmall,
+                                modifier = Modifier.padding(horizontal = AppSpacing.sm, vertical = AppSpacing.xxs),
+                            )
+                        }
+                    }
+                    Text(
+                        text = providerType,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = if (isActive) colors.onSecondaryContainer else colors.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    if (providerStatus != null) {
+                        Text(
+                            text = providerStatus,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = providerStatusColor,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
-                    } else {
-                        TextButton(onClick = onSetActive) {
-                            Text(stringResource(R.string.ai_provider_set_active))
-                        }
-                    }
-                    TextButton(onClick = onEdit) {
-                        Text(stringResource(R.string.ai_provider_edit))
-                    }
-                    when (config.type) {
-                        AiProviderType.WORKBUDDY -> {
-                            val expired = workBuddyAccount?.reauthorizationRequired == true
-                            val status = when {
-                                workBuddyAccount == null -> stringResource(R.string.ai_workbuddy_not_signed_in)
-                                expired -> stringResource(R.string.ai_workbuddy_session_expired)
-                                else -> stringResource(R.string.ai_workbuddy_signed_in)
-                            }
-                            Text(
-                                text = status,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = if (workBuddyAccount == null || expired) {
-                                    MaterialTheme.colorScheme.error
-                                } else {
-                                    MaterialTheme.colorScheme.onSurfaceVariant
-                                },
-                                maxLines = 1,
-                            )
-                        }
-                        AiProviderType.OPENAI_COMPAT -> if (!hasKey) {
-                            Text(
-                                text = stringResource(R.string.ai_provider_no_key),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.error,
-                                maxLines = 1,
-                            )
-                        }
-                    }
-                }
-                if (!config.builtIn) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.End,
-                    ) {
-                        TextButton(onClick = onDelete) {
-                            Text(stringResource(R.string.delete))
-                        }
                     }
                 }
             }

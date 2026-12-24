@@ -3,6 +3,7 @@ package io.legado.app.ui.shwidget
 import android.content.Context
 import android.graphics.drawable.Animatable
 import android.graphics.drawable.Drawable
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -12,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -110,34 +112,12 @@ fun Markdown(
     val uiState by markdownState.state.collectAsStateWithLifecycle()
     val listState = rememberLazyListState()
 
-    // 链接点击：包一层 UriHandler 把库的默认行为（ACTION_VIEW）换成应用内口径
-    val uriHandler = remember(context) {
-        object : UriHandler {
-            override fun openUri(uri: String) {
-                if (AppConfig.mdLinkInnerBrowser) {
-                    context.openInInnerBrowser(uri)
-                } else {
-                    context.openUrl(uri)
-                }
-            }
-        }
-    }
-
-    CompositionLocalProvider(LocalUriHandler provides uriHandler) {
+    CompositionLocalProvider(LocalUriHandler provides rememberMarkdownUriHandler(context)) {
         SelectionContainer {
             LibraryMarkdown(
                 markdownState = markdownState,
                 typography = compactMarkdownTypography(),
-                // 库默认给代码块/表格容器 8dp 圆角（MarkdownDimens 的两个 cornerSize），
-                // 显式清零——直角更素，背景色保留
-                dimens = markdownDimens(
-                    codeBackgroundCornerSize = 0.dp,
-                    tableCornerSize = 0.dp,
-                    // 库的表格按「列数 × 单元格宽」算总宽，只有总宽超过容器才挂 horizontalScroll。
-                    // 默认 160dp 让两列表格（320dp）在手机上刚好放得下，被压成窄列且无法左右滑；
-                    // 提到 200dp 让窄表也超过内容宽度，列宽不再被挤压、可按住表格左右滑动。
-                    tableCellWidth = 200.dp,
-                ),
+                dimens = sharedMarkdownDimens(),
                 imageTransformer = remember(context) { GlideImageTransformer(context) },
                 modifier = modifier,
                 // 自搭 LazyColumn（库的 LazyMarkdownSuccess 不外传 LazyListState，
@@ -172,6 +152,67 @@ fun Markdown(
         }
     }
 }
+
+/**
+ * 嵌入外层滚动容器的 Markdown 正文（AI 对话消息）。
+ *
+ * 与 [Markdown] 共用同一套解析、M3 字阶、链接与图片管线，成功态改用 [Column] 铺开
+ * AST 节点，不自带纵向滚动，避免与外层 LazyColumn 形成嵌套滚动冲突。
+ */
+@Composable
+fun InlineMarkdown(
+    markdown: String,
+    modifier: Modifier = Modifier,
+) {
+    val context = LocalContext.current
+    val markdownState = rememberMarkdownState(content = markdown, retainState = true)
+    CompositionLocalProvider(LocalUriHandler provides rememberMarkdownUriHandler(context)) {
+        SelectionContainer {
+            LibraryMarkdown(
+                markdownState = markdownState,
+                typography = compactMarkdownTypography(),
+                dimens = sharedMarkdownDimens(),
+                imageTransformer = remember(context) { GlideImageTransformer(context) },
+                modifier = modifier,
+                success = { success, components, successModifier ->
+                    Column(modifier = successModifier) {
+                        for (node in success.node.children) {
+                            key(node.startOffset) {
+                                MarkdownElement(node, components, success.content)
+                            }
+                        }
+                    }
+                },
+            )
+        }
+    }
+}
+
+/** 链接点击：包一层 UriHandler 把库的默认行为（ACTION_VIEW）换成应用内口径。 */
+@Composable
+private fun rememberMarkdownUriHandler(context: Context): UriHandler = remember(context) {
+    object : UriHandler {
+        override fun openUri(uri: String) {
+            if (AppConfig.mdLinkInnerBrowser) {
+                context.openInInnerBrowser(uri)
+            } else {
+                context.openUrl(uri)
+            }
+        }
+    }
+}
+
+@Composable
+private fun sharedMarkdownDimens() = markdownDimens(
+    // 库默认给代码块/表格容器 8dp 圆角（MarkdownDimens 的两个 cornerSize），
+    // 显式清零——直角更素，背景色保留
+    codeBackgroundCornerSize = 0.dp,
+    tableCornerSize = 0.dp,
+    // 库的表格按「列数 × 单元格宽」算总宽，只有总宽超过容器才挂 horizontalScroll。
+    // 默认 160dp 让两列表格（320dp）在手机上刚好放得下，被压成窄列且无法左右滑；
+    // 提到 200dp 让窄表也超过内容宽度，列宽不再被挤压、可按住表格左右滑动。
+    tableCellWidth = 200.dp,
+)
 
 /**
  * Markdown 正文专用字号标度：比库默认小一档。

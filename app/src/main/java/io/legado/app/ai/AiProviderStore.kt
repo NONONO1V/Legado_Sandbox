@@ -1,6 +1,8 @@
 package io.legado.app.ai
 
 import com.google.gson.Gson
+import com.google.gson.JsonObject
+import com.google.gson.JsonParser
 import io.legado.app.R
 import io.legado.app.constant.PreferKey
 import io.legado.app.utils.getPrefString
@@ -42,10 +44,7 @@ object AiProviderStore {
     /** 全部提供商（含内置与自定义），按保存顺序排列；首次读取时迁移旧配置。 */
     fun all(): List<AiProviderConfig> {
         val raw = appCtx.getPrefString(PreferKey.aiProviders)
-        val stored = runCatching {
-            if (raw.isNullOrBlank()) null
-            else GSON.fromJson(raw, Array<AiProviderConfig>::class.java)?.toList()
-        }.getOrNull()
+        val stored = if (raw.isNullOrBlank()) null else decodeProviders(raw)
         if (stored == null) {
             val migrated = migrateLegacy()
             saveAll(migrated)
@@ -170,5 +169,55 @@ object AiProviderStore {
         }
         setActive(active)
         return configs
+    }
+
+    /**
+     * 显式按字段解析提供商列表，不依赖 Gson 对字段名与泛型签名的反射：
+     * 旧 release 包混淆过字段名（id -> a、name -> b、type -> c … order -> i），此处兼容两套键名。
+     */
+    private fun decodeProviders(raw: String): List<AiProviderConfig>? {
+        val array = runCatching { JsonParser.parseString(raw).asJsonArray }.getOrNull() ?: return null
+        return array.mapNotNull { element ->
+            val obj = element?.takeIf { it.isJsonObject }?.asJsonObject ?: return@mapNotNull null
+            val id = obj.str("id", "a") ?: return@mapNotNull null
+            val typeName = obj.str("type", "c").orEmpty()
+            val type = AiProviderType.values().firstOrNull { it.name == typeName }
+                ?: AiProviderType.OPENAI_COMPAT
+            AiProviderConfig(
+                id = id,
+                name = obj.str("name", "b").orEmpty(),
+                type = type,
+                baseUrl = obj.str("baseUrl", "d").orEmpty(),
+                modelsUrl = obj.str("modelsUrl", "e").orEmpty(),
+                model = obj.str("model", "f").orEmpty(),
+                enabled = obj.bool("enabled", "g") ?: true,
+                builtIn = obj.bool("builtIn", "h") ?: true,
+                order = obj.lng("order", "i")?.toInt() ?: 0,
+            )
+        }
+    }
+
+    private fun JsonObject.str(vararg keys: String): String? {
+        for (key in keys) {
+            val el = get(key)
+            if (el != null && el.isJsonPrimitive && el.asJsonPrimitive.isString) return el.asString
+        }
+        return null
+    }
+
+    private fun JsonObject.bool(vararg keys: String): Boolean? {
+        for (key in keys) {
+            val el = get(key)
+            if (el != null && el.isJsonPrimitive && el.asJsonPrimitive.isBoolean) return el.asBoolean
+        }
+        return null
+    }
+
+    private fun JsonObject.lng(vararg keys: String): Long? {
+        for (key in keys) {
+            val el = get(key)
+            if (el != null && el.isJsonPrimitive && el.asJsonPrimitive.isNumber) return el.asLong
+        }
+        return null
     }
 }

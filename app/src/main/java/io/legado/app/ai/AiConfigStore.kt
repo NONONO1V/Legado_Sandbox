@@ -1,5 +1,6 @@
 package io.legado.app.ai
 
+import com.google.gson.JsonParser
 import io.legado.app.constant.PreferKey
 import io.legado.app.utils.GSON
 import io.legado.app.utils.getPrefString
@@ -40,10 +41,37 @@ object AiConfigStore {
         appCtx.putPrefString(PreferKey.aiWorkBuddyModel, config.workBuddyModel.trim())
     }
 
-    private fun readEnvelope(): AiCredentialEnvelope =
-        runCatching {
-            credentialFile.read()?.let { GSON.fromJson(it, AiCredentialEnvelope::class.java) }
-        }.getOrNull() ?: AiCredentialEnvelope()
+    /**
+     * 显式按字段解析凭据文件，不依赖 Gson 反射字段名：
+     * 正式键名来自 `@SerializedName`（openai_api_key / openai_api_keys / workbuddy_account），
+     * 同时兼容旧 release 若丢失注解时被混淆成的 a / b / c。
+     */
+    private fun readEnvelope(): AiCredentialEnvelope {
+        val raw = runCatching { credentialFile.read() }.getOrNull() ?: return AiCredentialEnvelope()
+        val obj = runCatching { JsonParser.parseString(raw).asJsonObject }.getOrNull()
+            ?: return AiCredentialEnvelope()
+        val account = (obj.get("workbuddy_account") ?: obj.get("c"))
+            ?.takeIf { it.isJsonObject }?.asJsonObject
+        val keys = (obj.get("openai_api_keys") ?: obj.get("b"))
+            ?.takeIf { it.isJsonObject }?.asJsonObject
+            ?.entrySet()
+            ?.mapNotNull { (key, value) ->
+                value?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isString }
+                    ?.asString?.let { key to it }
+            }
+            ?.toMap()
+            .orEmpty()
+        val legacyKey = (obj.get("openai_api_key") ?: obj.get("a"))
+            ?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isString }
+            ?.asString.orEmpty()
+        return AiCredentialEnvelope(
+            openAiApiKey = legacyKey,
+            openAiApiKeys = keys,
+            workBuddyAccount = account?.let { element ->
+                runCatching { GSON.fromJson(element, AiWorkBuddyAccount::class.java) }.getOrNull()
+            },
+        )
+    }
 
     private fun writeEnvelope(envelope: AiCredentialEnvelope) {
         credentialFile.write(GSON.toJson(envelope))

@@ -1,30 +1,57 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
 
 package io.legado.app.ui.autoTask
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.height
-import androidx.compose.material3.ExperimentalMaterial3Api
 
-import androidx.compose.material3.Scaffold
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.style.TextAlign
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Article
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.DragIndicator
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.FolderOpen
+import androidx.compose.material.icons.outlined.Link
+import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.outlined.Pause
+import androidx.compose.material.icons.outlined.PlayArrow
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Upload
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MenuDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,14 +59,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.zIndex
 import io.legado.app.R
 import io.legado.app.model.AutoTaskRule
-import androidx.compose.material3.ripple
 import io.legado.app.ui.shwidget.SelectActionBar
+import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
@@ -48,28 +79,6 @@ import io.legado.app.ui.widget.components.dragSelect
 import io.legado.app.ui.widget.components.navigationBarBottomInset
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.Switch
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Text
-import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Article
-import androidx.compose.material.icons.outlined.CheckBox
-import androidx.compose.material.icons.outlined.CheckBoxOutlineBlank
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.DragIndicator
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 
 /**
  * 定时任务列表页 UI。
@@ -123,51 +132,140 @@ fun AutoTaskScreen(
         containerColor = Color.Transparent,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
-            Column(modifier = Modifier.background(MaterialTheme.colorScheme.background)) {
-                TopAppBar(
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    ),
-                    title = { Text(text = stringResource(R.string.auto_task_manage), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
-                    navigationIcon = {
-                        IconButton(onClick = onBack) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
-                        }
-                    },
-                    actions = {
-                        IconButton(onClick = onAdd) {
-                            Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.auto_task_add))
-                        }
-                        Box {
-                            IconButton(onClick = { menuExpanded = true }) {
-                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu))
+            Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
+                Column {
+                    TopAppBar(
+                        colors = TopAppBarDefaults.topAppBarColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                            titleContentColor = MaterialTheme.colorScheme.onSurface,
+                            navigationIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            actionIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        ),
+                        title = {
+                            Text(
+                                text = stringResource(R.string.auto_task_manage),
+                                style = MaterialTheme.typography.titleLarge,
+                                maxLines = 1,
+                            )
+                        },
+                        navigationIcon = {
+                            IconButton(onClick = onBack) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
+                                    contentDescription = stringResource(R.string.back),
+                                )
                             }
-                            DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
-                                DropdownMenuItem(text = { Text(stringResource(R.string.auto_task_service)) }, leadingIcon = { Checkbox(checked = serviceEnabled, onCheckedChange = null) }, onClick = {
-                                    menuExpanded = false
-                                    onToggleService()
-                                })
-                                HorizontalDivider()
-                                DropdownMenuItem(onClick = {
-                                    menuExpanded = false
-                                    onImportLocal()
-                                }, text = { Text(text = stringResource(R.string.import_local)) })
-                                DropdownMenuItem(onClick = {
-                                    menuExpanded = false
-                                    onImportOnline()
-                                }, text = { Text(text = stringResource(R.string.import_on_line)) })
-                                DropdownMenuItem(onClick = {
-                                    menuExpanded = false
-                                    onShowLog()
-                                }, text = { Text(text = stringResource(R.string.log)) })
+                        },
+                        actions = {
+                            Box {
+                                IconButton(onClick = { menuExpanded = true }) {
+                                    Icon(
+                                        imageVector = Icons.Outlined.MoreVert,
+                                        contentDescription = stringResource(R.string.more_menu),
+                                    )
+                                }
+                                DropdownMenu(
+                                    expanded = menuExpanded,
+                                    onDismissRequest = { menuExpanded = false },
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.auto_task_menu_service),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.padding(
+                                            horizontal = AppSpacing.lg,
+                                            vertical = AppSpacing.xs,
+                                        ),
+                                    )
+                                    DropdownMenuItem(
+                                        text = {
+                                            Text(
+                                                stringResource(
+                                                    if (serviceEnabled) {
+                                                        R.string.auto_task_service_pause
+                                                    } else {
+                                                        R.string.auto_task_service_start
+                                                    },
+                                                ),
+                                            )
+                                        },
+                                        leadingIcon = {
+                                            Icon(
+                                                imageVector = if (serviceEnabled) {
+                                                    Icons.Outlined.Pause
+                                                } else {
+                                                    Icons.Outlined.PlayArrow
+                                                },
+                                                contentDescription = null,
+                                            )
+                                        },
+                                        onClick = {
+                                            menuExpanded = false
+                                            onToggleService()
+                                        },
+                                    )
+                                    HorizontalDivider()
+                                    Text(
+                                        text = stringResource(R.string.auto_task_menu_import),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.padding(
+                                            horizontal = AppSpacing.lg,
+                                            vertical = AppSpacing.xs,
+                                        ),
+                                    )
+                                    DropdownMenuItem(
+                                        text = { Text(stringResource(R.string.auto_task_import_file)) },
+                                        leadingIcon = {
+                                            Icon(imageVector = Icons.Outlined.FolderOpen, contentDescription = null)
+                                        },
+                                        onClick = {
+                                            menuExpanded = false
+                                            onImportLocal()
+                                        },
+                                    )
+                                    DropdownMenuItem(
+                                        text = { Text(stringResource(R.string.auto_task_import_url)) },
+                                        leadingIcon = {
+                                            Icon(imageVector = Icons.Outlined.Link, contentDescription = null)
+                                        },
+                                        onClick = {
+                                            menuExpanded = false
+                                            onImportOnline()
+                                        },
+                                    )
+                                    HorizontalDivider()
+                                    DropdownMenuItem(
+                                        text = { Text(stringResource(R.string.auto_task_view_app_log)) },
+                                        leadingIcon = {
+                                            Icon(imageVector = Icons.Outlined.Article, contentDescription = null)
+                                        },
+                                        onClick = {
+                                            menuExpanded = false
+                                            onShowLog()
+                                        },
+                                    )
+                                }
                             }
-                        }
+                        },
+                    )
+                    AppSearchBar(
+                        query = query,
+                        onQueryChange = onQueryChange,
+                        hint = stringResource(R.string.search),
+                    )
+                }
+            }
+        },
+        floatingActionButton = {
+            if (selectedIds.isEmpty()) {
+                ExtendedFloatingActionButton(
+                    onClick = onAdd,
+                    modifier = Modifier.navigationBarsPadding(),
+                    icon = {
+                        Icon(imageVector = Icons.Outlined.Add, contentDescription = null)
                     },
-                )
-                AppSearchBar(
-                    query = query,
-                    onQueryChange = onQueryChange,
-                    hint = stringResource(R.string.search),
+                    text = { Text(stringResource(R.string.auto_task_add)) },
                 )
             }
         },
@@ -185,55 +283,86 @@ fun AutoTaskScreen(
                     mainActionText = stringResource(R.string.delete),
                     onMainAction = onDeleteSelection,
                     destructiveMainAction = true,
-                    menu = {
-                        DropdownMenuItem(onClick = onBatchCron, text = { Text(text = stringResource(R.string.auto_task_batch_cron)) })
-                        DropdownMenuItem(onClick = onEnableSelection, text = { Text(text = stringResource(R.string.enable_selection)) })
-                        DropdownMenuItem(onClick = onDisableSelection, text = { Text(text = stringResource(R.string.disable_selection)) })
-                        DropdownMenuItem(onClick = onExportSelection, text = { Text(text = stringResource(R.string.export_selection)) })
+                    menuWithDismiss = { dismissMenu ->
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.auto_task_batch_cron)) },
+                            leadingIcon = {
+                                Icon(imageVector = Icons.Outlined.Schedule, contentDescription = null)
+                            },
+                            onClick = {
+                                dismissMenu()
+                                onBatchCron()
+                            },
+                        )
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.auto_task_enable_selection)) },
+                            leadingIcon = {
+                                Icon(imageVector = Icons.Outlined.PlayArrow, contentDescription = null)
+                            },
+                            onClick = {
+                                dismissMenu()
+                                onEnableSelection()
+                            },
+                        )
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.auto_task_disable_selection)) },
+                            leadingIcon = {
+                                Icon(imageVector = Icons.Outlined.Pause, contentDescription = null)
+                            },
+                            onClick = {
+                                dismissMenu()
+                                onDisableSelection()
+                            },
+                        )
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.auto_task_export_selection)) },
+                            leadingIcon = {
+                                Icon(imageVector = Icons.Outlined.Upload, contentDescription = null)
+                            },
+                            onClick = {
+                                dismissMenu()
+                                onExportSelection()
+                            },
+                        )
                     },
                 )
             }
         },
     ) { paddingValues ->
         if (tasks.isEmpty()) {
-            run {
-                val emptyModifier: Modifier = Modifier.fillMaxSize().padding(paddingValues)
-                val emptyIcon: (@Composable () -> Unit)? = null
-                val emptyTitle: String? = stringResource(R.string.auto_task_no_task)
-                val emptyDescription: String? = null
-                val emptyTitleColor: Color? = null
-                val emptyActions: (@Composable () -> Unit)? = null
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(paddingValues)
+                    .navigationBarsPadding(),
+                contentAlignment = Alignment.Center,
+            ) {
                 Column(
-                    modifier = emptyModifier.padding(horizontal = AppSpacing.xxl, vertical = AppSpacing.xxl),
+                    modifier = Modifier.padding(AppSpacing.xxl),
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
+                    verticalArrangement = Arrangement.spacedBy(AppSpacing.md),
                 ) {
-                    if (emptyIcon != null) {
-                        Box(modifier = Modifier.padding(bottom = AppSpacing.lg)) {
-                            emptyIcon()
-                        }
-                    }
-                    if (emptyTitle != null) {
-                        Text(
-                            text = emptyTitle,
-                            style = MaterialTheme.typography.titleMedium.copy(textAlign = TextAlign.Center),
-                            color = emptyTitleColor ?: MaterialTheme.colorScheme.onSurface,
-                        )
-                    }
-                    if (emptyTitle != null && emptyDescription != null) {
-                        Spacer(modifier = Modifier.height(AppSpacing.sm))
-                    }
-                    if (emptyDescription != null) {
-                        Text(
-                            text = emptyDescription,
-                            style = MaterialTheme.typography.bodyMedium.copy(textAlign = TextAlign.Center),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    if (emptyActions != null) {
-                        Spacer(modifier = Modifier.height(AppSpacing.lg))
-                        emptyActions()
-                    }
+                    Icon(
+                        imageVector = if (query.isBlank()) {
+                            Icons.Outlined.Schedule
+                        } else {
+                            Icons.Outlined.Search
+                        },
+                        contentDescription = null,
+                        modifier = Modifier.size(AppDimens.emptyStateIconSize),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Text(
+                        text = stringResource(
+                            if (query.isBlank()) {
+                                R.string.auto_task_no_task
+                            } else {
+                                R.string.auto_task_no_results
+                            },
+                        ),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
                 }
             }
         } else {
@@ -260,9 +389,13 @@ fun AutoTaskScreen(
                         enabled = { !reordering },
                         onDragStateChange = { dragSelecting = it },
                     ),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(
+                contentPadding = PaddingValues(
+                    start = AppDimens.screenPadding,
+                    top = AppSpacing.sm,
+                    end = AppDimens.screenPadding,
                     bottom = navigationBarBottomInset,
                 ),
+                verticalArrangement = Arrangement.spacedBy(AppDimens.cardSpacing),
             ) {
                 items(tasks, key = { it.id }) { task ->
                     ReorderableItem(reorderableState, key = task.id) { isDragging ->
@@ -308,72 +441,137 @@ private fun AutoTaskItem(
 ) {
     val fonts = LocalAppFonts.current
     var itemMenuExpanded by remember { mutableStateOf(false) }
-    Row(
-        // 外边距由列表卡片自己给（左右 16dp、上下 4dp）；这里再补一层会把卡片
-        // 内缩翻倍——左右变成 32dp、条目间距变成 16dp，与书源/RSS/字典各列表页不一致
+    val colors = MaterialTheme.colorScheme
+    val taskName = task.name.ifBlank { task.id }
+    val dragLabel = stringResource(R.string.homepage_drag_sort)
+    Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.xs)
-            .clip(MaterialTheme.shapes.small)
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
-            .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.xs),
-        verticalAlignment = Alignment.CenterVertically,
+            .semantics { isTraversalGroup = true },
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(
+            containerColor = if (selected) colors.secondaryContainer else colors.surfaceContainerLow,
+            contentColor = if (selected) colors.onSecondaryContainer else colors.onSurface,
+        ),
     ) {
-        Icon(imageVector = Icons.Outlined.DragIndicator, contentDescription = null, modifier = dragModifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-        Spacer(modifier = Modifier.width(AppSpacing.sm))
         Row(
             modifier = Modifier
-                .weight(1f)
-                .clip(RoundedCornerShape(appRadius()))
-                .clickable(
-                    interactionSource = null,
-                    indication = ripple(color = MaterialTheme.colorScheme.onSurface),
-                    enabled = selectEnabled,
-                    onClick = onSelectToggle,
-                )
-                .padding(vertical = AppSpacing.sm),
+                .fillMaxWidth()
+                .padding(AppSpacing.sm),
             verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs),
         ) {
-            Icon(imageVector = if (selected) Icons.Outlined.CheckBox else Icons.Outlined.CheckBoxOutlineBlank, contentDescription = null, tint = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
-            Spacer(modifier = Modifier.width(AppSpacing.sm))
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = task.name.ifBlank { task.id },
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        color = MaterialTheme.colorScheme.onSurface,
-                        fontFamily = fonts.body,
-                    ),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    text = task.cron.orEmpty(),
-                    style = MaterialTheme.typography.bodySmall.copy(
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontFamily = fonts.mono,
-                    ),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+            Box(
+                modifier = Modifier
+                    .size(AppSpacing.listItemMinHeight)
+                    .then(dragModifier)
+                    .semantics { contentDescription = dragLabel },
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.DragIndicator,
+                    contentDescription = null,
+                    modifier = Modifier.size(AppIcons.sm),
+                    tint = colors.onSurfaceVariant,
                 )
             }
-        }
-        Switch(checked = task.enable, onCheckedChange = onEnabledChange)
-        Spacer(modifier = Modifier.width(AppSpacing.xs))
-        IconButton(onClick = onShowLog) {
-            Icon(imageVector = Icons.Outlined.Article, contentDescription = stringResource(R.string.log))
-        }
-        IconButton(onClick = onEdit) {
-            Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.edit))
-        }
-        Box {
-            IconButton(onClick = { itemMenuExpanded = true }) {
-                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu))
+            Checkbox(
+                checked = selected,
+                onCheckedChange = { onSelectToggle() },
+                enabled = selectEnabled,
+                modifier = Modifier.semantics { contentDescription = taskName },
+            )
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = AppSpacing.listItemMinHeight)
+                    .toggleable(
+                        value = selected,
+                        role = Role.Checkbox,
+                        enabled = selectEnabled,
+                        onValueChange = { onSelectToggle() },
+                    ),
+                verticalArrangement = Arrangement.spacedBy(AppSpacing.xs),
+            ) {
+                Text(
+                    text = taskName,
+                    style = MaterialTheme.typography.titleMedium,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Surface(
+                    shape = MaterialTheme.shapes.small,
+                    color = colors.surfaceContainerHigh,
+                    contentColor = colors.onSurfaceVariant,
+                ) {
+                    Text(
+                        text = task.cron.orEmpty(),
+                        style = MaterialTheme.typography.labelSmall.copy(fontFamily = fonts.mono),
+                        modifier = Modifier.padding(
+                            horizontal = AppSpacing.sm,
+                            vertical = AppSpacing.xxs,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
-            DropdownMenu(expanded = itemMenuExpanded, onDismissRequest = { itemMenuExpanded = false }) {
-                DropdownMenuItem(text = { Text(stringResource(R.string.delete)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.Delete, contentDescription = null) }, onClick = {
-                    itemMenuExpanded = false
-                    onDelete()
-                })
+            Switch(
+                checked = task.enable,
+                onCheckedChange = onEnabledChange,
+                modifier = Modifier.semantics { contentDescription = taskName },
+            )
+            Box {
+                IconButton(onClick = { itemMenuExpanded = true }) {
+                    Icon(
+                        imageVector = Icons.Outlined.MoreVert,
+                        contentDescription = stringResource(R.string.auto_task_actions),
+                    )
+                }
+                DropdownMenu(
+                    expanded = itemMenuExpanded,
+                    onDismissRequest = { itemMenuExpanded = false },
+                ) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.auto_task_view_log)) },
+                        leadingIcon = {
+                            Icon(imageVector = Icons.Outlined.Article, contentDescription = null)
+                        },
+                        onClick = {
+                            itemMenuExpanded = false
+                            onShowLog()
+                        },
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.auto_task_edit)) },
+                        leadingIcon = {
+                            Icon(imageVector = Icons.Outlined.Edit, contentDescription = null)
+                        },
+                        onClick = {
+                            itemMenuExpanded = false
+                            onEdit()
+                        },
+                    )
+                    HorizontalDivider()
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.auto_task_delete)) },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Outlined.Delete,
+                                contentDescription = null,
+                                tint = colors.error,
+                            )
+                        },
+                        onClick = {
+                            itemMenuExpanded = false
+                            onDelete()
+                        },
+                        colors = MenuDefaults.itemColors(
+                            textColor = colors.error,
+                            leadingIconColor = colors.error,
+                        ),
+                    )
+                }
             }
         }
     }

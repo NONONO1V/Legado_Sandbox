@@ -8,6 +8,7 @@ import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
+import okhttp3.Call
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -25,6 +26,13 @@ object AiChatClient {
 
     private val MEDIA_TYPE = "application/json; charset=utf-8".toMediaType()
     private val client = OkHttpClient.Builder().build()
+    @Volatile
+    private var activeCall: Call? = null
+
+    /** 取消当前正在进行的流式请求。 */
+    fun cancelActiveRequest() {
+        activeCall?.cancel()
+    }
 
     data class Completion(
         val content: String,
@@ -172,39 +180,45 @@ object AiChatClient {
         workBuddyResponse: Boolean,
         onDelta: (String) -> Unit,
     ): Completion = withContext(IO) {
-        client.newCall(request).execute().use { response ->
-            if (!response.isSuccessful) {
-                throw IOException("模型请求失败 HTTP ${response.code}")
-            }
-            val body = response.body ?: throw IOException("模型响应为空")
-            val content = StringBuilder()
-            val calls = LinkedHashMap<Int, MutableToolCall>()
-            body.charStream().buffered().use { reader ->
-                while (true) {
-                    currentCoroutineContext().ensureActive()
-                    val line = reader.readLine() ?: break
-                    val data = line.trim().takeIf { it.startsWith("data:") }
-                        ?.removePrefix("data:")?.trim() ?: continue
-                    if (data == "[DONE]") break
-                    val json = runCatching { JsonParser.parseString(data).asJsonObject }.getOrNull()
-                        ?: continue
-                    if (workBuddyResponse) WorkBuddyAuth.checkStreamEnvelope(json)
-                    val choice = json.get("choices")?.takeIf { it.isJsonArray }?.asJsonArray
-                        ?.firstOrNull()?.takeIf { it.isJsonObject }?.asJsonObject ?: continue
-                    val delta = choice.get("delta")?.takeIf { it.isJsonObject }?.asJsonObject ?: continue
-                    delta.get("content")?.takeIf { !it.isJsonNull && it.isJsonPrimitive }
-                        ?.asString?.let { piece ->
-                            content.append(piece)
-                            onDelta(piece)
-                        }
-                    delta.get("tool_calls")?.takeIf { it.isJsonArray }?.asJsonArray
-                        ?.forEach { element -> accumulateToolCall(element, calls) }
+        val call = client.newCall(request)
+        activeCall = call
+        try {
+            call.execute().use { response ->
+                if (!response.isSuccessful) {
+                    throw IOException("模型请求失败 HTTP ${response.code}")
                 }
+                val body = response.body ?: throw IOException("模型响应为空")
+                val content = StringBuilder()
+                val calls = LinkedHashMap<Int, MutableToolCall>()
+                body.charStream().buffered().use { reader ->
+                    while (true) {
+                        currentCoroutineContext().ensureActive()
+                        val line = reader.readLine() ?: break
+                        val data = line.trim().takeIf { it.startsWith("data:") }
+                            ?.removePrefix("data:")?.trim() ?: continue
+                        if (data == "[DONE]") break
+                        val json = runCatching { JsonParser.parseString(data).asJsonObject }.getOrNull()
+                            ?: continue
+                        if (workBuddyResponse) WorkBuddyAuth.checkStreamEnvelope(json)
+                        val choice = json.get("choices")?.takeIf { it.isJsonArray }?.asJsonArray
+                            ?.firstOrNull()?.takeIf { it.isJsonObject }?.asJsonObject ?: continue
+                        val delta = choice.get("delta")?.takeIf { it.isJsonObject }?.asJsonObject ?: continue
+                        delta.get("content")?.takeIf { !it.isJsonNull && it.isJsonPrimitive }
+                            ?.asString?.let { piece ->
+                                content.append(piece)
+                                onDelta(piece)
+                            }
+                        delta.get("tool_calls")?.takeIf { it.isJsonArray }?.asJsonArray
+                            ?.forEach { element -> accumulateToolCall(element, calls) }
+                    }
+                }
+                Completion(
+                    content = content.toString(),
+                    toolCalls = calls.values.sortedBy { it.index }.mapNotNull { it.complete() },
+                )
             }
-            Completion(
-                content = content.toString(),
-                toolCalls = calls.values.sortedBy { it.index }.mapNotNull { it.complete() },
-            )
+        } finally {
+            if (activeCall === call) activeCall = null
         }
     }
 

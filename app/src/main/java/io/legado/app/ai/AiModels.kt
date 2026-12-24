@@ -74,3 +74,23 @@ data class AiSourceRef(
     val group: String? = null,
     val enabled: Boolean = true,
 )
+
+/** 会话元数据；正文另存加密文件，避免索引膨胀。 */
+data class AiChatSession(
+    val id: String = "",
+    val title: String = "",
+    val createdAt: Long = 0L,
+    val updatedAt: Long = 0L,
+)
+
+/** 会话索引文件。 */
+internal data class AiChatSessionIndex(
+    val sessions: List<AiChatSession> = emptyList(),
+    val activeId: String? = null,
+)
+
+/** 会话正文，加密写入 noBackupFilesDir。 */
+internal data class AiChatTranscript(
+    val messages: List<AiChatMessage> = emptyList(),
+    val targetedSource: AiSourceRef? = null,
+)

@@ -86,6 +86,18 @@
 # 缓存管理页会因 ClassCastException 崩溃、已缓存计数恒为 0
 -keep class io.legado.app.help.book.CacheBookManifest{*;}
 -keep class io.legado.app.help.book.CacheChapterManifest{*;}
+# AI 助手会话历史与凭据数据类：GSON 读写 index.json、加密正文与凭据文件，
+# 字段名或 List<T> 元素泛型签名被混淆后，sessions/messages/toolCalls 会退化成 LinkedTreeMap，
+# 会话恢复时在 prune() 中触发 ClassCastException（LinkedTreeMap cannot be cast to AiChatSession）
+-keep class io.legado.app.ai.AiChatSession{*;}
+-keep class io.legado.app.ai.AiChatSessionIndex{*;}
+-keep class io.legado.app.ai.AiChatTranscript{*;}
+-keep class io.legado.app.ai.AiChatMessage{*;}
+-keep class io.legado.app.ai.AiToolCall{*;}
+-keep class io.legado.app.ai.AiSourceRef{*;}
+-keep class io.legado.app.ai.AiCredentialEnvelope{*;}
+-keep class io.legado.app.ai.AiProviderConfig{*;}
+-keep class io.legado.app.ai.AiWorkBuddyAccount{*;}
 
 # Room 数据库（防止 R8 在 release 构建中剥离生成的 _Impl 类）
 -keep class io.legado.app.data.AppDatabase {*;}

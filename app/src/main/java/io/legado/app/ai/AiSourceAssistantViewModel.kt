@@ -6,16 +6,25 @@ import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import io.legado.app.R
 import io.legado.app.base.BaseViewModel
+import io.legado.app.constant.PreferKey
 import io.legado.app.data.appDb
+import io.legado.app.utils.getPrefBoolean
+import io.legado.app.utils.putPrefBoolean
 import io.legado.app.utils.stackTraceStr
 import io.legado.app.web.mcp.McpToolModule
+import splitties.init.appCtx
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Dispatchers.IO
+import kotlinx.coroutines.Dispatchers.Main
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.UUID
 
 /** 一次请求本地确认的工具调用。 */
 data class PendingToolConfirmation(
@@ -36,6 +45,11 @@ data class AiAssistantUiState(
     val contextUsage: String = "",
     /** 用户指定的本地书源；为空表示不限定 */
     val targetedSource: AiSourceRef? = null,
+    /** 完全信任模式：跳过工具调用本地确认，白名单与删除类工具限制仍生效 */
+    val trustedMode: Boolean = false,
+    /** 多会话历史索引与当前会话 */
+    val sessions: List<AiChatSession> = emptyList(),
+    val activeSessionId: String? = null,
     val message: String? = null,
 )
 
@@ -52,10 +66,28 @@ class AiSourceAssistantViewModel(application: Application) : BaseViewModel(appli
 
     private val messages = mutableListOf<AiChatMessage>()
     private var confirmation: CompletableDeferred<Boolean>? = null
+    private var assistantJob: Job? = null
+    private var stopRequested = false
     private var tools: List<JsonObject> = emptyList()
+    private val historyLock = Any()
+    private val historyDispatcher = Dispatchers.IO.limitedParallelism(1)
 
     init {
         tools = McpToolBridge.toolDefinitions()
+        loadHistory()
+    }
+
+    private fun loadHistory() {
+        viewModelScope.launch(IO) {
+            val (index, transcript) = synchronized(historyLock) {
+                val loaded = AiChatHistoryStore.prune(AiChatHistoryStore.loadIndex())
+                loaded to loaded.activeId?.let { AiChatHistoryStore.loadTranscript(it) }
+            }
+            withContext(Main) {
+                _uiState.update { it.copy(sessions = index.sessions, activeSessionId = index.activeId) }
+                if (transcript != null) applySession(index.activeId, transcript, index.sessions)
+            }
+        }
     }
 
     fun refreshOnEnter() {
@@ -64,8 +96,15 @@ class AiSourceAssistantViewModel(application: Application) : BaseViewModel(appli
                 provider = AiProviderStore.active(),
                 disabledModules = McpToolBridge.disabledRequiredModules(),
                 contextUsage = contextUsageText(),
+                trustedMode = appCtx.getPrefBoolean(PreferKey.aiTrustedMode),
             )
         }
+    }
+
+    fun setTrustedMode(enabled: Boolean) {
+        appCtx.putPrefBoolean(PreferKey.aiTrustedMode, enabled)
+        _uiState.update { it.copy(trustedMode = enabled) }
+        if (enabled) confirmation?.complete(true)
     }
 
     /** 读取本地书源轻量投影，供选择器搜索与展示。 */
@@ -87,6 +126,7 @@ class AiSourceAssistantViewModel(application: Application) : BaseViewModel(appli
             messages[index] = AiChatMessage(role = "system", content = buildSystemPrompt(source))
         }
         _uiState.update { it.copy(contextUsage = contextUsageText()) }
+        persistCurrent()
     }
 
     fun clearMessage() = _uiState.update { it.copy(message = null) }
@@ -96,15 +136,168 @@ class AiSourceAssistantViewModel(application: Application) : BaseViewModel(appli
         _uiState.update {
             it.copy(entries = emptyList(), streaming = "", message = null, contextUsage = contextUsageText())
         }
+        persistCurrent()
+    }
+
+    fun newSession() {
+        if (_uiState.value.busy) return
+        persistCurrent()
+        startNewSession("")
+    }
+
+    fun openSession(id: String) {
+        if (_uiState.value.busy || id == _uiState.value.activeSessionId) return
+        persistCurrent()
+        val transcript = synchronized(historyLock) {
+            AiChatHistoryStore.loadTranscript(id).also {
+                val index = AiChatHistoryStore.loadIndex()
+                AiChatHistoryStore.saveIndex(index.copy(activeId = id))
+            }
+        }
+        applySession(id, transcript, _uiState.value.sessions)
+    }
+
+    fun deleteSession(id: String) {
+        if (_uiState.value.busy) return
+        val wasActive = _uiState.value.activeSessionId == id
+        val updated = synchronized(historyLock) {
+            AiChatHistoryStore.deleteTranscript(id)
+            val index = AiChatHistoryStore.loadIndex()
+            val pruned = AiChatHistoryStore.prune(
+                AiChatSessionIndex(index.sessions.filterNot { it.id == id }, index.activeId),
+            )
+            val activeId = if (wasActive) pruned.sessions.firstOrNull()?.id else pruned.activeId
+            pruned.copy(activeId = activeId).also(AiChatHistoryStore::saveIndex)
+        }
+        if (wasActive) {
+            val transcript = synchronized(historyLock) {
+                updated.activeId?.let { AiChatHistoryStore.loadTranscript(it) }
+            }
+            applySession(updated.activeId, transcript, updated.sessions)
+        } else {
+            _uiState.update { it.copy(sessions = updated.sessions) }
+        }
     }
 
     fun resolveConfirmation(allow: Boolean) {
         confirmation?.complete(allow)
     }
 
-    fun send(prompt: String) {
+    private fun startNewSession(prompt: String) {
+        val now = System.currentTimeMillis()
+        val session = AiChatSession(
+            id = UUID.randomUUID().toString(),
+            title = prompt.take(36).replace('\n', ' ').trim(),
+            createdAt = now,
+            updatedAt = now,
+        )
+        val targeted = _uiState.value.targetedSource
+        val updated = synchronized(historyLock) {
+            val index = AiChatHistoryStore.loadIndex()
+            val merged = AiChatSessionIndex(listOf(session) + index.sessions, session.id)
+            AiChatHistoryStore.saveIndex(merged)
+            AiChatHistoryStore.prune(merged)
+        }
+        messages.clear()
+        _uiState.update {
+            it.copy(
+                entries = emptyList(),
+                streaming = "",
+                sessions = updated.sessions,
+                activeSessionId = session.id,
+                targetedSource = targeted,
+                contextUsage = contextUsageText(),
+            )
+        }
+    }
+
+    private fun applySession(
+        id: String?,
+        transcript: AiChatTranscript?,
+        sessions: List<AiChatSession>,
+    ) {
+        val restored = transcript?.messages.orEmpty().toMutableList()
+        val targeted = transcript?.targetedSource
+        val prompt = buildSystemPrompt(targeted)
+        val systemIndex = restored.indexOfFirst { it.role == "system" }
+        if (systemIndex >= 0) {
+            restored[systemIndex] = AiChatMessage(role = "system", content = prompt)
+        } else {
+            restored.add(0, AiChatMessage(role = "system", content = prompt))
+        }
+        messages.clear()
+        messages.addAll(restored)
+        _uiState.update {
+            it.copy(
+                entries = entriesFrom(restored),
+                streaming = "",
+                message = null,
+                sessions = sessions,
+                activeSessionId = id,
+                targetedSource = targeted,
+                contextUsage = contextUsageText(),
+            )
+        }
+    }
+
+    private fun persistCurrent() {
+        val id = _uiState.value.activeSessionId ?: return
+        val snapshot = messages.toList()
+        val targeted = _uiState.value.targetedSource
+        viewModelScope.launch(historyDispatcher) {
+            val updated = synchronized(historyLock) {
+                runCatching {
+                    AiChatHistoryStore.saveTranscript(id, AiChatTranscript(snapshot, targeted))
+                    val index = AiChatHistoryStore.loadIndex()
+                    val now = System.currentTimeMillis()
+                    val sessions = index.sessions.map { session ->
+                        if (session.id == id) session.copy(
+                            title = session.title.ifBlank { titleFrom(snapshot) },
+                            updatedAt = now,
+                        ) else session
+                    }.sortedByDescending { it.updatedAt }
+                    // 保留索引中已切换的 activeId，避免异步落盘把当前会话改回旧值
+                    val merged = AiChatSessionIndex(sessions, index.activeId ?: id)
+                    AiChatHistoryStore.saveIndex(merged)
+                    AiChatHistoryStore.prune(merged)
+                }.getOrNull()
+            }
+            if (updated != null) {
+                withContext(Main) { _uiState.update { it.copy(sessions = updated.sessions) } }
+            }
+        }
+    }
+
+    private fun entriesFrom(source: List<AiChatMessage>): List<AiAssistantEntry> = buildList {
+        for (message in source) {
+            when (message.role) {
+                "system" -> Unit
+                "user", "assistant" -> {
+                    val text = message.content.orEmpty()
+                    if (text.isNotBlank()) add(AiAssistantEntry(role = message.role, text = text))
+                }
+                "tool" -> {
+                    val text = message.content.orEmpty()
+                    add(
+                        AiAssistantEntry(
+                            role = "tool",
+                            text = text,
+                            toolName = message.name,
+                            isError = isToolResultFailed(text),
+                        ),
+                    )
+                }
+            }
+        }
+    }
+
+    private fun titleFrom(source: List<AiChatMessage>): String =
+        source.firstOrNull { it.role == "user" }?.content.orEmpty()
+            .take(36).replace('\n', ' ').trim()
+
+    fun send(prompt: String): Boolean {
         val text = prompt.trim()
-        if (text.isEmpty() || _uiState.value.busy) return
+        if (text.isEmpty() || _uiState.value.busy) return false
         val state = _uiState.value
         val provider = state.provider
         val model = provider?.model.orEmpty()
@@ -126,7 +319,10 @@ class AiSourceAssistantViewModel(application: Application) : BaseViewModel(appli
                 context.getString(R.string.ai_no_config)
             }
             _uiState.update { it.copy(message = hint) }
-            return
+            return false
+        }
+        if (state.activeSessionId == null) {
+            startNewSession(text)
         }
         messages.add(AiChatMessage(role = "user", content = text))
         _uiState.update {
@@ -139,15 +335,42 @@ class AiSourceAssistantViewModel(application: Application) : BaseViewModel(appli
             )
         }
         val targeted = state.targetedSource
-        viewModelScope.launch {
-            runCatching { runAssistantLoop(provider, model, targeted) }
-                .onFailure { error -> showError(error) }
-                .also {
-                    _uiState.update {
-                        state -> state.copy(busy = false, streaming = "", contextUsage = contextUsageText())
+        assistantJob = viewModelScope.launch {
+            try {
+                runAssistantLoop(provider, model, targeted)
+            } catch (cancelled: CancellationException) {
+                if (stopRequested) {
+                    val partial = _uiState.value.streaming.trim()
+                    if (partial.isNotEmpty()) {
+                        messages.add(AiChatMessage(role = "assistant", content = partial))
+                        _uiState.update { state ->
+                            state.copy(
+                                entries = state.entries + AiAssistantEntry(role = "assistant", text = partial),
+                                streaming = "",
+                            )
+                        }
                     }
+                    _uiState.update { it.copy(message = context.getString(R.string.ai_generation_stopped)) }
                 }
+            } catch (error: Exception) {
+                showError(error)
+            } finally {
+                assistantJob = null
+                stopRequested = false
+                _uiState.update { state ->
+                    state.copy(busy = false, streaming = "", contextUsage = contextUsageText())
+                }
+                persistCurrent()
+            }
         }
+        return true
+    }
+
+    fun stopGeneration() {
+        val job = assistantJob ?: return
+        stopRequested = true
+        AiChatClient.cancelActiveRequest()
+        job.cancel()
     }
 
     private suspend fun runAssistantLoop(
@@ -194,15 +417,41 @@ class AiSourceAssistantViewModel(application: Application) : BaseViewModel(appli
             } else {
                 _uiState.update { it.copy(streaming = "") }
             }
+            persistCurrent()
             if (result.toolCalls.isEmpty()) return
-            for (call in result.toolCalls) {
+            for ((callIndex, call) in result.toolCalls.withIndex()) {
                 val arguments = runCatching { JsonParser.parseString(call.arguments).asJsonObject }
                     .getOrDefault(JsonObject())
-                val output = McpToolBridge.call(
-                    name = call.name,
-                    arguments = arguments,
-                    confirm = ::askConfirmation,
-                )
+                val output = try {
+                    McpToolBridge.call(
+                        name = call.name,
+                        arguments = arguments,
+                        confirm = ::askConfirmation,
+                    )
+                } catch (cancelled: CancellationException) {
+                    result.toolCalls.drop(callIndex).forEach { pendingCall ->
+                        val cancelledOutput = """{"ok":false,"error":"Tool call stopped by user"}"""
+                        messages.add(
+                            AiChatMessage(
+                                role = "tool",
+                                toolCallId = pendingCall.id,
+                                name = pendingCall.name,
+                                content = cancelledOutput,
+                            ),
+                        )
+                        _uiState.update { state ->
+                            state.copy(
+                                entries = state.entries + AiAssistantEntry(
+                                    role = "tool",
+                                    text = cancelledOutput,
+                                    toolName = pendingCall.name,
+                                    isError = true,
+                                ),
+                            )
+                        }
+                    }
+                    throw cancelled
+                }
                 messages.add(
                     AiChatMessage(
                         role = "tool",
@@ -211,20 +460,18 @@ class AiSourceAssistantViewModel(application: Application) : BaseViewModel(appli
                         content = output,
                     ),
                 )
-                val failed = runCatching {
-                    JsonParser.parseString(output).asJsonObject.get("ok")?.asBoolean == false
-                }.getOrDefault(true)
                 _uiState.update { state ->
                     state.copy(
                         entries = state.entries + AiAssistantEntry(
                             role = "tool",
                             text = output,
                             toolName = call.name,
-                            isError = failed,
+                            isError = isToolResultFailed(output),
                         ),
                     )
                 }
             }
+            persistCurrent()
         }
         _uiState.update {
             it.copy(
@@ -237,6 +484,7 @@ class AiSourceAssistantViewModel(application: Application) : BaseViewModel(appli
     }
 
     private suspend fun askConfirmation(toolName: String, description: String): Boolean {
+        if (_uiState.value.trustedMode) return true
         val deferred = CompletableDeferred<Boolean>()
         confirmation = deferred
         _uiState.update { it.copy(pendingConfirmation = PendingToolConfirmation(toolName, description)) }
@@ -291,6 +539,6 @@ class AiSourceAssistantViewModel(application: Application) : BaseViewModel(appli
     }
 
     companion object {
-        private const val MAX_TOOL_ROUNDS = 8
+        private const val MAX_TOOL_ROUNDS = 24
     }
 }

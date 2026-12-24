@@ -486,4 +486,7 @@ object PreferKey {
 
     /** AI 助手：自动压缩阈值百分比，0 表示关闭 */
     const val aiContextCompactionThreshold = "aiContextCompactionThreshold"
+
+    /** AI 助手：完全信任模式，跳过工具调用本地确认 */
+    const val aiTrustedMode = "aiTrustedMode"
 }

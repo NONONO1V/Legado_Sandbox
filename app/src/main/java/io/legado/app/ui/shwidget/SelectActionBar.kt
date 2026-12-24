@@ -28,7 +28,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import io.legado.app.R
 import androidx.compose.material3.ripple
 import io.legado.app.ui.theme.AppSpacing
@@ -64,6 +63,7 @@ import androidx.compose.material.icons.outlined.MoreVert
  * @param destructiveMainAction 主操作是否为删除类动作，true 时用 destructive 变体
  * @param menu 溢出菜单内容，用 M3 原生 `DropdownMenuItem` 写；
  *   传 null 则不显示三点按钮（菜单项由调用方自己 [stringResource]）
+ * @param menuWithDismiss 带显式收起回调的菜单内容，菜单项执行后调用回调关闭菜单
  */
 @Composable
 fun SelectActionBar(
@@ -76,6 +76,7 @@ fun SelectActionBar(
     destructiveMainAction: Boolean = false,
     modifier: Modifier = Modifier,
     menu: (@Composable ColumnScope.() -> Unit)? = null,
+    menuWithDismiss: (@Composable (dismissMenu: () -> Unit) -> Unit)? = null,
 ) {
     val fonts = LocalAppFonts.current
     var menuExpanded by remember { mutableStateOf(false) }
@@ -161,12 +162,11 @@ fun SelectActionBar(
                         Text(text = mainActionText)
                     }
                 }
-                if (menu != null) {
+                if (menu != null || menuWithDismiss != null) {
                     Box {
                         IconButton(
                             onClick = { menuExpanded = true },
                             enabled = enabled,
-                            modifier = Modifier.size(32.dp),
                         ) {
                             Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu), tint = if (enabled) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(AppIcons.md))
                         }
@@ -174,7 +174,11 @@ fun SelectActionBar(
                             expanded = menuExpanded,
                             onDismissRequest = { menuExpanded = false },
                         ) {
-                            menu()
+                            if (menuWithDismiss != null) {
+                                menuWithDismiss { menuExpanded = false }
+                            } else {
+                                menu?.invoke(this)
+                            }
                         }
                     }
                 }

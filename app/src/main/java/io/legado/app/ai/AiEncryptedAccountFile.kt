@@ -33,6 +33,10 @@ internal class AiEncryptedAccountFile(
 
     fun exists(): Boolean = file.baseFile.exists()
 
+    fun delete() {
+        file.delete()
+    }
+
     fun read(): String? {
         val envelope = try {
             file.readFully()

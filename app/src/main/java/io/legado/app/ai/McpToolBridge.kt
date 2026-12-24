@@ -1,6 +1,9 @@
 package io.legado.app.ai
 
+import com.google.gson.GsonBuilder
+import com.google.gson.JsonElement
 import com.google.gson.JsonObject
+import com.google.gson.JsonParser
 import io.legado.app.web.mcp.McpServer
 import io.legado.app.web.mcp.McpToolCatalog
 import io.legado.app.web.mcp.McpToolModule
@@ -17,6 +20,9 @@ import kotlinx.coroutines.withContext
 object McpToolBridge {
 
     private const val MAX_TOOL_RESULT_CHARS = 32_000
+
+    /** 仅用于去除 MCP 传输层的缩进空白，不改变字段内容；独立实例避免受全局 GSON 的美化配置影响。 */
+    private val COMPACT_GSON = GsonBuilder().disableHtmlEscaping().create()
 
     private val READ_TOOLS = setOf(
         "book_source_list",
@@ -85,7 +91,7 @@ object McpToolBridge {
         }
     }
 
-    private fun extractText(response: com.google.gson.JsonElement?): String {
+    private fun extractText(response: JsonElement?): String {
         if (response == null) return """{"ok":false,"error":"Empty MCP response"}"""
         val obj = runCatching { response.asJsonObject }.getOrNull()
             ?: return """{"ok":false,"error":"Invalid MCP response"}"""
@@ -94,11 +100,56 @@ object McpToolBridge {
         val text = content?.filterIsInstance<JsonObject>()
             ?.firstOrNull { it.get("type")?.asString == "text" }
             ?.get("text")?.asString
-        return when {
-            text != null -> text.take(MAX_TOOL_RESULT_CHARS)
-            obj.has("error") -> obj.get("error").toString().take(MAX_TOOL_RESULT_CHARS)
-            else -> response.toString().take(MAX_TOOL_RESULT_CHARS)
+        val raw = when {
+            text != null -> text
+            obj.has("error") -> obj.get("error").toString()
+            else -> response.toString()
         }
+        return fitLimit(raw)
+    }
+
+    /**
+     * 把工具输出收敛到 [MAX_TOOL_RESULT_CHARS] 以内，且保证结果始终是合法 JSON。
+     *
+     * MCP 侧用全局 GSON 输出（默认带缩进美化），书源列表等工具很容易因空白翻倍超过上限；
+     * 直接 `take(n)` 会截断在字符串中间，调用方解析失败后把正常结果误判为错误（异常红色标记），
+     * 模型也拿不到可用的结构化内容。这里先尝试紧凑序列化尽量完整保留；仍超限时退回带
+     * `ok` / `truncated` / `preview` 的合法封装，提示模型缩小范围或分页读取。
+     */
+    private fun fitLimit(text: String): String {
+        if (text.length <= MAX_TOOL_RESULT_CHARS) return text
+        val element = runCatching { JsonParser.parseString(text) }.getOrNull()
+            ?: return text.take(MAX_TOOL_RESULT_CHARS)
+        val compact = runCatching { COMPACT_GSON.toJson(element) }.getOrNull()
+            ?: return text.take(MAX_TOOL_RESULT_CHARS)
+        if (compact.length <= MAX_TOOL_RESULT_CHARS) return compact
+        return truncatedEnvelope(element, compact)
+    }
+
+    /** 超限兜底：保留原文的顶层状态，附带截断说明与可读前缀，确保 `ok` 仍可被解析。 */
+    private fun truncatedEnvelope(element: JsonElement, compact: String): String {
+        val source = element.takeIf { it.isJsonObject }?.asJsonObject
+        val meta = JsonObject().apply {
+            val ok = source?.get("ok")?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isBoolean }
+            if (ok != null) add("ok", ok) else addProperty("ok", true)
+            addProperty("truncated", true)
+            addProperty("original_chars", compact.length)
+            addProperty(
+                "message",
+                "工具输出超过 $MAX_TOOL_RESULT_CHARS 字符，已截断；请缩小查询范围或使用分页参数（如 limit / offset / field）后重试。",
+            )
+            source?.get("warnings")
+                ?.takeIf { it.isJsonArray && it.asJsonArray.size() > 0 }
+                ?.let { add("warnings", it) }
+        }
+        var size = MAX_TOOL_RESULT_CHARS
+        while (size > 0) {
+            val envelope = meta.deepCopy().apply { addProperty("preview", compact.take(size)) }
+            val json = COMPACT_GSON.toJson(envelope)
+            if (json.length <= MAX_TOOL_RESULT_CHARS) return json
+            size = (size.toLong() * (MAX_TOOL_RESULT_CHARS - 512) / json.length).toInt()
+        }
+        return COMPACT_GSON.toJson(meta)
     }
 
     /** 测试与诊断用的工具名集合快照。 */

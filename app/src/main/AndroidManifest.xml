@@ -374,7 +374,8 @@
             android:name=".ai.AiSourceAssistantActivity"
             android:configChanges="orientation|screenSize"
             android:exported="false"
-            android:label="@string/ai_assistant_title" />
+            android:label="@string/ai_assistant_title"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
         <activity
             android:name=".ai.AiProviderManageActivity"
             android:configChanges="orientation|screenSize"
