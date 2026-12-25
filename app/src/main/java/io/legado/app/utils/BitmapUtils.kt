@@ -254,31 +254,38 @@ fun Bitmap.stackBlur(radius: Int = 8): Bitmap = Toolkit.blur(this, radius)
 
 /**
  * 取平均色
+ *
+ * 均匀采样整张图片，各通道加 3 用于避开纯黑（0 在 ReadBookConfig.bgMeanColor 里表示未知）。
+ * 结果必须夹在 0..255：接近纯白的图片（均值 >= 253）若直接 +3 会溢出进相邻通道，
+ * 拼出接近全黑的颜色，浅色背景图会被误判为深色背景。
  */
 fun Bitmap.getMeanColor(): Int {
     val width: Int = this.width
     val height: Int = this.height
+    if (width <= 0 || height <= 0) return 0
     var pixel: Int
     var pixelSumRed = 0
     var pixelSumBlue = 0
     var pixelSumGreen = 0
-    for (i in 0..99) {
-        for (j in 70..99) {
+    var count = 0
+    for (i in 0..49) {
+        for (j in 0..49) {
             pixel = this.getPixel(
-                (i * width / 100.toFloat()).roundToInt(),
-                (j * height / 100.toFloat()).roundToInt(),
+                (i * width / 50.toFloat()).roundToInt().coerceIn(0, width - 1),
+                (j * height / 50.toFloat()).roundToInt().coerceIn(0, height - 1),
             )
             pixelSumRed += Color.red(pixel)
             pixelSumGreen += Color.green(pixel)
             pixelSumBlue += Color.blue(pixel)
+            count++
         }
     }
-    val averagePixelRed = pixelSumRed / 3000
-    val averagePixelBlue = pixelSumBlue / 3000
-    val averagePixelGreen = pixelSumGreen / 3000
+    val averagePixelRed = pixelSumRed / count
+    val averagePixelBlue = pixelSumBlue / count
+    val averagePixelGreen = pixelSumGreen / count
     return Color.rgb(
-        averagePixelRed + 3,
-        averagePixelGreen + 3,
-        averagePixelBlue + 3,
+        (averagePixelRed + 3).coerceAtMost(255),
+        (averagePixelGreen + 3).coerceAtMost(255),
+        (averagePixelBlue + 3).coerceAtMost(255),
     )
 }

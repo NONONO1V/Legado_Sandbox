@@ -137,7 +137,11 @@ class ReadViewController(
             // 0：纯外壳（系统栏），转发给宿主，Controller 不自己算
             ReadViewChange.SystemBar -> host.upSystemUiVisibility()
 
-            ReadViewChange.Background -> readView.upBg()
+            ReadViewChange.Background -> {
+                readView.upBg()
+                // 背景（含图片）变化会更新 bgMeanColor，状态栏图标深浅需同步刷新
+                host.upSystemUiVisibility()
+            }
             ReadViewChange.Style -> readView.upStyle()
             ReadViewChange.BackgroundAlpha -> readView.upBgAlpha()
             ReadViewChange.TouchSlop -> readView.upPageSlopSquare()

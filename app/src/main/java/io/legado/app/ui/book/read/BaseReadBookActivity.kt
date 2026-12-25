@@ -283,18 +283,15 @@ abstract class BaseReadBookActivity : BaseComposeActivity() {
             }
         }
         upSystemUiVisibilityO(isInMultiWindow, toolBarHide)
-        if (toolBarHide) {
-            // 正文模式：状态栏浮在阅读背景上，图标深浅按阅读背景的实际平均亮度判定，
-            // 而不是只认阅读主题里那个手动开关——"浅色背景图 + 未勾选深色状态栏图标"这种组合
-            // 会让时间与电量在浅色背景上看不见。均色算不出来（bgMeanColor == 0，见
-            // ReadBookConfig.upBg）时再回退开关
+        if (toolBarHide || useBgMeanColor) {
+            // 状态栏浮在阅读背景上（正文态，或底部样式弹窗打开、菜单未覆盖状态栏时）：
+            // 开关打开时强制深色图标；开关关闭时按背景实际平均亮度自动取色，
+            // 避免浅色背景图配上白色图标看不清。均色未知（bgMeanColor == 0，见
+            // ReadBookConfig.upBg）时只看开关
             val bgMeanColor = ReadBookConfig.bgMeanColor
             setLightStatusBar(
-                if (bgMeanColor == 0) {
-                    ReadBookConfig.durConfig.curStatusIconDark()
-                } else {
-                    ColorUtils.isColorLight(bgMeanColor)
-                },
+                ReadBookConfig.durConfig.curStatusIconDark() ||
+                    (bgMeanColor != 0 && ColorUtils.isColorLight(bgMeanColor)),
             )
         } else {
             // 菜单显示时状态栏区域被阅读菜单顶栏的底色覆盖，按它判定图标深浅。规则与
@@ -303,8 +300,8 @@ abstract class BaseReadBookActivity : BaseComposeActivity() {
             // ReadMenuTopBar），不是主题主色。原来按 primaryColor 判定，而浅色主题的
             // primaryColor 是近黑的 #18181B、页面背景是白的，于是白菜单顶栏配深色图标，
             // 状态栏的时间和电量直接看不见
-            val menuTitleBgColor = if (useBgMeanColor ||
-                (AppConfig.readBarStyleFollowPage && ReadBookConfig.durConfig.curBgType() == 0)
+            val menuTitleBgColor = if (
+                AppConfig.readBarStyleFollowPage && ReadBookConfig.durConfig.curBgType() == 0
             ) {
                 ReadBookConfig.bgMeanColor
             } else {
