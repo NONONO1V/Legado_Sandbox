@@ -503,6 +503,11 @@ class AiSourceAssistantViewModel(application: Application) : BaseViewModel(appli
             append("保存书源前先使用 book_source_get 读取同源，避免覆盖已有字段；")
             append("书源 JSON 字段必须严格遵循下方 schema；")
             append("不要调用删除类工具。回答使用简洁中文。\n\n")
+            append("读取大书源规则：book_source_get 默认不内联 jsLib 等超过 32K 字符的大字段，")
+            append("会在 large_fields 中给出字段名与字符数；需要读取或修改这些字段时，")
+            append("必须用 field=<字段名>、offset、max_chars 分页拉取，直到 next_offset 为 null，")
+            append("并用 sha256 与 total_chars 校验完整。未读全大字段前不要调用 book_source_save 覆盖原书源，")
+            append("否则会截断丢失内容。\n\n")
             if (source != null) {
                 append("当前已指定本地书源：").append(source.name)
                     .append("（").append(source.url).append("，")

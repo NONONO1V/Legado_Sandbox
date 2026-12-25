@@ -314,14 +314,19 @@ private fun ProviderCard(
             else -> null
         }
     }
-    val providerStatusColor = if (
+    val providerStatusIsError =
         config.enabled && (
             (config.type == AiProviderType.OPENAI_COMPAT && !hasKey) ||
                 (config.type == AiProviderType.WORKBUDDY &&
                     (workBuddyAccount == null || workBuddyAccount.reauthorizationRequired))
             )
-    ) {
-        colors.error
+    val providerStatusContainerColor = if (providerStatusIsError) {
+        colors.errorContainer
+    } else {
+        colors.surfaceContainerHigh
+    }
+    val providerStatusContentColor = if (providerStatusIsError) {
+        colors.onErrorContainer
     } else {
         colors.onSurfaceVariant
     }
@@ -392,69 +397,6 @@ private fun ProviderCard(
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
-                    Switch(
-                        checked = config.enabled,
-                        onCheckedChange = onToggle,
-                        modifier = Modifier.semantics { contentDescription = enabledLabel },
-                    )
-                    if (!config.builtIn || !isActive) {
-                        Box {
-                            IconButton(onClick = { menuExpanded = true }) {
-                                Icon(
-                                    imageVector = Icons.Outlined.MoreVert,
-                                    contentDescription = stringResource(R.string.ai_more_actions),
-                                )
-                            }
-                            DropdownMenu(
-                                expanded = menuExpanded,
-                                onDismissRequest = { menuExpanded = false },
-                            ) {
-                                if (!isActive) {
-                                    DropdownMenuItem(
-                                        text = { Text(stringResource(R.string.ai_provider_set_active)) },
-                                        leadingIcon = {
-                                            Icon(imageVector = Icons.Outlined.Check, contentDescription = null)
-                                        },
-                                        onClick = {
-                                            menuExpanded = false
-                                            onSetActive()
-                                        },
-                                    )
-                                }
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.ai_provider_edit)) },
-                                    leadingIcon = {
-                                        Icon(imageVector = Icons.Outlined.Edit, contentDescription = null)
-                                    },
-                                    onClick = {
-                                        menuExpanded = false
-                                        onEdit()
-                                    },
-                                )
-                                if (!config.builtIn) {
-                                    DropdownMenuItem(
-                                        text = {
-                                            Text(
-                                                text = stringResource(R.string.ai_provider_delete),
-                                                color = colors.error,
-                                            )
-                                        },
-                                        leadingIcon = {
-                                            Icon(
-                                                imageVector = Icons.Outlined.DeleteOutline,
-                                                contentDescription = null,
-                                                tint = colors.error,
-                                            )
-                                        },
-                                        onClick = {
-                                            menuExpanded = false
-                                            onDelete()
-                                        },
-                                    )
-                                }
-                            }
-                        }
-                    }
                 }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -474,21 +416,105 @@ private fun ProviderCard(
                             )
                         }
                     }
-                    Text(
-                        text = providerType,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = if (isActive) colors.onSecondaryContainer else colors.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    if (providerStatus != null) {
+                    Surface(
+                        shape = MaterialTheme.shapes.small,
+                        color = colors.surfaceContainerHigh,
+                        contentColor = colors.onSurfaceVariant,
+                    ) {
                         Text(
-                            text = providerStatus,
+                            text = providerType,
                             style = MaterialTheme.typography.labelSmall,
-                            color = providerStatusColor,
+                            modifier = Modifier.padding(
+                                horizontal = AppSpacing.sm,
+                                vertical = AppSpacing.xxs,
+                            ),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
+                    }
+                    if (providerStatus != null) {
+                        Surface(
+                            shape = MaterialTheme.shapes.small,
+                            color = providerStatusContainerColor,
+                            contentColor = providerStatusContentColor,
+                        ) {
+                            Text(
+                                text = providerStatus,
+                                style = MaterialTheme.typography.labelSmall,
+                                modifier = Modifier.padding(
+                                    horizontal = AppSpacing.sm,
+                                    vertical = AppSpacing.xxs,
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
+                }
+            }
+            Switch(
+                checked = config.enabled,
+                onCheckedChange = onToggle,
+                modifier = Modifier.semantics { contentDescription = enabledLabel },
+            )
+            Box(
+                modifier = Modifier.size(AppSpacing.listItemMinHeight),
+                contentAlignment = Alignment.Center,
+            ) {
+                if (!config.builtIn || !isActive) {
+                    IconButton(onClick = { menuExpanded = true }) {
+                        Icon(
+                            imageVector = Icons.Outlined.MoreVert,
+                            contentDescription = stringResource(R.string.ai_more_actions),
+                        )
+                    }
+                    DropdownMenu(
+                        expanded = menuExpanded,
+                        onDismissRequest = { menuExpanded = false },
+                    ) {
+                        if (!isActive) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.ai_provider_set_active)) },
+                                leadingIcon = {
+                                    Icon(imageVector = Icons.Outlined.Check, contentDescription = null)
+                                },
+                                onClick = {
+                                    menuExpanded = false
+                                    onSetActive()
+                                },
+                            )
+                        }
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.ai_provider_edit)) },
+                            leadingIcon = {
+                                Icon(imageVector = Icons.Outlined.Edit, contentDescription = null)
+                            },
+                            onClick = {
+                                menuExpanded = false
+                                onEdit()
+                            },
+                        )
+                        if (!config.builtIn) {
+                            DropdownMenuItem(
+                                text = {
+                                    Text(
+                                        text = stringResource(R.string.ai_provider_delete),
+                                        color = colors.error,
+                                    )
+                                },
+                                leadingIcon = {
+                                    Icon(
+                                        imageVector = Icons.Outlined.DeleteOutline,
+                                        contentDescription = null,
+                                        tint = colors.error,
+                                    )
+                                },
+                                onClick = {
+                                    menuExpanded = false
+                                    onDelete()
+                                },
+                            )
+                        }
                     }
                 }
             }

@@ -19,7 +19,15 @@ import kotlinx.coroutines.withContext
  */
 object McpToolBridge {
 
-    private const val MAX_TOOL_RESULT_CHARS = 32_000
+    /**
+     * 单次工具结果上限（字符）。
+     *
+     * 需大于 MCP 默认响应的实际体积：MCP 侧 `book_source_get` 只把单个超过 32K 的字符串字段
+     * （典型是 jsLib）移到 `large_fields`，但 ruleBookInfo / ruleContent / ruleSearch 等对象字段
+     * 合计仍可能让默认响应超过 33K（含缩进美化），上限过低会把 `large_fields` 与分页指引一并截掉，
+     * 导致含超长 jsLib 的书源始终无法正常读取。
+     */
+    private const val MAX_TOOL_RESULT_CHARS = 48_000
 
     /** 仅用于去除 MCP 传输层的缩进空白，不改变字段内容；独立实例避免受全局 GSON 的美化配置影响。 */
     private val COMPACT_GSON = GsonBuilder().disableHtmlEscaping().create()
@@ -114,7 +122,8 @@ object McpToolBridge {
      * MCP 侧用全局 GSON 输出（默认带缩进美化），书源列表等工具很容易因空白翻倍超过上限；
      * 直接 `take(n)` 会截断在字符串中间，调用方解析失败后把正常结果误判为错误（异常红色标记），
      * 模型也拿不到可用的结构化内容。这里先尝试紧凑序列化尽量完整保留；仍超限时退回带
-     * `ok` / `truncated` / `preview` 的合法封装，提示模型缩小范围或分页读取。
+     * `ok` / `truncated` / `preview` 及关键导航字段（`large_fields` / `field_read_hint` / 分页游标等）
+     * 的合法封装，保证模型仍能继续分页读取。
      */
     private fun fitLimit(text: String): String {
         if (text.length <= MAX_TOOL_RESULT_CHARS) return text
@@ -126,7 +135,7 @@ object McpToolBridge {
         return truncatedEnvelope(element, compact)
     }
 
-    /** 超限兜底：保留原文的顶层状态，附带截断说明与可读前缀，确保 `ok` 仍可被解析。 */
+    /** 超限兜底：保留原文的顶层状态与大字段分页指引，附带截断说明与可读前缀，确保 `ok` 仍可被解析。 */
     private fun truncatedEnvelope(element: JsonElement, compact: String): String {
         val source = element.takeIf { it.isJsonObject }?.asJsonObject
         val meta = JsonObject().apply {
@@ -136,11 +145,13 @@ object McpToolBridge {
             addProperty("original_chars", compact.length)
             addProperty(
                 "message",
-                "工具输出超过 $MAX_TOOL_RESULT_CHARS 字符，已截断；请缩小查询范围或使用分页参数（如 limit / offset / field）后重试。",
+                "工具输出超过 $MAX_TOOL_RESULT_CHARS 字符，已截断；请缩小查询范围，或用 field / offset / max_chars 分页拉取大字段。",
             )
             source?.get("warnings")
                 ?.takeIf { it.isJsonArray && it.asJsonArray.size() > 0 }
                 ?.let { add("warnings", it) }
+            val nav = navigationFields(source)
+            if (nav != null && nav.entrySet().isNotEmpty()) add("normalized_data", nav)
         }
         var size = MAX_TOOL_RESULT_CHARS
         while (size > 0) {
@@ -150,6 +161,22 @@ object McpToolBridge {
             size = (size.toLong() * (MAX_TOOL_RESULT_CHARS - 512) / json.length).toInt()
         }
         return COMPACT_GSON.toJson(meta)
+    }
+
+    /** 从被截断的 normalized_data 中保留小型导航字段，让模型仍可继续分页读取或校验完整性。 */
+    private fun navigationFields(source: JsonObject?): JsonObject? {
+        val data = source?.get("normalized_data")?.takeIf { it.isJsonObject }?.asJsonObject
+            ?: return null
+        val keys = setOf(
+            "large_fields", "field_read_hint", "bookSourceName", "bookSourceUrl",
+            "field", "offset", "next_offset", "total_chars", "sha256",
+            "total", "limit", "has_more",
+        )
+        return JsonObject().apply {
+            for ((key, value) in data.entrySet()) {
+                if (key in keys && COMPACT_GSON.toJson(value).length <= 2_000) add(key, value)
+            }
+        }
     }
 
     /** 测试与诊断用的工具名集合快照。 */
