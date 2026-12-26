@@ -539,19 +539,21 @@ class ReadWebSearchPanel @JvmOverloads constructor(
                 )
             },
             text = {
-                M3Input(value = name, onValueChange = { name = it }, placeholder = stringResource(R.string.web_search_engine_name))
-                Spacer(modifier = Modifier.height(AppSpacing.sm))
-                OutlinedTextField(value = url, onValueChange = { url = it }, singleLine = false, maxLines = 3, placeholder = { Text(text = stringResource(R.string.web_search_engine_url_hint)) })
-                Spacer(modifier = Modifier.height(AppSpacing.md))
-                Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
-                    FilledTonalButton(onClick = {
-                        name = bingTitle
-                        url = SearchEngine.BING_TEMPLATE.url
-                    }, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.web_search_engine_bing)) }
-                    FilledTonalButton(onClick = {
-                        name = baiduTitle
-                        url = SearchEngine.BAIDU_TEMPLATE.url
-                    }, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.web_search_engine_baidu)) }
+                Column {
+                    M3Input(value = name, onValueChange = { name = it }, placeholder = stringResource(R.string.web_search_engine_name))
+                    Spacer(modifier = Modifier.height(AppSpacing.sm))
+                    OutlinedTextField(value = url, onValueChange = { url = it }, singleLine = false, maxLines = 3, placeholder = { Text(text = stringResource(R.string.web_search_engine_url_hint)) })
+                    Spacer(modifier = Modifier.height(AppSpacing.md))
+                    Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
+                        FilledTonalButton(onClick = {
+                            name = bingTitle
+                            url = SearchEngine.BING_TEMPLATE.url
+                        }, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.web_search_engine_bing)) }
+                        FilledTonalButton(onClick = {
+                            name = baiduTitle
+                            url = SearchEngine.BAIDU_TEMPLATE.url
+                        }, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.web_search_engine_baidu)) }
+                    }
                 }
             },
             dismissButton = {

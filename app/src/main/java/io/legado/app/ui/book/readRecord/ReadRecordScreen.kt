@@ -141,20 +141,22 @@ fun ReadRecordScreen(
                 Text(text = stringResource(R.string.rr_confirm_delete), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
             },
             text = {
-                Text(
-                    text = stringResource(R.string.rr_confirm_delete_msg),
-                    style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
-                )
-                Row(
-                    modifier = Modifier.padding(top = AppSpacing.md),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Checkbox(checked = skipDeleteConfirm, onCheckedChange = { skipDeleteConfirm = it })
-                    Spacer(modifier = Modifier.width(AppSpacing.sm))
+                Column {
                     Text(
-                        text = stringResource(R.string.rr_dont_show_again),
-                        style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                        text = stringResource(R.string.rr_confirm_delete_msg),
+                        style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
                     )
+                    Row(
+                        modifier = Modifier.padding(top = AppSpacing.md),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Checkbox(checked = skipDeleteConfirm, onCheckedChange = { skipDeleteConfirm = it })
+                        Spacer(modifier = Modifier.width(AppSpacing.sm))
+                        Text(
+                            text = stringResource(R.string.rr_dont_show_again),
+                            style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                        )
+                    }
                 }
             },
             dismissButton = {

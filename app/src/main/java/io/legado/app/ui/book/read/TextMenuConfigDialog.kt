@@ -341,24 +341,26 @@ fun EditMenuTitleDialog(
             Text(text = stringResource(R.string.text_menu_edit_title), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
         },
         text = {
-            Text(
-                text = stringResource(R.string.text_menu_edit_name),
-                style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
-            )
-            M3Input(
-                value = value,
-                onValueChange = { value = it },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = AppSpacing.xs),
-                singleLine = true,
-                placeholder = defaultTitle,
-            )
-            Text(
-                text = stringResource(R.string.text_menu_edit_name_desc),
-                style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
-                modifier = Modifier.padding(top = AppSpacing.sm),
-            )
+            Column {
+                Text(
+                    text = stringResource(R.string.text_menu_edit_name),
+                    style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                )
+                M3Input(
+                    value = value,
+                    onValueChange = { value = it },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = AppSpacing.xs),
+                    singleLine = true,
+                    placeholder = defaultTitle,
+                )
+                Text(
+                    text = stringResource(R.string.text_menu_edit_name_desc),
+                    style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                    modifier = Modifier.padding(top = AppSpacing.sm),
+                )
+            }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {

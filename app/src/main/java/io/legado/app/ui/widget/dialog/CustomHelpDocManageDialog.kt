@@ -489,61 +489,63 @@ private fun AddDocDialog(
             Text(text = stringResource(R.string.custom_help_add_doc), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
         },
         text = {
-            ListItem(
-                headlineContent = {
-                    Text(
-                        text = stringResource(R.string.select_file),
-                        style = MaterialTheme.typography.bodyMedium.copy(
-                            color = MaterialTheme.colorScheme.onSurface,
-                            fontWeight = FontWeight.Medium,
-                        ),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                },
-                supportingContent = (stringResource(R.string.custom_help_pick_files_hint))?.takeIf { it.isNotBlank() }?.let { sub ->
-                    {
+            Column {
+                ListItem(
+                    headlineContent = {
                         Text(
-                            text = sub,
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            text = stringResource(R.string.select_file),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontWeight = FontWeight.Medium,
                             ),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
-                    }
-                },
-                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                modifier = Modifier.clickable(onClick = onSelectFile),
-            )
-            HorizontalDivider()
-            ListItem(
-                headlineContent = {
-                    Text(
-                        text = stringResource(R.string.select_folder),
-                        style = MaterialTheme.typography.bodyMedium.copy(
-                            color = MaterialTheme.colorScheme.onSurface,
-                            fontWeight = FontWeight.Medium,
-                        ),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                },
-                supportingContent = (stringResource(R.string.custom_help_pick_folder_hint))?.takeIf { it.isNotBlank() }?.let { sub ->
-                    {
+                    },
+                    supportingContent = (stringResource(R.string.custom_help_pick_files_hint))?.takeIf { it.isNotBlank() }?.let { sub ->
+                        {
+                            Text(
+                                text = sub,
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    },
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                    modifier = Modifier.clickable(onClick = onSelectFile),
+                )
+                HorizontalDivider()
+                ListItem(
+                    headlineContent = {
                         Text(
-                            text = sub,
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            text = stringResource(R.string.select_folder),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontWeight = FontWeight.Medium,
                             ),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
-                    }
-                },
-                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                modifier = Modifier.clickable(onClick = onSelectFolder),
-            )
+                    },
+                    supportingContent = (stringResource(R.string.custom_help_pick_folder_hint))?.takeIf { it.isNotBlank() }?.let { sub ->
+                        {
+                            Text(
+                                text = sub,
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    },
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                    modifier = Modifier.clickable(onClick = onSelectFolder),
+                )
+            }
         },
         confirmButton = {
             TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.cancel)) }

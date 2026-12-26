@@ -523,15 +523,17 @@ private fun ImportBookDialogs(
                     Text(text = stringResource(R.string.import_file_name), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
                 },
                 text = {
-                    Text(
-                        text = stringResource(R.string.import_file_name_tip),
-                        style = MaterialTheme.typography.bodyMedium.copy(
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            fontFamily = fonts.body,
-                        ),
-                    )
-                    Spacer(modifier = Modifier.height(AppSpacing.md))
-                    M3Input(value = jsText, onValueChange = { jsText = it }, placeholder = "js")
+                    Column {
+                        Text(
+                            text = stringResource(R.string.import_file_name_tip),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                fontFamily = fonts.body,
+                            ),
+                        )
+                        Spacer(modifier = Modifier.height(AppSpacing.md))
+                        M3Input(value = jsText, onValueChange = { jsText = it }, placeholder = "js")
+                    }
                 },
                 dismissButton = {
                     TextButton(onClick = actions.onDismissDialog) {

@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -1103,25 +1104,27 @@ class BookInfoActivity :
                     Text(text = stringResource(R.string.draw), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
                 },
                 text = {
-                    Text(
-                        text = stringResource(R.string.sure_del),
-                        style = MaterialTheme.typography.bodyMedium.copy(
-                            color = MaterialTheme.colorScheme.onSurface,
-                            fontFamily = LocalAppFonts.current.body,
-                        ),
-                    )
-                    if (bookToDelete.isLocal) {
-                        Spacer(modifier = Modifier.height(AppSpacing.md))
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Checkbox(checked = deleteFile, onCheckedChange = { deleteFile = it })
-                            Spacer(modifier = Modifier.width(AppSpacing.sm))
-                            Text(
-                                text = stringResource(R.string.delete_book_file),
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    fontFamily = LocalAppFonts.current.body,
-                                ),
-                            )
+                    Column {
+                        Text(
+                            text = stringResource(R.string.sure_del),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontFamily = LocalAppFonts.current.body,
+                            ),
+                        )
+                        if (bookToDelete.isLocal) {
+                            Spacer(modifier = Modifier.height(AppSpacing.md))
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Checkbox(checked = deleteFile, onCheckedChange = { deleteFile = it })
+                                Spacer(modifier = Modifier.width(AppSpacing.sm))
+                                Text(
+                                    text = stringResource(R.string.delete_book_file),
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        fontFamily = LocalAppFonts.current.body,
+                                    ),
+                                )
+                            }
                         }
                     }
                 },
