@@ -722,35 +722,42 @@ private fun SpeedDialog(
             Text(text = stringResource(R.string.read_aloud_speed), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
         },
         text = {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Checkbox(checked = followSystem, onCheckedChange = {
-                    followSystem = it
-                    if (it) value = state.defaultSpeed
-                })
+            Column {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Checkbox(checked = followSystem, onCheckedChange = {
+                        followSystem = it
+                        if (it) value = state.defaultSpeed
+                    })
+                    Text(
+                        text = stringResource(R.string.flow_sys),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontFamily = LocalAppFonts.current.body,
+                        ),
+                        modifier = Modifier.padding(start = AppSpacing.sm),
+                    )
+                }
                 Text(
-                    text = stringResource(R.string.flow_sys),
-                    style = MaterialTheme.typography.bodyMedium.copy(
+                    text = "${(value + 5) / 10f}x",
+                    style = MaterialTheme.typography.titleMedium.copy(
                         color = MaterialTheme.colorScheme.onSurface,
                         fontFamily = LocalAppFonts.current.body,
+                        textAlign = TextAlign.Center,
                     ),
-                    modifier = Modifier.padding(start = AppSpacing.sm),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = AppSpacing.md),
+                )
+                Slider(
+                    value = value.coerceIn(0, ReadAloudSpeedMax).toFloat(),
+                    onValueChange = { value = it.roundToInt() },
+                    valueRange = 0f..ReadAloudSpeedMax.toFloat(),
+                    enabled = !followSystem,
                 )
             }
-            Text(
-                text = "${(value + 5) / 10f}x",
-                style = MaterialTheme.typography.titleMedium.copy(
-                    color = MaterialTheme.colorScheme.onSurface,
-                    fontFamily = LocalAppFonts.current.body,
-                    textAlign = TextAlign.Center,
-                ),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = AppSpacing.md),
-            )
-            Slider(value = value.coerceIn(0, ReadAloudSpeedMax).toFloat(), onValueChange = { value = it.roundToInt() }, valueRange = 0f..ReadAloudSpeedMax.toFloat(), enabled = !followSystem)
         },
         dismissButton = {
             TextButton(onClick = actions.onDismissDialog) {

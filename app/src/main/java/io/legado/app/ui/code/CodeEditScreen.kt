@@ -485,66 +485,68 @@ private fun SwitchRuleDialog(state: CodeEditUiState, actions: CodeEditActions) {
             Text(text = stringResource(R.string.switch_rule), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
         },
         text = {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
-            ) {
-                for (tab in tabs) {
-                    FilterChip(
-                        selected = tab.key == state.switchTabKey,
-                        onClick = { actions.onSwitchTab(tab.key) },
-                        border = null,
-                        label = { Text(text = tab.label(context), style = MaterialTheme.typography.labelMedium, maxLines = 1) },
-                    )
+            Column {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
+                ) {
+                    for (tab in tabs) {
+                        FilterChip(
+                            selected = tab.key == state.switchTabKey,
+                            onClick = { actions.onSwitchTab(tab.key) },
+                            border = null,
+                            label = { Text(text = tab.label(context), style = MaterialTheme.typography.labelMedium, maxLines = 1) },
+                        )
+                    }
                 }
-            }
-            Spacer(modifier = Modifier.height(AppSpacing.md))
-            Text(
-                text = stringResource(R.string.select_field),
-                style = MaterialTheme.typography.bodySmall.copy(
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontFamily = LocalAppFonts.current.body,
-                ),
-            )
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(max = 320.dp)
-                    .verticalScroll(rememberScrollState()),
-            ) {
-                // 普通 for 而不是 forEach：后者的 inline lambda 不是 composable，里面调
-                // @Composable 组件会编译不过
-                for (field in fields) {
-                    ListItem(
-                        headlineContent = {
-                            Text(
-                                text = field.label(context),
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontWeight = FontWeight.Medium,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
-                        trailingContent = {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(
-                                    imageVector = Icons.Outlined.ChevronRight,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(AppIcons.sm),
+                Spacer(modifier = Modifier.height(AppSpacing.md))
+                Text(
+                    text = stringResource(R.string.select_field),
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontFamily = LocalAppFonts.current.body,
+                    ),
+                )
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 320.dp)
+                        .verticalScroll(rememberScrollState()),
+                ) {
+                    // 普通 for 而不是 forEach：后者的 inline lambda 不是 composable，里面调
+                    // @Composable 组件会编译不过
+                    for (field in fields) {
+                        ListItem(
+                            headlineContent = {
+                                Text(
+                                    text = field.label(context),
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        fontWeight = FontWeight.Medium,
+                                    ),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
                                 )
-                            }
-                        },
-                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clickable(
-                            enabled = true,
-                            onClick = { actions.onSwitchField(state.switchTabKey, field.key) },
-                        ),
-                    )
+                            },
+                            trailingContent = {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(
+                                        imageVector = Icons.Outlined.ChevronRight,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.size(AppIcons.sm),
+                                    )
+                                }
+                            },
+                            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                            modifier = Modifier.clickable(
+                                enabled = true,
+                                onClick = { actions.onSwitchField(state.switchTabKey, field.key) },
+                            ),
+                        )
+                    }
                 }
             }
         },

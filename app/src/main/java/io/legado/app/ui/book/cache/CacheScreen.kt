@@ -538,17 +538,19 @@ private fun CacheTextInputDialog(
             Text(text = title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
         },
         text = {
-            if (message != null) {
-                Text(
-                    text = message,
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontFamily = fonts.body,
-                    ),
-                )
-                Spacer(modifier = Modifier.height(AppSpacing.md))
+            Column {
+                if (message != null) {
+                    Text(
+                        text = message,
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontFamily = fonts.body,
+                        ),
+                    )
+                    Spacer(modifier = Modifier.height(AppSpacing.md))
+                }
+                M3Input(value = text, onValueChange = { text = it }, placeholder = placeholder)
             }
-            M3Input(value = text, onValueChange = { text = it }, placeholder = placeholder)
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {

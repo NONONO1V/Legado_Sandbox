@@ -563,20 +563,40 @@ private fun FontSizeDialog(
             Text(text = stringResource(R.string.search_progress_font_size), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
         },
         text = {
-            Text(
-                text = stringResource(R.string.current_value, value.roundToInt()),
-                modifier = Modifier.fillMaxWidth(),
-                style = MaterialTheme.typography.bodyMedium.copy(
-                    color = MaterialTheme.colorScheme.onSurface,
-                    fontFamily = LocalAppFonts.current.body,
-                    textAlign = TextAlign.Center,
-                ),
-            )
-            Slider(value = value, onValueChange = { value = it }, modifier = Modifier.padding(vertical = AppSpacing.md), valueRange = FontSizeMin.toFloat()..FontSizeMax.toFloat(), steps = FontSizeMax - FontSizeMin - 1)
-            TextButton(onClick = {
-                value = FontSizeDefault.toFloat()
-                actions.onResetFontSize()
-            }) { Text(text = stringResource(R.string.reset_default)) }
+            // AlertDialog 的 text 是独立槽位（内部 Box 承载），多个直接子元素会重叠，需显式 Column
+            Column {
+                Text(
+                    text = stringResource(R.string.current_value, value.roundToInt()),
+                    modifier = Modifier.fillMaxWidth(),
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        color = MaterialTheme.colorScheme.onSurface,
+                        fontFamily = LocalAppFonts.current.body,
+                        textAlign = TextAlign.Center,
+                    ),
+                )
+                Slider(
+                    value = value,
+                    onValueChange = { value = it },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = AppSpacing.sm),
+                    valueRange = FontSizeMin.toFloat()..FontSizeMax.toFloat(),
+                    steps = FontSizeMax - FontSizeMin - 1,
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End,
+                ) {
+                    TextButton(
+                        onClick = {
+                            value = FontSizeDefault.toFloat()
+                            actions.onResetFontSize()
+                        },
+                    ) {
+                        Text(text = stringResource(R.string.reset_default))
+                    }
+                }
+            }
         },
         dismissButton = {
             TextButton(onClick = actions.onDismissDialog) {
