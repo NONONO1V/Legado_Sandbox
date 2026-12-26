@@ -17,8 +17,8 @@ object AiContextCompactor {
     private const val MAX_PER_MESSAGE_CHARS = 4_000
 
     private val SUMMARY_INSTRUCTION = """
-你是书源调试对话的摘要器。把用户提供的历史对话压缩为简洁事实清单，重点保留：
-书源名称与 URL、已确认的规则字段与表达式、调试结论、报错要点、尚未解决的问题。
+你是 Legado 阅读器 AI 助手的对话摘要器。把用户提供的历史对话压缩为简洁事实清单，重点保留：
+涉及的书源、书籍、分组、标签名称与标识、已确认的修改与操作结果、调试结论、报错要点、尚未解决的问题。
 只输出事实条目，不要输出建议、寒暄或解释，不超过 600 字。
 """.trimIndent()
 

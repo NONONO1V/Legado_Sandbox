@@ -45,7 +45,7 @@ data class AiAssistantUiState(
     val contextUsage: String = "",
     /** 用户指定的本地书源；为空表示不限定 */
     val targetedSource: AiSourceRef? = null,
-    /** 完全信任模式：跳过工具调用本地确认，白名单与删除类工具限制仍生效 */
+    /** 完全信任模式：跳过全部工具调用本地确认（含写入与删除），且不设工具轮次上限 */
     val trustedMode: Boolean = false,
     /** 多会话历史索引与当前会话 */
     val sessions: List<AiChatSession> = emptyList(),
@@ -54,10 +54,11 @@ data class AiAssistantUiState(
 )
 
 /**
- * AI 书源助手状态机。
+ * AI 助手状态机。
  *
  * 模型通过 OpenAI 兼容 `tool_calls` 协议请求工具，工具经 [McpToolBridge] 在进程内调用
- * 原生 MCP 内核；写与调试类工具执行前挂起并等待本地确认。
+ * 原生 MCP 内核；全部已启用 MCP 工具均开放，写、删除与调试类工具执行前挂起并等待本地确认。
+ * 系统提示词按任务域（书源 / 书架及通用）选择，避免书源专属约束干扰书架整理等请求。
  */
 class AiSourceAssistantViewModel(application: Application) : BaseViewModel(application) {
 
@@ -121,10 +122,7 @@ class AiSourceAssistantViewModel(application: Application) : BaseViewModel(appli
 
     fun selectSource(source: AiSourceRef?) {
         _uiState.update { it.copy(targetedSource = source) }
-        val index = messages.indexOfFirst { it.role == "system" }
-        if (index >= 0) {
-            messages[index] = AiChatMessage(role = "system", content = buildSystemPrompt(source))
-        }
+        refreshSystemPrompt()
         _uiState.update { it.copy(contextUsage = contextUsageText()) }
         persistCurrent()
     }
@@ -218,13 +216,6 @@ class AiSourceAssistantViewModel(application: Application) : BaseViewModel(appli
     ) {
         val restored = transcript?.messages.orEmpty().toMutableList()
         val targeted = transcript?.targetedSource
-        val prompt = buildSystemPrompt(targeted)
-        val systemIndex = restored.indexOfFirst { it.role == "system" }
-        if (systemIndex >= 0) {
-            restored[systemIndex] = AiChatMessage(role = "system", content = prompt)
-        } else {
-            restored.add(0, AiChatMessage(role = "system", content = prompt))
-        }
         messages.clear()
         messages.addAll(restored)
         _uiState.update {
@@ -235,9 +226,10 @@ class AiSourceAssistantViewModel(application: Application) : BaseViewModel(appli
                 sessions = sessions,
                 activeSessionId = id,
                 targetedSource = targeted,
-                contextUsage = contextUsageText(),
             )
         }
+        refreshSystemPrompt()
+        _uiState.update { it.copy(contextUsage = contextUsageText()) }
     }
 
     private fun persistCurrent() {
@@ -325,6 +317,7 @@ class AiSourceAssistantViewModel(application: Application) : BaseViewModel(appli
             startNewSession(text)
         }
         messages.add(AiChatMessage(role = "user", content = text))
+        refreshSystemPrompt()
         _uiState.update {
             it.copy(
                 entries = it.entries + AiAssistantEntry(role = "user", text = text),
@@ -378,11 +371,12 @@ class AiSourceAssistantViewModel(application: Application) : BaseViewModel(appli
         model: String,
         targetedSource: AiSourceRef?,
     ) {
-        if (messages.none { it.role == "system" }) {
-            messages.add(0, AiChatMessage(role = "system", content = buildSystemPrompt(targetedSource)))
-        }
+        if (messages.none { it.role == "system" }) refreshSystemPrompt()
         if (tools.isEmpty()) tools = McpToolBridge.toolDefinitions()
-        repeat(MAX_TOOL_ROUNDS) {
+        // 信任模式不设工具轮次上限；普通模式保留上限以防模型陷入工具调用死循环。
+        var rounds = 0
+        while (rounds < MAX_TOOL_ROUNDS || _uiState.value.trustedMode) {
+            rounds++
             val compacted = AiContextCompactor.compactIfNeeded(provider, model, messages)
             if (compacted) {
                 _uiState.update {
@@ -473,13 +467,15 @@ class AiSourceAssistantViewModel(application: Application) : BaseViewModel(appli
             }
             persistCurrent()
         }
-        _uiState.update {
-            it.copy(
-                entries = it.entries + AiAssistantEntry(
-                    role = "assistant",
-                    text = context.getString(R.string.ai_round_limit, MAX_TOOL_ROUNDS),
-                ),
-            )
+        if (rounds >= MAX_TOOL_ROUNDS && !_uiState.value.trustedMode) {
+            _uiState.update {
+                it.copy(
+                    entries = it.entries + AiAssistantEntry(
+                        role = "assistant",
+                        text = context.getString(R.string.ai_round_limit, MAX_TOOL_ROUNDS),
+                    ),
+                )
+            }
         }
     }
 
@@ -496,30 +492,82 @@ class AiSourceAssistantViewModel(application: Application) : BaseViewModel(appli
         }
     }
 
-    private fun buildSystemPrompt(source: AiSourceRef? = _uiState.value.targetedSource): String =
-        buildString {
-            append("你是 Legado 阅读器的书源编写与调试助手。")
-            append("请使用提供的 MCP 工具读取现有书源、保存书源、执行搜索与发现调试，根据调试日志迭代修正规则。")
-            append("保存书源前先使用 book_source_get 读取同源，避免覆盖已有字段；")
-            append("书源 JSON 字段必须严格遵循下方 schema；")
-            append("不要调用删除类工具。回答使用简洁中文。\n\n")
-            append("读取大书源规则：book_source_get 默认不内联 jsLib 等超过 32K 字符的大字段，")
-            append("会在 large_fields 中给出字段名与字符数；需要读取或修改这些字段时，")
-            append("必须用 field=<字段名>、offset、max_chars 分页拉取，直到 next_offset 为 null，")
-            append("并用 sha256 与 total_chars 校验完整。未读全大字段前不要调用 book_source_save 覆盖原书源，")
-            append("否则会截断丢失内容。\n\n")
-            if (source != null) {
-                append("当前已指定本地书源：").append(source.name)
-                    .append("（").append(source.url).append("，")
-                    .append(if (source.enabled) "已启用" else "已停用")
-                if (!source.group.isNullOrBlank()) append("，分组：").append(source.group)
-                append("）。")
-                append("本轮对话读取、修改、调试书源时默认针对此书源；")
-                append("调用 book_source_save 时须保持 bookSourceUrl 与指定书源一致，除非用户明确要求另建书源。\n\n")
-            }
-            append("书源字段说明：\n")
-            append(McpToolBridge.bookSourceSchema())
+    private enum class AiTaskDomain { BOOK_SOURCE, BOOKSHELF }
+
+    /** 根据最近一条用户输入与已选书源判断任务域，决定系统提示词的角色与约束。 */
+    private fun detectTaskDomain(text: String, targetedSource: AiSourceRef?): AiTaskDomain {
+        val lower = text.lowercase()
+        val bookshelfHits = listOf(
+            "书架", "标签", "书签", "阅读记录", "换源", "书单", "归类",
+            "bookshelf", "shelf", "bookmark", "tag",
+        ).count { it in lower }
+        val sourceHits = listOf(
+            "书源", "规则", "jslib", "搜索接口", "目录", "正文",
+            "book_source", "rulesearch", "rulecontent", "rulebookinfo",
+        ).count { it in lower }
+        return when {
+            bookshelfHits > 0 && sourceHits == 0 -> AiTaskDomain.BOOKSHELF
+            sourceHits > 0 -> AiTaskDomain.BOOK_SOURCE
+            targetedSource != null -> AiTaskDomain.BOOK_SOURCE
+            else -> AiTaskDomain.BOOKSHELF
         }
+    }
+
+    /** 按当前任务域刷新首条 system 消息；用户消息无法改写或关闭系统约束。 */
+    private fun refreshSystemPrompt() {
+        val latestUser = messages.lastOrNull { it.role == "user" }?.content.orEmpty()
+        val source = _uiState.value.targetedSource
+        val prompt = buildSystemPrompt(source, detectTaskDomain(latestUser, source))
+        val index = messages.indexOfFirst { it.role == "system" }
+        if (index >= 0) {
+            messages[index] = AiChatMessage(role = "system", content = prompt)
+        } else {
+            messages.add(0, AiChatMessage(role = "system", content = prompt))
+        }
+    }
+
+    private fun buildSystemPrompt(
+        source: AiSourceRef?,
+        domain: AiTaskDomain,
+    ): String = when (domain) {
+        AiTaskDomain.BOOK_SOURCE -> buildBookSourcePrompt(source)
+        AiTaskDomain.BOOKSHELF -> buildBookshelfPrompt()
+    }
+
+    private fun buildBookSourcePrompt(source: AiSourceRef?): String = buildString {
+        append("你是 Legado 阅读器的书源编写与调试助手。")
+        append("请使用提供的 MCP 工具读取现有书源、保存书源、执行搜索与发现调试，根据调试日志迭代修正规则。")
+        append("保存书源前先使用 book_source_get 读取同源，避免覆盖已有字段；")
+        append("书源 JSON 字段必须严格遵循下方 schema；")
+        append("全部已启用的 MCP 工具均可使用，写入、删除与调试类工具执行前会请求本地确认，须先核对影响范围。")
+        append("回答使用简洁中文。\n\n")
+        append("读取大书源规则：book_source_get 默认不内联 jsLib 等超过 32K 字符的大字段，")
+        append("会在 large_fields 中给出字段名与字符数；需要读取或修改这些字段时，")
+        append("必须用 field=<字段名>、offset、max_chars 分页拉取，直到 next_offset 为 null，")
+        append("并用 sha256 与 total_chars 校验完整。未读全大字段前不要调用 book_source_save 覆盖原书源，")
+        append("否则会截断丢失内容。\n\n")
+        if (source != null) {
+            append("当前已指定本地书源：").append(source.name)
+                .append("（").append(source.url).append("，")
+                .append(if (source.enabled) "已启用" else "已停用")
+            if (!source.group.isNullOrBlank()) append("，分组：").append(source.group)
+            append("）。")
+            append("本轮对话读取、修改、调试书源时默认针对此书源；")
+            append("调用 book_source_save 时须保持 bookSourceUrl 与指定书源一致，除非用户明确要求另建书源。\n\n")
+        }
+        append("书源字段说明：\n")
+        append(McpToolBridge.bookSourceSchema())
+    }
+
+    private fun buildBookshelfPrompt(): String = buildString {
+        append("你是 Legado 阅读器的书架与阅读数据助手。")
+        append("请使用提供的 MCP 工具读取并整理书架：查询书籍、自定义分组、标签、书签、阅读记录与缓存，")
+        append("按用户需求创建或调整分组与标签、归类书籍、维护书签与阅读记录。")
+        append("全部已启用的 MCP 工具均可使用（含书源、订阅、设置与调试工具）；")
+        append("修改前先读取现状并核对目标范围，写入、删除与清理类工具执行前会请求本地确认（完全信任模式视为已授权）。")
+        append("回答使用简洁中文。\n\n")
+        append("用户没有指定书源时，不要默认把请求理解为书源规则编辑。")
+    }
 
     private fun contextUsageText(): String {
         val used = AiContextSettings.estimateTokens(messages)

@@ -708,7 +708,14 @@ class AiSourceAssistantActivity : BaseComposeActivity() {
         "book_source_set_enabled" -> stringResource(R.string.ai_tool_label_enabled)
         "book_source_debug" -> stringResource(R.string.ai_tool_label_debug)
         "book_search" -> stringResource(R.string.ai_tool_label_search)
-        else -> name
+        else -> when {
+            name.endsWith("_delete") || name.endsWith("_clear") ->
+                stringResource(R.string.ai_tool_label_delete)
+            name.startsWith("bookshelf_") -> stringResource(R.string.ai_tool_label_bookshelf)
+            name.startsWith("rss_") -> stringResource(R.string.ai_tool_label_rss)
+            name.startsWith("settings_") -> stringResource(R.string.ai_tool_label_settings)
+            else -> name
+        }
     }
 
     @Composable
@@ -1149,9 +1156,11 @@ class AiSourceAssistantActivity : BaseComposeActivity() {
     @Composable
     private fun ConfirmDialog(pending: PendingToolConfirmation, onResult: (Boolean) -> Unit) {
         val message = when (pending.toolName) {
-            "book_source_save" -> stringResource(R.string.ai_confirm_write_message, pending.description)
             "book_source_debug", "book_search" -> stringResource(R.string.ai_confirm_debug_message)
-            else -> stringResource(R.string.ai_tool_call, pending.toolName)
+            else -> stringResource(
+                R.string.ai_confirm_write_message,
+                pending.description.ifBlank { pending.toolName },
+            )
         }
         M3Dialog(
             show = true,

@@ -14,8 +14,8 @@ import kotlinx.coroutines.withContext
  * App 内 AI 与原生 MCP 内核之间的进程内桥接。
  *
  * 直接调用 [McpServer.handleJsonRpc]，不启动 HTTP 监听，也不开放局域网端口。
- * 工具集按白名单收敛：读工具可直接执行，写与调试工具必须经本地确认回调放行；
- * 删除类与清理类工具不向模型开放。
+ * MCP 工具全开放：所有已注册且已启用的工具均向模型提供；读工具直接执行，
+ * 写、删除、清理与调试类工具必须经本地确认回调放行。
  */
 object McpToolBridge {
 
@@ -32,46 +32,113 @@ object McpToolBridge {
     /** 仅用于去除 MCP 传输层的缩进空白，不改变字段内容；独立实例避免受全局 GSON 的美化配置影响。 */
     private val COMPACT_GSON = GsonBuilder().disableHtmlEscaping().create()
 
+    /** 只读工具：直接执行；其余工具（含写入、删除、清理与调试）一律需本地确认。 */
     private val READ_TOOLS = setOf(
+        "legado_ping",
+        "legado_get_api_summary",
         "book_source_list",
         "book_source_stats_get",
         "book_source_get",
         "book_source_explore_kinds_get",
+        "explore_source_list",
         "explore_books",
         "explore_book_info",
+        "rss_source_list",
+        "rss_source_stats_get",
+        "rss_source_get",
+        "rss_source_categories",
+        "rss_article_list",
+        "rss_article_get",
+        "rss_article_content_get",
+        "rss_star_list",
+        "rss_star_get",
+        "rss_read_record_list",
+        "rss_read_record_get",
+        "rss_rule_subscription_list",
+        "rss_rule_subscription_get",
+        "bookshelf_stats_get",
+        "bookshelf_book_list",
+        "bookshelf_book_get",
+        "bookshelf_current_book_get",
+        "bookshelf_group_list",
+        "bookshelf_group_get",
+        "bookshelf_chapter_list",
+        "bookshelf_chapter_content_get",
+        "bookshelf_text_window_get",
+        "bookshelf_chapter_snippets_get",
+        "bookshelf_text_search",
+        "bookshelf_cache_status_get",
+        "bookshelf_bookmark_list",
+        "bookshelf_bookmark_get",
+        "bookshelf_read_record_list",
+        "bookshelf_read_record_get",
+        "bookshelf_search",
+        "bookshelf_book_sources_get",
+        "bookshelf_change_source_preview",
+        "bookshelf_replace_rule_list",
+        "bookshelf_replace_rule_get",
+        "bookshelf_tag_list",
+        "bookshelf_tag_stats_get",
+        "bookshelf_tag_get",
+        "bookshelf_book_tags_get",
+        "bookshelf_smart_tag_list",
+        "settings_rule_stats_get",
+        "settings_txt_toc_rule_list",
+        "settings_txt_toc_rule_get",
+        "settings_replace_rule_list",
+        "settings_replace_rule_get",
+        "settings_dict_rule_list",
+        "settings_dict_rule_get",
         "network_log_list",
         "network_log_get",
         "debug_log_list",
         "debug_log_get",
     )
 
-    /** 需要用户确认后才执行的工具。 */
-    private val CONFIRM_TOOLS = setOf(
-        "book_source_save",
-        "book_source_set_enabled",
-        "book_source_debug",
-        "book_search",
-    )
-
-    private val ALLOWED_TOOLS = READ_TOOLS + CONFIRM_TOOLS
-
-    /** 返回开放给模型的工具 schema，直接取自 McpServer 的 `tools/list` 权威清单。 */
+    /** 返回全部已启用 MCP 工具 schema，直接取自 McpServer 的 `tools/list` 权威清单。 */
     fun toolDefinitions(): List<JsonObject> {
         val payload = """{"jsonrpc":"2.0","id":1,"method":"tools/list"}"""
         val response = McpServer.handleJsonRpc(payload)?.asJsonObject ?: return emptyList()
         val tools = response.get("result")?.asJsonObject
             ?.get("tools")?.takeIf { it.isJsonArray }?.asJsonArray ?: return emptyList()
-        return tools.filterIsInstance<JsonObject>().filter { it.get("name")?.asString in ALLOWED_TOOLS }
+        return tools.filterIsInstance<JsonObject>()
     }
 
-    /** 供确认弹窗展示的简要描述。 */
-    fun describeCall(name: String, arguments: JsonObject): String = when (name) {
-        "book_source_save" -> arguments.get("source")?.asJsonObject
-            ?.get("bookSourceName")?.asString?.takeIf { it.isNotBlank() }
-            ?: arguments.get("source")?.asJsonObject
-                ?.get("bookSourceUrl")?.asString.orEmpty()
-        "book_source_debug" -> arguments.get("key")?.asString.orEmpty()
-        else -> name
+    /** 供确认弹窗展示的简要描述，覆盖各模块的命名对象与常见标识字段。 */
+    fun describeCall(name: String, arguments: JsonObject): String {
+        val objectKeys = listOf(
+            "source", "group", "tag", "book", "rule", "bookmark", "record", "rss", "feed",
+        )
+        val nameKeys = listOf(
+            "bookSourceName", "name", "bookName", "groupName", "tagName", "title",
+            "bookSourceUrl", "bookUrl", "url", "sourceUrl",
+        )
+        val nested = objectKeys.mapNotNull { key -> arguments.get(key)?.asJsonObjectOrNull() }
+            .mapNotNull { obj -> nameKeys.firstNotNullOfOrNull { key -> obj.string(key) } }
+            .firstOrNull()
+        val directKeys = nameKeys + listOf(
+            "group_names", "group_ids", "tag_names", "tag_ids", "book_urls", "book_names",
+            "key", "id",
+        )
+        val target = nested ?: directKeys.firstNotNullOfOrNull { key -> arguments.string(key) }
+        val detail = target?.take(80)?.let { "「$it」" }.orEmpty()
+        return "$name$detail".take(120)
+    }
+
+    private fun JsonElement.asJsonObjectOrNull(): JsonObject? =
+        takeIf { it.isJsonObject }?.asJsonObject
+
+    private fun JsonObject.string(key: String): String? {
+        val element = get(key) ?: return null
+        if (element.isJsonPrimitive && element.asJsonPrimitive.isString) {
+            return element.asString.takeIf { it.isNotBlank() }
+        }
+        if (element.isJsonArray) {
+            return element.asJsonArray.mapNotNull { item ->
+                item.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isString }?.asString
+            }.filter { it.isNotBlank() }.joinToString("、").takeIf { it.isNotBlank() }
+        }
+        return null
     }
 
     suspend fun call(
@@ -79,24 +146,20 @@ object McpToolBridge {
         arguments: JsonObject,
         confirm: suspend (toolName: String, description: String) -> Boolean,
     ): String = withContext(IO) {
-        if (name !in ALLOWED_TOOLS) {
-            """{"ok":false,"error":"Tool not allowed: $name"}"""
-        } else {
-            if (name in CONFIRM_TOOLS && !confirm(name, describeCall(name, arguments))) {
-                return@withContext """{"ok":false,"error":"User denied tool: $name"}"""
-            }
-            val request = JsonObject().apply {
-                addProperty("jsonrpc", "2.0")
-                addProperty("id", 1)
-                addProperty("method", "tools/call")
-                add("params", JsonObject().apply {
-                    addProperty("name", name)
-                    add("arguments", arguments)
-                })
-            }
-            val response = McpServer.handleJsonRpc(request.toString())
-            extractText(response)
+        if (name !in READ_TOOLS && !confirm(name, describeCall(name, arguments))) {
+            return@withContext """{"ok":false,"error":"User denied tool: $name"}"""
         }
+        val request = JsonObject().apply {
+            addProperty("jsonrpc", "2.0")
+            addProperty("id", 1)
+            addProperty("method", "tools/call")
+            add("params", JsonObject().apply {
+                addProperty("name", name)
+                add("arguments", arguments)
+            })
+        }
+        val response = McpServer.handleJsonRpc(request.toString())
+        extractText(response)
     }
 
     private fun extractText(response: JsonElement?): String {
@@ -179,18 +242,13 @@ object McpToolBridge {
         }
     }
 
-    /** 测试与诊断用的工具名集合快照。 */
-    fun allowedToolNames(): Set<String> = ALLOWED_TOOLS.toSet()
+    /** 当前开放给模型的工具名集合快照（来自 MCP 权威清单）。 */
+    fun allowedToolNames(): Set<String> =
+        toolDefinitions().mapNotNull { it.get("name")?.asString }.toSet()
 
-    /**
-     * 白名单工具依赖但当前被关闭的 MCP 模块。
-     *
-     * 依赖集合从 [ALLOWED_TOOLS] 反查 [McpToolCatalog]，避免模块开关增删后与这里脱节。
-     */
-    fun disabledRequiredModules(): List<McpToolModule> {
-        val requiredIds = ALLOWED_TOOLS.mapNotNull { McpToolCatalog.moduleOf(it)?.id }.toSet()
-        return McpToolCatalog.modules.filter { it.id in requiredIds && !McpServer.isModuleEnabled(it.id) }
-    }
+    /** 当前被关闭的 MCP 模块；全开放下任一模块关闭都会减少模型可用工具。 */
+    fun disabledRequiredModules(): List<McpToolModule> =
+        McpToolCatalog.modules.filter { !McpServer.isModuleEnabled(it.id) }
 
     /** 读取书源字段说明资源，作为系统提示词上下文注入，减少模型臆造字段。 */
     fun bookSourceSchema(): String {
