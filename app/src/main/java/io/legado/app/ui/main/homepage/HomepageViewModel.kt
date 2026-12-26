@@ -8,6 +8,7 @@ import io.legado.app.base.BaseViewModel
 import io.legado.app.data.appDb
 import io.legado.app.data.entities.BookSource
 import io.legado.app.data.entities.BookSourceExploreLite
+import io.legado.app.data.entities.RssArticle
 import io.legado.app.data.entities.RssSource
 import io.legado.app.data.entities.SearchBook
 import io.legado.app.data.repository.HomepageModulesRepository
@@ -21,6 +22,7 @@ import io.legado.app.domain.usecase.AddToBookshelfUseCase
 import io.legado.app.domain.usecase.ExploreBooksUseCase
 import io.legado.app.domain.usecase.SaveSearchBooksUseCase
 import io.legado.app.help.book.BookshelfMatcher
+import io.legado.app.model.blockrule.BlockRuleStore
 import io.legado.app.data.entities.rule.ExploreKind
 import io.legado.app.help.source.exploreKinds
 import io.legado.app.help.source.sortUrls
@@ -561,6 +563,15 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
         if (parsedIds.isNotEmpty()) gateway.deleteStale(source.bookSourceUrl, parsedIds.toList())
     }
 
+    /**
+     * 首页模块内容统一过屏蔽规则，口径与发现页 / 搜索页一致；
+     * 总开关 PreferKey.blockRuleEnabled 由 BlockRuleStore 内部判定。
+     * 过滤异常不阻断首页内容加载。
+     */
+    private fun applyBookBlockRules(books: List<SearchBook>, sourceUrl: String): List<SearchBook> = runCatching { BlockRuleStore.filterBooks(getApplication(), books, sourceUrl) }.getOrDefault(books)
+
+    private fun applyRssBlockRules(articles: List<RssArticle>, sourceUrl: String): List<RssArticle> = runCatching { BlockRuleStore.filterRssArticles(getApplication(), articles, sourceUrl) }.getOrDefault(articles)
+
     private fun loadModule(module: ModuleItem) {
         loadJobs[module.id]?.cancel()
         if (module.type == HomepageModuleType.ButtonGroup.key) {
@@ -623,9 +634,10 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
                     // 订阅源加载：获取文章列表
                     val sortUrl = module.url ?: rssSource.sourceUrl
                     val sortName = module.title.ifBlank { rssSource.sourceName }
-                    val (articles, _) = withContext(Dispatchers.IO) {
+                    val (rawArticles, _) = withContext(Dispatchers.IO) {
                         Rss.getArticlesAwait(sortName, sortUrl, rssSource, page = 1)
                     }
+                    val articles = applyRssBlockRules(rawArticles, rssSource.sourceUrl)
                     // 转换为 SearchBook 以复用现有 UI
                     val books = articles.map { article ->
                         // 描述规则：去除 HTML 标签得到纯文本
@@ -658,7 +670,8 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
                         args = module.args,
                         page = 1,
                     )
-                    result.books to result.hasMore
+                    val filteredBooks = applyBookBlockRules(result.books, module.sourceUrl)
+                    filteredBooks to (result.hasMore && filteredBooks.isNotEmpty())
                 }
             }.onSuccess { (books, hasMore) ->
                 _moduleContentStates.update {
@@ -707,7 +720,9 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
                     moduleUrl = effectiveUrl,
                     args = module.args,
                     page = nextPage,
-                )
+                ).let { result ->
+                    result.copy(books = applyBookBlockRules(result.books, module.sourceUrl))
+                }
             }.onSuccess { result ->
                 _moduleContentStates.update { states ->
                     val lastState = states[globalId] as? ModuleLoadState.Loaded ?: return@update states
@@ -811,9 +826,10 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
         loadJobs[jobKey] = viewModelScope.launch {
             kotlin.runCatching {
                 val books = if (rssSource != null) {
-                    val (articles, _) = withContext(Dispatchers.IO) {
+                    val (rawArticles, _) = withContext(Dispatchers.IO) {
                         Rss.getArticlesAwait(title.ifBlank { rssSource.sourceName }, url, rssSource, page = page)
                     }
+                    val articles = applyRssBlockRules(rawArticles, rssSource.sourceUrl)
                     articles.map { article ->
                         SearchBook(
                             bookUrl = article.link,
@@ -833,7 +849,7 @@ class HomepageViewModel(application: Application) : BaseViewModel(application) {
                         args = null,
                         page = page,
                     )
-                    result.books
+                    applyBookBlockRules(result.books, sourceUrl)
                 }
                 books.map { book ->
                     HomepageBookItemUi(
