@@ -86,10 +86,9 @@ private val ParagraphSpacingRange = 0..20
 private val ToolButtonMinHeight = 32.dp
 
 /**
- * 工具按钮与浮层控件的底色混合系数：与阅读菜单 `MenuFab` 同口径，
- * `lerp(background, foreground, 0.1f)` 派生**实底**。不能用 `MaterialTheme.colorScheme.surfaceVariant`——
- * 阅读色板里的弱容器色带透明度，自定义阅读背景下会跳色；也不能用带 alpha
- * 的颜色，面板浮在正文上会显得没填色。
+ * 工具按钮与浮层控件的底色混合系数：`lerp(background, onSurface, 0.1f)` 派生**实底**，
+ * 与面板的 `surfaceContainerLow` 拉开层次，口径与阅读菜单 `MenuFab` 一致。
+ * 不用带 alpha 的颜色：面板浮在正文上，半透明会显得没填色。
  */
 private const val FloatingSurfaceMix = 0.1f
 
@@ -355,8 +354,8 @@ private fun ToolRow(
  * 与「简/繁」要**只**给选中的那个字染色。两个按钮走自绘、其余四个走原生按钮会出现
  * 两套圆角与内边距，所以六个统一用这一个。
  *
- * 重设计把「透明 + 描边」换成 `lerp(background, foreground, 0.1f)` 的实底，与阅读菜单
- * 的 `MenuFab` 同源；`heightIn(min = ToolButtonMinHeight)` 让按钮与面板内滑条行高同档。
+ * 重设计把「透明 + 描边」换成 `lerp(background, onSurface, 0.1f)` 的实底，与阅读菜单
+ * 的 `MenuFab` 同口径；`heightIn(min = ToolButtonMinHeight)` 让按钮与面板内滑条行高同档。
  * 内边距只留水平 4dp，垂直高度交给 minHeight，避免再出现 6dp 这种不在栅格上的旧 XML 残留值。
  */
 @Composable

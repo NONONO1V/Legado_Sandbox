@@ -20,16 +20,11 @@ import io.legado.app.base.BaseComposeDialogFragment
 import io.legado.app.constant.EventBus
 import io.legado.app.help.config.AppConfig
 import io.legado.app.help.config.ReadBookConfig
-import io.legado.app.lib.theme.bottomBackground
-import io.legado.app.lib.theme.getPrimaryTextColor
 import io.legado.app.model.ReadBook
 import io.legado.app.ui.book.read.ReadBookActivity
-import io.legado.app.ui.book.read.menu.readMenuColorScheme
 import io.legado.app.ui.font.FontSelectDialog
 import io.legado.app.ui.widget.components.M3ChoiceDialog
-import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.utils.ChineseUtils
-import io.legado.app.utils.ColorUtils
 import io.legado.app.utils.postEvent
 import io.legado.app.utils.showDialogFragment
 import androidx.compose.material3.AlertDialog
@@ -96,70 +91,61 @@ class ReadStyleDialog :
 
     @Composable
     override fun ComposeDialogContent() {
-        val context = LocalContext.current
-        // 底色取阅读页底部菜单色，不是主题色——与阅读菜单 / 朗读面板共用 readMenuColorScheme
-        val bg = remember(context) { context.bottomBackground }
-        val textColor = remember(context, bg) {
-            context.getPrimaryTextColor(ColorUtils.isColorLight(bg))
+        // 完全跟随应用主题色板：基类 BaseComposeDialogFragment 外层已套 LegadoTheme{}，
+        // 这里不再用 readMenuColorScheme 覆盖，抽屉底色、四条滑条与子弹层都随当前主题。
+        ReadStylePanel(
+            values = remember(version) { readValues() },
+            // 版本变化时取一份快照：configList 是可变 ArrayList，直接传引用时
+            // 「+」新增的项不会触发 LazyRow 重排
+            configs = remember(version) { ReadBookConfig.configList.toList() },
+            onDismiss = { dismiss() },
+            onFontWeightClick = { showFontWeight = true },
+            onFontClick = { showDialogFragment<FontSelectDialog>() },
+            onIndentClick = { picker = StylePicker.Indent },
+            onChineseClick = { picker = StylePicker.Chinese },
+            onPaddingClick = ::openPaddingConfig,
+            onTipClick = ::openTipConfig,
+            onTextSizeCommit = ::applyTextSize,
+            onLetterSpacingCommit = ::applyLetterSpacing,
+            onLineSpacingCommit = ::applyLineSpacing,
+            onParagraphSpacingCommit = ::applyParagraphSpacing,
+            onPageAnimSelect = ::applyPageAnim,
+            onShareLayoutChange = ::applyShareLayout,
+            onStyleClick = ::selectStyle,
+            onStyleLongClick = ::openStyleEditor,
+            onAddStyle = ::addStyle,
+        )
+        StylePickers(
+            current = picker,
+            onPick = ::onPickerPicked,
+            onDismiss = { picker = null },
+        )
+        if (showFontWeight) {
+            FontWeightSheet(
+                fineMode = AppConfig.textBoldMode == 1,
+                // 粗略模式存 0/1/2，精细模式存 100~900，同一个字段两种量纲
+                coarseValue = ReadBookConfig.textBold.coerceIn(0, 2),
+                textWeight = ReadBookConfig.textBold.coerceIn(100, 900),
+                titleWeight = ReadBookConfig.titleBold.takeIf { it in 100..900 } ?: 700,
+                onToggleMode = ::toggleFontWeightMode,
+                onCoarseChange = ::applyCoarseWeight,
+                onFineChange = ::applyFineWeight,
+                onDismiss = { showFontWeight = false },
+            )
         }
-        val menuScheme = readMenuColorScheme(bgColor = bg, textColor = textColor)
-        // 基类外层固定 LegadoTheme{} 用主题色，这里再包一层把色板换成阅读页配色，
-        // 面板、子弹层、缩略图文字都跟着变
-        LegadoTheme(colorScheme = menuScheme) {
-            ReadStylePanel(
-                values = remember(version) { readValues() },
-                // 版本变化时取一份快照：configList 是可变 ArrayList，直接传引用时
-                // 「+」新增的项不会触发 LazyRow 重排
-                configs = remember(version) { ReadBookConfig.configList.toList() },
-                onDismiss = { dismiss() },
-                onFontWeightClick = { showFontWeight = true },
-                onFontClick = { showDialogFragment<FontSelectDialog>() },
-                onIndentClick = { picker = StylePicker.Indent },
-                onChineseClick = { picker = StylePicker.Chinese },
-                onPaddingClick = ::openPaddingConfig,
-                onTipClick = ::openTipConfig,
-                onTextSizeCommit = ::applyTextSize,
-                onLetterSpacingCommit = ::applyLetterSpacing,
-                onLineSpacingCommit = ::applyLineSpacing,
-                onParagraphSpacingCommit = ::applyParagraphSpacing,
-                onPageAnimSelect = ::applyPageAnim,
-                onShareLayoutChange = ::applyShareLayout,
-                onStyleClick = ::selectStyle,
-                onStyleLongClick = ::openStyleEditor,
-                onAddStyle = ::addStyle,
+        weightTip?.let { tip ->
+            WeightTipDialog(
+                tip = tip,
+                onDismiss = { weightTip = null },
+                onConfirm = {
+                    weightTip = null
+                    // 首次开启：记住已提示过，再切模式。不支持机型只提示、不切
+                    if (tip == WeightTip.FirstTime) {
+                        AppConfig.textBoldFineTipShown = true
+                        switchToFineWeight()
+                    }
+                },
             )
-            StylePickers(
-                current = picker,
-                onPick = ::onPickerPicked,
-                onDismiss = { picker = null },
-            )
-            if (showFontWeight) {
-                FontWeightSheet(
-                    fineMode = AppConfig.textBoldMode == 1,
-                    // 粗略模式存 0/1/2，精细模式存 100~900，同一个字段两种量纲
-                    coarseValue = ReadBookConfig.textBold.coerceIn(0, 2),
-                    textWeight = ReadBookConfig.textBold.coerceIn(100, 900),
-                    titleWeight = ReadBookConfig.titleBold.takeIf { it in 100..900 } ?: 700,
-                    onToggleMode = ::toggleFontWeightMode,
-                    onCoarseChange = ::applyCoarseWeight,
-                    onFineChange = ::applyFineWeight,
-                    onDismiss = { showFontWeight = false },
-                )
-            }
-            weightTip?.let { tip ->
-                WeightTipDialog(
-                    tip = tip,
-                    onDismiss = { weightTip = null },
-                    onConfirm = {
-                        weightTip = null
-                        // 首次开启：记住已提示过，再切模式。不支持机型只提示、不切
-                        if (tip == WeightTip.FirstTime) {
-                            AppConfig.textBoldFineTipShown = true
-                            switchToFineWeight()
-                        }
-                    },
-                )
-            }
         }
     }
 
