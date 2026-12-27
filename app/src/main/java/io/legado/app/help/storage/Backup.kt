@@ -173,6 +173,7 @@ object Backup {
             "config.xml",
             "videoConfig.xml",
             "homepage.json",
+            BackupSelectorConfig.applicationThemesFileName,
             CoverGalleryRepository.backupDirName,
         )
     }
@@ -775,6 +776,20 @@ object Backup {
         }
 
         currentCoroutineContext().ensureActive()
+
+        // 导出应用主题配置（自定义主题列表与日/夜 M3 角色色）
+        if (selectedFiles.contains(BackupSelectorConfig.applicationThemesFileName) &&
+            !BackupConfig.ignoreThemeConfig
+        ) {
+            onProgress?.invoke(BackupInfoHelper.getDisplayName(BackupSelectorConfig.applicationThemesFileName))
+            val source = File(appCtx.filesDir, BackupSelectorConfig.applicationThemesFileName)
+            if (source.isFile) {
+                source.copyTo(
+                    File(backupPath, BackupSelectorConfig.applicationThemesFileName),
+                    overwrite = true,
+                )
+            }
+        }
 
         // 导出视频播放配置
         if (selectedFiles.contains("videoConfig.xml")) {

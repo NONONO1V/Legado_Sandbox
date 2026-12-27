@@ -139,8 +139,9 @@ object BackupConfig {
     /**
      * 主题相关配置Key列表。
      *
-     * 原生主题包移除后，配色改由应用主题对象承载（走备份的独立文件，不进 config.xml 偏好），
-     * 这里剩下的就是日/夜背景图路径；虚化改随主题槽位走，不进偏好备份。
+     * 原生主题包移除后，配色改由应用主题对象承载（走 `applicationThemes.json` 独立文件，
+     * 同样受 [ignoreThemeConfig] 控制），这里剩下的就是日/夜背景图路径；
+     * 虚化改随主题槽位走，不进偏好备份。
      */
     private val themePrefKeys = arrayOf(
         PreferKey.bgImage,
@@ -198,8 +199,8 @@ object BackupConfig {
     private val ignoreThemeMode: Boolean
         get() = ignoreConfig[PreferKey.themeMode] == true
 
-    /** 是否忽略主题配置 */
-    private val ignoreThemeConfig: Boolean
+    /** 是否忽略主题配置（壁纸偏好与 applicationThemes.json 一并受控） */
+    val ignoreThemeConfig: Boolean
         get() = ignoreConfig[themeConfigKey] == true
 
     /** 是否忽略封面配置 */

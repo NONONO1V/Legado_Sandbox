@@ -24,6 +24,10 @@
 - [Github分支GEd520](https://github.com/GEd520/legados)
 - [Github分支Suml-1](https://github.com/Suml-1/Legado_Max)
 
+**2026/12/27**
+
+- feat(备份): 应用主题（自定义主题列表与日/夜配色）纳入备份与 WebDAV 同步，跨设备恢复后自动校正当前主题与壁纸路径
+
 **2026/12/26**
 
 - feat(漫画): 漫画阅读器增强大图加载——几十 MB 的无损 WebP 等超大单张图片此前会解码失败一直显示「重新加载」，现在可正常显示；漫画页与阅读页均支持播放动画 WebP（无损动图）
