@@ -1,13 +1,17 @@
 package io.legado.app.help.webView
 
+import android.graphics.Bitmap
+import android.util.Base64
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import com.bumptech.glide.Glide
 import io.legado.app.data.entities.BaseSource
 import io.legado.app.exception.NoStackTraceException
 import io.legado.app.help.CacheManager
 import io.legado.app.help.coroutine.Coroutine
+import io.legado.app.help.glide.ImageLoader
 import io.legado.app.model.SharedJsScope
 import io.legado.app.model.analyzeRule.AnalyzeRule.Companion.setCoroutineContext
 import io.legado.app.ui.rss.read.RssJsExtensions
@@ -16,6 +20,8 @@ import io.legado.app.utils.GSON
 import io.legado.app.utils.fromJsonObject
 import io.legado.app.utils.showDialogFragment
 import kotlinx.coroutines.launch
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+import java.io.ByteArrayOutputStream
 import java.lang.ref.WeakReference
 import java.util.UUID
 
@@ -25,8 +31,8 @@ class WebJsExtensions(
     activity: AppCompatActivity?,
     webView: WebView,
     bookType: Int = 0,
-    callback: Callback? = null,
-) : RssJsExtensions(activity, source, bookType) {
+    callback: Callback? = null
+): RssJsExtensions(activity, source, bookType) {
     private val callbackRef: WeakReference<Callback> = WeakReference(callback)
     private val webViewRef: WeakReference<WebView?> = WeakReference(webView)
 
@@ -68,14 +74,13 @@ class WebJsExtensions(
         val source = getSource() ?: return
         activity.lifecycleScope.launch {
             // 页面已销毁或已保存状态时再 show 会抛 IllegalStateException，直接放弃
-            if (activity.isFinishing ||
-                activity.isDestroyed ||
-                activity.supportFragmentManager.isStateSaved
+            if (activity.isFinishing || activity.isDestroyed
+                || activity.supportFragmentManager.isStateSaved
             ) {
                 return@launch
             }
             activity.showDialogFragment(
-                BottomWebViewDialog(source.getKey(), bookType, url, html, preloadJs, config),
+                BottomWebViewDialog(source.getKey(), bookType, url, html, preloadJs, config)
             )
         }
     }
@@ -98,34 +103,34 @@ class WebJsExtensions(
                 "run" -> {
                     analyzeRule.setCoroutineContext(coroutineContext)
                         .evalJS(
-                            p0 ?: throw NoStackTraceException("error null"),
+                            p0 ?: throw NoStackTraceException("error null")
                         ).toString()
                 }
                 "ajaxAwait" -> {
                     ajax(
                         p0 ?: throw NoStackTraceException("error url null"),
-                        p1?.toLongOrNull(),
+                        p1?.toLongOrNull()
                     ).toString()
                 }
                 "connectAwait" -> {
                     connect(
                         p0 ?: throw NoStackTraceException("error url null"),
                         p1,
-                        p2?.toIntOrNull(),
+                        p2?.toIntOrNull()
                     )
                 }
                 "getAwait" -> {
                     get(
                         p0 ?: throw NoStackTraceException("error url null"),
                         p1 ?: throw NoStackTraceException("error header null"),
-                        p2?.toIntOrNull(),
+                        p2?.toIntOrNull()
                     )
                 }
                 "headAwait" -> {
                     head(
                         p0 ?: throw NoStackTraceException("error url null"),
                         p1 ?: throw NoStackTraceException("error header null"),
-                        p2?.toIntOrNull(),
+                        p2?.toIntOrNull()
                     )
                 }
                 "postAwait" -> {
@@ -133,15 +138,24 @@ class WebJsExtensions(
                         p0 ?: throw NoStackTraceException("error url null"),
                         p1 ?: throw NoStackTraceException("error body null"),
                         p2 ?: throw NoStackTraceException("error header null"),
-                        p3?.toIntOrNull(),
+                        p3?.toIntOrNull()
                     )
                 }
+                "imageToPngDataUrlAwait" -> imageToPngDataUrl(
+                    activity,
+                    p0 ?: throw NoStackTraceException("error image url null"),
+                    p1?.toIntOrNull(),
+                )
+                "imageAssetDataUrlAwait" -> imageAssetDataUrl(
+                    activity,
+                    p0 ?: throw NoStackTraceException("error image asset path null"),
+                )
                 "webViewAwait" -> {
                     webView(
                         p0,
                         p1,
                         p2,
-                        p3.toBoolean(),
+                        p3.toBoolean()
                     ).toString()
                 }
                 "webViewGetSourceAwait" -> {
@@ -151,28 +165,28 @@ class WebJsExtensions(
                         p2,
                         p3 ?: throw NoStackTraceException("error sourceRegex null"),
                         p4.toBoolean(),
-                        p5?.toLongOrNull() ?: 0,
+                        p5?.toLongOrNull() ?: 0
                     ).toString()
                 }
                 "decryptStrAwait" -> {
                     createSymmetricCrypto(
                         p0 ?: throw NoStackTraceException("error transformation null"),
                         p1 ?: throw NoStackTraceException("error key null"),
-                        p2,
+                        p2
                     ).decryptStr(p3 ?: throw NoStackTraceException("error data null"))
                 }
                 "encryptBase64Await" -> {
                     createSymmetricCrypto(
                         p0 ?: throw NoStackTraceException("error transformation null"),
                         p1 ?: throw NoStackTraceException("error key null"),
-                        p2,
+                        p2
                     ).encryptBase64(p3 ?: throw NoStackTraceException("error data null"))
                 }
                 "encryptHexAwait" -> {
                     createSymmetricCrypto(
                         p0 ?: throw NoStackTraceException("error transformation null"),
                         p1 ?: throw NoStackTraceException("error key null"),
-                        p2,
+                        p2
                     ).encryptHex(p3 ?: throw NoStackTraceException("error data null"))
                 }
                 "createSignHexAwait" -> {
@@ -204,56 +218,118 @@ class WebJsExtensions(
             webViewRef.get()?.evaluateJavascript("window.$JSBridgeResult('$id', false);", null)
         }
     }
-
     @JavascriptInterface
     fun toast(msg: String?) {
         super.toast(msg)
     }
-
     @JavascriptInterface
     fun longToast(msg: String?) {
         super.longToast(msg)
     }
-
     @JavascriptInterface
-    fun log(msg: String?): String = super.log(msg).toString()
-
-    @JavascriptInterface
-    @JvmOverloads
-    fun ajax(url: String, callTimeout: Int = 9000): String? = super.ajax(url, callTimeout.toLong())
-
+    fun log(msg: String?): String {
+        return super.log(msg).toString()
+    }
     @JavascriptInterface
     @JvmOverloads
-    fun connect(urlStr: String, header: String? = null, callTimeout: Int? = 9000): String = super.connect(urlStr, header, callTimeout?.toLong()).toString()
-
+    fun ajax(url: String, callTimeout: Int = 9000): String? {
+        return super.ajax(url, callTimeout.toLong())
+    }
+    @JavascriptInterface
+    @JvmOverloads
+    fun connect(urlStr: String, header: String? = null, callTimeout: Int? = 9000): String {
+        return super.connect(urlStr, header, callTimeout?.toLong()).toString()
+    }
     @JavascriptInterface
     @JvmOverloads
     fun get(urlStr: String, header: String, timeout: Int? = 9000): String {
         val headers = GSON.fromJsonObject<Map<String, String>>(header).getOrNull() ?: emptyMap()
         return super.get(urlStr, headers, timeout).body()
     }
-
     @JavascriptInterface
     @JvmOverloads
     fun post(urlStr: String, body: String, header: String, timeout: Int? = 9000): String {
         val headers = GSON.fromJsonObject<Map<String, String>>(header).getOrNull() ?: emptyMap()
         return super.post(urlStr, body, headers, timeout).body()
     }
-
     @JavascriptInterface
     @JvmOverloads
     fun head(urlStr: String, header: String, timeout: Int? = 9000): String {
         val headers = GSON.fromJsonObject<Map<String, String>>(header).getOrNull() ?: emptyMap()
         return GSON.toJson(super.head(urlStr, headers, timeout).headers())
     }
-
     @JavascriptInterface
-    fun getStringList(rule: String?, mContent: String? = null, isUrl: Boolean = false): List<String>? = super.getStringList(rule, mContent, isUrl)
-
+    fun getStringList(rule: String?, mContent: String? = null, isUrl: Boolean = false): List<String>? {
+        return super.getStringList(rule, mContent, isUrl)
+    }
     @JavascriptInterface
-    fun getString(ruleStr: String?, mContent: String? = null, isUrl: Boolean = false): String = super.getString(ruleStr, mContent, isUrl)
+    fun getString(ruleStr: String?, mContent: String? = null, isUrl: Boolean = false): String {
+        return super.getString(ruleStr, mContent, isUrl)
+    }
 
-    companion object {
+    private fun imageToPngDataUrl(
+        activity: AppCompatActivity,
+        url: String,
+        requestedMaxDimension: Int?,
+    ): String {
+        val httpUrl = url.toHttpUrlOrNull()
+            ?.takeIf { it.isHttps }
+            ?: throw NoStackTraceException("图片转换只允许 HTTPS")
+        val maxDimension = (requestedMaxDimension ?: MAX_IMAGE_DIMENSION)
+            .coerceIn(MIN_IMAGE_DIMENSION, MAX_IMAGE_DIMENSION)
+        val target = ImageLoader.loadBitmap(activity, httpUrl.toString())
+            .override(maxDimension, maxDimension)
+            .disallowHardwareConfig()
+            .submit()
+        return try {
+            val bitmap = target.get()
+            val bytes = ByteArrayOutputStream().use { output ->
+                if (!bitmap.compress(Bitmap.CompressFormat.PNG, 100, output)) {
+                    throw NoStackTraceException("图片转换 PNG 失败")
+                }
+                output.toByteArray()
+            }
+            if (bytes.size > MAX_IMAGE_DATA_URL_BYTES) {
+                throw NoStackTraceException("转换后的图片过大")
+            }
+            "data:image/png;base64," + Base64.encodeToString(bytes, Base64.NO_WRAP)
+        } finally {
+            Glide.with(activity).clear(target)
+        }
+    }
+
+    private fun imageAssetDataUrl(activity: AppCompatActivity, path: String): String {
+        val normalized = path.replace('\\', '/').trimStart('/')
+        if (!normalized.startsWith(BOOK_SOURCE_IMAGE_ASSET_PREFIX) ||
+            normalized.contains("../") ||
+            !normalized.matches(IMAGE_ASSET_PATH_PATTERN)
+        ) {
+            throw NoStackTraceException("图片资源路径不允许")
+        }
+        val mimeType = when (normalized.substringAfterLast('.', "").lowercase()) {
+            "png" -> "image/png"
+            "jpg", "jpeg" -> "image/jpeg"
+            "webp" -> "image/webp"
+            else -> throw NoStackTraceException("图片资源格式不支持")
+        }
+        val bytes = activity.assets.open(normalized).use { input ->
+            input.readBytes().also {
+                if (it.size > MAX_IMAGE_ASSET_BYTES) {
+                    throw NoStackTraceException("图片资源过大")
+                }
+            }
+        }
+        return "data:$mimeType;base64," + Base64.encodeToString(bytes, Base64.NO_WRAP)
+    }
+
+    companion object{
+        private const val MIN_IMAGE_DIMENSION = 32
+        private const val MAX_IMAGE_DIMENSION = 1024
+        private const val MAX_IMAGE_DATA_URL_BYTES = 5 * 1024 * 1024
+        private const val MAX_IMAGE_ASSET_BYTES = 512 * 1024
+        private const val BOOK_SOURCE_IMAGE_ASSET_PREFIX = "book_source/"
+        private val IMAGE_ASSET_PATH_PATTERN = Regex("[A-Za-z0-9_./-]+")
+
         private fun getRandomLetter(): Char {
             val letters = "abcdefghijklmnopqrstuvwxyz"
             return letters.random()
@@ -276,11 +352,13 @@ class WebJsExtensions(
 
         val getInjectionString = "try{var cache=$nameCache,source=$nameSource,java=$nameJava;}catch(e){}"
 
-        fun buildUseWebInjection(source: BaseSource?): String = buildString {
-            append(getInjectionString)
-            SharedJsScope.getJsLibString(source?.jsLib)?.takeIf { it.isNotBlank() }?.let {
-                append('\n')
-                append(it)
+        fun buildUseWebInjection(source: BaseSource?): String {
+            return buildString {
+                append(getInjectionString)
+                SharedJsScope.getJsLibString(source?.jsLib)?.takeIf { it.isNotBlank() }?.let {
+                    append('\n')
+                    append(it)
+                }
             }
         }
 
@@ -293,8 +371,7 @@ class WebJsExtensions(
             return "<script>\n$safeInjection\n</script>\n$html"
         }
 
-        val JS_INJECTION by lazy {
-            """
+        val JS_INJECTION by lazy { """
             const requestId = n => 'req_' + n + '_' + Date.now() + '_' + Math.random().toString(36).slice(-3);
             const params = a => a.map(p => p != null && typeof p.toString === 'function' ? p.toString() : null);
             const JSBridgeCallbacks = {};
@@ -344,6 +421,20 @@ class WebJsExtensions(
                     const id = requestId("postAwait");
                     JSBridgeCallbacks[id] = { resolve, reject };
                     java.request("postAwait", params(args), id);
+                });
+            };
+            function imageToPngDataUrlAwait(url, maxDimension) {
+                return new Promise((resolve, reject) => {
+                    const id = requestId("imageToPngDataUrlAwait");
+                    JSBridgeCallbacks[id] = { resolve, reject };
+                    java.request("imageToPngDataUrlAwait", [String(url), maxDimension == null ? null : String(maxDimension)], id);
+                });
+            };
+            function imageAssetDataUrlAwait(path) {
+                return new Promise((resolve, reject) => {
+                    const id = requestId("imageAssetDataUrlAwait");
+                    JSBridgeCallbacks[id] = { resolve, reject };
+                    java.request("imageAssetDataUrlAwait", [String(path)], id);
                 });
             };
             function webViewAwait(...args) {
@@ -427,12 +518,10 @@ class WebJsExtensions(
                     }
                     delete JSBridgeCallbacks[id];
                 }
-            };
-            """.trimIndent()
+            };""".trimIndent()
         }
 
-        val JS_INJECTION2 by lazy {
-            """
+        val JS_INJECTION2 by lazy { """
             const requestId = n => 'req_' + n + '_' + Date.now() + '_' + Math.random().toString(36).slice(-3);
             const JSBridgeCallbacks = {};
             const java = window.$nameJava;
@@ -457,12 +546,10 @@ class WebJsExtensions(
                     }
                     delete JSBridgeCallbacks[id];
                 }
-            };
-            """.trimIndent()
+            };""".trimIndent()
         }
 
-        val basicJs by lazy {
-            """
+        val basicJs by lazy { """
             (function() {
             if (screen.orientation) {
                 screen.orientation.lock = function(orientation) {
@@ -481,8 +568,7 @@ class WebJsExtensions(
             window.close = function() {
                 window.$nameBasic.onCloseRequested();
             };
-            })();
-            """.trimIndent()
+            })();""".trimIndent()
         }
     }
 }
