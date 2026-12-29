@@ -28,7 +28,7 @@ object AppUpdateGitHub : AppUpdate.AppUpdateInterface {
 
     private suspend fun getLatestRelease(): List<AppReleaseInfo> {
         val res = okHttpClient.newCallResponse {
-            url(UpdateRepo.latestReleaseUrl())
+            url(UpdateRepo.releasesApiUrl())
         }
         if (!res.isSuccessful) {
             throw NoStackTraceException("获取新版本出错(${res.code})")
@@ -83,9 +83,8 @@ object AppUpdateGitHub : AppUpdate.AppUpdateInterface {
     }.timeout(10000)
 
     private suspend fun getAllReleases(): List<AppReleaseInfo> {
-        val latestReleaseUrl = UpdateRepo.latestReleaseUrl()
         val res = okHttpClient.newCallResponse {
-            url(latestReleaseUrl)
+            url(UpdateRepo.releasesApiUrl())
         }
         if (!res.isSuccessful) {
             throw NoStackTraceException("获取新版本出错(${res.code})")

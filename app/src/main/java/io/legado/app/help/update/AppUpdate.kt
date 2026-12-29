@@ -9,9 +9,10 @@ import kotlinx.coroutines.CoroutineScope
  * 本 fork 之前直接硬编码了上游 `gedoor/legado` 的 release API，结果点「检查更新」会把
  * 官方阅读当成新版本推给用户、覆盖掉 fork 自己。这里收口成一个地方，改仓库只动这里。
  *
- * 注意：目标仓库现在是**私有**的，匿名访问 release API 会返回 404，检查更新会报
- * 「获取新版本出错」——这属于预期行为（宁可报错，也不要重定向到别人的版本）。
- * 哪天仓库转公开，或者要挂别的地方，改 [owner] / [repo] 即可。
+ * 注意：检查更新读取的是 releases **列表**接口（返回 JSON 数组），而不是
+ * `/releases/latest`（返回单个 JSON 对象）；解析端按数组反序列化，两端必须一致。
+ * 匿名请求受 GitHub 速率限制，超限会返回 403，检查更新会报「获取新版本出错(403)」。
+ * 要换更新仓库，改 [owner] / [repo] 即可。
  */
 object UpdateRepo {
 
@@ -25,7 +26,8 @@ object UpdateRepo {
     /** downloads 页地址 */
     const val releasesUrl = "$homeUrl/releases"
 
-    fun latestReleaseUrl(): String = "$apiPrefix/releases/latest"
+    /** releases 列表 API，返回 JSON 数组，供 [AppUpdateGitHub] 解析全部发布资产 */
+    fun releasesApiUrl(): String = "$apiPrefix/releases"
 }
 
 object AppUpdate {
