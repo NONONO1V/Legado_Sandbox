@@ -48,6 +48,10 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.material3.ripple
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import io.legado.app.ui.theme.appRadius
 
 /**
  * 应用更新对话框。
@@ -208,7 +212,9 @@ private fun UpdateContent(
                                 Icon(imageVector = Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
                             },
                             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            modifier = Modifier.clickable(onClick = {
+                            modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(onClick = {
+                                interactionSource = null,
+                                indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                                 onDismissVariants()
                                 download(variant.downloadUrl, variant.fileName)
                             }),

@@ -69,6 +69,10 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.material3.ripple
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import io.legado.app.ui.theme.appRadius
 
 /**
  * 崩溃日志弹窗。
@@ -308,7 +312,9 @@ private fun CrashLogsContent(
                             Icon(imageVector = Icons.Outlined.ChevronRight, contentDescription = null, modifier = Modifier.size(16.dp))
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clickable(onClick = {
+                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(onClick = {
+                            interactionSource = null,
+                            indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             viewModel.readFile(doc) { content ->
                                 detail = doc.name to content
                             }

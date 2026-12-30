@@ -54,6 +54,10 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.material3.ripple
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import io.legado.app.ui.theme.appRadius
 
 /**
  * 关于页的设置项区（Compose 版）。
@@ -116,7 +120,9 @@ fun AboutPreferenceSection(modifier: Modifier = Modifier) {
                             }
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                            interactionSource = null,
+                            indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
                             onClick = { context.openUrl(context.getString(R.string.contributors_url)) },
                         ),
@@ -146,7 +152,9 @@ fun AboutPreferenceSection(modifier: Modifier = Modifier) {
                             }
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                            interactionSource = null,
+                            indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
                             onClick = {
                                 activity?.showMdDialog(
@@ -170,7 +178,9 @@ fun AboutPreferenceSection(modifier: Modifier = Modifier) {
                             )
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                            interactionSource = null,
+                            indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
                             onClick = { activity?.checkAppUpdate(waitDialog) },
                         ),
@@ -214,7 +224,9 @@ fun AboutPreferenceSection(modifier: Modifier = Modifier) {
                             )
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                            interactionSource = null,
+                            indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
                             onClick = { activity?.showDialogFragment<CrashLogsDialog>() },
                         ),
@@ -232,7 +244,9 @@ fun AboutPreferenceSection(modifier: Modifier = Modifier) {
                             )
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                            interactionSource = null,
+                            indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
                             onClick = { activity?.saveLogToBackup() },
                         ),
@@ -250,7 +264,9 @@ fun AboutPreferenceSection(modifier: Modifier = Modifier) {
                             )
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                            interactionSource = null,
+                            indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
                             onClick = { activity?.createHeapDumpToBackup() },
                         ),
@@ -268,7 +284,9 @@ fun AboutPreferenceSection(modifier: Modifier = Modifier) {
                             )
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                            interactionSource = null,
+                            indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
                             onClick = { activity?.showMdFile(R.string.privacy_policy, "privacyPolicy.md") },
                         ),
@@ -286,7 +304,9 @@ fun AboutPreferenceSection(modifier: Modifier = Modifier) {
                             )
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                            interactionSource = null,
+                            indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
                             onClick = { activity?.showMdFile(R.string.license, "LICENSE.md") },
                         ),
@@ -304,7 +324,9 @@ fun AboutPreferenceSection(modifier: Modifier = Modifier) {
                             )
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                            interactionSource = null,
+                            indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
                             onClick = { activity?.showMdFile(R.string.disclaimer, "disclaimer.md") },
                         ),

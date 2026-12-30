@@ -96,6 +96,8 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ripple
+import io.legado.app.ui.theme.appRadius
 
 /**
  * 书源检测主界面
@@ -1141,7 +1143,8 @@ fun ResultItem(
 
     Card(
         modifier = Modifier.fillMaxWidth()
-            .clickable(onClick = { (onClick)?.invoke() }),
+            .clip(RoundedCornerShape(appRadius()))
+            .clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = { (onClick)?.invoke() }),
         colors = CardDefaults.cardColors(containerColor = containerColor),
         border = BorderStroke(1.dp, borderColor),
     ) {
