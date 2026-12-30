@@ -755,7 +755,10 @@ private fun HighlightRuleCard(
 
     ElevatedCard(
         modifier = Modifier.fillMaxWidth()
+            .clip(RoundedCornerShape(appRadius()))
             .combinedClickable(
+                interactionSource = null,
+                indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                 enabled = true,
                 onClick = { (onEdit)?.invoke() },
                 onLongClick = onMore,

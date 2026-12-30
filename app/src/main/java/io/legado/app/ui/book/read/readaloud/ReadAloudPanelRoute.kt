@@ -198,7 +198,7 @@ private fun SpeakEngineRow(
             Icon(imageVector = Icons.Outlined.ExpandMore, contentDescription = engineDesc, tint = MaterialTheme.colorScheme.onBackground)
         },
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-        modifier = Modifier.clickable(onClick = { onAction(ReadAloudPanelAction.OpenSpeakEngine) }),
+        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = { onAction(ReadAloudPanelAction.OpenSpeakEngine) }),
     )
 }
 

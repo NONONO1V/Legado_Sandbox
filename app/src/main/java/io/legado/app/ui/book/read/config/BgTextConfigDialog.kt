@@ -352,7 +352,9 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                             }
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                            interactionSource = null,
+                            indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
                             onClick = { panel = BgPanel.NameEditor },
                         ),
@@ -380,7 +382,9 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                             }
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                            interactionSource = null,
+                            indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
                             onClick = { panel = BgPanel.RestoreLayout },
                         ),
@@ -403,7 +407,9 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                             }
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                            interactionSource = null,
+                            indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
                             onClick = { toggleDarkStatusIcon(!values.darkStatusIcon) },
                         ),
@@ -472,7 +478,9 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                             }
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                            interactionSource = null,
+                            indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
                             onClick = {
                                 if (!values.isImage) panel = BgPanel.UnderlineMode
@@ -497,7 +505,9 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                             }
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                            interactionSource = null,
+                            indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
                             onClick = {
                                 showColorPicker(TEXT_COLOR, ReadBookConfig.durConfig.curTextColor())
@@ -522,7 +532,9 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                             }
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                            interactionSource = null,
+                            indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
                             onClick = { showColorPicker(BG_COLOR, currentBgPickerColor()) },
                         ),
@@ -545,7 +557,9 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                             }
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                            interactionSource = null,
+                            indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
                             onClick = {
                                 showColorPicker(

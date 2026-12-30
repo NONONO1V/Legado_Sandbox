@@ -47,6 +47,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import io.legado.app.ui.theme.AppIcons
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Alignment
+import androidx.compose.material3.ripple
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import io.legado.app.ui.theme.appRadius
 
 /**
  * 漫画阅读快捷设置：阅读模式、预下载与若干开关。
@@ -144,7 +148,9 @@ class MangaQuickSettingDialog : BaseComposeDialogFragment() {
                         }
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clickable(
+                    modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                        interactionSource = null,
+                        indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                         enabled = true,
                         onClick = { showModePicker = true },
                     ),
@@ -184,7 +190,9 @@ class MangaQuickSettingDialog : BaseComposeDialogFragment() {
                         }
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clickable(
+                    modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                        interactionSource = null,
+                        indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                         enabled = true,
                         onClick = { (::pickPreDownloadNum)?.invoke() },
                     ),
@@ -298,7 +306,9 @@ class MangaQuickSettingDialog : BaseComposeDialogFragment() {
                 }
             },
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-            modifier = Modifier.clickable(
+            modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                interactionSource = null,
+                indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                 enabled = true,
                 onClick = { onChange(!checked) },
             ),

@@ -43,6 +43,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import io.legado.app.ui.theme.AppIcons
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.ripple
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import io.legado.app.ui.theme.appRadius
 
 /**
  * 自动翻页的速度条与操作行。
@@ -138,7 +142,9 @@ class AutoReadDialog : BaseComposeDialogFragment() {
                         )
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clickable(
+                    modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                        interactionSource = null,
+                        indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                         enabled = true,
                         onClick = { callBack?.openChapterList() },
                     ),
@@ -164,7 +170,9 @@ class AutoReadDialog : BaseComposeDialogFragment() {
                         )
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clickable(
+                    modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                        interactionSource = null,
+                        indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                         enabled = true,
                         onClick = {
                             callBack?.showMenuBar()
@@ -193,7 +201,9 @@ class AutoReadDialog : BaseComposeDialogFragment() {
                         )
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clickable(
+                    modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                        interactionSource = null,
+                        indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                         enabled = true,
                         onClick = {
                             callBack?.autoPageStop()
@@ -222,7 +232,9 @@ class AutoReadDialog : BaseComposeDialogFragment() {
                         )
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clickable(
+                    modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                        interactionSource = null,
+                        indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                         enabled = true,
                         onClick = {
                             (activity as? BaseReadBookActivity)?.showPageAnimConfig {

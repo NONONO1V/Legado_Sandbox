@@ -605,7 +605,9 @@ private fun BookInfoInfoPanel(
                         }
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clickable(
+                    modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                        interactionSource = null,
+                        indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                         enabled = true,
                         onClick = { (if (showTocEntry) actions.onTocClick else null)?.invoke() },
                     ),
@@ -652,7 +654,9 @@ private fun BookInfoInfoPanel(
                         }
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clickable(
+                    modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                        interactionSource = null,
+                        indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                         enabled = true,
                         onClick = { (actions.onChangeGroupClick)?.invoke() },
                     ),
@@ -684,7 +688,9 @@ private fun BookInfoInfoPanel(
                     }
                 },
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                modifier = Modifier.clickable(
+                modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                    interactionSource = null,
+                    indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                     enabled = true,
                     onClick = { (actions.onOriginClick)?.invoke() },
                 ),

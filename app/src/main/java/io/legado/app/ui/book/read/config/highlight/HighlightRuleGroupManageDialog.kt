@@ -53,6 +53,10 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ripple
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import io.legado.app.ui.theme.appRadius
 
 /**
  * 高亮规则分组管理弹窗（Compose）。
@@ -145,7 +149,10 @@ class HighlightRuleGroupManageDialog : BaseComposeDialogFragment() {
         ) {
             Card(
                 modifier = Modifier.fillMaxWidth()
+                    .clip(RoundedCornerShape(appRadius()))
                     .clickable(onClick = {
+                        interactionSource = null,
+                        indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                         host.callback?.onSelectGroup(null)
                         dismiss()
                     }),
@@ -328,7 +335,10 @@ private fun GroupRow(
     val isDefault = group == HighlightRuleGroupStore.DEFAULT_GROUP
     Card(
         modifier = Modifier.fillMaxWidth()
+            .clip(RoundedCornerShape(appRadius()))
             .combinedClickable(
+                interactionSource = null,
+                indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                 enabled = true,
                 onClick = { (onClick)?.invoke() },
                 onLongClick = onLongClick,

@@ -528,7 +528,9 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                                     }
                                 },
                                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                                modifier = Modifier.clickable(
+                                modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                                    interactionSource = null,
+                                    indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                                     enabled = true,
                                     onClick = { picker = TipPicker.TitleSplitMode },
                                 ),
@@ -569,7 +571,9 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                                         }
                                     },
                                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                                    modifier = Modifier.clickable(
+                                    modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                                        interactionSource = null,
+                                        indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                                         enabled = true,
                                         onClick = {
                                             openEditor(
@@ -652,7 +656,9 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                                     }
                                 },
                                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                                modifier = Modifier.clickable(
+                                modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                                    interactionSource = null,
+                                    indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                                     enabled = true,
                                     onClick = {
                                         openEditor(
@@ -769,7 +775,9 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                                     }
                                 },
                                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                                modifier = Modifier.clickable(
+                                modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                                    interactionSource = null,
+                                    indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                                     enabled = true,
                                     onClick = { picker = TipPicker.HeaderMode },
                                 ),
@@ -878,7 +886,9 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                                     }
                                 },
                                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                                modifier = Modifier.clickable(
+                                modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                                    interactionSource = null,
+                                    indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                                     enabled = true,
                                     onClick = { picker = TipPicker.FooterMode },
                                 ),
@@ -966,7 +976,9 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                                     }
                                 },
                                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                                modifier = Modifier.clickable(
+                                modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                                    interactionSource = null,
+                                    indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                                     enabled = true,
                                     onClick = { picker = TipPicker.TipColor },
                                 ),
@@ -1015,7 +1027,9 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                                     }
                                 },
                                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                                modifier = Modifier.clickable(
+                                modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                                    interactionSource = null,
+                                    indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                                     enabled = true,
                                     onClick = { picker = TipPicker.TipDividerColor },
                                 ),
