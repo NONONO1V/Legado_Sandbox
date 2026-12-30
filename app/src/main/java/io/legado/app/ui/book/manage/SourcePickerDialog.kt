@@ -199,22 +199,24 @@ class SourcePickerDialog : BaseComposeDialogFragment() {
                                 )
                             },
                             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(onClick = {
+                            modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
                                 interactionSource = null,
                                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),
-                                if (!picking) {
-                                    picking = true
-                                    scope.launch {
-                                        val source = withContext(IO) { part.getBookSource() }
-                                        if (source != null) {
-                                            host.callback?.sourceOnClick(source)
-                                            host.dismissAllowingStateLoss()
-                                        } else {
-                                            picking = false
+                                onClick = {
+                                    if (!picking) {
+                                        picking = true
+                                        scope.launch {
+                                            val source = withContext(IO) { part.getBookSource() }
+                                            if (source != null) {
+                                                host.callback?.sourceOnClick(source)
+                                                host.dismissAllowingStateLoss()
+                                            } else {
+                                                picking = false
+                                            }
                                         }
                                     }
                                 }
-                            }),
+                            ),
                         )
                         HorizontalDivider(modifier = Modifier.padding(start = AppSpacing.lg))
                     }

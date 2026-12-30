@@ -212,12 +212,14 @@ private fun UpdateContent(
                                 Icon(imageVector = Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
                             },
                             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(onClick = {
+                            modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
                                 interactionSource = null,
                                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),
-                                onDismissVariants()
-                                download(variant.downloadUrl, variant.fileName)
-                            }),
+                                onClick = {
+                                    onDismissVariants()
+                                    download(variant.downloadUrl, variant.fileName)
+                                }
+                            ),
                         )
                     }
                 }

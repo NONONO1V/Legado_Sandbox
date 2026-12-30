@@ -455,11 +455,13 @@ private fun LayoutScopePickerDialog(
                                 })
                             },
                             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(onClick = {
+                            modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
                                 interactionSource = null,
                                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),
-                                checked = if (name in checked) checked - name else checked + name
-                            }),
+                                onClick = {
+                                    checked = if (name in checked) checked - name else checked + name
+                                }
+                            ),
                         )
                     }
                 }

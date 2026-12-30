@@ -150,12 +150,14 @@ class HighlightRuleGroupManageDialog : BaseComposeDialogFragment() {
             Card(
                 modifier = Modifier.fillMaxWidth()
                     .clip(RoundedCornerShape(appRadius()))
-                    .clickable(onClick = {
+                    .clickable(
                         interactionSource = null,
                         indication = ripple(color = MaterialTheme.colorScheme.onSurface),
-                        host.callback?.onSelectGroup(null)
-                        dismiss()
-                    }),
+                        onClick = {
+                            host.callback?.onSelectGroup(null)
+                            dismiss()
+                        }
+                    ),
                 // Sheet 背景是 surfaceContainerLow，卡片提高一档到 surfaceContainer 才能拉开层级
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
             ) {

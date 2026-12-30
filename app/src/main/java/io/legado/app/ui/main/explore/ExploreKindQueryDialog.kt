@@ -215,19 +215,21 @@ class ExploreKindQueryDialog() : BaseComposeDialogFragment() {
                                     )
                                 },
                                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                                modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(onClick = {
+                                modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
                                     interactionSource = null,
                                     indication = ripple(color = MaterialTheme.colorScheme.onSurface),
-                                    val url = kind.url?.takeIf { it.isNotBlank() }
-                                    if (url != null) {
-                                        host.callBack?.openExplore(
-                                            currentSourceUrl,
-                                            kind.title,
-                                            url,
-                                        )
-                                        host.dismiss()
+                                    onClick = {
+                                        val url = kind.url?.takeIf { it.isNotBlank() }
+                                        if (url != null) {
+                                            host.callBack?.openExplore(
+                                                currentSourceUrl,
+                                                kind.title,
+                                                url,
+                                            )
+                                            host.dismiss()
+                                        }
                                     }
-                                }),
+                                ),
                             )
                             if (index < filtered.lastIndex) {
                                 HorizontalDivider(modifier = Modifier.padding(start = AppSpacing.lg))

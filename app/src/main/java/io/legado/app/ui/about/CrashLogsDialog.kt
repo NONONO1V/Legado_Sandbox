@@ -312,13 +312,15 @@ private fun CrashLogsContent(
                             Icon(imageVector = Icons.Outlined.ChevronRight, contentDescription = null, modifier = Modifier.size(16.dp))
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(onClick = {
+                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
                             interactionSource = null,
                             indication = ripple(color = MaterialTheme.colorScheme.onSurface),
-                            viewModel.readFile(doc) { content ->
-                                detail = doc.name to content
+                            onClick = {
+                                viewModel.readFile(doc) { content ->
+                                    detail = doc.name to content
+                                }
                             }
-                        }),
+                        ),
                     )
                 }
             }
