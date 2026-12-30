@@ -193,7 +193,10 @@ fun ChangeSourceCurrentCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
+            .clip(RoundedCornerShape(appRadius()))
             .combinedClickable(
+                interactionSource = null,
+                indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                 enabled = true,
                 onClick = { (onClick)?.invoke() },
                 onLongClick = onLongClick,
@@ -285,7 +288,10 @@ fun ChangeSourceItem(
     val fonts = LocalAppFonts.current
     Card(
         modifier = Modifier.fillMaxWidth()
+            .clip(RoundedCornerShape(appRadius()))
             .combinedClickable(
+                interactionSource = null,
+                indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                 enabled = true,
                 onClick = { (onClick)?.invoke() },
                 onLongClick = onLongClick,

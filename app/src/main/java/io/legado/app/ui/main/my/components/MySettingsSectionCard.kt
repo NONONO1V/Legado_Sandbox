@@ -38,6 +38,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import io.legado.app.ui.theme.AppIcons
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.ripple
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import io.legado.app.ui.theme.appRadius
 
 /**
  * 一个设置分组面板（Sh* 版）。
@@ -158,7 +162,9 @@ internal fun MySettingsSectionCard(
                         }
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.combinedClickable(
+                    modifier = Modifier.clip(RoundedCornerShape(appRadius())).combinedClickable(
+                        interactionSource = null,
+                        indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                         enabled = true,
                         onClick = {
                             when (row.kind) {

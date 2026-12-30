@@ -115,6 +115,7 @@ import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import io.legado.app.ui.theme.appRadius
 
 @Composable
 fun UrlRecordScreen(
@@ -714,6 +715,7 @@ private fun UrlRecordItem(
     Card(
         modifier = Modifier
             .fillMaxWidth()
+            .clip(RoundedCornerShape(appRadius()))
             .clickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),

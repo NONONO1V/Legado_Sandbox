@@ -53,6 +53,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.material3.ripple
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import io.legado.app.ui.theme.appRadius
 
 private const val DialogWidthFraction = 0.95f
 private const val DialogHeightFraction = 0.9f
@@ -195,7 +199,9 @@ class SourcePickerDialog : BaseComposeDialogFragment() {
                                 )
                             },
                             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            modifier = Modifier.clickable(onClick = {
+                            modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(onClick = {
+                                interactionSource = null,
+                                indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                                 if (!picking) {
                                     picking = true
                                     scope.launch {

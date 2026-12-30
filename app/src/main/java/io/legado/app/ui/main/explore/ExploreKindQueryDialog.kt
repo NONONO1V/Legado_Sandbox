@@ -47,6 +47,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.material3.ripple
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import io.legado.app.ui.theme.appRadius
 
 private const val KeySourceUrl = "sourceUrl"
 private const val KeySourceName = "sourceName"
@@ -211,7 +215,9 @@ class ExploreKindQueryDialog() : BaseComposeDialogFragment() {
                                     )
                                 },
                                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                                modifier = Modifier.clickable(onClick = {
+                                modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(onClick = {
+                                    interactionSource = null,
+                                    indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                                     val url = kind.url?.takeIf { it.isNotBlank() }
                                     if (url != null) {
                                         host.callBack?.openExplore(

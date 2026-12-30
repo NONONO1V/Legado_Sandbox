@@ -30,6 +30,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.legado.app.ui.theme.AppSpacing
+import androidx.compose.material3.ripple
+import androidx.compose.ui.draw.clip
+import io.legado.app.ui.theme.appRadius
 
 /**
  * 书架顶栏下方的两行导航：分组 Tab 与二级标签 chip。
@@ -134,7 +137,9 @@ private fun GroupTabRow(
                             fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
                         ),
                         maxLines = 1,
-                        modifier = Modifier.combinedClickable(
+                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).combinedClickable(
+                            interactionSource = null,
+                            indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             onClick = { onClick(index) },
                             onLongClick = { onLongClick(index) },
                         ),

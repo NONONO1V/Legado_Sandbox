@@ -79,6 +79,7 @@ import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.Help
+import androidx.compose.material3.ripple
 
 /** 编辑表单里四个颜色槽的目标标识，回传给宿主去弹对应的取色器 */
 enum class BubbleColorTarget(val dialogId: Int) {
@@ -386,7 +387,10 @@ private fun BubbleItem(
     Card(
         modifier = Modifier
             .fillMaxWidth()
+            .clip(RoundedCornerShape(appRadius()))
             .combinedClickable(
+                interactionSource = null,
+                indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                 onClick = { if (multiSelect) onToggleSelect() else onMore() },
                 onLongClick = { if (!isBuiltin) onLongPress() },
             ),
@@ -565,7 +569,7 @@ private fun BubbleEditItem(
         },
         trailingContent = trailing,
         colors = ListItemDefaults.colors(containerColor = androidx.compose.ui.graphics.Color.Transparent),
-        modifier = Modifier.clickable(onClick = onClick),
+        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = onClick),
     )
 }
 

@@ -66,6 +66,10 @@ import androidx.compose.foundation.clickable
 import io.legado.app.ui.theme.AppIcons
 import androidx.compose.material3.Surface
 import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.ripple
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import io.legado.app.ui.theme.appRadius
 
 /**
  * 内容编辑对话框基类（Compose）。
@@ -314,7 +318,7 @@ abstract class BaseContentEditDialog : BaseComposeDialogFragment() {
                     title = {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.clickable(enabled = onTitleClick != null) { onTitleClick?.invoke() },
+                            modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), enabled = onTitleClick != null) { onTitleClick?.invoke() },
                         ) {
                             Text(
                                 text = currentTitle(),

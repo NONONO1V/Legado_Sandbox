@@ -66,6 +66,10 @@ import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.ripple
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import io.legado.app.ui.theme.appRadius
 /**
  * 缓存 / 下载 / 导出页。
  *
@@ -187,7 +191,10 @@ private fun CacheTopBarActions(
             Box(
                 modifier = Modifier
                     .size(36.dp)
+                    .clip(RoundedCornerShape(appRadius()))
                     .combinedClickable(
+                        interactionSource = null,
+                        indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                         onClick = actions.onToggleAllDownload,
                         onLongClick = { downloadRangeExpanded = true },
                     ),

@@ -84,6 +84,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ripple
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import io.legado.app.ui.theme.appRadius
 
 /**
  * 单章换源弹窗（Compose）。
@@ -599,7 +603,8 @@ private fun ChapterRow(
     val fonts = LocalAppFonts.current
     Card(
         modifier = Modifier.fillMaxWidth()
-            .clickable(onClick = { (onClick)?.invoke() }),
+            .clip(RoundedCornerShape(appRadius()))
+            .clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = { (onClick)?.invoke() }),
         colors = CardDefaults.cardColors(containerColor = if (chapter.isVolume) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent),
         border = BorderStroke(0.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {

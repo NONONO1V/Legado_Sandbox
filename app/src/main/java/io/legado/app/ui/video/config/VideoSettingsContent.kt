@@ -40,6 +40,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.Alignment
 import androidx.compose.material3.Button
+import androidx.compose.material3.ripple
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import io.legado.app.ui.theme.appRadius
 
 /**
  * 视频播放器设置弹窗内容。
@@ -481,7 +485,9 @@ private fun VideoSettingRow(item: VideoSettingItem, showDivider: Boolean) {
             }
         },
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-        modifier = Modifier.clickable(
+        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+            interactionSource = null,
+            indication = ripple(color = MaterialTheme.colorScheme.onSurface),
             enabled = true,
             onClick = {
                 item.onClick?.invoke() ?: onCheckedChange?.invoke(!item.checked)

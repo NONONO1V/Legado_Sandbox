@@ -38,6 +38,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.Alignment
+import androidx.compose.material3.ripple
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import io.legado.app.ui.theme.appRadius
 
 /** 一条设置项的交互方式 */
 enum class ConfigRowKind {
@@ -263,7 +267,9 @@ private fun ConfigSectionCard(
                         }
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.combinedClickable(
+                    modifier = Modifier.clip(RoundedCornerShape(appRadius())).combinedClickable(
+                        interactionSource = null,
+                        indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                         enabled = enabled,
                         onClick = {
                             (
