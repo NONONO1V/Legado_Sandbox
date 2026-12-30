@@ -24,6 +24,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Send
@@ -53,6 +54,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ripple
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -67,6 +69,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -80,6 +83,7 @@ import io.legado.app.ui.mcp.McpManageActivity
 import io.legado.app.ui.shwidget.InlineMarkdown
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.theme.appRadius
 import io.legado.app.ui.widget.components.M3Dialog
 import io.legado.app.ui.widget.components.M3Input
 import io.legado.app.ui.widget.components.M3Sheet
@@ -567,7 +571,12 @@ class AiSourceAssistantActivity : BaseComposeActivity() {
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = AppSpacing.listItemMinHeight)
-                        .clickable { expanded = !expanded },
+                        .clip(RoundedCornerShape(appRadius()))
+                        .clickable(
+                            interactionSource = null,
+                            indication = ripple(color = colors.onSurface),
+                            onClick = { expanded = !expanded },
+                        ),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
                 ) {
