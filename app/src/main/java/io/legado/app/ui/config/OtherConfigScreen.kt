@@ -46,6 +46,7 @@ import io.legado.app.ui.config.compose.ConfigSettingsScreen
 import io.legado.app.ui.debuglog.DebugFloatingBallManager
 import io.legado.app.ui.file.HandleFileContract
 import io.legado.app.ui.shared.SharedReceiverActivity
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import io.legado.app.ui.widget.components.M3Select
 import io.legado.app.ui.shwidget.CodeInputDialog
 import io.legado.app.ui.shwidget.ConfirmDialog
@@ -69,7 +70,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import splitties.init.appCtx
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 
 /**
@@ -827,7 +827,7 @@ fun OtherConfigScreen(onBack: () -> Unit) {
                         modifier = Modifier.widthIn(max = 160.dp),
                     ) {
                         entries.forEachIndexed { index, label ->
-                            DropdownMenuItem(text = { Text(label) }, leadingIcon = { RadioButton(selected = values.getOrNull(index) == current, onClick = {}) }, onClick = {
+                            DropdownMenuItem(text = { Text(label) }, leadingIcon = { M3MenuChoiceIcon(checked = values.getOrNull(index) == current) }, onClick = {
                                 context.putPrefString(key, values.getOrNull(index).orEmpty())
                                 expandedChoice = null
                                 uiState = uiState.copy(dialog = null)

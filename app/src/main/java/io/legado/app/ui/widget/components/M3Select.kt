@@ -29,7 +29,8 @@ import io.legado.app.ui.theme.MsIcons
  * 高度 40dp→56dp（M3 `TextFieldDefaults.MinHeight`）。trailing 图标用 M3 原生
  * [MsIcons.ExpandMore]（全项目已统一用 Material Symbols，即 `MsIcons.*`）。
  * 浮层用 `ExposedDropdownMenuBoxScope.ExposedDropdownMenu`（Material3 1.5 起为顶层扩展函数，需显式
- * `import androidx.compose.material3.ExposedDropdownMenu`；默认对齐 anchor 宽度、M3 菜单形状/elevation）。
+ * `import androidx.compose.material3.ExposedDropdownMenu`；传 `matchAnchorWidth = false`，菜单宽度脱离
+ * trigger、按最宽项内容自适应，仅保留 M3 菜单最小宽度 112dp 兜底；形状/elevation 走 M3 默认）。
  *
  * 公开签名保持旧版不变——[content] 仍是 `ColumnScope.(dismiss) -> Unit`，
  * `dismiss` 由内部注入（`onExpandedChange(false)`），调用点零改动。
@@ -94,9 +95,10 @@ fun M3Select(
             ExposedDropdownMenu(
                 expanded = expanded,
                 onDismissRequest = { onExpandedChange(false) },
-                // 菜单宽度脱离 trigger 限制、按内容自适应，避免长选项折行
+                // 菜单宽度脱离 trigger 限制、按最宽项内容自适应，避免长选项折行；
+                // 112dp 只作 M3 菜单最小宽度兜底，短选项不再被撑到 200dp
                 matchAnchorWidth = false,
-                modifier = Modifier.widthIn(min = 200.dp),
+                modifier = Modifier.widthIn(min = 112.dp),
             ) {
                 content { onExpandedChange(false) }
             }

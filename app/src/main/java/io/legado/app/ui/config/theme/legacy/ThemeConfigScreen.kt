@@ -986,9 +986,9 @@ private fun M3IndexSelect(
         ExposedDropdownMenu(
             expanded = expanded,
             onDismissRequest = { onExpandedChange(false) },
-            // 菜单宽度脱离 trigger 的 160dp 上限，按内容自适应，避免长选项折行
+            // 菜单宽度脱离 trigger 的 160dp 上限，按最宽项内容自适应；112dp 仅作最小宽度兜底
             matchAnchorWidth = false,
-            modifier = Modifier.widthIn(min = 200.dp),
+            modifier = Modifier.widthIn(min = 112.dp),
         ) {
             indices.forEach { index ->
                 DropdownMenuItem(

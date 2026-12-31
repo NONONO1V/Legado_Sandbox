@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -272,7 +273,8 @@ private fun UseWebViewRow(checked: Boolean, onCheckedChange: (Boolean) -> Unit) 
  * 固定选项下拉：只读输入框展示当前值，点开从 [options] 里选一项。
  *
  * method / charset 这两处本就是从固定列表里选，不需要自由输入与实时过滤，
- * 用 M3 原生 [DropdownMenu] 组装即可。
+ * 用 M3 原生 [DropdownMenu] 组装即可。菜单宽度按选项内容自适应（112dp 仅作最小宽度兜底），
+ * 不随触发框撑满整行。
  */
 @Composable
 private fun OptionDropdown(
@@ -304,7 +306,8 @@ private fun OptionDropdown(
         DropdownMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false },
-            modifier = Modifier.fillMaxWidth(),
+            // 按选项内容自适应宽度，112dp 仅作最小宽度兜底，不再撑满整行
+            modifier = Modifier.widthIn(min = 112.dp),
         ) {
             options.forEach { option ->
                 DropdownMenuItem(

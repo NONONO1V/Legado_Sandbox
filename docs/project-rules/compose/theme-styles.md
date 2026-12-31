@@ -135,7 +135,8 @@ Text(stringResource(R.string.theme_copied, theme.name))
 
 - **必须**：用 M3 `DropdownMenu` + `DropdownMenuItem` + `HorizontalDivider`。
 - **点击不自动收起**：M3 `DropdownMenuItem` 的 `onClick` 只透传点击，不关菜单——调用点必须显式把 `expanded` 置回 `false`。这是替换旧组件时最容易漏的一处。
-- **圆角**：菜单容器用 `MaterialTheme.shapes.medium` 统一，不另设圆角。
+- **圆角**：菜单容器不要逐处传 `shape`，统一用 M3 默认圆角（`MenuDefaults.shape`，1.5.0 为 `CornerExtraSmall` 4dp），否则个别菜单会比其它菜单更圆。
+- **宽度**：按内容自适应。普通 `DropdownMenu` 默认即按最宽项伸缩，不要加 `fillMaxWidth()`；`ExposedDropdownMenu`（`M3Select` 等选择器）默认等于 anchor 宽，需要脱离时传 `matchAnchorWidth = false`，最小宽度仅保留 112dp 兜底（M3 菜单下限），不要设 200dp 这类过宽固定下限。
 - **浮层图标**：浮层是独立窗口但继承宿主的 `LocalTopBarContentColor`，深色顶栏 + 浅色浮层时图标要显式传 `tint`。
 - **动态范围菜单**：菜单内容随状态重建时，把勾选态做成 `uiState` 的字段，用 `DropdownMenuItem` 的 `checked` / `enabled` 声明式表达，不要在 `onMenuOpened` / `onPrepareOptionsMenu` 里手改 `MenuItem.isChecked`。
 - **长列表**：超长选项给菜单容器 `Modifier.heightIn(max = ...)` 并确认内部可滚动，避免内容被裁掉且滚不动。

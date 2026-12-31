@@ -74,7 +74,7 @@
 | 主界面底栏   | `ShortNavigationBar` + `ShortNavigationBarItem`（M3 Expressive，64dp、指示器自带展开淡入动效，包 `ExpressiveMotionTheme`）；宽屏切 `NavigationRail`                         |
 
 - **破坏性确认**：确认按钮文案使用 `colorScheme.error` 标出破坏性，不另造红色常量。
-- **下拉菜单**：`DropdownMenuItem` 点击后不会自动收起，`onClick` 内显式把 `expanded` 置回 `false`；菜单容器不要逐处传 `shape`，统一用 M3 默认圆角（`MenuDefaults.shape`，1.5.0 为 `CornerExtraSmall`），否则个别菜单会比其它菜单更圆。
+- **下拉菜单**：`DropdownMenuItem` 点击后不会自动收起，`onClick` 内显式把 `expanded` 置回 `false`；菜单容器不要逐处传 `shape`，统一用 M3 默认圆角（`MenuDefaults.shape`，1.5.0 为 `CornerExtraSmall`），否则个别菜单会比其它菜单更圆。**宽度按内容自适应**：普通 `DropdownMenu` 默认即按最宽项伸缩（内部 `width(IntrinsicSize.Max)`），不要加 `fillMaxWidth()`；`ExposedDropdownMenu`（`M3Select` 等选择器）默认等于 anchor 宽，需要脱离时传 `matchAnchorWidth = false`，最小宽度只留 112dp 兜底（M3 菜单下限），不要设 200dp 这类过宽固定下限。
 - **溢出菜单**：只在动作 ≥2 时使用；单个动作直接放 `actions` 槽的 `IconButton`。
 - **代码框**：行内代码编辑用上游 `CodeView` 经 `AndroidView` 挂载（`setSyntaxPatternsMap(...)` + `TextWatcher` 回写），全屏编辑走 `CodeEditActivity`；不重写语法高亮，也不每帧重置文本导致光标跳到末尾。
 - **滚动条**：普通滚动页用 `VerticalScrollbar(state = scrollState)`（[`VerticalScrollbar.kt`](../../../app/src/main/java/io/legado/app/ui/widget/components/VerticalScrollbar.kt)）；整页滚动面板用 `ScrollArea`（[`ScrollArea.kt`](../../../app/src/main/java/io/legado/app/ui/widget/components/ScrollArea.kt)）。
@@ -88,20 +88,20 @@
 
 M3 没有直接等价、又承载项目主题能力（面板限高、壁纸透明与状态栏 inset 等）的容器，统一在该目录用 M3 原语重写并命名 `M3*`；新页面仍优先直接使用 M3 原语（`Card`/`TopAppBar`/`AlertDialog` 等）。
 
-| 组件                          | 文件                     | 说明                                                                                                                          |
-| ----------------------------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| `M3Button`                    | `M3Button.kt`            | 带前导图标的按钮，内部按变体分发到 M3 按钮族；无图标的按钮直接用 M3 原语                                                      |
-| `M3Card`                      | `M3Card.kt`              | 卡片容器：`surfaceContainerLow` 底色、`outlineVariant` 描边、`shapes.medium` 圆角；主题卡片背景图/阴影/描边开关已移除         |
-| `M3Dialog`                    | `M3Dialog.kt`            | 居中弹窗：主题面板与 `maxHeightFraction` 限高                                                                                 |
-| `M3DialogActions`             | `M3DialogActions.kt`     | `RowScope` 按钮行：取消 `TextButton` 居左、确认 `Button` 居右                                                                 |
-| `M3EmptyState`                | `M3EmptyState.kt`        | 空状态占位（图标 + 标题 + 描述 + 操作），走 M3 排版与取色                                                                     |
-| `M3TopBar`                    | `M3TopBar.kt`            | 顶栏：`contentLayout`、壁纸透明、状态栏 inset；`elevated`（深一档）与 `titleBold` 为可选透传参数                              |
-| `M3Select`                    | `M3Select.kt`            | 选择器：`ExposedDropdownMenuBox` + 只读 `TextField`，保留 `content: ColumnScope.(dismiss) -> Unit`                            |
-| `M3MenuChoiceIcon`            | `M3MenuChoiceIcon.kt`    | 菜单项 `leadingIcon` 槽内的单选 / 复选控件：固定 20dp 槽位居中、控件传 null 回调（点击归整行）；`single` 区分单选与复选       |
-| `AppLoadingIndicator`         | `AppLoadingIndicator.kt` | 统一不确定进度加载指示器，包装 M3 Expressive `LoadingIndicator`；调用方不必逐文件 `@OptIn`，尺寸用 `Modifier.size(...)` 缩放  |
-| `AppPullToRefreshBox`         | `AppPullToRefreshBox.kt` | 统一下拉刷新容器：`PullToRefreshBox` + Expressive 波浪 `LoadingIndicator` 指示器；调用方不必逐文件 `@OptIn`                   |
-| `AppSkeleton` / `SkeletonBox` | `AppSkeleton.kt`         | 骨架屏宿主与占位块：`onSurface` 10% 叠 `surface` 作占位色，600ms 延迟 200ms Reverse 呼吸；同屏只放一个 `AppSkeleton` 共享动画 |
-| `ScrollArea`                  | `ScrollArea.kt`          | `Box + Column(verticalScroll) + VerticalScrollbar`，保留 `contentPadding`/`state` 与 RTL                                      |
+| 组件                          | 文件                     | 说明                                                                                                                                                                       |
+| ----------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `M3Button`                    | `M3Button.kt`            | 带前导图标的按钮，内部按变体分发到 M3 按钮族；无图标的按钮直接用 M3 原语                                                                                                   |
+| `M3Card`                      | `M3Card.kt`              | 卡片容器：`surfaceContainerLow` 底色、`outlineVariant` 描边、`shapes.medium` 圆角；主题卡片背景图/阴影/描边开关已移除                                                      |
+| `M3Dialog`                    | `M3Dialog.kt`            | 居中弹窗：主题面板与 `maxHeightFraction` 限高                                                                                                                              |
+| `M3DialogActions`             | `M3DialogActions.kt`     | `RowScope` 按钮行：取消 `TextButton` 居左、确认 `Button` 居右                                                                                                              |
+| `M3EmptyState`                | `M3EmptyState.kt`        | 空状态占位（图标 + 标题 + 描述 + 操作），走 M3 排版与取色                                                                                                                  |
+| `M3TopBar`                    | `M3TopBar.kt`            | 顶栏：`contentLayout`、壁纸透明、状态栏 inset；`elevated`（深一档）与 `titleBold` 为可选透传参数                                                                           |
+| `M3Select`                    | `M3Select.kt`            | 选择器：`ExposedDropdownMenuBox` + 只读 `TextField`，保留 `content: ColumnScope.(dismiss) -> Unit`；菜单 `matchAnchorWidth = false` 按最宽项内容自适应，112dp 最小宽度兜底 |
+| `M3MenuChoiceIcon`            | `M3MenuChoiceIcon.kt`    | 菜单项 `leadingIcon` 槽内的单选 / 复选控件：固定 20dp 槽位居中、控件传 null 回调（点击归整行）；`single` 区分单选与复选                                                    |
+| `AppLoadingIndicator`         | `AppLoadingIndicator.kt` | 统一不确定进度加载指示器，包装 M3 Expressive `LoadingIndicator`；调用方不必逐文件 `@OptIn`，尺寸用 `Modifier.size(...)` 缩放                                               |
+| `AppPullToRefreshBox`         | `AppPullToRefreshBox.kt` | 统一下拉刷新容器：`PullToRefreshBox` + Expressive 波浪 `LoadingIndicator` 指示器；调用方不必逐文件 `@OptIn`                                                                |
+| `AppSkeleton` / `SkeletonBox` | `AppSkeleton.kt`         | 骨架屏宿主与占位块：`onSurface` 10% 叠 `surface` 作占位色，600ms 延迟 200ms Reverse 呼吸；同屏只放一个 `AppSkeleton` 共享动画                                              |
+| `ScrollArea`                  | `ScrollArea.kt`          | `Box + Column(verticalScroll) + VerticalScrollbar`，保留 `contentPadding`/`state` 与 RTL                                                                                   |
 
 低层兼容类型与样式函数（`M3ButtonVariant`/`M3ButtonSize`/`M3SliderOrientation`/`LocalM3TopBarContentColor`、`m3*Style`/`m3PressIndication` 等）收在 `M3Legacy*` / `M3TypographyStyles` / `M3PressIndication` / `M3WindowBlur` 等文件中，仅供存量调用。
 
@@ -183,7 +183,7 @@ M3 没有直接等价、又承载项目主题能力（面板限高、壁纸透�
 
 - **实验 API**：`TopAppBar`、`PrimaryTabRow` 等带 `@ExperimentalMaterial3Api`，需文件级 `@file:OptIn(ExperimentalMaterial3Api::class)`（写在 `package` 之前）。`ExposedDropdownMenuBox` / `menuAnchor` / `ExposedDropdownMenu` 同理。
 - **成员方法禁止 import**：`PaddingValues.calculateTopPadding()` / `calculateBottomPadding()` 是成员方法，不需要也不能 import（误加即 `Unresolved reference`）；`calculateStartPadding(layoutDirection)` / `calculateEndPadding(layoutDirection)` 仍是扩展函数，须 import。
-- **作用域成员无顶层声明**：`ExposedDropdownMenu` 是 `ExposedDropdownMenuBoxScope` 的成员，`matchParentSize` 是 `BoxScope` 成员，均不能顶层 import。核对符号形态要看项目实际依赖版本，不用旧版本 jar 外推。
+- **作用域成员与扩展函数**：Material3 1.5.0 起 `ExposedDropdownMenu` 是 `ExposedDropdownMenuBoxScope` 的顶层扩展函数，需要显式 `import androidx.compose.material3.ExposedDropdownMenu`（旧版本是作用域成员、不能顶层 import；以项目当前依赖版本为准）。`matchParentSize` 是 `BoxScope` 成员、`weight` 是 `RowScope`/`ColumnScope` 成员，均不能顶层 import。
 - **包名易混**：`RippleAlpha` 在 `androidx.compose.material.ripple`（不在 `material3`）；`asImageBitmap` 在 `androidx.compose.ui.graphics`；`WindowInsets` 在 `androidx.compose.foundation.layout`（不在 `ui.unit`）；`CircleShape` 在 `androidx.compose.foundation.shape`（不在 `ui.graphics`）。
 - **`weight` 是 `RowScope`/`ColumnScope` 成员**：不能顶层 import。
 

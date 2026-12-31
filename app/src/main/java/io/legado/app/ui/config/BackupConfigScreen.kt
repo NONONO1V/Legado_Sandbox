@@ -356,7 +356,8 @@ private val backupConfigSections = listOf(
  *
  * 这里直接用原生 M3 API，并把 [matchAnchorWidth] 暴露出来——
  * 备份页选项是「合并（保留本地独有数据）」这类长文案，trigger 被行尾空间限到 160dp，
- * 若菜单强制等于 anchor 宽度就会把文字挤成竖排，故调用点传 false 让菜单按内容自适应。
+ * 若菜单强制等于 anchor 宽度就会把文字挤成竖排，故调用点传 false 让菜单按内容自适应；
+ * 菜单仅保留 112dp 最小宽度兜底，其余按最宽项伸缩。
  *
  * `content` 的 `dismiss` 由内部注入（收起菜单），调用点写完偏好后调它即可。
  */
@@ -395,6 +396,8 @@ private fun NativeExposedSelect(
             expanded = expanded,
             onDismissRequest = { onExpandedChange(false) },
             matchAnchorWidth = matchAnchorWidth,
+            // 112dp 仅作 M3 菜单最小宽度兜底；未匹配 anchor 宽度时按最宽项内容自适应
+            modifier = Modifier.widthIn(min = 112.dp),
         ) {
             content { onExpandedChange(false) }
         }
