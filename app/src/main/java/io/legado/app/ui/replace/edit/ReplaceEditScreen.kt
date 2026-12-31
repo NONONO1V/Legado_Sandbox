@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalMaterial3Api::class)
+@file:OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 
 package io.legado.app.ui.replace.edit
 import androidx.compose.foundation.layout.Column
@@ -8,6 +8,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Row
@@ -224,7 +226,11 @@ fun ReplaceEditScreen(
                 )
 
                 Spacer(modifier = Modifier.height(AppSpacing.md))
-                Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.md)) {
+                // 三个作用域选项横向排列，一行放不下时由 FlowRow 自动换行。
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(AppSpacing.md),
+                    verticalArrangement = Arrangement.spacedBy(AppSpacing.xs),
+                ) {
                     CheckRow(
                         text = stringResource(R.string.scope_title),
                         checked = state.scopeTitle,
@@ -235,21 +241,12 @@ fun ReplaceEditScreen(
                         checked = state.scopeContent,
                         onCheckedChange = actions.onScopeContentChange,
                     )
+                    CheckRow(
+                        text = stringResource(R.string.replace_read_aloud_only),
+                        checked = state.readAloudOnly,
+                        onCheckedChange = actions.onReadAloudOnlyChange,
+                    )
                 }
-
-                Spacer(modifier = Modifier.height(AppSpacing.sm))
-                CheckRow(
-                    text = stringResource(R.string.replace_read_aloud_only),
-                    checked = state.readAloudOnly,
-                    onCheckedChange = actions.onReadAloudOnlyChange,
-                )
-                Text(
-                    text = stringResource(R.string.replace_read_aloud_only_summary),
-                    style = MaterialTheme.typography.bodySmall.copy(
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontFamily = LocalAppFonts.current.body,
-                    ),
-                )
 
                 Spacer(modifier = Modifier.height(AppSpacing.md))
                 EditField(
@@ -345,10 +342,19 @@ private fun CheckRow(
     modifier: Modifier = Modifier,
 ) {
     Row(
-        modifier = modifier.clickable { onCheckedChange(!checked) },
+        modifier = modifier
+            .clickable { onCheckedChange(!checked) }
+            .padding(vertical = AppSpacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Checkbox(checked = checked, onCheckedChange = onCheckedChange)
+        // M3 Checkbox 默认占 48dp 触摸盒（视觉方块 20dp，上下各留 14dp），
+        // 多行纵向堆叠时视觉间距会被拉到 30dp 以上；收成 24dp 布局盒（视觉尺寸不变），
+        // 触摸高度由整行 clickable 承担（约 32dp）。
+        Checkbox(
+            checked = checked,
+            onCheckedChange = onCheckedChange,
+            modifier = Modifier.size(24.dp),
+        )
         Spacer(modifier = Modifier.width(AppSpacing.sm))
         Text(
             text = text,
