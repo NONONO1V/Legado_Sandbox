@@ -385,11 +385,17 @@ private fun BoxScope.MainBottomBarLayer(
                             .align(Alignment.TopCenter),
                     )
                 }
+                // 不要给 MainBottomBar 传 fillMaxWidth：ShortNavigationBar 的 EqualWeight
+                // 测量策略用 constraints.constrain(fixed(itemWidth)) 算子项宽度。外层 Box
+                // 本身给的是松约束（minWidth = 0），但调用方挂上的 fillMaxWidth 会把栏自身
+                // 的约束收紧成 minWidth == maxWidth == 栏宽，Surface 又以 propagateMinConstraints
+                // 把 minWidth 透传给内部 Layout；minWidth 会把每个子项撑回整条栏宽，
+                // 其余项被挤出裁剪区，表现为底栏只显示第一个。这里不传宽度 modifier，
+                // 栏宽由 ShortNavigationBar 自己按 maxWidth 撑满。
                 MainBottomBar(
                     state = host.bottomBarState.copy(selectedId = host.navState.selectedMenuId),
                     onSelect = { item -> host.onNavItemSelected(item.menuId) },
                     onReselect = { item -> host.onNavItemReselected(item.menuId) },
-                    modifier = Modifier.fillMaxWidth(),
                 )
             }
         }

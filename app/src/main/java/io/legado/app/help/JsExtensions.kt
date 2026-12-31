@@ -1174,7 +1174,7 @@ interface JsExtensions : JsEncodeUtils {
  * 网络访问 GET/POST/HEAD 的 JSON 字符串请求头重载（`java.get/post/head(url, headerJson)`）。
  *
  * 不直接放进 [JsExtensions]：WebJsExtensions 继承 JsExtensions 且已有同名的 webview 版
- * `get/post/head(url, header, timeout)`（返回 String），放在父接口会与其重载冲突。
+ * `get/post/head(url, header, timeout)`（返回 String），放在上一级接口会与其重载冲突。
  */
 @Keep
 @Suppress("unused")
