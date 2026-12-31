@@ -335,7 +335,8 @@ private fun PathRow(
                         interactionSource = null,
                         indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                         onClick = onRootClick,
-                    ),
+                    )
+                    .padding(horizontal = AppSpacing.xs),
             )
         }
         itemsIndexed(crumbs, key = { _, file -> file.absolutePath }) { index, file ->
@@ -345,7 +346,10 @@ private fun PathRow(
                 style = labelStyle,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.clickable { onCrumbClick(index, file) },
+                modifier = Modifier
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable { onCrumbClick(index, file) }
+                    .padding(horizontal = AppSpacing.xs),
             )
         }
     }

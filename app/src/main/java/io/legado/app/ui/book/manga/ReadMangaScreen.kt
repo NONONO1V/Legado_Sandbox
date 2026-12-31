@@ -92,13 +92,13 @@ private fun ReadMangaLoadingOverlay(
                     Text(
                         text = stringResource(R.string.retry),
                         modifier = Modifier
-                            .padding(AppSpacing.lg)
                             .clip(RoundedCornerShape(12.dp))
                             .clickable(
                                 interactionSource = null,
                                 indication = ripple(color = MaterialTheme.colorScheme.tertiaryContainer),
                                 onClick = onRetry,
-                            ),
+                            )
+                            .padding(AppSpacing.lg),
                         style = MaterialTheme.typography.titleMedium.copy(
                             color = MaterialTheme.colorScheme.tertiaryContainer,
                             fontFamily = LocalAppFonts.current.body,

@@ -480,7 +480,8 @@ private fun DetailRow(
                         clipboardManager.setText(androidx.compose.ui.text.AnnotatedString(value))
                         context.toastOnUi("已复制: $label")
                     },
-                ),
+                )
+                .padding(horizontal = AppSpacing.xs),
             overflow = if (expanded) TextOverflow.Clip else TextOverflow.Ellipsis,
             maxLines = if (expanded) Int.MAX_VALUE else 3,
         )

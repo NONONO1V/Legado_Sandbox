@@ -206,7 +206,8 @@ private fun StatusRow(
                         interactionSource = null,
                         indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                         onClick = onOpenSource,
-                    ),
+                    )
+                    .padding(horizontal = AppSpacing.xs),
             )
             Spacer(modifier = Modifier.width(AppSpacing.sm))
             Text(

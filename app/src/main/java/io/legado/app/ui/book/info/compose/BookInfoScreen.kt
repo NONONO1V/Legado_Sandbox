@@ -332,7 +332,7 @@ private fun BookInfoHeader(
                         ),
                 )
             }
-            Spacer(modifier = Modifier.width(AppSpacing.md))
+            Spacer(modifier = Modifier.width(AppSpacing.sm))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = book.name,
@@ -346,7 +346,8 @@ private fun BookInfoHeader(
                             indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             onClick = actions.onBookNameClick,
                             onLongClick = actions.onBookNameLongClick,
-                        ),
+                        )
+                        .padding(horizontal = AppSpacing.xs),
                 )
                 Spacer(modifier = Modifier.height(AppSpacing.xs))
                 // 作者元数据行（旧作者行的入口：点击 / 长按转搜索）
@@ -366,7 +367,8 @@ private fun BookInfoHeader(
                             indication = ripple(color = MaterialTheme.colorScheme.onSurfaceVariant),
                             onClick = actions.onAuthorClick,
                             onLongClick = actions.onAuthorLongClick,
-                        ),
+                        )
+                        .padding(horizontal = AppSpacing.xs),
                 )
                 Spacer(modifier = Modifier.height(AppSpacing.xs))
                 // 分类 chips：作者行之下、与书名作者同左对齐（文字列内），
@@ -377,6 +379,7 @@ private fun BookInfoHeader(
                     clickable = controller.kindsClickable,
                     onKindClick = actions.onKindClick,
                     onKindLongClick = actions.onKindLongClick,
+                    modifier = Modifier.padding(horizontal = AppSpacing.xs),
                 )
             }
         }

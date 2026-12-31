@@ -514,7 +514,7 @@ private fun BookManageRowItem(
                 sourceOrigin = row.coverOrigin,
                 modifier = Modifier.width(44.dp).height(60.dp),
             )
-            Spacer(modifier = Modifier.width(AppSpacing.md))
+            Spacer(modifier = Modifier.width(AppSpacing.sm))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = row.name,
@@ -524,17 +524,21 @@ private fun BookManageRowItem(
                     ),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = if (openBookInfoByClickTitle) {
-                        Modifier
-                            .clip(RoundedCornerShape(12.dp))
-                            .clickable(
-                                interactionSource = null,
-                                indication = ripple(color = MaterialTheme.colorScheme.onSurface),
-                                onClick = onOpenBook,
-                            )
-                    } else {
-                        Modifier
-                    },
+                    modifier = Modifier
+                        .then(
+                            if (openBookInfoByClickTitle) {
+                                Modifier
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .clickable(
+                                        interactionSource = null,
+                                        indication = ripple(color = MaterialTheme.colorScheme.onSurface),
+                                        onClick = onOpenBook,
+                                    )
+                            } else {
+                                Modifier
+                            },
+                        )
+                        .padding(horizontal = AppSpacing.xs),
                 )
                 if (row.author.isNotEmpty()) {
                     Text(
@@ -545,6 +549,7 @@ private fun BookManageRowItem(
                         ),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(horizontal = AppSpacing.xs),
                     )
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -556,7 +561,7 @@ private fun BookManageRowItem(
                         ),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false),
+                        modifier = Modifier.weight(1f, fill = false).padding(horizontal = AppSpacing.xs),
                     )
                     Spacer(modifier = Modifier.width(AppSpacing.sm))
                     Text(
@@ -567,7 +572,7 @@ private fun BookManageRowItem(
                         ),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false),
+                        modifier = Modifier.weight(1f, fill = false).padding(horizontal = AppSpacing.xs),
                     )
                     RowTextAction(
                         text = stringResource(R.string.group),

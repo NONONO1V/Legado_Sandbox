@@ -318,7 +318,8 @@ private fun GroupSelectRow(
                     interactionSource = null,
                     indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                     onClick = { onCheckedChange(!checked) },
-                ),
+                )
+                .padding(horizontal = AppSpacing.xs),
         )
         IconButton(onClick = onEdit) {
             Icon(imageVector = MsIcons.Edit, contentDescription = stringResource(R.string.edit))

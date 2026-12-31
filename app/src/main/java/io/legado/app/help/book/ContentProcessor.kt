@@ -15,7 +15,6 @@ import io.legado.app.help.config.ReadBookConfig
 import io.legado.app.utils.ChineseUtils
 import io.legado.app.utils.escapeRegex
 import io.legado.app.utils.replace
-import io.legado.app.utils.stackTraceStr
 import io.legado.app.utils.toastOnUi
 import kotlinx.coroutines.CancellationException
 import splitties.init.appCtx
@@ -286,7 +285,8 @@ class ContentProcessor private constructor(
                     } catch (e: RegexTimeoutException) {
                         item.isEnabled = false
                         appDb.replaceRuleDao.update(item)
-                        mContent = item.name + e.stackTraceStr
+                        // 保留本次替换前的正文，只跳过超时规则（不再把异常堆栈拼进正文）
+                        AppLog.put("替换净化: 规则 ${item.name} 执行超时，已自动禁用", e)
                     } catch (_: CancellationException) {
                     } catch (e: Exception) {
                         AppLog.put("替换净化: 规则 ${item.name}替换出错.\n$mContent", e)

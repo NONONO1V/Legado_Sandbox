@@ -251,7 +251,7 @@ private fun ReadMangaMenuTopBar(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(IntrinsicSize.Min)
-                    .padding(start = AppSpacing.sm, end = AppSpacing.xs, top = AppSpacing.xxs),
+                    .padding(start = AppSpacing.xs, end = AppSpacing.xs, top = AppSpacing.xxs),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 val url = state.menu.chapterUrl?.takeIf { it.isNotBlank() }
@@ -275,7 +275,8 @@ private fun ReadMangaMenuTopBar(
                                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                                 onClick = actions.openChapterLink,
                                 onLongClick = actions.longClickChapterLink,
-                            ),
+                            )
+                            .padding(horizontal = AppSpacing.xs),
                     )
                     url?.let {
                         Text(
@@ -295,7 +296,8 @@ private fun ReadMangaMenuTopBar(
                                     indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                                     onClick = actions.openChapterLink,
                                     onLongClick = actions.longClickChapterLink,
-                                ),
+                                )
+                                .padding(horizontal = AppSpacing.xs),
                         )
                     }
                 }

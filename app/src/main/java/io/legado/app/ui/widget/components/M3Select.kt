@@ -95,7 +95,7 @@ fun M3Select(
                 expanded = expanded,
                 onDismissRequest = { onExpandedChange(false) },
                 // 菜单宽度脱离 trigger 限制、按内容自适应，避免长选项折行
-                matchTextFieldWidth = false,
+                matchAnchorWidth = false,
                 modifier = Modifier.widthIn(min = 200.dp),
             ) {
                 content { onExpandedChange(false) }

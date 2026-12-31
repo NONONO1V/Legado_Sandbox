@@ -277,8 +277,9 @@ private fun SwitchRow(
         modifier = modifier
             .fillMaxWidth()
             .padding(start = indentDp.dp)
+            .clip(MaterialTheme.shapes.small)
             .clickable { onCheckedChange(!checked) }
-            .padding(vertical = AppSpacing.sm),
+            .padding(horizontal = AppSpacing.xs, vertical = AppSpacing.sm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
@@ -305,7 +306,7 @@ private fun ValueRow(
             .padding(start = indentDp.dp)
             .clip(MaterialTheme.shapes.small)
             .clickable(onClick = onClick)
-            .padding(vertical = AppSpacing.sm),
+            .padding(horizontal = AppSpacing.xs, vertical = AppSpacing.sm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(

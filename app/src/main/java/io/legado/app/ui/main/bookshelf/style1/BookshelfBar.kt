@@ -136,12 +136,15 @@ private fun GroupTabRow(
                             fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
                         ),
                         maxLines = 1,
-                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).combinedClickable(
-                            interactionSource = null,
-                            indication = ripple(color = MaterialTheme.colorScheme.onSurface),
-                            onClick = { onClick(index) },
-                            onLongClick = { onLongClick(index) },
-                        ),
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(12.dp))
+                            .combinedClickable(
+                                interactionSource = null,
+                                indication = ripple(color = MaterialTheme.colorScheme.onSurface),
+                                onClick = { onClick(index) },
+                                onLongClick = { onLongClick(index) },
+                            )
+                            .padding(horizontal = AppSpacing.xs),
                     )
                 },
             )

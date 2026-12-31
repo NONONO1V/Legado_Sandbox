@@ -987,7 +987,7 @@ private fun M3IndexSelect(
             expanded = expanded,
             onDismissRequest = { onExpandedChange(false) },
             // 菜单宽度脱离 trigger 的 160dp 上限，按内容自适应，避免长选项折行
-            matchTextFieldWidth = false,
+            matchAnchorWidth = false,
             modifier = Modifier.widthIn(min = 200.dp),
         ) {
             indices.forEach { index ->

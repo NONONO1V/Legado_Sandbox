@@ -299,7 +299,8 @@ private fun KeyRow(
                     interactionSource = null,
                     indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                     onClick = onEdit,
-                ),
+                )
+                .padding(horizontal = AppSpacing.xs),
         )
         IconButton(onClick = onDelete) {
             Icon(imageVector = MsIcons.Delete, contentDescription = stringResource(R.string.delete))

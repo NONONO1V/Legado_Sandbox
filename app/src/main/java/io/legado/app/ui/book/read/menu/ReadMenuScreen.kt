@@ -281,7 +281,7 @@ private fun ReadMenuTopBar(
                     // 必须 IntrinsicSize.Min 收窄：右侧书源胶囊是 AssistChip，内部盒子会拿
                     // 外层 Column 的可用高度当目标，把这一行撑满整屏
                     .height(IntrinsicSize.Min)
-                    .padding(start = AppSpacing.sm, end = AppSpacing.xs),
+                    .padding(start = AppSpacing.xs, end = AppSpacing.xs),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 // 章节名在上、章节链接在下，中间留 1dp（旧版 tv_chapter_name / tv_chapter_url 上下约束）
@@ -309,7 +309,8 @@ private fun ReadMenuTopBar(
                             .combinedClickable(
                                 onClick = { onAction(ReadMenuAction.OpenChapterLink) },
                                 onLongClick = { onAction(ReadMenuAction.LongClickChapterLink) },
-                            ),
+                            )
+                            .padding(horizontal = AppSpacing.xs),
                     )
                     url?.let {
                         Text(
@@ -327,7 +328,8 @@ private fun ReadMenuTopBar(
                                 .combinedClickable(
                                     onClick = { onAction(ReadMenuAction.OpenChapterLink) },
                                     onLongClick = { onAction(ReadMenuAction.LongClickChapterLink) },
-                                ),
+                                )
+                                .padding(horizontal = AppSpacing.xs),
                         )
                     }
                 }
