@@ -1,7 +1,10 @@
+@file:OptIn(ExperimentalHazeApi::class)
+
 package io.legado.app.ui.config.navbar.appearance
 
 import android.content.Context
 import androidx.annotation.StringRes
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
@@ -12,10 +15,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,10 +33,24 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import dev.chrisbanes.haze.ExperimentalHazeApi
+import dev.chrisbanes.haze.HazeInput
+import dev.chrisbanes.haze.blur.HazeBlurStyle
+import dev.chrisbanes.haze.blur.HazeColorEffect
+import dev.chrisbanes.haze.blur.hazeBlur
+import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.rememberHazeState
 import io.legado.app.R
 import io.legado.app.help.config.NavigationBarConfig
 import io.legado.app.ui.theme.MsIcons
@@ -63,11 +82,6 @@ data class NavBarPreset(
 ) {
     val hidden: Boolean get() = layoutMode == NavigationBarConfig.LAYOUT_HIDE
     val floating: Boolean get() = layoutMode == NavigationBarConfig.LAYOUT_FLOATING
-
-    /** 与 [NavigationBarConfig.hasBackground] 同源：决定预览画实底还是半透明材质底 */
-    val hasBackground: Boolean
-        get() = layoutMode == NavigationBarConfig.LAYOUT_STANDARD ||
-            effectMode == NavigationBarConfig.EFFECT_SOLID
 }
 
 /** 页面状态：只带"当前生效的形态" */
@@ -327,18 +341,44 @@ private fun NavBarPresetCard(
     }
 }
 
+/** 缩略图里三档材质的示意参数（与真实档位 `bottomBarHazeSpec` 同序：磨砂最糊、通透最清、质感居中） */
+private data class PreviewHazeMaterial(
+    val blurRadius: Dp,
+    val tintAlpha: Float,
+    val fallbackAlpha: Float,
+    val noiseFactor: Float,
+)
+
+private val PreviewNeutralDark = Color(0xFF16181C)
+
+/**
+ * 非实色档的缩略图材质参数。
+ *
+ * 真实渲染参数见 `ui/main/compose/BottomBarHaze.kt` 的 `bottomBarHazeSpec`（模糊 26 / 12 / 18dp，
+ * 色调 0.20 / 0.10 / 0.15，噪点 0.14 / 0.06 / 0.10）。缩略图只有 100dp 高，照搬时三档肉眼
+ * 几乎分不出，所以这里适当拉开模糊与色调差距，fallback 透明度也按档位分开（旧系统没有真
+ * 模糊时才用 fallback，真实底栏的 fallback 统一接近实底）；**仅用于挑外观时的示意**，真机
+ * 观感以真实渲染参数为准。
+ */
+private fun previewHazeMaterial(effectMode: String): PreviewHazeMaterial? = when (effectMode) {
+    NavigationBarConfig.EFFECT_FROSTED -> PreviewHazeMaterial(24.dp, 0.28f, 0.86f, 0.14f)
+    NavigationBarConfig.EFFECT_GLASS -> PreviewHazeMaterial(6.dp, 0.08f, 0.24f, 0.03f)
+    NavigationBarConfig.EFFECT_GLASS_TEXTURE -> PreviewHazeMaterial(14.dp, 0.16f, 0.56f, 0.12f)
+    else -> null
+}
+
 /**
  * 底栏缩略图：按实际底栏的几何与条目外观等比呈现。
  *
  * 对齐 `MainRoot.rememberBottomBarGeometry` + `MainBottomBar`：
- * - 悬浮档左右 20dp 边距、底部 10dp 边距、28dp 圆角；标准档全宽直角；两者内容高度均为
- *   M3 `NavigationBar` 的 80dp；
- * - 选中 indicator 为 56×32dp 胶囊，色用 secondaryContainer，圆角固定 12dp，与真实底栏
- *   自绘的 indicator 同规格；
- * - 图标 24dp、标签用 M3 labelMedium 且常显，条目直接取 [NavigationBarConfig.items]。
- *
- * 有底色档画实底，无底色档画半透明底近似磨砂/玻璃的通透观感。「关闭底栏」没有底栏可预览，
- * 由调用方 [NavBarPresetCard] 单独处理（叉号放在标题左边）。
+ * - 悬浮档左右 16dp 边距、底部 16dp 边距、全圆角胶囊、1dp 阴影；标准档全宽直角；
+ *   两者内容高度均为 M3 `ShortNavigationBar` 的 64dp；
+ * - 选中 indicator 为 56×32dp 全圆角胶囊，色用 secondaryContainer；图标 24dp、标签用
+ *   M3 labelMedium 且常显，条目直接取 [NavigationBarConfig.items]；
+ * - 缩略页底图（模拟书封与正文条）铺满预览区：实色档盖实底，磨砂 / 通透玻璃 / 玻璃质感
+ *   三档用 Haze 对底图做真实采样（模糊、tint 与噪点，档位差异见 [previewHazeMaterial]），
+ *   这样三种材质的区别在缩略图里能直接看出来。「关闭底栏」没有底栏可预览，由调用方
+ *   [NavBarPresetCard] 单独处理（叉号放在标题左边）。
  */
 @Composable
 private fun NavBarPresetPreview(
@@ -346,74 +386,153 @@ private fun NavBarPresetPreview(
     showLabels: Boolean,
     modifier: Modifier = Modifier,
 ) {
+    val scheme = MaterialTheme.colorScheme
     val floating = preset.floating
-    val barShape = if (floating) RoundedCornerShape(28.dp) else RoundedCornerShape(0.dp)
+    val barShape = if (floating) CircleShape else RectangleShape
+    val material = remember(preset.effectMode) { previewHazeMaterial(preset.effectMode) }
+    // 只有材质档需要采样底图；实色档不创建 HazeState，省掉无谓的图层捕获
+    val hazeState = if (material != null) rememberHazeState() else null
+    val neutral = if (scheme.surface.luminance() > 0.5f) Color.White else PreviewNeutralDark
+
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(100.dp),
+            .height(100.dp)
+            .clip(MaterialTheme.shapes.medium),
         contentAlignment = Alignment.BottomCenter,
     ) {
-        Row(
+        NavBarPreviewPage(
+            modifier = Modifier
+                .matchParentSize()
+                .then(if (hazeState != null) Modifier.hazeSource(hazeState) else Modifier),
+        )
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = if (floating) 20.dp else 0.dp)
-                .then(if (floating) Modifier.padding(bottom = 10.dp) else Modifier)
-                .height(80.dp)
+                .padding(horizontal = if (floating) 16.dp else 0.dp)
+                .padding(bottom = if (floating) 16.dp else 0.dp)
+                .height(64.dp)
                 .then(
-                    if (floating && preset.hasBackground) {
-                        Modifier.shadow(elevation = 12.dp, shape = barShape)
+                    if (floating) {
+                        Modifier.shadow(elevation = 1.dp, shape = barShape)
                     } else {
                         Modifier
                     },
                 )
-                .clip(barShape)
-                .background(
-                    if (preset.hasBackground) {
-                        MaterialTheme.colorScheme.surfaceContainerLow
-                    } else {
-                        MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.55f)
-                    },
-                ),
-            verticalAlignment = Alignment.CenterVertically,
+                .clip(barShape),
         ) {
-            NavigationBarConfig.items.forEachIndexed { index, item ->
-                val active = index == 0
-                Column(
+            if (material != null && hazeState != null) {
+                val style = rememberPreviewHazeStyle(material, neutral, scheme.surface)
+                Box(
                     modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
-                ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        if (active) {
-                            Box(
-                                modifier = Modifier
-                                    .size(width = 56.dp, height = 32.dp)
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .background(MaterialTheme.colorScheme.secondaryContainer),
+                        .matchParentSize()
+                        .hazeBlur(input = HazeInput.Sources(hazeState), style = style),
+                )
+            } else {
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .background(scheme.surfaceContainerLow),
+                )
+            }
+            Row(
+                modifier = Modifier.fillMaxSize(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                NavigationBarConfig.items.forEachIndexed { index, item ->
+                    val active = index == 0
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight(),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            if (active) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(width = 56.dp, height = 32.dp)
+                                        .clip(CircleShape)
+                                        .background(scheme.secondaryContainer),
+                                )
+                            }
+                            NavItemAnimatedIcon(
+                                key = item.key,
+                                selected = active,
+                                modifier = Modifier.size(24.dp),
+                                tint = if (active) scheme.primary else scheme.onSurfaceVariant,
                             )
                         }
-                        NavItemAnimatedIcon(
-                            key = item.key,
-                            selected = active,
-                            modifier = Modifier.size(24.dp),
-                            tint = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    if (showLabels) {
-                        Text(
-                            text = stringResource(item.titleRes),
-                            style = MaterialTheme.typography.labelMedium.copy(
-                                color = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
+                        if (showLabels) {
+                            Text(
+                                text = stringResource(item.titleRes),
+                                style = MaterialTheme.typography.labelMedium.copy(
+                                    color = if (active) scheme.primary else scheme.onSurfaceVariant,
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
                     }
                 }
             }
         }
+    }
+}
+
+/** 缩略图的页面底图：四块模拟书封 + 两条正文条，给模糊 / 通透差异提供可辨认的细节 */
+@Composable
+private fun NavBarPreviewPage(modifier: Modifier = Modifier) {
+    val scheme = MaterialTheme.colorScheme
+    Canvas(modifier = modifier) {
+        drawRect(color = scheme.surfaceContainerLow)
+        val w = size.width
+        val h = size.height
+        val coverRadius = CornerRadius(8.dp.toPx())
+        val covers = listOf(
+            Triple(0.04f, 0.74f, scheme.primary.copy(alpha = 0.40f)),
+            Triple(0.27f, 0.66f, scheme.tertiary.copy(alpha = 0.44f)),
+            Triple(0.50f, 0.70f, scheme.secondary.copy(alpha = 0.44f)),
+            Triple(0.73f, 0.62f, scheme.error.copy(alpha = 0.32f)),
+        )
+        covers.forEach { (startX, heightFraction, color) ->
+            drawRoundRect(
+                color = color,
+                topLeft = Offset(w * startX, h * 0.08f),
+                size = Size(w * 0.19f, h * heightFraction),
+                cornerRadius = coverRadius,
+            )
+        }
+        val lineRadius = CornerRadius(2.dp.toPx())
+        drawRoundRect(
+            color = scheme.onSurface.copy(alpha = 0.42f),
+            topLeft = Offset(w * 0.04f, h * 0.80f),
+            size = Size(w * 0.34f, 3.dp.toPx()),
+            cornerRadius = lineRadius,
+        )
+        drawRoundRect(
+            color = scheme.onSurface.copy(alpha = 0.24f),
+            topLeft = Offset(w * 0.04f, h * 0.89f),
+            size = Size(w * 0.52f, 2.dp.toPx()),
+            cornerRadius = lineRadius,
+        )
+    }
+}
+
+/** 缩略图材质样式；按需重建，避免每次重组新建 [HazeBlurStyle] 导致节点反复重解析 */
+@Composable
+private fun rememberPreviewHazeStyle(
+    material: PreviewHazeMaterial,
+    neutral: Color,
+    surface: Color,
+): HazeBlurStyle = remember(material, neutral, surface) {
+    HazeBlurStyle {
+        blurRadius(material.blurRadius)
+        backgroundColor(Color.Transparent)
+        colorEffects(listOf(HazeColorEffect.tint(neutral.copy(alpha = material.tintAlpha))))
+        fallbackColorEffect(HazeColorEffect.tint(surface.copy(alpha = material.fallbackAlpha)))
+        noiseFactor(material.noiseFactor)
+        alpha(1f)
     }
 }

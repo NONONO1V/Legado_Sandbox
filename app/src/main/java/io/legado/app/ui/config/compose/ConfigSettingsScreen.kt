@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.Dp
 import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.theme.ExpressiveMotionTheme
 import io.legado.app.ui.theme.MsIcons
 
 /** 一条设置项的交互方式 */
@@ -76,7 +77,8 @@ data class ConfigSection(
  * 采用与「我的」页相同的表达：组标题在卡片之外、用主题主色加粗显示；
  * 同组条目由 [SegmentedListItem] 渲染成连体卡片，项间只留 [AppSpacing.xxs]（2dp）。
  * 圆角由 [ListItemDefaults.segmentedShapes] 按组内位置计算，按压时的形状过渡、
- * 水波纹与禁用态均由组件原生完成，不再自绘裁剪与 ripple。
+ * 水波纹与禁用态均由组件原生完成，不再自绘裁剪与 ripple；条目区包在
+ * [ExpressiveMotionTheme] 内，组件动效走 Expressive 方案。
  *
  * 开关态、动态副标题、尾部控件都由调用方按 key 提供，本层不持有副本——
  * 偏好值可能在别处被改动（恢复备份、Web 服务、返回子页面），持有副本会与真实值脱节。
@@ -179,22 +181,25 @@ private fun ConfigSectionCard(
                 ),
             )
         }
-        Column(
-            verticalArrangement = Arrangement.spacedBy(AppSpacing.xxs),
-        ) {
-            section.rows.forEachIndexed { index, row ->
-                ConfigRowItem(
-                    row = row,
-                    index = index,
-                    count = section.rows.size,
-                    switchChecked = switchChecked,
-                    onRowClick = onRowClick,
-                    onSwitchChange = onSwitchChange,
-                    summaryOverride = summaryOverride,
-                    rowEnabled = rowEnabled,
-                    onRowLongClick = onRowLongClick,
-                    rowTrailing = rowTrailing,
-                )
+        // 仅条目区局部切到 Expressive 动效，颜色 / 形状 / 排版继承外层主题
+        ExpressiveMotionTheme {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(AppSpacing.xxs),
+            ) {
+                section.rows.forEachIndexed { index, row ->
+                    ConfigRowItem(
+                        row = row,
+                        index = index,
+                        count = section.rows.size,
+                        switchChecked = switchChecked,
+                        onRowClick = onRowClick,
+                        onSwitchChange = onSwitchChange,
+                        summaryOverride = summaryOverride,
+                        rowEnabled = rowEnabled,
+                        onRowLongClick = onRowLongClick,
+                        rowTrailing = rowTrailing,
+                    )
+                }
             }
         }
     }

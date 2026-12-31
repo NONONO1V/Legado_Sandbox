@@ -24,6 +24,7 @@
 - **统一宿主**：所有 Compose 内容必须位于 `LegadoTheme` 内（[`LegadoTheme.kt`](../../../app/src/main/java/io/legado/app/ui/theme/LegadoTheme.kt)）。`LegadoTheme` 负责组装 `MaterialTheme`、M3 角色色板、自定义字体与墨水屏灰阶；页面不得自行创建 `MaterialTheme(colorScheme = ...)` 绕过。
 - **深浅判定**：`M3ThemeRoles.isDark(roles, fallback = AppConfig.isNightTheme)`：优先看 surface / background 亮度，角色没填时跟随应用内日夜模式；不要另读系统 `uiMode`。
 - **字体注入**：`LocalAppFonts` 由 `LegadoTheme` 注入，并经 `rememberAppTypography()` 织入 M3 排版档位。
+- **动效作用域**：`MaterialTheme.motionScheme` 全局保持默认的 `MotionScheme.standard()`，不整应用切 Expressive。需要增强弹簧动效的组件用 [`ExpressiveMotionTheme`](../../../app/src/main/java/io/legado/app/ui/theme/ExpressiveMotion.kt) 局部包裹：只覆盖 `motionScheme = MotionScheme.expressive()`，`colorScheme` / `shapes` / `typography` 留空继承外层主题。当前启用范围仅主界面底栏（`MainBottomBar`）与设置分段列表（`MySettingsSectionCard` / `ConfigSettingsScreen` / `AboutPreferenceSection`）。不要改用 `MaterialExpressiveTheme`——它的默认色板与形状会覆盖现有主题配色。
 - **墨水屏**：`LegadoTheme` 最外层已挂 `Modifier.eInkGrayscale()`，Compose 页面与各窗口自动跟随；不要在页面里重复贴灰阶滤镜。
 
 ## 3. 颜色
@@ -66,11 +67,11 @@
 | 下拉菜单     | `DropdownMenu` + `DropdownMenuItem`                                                                                                                        |
 | 文本与图标   | `Text` / `Icon`                                                                                                                                            |
 | 分割线与容器 | `HorizontalDivider` / `Surface` / `Card`                                                                                                                   |
-| 设置分组列表 | `SegmentedListItem` + `ListItemDefaults.segmentedShapes(index, count)`（连体圆角、组内 2dp 间距、按压形状过渡）                                            |
+| 设置分组列表 | `SegmentedListItem` + `ListItemDefaults.segmentedShapes(index, count)`（连体圆角、组内 2dp 间距、按压形状过渡；条目区包 `ExpressiveMotionTheme`）          |
 | 标签与角标   | `AssistChip` / `FilterChip` / `Badge`（配 `BadgedBox`）                                                                                                    |
 | 进度         | 不确定态加载统一用 `AppLoadingIndicator`（M3 1.5.0 Expressive `LoadingIndicator` 形变波浪）；确定进度用 `LinearProgressIndicator(progress = { ... })`      |
 | 加载占位     | 首屏/列表加载用 `AppSkeleton` + `SkeletonBox`（600ms 呼吸淡入淡出，替代空列表加转圈）；下拉刷新用 M3 `PullToRefreshBox` 默认的 `ContainedLoadingIndicator` |
-| 主界面底栏   | `ShortNavigationBar` + `ShortNavigationBarItem`（M3 Expressive，64dp、指示器自带展开淡入动效）；宽屏切 `NavigationRail`                                    |
+| 主界面底栏   | `ShortNavigationBar` + `ShortNavigationBarItem`（M3 Expressive，64dp、指示器自带展开淡入动效，包 `ExpressiveMotionTheme`）；宽屏切 `NavigationRail`        |
 
 - **破坏性确认**：确认按钮文案使用 `colorScheme.error` 标出破坏性，不另造红色常量。
 - **下拉菜单**：`DropdownMenuItem` 点击后不会自动收起，`onClick` 内显式把 `expanded` 置回 `false`；菜单容器可用 `MaterialTheme.shapes.medium` 统一圆角。
@@ -114,6 +115,7 @@ M3 没有直接等价、又承载项目主题能力（面板限高、壁纸透�
 | 模态底栏         | M3 `ModalBottomSheet` + `rememberModalBottomSheetState`，自带拖拽关闭                                                           |
 | 响应式导航       | `ShortNavigationBar` / `NavigationRail` / `NavigationDrawer` 按窗口宽度切换                                                     |
 | 语义组件         | `Chip`/`FilterChip`、`SegmentedButton`、`Badge`、`FloatingActionButton`、`PullToRefreshBox` 有对应需求时直接用 M3 版            |
+| 动效             | 组件自带动效读 `MaterialTheme.motionScheme`；局部增强用 `ExpressiveMotionTheme`（当前仅底栏与分段列表），不整应用切换           |
 
 - **自绘的边界**：主界面底栏选中态已改为 M3 Expressive 原生 `ShortNavigationBar` + `ShortNavigationBarItem`（指示器形状为 M3 固定全圆角胶囊）；仅底栏背景材质（effectMode 的磨砂/玻璃/实色）由 Haze 承载（`BottomBarHazeSurface`），它是底栏之下的独立背景层。其它自绘限于 M3 无等价能力的部分（竖轴滑块、语法高亮、自定义弹层定位、位图角标）。新增通用 UI 一律先找 M3 原语。
 - **主题与 View 同步**：主题编辑器保存的 M3 角色色同时驱动 Compose 与 View 侧取色桥；遇到存量 View 页颜色不一致时，优先检查桥接派生映射，不在 Compose 页私自补色。

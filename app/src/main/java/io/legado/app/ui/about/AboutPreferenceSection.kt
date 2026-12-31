@@ -32,6 +32,7 @@ import io.legado.app.help.update.AppUpdate
 import io.legado.app.ui.help.HelpDocDialog
 import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.theme.ExpressiveMotionTheme
 import io.legado.app.ui.widget.dialog.WaitDialog
 import io.legado.app.utils.FileDoc
 import io.legado.app.utils.compress.ZipUtils
@@ -144,6 +145,7 @@ fun AboutPreferenceSection(modifier: Modifier = Modifier) {
 /**
  * 关于页的一组设置，采用与「我的」页相同的 M3 Expressive 分段列表：
  * 组标题在卡片之外、主色加粗；同组条目由 [SegmentedListItem] 连成一片，项间 2dp。
+ * 条目区包在 [ExpressiveMotionTheme] 内，按压形变等组件动效走 Expressive 方案。
  */
 @Composable
 private fun AboutSection(
@@ -168,44 +170,47 @@ private fun AboutSection(
                 ),
             )
         }
-        Column(
-            verticalArrangement = Arrangement.spacedBy(AppSpacing.xxs),
-        ) {
-            rows.forEachIndexed { index, row ->
-                val summaryText = row.summary?.takeIf { it.isNotBlank() }
-                SegmentedListItem(
-                    onClick = row.onClick,
-                    shapes = ListItemDefaults.segmentedShapes(index = index, count = rows.size),
-                    colors = ListItemDefaults.segmentedColors(
-                        containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.4f),
-                    ),
-                    contentPadding = if (summaryText == null) {
-                        PaddingValues(AppSpacing.lg)
-                    } else {
-                        PaddingValues(horizontal = AppSpacing.lg, vertical = AppSpacing.md)
-                    },
-                    supportingContent = summaryText?.let { sub ->
-                        {
-                            Text(
-                                text = sub,
-                                style = MaterialTheme.typography.bodySmall.copy(
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                ),
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                    },
-                ) {
-                    Text(
-                        text = row.title,
-                        style = MaterialTheme.typography.titleMedium.copy(
-                            color = MaterialTheme.colorScheme.onSurface,
-                            fontWeight = FontWeight.Medium,
+        // 仅条目区局部切到 Expressive 动效，颜色 / 形状 / 排版继承外层主题
+        ExpressiveMotionTheme {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(AppSpacing.xxs),
+            ) {
+                rows.forEachIndexed { index, row ->
+                    val summaryText = row.summary?.takeIf { it.isNotBlank() }
+                    SegmentedListItem(
+                        onClick = row.onClick,
+                        shapes = ListItemDefaults.segmentedShapes(index = index, count = rows.size),
+                        colors = ListItemDefaults.segmentedColors(
+                            containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.4f),
                         ),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                        contentPadding = if (summaryText == null) {
+                            PaddingValues(AppSpacing.lg)
+                        } else {
+                            PaddingValues(horizontal = AppSpacing.lg, vertical = AppSpacing.md)
+                        },
+                        supportingContent = summaryText?.let { sub ->
+                            {
+                                Text(
+                                    text = sub,
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    ),
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        },
+                    ) {
+                        Text(
+                            text = row.title,
+                            style = MaterialTheme.typography.titleMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontWeight = FontWeight.Medium,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                 }
             }
         }

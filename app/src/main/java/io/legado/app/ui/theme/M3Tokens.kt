@@ -14,9 +14,10 @@ import androidx.compose.ui.unit.sp
  * ## 为什么单独有这一层
  *
  * Compose 业务界面已切到 M3（见 `docs/project-rules/compose/material3.md`）：颜色读
- * `MaterialTheme.colorScheme`、排版读 `MaterialTheme.typography`、形状读 `MaterialTheme.shapes`。
- * 这三样由 `MaterialTheme` 注入。但**动效时长 / 曲线**没有对应的 CompositionLocal，
- * `MaterialTheme` 不提供“动画令牌”入口；项目里此前用 [AppMotion]（统一口径的
+ * `MaterialTheme.colorScheme`、排版读 `MaterialTheme.typography`、形状读 `MaterialTheme.shapes`、
+ * 组件动效方案读 `MaterialTheme.motionScheme`（M3 1.5.0 起由 `MaterialTheme` 注入，
+ * 全局默认 standard，底栏与分段列表经 [ExpressiveMotionTheme] 局部启用 expressive）。
+ * 但**自绘动画**取不到组件内部使用的 spec，项目里此前用 [AppMotion]（统一口径的
  * 100/150/200/250ms + FastOutSlowIn）已经不符合 M3 的 Expressive 动效规范。
  *
  * 本文件把 M3 的动效与形状标度集中成一套令牌，供自绘动画与需要形状的场合统一取用；
@@ -71,8 +72,8 @@ object M3Tokens {
  * - 曲线：standard（emphasized 的对称版，起步快收尾慢）、emphasized（更有张力的 expressive 曲线）、
  *   standardDecelerate（进入）、standardAccelerate（退出）。
  *
- * M3 没有 CompositionLocal 承载动画令牌，故以 `object` 常量形式提供；页面自绘动画从这里取，
- * 组件自带动画（Snackbar / BottomSheet 等）走 M3 组件默认值，不要在这里另配。
+ * 组件自带动画（底栏、分段列表、Snackbar / BottomSheet 等）读 `MaterialTheme.motionScheme`，
+ * 在这里另配不会生效；本对象只服务自绘动画，页面里从 `M3Motion` 取时长与曲线。
  */
 object M3Motion {
 

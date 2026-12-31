@@ -29,6 +29,7 @@ import io.legado.app.ui.main.my.MySettingsSection
 import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.theme.ExpressiveMotionTheme
 import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.theme.iconTintMuted
 
@@ -37,6 +38,7 @@ import io.legado.app.ui.theme.iconTintMuted
  *
  * 采用 M3 Expressive 的分段列表表达分组：组标题在卡片之外、用主题主色加粗显示；
  * 同组条目由 [SegmentedListItem] 渲染成连体卡片，项间只留 [AppSpacing.xxs]（2dp）。
+ * 条目区包在 [ExpressiveMotionTheme] 内，按压形变等组件动效走 Expressive 方案。
  *
  * 四种 [MySettingsRowKind] 共用同一行组件，差异只在「点击做什么、长按做什么、尾部有什么」，
  * 因此这里先算出差异再统一交给设置行渲染。
@@ -74,19 +76,22 @@ internal fun MySettingsSectionCard(
                 ),
             )
         }
-        Column(
-            verticalArrangement = Arrangement.spacedBy(AppSpacing.xxs),
-        ) {
-            section.rows.forEachIndexed { index, row ->
-                MySettingsRowItem(
-                    row = row,
-                    index = index,
-                    count = section.rows.size,
-                    themeModeLabel = themeModeLabel,
-                    webServiceEnabled = webServiceEnabled,
-                    webServiceAddress = webServiceAddress,
-                    onAction = onAction,
-                )
+        // 仅条目区局部切到 Expressive 动效，颜色 / 形状 / 排版继承外层主题
+        ExpressiveMotionTheme {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(AppSpacing.xxs),
+            ) {
+                section.rows.forEachIndexed { index, row ->
+                    MySettingsRowItem(
+                        row = row,
+                        index = index,
+                        count = section.rows.size,
+                        themeModeLabel = themeModeLabel,
+                        webServiceEnabled = webServiceEnabled,
+                        webServiceAddress = webServiceAddress,
+                        onAction = onAction,
+                    )
+                }
             }
         }
     }

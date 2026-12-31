@@ -63,12 +63,14 @@ Text(stringResource(R.string.theme_copied, theme.name))
 ### 7.6 动画规范
 
 > 现行时长与曲线取 M3 `MotionTokens`（`ui/theme/M3Tokens.kt` 的 `M3Motion`）。`AppMotion` 是兼容别名（旧名指向 M3 数值，供存量调用），**新代码直接用 `M3Motion`**。
+>
+> 组件自带动效由 `MaterialTheme.motionScheme` 决定：全局默认 `standard`，仅底栏与设置分段列表经 `ExpressiveMotionTheme`（`ui/theme/ExpressiveMotion.kt`）局部切到 `expressive`，见 [material3.md](./material3.md) §2。自绘动画仍从 `M3Motion` 取时长与曲线。
 
 #### 7.6.1 时长与曲线档位（强制）
 
 - **时长**：从 `M3Motion` 选档——`DurationShort2`(100ms) / `Short3`(150ms) / `Short4`(200ms) / `Medium1`(250ms) / `Medium2`(300ms) / `Long1`(450ms)。按用途取：微交互 100~~150ms、展开收起 200~~250ms、页面级转场 300~450ms。**禁止**调用点写档位外字面值。
 - **曲线**：`M3Motion.standard`（通用状态变化）/ `standardDecelerate`（进入）/ `standardAccelerate`（退出）。**禁止**手写帧循环或散落自定义 `CubicBezier` / `keyframes`。
-- **弹性动画**：统一 `SpringSpec(stiffness = Spring.StiffnessMediumLow)`，禁止调用点随手传 stiffness / dampingRatio。
+- **弹性动画**：自绘弹性动画统一 `SpringSpec(stiffness = Spring.StiffnessMediumLow)`，禁止调用点随手传 stiffness / dampingRatio；M3 组件自带的弹簧动效由 `MaterialTheme.motionScheme` 提供，不在调用点另配。
 - `Animatable` 手动驱动（手势联动等）必须在 `DisposableEffect` 的 `onDispose` 里 `cancel()`。
 
 #### 7.6.2 动画属性选择（性能相关）

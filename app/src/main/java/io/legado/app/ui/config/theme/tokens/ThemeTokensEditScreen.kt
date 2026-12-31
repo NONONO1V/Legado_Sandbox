@@ -209,7 +209,10 @@ fun ThemeTokensEditScreen(
             LazyColumn(
                 state = listState,
                 modifier = Modifier.weight(1f).fillMaxWidth(),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = AppSpacing.xl),
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(
+                    top = AppSpacing.md,
+                    bottom = AppSpacing.xl,
+                ),
                 verticalArrangement = Arrangement.spacedBy(AppSpacing.md),
             ) {
                 item(key = "seed_color") {

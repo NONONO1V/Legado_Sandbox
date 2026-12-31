@@ -15,6 +15,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.legado.app.help.config.NavigationBarConfig
 import io.legado.app.ui.config.navbar.appearance.NavItemAnimatedIcon
+import io.legado.app.ui.theme.ExpressiveMotionTheme
 
 /**
  * 底栏的呈现状态。
@@ -42,7 +43,8 @@ data class BottomBarState(
  * 容器、选中指示器、点击 ripple / state layer、图标与标签排版全部走 M3 的
  * [ShortNavigationBar] + [ShortNavigationBarItem]：
  * - 指示器宽度从 0 向两侧展开、淡入与选中色过渡由 M3 原生 `motionScheme` 动效完成，
- *   不再用 `drawBehind` 自绘静态圆角矩形；
+ *   不再用 `drawBehind` 自绘静态圆角矩形；本组件包在 [ExpressiveMotionTheme] 内，
+ *   局部使用 Expressive 动效方案，其余页面仍为默认的 standard；
  * - 指示器形状为 M3 固定的全圆角胶囊（56×32dp），不再跟随主题圆角设置；
  * - 栏高 64dp（[ShortNavigationBar] 的最小高度），标签有内容即常显；
  * - 外层形态壳（圆角 / 边距 / Haze 磨砂玻璃材质）仍由 `MainRoot` 的
@@ -77,36 +79,39 @@ fun MainBottomBar(
         unselectedTextColor = unselectedColor,
         selectedIndicatorColor = MaterialTheme.colorScheme.secondaryContainer,
     )
-    ShortNavigationBar(
-        modifier = modifier,
-        containerColor = Color.Transparent,
-        windowInsets = windowInsets,
-    ) {
-        state.items.forEach { item ->
-            val selected = item.menuId == state.selectedId
-            val showBadge = item.key == KEY_BOOKSHELF && state.badgeCount > 0
-            val badgeText = if (state.badgeCount > 99) "99+" else state.badgeCount.toString()
-            ShortNavigationBarItem(
-                selected = selected,
-                onClick = {
-                    if (selected) onReselect(item) else onSelect(item)
-                },
-                icon = {
-                    if (showBadge) {
-                        BadgedBox(badge = { Badge { Text(badgeText) } }) {
+    // 仅底栏局部切到 Expressive 动效，颜色 / 形状 / 排版继承外层主题
+    ExpressiveMotionTheme {
+        ShortNavigationBar(
+            modifier = modifier,
+            containerColor = Color.Transparent,
+            windowInsets = windowInsets,
+        ) {
+            state.items.forEach { item ->
+                val selected = item.menuId == state.selectedId
+                val showBadge = item.key == KEY_BOOKSHELF && state.badgeCount > 0
+                val badgeText = if (state.badgeCount > 99) "99+" else state.badgeCount.toString()
+                ShortNavigationBarItem(
+                    selected = selected,
+                    onClick = {
+                        if (selected) onReselect(item) else onSelect(item)
+                    },
+                    icon = {
+                        if (showBadge) {
+                            BadgedBox(badge = { Badge { Text(badgeText) } }) {
+                                NavItemAnimatedIcon(key = item.key, selected = selected)
+                            }
+                        } else {
                             NavItemAnimatedIcon(key = item.key, selected = selected)
                         }
-                    } else {
-                        NavItemAnimatedIcon(key = item.key, selected = selected)
-                    }
-                },
-                label = {
-                    // 不覆盖 style：ShortNavigationBarItem 注入 M3 的 labelMedium 与
-                    // selected/unselected text 色，字体已由 LegadoTheme 织入 MaterialTheme。
-                    Text(text = stringResource(item.titleRes), maxLines = 1)
-                },
-                colors = itemColors,
-            )
+                    },
+                    label = {
+                        // 不覆盖 style：ShortNavigationBarItem 注入 M3 的 labelMedium 与
+                        // selected/unselected text 色，字体已由 LegadoTheme 织入 MaterialTheme。
+                        Text(text = stringResource(item.titleRes), maxLines = 1)
+                    },
+                    colors = itemColors,
+                )
+            }
         }
     }
 }
