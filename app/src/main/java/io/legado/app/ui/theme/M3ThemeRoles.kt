@@ -350,12 +350,20 @@ data class M3ThemeRoles(
         const val BLUR_MAX = 50
 
         /**
-         * 官方 M3 baseline 的完整角色色（浅色）。
+         * 内置默认配色的主题色（seed）。
          *
-         * 从 seed `#009688`（neutral 变体、2025 color spec）生成，内置默认主题用它
-         * 显式落一套色：① 编辑器里能看到每个角色的真实值、可整份复制；② 整套为低
-         * 彩度中性墨绿灰，长时间阅读不刺眼、无官方基线的紫味；③ 深色/浅色判定仍由
-         * surface 亮度决定，不受影响。
+         * 首次安装、未保存过配色时编辑器显示这个颜色；日 / 夜两套内置基线都标注它，
+         * 保证「主题色」一栏永远有具体色值而不是空白或异常浅色。
+         */
+        const val DEFAULT_SEED_COLOR = "#FF009688"
+
+        /**
+         * 内置默认配色的浅色角色色。
+         *
+         * 配套主题色 [DEFAULT_SEED_COLOR]（`#009688`）：① 首次安装编辑器显示该主题色，
+         * 不会出现空白或近白色；② 角色色显式落一套低彩度中性墨绿灰，长时间阅读不刺眼、
+         * 无官方基线的紫味，`resolveColorScheme` 里显式角色优先于 seed 衍生值，因此
+         * 默认观感不变；③ 深色/浅色判定仍由 surface 亮度决定，不受影响。
          */
         val baselineLight: M3ThemeRoles = M3ThemeRoles(
             primary = "#1C2624",
@@ -405,9 +413,10 @@ data class M3ThemeRoles(
             tertiaryFixedDim = "#374C34",
             onTertiaryFixed = "#FFFFFF",
             onTertiaryFixedVariant = "#FFFFFF",
+            seedColor = DEFAULT_SEED_COLOR,
         )
 
-        /** 官方 M3 baseline 的完整角色色（深色），语义同 [baselineLight] */
+        /** 内置默认配色的深色角色色，语义同 [baselineLight] */
         val baselineDark: M3ThemeRoles = M3ThemeRoles(
             primary = "#DDE8E4",
             onPrimary = "#242E2C",
@@ -456,6 +465,7 @@ data class M3ThemeRoles(
             tertiaryFixedDim = "#D3ECCD",
             onTertiaryFixed = "#000000",
             onTertiaryFixedVariant = "#1D311C",
+            seedColor = DEFAULT_SEED_COLOR,
         )
     }
 }

@@ -10,7 +10,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.DpOffset
+import androidx.compose.ui.unit.dp
 import io.legado.app.R
+import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.theme.iconTintForeground
 import androidx.compose.material3.Icon
@@ -137,7 +140,13 @@ internal fun BookInfoOverflowMenu(
 ) {
     // 读一次快照即完成订阅：refreshMenu 后本函数重组，菜单读到新 state
     val menuState = controller.menuState
-    DropdownMenu(expanded = expanded, onDismissRequest = onDismissRequest) {
+    DropdownMenu(
+        expanded = expanded,
+        onDismissRequest = onDismissRequest,
+        // 菜单比 48dp 锚点宽，M3 定位器溢出时会把右缘贴到窗口边缘；
+        // 左移 12dp 与顶栏图标右侧留白对齐（同书架页溢出菜单）
+        offset = DpOffset(x = -AppSpacing.md, y = 0.dp),
+    ) {
         // 旧菜单序平铺：upload / refresh / login / top / set_source_variable /
         // set_book_variable / copy_book_url / copy_toc_url / can_update /
         // split_long_chapter / delete_alert

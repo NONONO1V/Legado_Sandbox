@@ -90,6 +90,8 @@ import io.legado.app.ui.main.compose.mainTopBarNavIcon
 import io.legado.app.ui.widget.components.M3Select
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpOffset
+import androidx.compose.ui.unit.dp
 
 /**
  * 分组页回抛的展示列表 → 书籍列表。树形/树状字段不参与，只需要书本身，
@@ -384,6 +386,9 @@ internal fun BookshelfScreen(
                             DropdownMenu(
                                 expanded = showOverflowMenu,
                                 onDismissRequest = { showOverflowMenu = false },
+                                // 菜单比 48dp 的锚点宽，定位器为避免溢出会把菜单右缘贴到屏幕边；
+                                // 主动左移 12dp，让菜单右侧留出与列表左右留白一致的间距
+                                offset = DpOffset(x = -AppSpacing.md, y = 0.dp),
                             ) {
                                 // M3 的 DropdownMenuItem 点击后不自动收起，故每个 onClick
                                 // 里显式关窗（见 material3.md §6）。图标走 M3 的

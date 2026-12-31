@@ -12,7 +12,7 @@
 
 - **业务直用 M3**：新页面、新组件直接使用 `androidx.compose.material3`，不再新建 Sh* 包装层，也不以「M3 禁用」约束新代码。
 - **用足 M3 特性**：按 §6「用足 M3 特性」清单主动采用 M3 原生能力；确需自绘时先确认 M3 没有等价能力。
-- **M3 主题配色**：主题配色编辑页只需选一个「主题色」（seed），由 Material Color Utilities 的 TonalSpot 方案自动衍生日 / 夜两套完整 M3 角色色；`MaterialTheme.colorScheme` 由角色色经官方 `lightColorScheme()` / `darkColorScheme()` 覆盖生成，未显式填写的角色优先取 seed 衍生值、其次回落内置基线（不再回落官方紫色基线），角色明细仍可逐项微调，不读取系统动态色。全应用只保留一份配色（`M3ThemeStore`），不提供多套主题管理或主题包导入导出。
+- **M3 主题配色**：主题配色编辑页只需选一个「主题色」（seed），由 Material Color Utilities 的 TonalSpot 方案自动衍生日 / 夜两套完整 M3 角色色；`MaterialTheme.colorScheme` 由角色色经官方 `lightColorScheme()` / `darkColorScheme()` 覆盖生成，未显式填写的角色优先取 seed 衍生值、其次回落内置基线（不再回落官方紫色基线），角色明细仍可逐项微调，不读取系统动态色。全应用只保留一份配色（`M3ThemeStore`），不提供多套主题管理或主题包导入导出。未保存过配色时主题色默认 `#009688`（`M3ThemeRoles.DEFAULT_SEED_COLOR`），角色色取内置默认基线。
 - **视觉基准**：以 Material 3 规范为准，不贴近上游 View 版；旧 shadcn / Reeden 视觉只描述存量页，不作为新页面的设计依据。
 - **主题真源**：主题配色编辑页里的主题色与 M3 角色色驱动 Compose，并经 View 桥同步给存量 View 页面；两侧同源。
 - **命名现状**：`ui/shadcn/` 已整体撤销，M3 项目封装统一在 `ui/widget/components/`；业务侧 `Sh*`/`sh*` 调用已清零。界面图标统一用 Material Symbols Rounded（`MsIcons`，`ui/theme/MsIcons.kt`，wght 400、FILL 0 描边态；`material-icons-extended` 已移除），不再依赖 Lucide 的 Compose 包；同一语义只保留一个名称（删除→`Delete`、错误→`Error`、历史/恢复→`History`、下载→`Download`、右箭头→`ChevronRight`）。

@@ -10,6 +10,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -27,17 +28,16 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Tab
 import androidx.compose.material3.PrimaryScrollableTabRow
@@ -55,11 +55,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.legado.app.R
+import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.theme.ExpressiveMotionTheme
 import io.legado.app.ui.theme.M3ThemeRoles
 import io.legado.app.ui.theme.MsIcons
 import kotlinx.coroutines.launch
@@ -216,36 +219,13 @@ fun ThemeTokensEditScreen(
                 verticalArrangement = Arrangement.spacedBy(AppSpacing.md),
             ) {
                 item(key = "seed_color") {
-                    Card(
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = AppSpacing.md),
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth().padding(horizontal = AppSpacing.md, vertical = AppSpacing.sm),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = stringResource(R.string.theme_editor_seed_color),
-                                    style = MaterialTheme.typography.bodyLarge,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                )
-                                Spacer(Modifier.height(AppSpacing.xxs))
-                                Text(
-                                    text = stringResource(R.string.theme_editor_seed_color_s),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                            Spacer(Modifier.width(AppSpacing.sm))
-                            ColorTrailing(state.current.seedColor) {
-                                onAction(ThemeTokensEditAction.PickSeed)
-                            }
-                        }
-                    }
+                    SeedColorItem(
+                        seedHex = state.current.seedColor,
+                        onPick = { onAction(ThemeTokensEditAction.PickSeed) },
+                    )
                 }
                 itemsIndexed(groups, key = { _, g -> g.titleRes }) { _, group ->
-                    ThemeTokenGroupCard(group, state.current, onAction)
+                    ThemeTokenGroupSection(group, state.current, onAction)
                 }
             }
             GroupJumpBar(groups) { index ->
@@ -286,31 +266,85 @@ fun ThemeTokensEditScreen(
     }
 }
 
-/** 一个分组：M3 Card + 标题 + 若干字段行 */
+/**
+ * 主题色（seed）单行：与「我的」页同为 M3 Expressive 分段列表的连体卡片形态，
+ * 组内只有这一项，圆角取整圈胶囊；点击整行或右侧色值都能唤起选色。
+ */
 @Composable
-private fun ThemeTokenGroupCard(
+private fun SeedColorItem(seedHex: String?, onPick: () -> Unit) {
+    Column(modifier = Modifier.padding(horizontal = AppDimens.panelHorizontalPadding)) {
+        // 仅条目区局部切到 Expressive 动效，颜色 / 形状 / 排版继承外层主题
+        ExpressiveMotionTheme {
+            SegmentedListItem(
+                onClick = onPick,
+                shapes = ListItemDefaults.segmentedShapes(index = 0, count = 1),
+                colors = ListItemDefaults.segmentedColors(
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.4f),
+                ),
+                contentPadding = PaddingValues(
+                    horizontal = AppSpacing.lg,
+                    vertical = AppSpacing.md,
+                ),
+                supportingContent = {
+                    Text(
+                        text = stringResource(R.string.theme_editor_seed_color_s),
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        ),
+                        maxLines = 3,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
+                trailingContent = {
+                    ColorTrailing(seedHex, onPick)
+                },
+            ) {
+                Text(
+                    text = stringResource(R.string.theme_editor_seed_color),
+                    style = MaterialTheme.typography.titleMedium.copy(
+                        color = MaterialTheme.colorScheme.onSurface,
+                        fontWeight = FontWeight.Medium,
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+    }
+}
+
+/** 一个分组：组标题在卡片之外（主题主色加粗）+ M3 Expressive 分段列表条目 */
+@Composable
+private fun ThemeTokenGroupSection(
     group: ThemeTokenGroup,
     tokens: M3ThemeRoles,
     onAction: (ThemeTokensEditAction) -> Unit,
 ) {
-    Card(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = AppSpacing.md),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-    ) {
-        Column(modifier = Modifier.padding(vertical = AppSpacing.sm)) {
-            Text(
-                text = stringResource(group.titleRes),
-                style = MaterialTheme.typography.titleSmall,
+    Column(modifier = Modifier.padding(horizontal = AppDimens.panelHorizontalPadding)) {
+        Text(
+            text = stringResource(group.titleRes),
+            style = MaterialTheme.typography.titleSmall.copy(
                 color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(horizontal = AppSpacing.md, vertical = AppSpacing.xs),
-            )
-            val visibleFields = group.fields.filter { it.visible(tokens) }
-            visibleFields.forEachIndexed { index, field ->
-                ThemeTokenRow(field, tokens, onAction)
-                if (index != visibleFields.lastIndex) {
-                    HorizontalDivider(
-                        modifier = Modifier.padding(horizontal = AppSpacing.md),
-                        color = MaterialTheme.colorScheme.outlineVariant,
+                fontWeight = FontWeight.Bold,
+            ),
+            modifier = Modifier.padding(
+                start = AppSpacing.sm,
+                top = AppSpacing.xs,
+                end = AppSpacing.sm,
+                bottom = AppSpacing.sm,
+            ),
+        )
+        val visibleFields = group.fields.filter { it.visible(tokens) }
+        // 仅条目区局部切到 Expressive 动效，颜色 / 形状 / 排版继承外层主题
+        ExpressiveMotionTheme {
+            Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.xxs)) {
+                visibleFields.forEachIndexed { index, field ->
+                    ThemeTokenRow(
+                        field = field,
+                        tokens = tokens,
+                        index = index,
+                        count = visibleFields.size,
+                        onAction = onAction,
                     )
                 }
             }
@@ -318,60 +352,93 @@ private fun ThemeTokenGroupCard(
     }
 }
 
-/** 一个字段行：左侧「字段名 + 说明」，右侧按 kind 给控件 */
+/**
+ * 一个字段行，使用 M3 Expressive 原生 [SegmentedListItem]：
+ * 圆角由 [ListItemDefaults.segmentedShapes] 按组内位置计算，按压形状过渡、水波纹
+ * 由组件原生完成；整行点击与右侧控件等价（选色、改数字、选图、展开选项、切开关）。
+ */
 @Composable
 private fun ThemeTokenRow(
     field: ThemeTokenField,
     tokens: M3ThemeRoles,
+    index: Int,
+    count: Int,
     onAction: (ThemeTokensEditAction) -> Unit,
 ) {
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = AppSpacing.md, vertical = AppSpacing.sm),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = stringResource(field.titleRes),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-            Spacer(Modifier.height(AppSpacing.xxs))
+    var choiceExpanded by remember(field.key) { mutableStateOf(false) }
+    val onRowClick: () -> Unit = when (field.kind) {
+        ThemeTokenKind.Color -> ({ onAction(ThemeTokensEditAction.PickColor(field.key)) })
+        ThemeTokenKind.Number -> ({ onAction(ThemeTokensEditAction.PickNumber(field.key)) })
+        ThemeTokenKind.Image -> ({ onAction(ThemeTokensEditAction.PickImage(field.key)) })
+        ThemeTokenKind.Choice -> ({ choiceExpanded = true })
+        ThemeTokenKind.Switch -> ({
+            val checked = field.get(tokens) as? Boolean ?: false
+            onAction(ThemeTokensEditAction.SetSwitch(field.key, !checked))
+        })
+    }
+    SegmentedListItem(
+        onClick = onRowClick,
+        shapes = ListItemDefaults.segmentedShapes(index = index, count = count),
+        colors = ListItemDefaults.segmentedColors(
+            containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.4f),
+        ),
+        contentPadding = PaddingValues(
+            horizontal = AppSpacing.lg,
+            vertical = AppSpacing.md,
+        ),
+        supportingContent = {
             Text(
                 text = stringResource(field.summaryRes),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodySmall.copy(
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                ),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
             )
-        }
-        Spacer(Modifier.width(AppSpacing.sm))
-        when (field.kind) {
-            ThemeTokenKind.Color -> ColorTrailing(field.get(tokens) as? String) {
-                onAction(ThemeTokensEditAction.PickColor(field.key))
-            }
-            ThemeTokenKind.Number -> NumberTrailing(
-                value = field.get(tokens) as? Int,
-                onStep = { onAction(ThemeTokensEditAction.StepNumber(field.key, it)) },
-                onClickValue = { onAction(ThemeTokensEditAction.PickNumber(field.key)) },
-            )
-            ThemeTokenKind.Switch -> Switch(
-                checked = field.get(tokens) as? Boolean ?: false,
-                onCheckedChange = { onAction(ThemeTokensEditAction.SetSwitch(field.key, it)) },
-            )
-            ThemeTokenKind.Image -> {
-                val imagePath = field.get(tokens) as? String
-                ImageTrailing(
-                    text = imageLabel(imagePath),
-                    hasImage = !imagePath.isNullOrBlank(),
-                    onPick = { onAction(ThemeTokensEditAction.PickImage(field.key)) },
-                    onClear = { onAction(ThemeTokensEditAction.ClearImage(field.key)) },
+        },
+        trailingContent = {
+            when (field.kind) {
+                ThemeTokenKind.Color -> ColorTrailing(field.get(tokens) as? String) {
+                    onAction(ThemeTokensEditAction.PickColor(field.key))
+                }
+                ThemeTokenKind.Number -> NumberTrailing(
+                    value = field.get(tokens) as? Int,
+                    onStep = { onAction(ThemeTokensEditAction.StepNumber(field.key, it)) },
+                    onClickValue = { onAction(ThemeTokensEditAction.PickNumber(field.key)) },
+                )
+                ThemeTokenKind.Switch -> Switch(
+                    checked = field.get(tokens) as? Boolean ?: false,
+                    onCheckedChange = { onAction(ThemeTokensEditAction.SetSwitch(field.key, it)) },
+                )
+                ThemeTokenKind.Image -> {
+                    val imagePath = field.get(tokens) as? String
+                    ImageTrailing(
+                        text = imageLabel(imagePath),
+                        hasImage = !imagePath.isNullOrBlank(),
+                        onPick = { onAction(ThemeTokensEditAction.PickImage(field.key)) },
+                        onClear = { onAction(ThemeTokensEditAction.ClearImage(field.key)) },
+                    )
+                }
+                ThemeTokenKind.Choice -> ChoiceDropdown(
+                    label = choiceLabel(field, field.get(tokens) as? String),
+                    options = field.options,
+                    currentValue = field.get(tokens) as? String,
+                    expanded = choiceExpanded,
+                    onExpandedChange = { choiceExpanded = it },
+                    onSelect = { onAction(ThemeTokensEditAction.SetChoice(field.key, it)) },
                 )
             }
-            ThemeTokenKind.Choice -> ChoiceDropdown(
-                label = choiceLabel(field, field.get(tokens) as? String),
-                options = field.options,
-                currentValue = field.get(tokens) as? String,
-                onSelect = { onAction(ThemeTokensEditAction.SetChoice(field.key, it)) },
-            )
-        }
+        },
+    ) {
+        Text(
+            text = stringResource(field.titleRes),
+            style = MaterialTheme.typography.titleMedium.copy(
+                color = MaterialTheme.colorScheme.onSurface,
+                fontWeight = FontWeight.Medium,
+            ),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 
@@ -471,17 +538,18 @@ private fun ChoiceDropdown(
     label: String,
     options: List<Pair<Int, String>>,
     currentValue: String?,
+    expanded: Boolean,
+    onExpandedChange: (Boolean) -> Unit,
     onSelect: (String?) -> Unit,
 ) {
-    var expanded by remember { mutableStateOf(false) }
     Box {
-        ValueTrailing(label) { expanded = true }
-        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        ValueTrailing(label) { onExpandedChange(true) }
+        DropdownMenu(expanded = expanded, onDismissRequest = { onExpandedChange(false) }) {
             options.forEach { option ->
                 DropdownMenuItem(
                     text = { Text(stringResource(option.first)) },
                     onClick = {
-                        expanded = false
+                        onExpandedChange(false)
                         onSelect(option.second)
                     },
                 )
