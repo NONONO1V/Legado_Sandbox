@@ -104,6 +104,9 @@ data class MainBottomBarAppearance(
  */
 private val NavigationBarContainerHeight = 64.dp
 
+/** 悬浮档胶囊的左右留白：比标准档的 16dp 略宽，让全圆角收口有呼吸感。 */
+private val FloatingBarHorizontalMargin = 20.dp
+
 /** 悬浮胶囊与屏幕底缘的基准间距；无系统导航条时取 TiebaLite 同款的 16dp，有导航条时收为 4dp。 */
 private val FloatingBarScreenOffset = 16.dp
 private val FloatingBarScreenOffsetWithInset = 4.dp
@@ -126,16 +129,19 @@ private data class BottomBarGeometry(
 private fun rememberBottomBarGeometry(layout: BottomBarLayout): BottomBarGeometry? {
     val navInset = navigationBarBottomInset
     return remember(layout, navInset) {
+        // 悬浮档胶囊与屏幕底缘的间距，也是标准档内容区底部留出的同值间距
+        val screenOffset = if (navInset > 0.dp) FloatingBarScreenOffsetWithInset else FloatingBarScreenOffset
         when (layout) {
             BottomBarLayout.Hide -> null
-            // M3 ShortNavigationBar 固定 64dp 高，壳必须匹配，否则 indicator 与图标被裁切。
-            // 悬浮档对齐 TiebaLite 的胶囊形态：16dp 左右边距、全圆角（CircleShape）、
-            // 距底 16dp（有系统导航条时 4dp + inset）；标准档把导航条 inset 留在 Haze 壳内，
-            // ShortNavigationBar 自身高度 64dp 靠上绘制，底部 inset 区域仍由玻璃材质覆盖。
+            // 悬浮档：20dp 左右边距、距底 16dp（有系统导航条时 4dp + inset）、
+            // 64dp 高全圆角胶囊（对齐参考图的 pill 外形）。
+            // 标准档贴底全宽，但在底部留出与悬浮档完全相同的 screenOffset（contentBottomPadding），
+            // 两档的 64dp 内容区因此落在同一高度，切换档位时图标与标签位置重合、不跳动。
+            // 标准档的导航条 inset 留在 Haze 壳内，ShortNavigationBar 只占顶部 64dp 绘制，
+            // 底部留白与 inset 区域仍由玻璃材质覆盖。
             BottomBarLayout.Floating -> BottomBarGeometry(
-                horizontalMargin = 16.dp,
-                bottomMargin = navInset +
-                    if (navInset > 0.dp) FloatingBarScreenOffsetWithInset else FloatingBarScreenOffset,
+                horizontalMargin = FloatingBarHorizontalMargin,
+                bottomMargin = navInset + screenOffset,
                 height = NavigationBarContainerHeight,
                 shape = CircleShape,
                 contentHorizontalPadding = 0.dp,
@@ -145,10 +151,10 @@ private fun rememberBottomBarGeometry(layout: BottomBarLayout): BottomBarGeometr
             BottomBarLayout.Standard -> BottomBarGeometry(
                 horizontalMargin = 0.dp,
                 bottomMargin = 0.dp,
-                height = NavigationBarContainerHeight + navInset,
+                height = NavigationBarContainerHeight + navInset + screenOffset,
                 shape = RectangleShape,
                 contentHorizontalPadding = 0.dp,
-                contentBottomPadding = 0.dp,
+                contentBottomPadding = screenOffset,
             )
 
             BottomBarLayout.Sidebar -> BottomBarGeometry(
@@ -396,6 +402,8 @@ private fun BoxScope.MainBottomBarLayer(
                     state = host.bottomBarState.copy(selectedId = host.navState.selectedMenuId),
                     onSelect = { item -> host.onNavItemSelected(item.menuId) },
                     onReselect = { item -> host.onNavItemReselected(item.menuId) },
+                    // 只定高、不定宽：宽度仍由 ShortNavigationBar 按 maxWidth 撑满
+                    modifier = Modifier.height(NavigationBarContainerHeight),
                 )
             }
         }

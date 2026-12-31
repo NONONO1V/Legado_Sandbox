@@ -46,13 +46,16 @@ data class BottomBarState(
  *   不再用 `drawBehind` 自绘静态圆角矩形；本组件包在 [ExpressiveMotionTheme] 内，
  *   局部使用 Expressive 动效方案，其余页面仍为默认的 standard；
  * - 指示器形状为 M3 固定的全圆角胶囊（56×32dp），不再跟随主题圆角设置；
- * - 栏高 64dp（[ShortNavigationBar] 的最小高度），标签有内容即常显；
+ * - 内容高 64dp（[ShortNavigationBar] 的最小高度），标准档与悬浮档一致；悬浮档的全圆角胶囊外形
+ *   （左右 20dp 边距、[androidx.compose.foundation.shape.CircleShape]）由调用方 `MainRoot`
+ *   的几何与形态壳提供，标准档也在壳内底部留出与悬浮档同值的间距，两档内容区因此落在同一
+ *   高度，切换档位时图标不跳动；本组件只负责内容，标签有内容即常显；
  * - **调用方不能传 `Modifier.fillMaxWidth()`**：M3 1.5.0 的 `EqualWeightContentMeasurePolicy`
  *   用 `constraints.constrain(Constraints.fixed(itemWidth))` 算子项宽度。外层容器本身给的是松约束，
  *   但 `fillMaxWidth` 挂在栏自身会把约束收紧为 `minWidth == maxWidth`，`Surface(propagateMinConstraints = true)`
  *   再把 `minWidth` 透传给内部 `Layout`，紧约束下的 `minWidth`
  *   会把每项撑回整条栏宽、后续项被裁掉（只剩第一项）。不传宽度 modifier 即可，
- *   栏宽由 [ShortNavigationBar] 自己按 `maxWidth` 撑满；
+ *   栏宽由 [ShortNavigationBar] 自己按 `maxWidth` 撑满；只传 `Modifier.height(...)` 定高不受影响；
  * - 外层形态壳（圆角 / 边距 / Haze 磨砂玻璃材质）仍由 `MainRoot` 的
  *   `BottomBarHazeSurface` 承载，本组件容器色设为透明让底层材质透上来，
  *   effectMode（磨砂/玻璃/玻璃质感/实色）设置继续生效。

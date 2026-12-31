@@ -373,8 +373,9 @@ private fun previewHazeMaterial(effectMode: String): PreviewHazeMaterial? = when
  * 底栏缩略图：按实际底栏的几何与条目外观等比呈现。
  *
  * 对齐 `MainRoot.rememberBottomBarGeometry` + `MainBottomBar`：
- * - 悬浮档左右 16dp 边距、底部 16dp 边距、全圆角胶囊、1dp 阴影；标准档全宽直角；
- *   两者内容高度均为 M3 `ShortNavigationBar` 的 64dp；
+ * - 悬浮档左右 20dp 边距、底部 16dp 边距、64dp 高全圆角胶囊、1dp 阴影；
+ *   标准档全宽直角、容器高 80dp（64dp 内容 + 底部 16dp 留白），两档 64dp 内容区
+ *   落在同一高度，图标位置重合；
  * - 选中 indicator 为 56×32dp 全圆角胶囊，色用 secondaryContainer；图标 24dp、标签用
  *   M3 labelMedium 且常显，条目直接取 [NavigationBarConfig.items]；
  * - 缩略页底图（模拟书封与正文条）铺满预览区：实色档盖实底，磨砂 / 通透玻璃 / 玻璃质感
@@ -411,9 +412,9 @@ private fun NavBarPresetPreview(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = if (floating) 16.dp else 0.dp)
+                .padding(horizontal = if (floating) 20.dp else 0.dp)
                 .padding(bottom = if (floating) 16.dp else 0.dp)
-                .height(64.dp)
+                .height(if (floating) 64.dp else 80.dp)
                 .then(
                     if (floating) {
                         Modifier.shadow(elevation = 1.dp, shape = barShape)
@@ -438,7 +439,10 @@ private fun NavBarPresetPreview(
                 )
             }
             Row(
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier
+                    .fillMaxSize()
+                    // 标准档容器高 80dp，内容区只占顶部 64dp，与悬浮档的 64dp 内容区等高
+                    .padding(bottom = if (floating) 0.dp else 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 NavigationBarConfig.items.forEachIndexed { index, item ->

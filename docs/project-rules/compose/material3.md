@@ -55,23 +55,23 @@
 
 新页面直接使用 M3 原语，常见组合如下：
 
-| 需求         | M3 写法                                                                                                                                                                     |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 页面骨架     | `Scaffold` + `TopAppBar` / 内容区；内容区自行处理滚动与导航条避让，`Modifier.padding(paddingValues)` 消费 `Scaffold` 的 innerPadding                                        |
-| 顶栏         | `TopAppBar`，`colors = TopAppBarDefaults.topAppBarColors(...)` 从 `MaterialTheme.colorScheme` 取色                                                                          |
-| 主/次按钮    | `Button` / `TextButton` / `OutlinedButton` / `FilledTonalButton`                                                                                                            |
-| 图标按钮     | `IconButton` + `Icon`                                                                                                                                                       |
-| 输入框       | `OutlinedTextField` / `TextField`（浮动 label、错误态由 M3 自带）                                                                                                           |
-| 开关与复选   | `Switch` / `Checkbox`；单选 `RadioButton`                                                                                                                                   |
-| 确认弹窗     | `AlertDialog`                                                                                                                                                               |
-| 下拉菜单     | `DropdownMenu` + `DropdownMenuItem`                                                                                                                                         |
-| 文本与图标   | `Text` / `Icon`                                                                                                                                                             |
-| 分割线与容器 | `HorizontalDivider` / `Surface` / `Card`                                                                                                                                    |
-| 设置分组列表 | `SegmentedListItem` + `ListItemDefaults.segmentedShapes(index, count)`（连体圆角、组内 2dp 间距、按压形状过渡；条目区包 `ExpressiveMotionTheme`）                           |
-| 标签与角标   | `AssistChip` / `FilterChip` / `Badge`（配 `BadgedBox`）                                                                                                                     |
-| 进度         | 不确定态加载统一用 `AppLoadingIndicator`（M3 1.5.0 Expressive `LoadingIndicator` 形变波浪）；确定进度用 `LinearProgressIndicator(progress = { ... })`                       |
-| 加载占位     | 首屏/列表加载用 `AppSkeleton` + `SkeletonBox`（600ms 呼吸淡入淡出，替代空列表加转圈）；下拉刷新统一用 `AppPullToRefreshBox`（M3 Expressive 波浪 `LoadingIndicator` 指示器） |
-| 主界面底栏   | `ShortNavigationBar` + `ShortNavigationBarItem`（M3 Expressive，64dp、指示器自带展开淡入动效，包 `ExpressiveMotionTheme`）；宽屏切 `NavigationRail`                         |
+| 需求         | M3 写法                                                                                                                                                                                                                                      |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 页面骨架     | `Scaffold` + `TopAppBar` / 内容区；内容区自行处理滚动与导航条避让，`Modifier.padding(paddingValues)` 消费 `Scaffold` 的 innerPadding                                                                                                         |
+| 顶栏         | `TopAppBar`，`colors = TopAppBarDefaults.topAppBarColors(...)` 从 `MaterialTheme.colorScheme` 取色                                                                                                                                           |
+| 主/次按钮    | `Button` / `TextButton` / `OutlinedButton` / `FilledTonalButton`                                                                                                                                                                             |
+| 图标按钮     | `IconButton` + `Icon`                                                                                                                                                                                                                        |
+| 输入框       | `OutlinedTextField` / `TextField`（浮动 label、错误态由 M3 自带）                                                                                                                                                                            |
+| 开关与复选   | `Switch` / `Checkbox`；单选 `RadioButton`                                                                                                                                                                                                    |
+| 确认弹窗     | `AlertDialog`                                                                                                                                                                                                                                |
+| 下拉菜单     | `DropdownMenu` + `DropdownMenuItem`                                                                                                                                                                                                          |
+| 文本与图标   | `Text` / `Icon`                                                                                                                                                                                                                              |
+| 分割线与容器 | `HorizontalDivider` / `Surface` / `Card`                                                                                                                                                                                                     |
+| 设置分组列表 | `SegmentedListItem` + `ListItemDefaults.segmentedShapes(index, count)`（连体圆角、组内 2dp 间距、按压形状过渡；条目区包 `ExpressiveMotionTheme`）                                                                                            |
+| 标签与角标   | `AssistChip` / `FilterChip` / `Badge`（配 `BadgedBox`）                                                                                                                                                                                      |
+| 进度         | 不确定态加载统一用 `AppLoadingIndicator`（M3 1.5.0 Expressive `LoadingIndicator` 形变波浪）；确定进度用 `LinearProgressIndicator(progress = { ... })`                                                                                        |
+| 加载占位     | 首屏/列表加载用 `AppSkeleton` + `SkeletonBox`（600ms 呼吸淡入淡出，替代空列表加转圈）；下拉刷新统一用 `AppPullToRefreshBox`（M3 Expressive 波浪 `LoadingIndicator` 指示器）                                                                  |
+| 主界面底栏   | `ShortNavigationBar` + `ShortNavigationBarItem`（M3 Expressive，内容高 64dp；悬浮档外层为左右 20dp 边距的全圆角胶囊，标准档底部留出同值间距使两档图标位置重合，指示器自带展开淡入动效，包 `ExpressiveMotionTheme`）；宽屏切 `NavigationRail` |
 
 - **破坏性确认**：确认按钮文案使用 `colorScheme.error` 标出破坏性，不另造红色常量。
 - **下拉菜单**：`DropdownMenuItem` 点击后不会自动收起，`onClick` 内显式把 `expanded` 置回 `false`；菜单容器不要逐处传 `shape`，统一用 M3 默认圆角（`MenuDefaults.shape`，1.5.0 为 `CornerExtraSmall`），否则个别菜单会比其它菜单更圆。**宽度按内容自适应**：普通 `DropdownMenu` 默认即按最宽项伸缩（内部 `width(IntrinsicSize.Max)`），不要加 `fillMaxWidth()`；`ExposedDropdownMenu`（`M3Select` 等选择器）默认等于 anchor 宽，需要脱离时传 `matchAnchorWidth = false`，最小宽度只留 112dp 兜底（M3 菜单下限），不要设 200dp 这类过宽固定下限。
@@ -194,7 +194,7 @@ M3 没有直接等价、又承载项目主题能力（面板限高、壁纸透�
 - **`Card` 无 `contentPadding`**：M3 1.4.0 的 `Card` content 是纯 `ColumnScope`，内边距由内部 `Column` 自控，传 `contentPadding` 报未解析。
 - **`TabRow` 的 tabs 不是 `RowScope`**：不能对 `Tab` 用 `Modifier.weight`，靠 `TabRow` 自身均分。
 - **底栏图标不能被 `icon = {}` 吞掉**：`ShortNavigationBarItem` 的 `icon` 槽必填，留空会连内置图标一起消失、底栏只剩文字。填回 `Icon(navItemIcon(item.key))`，着色交 `ShortNavigationBarItemDefaults.colors`（Top 图标位的选中标签色参数是 `selectedTextColorTopIconPosition`），角标用 `BadgedBox` + `Badge`。
-- **`ShortNavigationBar` 不能套紧宽度约束**：1.5.0 的 `EqualWeightContentMeasurePolicy` 用 `constraints.constrain(Constraints.fixed(itemWidth))` 算每项宽度。外层容器给的是松约束，但调用方给栏本身传 `Modifier.fillMaxWidth()` / `width(...)` 会把栏约束收紧为 `minWidth == maxWidth`，`Surface(propagateMinConstraints = true)` 再把 `minWidth` 透传给内部 `Layout`，把每项撑回整条栏宽、后续项被裁掉，症状是底栏只显示第一项。调用方不要传宽度 modifier，栏宽由组件自己按 `maxWidth` 撑满。
+- **`ShortNavigationBar` 不能套紧宽度约束**：1.5.0 的 `EqualWeightContentMeasurePolicy` 用 `constraints.constrain(Constraints.fixed(itemWidth))` 算每项宽度。外层容器给的是松约束，但调用方给栏本身传 `Modifier.fillMaxWidth()` / `width(...)` 会把栏约束收紧为 `minWidth == maxWidth`，`Surface(propagateMinConstraints = true)` 再把 `minWidth` 透传给内部 `Layout`，把每项撑回整条栏宽、后续项被裁掉，症状是底栏只显示第一项。调用方不要传宽度 modifier，栏宽由组件自己按 `maxWidth` 撑满；只传 `Modifier.height(...)` 定高不影响宽度。
 - **单选改 `RadioButton`**：选中态用 `RadioButton(selected, onClick)` 表达，删自绘勾选圈与三态着色；禁用态交给 `enabled` 原生处理。整卡可点时与按钮复用同一 `onClick`。
 - **设置行用原生 `ListItem`**：`ListItem(supportingContent/leadingContent/trailingContent/colors, modifier) { 主文案 }`，主文案走**尾部 `content` lambda**（1.5.0 起旧的 `headlineContent = …` 命名参数重载已弃用，不要再写）。行高交给 M3（单行 56dp / 带副标题 72dp），不读旧的两档常量。颜色在 `Text` 的 `style` 上显式覆写（`ListItemDefaults.colors` 的 headline 色会被显式 style 盖掉）。`ListItem` 无 `onClick`，点击/长按靠 `Modifier.combinedClickable` 挂在 `modifier` 上。
 - **滑条用 `SliderState` 重载**：`Slider(state = rememberSliderState(value, steps, trackRange = range), onValueChange = { sliderState.value = it; … })`；旧的 `Slider(value = …, valueRange = …)` 重载已弃用。`rememberSliderState` 的 `steps` / `trackRange` 只在首次记住，区间随数据变化（时长、章节页数、取值范围）时用 `key(...)` 包住并重建状态；`rememberSliderState` 不会像旧重载那样自动回写外部值，外部值变化需显式 `sliderState.value = 当前值`，`onValueChange` 内也要同步写 `sliderState.value`。
