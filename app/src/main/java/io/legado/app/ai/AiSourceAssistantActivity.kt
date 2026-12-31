@@ -10,10 +10,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
@@ -67,6 +65,7 @@ import io.legado.app.ui.shwidget.InlineMarkdown
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.MsIcons
+import io.legado.app.ui.widget.components.AppSearchBar
 import io.legado.app.ui.widget.components.M3Dialog
 import io.legado.app.ui.widget.components.M3Input
 import io.legado.app.ui.widget.components.M3Sheet
@@ -898,21 +897,12 @@ class AiSourceAssistantActivity : BaseComposeActivity() {
                     .padding(horizontal = AppSpacing.lg)
                     .padding(bottom = AppSpacing.lg),
             ) {
-                M3Input(
-                    value = query,
-                    onValueChange = { query = it },
-                    placeholder = stringResource(R.string.ai_pick_source_search),
-                    leadingIcon = {
-                        Icon(
-                            imageVector = MsIcons.Search,
-                            contentDescription = null,
-                            modifier = Modifier.size(AppIcons.sm),
-                        )
-                    },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
+                AppSearchBar(
+                    query = query,
+                    onQueryChange = { query = it },
+                    hint = stringResource(R.string.ai_pick_source_search),
+                    contentPadding = PaddingValues(vertical = AppSpacing.sm),
                 )
-                Spacer(modifier = Modifier.height(AppSpacing.sm))
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxWidth()

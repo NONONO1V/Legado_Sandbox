@@ -47,6 +47,7 @@ import io.legado.app.ui.widget.components.M3ChoiceDialog
 import io.legado.app.ui.widget.components.M3Chip
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import io.legado.app.ui.widget.components.navigationBarBottomInset
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
@@ -57,7 +58,6 @@ import io.legado.app.ui.widget.components.AppLoadingIndicator
 import androidx.compose.material3.Text
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Checkbox
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -188,7 +188,7 @@ fun SourceDebugScreen(
                                 for (action in actions) {
                                     DropdownMenuItem(onClick = action.onClick, text = { Text(text = action.label) })
                                 }
-                                DropdownMenuItem(text = { Text(stringResource(R.string.local_debug)) }, leadingIcon = { Checkbox(checked = state.localDebug, onCheckedChange = null) }, onClick = { model.toggleLocalDebug() })
+                                DropdownMenuItem(text = { Text(stringResource(R.string.local_debug)) }, leadingIcon = { M3MenuChoiceIcon(checked = state.localDebug, single = false) }, onClick = { model.toggleLocalDebug() })
                                 val helpCallback = onHelpClick
                                 if (helpCallback != null) {
                                     DropdownMenuItem(onClick = helpCallback, text = { Text(text = stringResource(R.string.help)) })

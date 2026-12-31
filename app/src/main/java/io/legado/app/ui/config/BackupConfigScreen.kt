@@ -53,6 +53,7 @@ import io.legado.app.ui.config.compose.ConfigSettingsScreen
 import io.legado.app.ui.file.HandleFileContract
 import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Input
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import io.legado.app.ui.shwidget.ConfirmDialog
 import io.legado.app.ui.shwidget.MultiChoiceDialog
 import io.legado.app.ui.shwidget.SearchableChoiceDialog
@@ -88,7 +89,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuBox
@@ -892,9 +892,8 @@ fun BackupConfigScreen(onBack: () -> Unit) {
                             DropdownMenuItem(
                                 text = { Text(label) },
                                 leadingIcon = {
-                                    RadioButton(
-                                        selected = restorePolicyValues.getOrNull(index) == uiState.restorePolicy,
-                                        onClick = null,
+                                    M3MenuChoiceIcon(
+                                        checked = restorePolicyValues.getOrNull(index) == uiState.restorePolicy,
                                     )
                                 },
                                 onClick = {
@@ -925,9 +924,8 @@ fun BackupConfigScreen(onBack: () -> Unit) {
                                 DropdownMenuItem(
                                     text = { Text(label) },
                                     leadingIcon = {
-                                        RadioButton(
-                                            selected = keepCountValues.getOrNull(index) == current,
-                                            onClick = null,
+                                        M3MenuChoiceIcon(
+                                            checked = keepCountValues.getOrNull(index) == current,
                                         )
                                     },
                                     onClick = {

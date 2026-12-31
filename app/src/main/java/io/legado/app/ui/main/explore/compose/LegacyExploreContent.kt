@@ -25,12 +25,12 @@ import io.legado.app.ui.book.source.manage.BookSourceSort
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.AppSearchBar
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import io.legado.app.ui.main.LocalBottomBarPadding
 import io.legado.app.ui.main.compose.mainTopBarNavIcon
 import androidx.compose.ui.unit.Dp
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.DropdownMenu
@@ -118,17 +118,17 @@ internal fun LegacyExploreContent(
                                 }, text = { Text(text = stringResource(R.string.switch_to_new_explore)) })
                             }
                             DropdownMenu(expanded = menu == LegacyExploreMenu.Sort, onDismissRequest = { menu = LegacyExploreMenu.None }) {
-                                DropdownMenuItem(text = { Text(stringResource(R.string.sort_desc)) }, leadingIcon = { RadioButton(selected = !sortAscending, onClick = {}) }, onClick = onToggleSortAscending)
+                                DropdownMenuItem(text = { Text(stringResource(R.string.sort_desc)) }, leadingIcon = { M3MenuChoiceIcon(checked = !sortAscending) }, onClick = onToggleSortAscending)
                                 HorizontalDivider()
-                                DropdownMenuItem(text = { Text(stringResource(R.string.sort_manual)) }, leadingIcon = { RadioButton(selected = sort == BookSourceSort.Default, onClick = {}) }, onClick = { onSortChange(BookSourceSort.Default) })
-                                DropdownMenuItem(text = { Text(stringResource(R.string.sort_by_name)) }, leadingIcon = { RadioButton(selected = sort == BookSourceSort.Name, onClick = {}) }, onClick = { onSortChange(BookSourceSort.Name) })
-                                DropdownMenuItem(text = { Text(stringResource(R.string.sort_by_url)) }, leadingIcon = { RadioButton(selected = sort == BookSourceSort.Url, onClick = {}) }, onClick = { onSortChange(BookSourceSort.Url) })
-                                DropdownMenuItem(text = { Text(stringResource(R.string.sort_by_lastUpdateTime)) }, leadingIcon = { RadioButton(selected = sort == BookSourceSort.Update, onClick = {}) }, onClick = { onSortChange(BookSourceSort.Update) })
-                                DropdownMenuItem(text = { Text(stringResource(R.string.sort_by_respondTime)) }, leadingIcon = { RadioButton(selected = sort == BookSourceSort.Respond, onClick = {}) }, onClick = { onSortChange(BookSourceSort.Respond) })
+                                DropdownMenuItem(text = { Text(stringResource(R.string.sort_manual)) }, leadingIcon = { M3MenuChoiceIcon(checked = sort == BookSourceSort.Default) }, onClick = { onSortChange(BookSourceSort.Default) })
+                                DropdownMenuItem(text = { Text(stringResource(R.string.sort_by_name)) }, leadingIcon = { M3MenuChoiceIcon(checked = sort == BookSourceSort.Name) }, onClick = { onSortChange(BookSourceSort.Name) })
+                                DropdownMenuItem(text = { Text(stringResource(R.string.sort_by_url)) }, leadingIcon = { M3MenuChoiceIcon(checked = sort == BookSourceSort.Url) }, onClick = { onSortChange(BookSourceSort.Url) })
+                                DropdownMenuItem(text = { Text(stringResource(R.string.sort_by_lastUpdateTime)) }, leadingIcon = { M3MenuChoiceIcon(checked = sort == BookSourceSort.Update) }, onClick = { onSortChange(BookSourceSort.Update) })
+                                DropdownMenuItem(text = { Text(stringResource(R.string.sort_by_respondTime)) }, leadingIcon = { M3MenuChoiceIcon(checked = sort == BookSourceSort.Respond) }, onClick = { onSortChange(BookSourceSort.Respond) })
                             }
                             DropdownMenu(expanded = menu == LegacyExploreMenu.Group, onDismissRequest = { menu = LegacyExploreMenu.None }) {
                                 groupNames.forEach { name ->
-                                    DropdownMenuItem(text = { Text(name) }, leadingIcon = { RadioButton(selected = name == selectedGroup, onClick = {}) }, onClick = { onGroupSelect(name) })
+                                    DropdownMenuItem(text = { Text(name) }, leadingIcon = { M3MenuChoiceIcon(checked = name == selectedGroup) }, onClick = { onGroupSelect(name) })
                                 }
                             }
                         }

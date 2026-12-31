@@ -38,6 +38,7 @@ import io.legado.app.ui.config.coverhtml.CoverHtmlActivity
 import io.legado.app.ui.file.HandleFileContract
 import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3ChoiceDialog
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import io.legado.app.ui.widget.components.M3Select
 import io.legado.app.ui.widget.image.CoverImageView
 import io.legado.app.utils.FileUtils
@@ -63,7 +64,6 @@ import java.io.FileOutputStream
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 
 /**
@@ -453,7 +453,7 @@ fun CoverConfigScreen(onBack: () -> Unit) {
                         modifier = Modifier.widthIn(max = 160.dp),
                     ) {
                         entries.forEachIndexed { index, label ->
-                            DropdownMenuItem(text = { Text(label) }, leadingIcon = { RadioButton(selected = values.getOrNull(index) == current, onClick = {}) }, onClick = {
+                            DropdownMenuItem(text = { Text(label) }, leadingIcon = { M3MenuChoiceIcon(checked = values.getOrNull(index) == current) }, onClick = {
                                 context.putPrefString(
                                     key,
                                     values.getOrNull(index).orEmpty(),

@@ -60,6 +60,7 @@ import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.AppBookCover
 import io.legado.app.utils.toDurationTime
 import io.legado.app.ui.widget.components.AppLoadingIndicator
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import java.util.Locale
 import kotlin.math.roundToInt
 import androidx.compose.material3.MaterialTheme
@@ -70,7 +71,6 @@ import androidx.compose.material3.rememberSliderState
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 
@@ -244,8 +244,8 @@ private fun AudioTopBar(
                         }
                         DropdownMenuItem(onClick = actions.onCopyUrl, text = { Text(text = stringResource(R.string.copy_play_url)) })
                         DropdownMenuItem(onClick = actions.onEditSource, text = { Text(text = stringResource(R.string.edit_book_source)) })
-                        DropdownMenuItem(text = { Text(stringResource(R.string.audio_play_wake_lock)) }, leadingIcon = { Checkbox(checked = state.wakeLock, onCheckedChange = null) }, onClick = { actions.onToggleWakeLock() })
-                        DropdownMenuItem(text = { Text(stringResource(R.string.audio_play_cache)) }, leadingIcon = { Checkbox(checked = state.cacheEnabled, onCheckedChange = null) }, onClick = { actions.onToggleCacheEnabled() })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.audio_play_wake_lock)) }, leadingIcon = { M3MenuChoiceIcon(checked = state.wakeLock, single = false) }, onClick = { actions.onToggleWakeLock() })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.audio_play_cache)) }, leadingIcon = { M3MenuChoiceIcon(checked = state.cacheEnabled, single = false) }, onClick = { actions.onToggleCacheEnabled() })
                         DropdownMenuItem(onClick = actions.onSkipCredits, text = { Text(text = stringResource(R.string.skip_book_credits)) })
                         DropdownMenuItem(onClick = actions.onLog, text = { Text(text = stringResource(R.string.log)) })
                     }

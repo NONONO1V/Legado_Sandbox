@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -30,13 +31,11 @@ import io.legado.app.help.source.exploreKinds
 import io.legado.app.ui.shwidget.FragmentDialogSurface
 import io.legado.app.ui.shwidget.setupFragmentDialogWindow
 import io.legado.app.ui.theme.AppSpacing
-import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.AppLoadingIndicator
+import io.legado.app.ui.widget.components.AppSearchBar
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.withContext
-import androidx.compose.material3.Icon
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.clickable
@@ -142,10 +141,12 @@ class ExploreKindQueryDialog() : BaseComposeDialogFragment() {
             maxWidth = DialogMaxWidth,
             title = host.sourceName,
         ) {
-            OutlinedTextField(value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(), leadingIcon = {
-                Icon(imageVector = MsIcons.Search, contentDescription = null)
-            }, placeholder = { Text(text = stringResource(R.string.search)) })
-            Spacer(modifier = Modifier.height(AppSpacing.sm))
+            AppSearchBar(
+                query = query,
+                onQueryChange = { query = it },
+                hint = stringResource(R.string.search),
+                contentPadding = PaddingValues(vertical = AppSpacing.sm),
+            )
             when {
                 kinds == null -> {
                     Box(

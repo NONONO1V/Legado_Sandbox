@@ -22,12 +22,12 @@ import io.legado.app.R
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.AppSearchBar
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import io.legado.app.ui.main.LocalBottomBarPadding
 import io.legado.app.ui.main.compose.mainTopBarNavIcon
 import androidx.compose.ui.unit.Dp
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.DropdownMenu
@@ -119,7 +119,7 @@ internal fun LegacyRssContent(
                             }
                             DropdownMenu(expanded = menu == LegacyRssMenu.Group, onDismissRequest = { menu = LegacyRssMenu.None }) {
                                 groupNames.forEach { name ->
-                                    DropdownMenuItem(text = { Text(name) }, leadingIcon = { RadioButton(selected = name == selectedGroup, onClick = {}) }, onClick = { onGroupSelect(name) })
+                                    DropdownMenuItem(text = { Text(name) }, leadingIcon = { M3MenuChoiceIcon(checked = name == selectedGroup) }, onClick = { onGroupSelect(name) })
                                 }
                             }
                         }

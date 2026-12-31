@@ -54,6 +54,7 @@ import io.legado.app.ui.theme.LocalAppFonts
 import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.AppSearchBar
 import io.legado.app.ui.widget.components.AppLoadingIndicator
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import kotlinx.coroutines.launch
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
@@ -61,7 +62,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.size
@@ -143,8 +143,8 @@ fun SearchContentScreen(
                                 Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more_menu))
                             }
                             DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
-                                DropdownMenuItem(text = { Text(stringResource(R.string.replace)) }, leadingIcon = { Checkbox(checked = state.replaceEnabled, onCheckedChange = null) }, onClick = { actions.onToggleReplace() })
-                                DropdownMenuItem(text = { Text(stringResource(R.string.regex)) }, leadingIcon = { Checkbox(checked = state.regexReplace, onCheckedChange = null) }, onClick = { actions.onToggleRegex() })
+                                DropdownMenuItem(text = { Text(stringResource(R.string.replace)) }, leadingIcon = { M3MenuChoiceIcon(checked = state.replaceEnabled, single = false) }, onClick = { actions.onToggleReplace() })
+                                DropdownMenuItem(text = { Text(stringResource(R.string.regex)) }, leadingIcon = { M3MenuChoiceIcon(checked = state.regexReplace, single = false) }, onClick = { actions.onToggleRegex() })
                             }
                         }
                     },

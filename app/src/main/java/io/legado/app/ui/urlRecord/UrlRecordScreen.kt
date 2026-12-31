@@ -87,6 +87,7 @@ import androidx.compose.ui.res.stringResource
 import io.legado.app.R
 import io.legado.app.data.entities.UrlRecord
 import io.legado.app.ui.widget.components.AppSearchBar
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import io.legado.app.ui.widget.components.navigationBarBottomInset
 import io.legado.app.ui.shwidget.ConfirmDialog
 import io.legado.app.ui.widget.components.AppLoadingIndicator
@@ -95,7 +96,6 @@ import java.text.SimpleDateFormat
 import java.util.*
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.TextButton
@@ -214,7 +214,7 @@ fun UrlRecordScreen(
                             Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more))
                         }
                         DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
-                            DropdownMenuItem(text = { Text(stringResource(R.string.url_record_enable)) }, leadingIcon = { Checkbox(checked = isRecordEnabled, onCheckedChange = null) }, onClick = {
+                            DropdownMenuItem(text = { Text(stringResource(R.string.url_record_enable)) }, leadingIcon = { M3MenuChoiceIcon(checked = isRecordEnabled, single = false) }, onClick = {
                                 val newEnabled = !isRecordEnabled
                                 viewModel.setRecordUrl(newEnabled)
                                 Toast.makeText(

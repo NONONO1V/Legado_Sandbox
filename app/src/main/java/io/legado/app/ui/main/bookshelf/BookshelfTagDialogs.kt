@@ -2,6 +2,7 @@ package io.legado.app.ui.main.bookshelf
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -17,6 +18,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
+import io.legado.app.ui.widget.components.AppSearchBar
 import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -97,14 +99,12 @@ internal fun BookTagAddDialog(
         )
         if (reusableTags.isNotEmpty()) {
             Spacer(modifier = Modifier.height(AppSpacing.md))
-            M3Input(
-                value = query,
-                onValueChange = { query = it },
-                placeholder = stringResource(R.string.bookshelf_tag_search_existing),
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
+            AppSearchBar(
+                query = query,
+                onQueryChange = { query = it },
+                hint = stringResource(R.string.bookshelf_tag_search_existing),
+                contentPadding = PaddingValues(vertical = AppSpacing.sm),
             )
-            Spacer(modifier = Modifier.height(AppSpacing.sm))
             Text(
                 text = stringResource(
                     R.string.bookshelf_tag_reusable_summary,
@@ -230,14 +230,12 @@ internal fun BookTagAssignmentDialog(
         // 「分组 · 标签」是这一屏的身份，不是可编辑文案，所以拼在这里而不是做成资源
         title = "${assignment.groupName} · ${assignment.tag}",
     ) {
-        M3Input(
-            value = query,
-            onValueChange = { query = it },
-            placeholder = stringResource(R.string.bookshelf_tag_search_book),
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
+        AppSearchBar(
+            query = query,
+            onQueryChange = { query = it },
+            hint = stringResource(R.string.bookshelf_tag_search_book),
+            contentPadding = PaddingValues(vertical = AppSpacing.sm),
         )
-        Spacer(modifier = Modifier.height(AppSpacing.sm))
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),

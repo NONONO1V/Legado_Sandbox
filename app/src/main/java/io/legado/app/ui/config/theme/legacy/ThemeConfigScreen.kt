@@ -42,7 +42,6 @@ import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -89,6 +88,7 @@ import io.legado.app.ui.theme.UiFontConfig
 import io.legado.app.ui.theme.UiFontLoader
 import io.legado.app.ui.theme.UiFontRole
 import io.legado.app.ui.widget.components.AppDrawablePainter
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import io.legado.app.utils.FileUtils
 import io.legado.app.utils.MD5Utils
 import io.legado.app.utils.defaultSharedPreferences
@@ -997,7 +997,7 @@ private fun M3IndexSelect(
                         onExpandedChange(false)
                         onSelect(index)
                     },
-                    leadingIcon = { RadioButton(selected = selected(index), onClick = {}) },
+                    leadingIcon = { M3MenuChoiceIcon(checked = selected(index)) },
                 )
             }
         }

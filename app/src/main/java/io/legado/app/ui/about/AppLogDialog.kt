@@ -45,7 +45,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
-import io.legado.app.ui.widget.components.M3Input
+import io.legado.app.ui.widget.components.AppSearchBar
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.TopAppBar
@@ -113,18 +113,10 @@ private fun AppLogContent(onDismiss: () -> Unit) {
             },
         )
         if (searching) {
-            M3Input(
-                value = query,
-                onValueChange = { query = it },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(
-                        start = AppSpacing.md,
-                        end = AppSpacing.md,
-                        top = AppSpacing.xs,
-                        bottom = AppSpacing.xs,
-                    ),
-                placeholder = stringResource(R.string.search),
+            AppSearchBar(
+                query = query,
+                onQueryChange = { query = it },
+                hint = stringResource(R.string.search),
             )
         }
         // 过滤后一条都不剩：走统一空态，别留一片空白

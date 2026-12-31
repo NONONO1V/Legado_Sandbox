@@ -61,7 +61,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Checkbox
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -73,6 +72,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.widget.components.AppLoadingIndicator
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import androidx.compose.material3.ripple
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
@@ -148,7 +148,7 @@ fun CodeEditScreen(
                                 menuExpanded = false
                                 actions.onSettings()
                             }, text = { Text(text = stringResource(R.string.config_settings)) })
-                            DropdownMenuItem(text = { Text(stringResource(R.string.auto_wrap)) }, leadingIcon = { Checkbox(checked = state.autoWrap, onCheckedChange = null) }, onClick = { actions.onAutoWrapChange(!state.autoWrap) })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.auto_wrap)) }, leadingIcon = { M3MenuChoiceIcon(checked = state.autoWrap, single = false) }, onClick = { actions.onAutoWrapChange(!state.autoWrap) })
                             HorizontalDivider()
                             DropdownMenuItem(onClick = {
                                 menuExpanded = false

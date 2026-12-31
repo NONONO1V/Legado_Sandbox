@@ -13,7 +13,6 @@ import android.view.ViewGroup
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -53,7 +52,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
-import io.legado.app.ui.widget.components.M3Input
+import io.legado.app.ui.widget.components.AppSearchBar
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.TopAppBar
@@ -218,18 +217,10 @@ private fun CrashLogsContent(
             },
         )
         if (searching) {
-            M3Input(
-                value = query,
-                onValueChange = { query = it },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(
-                        start = AppSpacing.md,
-                        end = AppSpacing.md,
-                        top = AppSpacing.xs,
-                        bottom = AppSpacing.xs,
-                    ),
-                placeholder = stringResource(R.string.search),
+            AppSearchBar(
+                query = query,
+                onQueryChange = { query = it },
+                hint = stringResource(R.string.search),
             )
         }
         // 过滤后一条都不剩：走统一空态，别留一片空白

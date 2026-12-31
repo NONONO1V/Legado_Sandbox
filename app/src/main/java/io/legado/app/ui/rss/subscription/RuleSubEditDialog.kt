@@ -27,6 +27,7 @@ import io.legado.app.base.BaseComposeDialogFragment
 import io.legado.app.data.appDb
 import io.legado.app.data.entities.RuleSub
 import io.legado.app.lib.theme.eInkGrayscale
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import io.legado.app.ui.widget.components.M3Select
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
@@ -41,7 +42,6 @@ import androidx.compose.material3.OutlinedTextField
 import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.Text
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.ui.graphics.Color
@@ -184,7 +184,7 @@ class RuleSubEditDialog() : BaseComposeDialogFragment() {
                     label = { FieldLabel(stringResource(R.string.rule_sub_type)) },
                 ) {
                     typeLabels.forEachIndexed { index, label ->
-                        DropdownMenuItem(text = { Text(label) }, leadingIcon = { RadioButton(selected = index == typeIndex, onClick = {}) }, onClick = {
+                        DropdownMenuItem(text = { Text(label) }, leadingIcon = { M3MenuChoiceIcon(checked = index == typeIndex) }, onClick = {
                             typeIndex = index
                             typeExpanded = false
                         })

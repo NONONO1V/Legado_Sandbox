@@ -51,6 +51,7 @@ import io.legado.app.ui.theme.LocalAppFonts
 import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.AppBookCover
 import io.legado.app.ui.widget.components.AppSearchBar
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import io.legado.app.ui.widget.components.dragSelect
 import io.legado.app.ui.widget.components.navigationBarBottomInset
 import io.legado.app.ui.widget.components.AppLoadingIndicator
@@ -465,7 +466,7 @@ private fun OverflowMenu(
 ) {
     DropdownMenu(expanded = expanded, onDismissRequest = onDismissRequest) {
         DropdownMenuItem(onClick = onExportAllUseBookSourceClick, text = { Text(text = stringResource(R.string.export_all_use_book_source)) })
-        DropdownMenuItem(text = { Text(stringResource(R.string.open_book_info_by_click_title)) }, leadingIcon = { Checkbox(checked = openBookInfoByClickTitle, onCheckedChange = null) }, onClick = { onToggleOpenBookInfoByClickTitle() })
+        DropdownMenuItem(text = { Text(stringResource(R.string.open_book_info_by_click_title)) }, leadingIcon = { M3MenuChoiceIcon(checked = openBookInfoByClickTitle, single = false) }, onClick = { onToggleOpenBookInfoByClickTitle() })
     }
 }
 

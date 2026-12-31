@@ -33,6 +33,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.legado.app.R
 import io.legado.app.ui.theme.MsIcons
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import io.legado.app.ui.widget.components.ScrollArea
 import io.legado.app.ui.widget.components.M3Select
 import io.legado.app.ui.theme.AppSpacing
@@ -48,7 +49,6 @@ import androidx.compose.material3.OutlinedTextField
 import io.legado.app.ui.widget.components.M3Input
 import io.legado.app.ui.widget.components.AppLoadingIndicator
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.RadioButton
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -165,7 +165,7 @@ fun BookInfoEditScreen(
                         label = { FieldLabel(stringResource(R.string.book_type)) },
                     ) {
                         for (index in bookTypes.indices) {
-                            DropdownMenuItem(text = { Text(bookTypes[index]) }, leadingIcon = { RadioButton(selected = index == state.typeIndex, onClick = {}) }, onClick = { onTypeChange(index) })
+                            DropdownMenuItem(text = { Text(bookTypes[index]) }, leadingIcon = { M3MenuChoiceIcon(checked = index == state.typeIndex) }, onClick = { onTypeChange(index) })
                         }
                     }
 

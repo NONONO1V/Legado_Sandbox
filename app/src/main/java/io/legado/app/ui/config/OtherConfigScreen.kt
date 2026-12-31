@@ -179,21 +179,59 @@ private val listChoiceSpecs = mapOf(
 )
 
 /**
- * 行定义：与旧版 `pref_config_other.xml` 逐项对应，key 沿用原偏好键。
+ * 行定义：key 沿用原偏好键，行为与旧版 `pref_config_other.xml` 一致；
+ * 原先只有「主界面 / 增强功能 / 其它设置」三组，后两组分别塞了 9 项与 34 项，
+ * 导入、调试、音频、网络、缓存混在一起。这里按功能重新分组并重排顺序：
+ * 通用设置 → 主界面 → 阅读与显示 → 音频与视频 → 网络与连接 → Web 服务 →
+ * 书源与规则 → 缓存与存储 → 调试与日志；只调整归属与排列，不增删任何项。
  *
  * 旧 XML 里所有项都没有配图标，这里保持一致（行首图标留 `null` 不占位）。
  *
  * @param onlyUpdateReadVisible 是否展示「仅更新已读」行
  */
 private fun buildSections(onlyUpdateReadVisible: Boolean) = listOf(
-    // 「语言」在旧 XML 里排在第一个分组之前，属于无标题的独立一项
     ConfigSection(
-        titleRes = null,
+        titleRes = R.string.general_settings,
         rows = listOf(
             ConfigRow(
                 key = PreferKey.language,
                 titleRes = R.string.language,
                 kind = ConfigRowKind.Select,
+            ),
+            ConfigRow(
+                key = PreferKey.autoUpdateVariant,
+                titleRes = R.string.auto_update,
+                summaryRes = R.string.auto_update_summary,
+                kind = ConfigRowKind.Switch,
+            ),
+            ConfigRow(
+                key = PreferKey.clipboardImportMode,
+                titleRes = R.string.clipboard_import_mode,
+                summaryRes = R.string.clipboard_import_mode_summary,
+                kind = ConfigRowKind.Select,
+            ),
+            ConfigRow(
+                key = PreferKey.processText,
+                titleRes = R.string.add_to_text_context_menu_t,
+                summaryRes = R.string.add_to_text_context_menu_s,
+                kind = ConfigRowKind.Switch,
+            ),
+            ConfigRow(
+                key = PreferKey.mdLinkInnerBrowser,
+                titleRes = R.string.md_link_inner_browser,
+                summaryRes = R.string.md_link_inner_browser_summary,
+                kind = ConfigRowKind.Switch,
+            ),
+            ConfigRow(
+                key = PreferKey.autoClearExpired,
+                titleRes = R.string.auto_clear_expired,
+                summaryRes = R.string.auto_clear_expired_summary,
+                kind = ConfigRowKind.Switch,
+            ),
+            ConfigRow(
+                key = "localPassword",
+                titleRes = R.string.set_local_password,
+                summaryRes = R.string.set_local_password_summary,
             ),
         ),
     ),
@@ -212,7 +250,7 @@ private fun buildSections(onlyUpdateReadVisible: Boolean) = listOf(
                     titleRes = R.string.only_update_read,
                     summaryRes = R.string.ps_only_update_read,
                     kind = ConfigRowKind.Switch,
-                )
+                ),
             } else {
                 null
             },
@@ -222,10 +260,21 @@ private fun buildSections(onlyUpdateReadVisible: Boolean) = listOf(
                 summaryRes = R.string.ps_default_read,
                 kind = ConfigRowKind.Switch,
             ),
+            ConfigRow(
+                key = PreferKey.showAddToShelfAlert,
+                titleRes = R.string.show_add_to_shelf_alert_title,
+                summaryRes = R.string.show_add_to_shelf_alert_summary,
+                kind = ConfigRowKind.Switch,
+            ),
+            ConfigRow(
+                key = PreferKey.showMangaUi,
+                titleRes = R.string.show_manga_ui,
+                kind = ConfigRowKind.Switch,
+            ),
         ),
     ),
     ConfigSection(
-        titleRes = R.string.enhanced_features,
+        titleRes = R.string.other_config_section_reading,
         rows = listOf(
             ConfigRow(
                 key = PreferKey.tocPartialLoad,
@@ -237,6 +286,171 @@ private fun buildSections(onlyUpdateReadVisible: Boolean) = listOf(
                 key = PreferKey.tocPartialLoadInterval,
                 titleRes = R.string.pt_toc_partial_load_interval,
             ),
+            ConfigRow(
+                key = PreferKey.replaceEnableDefault,
+                titleRes = R.string.replace_enable_default_t,
+                summaryRes = R.string.replace_enable_default_s,
+                kind = ConfigRowKind.Switch,
+            ),
+            ConfigRow(
+                key = PreferKey.antiAlias,
+                titleRes = R.string.anti_alias,
+                summaryRes = R.string.pref_anti_alias_summary,
+                kind = ConfigRowKind.Switch,
+            ),
+            ConfigRow(
+                key = PreferKey.preDownloadNum,
+                titleRes = R.string.pre_download,
+            ),
+            ConfigRow(
+                key = PreferKey.backwardPreDownloadNum,
+                titleRes = R.string.backward_pre_download,
+            ),
+        ),
+    ),
+    ConfigSection(
+        titleRes = R.string.other_config_section_media,
+        rows = listOf(
+            ConfigRow(
+                key = "mediaButtonOnExit",
+                titleRes = R.string.media_button_on_exit_title,
+                summaryRes = R.string.media_button_on_exit_summary,
+                kind = ConfigRowKind.Switch,
+            ),
+            ConfigRow(
+                key = PreferKey.readAloudByMediaButton,
+                titleRes = R.string.read_aloud_by_media_button_title,
+                summaryRes = R.string.read_aloud_by_media_button_summary,
+                kind = ConfigRowKind.Switch,
+            ),
+            ConfigRow(
+                key = PreferKey.ignoreAudioFocus,
+                titleRes = R.string.ignore_audio_focus_title,
+                summaryRes = R.string.ignore_audio_focus_summary,
+                kind = ConfigRowKind.Switch,
+            ),
+            ConfigRow(
+                key = PreferKey.videoSetting,
+                titleRes = R.string.video_setting,
+                summaryRes = R.string.video_setting_summary,
+            ),
+        ),
+    ),
+    ConfigSection(
+        titleRes = R.string.other_config_section_network,
+        rows = listOf(
+            ConfigRow(
+                key = PreferKey.userAgent,
+                titleRes = R.string.user_agent,
+            ),
+            ConfigRow(
+                key = PreferKey.customHosts,
+                titleRes = R.string.custom_hosts,
+                summaryRes = R.string.custom_hosts_summary,
+            ),
+            ConfigRow(
+                key = PreferKey.cronet,
+                titleRes = R.string.cronet,
+                summaryRes = R.string.pref_cronet_summary,
+                kind = ConfigRowKind.Switch,
+            ),
+            ConfigRow(
+                key = PreferKey.unsafeSsl,
+                titleRes = R.string.unsafe_ssl_title,
+                summaryRes = R.string.unsafe_ssl_summary,
+                kind = ConfigRowKind.Switch,
+            ),
+            ConfigRow(
+                key = PreferKey.threadCount,
+                titleRes = R.string.threads_num_title,
+            ),
+        ),
+    ),
+    ConfigSection(
+        titleRes = R.string.web_service,
+        rows = listOf(
+            ConfigRow(
+                key = PreferKey.webPort,
+                titleRes = R.string.web_port_title,
+            ),
+            ConfigRow(
+                key = PreferKey.webServiceWakeLock,
+                titleRes = R.string.web_service_wake_lock,
+                summaryRes = R.string.web_service_wake_lock_summary,
+                kind = ConfigRowKind.Switch,
+            ),
+            ConfigRow(
+                key = PreferKey.webServiceAuthEnabled,
+                titleRes = R.string.web_service_auth_title,
+                summaryRes = R.string.web_service_auth_summary,
+                kind = ConfigRowKind.Switch,
+            ),
+            ConfigRow(
+                key = PreferKey.webServiceToken,
+                titleRes = R.string.web_service_token_title,
+                summaryRes = R.string.web_service_token_summary,
+            ),
+        ),
+    ),
+    ConfigSection(
+        titleRes = R.string.other_config_section_source,
+        rows = listOf(
+            ConfigRow(
+                key = "blockRuleManage",
+                titleRes = R.string.block_rule_manage,
+                summaryRes = R.string.block_rule_manage_summary,
+            ),
+            ConfigRow(
+                key = PreferKey.checkSource,
+                titleRes = R.string.check_source_config,
+            ),
+            ConfigRow(
+                key = PreferKey.uploadRule,
+                titleRes = R.string.direct_link_upload_rule,
+                summaryRes = R.string.direct_link_upload_rule_summary,
+            ),
+            ConfigRow(
+                key = PreferKey.sourceEditMaxLine,
+                titleRes = R.string.source_edit_text_max_line,
+            ),
+        ),
+    ),
+    ConfigSection(
+        titleRes = R.string.other_config_section_storage,
+        rows = listOf(
+            ConfigRow(
+                key = PreferKey.defaultBookTreeUri,
+                titleRes = R.string.book_tree_uri_t,
+                summaryRes = R.string.book_tree_uri_s,
+            ),
+            ConfigRow(
+                key = PreferKey.bitmapCacheSize,
+                titleRes = R.string.bitmap_cache_size,
+            ),
+            ConfigRow(
+                key = PreferKey.imageRetainNum,
+                titleRes = R.string.image_retain_number,
+            ),
+            ConfigRow(
+                key = PreferKey.cleanCache,
+                titleRes = R.string.clear_cache,
+                summaryRes = R.string.clear_cache_summary,
+            ),
+            ConfigRow(
+                key = PreferKey.clearWebViewData,
+                titleRes = R.string.clear_webview_data,
+                summaryRes = R.string.clear_webview_data_summary,
+            ),
+            ConfigRow(
+                key = PreferKey.shrinkDatabase,
+                titleRes = R.string.shrink_database,
+                summaryRes = R.string.shrink_database_summary,
+            ),
+        ),
+    ),
+    ConfigSection(
+        titleRes = R.string.other_config_section_debug,
+        rows = listOf(
             ConfigRow(
                 key = PreferKey.debugMode,
                 titleRes = R.string.debug_mode,
@@ -259,194 +473,6 @@ private fun buildSections(onlyUpdateReadVisible: Boolean) = listOf(
                 key = PreferKey.copyCrashLog,
                 titleRes = R.string.copy_crash_log_title,
                 summaryRes = R.string.copy_crash_log_summary,
-                kind = ConfigRowKind.Switch,
-            ),
-            ConfigRow(
-                key = PreferKey.clipboardImportMode,
-                titleRes = R.string.clipboard_import_mode,
-                summaryRes = R.string.clipboard_import_mode_summary,
-                kind = ConfigRowKind.Select,
-            ),
-            ConfigRow(
-                key = PreferKey.mdLinkInnerBrowser,
-                titleRes = R.string.md_link_inner_browser,
-                summaryRes = R.string.md_link_inner_browser_summary,
-                kind = ConfigRowKind.Switch,
-            ),
-            ConfigRow(
-                key = "blockRuleManage",
-                titleRes = R.string.block_rule_manage,
-                summaryRes = R.string.block_rule_manage_summary,
-            ),
-        ),
-    ),
-    ConfigSection(
-        titleRes = R.string.other_setting,
-        rows = listOf(
-            ConfigRow(
-                key = "localPassword",
-                titleRes = R.string.set_local_password,
-                summaryRes = R.string.set_local_password_summary,
-            ),
-            ConfigRow(
-                key = PreferKey.userAgent,
-                titleRes = R.string.user_agent,
-            ),
-            ConfigRow(
-                key = PreferKey.customHosts,
-                titleRes = R.string.custom_hosts,
-                summaryRes = R.string.custom_hosts_summary,
-            ),
-            ConfigRow(
-                key = PreferKey.webServiceWakeLock,
-                titleRes = R.string.web_service_wake_lock,
-                summaryRes = R.string.web_service_wake_lock_summary,
-                kind = ConfigRowKind.Switch,
-            ),
-            ConfigRow(
-                key = PreferKey.webServiceAuthEnabled,
-                titleRes = R.string.web_service_auth_title,
-                summaryRes = R.string.web_service_auth_summary,
-                kind = ConfigRowKind.Switch,
-            ),
-            ConfigRow(
-                key = PreferKey.webServiceToken,
-                titleRes = R.string.web_service_token_title,
-                summaryRes = R.string.web_service_token_summary,
-            ),
-            ConfigRow(
-                key = PreferKey.defaultBookTreeUri,
-                titleRes = R.string.book_tree_uri_t,
-                summaryRes = R.string.book_tree_uri_s,
-            ),
-            ConfigRow(
-                key = PreferKey.sourceEditMaxLine,
-                titleRes = R.string.source_edit_text_max_line,
-            ),
-            ConfigRow(
-                key = PreferKey.checkSource,
-                titleRes = R.string.check_source_config,
-            ),
-            ConfigRow(
-                key = PreferKey.uploadRule,
-                titleRes = R.string.direct_link_upload_rule,
-                summaryRes = R.string.direct_link_upload_rule_summary,
-            ),
-            ConfigRow(
-                key = PreferKey.cronet,
-                titleRes = R.string.cronet,
-                summaryRes = R.string.pref_cronet_summary,
-                kind = ConfigRowKind.Switch,
-            ),
-            ConfigRow(
-                key = PreferKey.unsafeSsl,
-                titleRes = R.string.unsafe_ssl_title,
-                summaryRes = R.string.unsafe_ssl_summary,
-                kind = ConfigRowKind.Switch,
-            ),
-            ConfigRow(
-                key = PreferKey.antiAlias,
-                titleRes = R.string.anti_alias,
-                summaryRes = R.string.pref_anti_alias_summary,
-                kind = ConfigRowKind.Switch,
-            ),
-            // 下面四项的副标题是带参数的格式化文案，只能由 `summaries` 表提供
-            // （当兜底用会直接显示成 "%s"），所以这里不配 summaryRes
-            ConfigRow(
-                key = PreferKey.bitmapCacheSize,
-                titleRes = R.string.bitmap_cache_size,
-            ),
-            ConfigRow(
-                key = PreferKey.imageRetainNum,
-                titleRes = R.string.image_retain_number,
-            ),
-            ConfigRow(
-                key = PreferKey.preDownloadNum,
-                titleRes = R.string.pre_download,
-            ),
-            ConfigRow(
-                key = PreferKey.backwardPreDownloadNum,
-                titleRes = R.string.backward_pre_download,
-            ),
-            ConfigRow(
-                key = PreferKey.replaceEnableDefault,
-                titleRes = R.string.replace_enable_default_t,
-                summaryRes = R.string.replace_enable_default_s,
-                kind = ConfigRowKind.Switch,
-            ),
-            ConfigRow(
-                key = "mediaButtonOnExit",
-                titleRes = R.string.media_button_on_exit_title,
-                summaryRes = R.string.media_button_on_exit_summary,
-                kind = ConfigRowKind.Switch,
-            ),
-            ConfigRow(
-                key = PreferKey.readAloudByMediaButton,
-                titleRes = R.string.read_aloud_by_media_button_title,
-                summaryRes = R.string.read_aloud_by_media_button_summary,
-                kind = ConfigRowKind.Switch,
-            ),
-            ConfigRow(
-                key = PreferKey.ignoreAudioFocus,
-                titleRes = R.string.ignore_audio_focus_title,
-                summaryRes = R.string.ignore_audio_focus_summary,
-                kind = ConfigRowKind.Switch,
-            ),
-            ConfigRow(
-                key = PreferKey.autoClearExpired,
-                titleRes = R.string.auto_clear_expired,
-                summaryRes = R.string.auto_clear_expired_summary,
-                kind = ConfigRowKind.Switch,
-            ),
-            ConfigRow(
-                key = PreferKey.showAddToShelfAlert,
-                titleRes = R.string.show_add_to_shelf_alert_title,
-                summaryRes = R.string.show_add_to_shelf_alert_summary,
-                kind = ConfigRowKind.Switch,
-            ),
-            ConfigRow(
-                key = PreferKey.autoUpdateVariant,
-                titleRes = R.string.auto_update,
-                summaryRes = R.string.auto_update_summary,
-                kind = ConfigRowKind.Switch,
-            ),
-            ConfigRow(
-                key = PreferKey.showMangaUi,
-                titleRes = R.string.show_manga_ui,
-                kind = ConfigRowKind.Switch,
-            ),
-            ConfigRow(
-                key = PreferKey.videoSetting,
-                titleRes = R.string.video_setting,
-                summaryRes = R.string.video_setting_summary,
-            ),
-            ConfigRow(
-                key = PreferKey.webPort,
-                titleRes = R.string.web_port_title,
-            ),
-            ConfigRow(
-                key = PreferKey.cleanCache,
-                titleRes = R.string.clear_cache,
-                summaryRes = R.string.clear_cache_summary,
-            ),
-            ConfigRow(
-                key = PreferKey.clearWebViewData,
-                titleRes = R.string.clear_webview_data,
-                summaryRes = R.string.clear_webview_data_summary,
-            ),
-            ConfigRow(
-                key = PreferKey.shrinkDatabase,
-                titleRes = R.string.shrink_database,
-                summaryRes = R.string.shrink_database_summary,
-            ),
-            ConfigRow(
-                key = PreferKey.threadCount,
-                titleRes = R.string.threads_num_title,
-            ),
-            ConfigRow(
-                key = PreferKey.processText,
-                titleRes = R.string.add_to_text_context_menu_t,
-                summaryRes = R.string.add_to_text_context_menu_s,
                 kind = ConfigRowKind.Switch,
             ),
             ConfigRow(

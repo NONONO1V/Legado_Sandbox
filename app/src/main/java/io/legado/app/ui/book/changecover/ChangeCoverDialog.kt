@@ -47,12 +47,12 @@ import io.legado.app.ui.theme.LocalAppFonts
 import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.AppBookCover
 import io.legado.app.ui.widget.components.AppLoadingIndicator
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.first
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -154,13 +154,13 @@ class ChangeCoverDialog() : BaseComposeDialogFragment() {
                         Icon(imageVector = MsIcons.FolderOpen, contentDescription = stringResource(R.string.group))
                     }
                     DropdownMenu(expanded = groupMenuExpanded, onDismissRequest = { groupMenuExpanded = false }) {
-                        DropdownMenuItem(text = { Text(stringResource(R.string.all_source)) }, leadingIcon = { RadioButton(selected = searchGroup.isEmpty(), onClick = {}) }, onClick = {
+                        DropdownMenuItem(text = { Text(stringResource(R.string.all_source)) }, leadingIcon = { M3MenuChoiceIcon(checked = searchGroup.isEmpty()) }, onClick = {
                             searchGroup = ""
                             AppConfig.searchGroup = ""
                             viewModel.changeGroupSearch()
                         })
                         groups.forEach { group ->
-                            DropdownMenuItem(text = { Text(group) }, leadingIcon = { RadioButton(selected = group == searchGroup, onClick = {}) }, onClick = {
+                            DropdownMenuItem(text = { Text(group) }, leadingIcon = { M3MenuChoiceIcon(checked = group == searchGroup) }, onClick = {
                                 searchGroup = group
                                 AppConfig.searchGroup = group
                                 viewModel.changeGroupSearch()

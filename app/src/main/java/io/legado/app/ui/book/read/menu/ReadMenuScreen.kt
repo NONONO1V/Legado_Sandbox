@@ -49,6 +49,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.legado.app.R
 import io.legado.app.ui.theme.MsIcons
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import io.legado.app.ui.widget.components.M3SliderOrientation
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
@@ -56,7 +57,6 @@ import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.LocalAppFonts
 import kotlin.math.roundToInt
 import androidx.compose.material3.AssistChip
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledIconButton
@@ -810,7 +810,7 @@ private fun ReadMenuDropItem(
             Icon(imageVector = MsIcons.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }, onClick = { onOpenSubmenu(entry) })
 
-        entry.checkable -> DropdownMenuItem(text = { Text(entry.title) }, leadingIcon = { Checkbox(checked = entry.checked, onCheckedChange = null) }, onClick = { onItemClick(entry.id) })
+        entry.checkable -> DropdownMenuItem(text = { Text(entry.title) }, leadingIcon = { M3MenuChoiceIcon(checked = entry.checked, single = false) }, onClick = { onItemClick(entry.id) })
 
         else -> DropdownMenuItem(text = { Text(text = entry.title) }, onClick = { onItemClick(entry.id) })
     }

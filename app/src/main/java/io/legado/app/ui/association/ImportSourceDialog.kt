@@ -48,6 +48,7 @@ import androidx.compose.material3.Text
 import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Input
 import io.legado.app.ui.widget.components.AppLoadingIndicator
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.foundation.layout.size
@@ -113,7 +114,7 @@ fun ImportSourceOverflowMenu(
         actions.forEach { action ->
             DropdownMenuItem(text = { Text(action.text) }, leadingIcon = {
                 if (action.checked != null) {
-                    Checkbox(checked = action.checked == true, onCheckedChange = null)
+                    M3MenuChoiceIcon(checked = action.checked == true, single = false)
                 }
             }, onClick = {
                 action.onClick()

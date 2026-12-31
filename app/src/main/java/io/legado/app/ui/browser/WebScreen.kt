@@ -32,6 +32,7 @@ import io.legado.app.R
 import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3ChoiceDialog
 import io.legado.app.ui.widget.components.M3Input
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import io.legado.app.ui.theme.LocalAppFonts
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -45,7 +46,6 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 
@@ -135,7 +135,7 @@ private fun WebTopBarActions(
             DropdownMenuItem(onClick = actions.onOpenInBrowser, text = { Text(text = stringResource(R.string.open_in_browser)) })
             DropdownMenuItem(onClick = actions.onCopyUrl, text = { Text(text = stringResource(R.string.copy_url)) })
             DropdownMenuItem(onClick = actions.onViewCookie, text = { Text(text = stringResource(R.string.view_cookie)) })
-            DropdownMenuItem(text = { Text(stringResource(R.string.show_web_log)) }, leadingIcon = { Checkbox(checked = state.showWebLog, onCheckedChange = null) }, onClick = { actions.onShowWebLogChange(!state.showWebLog) })
+            DropdownMenuItem(text = { Text(stringResource(R.string.show_web_log)) }, leadingIcon = { M3MenuChoiceIcon(checked = state.showWebLog, single = false) }, onClick = { actions.onShowWebLogChange(!state.showWebLog) })
             DropdownMenuItem(onClick = actions.onToggleFullScreen, text = { Text(text = stringResource(R.string.full_screen)) })
             if (state.hasSource) {
                 HorizontalDivider()

@@ -279,7 +279,6 @@ class AutoTaskEditActivity : BaseComposeActivity() {
                             DropdownMenu(
                                 expanded = menuExpanded,
                                 onDismissRequest = { menuExpanded = false },
-                                shape = MaterialTheme.shapes.medium,
                             ) {
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.login)) },

@@ -65,6 +65,7 @@ import io.legado.app.utils.observeEvent
 import io.legado.app.utils.startActivity
 import io.legado.app.utils.toastOnUi
 import io.legado.app.ui.widget.components.AppLoadingIndicator
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.conflate
@@ -74,8 +75,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.RadioButton
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -282,29 +281,29 @@ class ChangeChapterSourceDialog() : BaseComposeDialogFragment() {
                     host.startActivity<BookSourceActivity>()
                     optionsMenuExpanded = false
                 }, text = { Text(text = stringResource(R.string.book_source_manage)) })
-                DropdownMenuItem(text = { Text(stringResource(R.string.checkAuthor)) }, leadingIcon = { Checkbox(checked = checkAuthor, onCheckedChange = null) }, onClick = {
+                DropdownMenuItem(text = { Text(stringResource(R.string.checkAuthor)) }, leadingIcon = { M3MenuChoiceIcon(checked = checkAuthor, single = false) }, onClick = {
                     checkAuthor = (!checkAuthor)
                     AppConfig.changeSourceCheckAuthor = (!checkAuthor)
                     vm.refresh()
                 })
-                DropdownMenuItem(text = { Text(stringResource(R.string.load_info)) }, leadingIcon = { Checkbox(checked = loadInfo, onCheckedChange = null) }, onClick = {
+                DropdownMenuItem(text = { Text(stringResource(R.string.load_info)) }, leadingIcon = { M3MenuChoiceIcon(checked = loadInfo, single = false) }, onClick = {
                     loadInfo = (!loadInfo)
                     AppConfig.changeSourceLoadInfo = (!loadInfo)
                 })
-                DropdownMenuItem(text = { Text(stringResource(R.string.load_toc)) }, leadingIcon = { Checkbox(checked = loadToc, onCheckedChange = null) }, onClick = {
+                DropdownMenuItem(text = { Text(stringResource(R.string.load_toc)) }, leadingIcon = { M3MenuChoiceIcon(checked = loadToc, single = false) }, onClick = {
                     loadToc = (!loadToc)
                     AppConfig.changeSourceLoadToc = (!loadToc)
                 })
-                DropdownMenuItem(text = { Text(stringResource(R.string.load_word_count)) }, leadingIcon = { Checkbox(checked = loadWordCount, onCheckedChange = null) }, onClick = {
+                DropdownMenuItem(text = { Text(stringResource(R.string.load_word_count)) }, leadingIcon = { M3MenuChoiceIcon(checked = loadWordCount, single = false) }, onClick = {
                     loadWordCount = (!loadWordCount)
                     AppConfig.changeSourceLoadWordCount = (!loadWordCount)
                     vm.onLoadWordCountChecked((!loadWordCount))
                 })
                 DropdownMenuItem(text = { Text(stringResource(R.string.group)) }, enabled = false, onClick = {})
                 Column {
-                    DropdownMenuItem(text = { Text(stringResource(R.string.all_source)) }, leadingIcon = { RadioButton(selected = searchGroup.isEmpty(), onClick = {}) }, onClick = { selectGroup("") })
+                    DropdownMenuItem(text = { Text(stringResource(R.string.all_source)) }, leadingIcon = { M3MenuChoiceIcon(checked = searchGroup.isEmpty()) }, onClick = { selectGroup("") })
                     groups.forEach { group ->
-                        DropdownMenuItem(text = { Text(group) }, leadingIcon = { RadioButton(selected = searchGroup == group, onClick = {}) }, onClick = { selectGroup(group) })
+                        DropdownMenuItem(text = { Text(group) }, leadingIcon = { M3MenuChoiceIcon(checked = searchGroup == group) }, onClick = { selectGroup(group) })
                     }
                 }
                 DropdownMenuItem(onClick = {

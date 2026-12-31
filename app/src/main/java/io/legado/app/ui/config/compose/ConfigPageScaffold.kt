@@ -5,14 +5,12 @@ package io.legado.app.ui.config.compose
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -22,8 +20,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import io.legado.app.R
-import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.MsIcons
+import io.legado.app.ui.widget.components.AppSearchBar
 
 /**
  * 设置子页的 M3 页面骨架：TopAppBar（返回 + 标题 + 动作槽）+ 可选搜索框 + 内容区。
@@ -82,17 +80,10 @@ fun ConfigPageScaffold(
                 .navigationBarsPadding(),
         ) {
             if (searchQuery != null && onSearchQueryChange != null) {
-                OutlinedTextField(
-                    value = searchQuery,
-                    onValueChange = onSearchQueryChange,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.sm),
-                    singleLine = true,
-                    leadingIcon = {
-                        Icon(imageVector = MsIcons.Search, contentDescription = null)
-                    },
-                    placeholder = { Text(stringResource(R.string.search)) },
+                AppSearchBar(
+                    query = searchQuery,
+                    onQueryChange = onSearchQueryChange,
+                    hint = stringResource(R.string.search),
                 )
             }
             Box(Modifier.weight(1f)) {

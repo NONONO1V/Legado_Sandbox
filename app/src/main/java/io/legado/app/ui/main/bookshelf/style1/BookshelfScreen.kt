@@ -19,7 +19,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -87,6 +86,7 @@ import kotlinx.coroutines.withContext
 import kotlin.math.max
 import io.legado.app.ui.main.LocalBottomBarPadding
 import io.legado.app.ui.main.compose.mainTopBarNavIcon
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import io.legado.app.ui.widget.components.M3Select
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -343,12 +343,7 @@ internal fun BookshelfScreen(
                                 groups.forEachIndexed { index, group ->
                                     DropdownMenuItem(
                                         text = { Text(group.groupName) },
-                                        leadingIcon = {
-                                            RadioButton(
-                                                selected = index == currentIndex,
-                                                onClick = {},
-                                            )
-                                        },
+                                        leadingIcon = { M3MenuChoiceIcon(checked = index == currentIndex) },
                                         onClick = {
                                             dismiss()
                                             selectGroup(index)

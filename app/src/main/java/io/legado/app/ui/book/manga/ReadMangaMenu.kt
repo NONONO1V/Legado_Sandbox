@@ -56,8 +56,8 @@ import androidx.compose.material3.rememberSliderState
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Checkbox
 import androidx.compose.foundation.layout.size
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 
 /**
  * 漫画菜单浮层的动作集（旧 `MangaMenu.CallBack` + `handleMangaMenuItem` 的分发）。
@@ -352,23 +352,23 @@ private fun MangaMenuOverflow(
         onDismissRequest = { actions.setOverflowOpen(false) },
         modifier = Modifier.heightIn(max = 420.dp),
     ) {
-        DropdownMenuItem(text = { Text(stringResource(R.string.enable_auto_page_scroll)) }, leadingIcon = { Checkbox(checked = menu.autoScrollPage, onCheckedChange = null) }, onClick = { actions.overflowAction(MangaMenuOverflowAction.AutoPageToggle) })
-        DropdownMenuItem(text = { Text(stringResource(R.string.enable_auto_scroll)) }, leadingIcon = { Checkbox(checked = menu.autoScroll, onCheckedChange = null) }, onClick = { actions.overflowAction(MangaMenuOverflowAction.AutoScrollToggle) })
+        DropdownMenuItem(text = { Text(stringResource(R.string.enable_auto_page_scroll)) }, leadingIcon = { M3MenuChoiceIcon(checked = menu.autoScrollPage, single = false) }, onClick = { actions.overflowAction(MangaMenuOverflowAction.AutoPageToggle) })
+        DropdownMenuItem(text = { Text(stringResource(R.string.enable_auto_scroll)) }, leadingIcon = { M3MenuChoiceIcon(checked = menu.autoScroll, single = false) }, onClick = { actions.overflowAction(MangaMenuOverflowAction.AutoScrollToggle) })
         if (menu.autoScrollPage || menu.autoScroll) {
             DropdownMenuItem(onClick = { actions.overflowAction(MangaMenuOverflowAction.AutoSpeed) }, text = { Text(text = stringResource(R.string.manga_auto_page_speed, menu.autoSpeed)) })
         }
         HorizontalDivider()
-        DropdownMenuItem(text = { Text(stringResource(R.string.disable_manga_page_anim)) }, leadingIcon = { Checkbox(checked = menu.pageAnimDisabled, onCheckedChange = null) }, onClick = { actions.overflowAction(MangaMenuOverflowAction.PageAnimToggle) })
+        DropdownMenuItem(text = { Text(stringResource(R.string.disable_manga_page_anim)) }, leadingIcon = { M3MenuChoiceIcon(checked = menu.pageAnimDisabled, single = false) }, onClick = { actions.overflowAction(MangaMenuOverflowAction.PageAnimToggle) })
         // 吸附项只在横向翻页且动画未禁用时出现（旧 upMenu / 点击处理里的 isVisible 联动）
         if (menu.horizontalScroll && !menu.pageAnimDisabled) {
-            DropdownMenuItem(text = { Text(stringResource(R.string.disable_horizontal_page_snap)) }, leadingIcon = { Checkbox(checked = menu.snapDisabled || menu.pageAnimDisabled, onCheckedChange = null) }, onClick = { actions.overflowAction(MangaMenuOverflowAction.SnapToggle) })
+            DropdownMenuItem(text = { Text(stringResource(R.string.disable_horizontal_page_snap)) }, leadingIcon = { M3MenuChoiceIcon(checked = menu.snapDisabled || menu.pageAnimDisabled, single = false) }, onClick = { actions.overflowAction(MangaMenuOverflowAction.SnapToggle) })
         }
         DropdownMenuItem(onClick = { actions.overflowAction(MangaMenuOverflowAction.FooterConfig) }, text = { Text(text = stringResource(R.string.manga_footer_config)) })
-        DropdownMenuItem(text = { Text(stringResource(R.string.manga_epaper)) }, leadingIcon = { Checkbox(checked = menu.epaper, onCheckedChange = null) }, onClick = { actions.overflowAction(MangaMenuOverflowAction.EpaperToggle) })
+        DropdownMenuItem(text = { Text(stringResource(R.string.manga_epaper)) }, leadingIcon = { M3MenuChoiceIcon(checked = menu.epaper, single = false) }, onClick = { actions.overflowAction(MangaMenuOverflowAction.EpaperToggle) })
         if (menu.epaper) {
             DropdownMenuItem(onClick = { actions.overflowAction(MangaMenuOverflowAction.EpaperSetting) }, text = { Text(text = stringResource(R.string.manga_epaper_stting)) })
         }
-        DropdownMenuItem(text = { Text(stringResource(R.string.enable_manga_gray)) }, leadingIcon = { Checkbox(checked = menu.gray, onCheckedChange = null) }, onClick = { actions.overflowAction(MangaMenuOverflowAction.GrayToggle) })
+        DropdownMenuItem(text = { Text(stringResource(R.string.enable_manga_gray)) }, leadingIcon = { M3MenuChoiceIcon(checked = menu.gray, single = false) }, onClick = { actions.overflowAction(MangaMenuOverflowAction.GrayToggle) })
     }
 }
 

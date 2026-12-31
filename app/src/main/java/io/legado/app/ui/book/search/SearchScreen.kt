@@ -56,6 +56,7 @@ import io.legado.app.ui.book.explore.compose.ExploreShowListItem
 import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Chip
 import io.legado.app.ui.widget.components.M3Input
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -77,7 +78,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 
@@ -244,8 +244,8 @@ private fun SearchOverflowMenu(
             Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more))
         }
         DropdownMenu(expanded = state.menuOpen, onDismissRequest = actions.onDismissMenu) {
-            DropdownMenuItem(text = { Text(stringResource(R.string.precision_search)) }, leadingIcon = { Checkbox(checked = state.precision, onCheckedChange = null) }, onClick = { actions.onSetPrecision(!state.precision) })
-            DropdownMenuItem(text = { Text(stringResource(R.string.show_search_progress)) }, leadingIcon = { Checkbox(checked = state.showProgress, onCheckedChange = null) }, onClick = { actions.onSetShowProgress(!state.showProgress) })
+            DropdownMenuItem(text = { Text(stringResource(R.string.precision_search)) }, leadingIcon = { M3MenuChoiceIcon(checked = state.precision, single = false) }, onClick = { actions.onSetPrecision(!state.precision) })
+            DropdownMenuItem(text = { Text(stringResource(R.string.show_search_progress)) }, leadingIcon = { M3MenuChoiceIcon(checked = state.showProgress, single = false) }, onClick = { actions.onSetShowProgress(!state.showProgress) })
             DropdownMenuItem(onClick = actions.onOpenFontSize, enabled = state.showProgress, text = { Text(text = stringResource(R.string.search_progress_font_size)) })
             HorizontalDivider()
             DropdownMenuItem(onClick = actions.onOpenBlockRule, text = { Text(text = stringResource(R.string.explore_block_rule)) })
@@ -256,17 +256,17 @@ private fun SearchOverflowMenu(
             DropdownMenuItem(text = { Text(stringResource(R.string.search_scope)) }, enabled = false, onClick = {})
             // 已选范围里的分组 / 书源：点一下去掉（旧版 group1）
             state.scopeNames.take(MenuScopeNameLimit).forEach { name ->
-                DropdownMenuItem(text = { Text(name) }, leadingIcon = { Checkbox(checked = true, onCheckedChange = null) }, onClick = { actions.onRemoveScope(name) })
+                DropdownMenuItem(text = { Text(name) }, leadingIcon = { M3MenuChoiceIcon(checked = true, single = false) }, onClick = { actions.onRemoveScope(name) })
             }
             if (state.scopeNames.size > MenuScopeNameLimit) {
                 DropdownMenuItem(onClick = {}, enabled = false, text = { Text(text = "...+${state.scopeNames.size - MenuScopeNameLimit}") })
             }
             // 「全部书源」+ 未选中的分组：点一下切到那一项（旧版 group2，单选语义）
-            DropdownMenuItem(text = { Text(stringResource(R.string.all_source)) }, leadingIcon = { Checkbox(checked = state.scopeIsAll, onCheckedChange = null) }, onClick = { actions.onClearScope() })
+            DropdownMenuItem(text = { Text(stringResource(R.string.all_source)) }, leadingIcon = { M3MenuChoiceIcon(checked = state.scopeIsAll, single = false) }, onClick = { actions.onClearScope() })
             // 分组模式与书源模式下都列出未选中的分组：点一项就把范围换成它（旧版 group2）
             state.groups.forEach { group ->
                 if (!state.scopeNames.contains(group)) {
-                    DropdownMenuItem(text = { Text(group) }, leadingIcon = { Checkbox(checked = false, onCheckedChange = null) }, onClick = { actions.onSelectScope(group) })
+                    DropdownMenuItem(text = { Text(group) }, leadingIcon = { M3MenuChoiceIcon(checked = false, single = false) }, onClick = { actions.onSelectScope(group) })
                 }
             }
         }

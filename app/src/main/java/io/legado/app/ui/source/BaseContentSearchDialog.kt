@@ -25,8 +25,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -46,7 +44,6 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.DialogFragment
@@ -71,6 +68,7 @@ import io.legado.app.utils.sendToClip
 import io.legado.app.utils.setLayout
 import io.legado.app.utils.toastOnUi
 import io.legado.app.ui.widget.components.AppLoadingIndicator
+import io.legado.app.ui.widget.components.AppSearchBar
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -79,7 +77,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.foundation.layout.size
@@ -278,34 +275,12 @@ abstract class BaseContentSearchDialog : BaseComposeDialogFragment() {
                     }
                 },
             )
-            OutlinedTextField(
-                value = query,
+            AppSearchBar(
+                query = query,
+                onQueryChange = { query = it },
+                hint = hint,
                 // 键盘上的「搜索」键：把关键词记进历史（旧版就是只在这一步落历史）
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                onValueChange = { query = it },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(
-                        start = AppSpacing.md,
-                        end = AppSpacing.md,
-                        top = AppSpacing.xs,
-                        bottom = AppSpacing.xs,
-                    ),
-                keyboardActions = KeyboardActions(
-                    onSearch = { recordSearchHistory(query) },
-                ),
-                leadingIcon = {
-                    Icon(imageVector = MsIcons.Search, contentDescription = null, modifier = Modifier.size(16.dp))
-                },
-                trailingIcon = {
-                    // 槽位恒定，只在有输入时画清除按钮，避免输入框宽度跳动
-                    if (query.isNotEmpty()) {
-                        IconButton(onClick = { query = "" }) {
-                            Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.close), modifier = Modifier.size(14.dp))
-                        }
-                    }
-                },
-                placeholder = { Text(text = hint) },
+                onSearch = { recordSearchHistory(query) },
             )
 
             FilterRow(label = stringResource(R.string.content_search_mode)) {
@@ -955,14 +930,10 @@ private fun ScopePickerDialog(
         },
         text = {
             Column {
-                OutlinedTextField(
-                    value = keyword,
-                    onValueChange = { keyword = it },
-                    modifier = Modifier.fillMaxWidth(),
-                    leadingIcon = {
-                        Icon(imageVector = MsIcons.Search, contentDescription = null, modifier = Modifier.size(16.dp))
-                    },
-                    placeholder = { Text(text = stringResource(R.string.content_search_pick_hint)) },
+                AppSearchBar(
+                    query = keyword,
+                    onQueryChange = { keyword = it },
+                    hint = stringResource(R.string.content_search_pick_hint),
                 )
                 Spacer(modifier = Modifier.height(AppSpacing.sm))
                 if (filtered.isEmpty()) {

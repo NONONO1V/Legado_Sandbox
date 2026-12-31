@@ -33,6 +33,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -40,7 +41,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -49,15 +49,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.legado.app.R
 import io.legado.app.data.entities.rule.ExploreKind
 import io.legado.app.ui.theme.MsIcons
+import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.widget.components.AppSearchBar
 import io.legado.app.ui.widget.components.M3Sheet
-import io.legado.app.ui.widget.components.M3Input
 import io.legado.app.ui.theme.LocalAppFonts
 import io.legado.app.ui.widget.components.card.GlassCard
 import kotlin.math.roundToInt
@@ -137,18 +137,11 @@ fun ExploreKindSelectSheet(
             modifier = Modifier.padding(horizontal = 16.dp),
         ) {
             // ---- 搜索栏（输入框取色/圆角走令牌） ----
-            M3Input(
-                value = query,
-                onValueChange = { query = it },
-                placeholder = stringResource(R.string.homepage_search_or_select_category),
-                leadingIcon = {
-                    Icon(imageVector = MsIcons.Search, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(AppIcons.md))
-                },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 8.dp),
+            AppSearchBar(
+                query = query,
+                onQueryChange = { query = it },
+                hint = stringResource(R.string.homepage_search_or_select_category),
+                contentPadding = PaddingValues(vertical = AppSpacing.sm),
             )
 
             Spacer(modifier = Modifier.height(4.dp))

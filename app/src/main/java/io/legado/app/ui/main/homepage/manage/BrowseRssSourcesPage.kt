@@ -5,10 +5,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -29,15 +27,15 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.legado.app.R
 import io.legado.app.constant.AppPattern
 import io.legado.app.data.appDb
+import io.legado.app.ui.widget.components.AppSearchBar
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import io.legado.app.ui.widget.components.VerticalScrollbar
 import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.utils.cnCompare
 import io.legado.app.utils.splitNotBlank
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -89,14 +87,15 @@ fun BrowseRssSourcesPage(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp)
-                .padding(bottom = 8.dp),
+                .padding(end = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            OutlinedTextField(value = searchQuery, onValueChange = { searchQuery = it }, modifier = Modifier.weight(1f), singleLine = true, leadingIcon = {
-                Icon(imageVector = MsIcons.Search, contentDescription = null)
-            }, placeholder = { Text(text = stringResource(R.string.search_rss_source)) })
-            Spacer(modifier = Modifier.size(8.dp))
+            AppSearchBar(
+                query = searchQuery,
+                onQueryChange = { searchQuery = it },
+                hint = stringResource(R.string.search_rss_source),
+                modifier = Modifier.weight(1f),
+            )
             Box {
                 IconButton(onClick = { showGroupMenu = true }) {
                     Icon(imageVector = MsIcons.FilterList, contentDescription = stringResource(R.string.homepage_group_filter), tint = iconTintForeground())
@@ -104,13 +103,13 @@ fun BrowseRssSourcesPage(
                 DropdownMenu(expanded = showGroupMenu, onDismissRequest = { showGroupMenu = false }) {
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.homepage_all_groups)) },
-                        leadingIcon = { RadioButton(selected = groupFilter == null, onClick = {}) },
+                        leadingIcon = { M3MenuChoiceIcon(checked = groupFilter == null) },
                         onClick = { groupFilter = null },
                     )
                     allGroups.forEach { group ->
                         DropdownMenuItem(
                             text = { Text(group) },
-                            leadingIcon = { RadioButton(selected = groupFilter == group, onClick = {}) },
+                            leadingIcon = { M3MenuChoiceIcon(checked = groupFilter == group) },
                             onClick = { groupFilter = group },
                         )
                     }

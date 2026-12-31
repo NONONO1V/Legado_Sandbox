@@ -3,6 +3,7 @@ package io.legado.app.ui.widget.components
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -44,9 +45,12 @@ import io.legado.app.ui.theme.MsIcons
  *
  * ## 外边距由本组件自己负责，调用方不要再补
  *
- * 左右 16dp、上下 8dp 已经写在本组件内部。调用点**只传 query / hint 即可**，
+ * 左右 16dp、上下 8dp 默认写在本组件内部（[contentPadding]）。调用点**只传 query / hint 即可**，
  * 再套 `Modifier.padding(horizontal = ...)` 会叠加成左右 32dp，搜索框就比下面的列表行窄一圈。
  * 顶栏场景直接写 `Column { TopAppBar(...); AppSearchBar(...) }`，不要给 AppSearchBar 传 modifier 调间距。
+ *
+ * 容器（对话框内容区、底部弹层面板）本身已带水平内边距时，把 [contentPadding] 改为
+ * `PaddingValues(vertical = AppSpacing.sm)`，水平留白交给容器，搜索条与列表项同宽。
  *
  * ## 主题兼容说明
  *
@@ -61,6 +65,7 @@ import io.legado.app.ui.theme.MsIcons
  * @param onClear 点击清除按钮回调（null 时不渲染；默认为清空 query）
  * @param onSearch 键盘「搜索」动作与右侧提交按钮回调；null 时不显示提交按钮，按键无副作用（多数页面边输边筛）
  * @param focusRequester 需要代码主动聚焦时传入（如全文搜索页打开即聚焦输入框），内部只挂不请求
+ * @param contentPadding 组件自身外边距，默认左右 16dp / 上下 8dp；容器已有水平内边距时只传垂直值
  * @param modifier Modifier
  */
 @Composable
@@ -73,6 +78,7 @@ fun AppSearchBar(
     onClear: (() -> Unit)? = { onQueryChange("") },
     onSearch: (() -> Unit)? = null,
     focusRequester: FocusRequester? = null,
+    contentPadding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
 ) {
     val colors = MaterialTheme.colorScheme
     val typography = MaterialTheme.typography
@@ -82,7 +88,7 @@ fun AppSearchBar(
     Surface(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            .padding(contentPadding),
         shape = RoundedCornerShape(20.dp),
         tonalElevation = 6.dp,
     ) {

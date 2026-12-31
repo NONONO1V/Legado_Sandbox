@@ -58,6 +58,7 @@ import io.legado.app.data.entities.rule.FlexChildStyle
 import io.legado.app.data.entities.rule.RowUi
 import io.legado.app.ui.about.AppLogDialog
 import io.legado.app.ui.theme.MsIcons
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import io.legado.app.ui.widget.components.ScrollArea
 import io.legado.app.ui.shwidget.FragmentDialogSurface
 import io.legado.app.ui.shwidget.setupFragmentDialogWindow
@@ -87,7 +88,6 @@ import kotlinx.coroutines.withTimeoutOrNull
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Icon
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -1008,8 +1008,8 @@ private fun LoginSelect(
             options.forEach { option ->
                 DropdownMenuItem(
                     text = { Text(option) },
-                    // 单选态用原生 RadioButton 只读展示，点击交回菜单项处理（规范 §9.2）
-                    leadingIcon = { RadioButton(selected = option == value, onClick = null) },
+                    // 单选态用只读单选圈展示，点击交回菜单项处理（规范 §9.2）
+                    leadingIcon = { M3MenuChoiceIcon(checked = option == value) },
                     onClick = {
                         expanded = false
                         onSelect(row, option)

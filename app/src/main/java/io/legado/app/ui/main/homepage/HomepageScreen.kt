@@ -90,6 +90,7 @@ import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.shwidget.BookBottomSheet
 import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.AppPullToRefreshBox
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.utils.showDialogFragment
 import io.legado.app.utils.showHelp
@@ -102,7 +103,6 @@ import io.legado.app.ui.main.LocalBottomBarPadding
 import androidx.compose.ui.unit.Dp
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedButton
@@ -230,7 +230,7 @@ fun HomepageScreen(
                             }, text = { Text(text = stringResource(R.string.homepage_switch_layout)) })
                             // 预加载开关（仅在分源Tab模式下显示）
                             if (layoutMode == 1) {
-                                DropdownMenuItem(text = { Text(stringResource(R.string.homepage_preload)) }, leadingIcon = { Checkbox(checked = preloadMode == 1, onCheckedChange = null) }, onClick = {
+                                DropdownMenuItem(text = { Text(stringResource(R.string.homepage_preload)) }, leadingIcon = { M3MenuChoiceIcon(checked = preloadMode == 1, single = false) }, onClick = {
                                     viewModel.setPreloadMode(if (preloadMode == 0) 1 else 0)
                                     showOverflowMenu = false
                                 })

@@ -20,9 +20,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 
 /**
  * 顶栏右侧操作区（迁移阶段 4）：旧 `res/menu/book_info.xml` 的 Compose 形态。
@@ -185,20 +185,20 @@ internal fun BookInfoOverflowMenu(
         }, onClick = actions.onCopyTocUrlClick)
         // 允许更新：仅非本地书（有书源）可见；勾态 = book.canUpdate
         if (menuState.hasBookSource) {
-            DropdownMenuItem(text = { Text(stringResource(R.string.allow_update)) }, leadingIcon = { Checkbox(checked = menuState.canUpdateChecked, onCheckedChange = null) }, onClick = { actions.onCanUpdateToggle() })
+            DropdownMenuItem(text = { Text(stringResource(R.string.allow_update)) }, leadingIcon = { M3MenuChoiceIcon(checked = menuState.canUpdateChecked, single = false) }, onClick = { actions.onCanUpdateToggle() })
         }
         // 拆分长章节：仅本地 txt 可见；勾态 = book.getSplitLongChapter()
         if (menuState.isLocalTxt) {
-            DropdownMenuItem(text = { Text(stringResource(R.string.split_long_chapter)) }, leadingIcon = { Checkbox(checked = menuState.splitLongChapterChecked, onCheckedChange = null) }, onClick = { actions.onSplitLongChapterToggle() })
+            DropdownMenuItem(text = { Text(stringResource(R.string.split_long_chapter)) }, leadingIcon = { M3MenuChoiceIcon(checked = menuState.splitLongChapterChecked, single = false) }, onClick = { actions.onSplitLongChapterToggle() })
         }
         // 删除提醒：恒可见；勾态 = LocalConfig.bookInfoDeleteAlert
-        DropdownMenuItem(text = { Text(stringResource(R.string.delete_alert)) }, leadingIcon = { Checkbox(checked = menuState.deleteAlertChecked, onCheckedChange = null) }, onClick = { actions.onDeleteAlertToggle() })
+        DropdownMenuItem(text = { Text(stringResource(R.string.delete_alert)) }, leadingIcon = { M3MenuChoiceIcon(checked = menuState.deleteAlertChecked, single = false) }, onClick = { actions.onDeleteAlertToggle() })
         // ── 旧 menu_more_settings 子菜单平铺：3 个显示开关 ──
         HorizontalDivider()
         DropdownMenuItem(text = { Text(stringResource(R.string.more_settings)) }, enabled = false, onClick = {})
-        DropdownMenuItem(text = { Text(stringResource(R.string.show_read_record_in_book_info)) }, leadingIcon = { Checkbox(checked = menuState.showReadRecordChecked, onCheckedChange = null) }, onClick = { actions.onShowReadRecordToggle() })
-        DropdownMenuItem(text = { Text(stringResource(R.string.show_author_other_works_in_book_info)) }, leadingIcon = { Checkbox(checked = menuState.showAuthorOtherWorksChecked, onCheckedChange = null) }, onClick = { actions.onShowAuthorOtherWorksToggle() })
-        DropdownMenuItem(text = { Text(stringResource(R.string.show_book_tag_in_book_info)) }, leadingIcon = { Checkbox(checked = menuState.showBookTagChecked, onCheckedChange = null) }, onClick = { actions.onShowBookTagToggle() })
+        DropdownMenuItem(text = { Text(stringResource(R.string.show_read_record_in_book_info)) }, leadingIcon = { M3MenuChoiceIcon(checked = menuState.showReadRecordChecked, single = false) }, onClick = { actions.onShowReadRecordToggle() })
+        DropdownMenuItem(text = { Text(stringResource(R.string.show_author_other_works_in_book_info)) }, leadingIcon = { M3MenuChoiceIcon(checked = menuState.showAuthorOtherWorksChecked, single = false) }, onClick = { actions.onShowAuthorOtherWorksToggle() })
+        DropdownMenuItem(text = { Text(stringResource(R.string.show_book_tag_in_book_info)) }, leadingIcon = { M3MenuChoiceIcon(checked = menuState.showBookTagChecked, single = false) }, onClick = { actions.onShowBookTagToggle() })
         // ── 收尾：清除缓存 / 日志 ──
         HorizontalDivider()
         DropdownMenuItem(text = { Text(stringResource(R.string.clear_cache)) }, leadingIcon = {

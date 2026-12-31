@@ -5,10 +5,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -29,15 +27,15 @@ import io.legado.app.R
 import io.legado.app.constant.AppPattern
 import io.legado.app.help.config.SourceConfig
 import io.legado.app.ui.main.homepage.HomepageSourceManageUi
+import io.legado.app.ui.widget.components.AppSearchBar
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import io.legado.app.ui.widget.components.VerticalScrollbar
 import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.utils.cnCompare
 import io.legado.app.utils.splitNotBlank
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -112,15 +110,16 @@ fun BrowseSourcesPage(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp)
-                .padding(bottom = 8.dp),
+                .padding(end = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // 搜索输入框
-            OutlinedTextField(value = searchQuery, onValueChange = { searchQuery = it }, modifier = Modifier.weight(1f), singleLine = true, leadingIcon = {
-                Icon(imageVector = MsIcons.Search, contentDescription = null)
-            }, placeholder = { Text(text = stringResource(R.string.homepage_search_source)) })
-            Spacer(modifier = Modifier.size(8.dp))
+            AppSearchBar(
+                query = searchQuery,
+                onQueryChange = { searchQuery = it },
+                hint = stringResource(R.string.homepage_search_source),
+                modifier = Modifier.weight(1f),
+            )
             // 分组筛选按钮
             Box {
                 IconButton(onClick = { showGroupMenu = true }) {
@@ -130,14 +129,14 @@ fun BrowseSourcesPage(
                     // 全部分组选项
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.homepage_all_groups)) },
-                        leadingIcon = { RadioButton(selected = groupFilter == null, onClick = {}) },
+                        leadingIcon = { M3MenuChoiceIcon(checked = groupFilter == null) },
                         onClick = { groupFilter = null },
                     )
                     // 各分组选项
                     allGroups.forEach { group ->
                         DropdownMenuItem(
                             text = { Text(group) },
-                            leadingIcon = { RadioButton(selected = groupFilter == group, onClick = {}) },
+                            leadingIcon = { M3MenuChoiceIcon(checked = groupFilter == group) },
                             onClick = { groupFilter = group },
                         )
                     }

@@ -39,8 +39,8 @@ import io.legado.app.utils.putPrefInt
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 
 /**
  * 面板与九宫格格子的不透明度。
@@ -179,7 +179,7 @@ class ClickActionConfigDialog : BaseComposeDialogFragment() {
                                 }
                                 DropdownMenu(expanded = expandedCell == cell, onDismissRequest = { expandedCell = null }, modifier = Modifier.heightIn(max = 320.dp)) {
                                     labels.forEachIndexed { index, label ->
-                                        DropdownMenuItem(text = { Text(label) }, leadingIcon = { RadioButton(selected = currentAction == keys[index], onClick = {}) }, onClick = { selectAction(cell, keys[index]) })
+                                        DropdownMenuItem(text = { Text(label) }, leadingIcon = { M3MenuChoiceIcon(checked = currentAction == keys[index]) }, onClick = { selectAction(cell, keys[index]) })
                                     }
                                 }
                             }

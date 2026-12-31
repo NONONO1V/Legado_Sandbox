@@ -55,6 +55,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.Tab
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import io.legado.app.ui.widget.components.M3Select
 import androidx.compose.material3.ripple
 import io.legado.app.ui.shwidget.legadoJsSyntaxPatterns
@@ -77,7 +78,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -288,7 +288,7 @@ fun RssSourceEditScreen(
                                 menuExpanded = false
                                 actions.onEditJson()
                             }, text = { Text(text = stringResource(R.string.edit_json)) })
-                            DropdownMenuItem(text = { Text(stringResource(R.string.auto_complete)) }, leadingIcon = { Checkbox(checked = state.autoComplete, onCheckedChange = null) }, onClick = { actions.onAutoCompleteChange(!state.autoComplete) })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.auto_complete)) }, leadingIcon = { M3MenuChoiceIcon(checked = state.autoComplete, single = false) }, onClick = { actions.onAutoCompleteChange(!state.autoComplete) })
                             HorizontalDivider()
                             DropdownMenuItem(onClick = {
                                 menuExpanded = false
@@ -401,7 +401,7 @@ fun RssSourceEditScreen(
                             modifier = Modifier.weight(1f),
                         ) {
                             for (index in rssTypes.indices) {
-                                DropdownMenuItem(text = { Text(rssTypes[index]) }, leadingIcon = { RadioButton(selected = index == state.typeIndex, onClick = {}) }, onClick = { actions.onTypeIndexChange(index) })
+                                DropdownMenuItem(text = { Text(rssTypes[index]) }, leadingIcon = { M3MenuChoiceIcon(checked = index == state.typeIndex) }, onClick = { actions.onTypeIndexChange(index) })
                             }
                         }
                     }
@@ -422,7 +422,7 @@ fun RssSourceEditScreen(
                             modifier = Modifier.weight(1f),
                         ) {
                             for (index in layoutTypes.indices) {
-                                DropdownMenuItem(text = { Text(layoutTypes[index]) }, leadingIcon = { RadioButton(selected = index == state.articleStyleIndex, onClick = {}) }, onClick = { actions.onArticleStyleIndexChange(index) })
+                                DropdownMenuItem(text = { Text(layoutTypes[index]) }, leadingIcon = { M3MenuChoiceIcon(checked = index == state.articleStyleIndex) }, onClick = { actions.onArticleStyleIndexChange(index) })
                             }
                         }
                     }

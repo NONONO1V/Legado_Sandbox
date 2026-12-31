@@ -33,6 +33,7 @@ import io.legado.app.base.BaseComposeDialogFragment
 import io.legado.app.data.entities.BookGroup
 import io.legado.app.lib.theme.eInkGrayscale
 import io.legado.app.ui.file.HandleFileContract
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import io.legado.app.ui.widget.components.M3Select
 import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.AppSpacing
@@ -54,7 +55,6 @@ import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.Text
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
@@ -254,7 +254,7 @@ class GroupEditDialog() : BaseComposeDialogFragment() {
                             },
                         ) {
                             sortOptions.forEachIndexed { index, label ->
-                                DropdownMenuItem(text = { Text(label) }, leadingIcon = { RadioButton(selected = index == sortIndex, onClick = {}) }, onClick = {
+                                DropdownMenuItem(text = { Text(label) }, leadingIcon = { M3MenuChoiceIcon(checked = index == sortIndex) }, onClick = {
                                     sortIndex = index
                                     sortExpanded = false
                                 })

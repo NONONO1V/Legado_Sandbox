@@ -35,6 +35,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.legado.app.R
 import io.legado.app.ui.theme.MsIcons
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import io.legado.app.ui.widget.components.M3RadioGroup
 import io.legado.app.ui.widget.components.ScrollArea
 import io.legado.app.ui.theme.AppSpacing
@@ -56,7 +57,6 @@ import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.ripple
@@ -223,12 +223,12 @@ private fun CacheTopBarActions(
             DropdownMenu(expanded = overflowExpanded, onDismissRequest = { overflowExpanded = false }) {
                 DropdownMenuItem(onClick = { actions.onMenuAction(CacheMenuAction.ExportAll) }, text = { Text(text = stringResource(R.string.export_all)) })
                 HorizontalDivider()
-                DropdownMenuItem(text = { Text(stringResource(R.string.replace_purify)) }, leadingIcon = { Checkbox(checked = state.menu.exportUseReplace, onCheckedChange = null) }, onClick = { actions.onMenuAction(CacheMenuAction.ToggleReplace) })
-                DropdownMenuItem(text = { Text(stringResource(R.string.custom_export_section)) }, leadingIcon = { Checkbox(checked = state.menu.enableCustomExport, onCheckedChange = null) }, onClick = { actions.onMenuAction(CacheMenuAction.ToggleCustomExport) })
-                DropdownMenuItem(text = { Text(stringResource(R.string.export_to_web_dav)) }, leadingIcon = { Checkbox(checked = state.menu.exportToWebDav, onCheckedChange = null) }, onClick = { actions.onMenuAction(CacheMenuAction.ToggleWebDav) })
-                DropdownMenuItem(text = { Text(stringResource(R.string.export_no_chapter_name)) }, leadingIcon = { Checkbox(checked = state.menu.exportNoChapterName, onCheckedChange = null) }, onClick = { actions.onMenuAction(CacheMenuAction.ToggleNoChapterName) })
-                DropdownMenuItem(text = { Text(stringResource(R.string.export_pics_file)) }, leadingIcon = { Checkbox(checked = state.menu.exportPictureFile, onCheckedChange = null) }, onClick = { actions.onMenuAction(CacheMenuAction.TogglePicsFile) })
-                DropdownMenuItem(text = { Text(stringResource(R.string.parallel_export_book)) }, leadingIcon = { Checkbox(checked = state.menu.parallelExportBook, onCheckedChange = null) }, onClick = { actions.onMenuAction(CacheMenuAction.ToggleParallelExport) })
+                DropdownMenuItem(text = { Text(stringResource(R.string.replace_purify)) }, leadingIcon = { M3MenuChoiceIcon(checked = state.menu.exportUseReplace, single = false) }, onClick = { actions.onMenuAction(CacheMenuAction.ToggleReplace) })
+                DropdownMenuItem(text = { Text(stringResource(R.string.custom_export_section)) }, leadingIcon = { M3MenuChoiceIcon(checked = state.menu.enableCustomExport, single = false) }, onClick = { actions.onMenuAction(CacheMenuAction.ToggleCustomExport) })
+                DropdownMenuItem(text = { Text(stringResource(R.string.export_to_web_dav)) }, leadingIcon = { M3MenuChoiceIcon(checked = state.menu.exportToWebDav, single = false) }, onClick = { actions.onMenuAction(CacheMenuAction.ToggleWebDav) })
+                DropdownMenuItem(text = { Text(stringResource(R.string.export_no_chapter_name)) }, leadingIcon = { M3MenuChoiceIcon(checked = state.menu.exportNoChapterName, single = false) }, onClick = { actions.onMenuAction(CacheMenuAction.ToggleNoChapterName) })
+                DropdownMenuItem(text = { Text(stringResource(R.string.export_pics_file)) }, leadingIcon = { M3MenuChoiceIcon(checked = state.menu.exportPictureFile, single = false) }, onClick = { actions.onMenuAction(CacheMenuAction.TogglePicsFile) })
+                DropdownMenuItem(text = { Text(stringResource(R.string.parallel_export_book)) }, leadingIcon = { M3MenuChoiceIcon(checked = state.menu.parallelExportBook, single = false) }, onClick = { actions.onMenuAction(CacheMenuAction.ToggleParallelExport) })
                 HorizontalDivider()
                 DropdownMenuItem(onClick = { actions.onMenuAction(CacheMenuAction.ExportType) }, text = { Text(text = "${stringResource(R.string.export_type)}(${exportTypeName(state.menu.exportTypeIndex)})") })
                 DropdownMenuItem(onClick = { actions.onMenuAction(CacheMenuAction.Charset) }, text = { Text(text = "${stringResource(R.string.export_charset)}(${state.menu.exportCharset})") })

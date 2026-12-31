@@ -207,7 +207,9 @@ fun NavBarAppearanceSheet(
         // 加 verticalScroll 才能在有限高度内翻动 7 张卡（原生 ModalBottomSheet 不自带滚动）。
         Column(
             modifier = Modifier
-                .padding(horizontal = AppSpacing.lg)
+                // 底部补 xl：M3Sheet 的内容容器没有底部内边距，滚到末张卡时卡片会直接
+                // 贴住弹层底边，留出与全屏页（编辑配色等）一致的收尾留白。
+                .padding(start = AppSpacing.lg, end = AppSpacing.lg, bottom = AppSpacing.xl)
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(AppSpacing.md),
         ) {

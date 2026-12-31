@@ -45,6 +45,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.legado.app.R
 import io.legado.app.ui.theme.MsIcons
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import io.legado.app.ui.widget.components.M3RadioGroup
 import io.legado.app.ui.widget.components.ScrollArea
 import androidx.compose.material3.ripple
@@ -64,7 +65,6 @@ import io.legado.app.ui.widget.components.M3Input
 import io.legado.app.ui.widget.components.AppLoadingIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -236,7 +236,7 @@ private fun LocalTopBarActions(
         DropdownMenu(expanded = sortExpanded, onDismissRequest = { sortExpanded = false }) {
             Column {
                 for (index in sortLabels.indices) {
-                    DropdownMenuItem(text = { Text(sortLabels[index]) }, leadingIcon = { RadioButton(selected = state.sortIndex == index, onClick = {}) }, onClick = { actions.onSortChange(index) })
+                    DropdownMenuItem(text = { Text(sortLabels[index]) }, leadingIcon = { M3MenuChoiceIcon(checked = state.sortIndex == index) }, onClick = { actions.onSortChange(index) })
                 }
             }
         }
@@ -269,10 +269,10 @@ private fun RemoteTopBarActions(
         }
         DropdownMenu(expanded = sortExpanded, onDismissRequest = { sortExpanded = false }) {
             Column {
-                DropdownMenuItem(text = { Text(stringResource(R.string.sort_by_name)) }, leadingIcon = { RadioButton(selected = state.sortIndex == 0, onClick = {}) }, onClick = { actions.onSortChange(0) })
-                DropdownMenuItem(text = { Text(stringResource(R.string.sort_by_lastUpdateTime)) }, leadingIcon = { RadioButton(selected = state.sortIndex == 1, onClick = {}) }, onClick = { actions.onSortChange(1) })
+                DropdownMenuItem(text = { Text(stringResource(R.string.sort_by_name)) }, leadingIcon = { M3MenuChoiceIcon(checked = state.sortIndex == 0) }, onClick = { actions.onSortChange(0) })
+                DropdownMenuItem(text = { Text(stringResource(R.string.sort_by_lastUpdateTime)) }, leadingIcon = { M3MenuChoiceIcon(checked = state.sortIndex == 1) }, onClick = { actions.onSortChange(1) })
             }
-            DropdownMenuItem(text = { Text(stringResource(R.string.sort_ascending)) }, leadingIcon = { Checkbox(checked = state.sortAscending, onCheckedChange = null) }, onClick = { actions.onSortAscendingChange(!state.sortAscending) })
+            DropdownMenuItem(text = { Text(stringResource(R.string.sort_ascending)) }, leadingIcon = { M3MenuChoiceIcon(checked = state.sortAscending, single = false) }, onClick = { actions.onSortAscendingChange(!state.sortAscending) })
         }
     }
     Box {

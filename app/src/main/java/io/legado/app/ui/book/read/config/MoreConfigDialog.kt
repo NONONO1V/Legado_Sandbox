@@ -36,6 +36,7 @@ import io.legado.app.ui.config.compose.ConfigRowKind
 import io.legado.app.ui.config.compose.ConfigSection
 import io.legado.app.ui.config.compose.ConfigSettingsScreen
 import io.legado.app.ui.theme.MsIcons
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import io.legado.app.ui.widget.components.M3Select
 import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.AppSpacing
@@ -47,7 +48,6 @@ import io.legado.app.utils.postEvent
 import io.legado.app.utils.putPrefBoolean
 import io.legado.app.utils.putPrefString
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 
 /** 这三个不是偏好键，只是本面板上的跳转入口（沿用旧 XML 的 key） */
@@ -132,7 +132,7 @@ class MoreConfigDialog : BaseComposeDialogFragment() {
                         modifier = Modifier.widthIn(max = 160.dp),
                     ) {
                         entries.forEachIndexed { index, label ->
-                            DropdownMenuItem(text = { Text(label) }, leadingIcon = { RadioButton(selected = index == selected, onClick = {}) }, onClick = { selectListValue(key, index) })
+                            DropdownMenuItem(text = { Text(label) }, leadingIcon = { M3MenuChoiceIcon(checked = index == selected) }, onClick = { selectListValue(key, index) })
                         }
                     }
                 }

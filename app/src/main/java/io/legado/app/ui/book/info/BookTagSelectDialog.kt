@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -41,6 +42,7 @@ import kotlinx.coroutines.withContext
 import java.util.Locale
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Checkbox
+import io.legado.app.ui.widget.components.AppSearchBar
 import io.legado.app.ui.widget.components.M3Input
 import io.legado.app.ui.widget.components.AppLoadingIndicator
 import androidx.compose.material3.Text
@@ -181,8 +183,12 @@ class BookTagSelectDialog() : BaseComposeDialogFragment() {
                 ),
             )
             Spacer(modifier = Modifier.height(AppSpacing.xs))
-            M3Input(value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.bookshelf_tag_search_existing))
-            Spacer(modifier = Modifier.height(AppSpacing.sm))
+            AppSearchBar(
+                query = query,
+                onQueryChange = { query = it },
+                hint = stringResource(R.string.bookshelf_tag_search_existing),
+                contentPadding = PaddingValues(vertical = AppSpacing.sm),
+            )
             Box(
                 modifier = Modifier
                     .fillMaxWidth()

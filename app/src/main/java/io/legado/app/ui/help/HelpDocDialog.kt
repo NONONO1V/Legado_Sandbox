@@ -32,6 +32,7 @@ import io.legado.app.help.HelpDocGroup
 import io.legado.app.help.HelpDocManager
 import io.legado.app.ui.code.CodeEditActivity
 import io.legado.app.ui.theme.MsIcons
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import io.legado.app.ui.widget.components.M3Select
 import io.legado.app.ui.shwidget.Markdown
 import io.legado.app.ui.theme.AppSpacing
@@ -47,7 +48,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.TopAppBar
 
 /**
@@ -294,7 +294,7 @@ private fun HelpDocContent(
                     groups.forEachIndexed { index, group ->
                         DropdownMenuItem(
                             text = { Text(group.displayName) },
-                            leadingIcon = { RadioButton(selected = index == currentGroupIndex, onClick = {}) },
+                            leadingIcon = { M3MenuChoiceIcon(checked = index == currentGroupIndex) },
                             // 切分组 = 打开该分组第一篇，沿用下面的 pendingDocId 加载链
                             onClick = {
                                 group.docs.firstOrNull()?.let { pendingDocId = it.id }
@@ -311,7 +311,7 @@ private fun HelpDocContent(
                     modifier = Modifier.weight(1f),
                 ) {
                     currentGroup?.docs?.forEach { doc ->
-                        DropdownMenuItem(text = { Text(doc.displayName) }, leadingIcon = { RadioButton(selected = doc.id == currentDocId, onClick = {}) }, onClick = { pendingDocId = doc.id })
+                        DropdownMenuItem(text = { Text(doc.displayName) }, leadingIcon = { M3MenuChoiceIcon(checked = doc.id == currentDocId) }, onClick = { pendingDocId = doc.id })
                     }
                 }
             }

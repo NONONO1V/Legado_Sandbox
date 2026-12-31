@@ -26,6 +26,7 @@ import io.legado.app.ui.shwidget.BlockProgressChip
 import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.CategoryTabs
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import io.legado.app.ui.shwidget.BookBottomSheet
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -33,7 +34,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Checkbox
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.TopAppBar
@@ -178,9 +178,9 @@ private fun ExploreShowTopBar(
                     })
                     DropdownMenuItem(onClick = actions.onShowBlockRuleClick, text = { Text(text = stringResource(R.string.explore_block_rule)) })
                     // 复选菜单项的指示器画在行尾（照旧版 PopupMenu 口径），交互由整行点击承担
-                    DropdownMenuItem(text = { Text(stringResource(R.string.show_category_tab)) }, leadingIcon = { Checkbox(checked = controller.showCategoryTab, onCheckedChange = null) }, onClick = { controller.toggleShowCategoryTab() })
+                    DropdownMenuItem(text = { Text(stringResource(R.string.show_category_tab)) }, leadingIcon = { M3MenuChoiceIcon(checked = controller.showCategoryTab, single = false) }, onClick = { controller.toggleShowCategoryTab() })
                     if (controller.showCategoryTab) {
-                        DropdownMenuItem(text = { Text(stringResource(R.string.explore_preload)) }, leadingIcon = { Checkbox(checked = controller.preloadMode == 1, onCheckedChange = null) }, onClick = { controller.togglePreload() })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.explore_preload)) }, leadingIcon = { M3MenuChoiceIcon(checked = controller.preloadMode == 1, single = false) }, onClick = { controller.togglePreload() })
                     }
                 }
             }

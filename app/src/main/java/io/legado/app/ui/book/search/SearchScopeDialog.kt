@@ -9,6 +9,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -51,7 +52,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
-import io.legado.app.ui.widget.components.M3Input
+import io.legado.app.ui.widget.components.AppSearchBar
 import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Button
@@ -197,8 +198,12 @@ class SearchScopeDialog : BaseComposeDialogFragment() {
             }
             Spacer(modifier = Modifier.height(AppSpacing.md))
             if (tab == TabSource) {
-                M3Input(value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(), placeholder = stringResource(R.string.screen))
-                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                AppSearchBar(
+                    query = query,
+                    onQueryChange = { query = it },
+                    hint = stringResource(R.string.screen),
+                    contentPadding = PaddingValues(vertical = AppSpacing.sm),
+                )
             }
             if (rowCount == 0) {
                 run {

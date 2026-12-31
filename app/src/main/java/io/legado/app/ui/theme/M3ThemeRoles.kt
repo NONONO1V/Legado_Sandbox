@@ -356,7 +356,7 @@ data class M3ThemeRoles(
          * 由它按 M3 TonalSpot 方案衍生，与用户在编辑器里选主题色走同一条生成路径，
          * 主题色栏与下方角色色永远自洽。
          */
-        const val DEFAULT_SEED_COLOR = "#FFF1F6"
+        const val DEFAULT_SEED_COLOR = "#F1F1F6"
 
         /**
          * 内置默认配色的浅色角色色。

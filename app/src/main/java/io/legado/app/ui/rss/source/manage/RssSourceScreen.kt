@@ -45,6 +45,7 @@ import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
 import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.AppSearchBar
+import io.legado.app.ui.widget.components.M3MenuChoiceIcon
 import io.legado.app.ui.widget.components.dragSelect
 import io.legado.app.ui.widget.components.navigationBarBottomInset
 import io.legado.app.utils.toGroupText
@@ -52,8 +53,6 @@ import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Switch
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.HorizontalDivider
@@ -544,12 +543,14 @@ private fun OverflowMenu(
         MenuItem(stringResource(R.string.import_local), onClick = onImportLocalClick)
         MenuItem(stringResource(R.string.import_on_line), onClick = onImportOnlineClick)
         MenuItem(stringResource(R.string.import_by_qr_code), onClick = onImportQrClick)
+        HorizontalDivider()
         MenuItem(
             text = stringResource(R.string.group_by_domain),
             checked = groupByDomain,
             onClick = { onGroupByDomainChange(!groupByDomain) },
         )
         MenuItem(stringResource(R.string.content_query), onClick = onContentQueryClick)
+        HorizontalDivider()
         MenuItem(stringResource(R.string.help), onClick = onHelpClick)
     }
 }
@@ -558,7 +559,7 @@ private fun OverflowMenu(
  * 菜单项。
  *
  * [checked] 为 null 时是普通动作项，不显示选择控件；非 null 时在 [leadingIcon] 显示选择控件。
- * [single] 为 true 时用 `RadioButton` 表示互斥选择（如排序项），false 时用 `Checkbox` 表示可切换开关。
+ * [single] 为 true 时由 `M3MenuChoiceIcon` 画单选圈表示互斥选择（如排序项），false 时画复选框表示可切换开关。
  * [onClick] 必须留在最后一个参数位，否则外面写尾随 lambda 会匹配错。
  */
 @Composable
@@ -572,11 +573,7 @@ private fun MenuItem(
         text = { Text(text) },
         leadingIcon = if (checked != null) {
             {
-                if (single) {
-                    RadioButton(selected = checked == true, onClick = {})
-                } else {
-                    Checkbox(checked = checked == true, onCheckedChange = null)
-                }
+                M3MenuChoiceIcon(checked = checked == true, single = single)
             }
         } else {
             null

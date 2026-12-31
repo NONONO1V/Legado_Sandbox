@@ -45,6 +45,7 @@ import io.legado.app.ui.shwidget.highlightQuery
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
 import io.legado.app.ui.theme.MsIcons
+import io.legado.app.ui.widget.components.AppSearchBar
 import io.legado.app.utils.setLayout
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -52,7 +53,6 @@ import kotlinx.coroutines.withContext
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.TopAppBar
@@ -178,29 +178,10 @@ private fun RuleSearchContent(
                 }
             },
         )
-        OutlinedTextField(
-            value = query,
-            onValueChange = { query = it },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(
-                    start = AppSpacing.md,
-                    end = AppSpacing.md,
-                    top = AppSpacing.xs,
-                    bottom = AppSpacing.xs,
-                ),
-            leadingIcon = {
-                Icon(imageVector = MsIcons.Search, contentDescription = null, modifier = Modifier.size(16.dp))
-            },
-            trailingIcon = {
-                // 占用槽位恒定，只在有输入时画清除按钮，避免输入框宽度跳动
-                if (query.isNotEmpty()) {
-                    IconButton(onClick = { query = "" }) {
-                        Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.close), modifier = Modifier.size(14.dp))
-                    }
-                }
-            },
-            placeholder = { Text(text = stringResource(R.string.rule_search_hint)) },
+        AppSearchBar(
+            query = query,
+            onQueryChange = { query = it },
+            hint = stringResource(R.string.rule_search_hint),
         )
         when {
             // 输入为空 / 源 JSON 解析失败 / 防抖窗口里还没搜完：都停在初始态，

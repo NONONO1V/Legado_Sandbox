@@ -708,6 +708,12 @@
     <string name="aloud_config">朗读设置</string>
     <string name="main_activity">主界面</string>
     <string name="enhanced_features">增强功能</string>
+    <string name="other_config_section_reading">阅读与显示</string>
+    <string name="other_config_section_media">音频与视频</string>
+    <string name="other_config_section_network">网络与连接</string>
+    <string name="other_config_section_source">书源与规则</string>
+    <string name="other_config_section_storage">缓存与存储</string>
+    <string name="other_config_section_debug">调试与日志</string>
     <string name="selectText">长按选择文本</string>
     <string name="header">页眉</string>
     <string name="header_font_size">字体大小</string>
