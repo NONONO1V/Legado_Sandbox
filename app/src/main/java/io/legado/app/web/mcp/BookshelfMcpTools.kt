@@ -1891,6 +1891,9 @@ object BookshelfMcpTools {
                 scopeContent = json.get("scope_content").asBooleanOrNull()
                     ?: json.get("scopeContent").asBooleanOrNull()
                     ?: scopeContent
+                readAloudOnly = json.get("read_aloud_only").asBooleanOrNull()
+                    ?: json.get("readAloudOnly").asBooleanOrNull()
+                    ?: readAloudOnly
                 excludeScope = json.get("exclude_scope").asStringOrNull()
                     ?: json.get("excludeScope").asStringOrNull()
                     ?: excludeScope
@@ -1907,6 +1910,11 @@ object BookshelfMcpTools {
                     ?: json.get("sort_order").asIntOrNull()
                     ?: json.get("sortOrder").asIntOrNull()
                     ?: order
+            }
+            // 仅朗读规则只作用于正文，与「作用于标题」互斥（与编辑页保持一致）
+            if (rule.readAloudOnly) {
+                rule.scopeTitle = false
+                rule.scopeContent = true
             }
             if (rule.name.isBlank()) {
                 rule.name = rule.pattern.take(40).ifBlank { "MCP替换规则" }
@@ -2384,6 +2392,7 @@ object BookshelfMcpTools {
         "scope" to scope,
         "scope_title" to scopeTitle,
         "scope_content" to scopeContent,
+        "read_aloud_only" to readAloudOnly,
         "exclude_scope" to excludeScope,
         "enabled" to isEnabled,
         "is_regex" to isRegex,
@@ -2399,6 +2408,7 @@ object BookshelfMcpTools {
         "scope" to scope,
         "scope_title" to scopeTitle,
         "scope_content" to scopeContent,
+        "read_aloud_only" to readAloudOnly,
         "exclude_scope" to excludeScope,
         "enabled" to isEnabled,
         "is_regex" to isRegex,

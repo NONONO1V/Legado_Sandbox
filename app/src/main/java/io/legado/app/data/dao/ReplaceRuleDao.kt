@@ -67,7 +67,7 @@ interface ReplaceRuleDao {
     fun findByIds(vararg ids: Long): List<ReplaceRule>
 
     @Query(
-        """SELECT * FROM replace_rules WHERE isEnabled = 1 and scopeContent = 1
+        """SELECT * FROM replace_rules WHERE isEnabled = 1 and scopeContent = 1 and readAloudOnly = 0
         AND (scope LIKE '%' || :name || '%' or scope LIKE '%' || :origin || '%' or scope is null or scope = '')
         and (excludeScope is null or (excludeScope not LIKE '%' || :name || '%' and excludeScope not LIKE '%' || :origin || '%'))
         order by sortOrder""",
@@ -75,12 +75,26 @@ interface ReplaceRuleDao {
     fun findEnabledByContentScope(name: String, origin: String): List<ReplaceRule>
 
     @Query(
-        """SELECT * FROM replace_rules WHERE isEnabled = 1 and scopeTitle = 1
+        """SELECT * FROM replace_rules WHERE isEnabled = 1 and scopeTitle = 1 and readAloudOnly = 0
         AND (scope LIKE '%' || :name || '%' or scope LIKE '%' || :origin || '%' or scope is null or scope = '')
         and (excludeScope is null or (excludeScope not LIKE '%' || :name || '%' and excludeScope not LIKE '%' || :origin || '%'))
         order by sortOrder""",
     )
     fun findEnabledByTitleScope(name: String, origin: String): List<ReplaceRule>
+
+    /**
+     * 仅朗读（听书）时生效的正文替换规则。
+     *
+     * 这类规则不进入正文排版流程，只在朗读服务构造朗读文本时逐段应用，
+     * 因此不会改变阅读界面显示的正文与阅读进度。
+     */
+    @Query(
+        """SELECT * FROM replace_rules WHERE isEnabled = 1 and scopeContent = 1 and readAloudOnly = 1
+        AND (scope LIKE '%' || :name || '%' or scope LIKE '%' || :origin || '%' or scope is null or scope = '')
+        and (excludeScope is null or (excludeScope not LIKE '%' || :name || '%' and excludeScope not LIKE '%' || :origin || '%'))
+        order by sortOrder""",
+    )
+    fun findEnabledByReadAloudScope(name: String, origin: String): List<ReplaceRule>
 
     @Query("select * from replace_rules where `group` like '%' || :group || '%'")
     fun getByGroup(group: String): List<ReplaceRule>

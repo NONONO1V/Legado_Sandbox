@@ -87,7 +87,7 @@ val appDb by lazy {
 }
 
 @Database(
-    version = 105,
+    version = 106,
     exportSchema = true,
     entities = [
         Book::class, BookGroup::class, BookSource::class, BookChapter::class,
@@ -159,7 +159,7 @@ val appDb by lazy {
         AutoMigration(from = 100, to = 101),
         // 103：auto_task_rules 定时任务规则表，自动迁移
         AutoMigration(from = 102, to = 103),
-        // 104 / 105：脚本语音引擎新表与旧表删除均由手写迁移处理
+        // 104 / 105 / 106：脚本语音引擎新表、旧表删除与替换规则 readAloudOnly 列均由手写迁移处理
     ],
 )
 abstract class AppDatabase : RoomDatabase() {

@@ -128,7 +128,7 @@ class ScriptTtsReadAloudService :
     }
 
     private fun updateNextPos() {
-        readAloudNumber += contentList[nowSpeak].length + 1 - paragraphStartPos
+        readAloudNumber += sourceContentList[nowSpeak].length + 1 - paragraphStartPos
         paragraphStartPos = 0
         if (nowSpeak < contentList.lastIndex) {
             nowSpeak++
@@ -149,7 +149,7 @@ class ScriptTtsReadAloudService :
                     if (index < nowSpeak) return@forEachIndexed
                     var text = content
                     if (paragraphStartPos > 0 && index == nowSpeak) {
-                        text = text.substring(paragraphStartPos)
+                        text = getReadAloudText(index, paragraphStartPos)
                     }
                     val fileName = md5SpeakFileName(text)
                     val speakText = text.replace(AppPattern.notReadAloudRegex, "")
@@ -192,6 +192,7 @@ class ScriptTtsReadAloudService :
             .filter { it.isNotEmpty() }
             .take(10)
             .toList()
+            .map { applyReadAloudReplaceRules(it, textChapter.chapter) }
         contentList.forEach { content ->
             currentCoroutineContext().ensureActive()
             val fileName = md5SpeakFileName(content, textChapter)
@@ -229,7 +230,7 @@ class ScriptTtsReadAloudService :
                     if (index < nowSpeak) return@forEachIndexed
                     var text = content
                     if (paragraphStartPos > 0 && index == nowSpeak) {
-                        text = text.substring(paragraphStartPos)
+                        text = getReadAloudText(index, paragraphStartPos)
                     }
                     val speakText = text.replace(AppPattern.notReadAloudRegex, "")
                     if (speakText.isEmpty()) {
@@ -261,6 +262,7 @@ class ScriptTtsReadAloudService :
             .filter { it.isNotEmpty() }
             .take(10)
             .toList()
+            .map { applyReadAloudReplaceRules(it, textChapter.chapter) }
         contentList.forEach { content ->
             currentCoroutineContext().ensureActive()
             val fileName = md5SpeakFileName(content, textChapter)
@@ -418,13 +420,14 @@ class ScriptTtsReadAloudService :
             if (exoPlayer.duration <= 0) {
                 return@launch
             }
-            val speakTextLength = contentList[nowSpeak].length
+            // 页面推进按原始排版文本的字符位置换算，仅朗读替换不改变进度（见 sourceContentList）
+            val speakTextLength = sourceContentList[nowSpeak].length
             if (speakTextLength <= 0) {
                 return@launch
             }
             val sleep = exoPlayer.duration / speakTextLength
             val start = speakTextLength * exoPlayer.currentPosition / exoPlayer.duration
-            for (i in start..contentList[nowSpeak].length) {
+            for (i in start..sourceContentList[nowSpeak].length) {
                 if (pageIndex + 1 < textChapter.pageSize &&
                     readAloudNumber + i > textChapter.getReadLength(pageIndex + 1)
                 ) {

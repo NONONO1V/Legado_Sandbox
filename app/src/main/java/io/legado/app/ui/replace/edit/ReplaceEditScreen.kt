@@ -81,6 +81,7 @@ data class ReplaceEditActions(
     val onIsRegexChange: (Boolean) -> Unit,
     val onScopeTitleChange: (Boolean) -> Unit,
     val onScopeContentChange: (Boolean) -> Unit,
+    val onReadAloudOnlyChange: (Boolean) -> Unit,
 )
 
 /**
@@ -236,6 +237,20 @@ fun ReplaceEditScreen(
                     )
                 }
 
+                Spacer(modifier = Modifier.height(AppSpacing.sm))
+                CheckRow(
+                    text = stringResource(R.string.replace_read_aloud_only),
+                    checked = state.readAloudOnly,
+                    onCheckedChange = actions.onReadAloudOnlyChange,
+                )
+                Text(
+                    text = stringResource(R.string.replace_read_aloud_only_summary),
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontFamily = LocalAppFonts.current.body,
+                    ),
+                )
+
                 Spacer(modifier = Modifier.height(AppSpacing.md))
                 EditField(
                     editTarget = editTarget,
@@ -364,6 +379,7 @@ private fun ReplaceEditScreenPreview() {
                 onIsRegexChange = {},
                 onScopeTitleChange = {},
                 onScopeContentChange = {},
+                onReadAloudOnlyChange = {},
             ),
             editTarget = remember { ComposeEditTarget<ReplaceEditField>() },
         )

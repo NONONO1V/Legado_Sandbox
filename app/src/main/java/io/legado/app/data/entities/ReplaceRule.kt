@@ -43,6 +43,9 @@ data class ReplaceRule(
     // 作用于正文
     @ColumnInfo(defaultValue = "1")
     var scopeContent: Boolean = true,
+    // 仅在朗读（听书）时生效：阅读正文与标题保持原样，只替换朗读文本
+    @ColumnInfo(defaultValue = "0")
+    var readAloudOnly: Boolean = false,
     // 排除范围
     var excludeScope: String? = null,
     // 是否启用

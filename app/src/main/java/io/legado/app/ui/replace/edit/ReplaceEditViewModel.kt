@@ -81,9 +81,29 @@ class ReplaceEditViewModel(application: Application) : BaseViewModel(application
 
     fun onIsRegexChange(isRegex: Boolean) = _uiState.update { it.copy(isRegex = isRegex) }
 
-    fun onScopeTitleChange(scopeTitle: Boolean) = _uiState.update { it.copy(scopeTitle = scopeTitle) }
+    fun onScopeTitleChange(scopeTitle: Boolean) = _uiState.update {
+        // 仅朗读规则只作用于正文，与「作用于标题」互斥
+        it.copy(
+            scopeTitle = scopeTitle,
+            readAloudOnly = if (scopeTitle) false else it.readAloudOnly,
+        )
+    }
 
-    fun onScopeContentChange(scopeContent: Boolean) = _uiState.update { it.copy(scopeContent = scopeContent) }
+    fun onScopeContentChange(scopeContent: Boolean) = _uiState.update {
+        // 仅朗读规则必须作用于正文
+        it.copy(
+            scopeContent = scopeContent,
+            readAloudOnly = if (scopeContent) it.readAloudOnly else false,
+        )
+    }
+
+    fun onReadAloudOnlyChange(readAloudOnly: Boolean) = _uiState.update {
+        if (readAloudOnly) {
+            it.copy(readAloudOnly = true, scopeTitle = false, scopeContent = true)
+        } else {
+            it.copy(readAloudOnly = false)
+        }
+    }
 
     /** 当前表单解析出的规则：保存、复制、正则测试三处共用。 */
     fun currentRule(): ReplaceRule {
@@ -97,6 +117,7 @@ class ReplaceEditViewModel(application: Application) : BaseViewModel(application
             replacement = texts.replacement,
             scopeTitle = texts.scopeTitle,
             scopeContent = texts.scopeContent,
+            readAloudOnly = texts.readAloudOnly,
             scope = texts.scope,
             excludeScope = texts.excludeScope,
             // 旧版是 `ifEmpty { "3000" }.toLong()`，靠输入框的 number inputType 保证只有数字；
@@ -152,6 +173,7 @@ private fun ReplaceEditUiState.withRule(rule: ReplaceRule): ReplaceEditUiState =
     isRegex = rule.isRegex,
     scopeTitle = rule.scopeTitle,
     scopeContent = rule.scopeContent,
+    readAloudOnly = rule.readAloudOnly,
     scope = rule.scope.orEmpty(),
     excludeScope = rule.excludeScope.orEmpty(),
     timeout = rule.timeoutMillisecond.toString(),

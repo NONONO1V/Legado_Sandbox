@@ -45,6 +45,7 @@ class ReplaceRuleContentSearchDialog : BaseContentSearchDialog() {
             "scope" to listOf(
                 "scopeTitle" to "作用于标题",
                 "scopeContent" to "作用于正文",
+                "readAloudOnly" to "仅朗读时生效",
                 "scope" to "作用范围",
                 "excludeScope" to "排除范围",
             ),
@@ -141,6 +142,7 @@ class ReplaceRuleContentSearchDialog : BaseContentSearchDialog() {
         "isRegex" -> if (rule.isRegex) "正则" else "文本"
         "scopeTitle" -> if (rule.scopeTitle) "是" else "否"
         "scopeContent" -> if (rule.scopeContent) "是" else "否"
+        "readAloudOnly" -> if (rule.readAloudOnly) "是" else "否"
         "scope" -> rule.scope
         "excludeScope" -> rule.excludeScope
         "timeoutMillisecond" -> rule.timeoutMillisecond.toString()

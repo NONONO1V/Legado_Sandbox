@@ -45,6 +45,8 @@ data class ReplaceEditUiState(
     val isRegex: Boolean = false,
     val scopeTitle: Boolean = false,
     val scopeContent: Boolean = true,
+    // 仅朗读（听书）时生效：勾选后只替换朗读文本，阅读正文与标题保持原样
+    val readAloudOnly: Boolean = false,
     val scope: String = "",
     val excludeScope: String = "",
     val timeout: String = "3000",

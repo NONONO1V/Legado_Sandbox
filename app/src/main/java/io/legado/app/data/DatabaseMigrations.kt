@@ -22,7 +22,7 @@ object DatabaseMigrations {
             migration_39_40, migration_40_41, migration_41_42, migration_42_43,
             migration_95_96, migration_96_97, migration_97_98, migration_98_99,
             migration_99_100, migration_101_102,
-            migration_103_104, migration_104_105,
+            migration_103_104, migration_104_105, migration_105_106,
         )
     }
 
@@ -742,6 +742,17 @@ object DatabaseMigrations {
     private val migration_104_105 = object : Migration(104, 105) {
         override fun migrate(db: SupportSQLiteDatabase) {
             db.execSQL("DROP TABLE IF EXISTS `httpTTS`")
+        }
+    }
+
+    /**
+     * 105 -> 106: `replace_rules` 新增 `readAloudOnly` 列。
+     * 勾选后该规则仅在朗读（听书）时生效，不参与阅读正文与标题替换。
+     * 当前仓库尚未导出 106 schema，按手写迁移处理。
+     */
+    private val migration_105_106 = object : Migration(105, 106) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("ALTER TABLE `replace_rules` ADD COLUMN `readAloudOnly` INTEGER NOT NULL DEFAULT 0")
         }
     }
 

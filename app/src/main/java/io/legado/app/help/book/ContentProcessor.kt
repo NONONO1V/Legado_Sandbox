@@ -7,6 +7,7 @@ import io.legado.app.constant.AppPattern.spaceRegex
 import io.legado.app.data.appDb
 import io.legado.app.data.entities.Book
 import io.legado.app.data.entities.BookChapter
+import io.legado.app.data.entities.ReplaceBook
 import io.legado.app.data.entities.ReplaceRule
 import io.legado.app.exception.RegexTimeoutException
 import io.legado.app.help.config.AppConfig
@@ -54,6 +55,8 @@ class ContentProcessor private constructor(
 
     private val titleReplaceRules = CopyOnWriteArrayList<ReplaceRule>()
     private val contentReplaceRules = CopyOnWriteArrayList<ReplaceRule>()
+    // 仅朗读时生效的规则：不参与正文排版，只由朗读服务逐段应用到朗读文本
+    private val readAloudReplaceRules = CopyOnWriteArrayList<ReplaceRule>()
     val removeSameTitleCache = hashSetOf<String>()
 
     init {
@@ -68,6 +71,10 @@ class ContentProcessor private constructor(
         contentReplaceRules.run {
             clear()
             addAll(appDb.replaceRuleDao.findEnabledByContentScope(bookName, bookOrigin))
+        }
+        readAloudReplaceRules.run {
+            clear()
+            addAll(appDb.replaceRuleDao.findEnabledByReadAloudScope(bookName, bookOrigin))
         }
     }
 
@@ -92,6 +99,56 @@ class ContentProcessor private constructor(
 
     @Suppress("MemberVisibilityCanBePrivate")
     fun getContentReplaceRules(): List<ReplaceRule> = contentReplaceRules
+
+    @Suppress("MemberVisibilityCanBePrivate")
+    fun getReadAloudReplaceRules(): List<ReplaceRule> = readAloudReplaceRules
+
+    /**
+     * 应用「仅朗读时生效」的替换规则。
+     *
+     * 只由朗读服务对朗读文本逐段调用：阅读路径不经过这里，因此这些规则不会改变
+     * 阅读正文、标题与章节排版。规则执行方式与正文替换一致（正则走带超时的替换、
+     * 支持 `@js:`），超时会禁用该规则，避免每段都重复阻塞朗读。
+     */
+    fun applyReadAloudReplaceRules(
+        text: String,
+        chapter: BookChapter? = null,
+        replaceBook: ReplaceBook? = null,
+    ): String {
+        val rules = getReadAloudReplaceRules()
+        if (rules.isEmpty() || text.isEmpty()) {
+            return text
+        }
+        var result = text
+        for (item in rules) {
+            if (item.pattern.isEmpty()) {
+                continue
+            }
+            try {
+                result = if (item.isRegex) {
+                    result.replace(
+                        item.name,
+                        item.regex,
+                        item.replacement,
+                        item.getValidTimeoutMillisecond(),
+                        chapter,
+                        replaceBook,
+                    )
+                } else {
+                    result.replace(item.pattern, item.replacement)
+                }
+            } catch (_: CancellationException) {
+            } catch (e: RegexTimeoutException) {
+                item.isEnabled = false
+                appDb.replaceRuleDao.update(item)
+                readAloudReplaceRules.remove(item)
+                AppLog.put("朗读替换: 规则 ${item.name} 替换超时，已禁用", e)
+            } catch (e: Exception) {
+                AppLog.put("朗读替换: 规则 ${item.name} 替换出错.\n$result", e)
+            }
+        }
+        return result
+    }
 
     fun getContent(
         book: Book,

@@ -150,6 +150,7 @@ class ReplaceEditActivity :
                     onIsRegexChange = viewModel::onIsRegexChange,
                     onScopeTitleChange = viewModel::onScopeTitleChange,
                     onScopeContentChange = viewModel::onScopeContentChange,
+                    onReadAloudOnlyChange = viewModel::onReadAloudOnlyChange,
                 )
             },
             editTarget = editTarget,

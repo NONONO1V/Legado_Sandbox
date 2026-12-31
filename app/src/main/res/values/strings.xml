@@ -1110,6 +1110,9 @@
     <string name="use_replace">Use replace</string>
     <string name="scope_title">Act on the title</string>
     <string name="scope_content">Act on the content</string>
+    <string name="replace_read_aloud_only">Read aloud only</string>
+    <string name="replace_read_aloud_only_summary">Only applied while reading aloud; reading text and titles stay unchanged</string>
+    <string name="replace_read_aloud_only_tag">Read aloud</string>
     <string name="menu_refresh_dur">Refresh the current chapter</string>
     <string name="menu_refresh_after">Refresh the chapter after</string>
     <string name="menu_refresh_all">Refresh all chapters</string>

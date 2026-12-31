@@ -240,6 +240,35 @@ abstract class BaseReadAloudService :
             ?: activeChapterTitle
     }
 
+    /**
+     * 应用「仅朗读时生效」的替换规则。
+     *
+     * 书籍关闭替换净化或没有听书专用规则时原样返回，不产生额外开销。
+     */
+    internal fun applyReadAloudReplaceRules(text: String, chapter: BookChapter? = textChapter?.chapter): String {
+        val book = sessionBook ?: return text
+        if (!book.getUseReplaceRule()) return text
+        val contentProcessor = ContentProcessor.get(book.name, book.origin)
+        if (contentProcessor.getReadAloudReplaceRules().isEmpty()) return text
+        return contentProcessor.applyReadAloudReplaceRules(text, chapter, book.toReplaceBook())
+    }
+
+    /**
+     * 取第 [index] 段用于朗读的文本。
+     *
+     * [startPos] > 0 表示从该段原始文本的字符偏移处开始（按原排版文本计算）：
+     * 必须对原始文本的剩余部分应用仅朗读规则，不能对替换后的整段做 substring，
+     * 否则替换改变长度后起始位置会错位。
+     */
+    internal fun getReadAloudText(index: Int, startPos: Int = 0): String {
+        if (startPos <= 0) {
+            return contentList.getOrElse(index) { "" }
+        }
+        val source = sourceContentList.getOrElse(index) { return "" }
+        if (startPos >= source.length) return ""
+        return applyReadAloudReplaceRules(source.substring(startPos))
+    }
+
     private fun nextChapterUrl(book: Book, chapter: BookChapter): String? = appDb.bookChapterDao.getChapter(book.bookUrl, chapter.index + 1)?.url
 
     private fun getCachedNextSessionTextChapter(chapterIndex: Int): TextChapter? = if (cachedNextTextChapterIndex == chapterIndex) {
@@ -394,9 +423,13 @@ abstract class BaseReadAloudService :
         activeChapterTitle = textChapter.title
         readAloudNumber = textChapter.getReadLength(pageIndex) + startPos
         readAloudByPage = getPrefBoolean(PreferKey.readAloudByPage)
-        contentList = textChapter.getNeedReadAloud(0, readAloudByPage, 0)
+        val sourceList = textChapter.getNeedReadAloud(0, readAloudByPage, 0)
             .split("\n")
             .filter { it.isNotEmpty() }
+        // 原始段落文本用于进度与翻页换算；contentList 是应用仅朗读替换后的朗读文本，
+        // 两者索引一一对应但长度可能不同，字符位置计算必须用 sourceContentList。
+        sourceContentList = sourceList
+        contentList = sourceList.map { applyReadAloudReplaceRules(it, textChapter.chapter) }
         var pos = startPos
         val page = textChapter.getPage(pageIndex) ?: return
         if (pos > 0) {
@@ -484,6 +517,8 @@ abstract class BaseReadAloudService :
         ReadAloudPhoneStateListener()
     }
     internal var contentList = emptyList<String>()
+    // 排版后的原始段落文本（getNeedReadAloud 拆分结果），进度与翻页换算以它为准
+    internal var sourceContentList = emptyList<String>()
     internal var nowSpeak: Int = 0
     internal var readAloudNumber: Int = 0
     internal var textChapter: TextChapter? = null
@@ -700,9 +735,9 @@ abstract class BaseReadAloudService :
             playStop()
             do {
                 nowSpeak--
-                readAloudNumber -= contentList[nowSpeak].length + 1 + paragraphStartPos
+                readAloudNumber -= sourceContentList[nowSpeak].length + 1 + paragraphStartPos
                 paragraphStartPos = 0
-            } while (contentList[nowSpeak].matches(AppPattern.notReadAloudRegex))
+            } while (contentList[nowSpeak].isBlank() || contentList[nowSpeak].matches(AppPattern.notReadAloudRegex))
             textChapter?.let {
                 if (readAloudByPage) {
                     val paragraphs = it.getParagraphs(true)
@@ -723,7 +758,7 @@ abstract class BaseReadAloudService :
     private fun nextP() {
         if (nowSpeak < contentList.size - 1) {
             playStop()
-            readAloudNumber += contentList[nowSpeak].length.plus(1) - paragraphStartPos
+            readAloudNumber += sourceContentList[nowSpeak].length.plus(1) - paragraphStartPos
             paragraphStartPos = 0
             nowSpeak++
             textChapter?.let {

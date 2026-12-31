@@ -90,12 +90,14 @@ private const val GROUP_PREFIX = "group:"
  * @param isEnabled 启用状态，行尾开关绑定它
  * @param name 规则名，不含分组（分组单独占一行小字）
  * @param group 分组展示文案，[io.legado.app.utils.toGroupText] 的结果；空串表示没有分组、不占行
+ * @param readAloudOnly 是否仅朗读（听书）时生效，列表里以标签形式与分组同列展示
  */
 data class ReplaceRuleRow(
     val id: Long,
     val isEnabled: Boolean,
     val name: String,
     val group: String,
+    val readAloudOnly: Boolean,
 )
 
 fun ReplaceRule.toRow() = ReplaceRuleRow(
@@ -103,6 +105,7 @@ fun ReplaceRule.toRow() = ReplaceRuleRow(
     isEnabled = isEnabled,
     name = name,
     group = group.toGroupText(),
+    readAloudOnly = readAloudOnly,
 )
 
 /**
@@ -495,10 +498,13 @@ private fun ReplaceRuleItem(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                // 没有分组时不占行，单条规则高度保持不变
-                if (rule.group.isNotEmpty()) {
+                // 没有分组与标签时不占行，单条规则高度保持不变
+                if (rule.group.isNotEmpty() || rule.readAloudOnly) {
+                    val readAloudTag = stringResource(R.string.replace_read_aloud_only_tag)
                     Text(
-                        text = rule.group,
+                        text = listOf(rule.group, readAloudTag.takeIf { rule.readAloudOnly }.orEmpty())
+                            .filter { it.isNotEmpty() }
+                            .joinToString(" · "),
                         style = MaterialTheme.typography.bodySmall.copy(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontFamily = LocalAppFonts.current.body,

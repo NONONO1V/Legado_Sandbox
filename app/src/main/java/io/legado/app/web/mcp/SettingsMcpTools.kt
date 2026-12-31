@@ -207,6 +207,7 @@ object SettingsMcpTools {
                     "invalid" to (replaceRules.size - validReplaceCount),
                     "scope_title" to replaceRules.count { it.scopeTitle },
                     "scope_content" to replaceRules.count { it.scopeContent },
+                    "read_aloud_only" to replaceRules.count { it.readAloudOnly },
                     "scoped" to replaceRules.count { !it.scope.isNullOrBlank() },
                     "exclude_scoped" to replaceRules.count { !it.excludeScope.isNullOrBlank() },
                     "group_counts" to ruleGroupCounts(replaceRules.map { it.group }),
@@ -370,6 +371,14 @@ object SettingsMcpTools {
         rule.scopeContent = input.get("scope_content").asBooleanOrNull()
             ?: input.get("scopeContent").asBooleanOrNull()
             ?: rule.scopeContent
+        rule.readAloudOnly = input.get("read_aloud_only").asBooleanOrNull()
+            ?: input.get("readAloudOnly").asBooleanOrNull()
+            ?: rule.readAloudOnly
+        // 仅朗读规则只作用于正文，与「作用于标题」互斥（与编辑页保持一致）
+        if (rule.readAloudOnly) {
+            rule.scopeTitle = false
+            rule.scopeContent = true
+        }
         rule.excludeScope = input.get("exclude_scope").asStringOrNull()
             ?: input.get("excludeScope").asStringOrNull()
             ?: rule.excludeScope
@@ -606,6 +615,7 @@ object SettingsMcpTools {
         "scope" to scope,
         "scope_title" to scopeTitle,
         "scope_content" to scopeContent,
+        "read_aloud_only" to readAloudOnly,
         "exclude_scope" to excludeScope,
         "enabled" to isEnabled,
         "is_regex" to isRegex,
@@ -623,6 +633,7 @@ object SettingsMcpTools {
         "scope" to scope,
         "scope_title" to scopeTitle,
         "scope_content" to scopeContent,
+        "read_aloud_only" to readAloudOnly,
         "exclude_scope" to excludeScope,
         "enabled" to isEnabled,
         "is_regex" to isRegex,
