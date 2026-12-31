@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
+import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -27,8 +28,8 @@ import io.legado.app.ui.theme.MsIcons
  * `menuAnchor(PrimaryNotEditable)`），文字/容器/焦点态走 M3 [TextFieldDefaults]、随主题联动，
  * 高度 40dp→56dp（M3 `TextFieldDefaults.MinHeight`）。trailing 图标用 M3 原生
  * [MsIcons.ExpandMore]（全项目已统一用 Material Symbols，即 `MsIcons.*`）。
- * 浮层用 `ExposedDropdownMenuBoxScope.ExposedDropdownMenu`（作用域成员，无顶层声明；默认对齐
- * anchor 宽度、M3 菜单形状/elevation）。
+ * 浮层用 `ExposedDropdownMenuBoxScope.ExposedDropdownMenu`（Material3 1.5 起为顶层扩展函数，需显式
+ * `import androidx.compose.material3.ExposedDropdownMenu`；默认对齐 anchor 宽度、M3 菜单形状/elevation）。
  *
  * 公开签名保持旧版不变——[content] 仍是 `ColumnScope.(dismiss) -> Unit`，
  * `dismiss` 由内部注入（`onExpandedChange(false)`），调用点零改动。

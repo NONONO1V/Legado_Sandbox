@@ -38,6 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
+import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -949,7 +950,7 @@ private fun IconChoiceDialog(
 
 /**
  * 行尾下拉：M3 原生外露选择框 [ExposedDropdownMenuBox]——只读 [TextField] 做 anchor，
- * 菜单用作用域内的 `ExposedDropdownMenu` + 原生 [DropdownMenuItem] 单选。
+ * 菜单用 `ExposedDropdownMenuBoxScope` 的顶层扩展 `ExposedDropdownMenu`（需显式导入）+ 原生 [DropdownMenuItem] 单选。
  *
  * 不再用 `Box + OutlinedTextField + clickable + DropdownMenu` 的旧组合：
  * 那套 trigger 只是"看起来像下拉"，点击手势、菜单对齐、宽度与 elevation 都要自己兜；
