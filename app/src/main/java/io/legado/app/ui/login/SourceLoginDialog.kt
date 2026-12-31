@@ -37,6 +37,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.Placeable
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -1155,15 +1158,15 @@ private fun LoginCardButton(
         color = containerColor,
         contentColor = contentColor,
     ) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = AppSpacing.sm),
-            contentAlignment = Alignment.Center,
-        ) {
-            if (centeredValue != null) {
-                // select 行：标签靠左留边、选中值居中，两段独立渲染，
-                // 避免整段文字一起居中把 label 也推到中间。
+        if (centeredValue != null) {
+            // select 行：标签靠左留边、选中值居中，两段独立渲染，
+            // 避免整段文字一起居中把 label 也推到中间。
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = AppSpacing.sm),
+                contentAlignment = Alignment.Center,
+            ) {
                 Text(
                     text = text,
                     modifier = Modifier
@@ -1187,32 +1190,135 @@ private fun LoginCardButton(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-            } else {
-                Text(
-                    text = text,
+                Icon(
+                    imageVector = trailingIcon,
+                    contentDescription = null,
                     modifier = Modifier
-                        .fillMaxWidth()
-                        // 给尾图标让位（该仓库 KindText 为 18dp）
-                        .padding(end = LoginCardTrailingPadding),
-                    textAlign = textAlign,
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Medium,
-                    color = contentColor,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                        .align(Alignment.CenterEnd)
+                        .padding(end = AppSpacing.sm)
+                        .height(LoginCardIconHeight),
+                    tint = iconTint,
                 )
             }
-            Icon(
-                imageVector = trailingIcon,
-                contentDescription = null,
-                modifier = Modifier
-                    .align(Alignment.CenterEnd)
-                    .padding(end = AppSpacing.sm)
-                    .height(LoginCardIconHeight),
-                tint = iconTint,
+        } else {
+            // 文字与尾图标不能叠放：旧写法把图标绝对定位在 Box 右侧，文字只留 18dp 尾距，
+            // 图标盒反压文字区右侧 4dp；书源按百分比并排分配宽度的窄卡片（如「书架操作」
+            // 「查看书单」）里文字被挤到贴左缘、箭头紧贴文字、左右留白失衡。
+            // 宽行保持「文字居中 + 图标贴右」；窄卡片放不下侧边留白时改为
+            // 「文字 + 图标」整体居中，图标不再侵占文字区域。
+            LoginCardTextWithIcon(
+                text = text,
+                contentColor = contentColor,
+                textAlign = textAlign,
+                trailingIcon = trailingIcon,
+                iconTint = iconTint,
             )
         }
     }
+}
+
+/**
+ * 卡片文字 + 尾图标的自适应排布。
+ *
+ * - 宽行（文字居中后两侧仍有至少 8dp 留白）：沿用原视觉，文字居中、图标贴右 8dp；
+ * - 窄行：文字与图标作为一组整体居中，左右留白对称；
+ * - 文字长到放不下时按可用宽度省略，图标始终留在右侧不被挤压。
+ */
+@Composable
+private fun LoginCardTextWithIcon(
+    text: String,
+    contentColor: Color,
+    textAlign: TextAlign,
+    trailingIcon: ImageVector,
+    iconTint: Color,
+) {
+    Layout(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = AppSpacing.sm),
+        content = {
+            Text(
+                text = text,
+                textAlign = textAlign,
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Medium,
+                color = contentColor,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Icon(
+                imageVector = trailingIcon,
+                contentDescription = null,
+                modifier = Modifier.height(LoginCardIconHeight),
+                tint = iconTint,
+            )
+        },
+    ) { measurables, constraints ->
+        val textMeasurable = measurables[0]
+        val icon = measurables[1].measure(Constraints())
+        val maxWidth = constraints.maxWidth
+        val trailingArea = LoginCardTrailingPadding.roundToPx()
+        val iconEndPadding = AppSpacing.sm.roundToPx()
+        val minSideMargin = AppSpacing.sm.roundToPx()
+        val intrinsicTextWidth = textMeasurable.maxIntrinsicWidth(Constraints.Infinity)
+
+        var textPlaceable: Placeable
+        var textX: Int
+        var iconX: Int
+        val layoutWidth: Int
+        when {
+            maxWidth == Constraints.Infinity -> {
+                // 无界约束（理论上不会出现，FlowRow 会传入行宽）：按自然宽度顺排
+                textPlaceable = textMeasurable.measure(Constraints())
+                textX = 0
+                iconX = textPlaceable.width
+                layoutWidth = textPlaceable.width + icon.width
+            }
+
+            maxWidth - trailingArea - intrinsicTextWidth >= minSideMargin * 2 -> {
+                // 宽行：文字在扣除尾图标预留后的区域内居中，图标贴右
+                val textArea = (maxWidth - trailingArea).coerceAtLeast(0)
+                textPlaceable = textMeasurable.measure(Constraints(maxWidth = textArea))
+                textX = alignedTextX(textAlign, textArea, textPlaceable.width)
+                iconX = maxWidth - iconEndPadding - icon.width
+                layoutWidth = maxWidth
+            }
+
+            intrinsicTextWidth + icon.width <= maxWidth -> {
+                // 窄行：文字与图标整体居中，左右留白对称
+                textPlaceable = textMeasurable.measure(Constraints())
+                val start = when (textAlign) {
+                    TextAlign.End, TextAlign.Right -> maxWidth - textPlaceable.width - icon.width
+                    TextAlign.Center -> (maxWidth - textPlaceable.width - icon.width) / 2
+                    else -> 0
+                }
+                textX = start
+                iconX = start + textPlaceable.width
+                layoutWidth = maxWidth
+            }
+
+            else -> {
+                // 文字比卡片还宽：压缩文字并在末尾省略，图标固定靠右
+                val textArea = (maxWidth - icon.width - iconEndPadding).coerceAtLeast(0)
+                textPlaceable = textMeasurable.measure(Constraints(maxWidth = textArea))
+                textX = alignedTextX(textAlign, textArea, textPlaceable.width)
+                iconX = maxWidth - iconEndPadding - icon.width
+                layoutWidth = maxWidth
+            }
+        }
+        val height = maxOf(textPlaceable.height, icon.height)
+        layout(layoutWidth, height) {
+            textPlaceable.placeRelative(textX, (height - textPlaceable.height) / 2)
+            icon.placeRelative(iconX, (height - icon.height) / 2)
+        }
+    }
+}
+
+/** 文字在给定区域宽度内的起始 x，对齐语义与旧版 `Text(textAlign)` 一致 */
+private fun alignedTextX(textAlign: TextAlign, areaWidth: Int, textWidth: Int): Int = when (textAlign) {
+    TextAlign.Center -> (areaWidth - textWidth) / 2
+    TextAlign.End, TextAlign.Right -> areaWidth - textWidth
+    else -> 0
 }
 
 /**

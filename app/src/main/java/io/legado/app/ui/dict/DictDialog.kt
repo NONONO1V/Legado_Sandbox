@@ -191,7 +191,12 @@ class DictDialog() : BaseComposeDialogFragment() {
                     CircularProgressIndicator()
                 }
             } else {
-                PrimaryScrollableTabRow(selectedTabIndex = selectedIndex) {
+                PrimaryScrollableTabRow(
+                    selectedTabIndex = selectedIndex,
+                    // 面板自身已有 16dp 内边距；M3 默认 edgePadding 52dp 会把首个标签推到远离左侧，
+                    // 只在少数字典时留下明显空白，与书架分组 Tab 行同口径改为 0
+                    edgePadding = 0.dp,
+                ) {
                     rules.forEachIndexed { index, rule ->
                         Tab(
                             selected = index == selectedIndex,
