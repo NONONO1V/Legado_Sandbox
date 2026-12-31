@@ -23,8 +23,8 @@ class NavBarIconGalleryActivity : BaseComposeActivity() {
     private var sets by mutableStateOf(emptyList<NavBarIconSet>())
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
-        // 先按已有主题回填（兼容旧版「导入未应用就没入集」），再兜底播种，最后读列表
-        NavBarIconSetStore.backfillFromThemes()
+        // 先按全局实际图标同步启用态，再兜底播种，最后读列表
+        NavBarIconSetStore.syncActiveWithGlobal()
         NavBarIconSetStore.seedFromActiveIfEmpty()
         load()
     }

@@ -108,7 +108,7 @@ fun Modifier.pageTopBarBackground(colors: PageTopBarColors): Modifier = this
 /**
  * 顶栏配色版本号：日夜切换与主题色板变化都要让顶栏重算。
  *
- * 日夜切换经 `EventBus.TOP_BAR_CHANGED` 通知（`ApplicationThemeManager.apply` 等处发送）；
+ * 日夜切换经 `EventBus.TOP_BAR_CHANGED` 通知；
  * 主题色板变化走 `ThemeStateStore.version`（`ThemeConfig.applyTheme` 广播）——
  * 过去只有 TOP_BAR_CHANGED 会触发，色板已换而事件未到的一瞬间顶栏会停在旧配色。
  */

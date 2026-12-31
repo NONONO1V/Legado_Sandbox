@@ -317,15 +317,15 @@ object PreferKey {
 
     // 顶栏（只留「主页面显示大标题」与「顶栏磨砂」两项）
 
-    // 壁纸：原生主题移除后，配色走应用主题对象，只有壁纸图片与铺法还是应用级偏好；
-    // 虚化已改为主题槽位 backgroundImageBlur，不再落偏好
+    // 壁纸：配色走主题配色存储（M3ThemeStore），只有壁纸图片与铺法还是应用级偏好；
+    // 虚化已改为主题角色槽位 backgroundImageBlur，不再落偏好
 
     /**
-     * 主题管理系列页（主题列表/底栏管理/顶栏管理）共用的日/夜 Tab 状态。
+     * 主题管理系列页（底栏管理/顶栏管理等）共用的日/夜 Tab 状态。
      *
      * 此前各页各用私有键（navBarIsNight/topBarIsNight）且只在 onCreate 读一次，
      * 表现为「在一个页面切到夜间，进入另一个页面又回到日间」。改为单一键后
-     * 三页共用同一份用户选择；键不存在时以当前主题的日夜为初值。
+     * 多页共用同一份用户选择；键不存在时以当前主题的日夜为初值。
      */
     const val manageIsNight = "themeManageIsNight"
 
@@ -424,26 +424,6 @@ object PreferKey {
 
     /** 底部导航栏排序，逗号分隔的页面key，第一项为默认主页 */
     const val navItemOrder = "navItemOrder"
-
-    /** 导入应用主题时各组件的创建开关（日夜间独立） */
-    const val appThemeImportDayTheme = "appThemeImportDayTheme"
-    const val appThemeImportNightTheme = "appThemeImportNightTheme"
-    const val appThemeImportDayTopBar = "appThemeImportDayTopBar"
-    const val appThemeImportNightTopBar = "appThemeImportNightTopBar"
-    const val appThemeImportDayBottomBar = "appThemeImportDayBottomBar"
-    const val appThemeImportNightBottomBar = "appThemeImportNightBottomBar"
-    const val appThemeImportDayCover = "appThemeImportDayCover"
-    const val appThemeImportNightCover = "appThemeImportNightCover"
-
-    /** 删除应用主题时各组件的删除开关（日夜间独立） */
-    const val appThemeDeleteDayTheme = "appThemeDeleteDayTheme"
-    const val appThemeDeleteNightTheme = "appThemeDeleteNightTheme"
-    const val appThemeDeleteDayTopBar = "appThemeDeleteDayTopBar"
-    const val appThemeDeleteNightTopBar = "appThemeDeleteNightTopBar"
-    const val appThemeDeleteDayBottomBar = "appThemeDeleteDayBottomBar"
-    const val appThemeDeleteNightBottomBar = "appThemeDeleteNightBottomBar"
-    const val appThemeDeleteDayCover = "appThemeDeleteDayCover"
-    const val appThemeDeleteNightCover = "appThemeDeleteNightCover"
 
     /** 书架分组配置的标签，JSON Map<groupId, List<tag>> */
     const val bookshelfGroupTags = "bookshelfGroupTags"

@@ -1,23 +1,26 @@
 package io.legado.app.ui.about
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.Surface
-import androidx.compose.material3.MaterialTheme
-
 import android.content.Context
 import android.content.ContextWrapper
 import android.net.Uri
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SegmentedListItem
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.lifecycleScope
 import io.legado.app.R
 import io.legado.app.constant.AppConst.appInfo
@@ -26,8 +29,9 @@ import io.legado.app.help.CrashHandler
 import io.legado.app.help.config.AppConfig
 import io.legado.app.help.coroutine.Coroutine
 import io.legado.app.help.update.AppUpdate
-import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.help.HelpDocDialog
+import io.legado.app.ui.theme.AppDimens
+import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.widget.dialog.WaitDialog
 import io.legado.app.utils.FileDoc
 import io.legado.app.utils.compress.ZipUtils
@@ -45,19 +49,6 @@ import io.legado.app.utils.toastOnUi
 import kotlinx.coroutines.delay
 import splitties.init.appCtx
 import java.io.File
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.Text
-import androidx.compose.ui.text.font.FontWeight
-import io.legado.app.ui.theme.AppSpacing
-import androidx.compose.foundation.clickable
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.ListItemDefaults
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.material3.ripple
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.unit.dp
 
 /**
  * 关于页的设置项区（Compose 版）。
@@ -67,8 +58,8 @@ import androidx.compose.ui.unit.dp
  * View 体系，两套滚动与主题互不通气。现改为纯 Compose。
  *
  * 迁移口径（沿用本项目约定）：
- * - **UI 从零写**：用设置面板 / 分组标题 / 设置行
- *   三件套，与 `ConfigSettingsScreen` 的分组卡片同一观感，不套用 preference 的 layout。
+ * - **UI 从零写**：沿用「我的」页的 M3 Expressive 分段列表（组标题在卡片之外、
+ *   同组条目为连体卡片），与 `ConfigSettingsScreen` 保持同一观感，不套用 preference 的 layout。
  * - **逻辑层原样搬运**：检查更新、导出日志、创建堆转储、读 md 文件的协程与 IO 逻辑逐行照搬，
  *   只把 `Fragment` 换成宿主 `Activity`（Compose 侧拿不到 Fragment 引用）。
  */
@@ -89,253 +80,144 @@ fun AboutPreferenceSection(modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.spacedBy(AppDimens.panelSpacing),
     ) {
         item(key = "basic") {
-            Surface(
-                modifier = Modifier.padding(horizontal = AppDimens.panelHorizontalPadding),
-                color = MaterialTheme.colorScheme.surfaceContainer,
-                shape = MaterialTheme.shapes.medium,
-            ) {
-                Column {
-                    ListItem(
-                        headlineContent = {
-                            Text(
-                                text = stringResource(R.string.contributors),
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontWeight = FontWeight.Medium,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
+            AboutSection(
+                titleRes = null,
+                rows = listOf(
+                    AboutRowData(
+                        title = stringResource(R.string.contributors),
+                        summary = stringResource(R.string.contributors_summary_sigma),
+                        onClick = { context.openUrl(context.getString(R.string.contributors_url)) },
+                    ),
+                    AboutRowData(
+                        title = stringResource(R.string.update_log),
+                        summary = "${context.getString(R.string.version)} ${appInfo.versionName}",
+                        onClick = {
+                            activity?.showMdDialog(
+                                title = context.getString(R.string.update_log),
+                                content = context.readAsset("web/help/md/updateLog.md"),
+                                helpDocName = "updateLog",
                             )
                         },
-                        supportingContent = (stringResource(R.string.contributors_summary_sigma))?.takeIf { it.isNotBlank() }?.let { sub ->
-                            {
-                                Text(
-                                    text = sub,
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    ),
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            }
-                        },
-                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
-                            interactionSource = null,
-                            indication = ripple(color = MaterialTheme.colorScheme.onSurface),
-                            enabled = true,
-                            onClick = { context.openUrl(context.getString(R.string.contributors_url)) },
-                        ),
-                    )
-                    ListItem(
-                        headlineContent = {
-                            Text(
-                                text = stringResource(R.string.update_log),
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontWeight = FontWeight.Medium,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
-                        supportingContent = ("${context.getString(R.string.version)} ${appInfo.versionName}")?.takeIf { it.isNotBlank() }?.let { sub ->
-                            {
-                                Text(
-                                    text = sub,
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    ),
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            }
-                        },
-                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
-                            interactionSource = null,
-                            indication = ripple(color = MaterialTheme.colorScheme.onSurface),
-                            enabled = true,
-                            onClick = {
-                                activity?.showMdDialog(
-                                    title = context.getString(R.string.update_log),
-                                    content = context.readAsset("web/help/md/updateLog.md"),
-                                    helpDocName = "updateLog",
-                                )
-                            },
-                        ),
-                    )
-                    ListItem(
-                        headlineContent = {
-                            Text(
-                                text = stringResource(R.string.check_update),
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontWeight = FontWeight.Medium,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
-                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
-                            interactionSource = null,
-                            indication = ripple(color = MaterialTheme.colorScheme.onSurface),
-                            enabled = true,
-                            onClick = { activity?.checkAppUpdate(waitDialog) },
-                        ),
-                    )
-                }
-            }
+                    ),
+                    AboutRowData(
+                        title = stringResource(R.string.check_update),
+                        onClick = { activity?.checkAppUpdate(waitDialog) },
+                    ),
+                ),
+            )
         }
 
         item(key = "other") {
-            Surface(
-                modifier = Modifier.padding(horizontal = AppDimens.panelHorizontalPadding),
-                color = MaterialTheme.colorScheme.surfaceContainer,
-                shape = MaterialTheme.shapes.medium,
-            ) {
-                Column {
+            AboutSection(
+                titleRes = R.string.other,
+                rows = listOf(
+                    AboutRowData(
+                        title = stringResource(R.string.crash_log),
+                        onClick = { activity?.showDialogFragment<CrashLogsDialog>() },
+                    ),
+                    AboutRowData(
+                        title = stringResource(R.string.save_log),
+                        onClick = { activity?.saveLogToBackup() },
+                    ),
+                    AboutRowData(
+                        title = stringResource(R.string.create_heap_dump),
+                        onClick = { activity?.createHeapDumpToBackup() },
+                    ),
+                    AboutRowData(
+                        title = stringResource(R.string.privacy_policy),
+                        onClick = { activity?.showMdFile(R.string.privacy_policy, "privacyPolicy.md") },
+                    ),
+                    AboutRowData(
+                        title = stringResource(R.string.license),
+                        onClick = { activity?.showMdFile(R.string.license, "LICENSE.md") },
+                    ),
+                    AboutRowData(
+                        title = stringResource(R.string.disclaimer),
+                        onClick = { activity?.showMdFile(R.string.disclaimer, "disclaimer.md") },
+                    ),
+                ),
+            )
+        }
+    }
+}
+
+/**
+ * 关于页的一组设置，采用与「我的」页相同的 M3 Expressive 分段列表：
+ * 组标题在卡片之外、主色加粗；同组条目由 [SegmentedListItem] 连成一片，项间 2dp。
+ */
+@Composable
+private fun AboutSection(
+    titleRes: Int?,
+    rows: List<AboutRowData>,
+) {
+    Column(
+        modifier = Modifier.padding(horizontal = AppDimens.panelHorizontalPadding),
+    ) {
+        titleRes?.let {
+            Text(
+                text = stringResource(it),
+                style = MaterialTheme.typography.titleSmall.copy(
+                    color = MaterialTheme.colorScheme.primary,
+                    fontWeight = FontWeight.Bold,
+                ),
+                modifier = Modifier.padding(
+                    start = AppSpacing.sm,
+                    top = AppSpacing.xs,
+                    end = AppSpacing.sm,
+                    bottom = AppSpacing.sm,
+                ),
+            )
+        }
+        Column(
+            verticalArrangement = Arrangement.spacedBy(AppSpacing.xxs),
+        ) {
+            rows.forEachIndexed { index, row ->
+                val summaryText = row.summary?.takeIf { it.isNotBlank() }
+                SegmentedListItem(
+                    onClick = row.onClick,
+                    shapes = ListItemDefaults.segmentedShapes(index = index, count = rows.size),
+                    colors = ListItemDefaults.segmentedColors(
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.4f),
+                    ),
+                    contentPadding = if (summaryText == null) {
+                        PaddingValues(AppSpacing.lg)
+                    } else {
+                        PaddingValues(horizontal = AppSpacing.lg, vertical = AppSpacing.md)
+                    },
+                    supportingContent = summaryText?.let { sub ->
+                        {
+                            Text(
+                                text = sub,
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                ),
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    },
+                ) {
                     Text(
-                        text = stringResource(R.string.other),
-                        style = MaterialTheme.typography.labelMedium.copy(
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        text = row.title,
+                        style = MaterialTheme.typography.titleMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
                             fontWeight = FontWeight.Medium,
                         ),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(
-                                start = AppSpacing.lg,
-                                top = AppSpacing.sm,
-                                end = AppSpacing.lg,
-                                bottom = AppSpacing.xxs,
-                            ),
-                    )
-                    ListItem(
-                        headlineContent = {
-                            Text(
-                                text = stringResource(R.string.crash_log),
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontWeight = FontWeight.Medium,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
-                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
-                            interactionSource = null,
-                            indication = ripple(color = MaterialTheme.colorScheme.onSurface),
-                            enabled = true,
-                            onClick = { activity?.showDialogFragment<CrashLogsDialog>() },
-                        ),
-                    )
-                    ListItem(
-                        headlineContent = {
-                            Text(
-                                text = stringResource(R.string.save_log),
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontWeight = FontWeight.Medium,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
-                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
-                            interactionSource = null,
-                            indication = ripple(color = MaterialTheme.colorScheme.onSurface),
-                            enabled = true,
-                            onClick = { activity?.saveLogToBackup() },
-                        ),
-                    )
-                    ListItem(
-                        headlineContent = {
-                            Text(
-                                text = stringResource(R.string.create_heap_dump),
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontWeight = FontWeight.Medium,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
-                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
-                            interactionSource = null,
-                            indication = ripple(color = MaterialTheme.colorScheme.onSurface),
-                            enabled = true,
-                            onClick = { activity?.createHeapDumpToBackup() },
-                        ),
-                    )
-                    ListItem(
-                        headlineContent = {
-                            Text(
-                                text = stringResource(R.string.privacy_policy),
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontWeight = FontWeight.Medium,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
-                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
-                            interactionSource = null,
-                            indication = ripple(color = MaterialTheme.colorScheme.onSurface),
-                            enabled = true,
-                            onClick = { activity?.showMdFile(R.string.privacy_policy, "privacyPolicy.md") },
-                        ),
-                    )
-                    ListItem(
-                        headlineContent = {
-                            Text(
-                                text = stringResource(R.string.license),
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontWeight = FontWeight.Medium,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
-                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
-                            interactionSource = null,
-                            indication = ripple(color = MaterialTheme.colorScheme.onSurface),
-                            enabled = true,
-                            onClick = { activity?.showMdFile(R.string.license, "LICENSE.md") },
-                        ),
-                    )
-                    ListItem(
-                        headlineContent = {
-                            Text(
-                                text = stringResource(R.string.disclaimer),
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontWeight = FontWeight.Medium,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
-                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
-                            interactionSource = null,
-                            indication = ripple(color = MaterialTheme.colorScheme.onSurface),
-                            enabled = true,
-                            onClick = { activity?.showMdFile(R.string.disclaimer, "disclaimer.md") },
-                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
             }
         }
     }
 }
+
+/** 关于页的一条设置项：标题、可选副标题与点击动作 */
+private class AboutRowData(
+    val title: String,
+    val summary: String? = null,
+    val onClick: () -> Unit,
+)
 
 /**
  * 取宿主 Activity。

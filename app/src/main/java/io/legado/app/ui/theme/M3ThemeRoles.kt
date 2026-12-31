@@ -1,5 +1,6 @@
 package io.legado.app.ui.theme
 
+import android.annotation.SuppressLint
 import androidx.annotation.Keep
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.darkColorScheme
@@ -7,25 +8,27 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
+import com.google.android.material.color.utilities.DynamicColor
+import com.google.android.material.color.utilities.Hct
+import com.google.android.material.color.utilities.MaterialDynamicColors
+import com.google.android.material.color.utilities.SchemeTonalSpot
 import com.google.gson.annotations.SerializedName
-import io.legado.app.utils.GSON
-import io.legado.app.utils.fromJsonObject
 
 /**
  * M3 原生主题的**角色色**集合（日 / 夜各一份）。
  *
- * 这是应用主题配色的唯一真源：主题编辑器逐项编辑这里的 M3 角色，[resolveColorScheme]
+ * 这是主题配色的唯一真源：配色编辑页逐项编辑这里的 M3 角色，[resolveColorScheme]
  * 把用户显式设置的角色覆盖到官方色板上，未设置的角色保留 M3 基线——因此一份只配了
  * 主色的主题也完整可用，不会配出 M3 规范里不存在的组合。
  *
  * ## 为什么可空
  *
- * 数据落进 `applicationThemes.json` 再由 GSON 反射读回，JSON 里没有的字段是 `null`
- * 而非 Kotlin 默认值。`null` 的语义是「主题没给这个角色」，保留该槽位的 M3 基线值。
+ * 数据以 JSON 存进主题配色偏好（`M3ThemeStore.PREF_KEY`）再由 GSON 反射读回，JSON 里没有的字段是 `null`
+ * 而非 Kotlin 默认值。`null` 的语义是「没给这个角色」，保留该槽位的 M3 基线值。
  *
  * ## 与 View 侧的关系
  *
- * View 页（TitleBar / 底栏 / lib/theme 取色扩展）经 `ApplicationThemeManager.appColorScheme`
+ * View 页（TitleBar / 底栏 / lib/theme 取色扩展）经 `M3ThemeStore.appColorScheme`
  * 拿到同一份 M3 色板，与 Compose 侧同源、不再各取各的。
  *
  * @see resolveColorScheme
@@ -83,13 +86,17 @@ data class M3ThemeRoles(
     @SerializedName("tertiaryFixedDim") val tertiaryFixedDim: String? = null,
     @SerializedName("onTertiaryFixed") val onTertiaryFixed: String? = null,
     @SerializedName("onTertiaryFixedVariant") val onTertiaryFixedVariant: String? = null,
+    // ── 主题色（seed）：M3 的主题由选一个颜色自动衍生整套角色色 ──
+    // 设置后，未显式覆盖的角色在 resolveColorScheme 中由它按 Material Color Utilities
+    // 的 TonalSpot 方案生成（日 / 夜各自生成），角色明细仍可逐项微调覆盖。
+    @SerializedName("seedColor") val seedColor: String? = null,
     // ── 非颜色主题属性（壁纸、模糊）——不属于颜色体系，但随主题走 ──
     @SerializedName("backgroundImagePath") val backgroundImagePath: String? = null,
     @SerializedName("backgroundImageFit") val backgroundImageFit: String? = null,
     @SerializedName("backgroundImageOpacity") val backgroundImageOpacity: Float? = null,
     @SerializedName("backgroundImageBlur") val backgroundImageBlur: Int? = null,
 ) {
-    /** 一份没有任何颜色、也没有壁纸的空角色集（主题包缺该模式时会出现） */
+    /** 一份没有任何颜色、也没有壁纸的空角色集（主题配色未设置该模式时会出现） */
     val isEmpty: Boolean
         get() = colorFields.all { it.isNullOrBlank() } && backgroundImagePath.isNullOrBlank()
 
@@ -105,6 +112,7 @@ data class M3ThemeRoles(
             surfaceContainerHighest, primaryFixed, primaryFixedDim, onPrimaryFixed, onPrimaryFixedVariant,
             secondaryFixed, secondaryFixedDim, onSecondaryFixed, onSecondaryFixedVariant,
             tertiaryFixed, tertiaryFixedDim, onTertiaryFixed, onTertiaryFixedVariant,
+            seedColor,
         )
 
     /**
@@ -119,7 +127,12 @@ data class M3ThemeRoles(
      * 编辑器暂不暴露这些字段（缺省 null 时回落官方基线），内置主题则整份落色。
      */
     fun resolveColorScheme(isDark: Boolean): ColorScheme {
-        val base = if (isDark) darkColorScheme() else lightColorScheme()
+        // 未显式设置的角色优先取「主题色」自动衍生的同套色板，其次回落到内置基线；
+        // 不再回落官方浅/深色基线（紫色系），否则自定义主题的 surfaceContainer 等
+        // 扩展角色会泛紫，与主题其余颜色不搭。
+        val fallback = if (isDark) baselineDark else baselineLight
+        val seedPalette = seedColor?.let(::parseColor)?.let { fromSeedColor(it, isDark) }
+        val base = (seedPalette ?: fallback).toColorScheme(isDark)
         val p = pick(primary, base.primary)
         return base.copy(
             primary = p,
@@ -173,40 +186,70 @@ data class M3ThemeRoles(
         )
     }
 
+    /**
+     * 把已写全的角色集（内置基线 / seed 衍生结果）转成 M3 色板。
+     *
+     * 与 [resolveColorScheme] 的区别：不做「未设置回落官方基线」，只逐槽解析自身字段；
+     * 个别槽位异常解析失败时回落官方浅/深色基线，保证不产生透明色。
+     */
+    private fun toColorScheme(isDark: Boolean): ColorScheme {
+        val base = if (isDark) darkColorScheme() else lightColorScheme()
+        return base.copy(
+            primary = parseColor(primary) ?: base.primary,
+            onPrimary = parseColor(onPrimary) ?: base.onPrimary,
+            primaryContainer = parseColor(primaryContainer) ?: base.primaryContainer,
+            onPrimaryContainer = parseColor(onPrimaryContainer) ?: base.onPrimaryContainer,
+            secondary = parseColor(secondary) ?: base.secondary,
+            onSecondary = parseColor(onSecondary) ?: base.onSecondary,
+            secondaryContainer = parseColor(secondaryContainer) ?: base.secondaryContainer,
+            onSecondaryContainer = parseColor(onSecondaryContainer) ?: base.onSecondaryContainer,
+            tertiary = parseColor(tertiary) ?: base.tertiary,
+            onTertiary = parseColor(onTertiary) ?: base.onTertiary,
+            tertiaryContainer = parseColor(tertiaryContainer) ?: base.tertiaryContainer,
+            onTertiaryContainer = parseColor(onTertiaryContainer) ?: base.onTertiaryContainer,
+            background = parseColor(background) ?: base.background,
+            onBackground = parseColor(onBackground) ?: base.onBackground,
+            surface = parseColor(surface) ?: base.surface,
+            onSurface = parseColor(onSurface) ?: base.onSurface,
+            surfaceVariant = parseColor(surfaceVariant) ?: base.surfaceVariant,
+            onSurfaceVariant = parseColor(onSurfaceVariant) ?: base.onSurfaceVariant,
+            error = parseColor(error) ?: base.error,
+            onError = parseColor(onError) ?: base.onError,
+            errorContainer = parseColor(errorContainer) ?: base.errorContainer,
+            onErrorContainer = parseColor(onErrorContainer) ?: base.onErrorContainer,
+            outline = parseColor(outline) ?: base.outline,
+            outlineVariant = parseColor(outlineVariant) ?: base.outlineVariant,
+            surfaceTint = parseColor(primary) ?: base.surfaceTint,
+            inversePrimary = parseColor(inversePrimary) ?: base.inversePrimary,
+            inverseSurface = parseColor(inverseSurface) ?: base.inverseSurface,
+            inverseOnSurface = parseColor(inverseOnSurface) ?: base.inverseOnSurface,
+            scrim = parseColor(scrim) ?: base.scrim,
+            surfaceBright = parseColor(surfaceBright) ?: base.surfaceBright,
+            surfaceDim = parseColor(surfaceDim) ?: base.surfaceDim,
+            surfaceContainerLowest = parseColor(surfaceContainerLowest) ?: base.surfaceContainerLowest,
+            surfaceContainerLow = parseColor(surfaceContainerLow) ?: base.surfaceContainerLow,
+            surfaceContainer = parseColor(surfaceContainer) ?: base.surfaceContainer,
+            surfaceContainerHigh = parseColor(surfaceContainerHigh) ?: base.surfaceContainerHigh,
+            surfaceContainerHighest = parseColor(surfaceContainerHighest) ?: base.surfaceContainerHighest,
+            primaryFixed = parseColor(primaryFixed) ?: base.primaryFixed,
+            primaryFixedDim = parseColor(primaryFixedDim) ?: base.primaryFixedDim,
+            onPrimaryFixed = parseColor(onPrimaryFixed) ?: base.onPrimaryFixed,
+            onPrimaryFixedVariant = parseColor(onPrimaryFixedVariant) ?: base.onPrimaryFixedVariant,
+            secondaryFixed = parseColor(secondaryFixed) ?: base.secondaryFixed,
+            secondaryFixedDim = parseColor(secondaryFixedDim) ?: base.secondaryFixedDim,
+            onSecondaryFixed = parseColor(onSecondaryFixed) ?: base.onSecondaryFixed,
+            onSecondaryFixedVariant = parseColor(onSecondaryFixedVariant) ?: base.onSecondaryFixedVariant,
+            tertiaryFixed = parseColor(tertiaryFixed) ?: base.tertiaryFixed,
+            tertiaryFixedDim = parseColor(tertiaryFixedDim) ?: base.tertiaryFixedDim,
+            onTertiaryFixed = parseColor(onTertiaryFixed) ?: base.onTertiaryFixed,
+            onTertiaryFixedVariant = parseColor(onTertiaryFixedVariant) ?: base.onTertiaryFixedVariant,
+        )
+    }
+
     /** 显式角色色优先，未设置回落到 [fallback]（M3 基线对应槽位） */
     private fun pick(raw: String?, fallback: Color): Color = parseColor(raw) ?: fallback
 
     companion object {
-        /**
-         * 把 Material Palette（materialpalette.com）导出的 Kotlin 文本解析成日 / 夜两份角色色。
-         *
-         * 识别形如 `val primaryLight = Color(0xFF27638A)` / `val primaryDark = Color(0xFF96CDF8)`
-         * 的行：变量名去掉 `Light` / `Dark` 后缀后与本项目 [SerializedName] 一一对应，故直接
-         * 拼成 JSON 交给 GSON 还原。`surfaceTint` 在 M3 规范里恒等于 primary、本项目不存储，
-         * 解析器会自然跳过它。6 位 RGB 补 FF、8 位保持原样，统一成 `#AARRGGBB` 交给 [parseColor]。
-         *
-         * 只要日 / 夜任一份解析出至少一个有效角色即视为成功；完全没匹配到返回 null，
-         * 由调用方提示用户检查粘贴内容。
-         */
-        fun parseMaterialPalette(text: String): Pair<M3ThemeRoles, M3ThemeRoles>? {
-            val row = Regex(
-                """val\s+(\w+?)(Light|Dark)\s*=\s*Color\(\s*0x([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})\s*\)""",
-            )
-            val light = mutableMapOf<String, String>()
-            val dark = mutableMapOf<String, String>()
-            for (m in row.findAll(text)) {
-                val role = m.groupValues[1]
-                var argb = m.groupValues[3].uppercase()
-                if (argb.length == 6) argb = "FF$argb"
-                val hex = "#$argb"
-                if (m.groupValues[2] == "Light") light[role] = hex else dark[role] = hex
-            }
-            if (light.isEmpty() && dark.isEmpty()) return null
-            // 交给 GSON 按 @SerializedName 还原；未知键（如 surfaceTint）自动忽略。
-            fun toRoles(map: Map<String, String>): M3ThemeRoles = GSON.fromJsonObject<M3ThemeRoles>(GSON.toJson(map)).getOrDefault(M3ThemeRoles())
-            return toRoles(light) to toRoles(dark)
-        }
-
         /** 编辑 `#AARRGGBB` / `#RRGGBB`；无法解析（含空串）返回 null = 未设置 */
         fun parseColor(raw: String?): Color? {
             val hex = raw?.trim()?.removePrefix("#")?.takeIf { it.isNotEmpty() } ?: return null
@@ -220,6 +263,76 @@ data class M3ThemeRoles(
 
         /** Compose [Color] → `#AARRGGBB`（大写，保住 alpha） */
         fun colorToHex(color: Color): String = "#%08X".format(color.toArgb())
+
+        /**
+         * 由单个主题色（seed）按 M3 TonalSpot 方案衍生整套角色色。
+         *
+         * 使用 Material Components 内置的 Material Color Utilities（`@RestrictTo` 内部 API，
+         * 调用处抑制 RestrictedApi）：日 / 夜各生成一份完整 24 核心色 + 扩展角色色，
+         * 与系统 Material You 的取色路径一致。解析失败返回 null。
+         */
+        @SuppressLint("RestrictedApi")
+        fun fromSeed(seedHex: String, isDark: Boolean): M3ThemeRoles? {
+            val seed = parseColor(seedHex) ?: return null
+            return fromSeedColor(seed, isDark)
+        }
+
+        @SuppressLint("RestrictedApi")
+        private fun fromSeedColor(seed: Color, isDark: Boolean): M3ThemeRoles {
+            val scheme = SchemeTonalSpot(Hct.fromInt(seed.toArgb()), isDark, 0.0)
+            val colors = MaterialDynamicColors()
+            fun color(dynamicColor: DynamicColor): String = "#%08X".format(dynamicColor.getArgb(scheme))
+            return M3ThemeRoles(
+                primary = color(colors.primary()),
+                onPrimary = color(colors.onPrimary()),
+                primaryContainer = color(colors.primaryContainer()),
+                onPrimaryContainer = color(colors.onPrimaryContainer()),
+                secondary = color(colors.secondary()),
+                onSecondary = color(colors.onSecondary()),
+                secondaryContainer = color(colors.secondaryContainer()),
+                onSecondaryContainer = color(colors.onSecondaryContainer()),
+                tertiary = color(colors.tertiary()),
+                onTertiary = color(colors.onTertiary()),
+                tertiaryContainer = color(colors.tertiaryContainer()),
+                onTertiaryContainer = color(colors.onTertiaryContainer()),
+                background = color(colors.background()),
+                onBackground = color(colors.onBackground()),
+                surface = color(colors.surface()),
+                onSurface = color(colors.onSurface()),
+                surfaceVariant = color(colors.surfaceVariant()),
+                onSurfaceVariant = color(colors.onSurfaceVariant()),
+                error = color(colors.error()),
+                onError = color(colors.onError()),
+                errorContainer = color(colors.errorContainer()),
+                onErrorContainer = color(colors.onErrorContainer()),
+                outline = color(colors.outline()),
+                outlineVariant = color(colors.outlineVariant()),
+                inversePrimary = color(colors.inversePrimary()),
+                inverseSurface = color(colors.inverseSurface()),
+                inverseOnSurface = color(colors.inverseOnSurface()),
+                scrim = color(colors.scrim()),
+                surfaceBright = color(colors.surfaceBright()),
+                surfaceDim = color(colors.surfaceDim()),
+                surfaceContainerLowest = color(colors.surfaceContainerLowest()),
+                surfaceContainerLow = color(colors.surfaceContainerLow()),
+                surfaceContainer = color(colors.surfaceContainer()),
+                surfaceContainerHigh = color(colors.surfaceContainerHigh()),
+                surfaceContainerHighest = color(colors.surfaceContainerHighest()),
+                primaryFixed = color(colors.primaryFixed()),
+                primaryFixedDim = color(colors.primaryFixedDim()),
+                onPrimaryFixed = color(colors.onPrimaryFixed()),
+                onPrimaryFixedVariant = color(colors.onPrimaryFixedVariant()),
+                secondaryFixed = color(colors.secondaryFixed()),
+                secondaryFixedDim = color(colors.secondaryFixedDim()),
+                onSecondaryFixed = color(colors.onSecondaryFixed()),
+                onSecondaryFixedVariant = color(colors.onSecondaryFixedVariant()),
+                tertiaryFixed = color(colors.tertiaryFixed()),
+                tertiaryFixedDim = color(colors.tertiaryFixedDim()),
+                onTertiaryFixed = color(colors.onTertiaryFixed()),
+                onTertiaryFixedVariant = color(colors.onTertiaryFixedVariant()),
+                seedColor = colorToHex(seed),
+            )
+        }
 
         /**
          * 深浅模式：由 surface 亮度判定，没配时看 background，再退回调用方给出的日夜状态。

@@ -54,13 +54,10 @@ ui/
 │   └── ...
 ├── config/                         # Feature 示例：配置域（book/、about/ 等其余 Feature 均按此模式组织）
 │   ├── theme/
-│   │   ├── legacy/                 # 子域：旧版主题配置（Screen 自包含，宿主 ThemeConfigActivity）
+│   │   ├── legacy/                 # 子域：主题设置页（Screen 自包含，宿主 ThemeConfigActivity）
 │   │   │   ├── ThemeConfigScreen.kt
 │   │   │   └── ThemeConfigActivity.kt
-│   │   ├── palette/                # 子域：主题调色板
-│   │   │   ├── ThemePaletteScreen.kt
-│   │   │   └── ThemePaletteActivity.kt
-│   │   └── tokens/                 # 子域：主题令牌编辑（多文件组件就地归集）
+│   │   └── tokens/                 # 子域：主题配色编辑（多文件组件就地归集）
 │   │       ├── ThemeTokensEditScreen.kt
 │   │       ├── ThemeTokenFields.kt
 │   │       └── ThemeTokensEditActivity.kt

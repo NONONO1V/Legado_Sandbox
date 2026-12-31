@@ -45,8 +45,8 @@ import io.legado.app.help.book.isVideo
 import io.legado.app.help.book.isWebFile
 import io.legado.app.help.book.removeType
 import io.legado.app.help.config.AppConfig
-import io.legado.app.help.config.ApplicationThemeManager
 import io.legado.app.help.config.LocalConfig
+import io.legado.app.help.config.M3ThemeStore
 import io.legado.app.lib.dialogs.selector
 import io.legado.app.model.BookCover
 import io.legado.app.model.SourceCallBack
@@ -297,7 +297,7 @@ class BookInfoActivity :
      * `setupLegadoComposeSystemBar()` 会先按 `ThemeStore.statusBarColor`（对应
      * `topBar` 槽位，未配顶栏色时与 `background` 同色）自动设一次，判定本身是对的；
      * 但随后的 `enableEdgeToEdge()` 还会按**系统**深浅模式再设一次——系统模式与用户
-     * 自设的应用主题可以不一致（系统亮 + 应用暗），自动值会被它带偏。放在这里既晚于
+     * 自设的主题配色可以不一致（系统亮 + 应用暗），自动值会被它带偏。放在这里既晚于
      * 它们（覆写赢），又早于首帧绘制。
      *
      * 不能放 onActivityCreated（onCreate 内、setContent 之前）：那时 decor 尚未创建，
@@ -306,13 +306,13 @@ class BookInfoActivity :
      *
      * 磨砂 / 沉浸（透明导航栏）下顶栏被压透明，状态栏区域露出的是页面根铺的同一槽位，
      * 亮度判定不受影响；`appColorScheme()` 与 Compose 侧同一份 M3 色板
-     * （日夜开关 + 导入主题 + `ThemeStateStore.version` 缓存键）。
+     * （日夜开关 + 配色偏好 + `ThemeStateStore.version` 缓存键）。
      */
     override fun onPostCreate(savedInstanceState: Bundle?) {
         super.onPostCreate(savedInstanceState)
         setLightStatusBar(
             ColorUtils.isColorLight(
-                ApplicationThemeManager.appColorScheme().background.toArgb(),
+                M3ThemeStore.appColorScheme().background.toArgb(),
             ),
         )
     }

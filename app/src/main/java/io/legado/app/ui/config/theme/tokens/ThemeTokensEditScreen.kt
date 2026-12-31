@@ -113,12 +113,9 @@ data class ThemeTokenGroup(
 
 /** 页面状态。日/夜两份草稿分开存，切 Tab 不丢改动。 */
 data class ThemeTokensEditUiState(
-    val name: String = "",
-    val author: String = "",
     val day: M3ThemeRoles = M3ThemeRoles(),
     val night: M3ThemeRoles = M3ThemeRoles(),
     val isNight: Boolean = false,
-    val canDelete: Boolean = false,
     val dialog: ThemeTokensDialog? = null,
 ) {
     val current: M3ThemeRoles get() = if (isNight) night else day
@@ -127,15 +124,14 @@ data class ThemeTokensEditUiState(
 sealed interface ThemeTokensDialog {
     data class NumberInput(val key: String) : ThemeTokensDialog
     data object ConfirmReset : ThemeTokensDialog
-    data object ConfirmDelete : ThemeTokensDialog
 }
 
 sealed interface ThemeTokensEditAction {
     data class SelectTab(val isNight: Boolean) : ThemeTokensEditAction
-    data class SetName(val name: String) : ThemeTokensEditAction
-    data class SetAuthor(val author: String) : ThemeTokensEditAction
     data class PickColor(val key: String) : ThemeTokensEditAction
     data class SetColor(val key: String, val hex: String) : ThemeTokensEditAction
+    /** 选「主题色」：选一个 seed 颜色，由 M3 自动衍生日 / 夜整套角色色 */
+    data object PickSeed : ThemeTokensEditAction
     data class StepNumber(val key: String, val delta: Int) : ThemeTokensEditAction
     data class PickNumber(val key: String) : ThemeTokensEditAction
     data class SetNumber(val key: String, val value: Int) : ThemeTokensEditAction
@@ -144,7 +140,6 @@ sealed interface ThemeTokensEditAction {
     data class PickImage(val key: String) : ThemeTokensEditAction
     data class ClearImage(val key: String) : ThemeTokensEditAction
     data object Reset : ThemeTokensEditAction
-    data object Delete : ThemeTokensEditAction
     data object Save : ThemeTokensEditAction
     data object Back : ThemeTokensEditAction
     data object DismissDialog : ThemeTokensEditAction
@@ -157,9 +152,10 @@ private val TrailingArrowSize = 16.dp
 private val TrailingValueMaxWidth = 132.dp
 
 /**
- * M3 主题角色色编辑页。
+ * M3 主题编辑页。
  *
- * 逐项编辑 [M3ThemeRoles] 的 M3 角色色；未设置的角色由色板回落到 M3 官方基线。
+ * 按 M3 的方式只需选一个「主题色」（seed），即可自动衍生日 / 夜整套角色色；
+ * 下方角色色分组仍可逐项微调（显式值优先于 seed 衍生值）。
  * 本页只做展示与事件上抛，颜色选择器 / 选图 / 保存由宿主 Activity 执行。
  */
 @Composable
@@ -184,11 +180,6 @@ fun ThemeTokensEditScreen(
                     }
                 },
                 actions = {
-                    if (state.canDelete) {
-                        IconButton(onClick = { onAction(ThemeTokensEditAction.Delete) }) {
-                            Icon(MsIcons.Delete, stringResource(R.string.delete))
-                        }
-                    }
                     TextButton(onClick = { onAction(ThemeTokensEditAction.Reset) }) {
                         Text(stringResource(R.string.theme_editor_reset))
                     }
@@ -221,25 +212,33 @@ fun ThemeTokensEditScreen(
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = AppSpacing.xl),
                 verticalArrangement = Arrangement.spacedBy(AppSpacing.md),
             ) {
-                item(key = "theme_name") {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = AppSpacing.md, vertical = AppSpacing.sm),
-                        horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
+                item(key = "seed_color") {
+                    Card(
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = AppSpacing.md),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
                     ) {
-                        OutlinedTextField(
-                            value = state.name,
-                            onValueChange = { onAction(ThemeTokensEditAction.SetName(it)) },
-                            label = { Text(stringResource(R.string.application_theme_name)) },
-                            singleLine = true,
-                            modifier = Modifier.weight(1f),
-                        )
-                        OutlinedTextField(
-                            value = state.author,
-                            onValueChange = { onAction(ThemeTokensEditAction.SetAuthor(it)) },
-                            label = { Text(stringResource(R.string.author)) },
-                            singleLine = true,
-                            modifier = Modifier.weight(1f),
-                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = AppSpacing.md, vertical = AppSpacing.sm),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = stringResource(R.string.theme_editor_seed_color),
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                )
+                                Spacer(Modifier.height(AppSpacing.xxs))
+                                Text(
+                                    text = stringResource(R.string.theme_editor_seed_color_s),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            Spacer(Modifier.width(AppSpacing.sm))
+                            ColorTrailing(state.current.seedColor) {
+                                onAction(ThemeTokensEditAction.PickSeed)
+                            }
+                        }
                     }
                 }
                 itemsIndexed(groups, key = { _, g -> g.titleRes }) { _, group ->
@@ -271,21 +270,6 @@ fun ThemeTokensEditScreen(
             text = { Text(stringResource(R.string.theme_editor_reset_message)) },
             confirmButton = {
                 TextButton(onClick = { onAction(ThemeTokensEditAction.Reset) }) {
-                    Text(stringResource(R.string.confirm))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { onAction(ThemeTokensEditAction.DismissDialog) }) {
-                    Text(stringResource(R.string.cancel))
-                }
-            },
-        )
-        ThemeTokensDialog.ConfirmDelete -> AlertDialog(
-            onDismissRequest = { onAction(ThemeTokensEditAction.DismissDialog) },
-            title = { Text(stringResource(R.string.delete)) },
-            text = { Text(stringResource(R.string.sure_del)) },
-            confirmButton = {
-                TextButton(onClick = { onAction(ThemeTokensEditAction.Delete) }) {
                     Text(stringResource(R.string.confirm))
                 }
             },

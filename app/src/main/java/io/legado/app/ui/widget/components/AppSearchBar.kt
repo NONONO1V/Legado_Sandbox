@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -36,7 +37,7 @@ import io.legado.app.ui.theme.MsIcons
  * 通用搜索栏（theme-styles.md §14.2 脚手架项）
  *
  * 收敛各页面重复的搜索框实现。轻量入口形态（参考 TiebaLite）：
- * - 外层 [Surface]：`MaterialTheme.shapes.small` 圆角 + `tonalElevation = 6.dp` 色调浮起
+ * - 外层 [Surface]：固定 20dp 圆角（不再跟随全局/主题圆角）+ `tonalElevation = 6.dp` 色调浮起
  * - 内层 [BasicTextField]：`bodyMedium` 字号、20dp 搜索图标、水平 16dp 内边距，最小高度 48dp
  * - 清除 / 提交按钮由 [AnimatedVisibility] 按输入状态渐显，不再固定占位
  * - 对外 API 稳定，供各 Feature 复用（structure.md §6：跨 Feature 组件提升至 ui/widget/components/）
@@ -82,7 +83,7 @@ fun AppSearchBar(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp),
-        shape = MaterialTheme.shapes.small,
+        shape = RoundedCornerShape(20.dp),
         tonalElevation = 6.dp,
     ) {
         Row(

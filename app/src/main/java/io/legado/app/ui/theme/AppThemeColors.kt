@@ -2,7 +2,7 @@ package io.legado.app.ui.theme
 
 import androidx.compose.ui.graphics.toArgb
 import io.legado.app.help.config.AppConfig
-import io.legado.app.help.config.ApplicationThemeManager
+import io.legado.app.help.config.M3ThemeStore
 import io.legado.app.utils.ColorUtils
 
 /**
@@ -10,7 +10,7 @@ import io.legado.app.utils.ColorUtils
  *
  * ## 为什么需要这一层
  *
- * 唯一颜色真源是应用主题的 M3 角色色；[ApplicationThemeManager.appColorScheme] 生成 M3 色板。
+ * 唯一颜色真源是主题配色的 M3 角色色；[M3ThemeStore.appColorScheme] 生成 M3 色板。
  * `TitleBar`、底栏、页面底、各种自定义 View 与 `lib/theme` 那批取色扩展要的是 `Int`，
  * 没有这一层两侧就会各取各的——历史上曾出现顶栏/页面底走原生深色、标题文字与分隔线
  * 走浅色槽位，同一个顶栏里深浅两套色直接打架。
@@ -20,7 +20,7 @@ import io.legado.app.utils.ColorUtils
  *
  * ## 取值顺序
  *
- * 1. [ApplicationThemeManager.appColorScheme] —— 与 Compose 侧同一份 M3 色板；
+ * 1. [M3ThemeStore.appColorScheme] —— 与 Compose 侧同一份 M3 色板；
  * 2. 两项应用级偏好覆盖：[accent] / [bottomBackground] 有覆盖值就用，没设过就跟色板走；
  *    [transparentNavBar] 是布尔开关，直接取偏好。
  *
@@ -75,7 +75,7 @@ data class AppThemeColors(
  */
 fun appThemeColors(isNight: Boolean = AppConfig.isNightTheme): AppThemeColors {
     // View 侧与 Compose 侧同源：都从 M3 色板派生，主题编辑器改色后两侧一起变。
-    val scheme = ApplicationThemeManager.appColorScheme(isNight)
+    val scheme = M3ThemeStore.appColorScheme(isNight)
     val primary = scheme.primary.toArgb()
     val background = scheme.background.toArgb()
     val overrideAccent = AppConfig.appAccentColor

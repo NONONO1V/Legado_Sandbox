@@ -12,9 +12,9 @@
 
 - **业务直用 M3**：新页面、新组件直接使用 `androidx.compose.material3`，不再新建 Sh* 包装层，也不以「M3 禁用」约束新代码。
 - **用足 M3 特性**：按 §6「用足 M3 特性」清单主动采用 M3 原生能力；确需自绘时先确认 M3 没有等价能力。
-- **M3 应用主题色**：`MaterialTheme.colorScheme` 由当前主题的 M3 角色色经官方 `lightColorScheme()` / `darkColorScheme()` 生成；未显式填写的角色保留官方基线，不读取系统动态色。
+- **M3 主题配色**：主题配色编辑页只需选一个「主题色」（seed），由 Material Color Utilities 的 TonalSpot 方案自动衍生日 / 夜两套完整 M3 角色色；`MaterialTheme.colorScheme` 由角色色经官方 `lightColorScheme()` / `darkColorScheme()` 覆盖生成，未显式填写的角色优先取 seed 衍生值、其次回落内置基线（不再回落官方紫色基线），角色明细仍可逐项微调，不读取系统动态色。全应用只保留一份配色（`M3ThemeStore`），不提供多套主题管理或主题包导入导出。
 - **视觉基准**：以 Material 3 规范为准，不贴近上游 View 版；旧 shadcn / Reeden 视觉只描述存量页，不作为新页面的设计依据。
-- **主题真源**：主题编辑器里的 M3 角色色驱动 Compose，并经 View 桥同步给存量 View 页面；两侧同源。
+- **主题真源**：主题配色编辑页里的主题色与 M3 角色色驱动 Compose，并经 View 桥同步给存量 View 页面；两侧同源。
 - **命名现状**：`ui/shadcn/` 已整体撤销，M3 项目封装统一在 `ui/widget/components/`；业务侧 `Sh*`/`sh*` 调用已清零。界面图标统一用 Material Symbols Rounded（`MsIcons`，`ui/theme/MsIcons.kt`，wght 400、FILL 0 描边态；`material-icons-extended` 已移除），不再依赖 Lucide 的 Compose 包；同一语义只保留一个名称（删除→`Delete`、错误→`Error`、历史/恢复→`History`、下载→`Download`、右箭头→`ChevronRight`）。
 - **底栏语义图标**：首页 / 书架 / 发现 / RSS / 我的这组底栏图标用 Material Symbols Rounded 动画矢量（`res/drawable/ic_nav_*.xml`，由 `NavItemIcons.kt` 统一映射）：未选中为描边态（FILL 0）、选中为填充态（FILL 1），切态时 200ms 交叉淡化并轻微放大；底栏、侧栏、外观预览、图标设置页与图标库都必须走该映射，不要另写 `MsIcons.*`。其余页面图标统一从 `MsIcons` 取静态矢量。
 
@@ -30,7 +30,7 @@
 
 - **标准取色**：`MaterialTheme.colorScheme.*`。按角色使用：页面底色 `background`、容器 `surface` / `surfaceVariant` / `surfaceContainer*`、文字 `onSurface` / `onSurfaceVariant`、强调 `primary` / `onPrimary`、错误 `error`、分隔 `outlineVariant`。用满 `surfaceContainer*` 分级、`surfaceTint`、`inverse*` 等角色，不要退回单一 `surface`。
 - **禁止硬编码**：Composable 体内不要写 `Color(0xFF...)`；`Color.Transparent`、`Color.Black`、`Color.White` 等标准色仅用于透明度、阴影等场景。
-- **禁止旁路取色**：`LocalAppColorTokens` / `AppColorTokens` 已删除，任何代码都不再读取。View 侧走 `ApplicationThemeManager.appColorScheme()` / `AppThemeColors`，阅读浮层走 `readMenuColorScheme()`。
+- **禁止旁路取色**：`LocalAppColorTokens` / `AppColorTokens` 已删除，任何代码都不再读取。View 侧走 `M3ThemeStore.appColorScheme()` / `AppThemeColors`，阅读浮层走 `readMenuColorScheme()`。
 - **对比度**：文字放在容器上时使用成对的 `on*` 颜色，不要用 `surface` 当文字色或凭感觉调 alpha。
 - **描边角色**：`M3ThemeRoles.outline` / `outlineVariant` 及其自定义色值保留，描边不走 M3 官方基线；去描边时只去掉组件上的用法，不删除角色本身。
 
@@ -78,7 +78,7 @@
 - **代码框**：行内代码编辑用上游 `CodeView` 经 `AndroidView` 挂载（`setSyntaxPatternsMap(...)` + `TextWatcher` 回写），全屏编辑走 `CodeEditActivity`；不重写语法高亮，也不每帧重置文本导致光标跳到末尾。
 - **滚动条**：普通滚动页用 `VerticalScrollbar(state = scrollState)`（[`VerticalScrollbar.kt`](../../../app/src/main/java/io/legado/app/ui/widget/components/VerticalScrollbar.kt)）；整页滚动面板用 `ScrollArea`（[`ScrollArea.kt`](../../../app/src/main/java/io/legado/app/ui/widget/components/ScrollArea.kt)）。
 - **加载态**：不确定进度一律用 `AppLoadingIndicator`（颜色默认 `primary`，用 `Modifier.size(...)` 控制大小），不要新增 `CircularProgressIndicator`；首屏列表加载用 `AppSkeleton` 铺贴合真实条目尺寸的骨架（RSS 文章列表、发现列表、搜索结果、首页模块已接入），不要只留空白或空列表底部一个小转圈；下拉刷新由 M3 `PullToRefreshBox` 自带的 `ContainedLoadingIndicator` 承担，不再自绘刷新弧。`CircularProgressIndicator` 仅保留给确实带 `progress` 的确定进度环。
-- **搜索框**：`AppSearchBar` 用 `Surface`（`MaterialTheme.shapes.small` + `tonalElevation = 6.dp`）包 `BasicTextField`（`bodyMedium`、20dp 图标、48dp 最小高、水平 16dp 内边距），清除/提交按钮用 `AnimatedVisibility` 按输入状态渐显；不换成原生 `SearchBar`——后者围绕「展开态全屏搜索 + `SearchBarState`」设计，与本项目「常驻边输边筛」语义不符。`focusRequester` 挂顶层 `modifier` 即可。
+- **搜索框**：`AppSearchBar` 用 `Surface`（固定 20dp 圆角 + `tonalElevation = 6.dp`）包 `BasicTextField`（`bodyMedium`、20dp 图标、48dp 最小高、水平 16dp 内边距），清除/提交按钮用 `AnimatedVisibility` 按输入状态渐显；不换成原生 `SearchBar`——后者围绕「展开态全屏搜索 + `SearchBarState`」设计，与本项目「常驻边输边筛」语义不符。`focusRequester` 挂顶层 `modifier` 即可。
 - **主界面导航**：全局抽屉用 `ModalNavigationDrawer` + `ModalDrawerSheet` + `NavigationDrawerItem`（`LocalDrawerState` 在 `MainRoot` 创建并 provide，入口复用 `MyMainActions.onOpenRow` 的 key）；宽屏用 `NavigationRail`，与底栏共享 `BottomBarState`、选中回调与 `navItemIcon`。`calculateWindowSizeClass()` 需 `@OptIn(ExperimentalMaterial3WindowSizeClassApi::class)`。
 - **信息反馈**：Compose 主界面用 `SnackbarHost` + `MainSnackbarHost`（`LocalSnackbarHostState` 在 `MainRoot` 单例 provide，五个 tab 共用一条队列），不各挂宿主。
 - **顶栏内容映射**：M3 `TopAppBar` 没有 `contentLayout` 槽；标签栏等中间区内容放 `title` 槽（如目录页的「目录 / 书签」`PrimaryTabRow`），用 `Modifier.weight(1f)` 而非 `fillMaxWidth()`，否则溢出按钮被挤出屏幕。

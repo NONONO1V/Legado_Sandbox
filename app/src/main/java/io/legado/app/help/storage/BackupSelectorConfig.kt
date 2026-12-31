@@ -32,9 +32,6 @@ object BackupSelectorConfig {
         }
     }
 
-    /** 应用主题配置文件名，备份/恢复与选择器共用同一定义 */
-    const val applicationThemesFileName = "applicationThemes.json"
-
     private val configPath = FileUtils.getPath(appCtx.filesDir, "backupSelector.json")
 
     data class BackupItem(
@@ -48,13 +45,11 @@ object BackupSelectorConfig {
     /**
      * 可备份项定义。
      *
-     * 「应用主题」对应 `applicationThemes.json`（自定义主题列表与日/夜 M3 角色色）；
-     * 主题壁纸偏好（bgImage/bgImageN）仍随 `config.xml` 整体备份/恢复，
-     * 两者都受 [BackupConfig] 的「主题配置」忽略项（themeConfigKey）控制。
-     * 早期遗留的 `themeConfig.json` 通道已随原生主题包移除而废弃，不再作为勾选项。
+     * 主题配色（`M3ThemeStore.PREF_KEY`）与主题壁纸偏好（bgImage/bgImageN）都随
+     * `config.xml`（appConfig 项）整体备份 / 恢复，由 [BackupConfig] 的「主题配置」
+     * 忽略项（themeConfigKey）统一控制，不再单列应用主题项。
      */
     val allItems = listOf(
-        BackupItem("applicationThemes", applicationThemesFileName, "应用主题", "配置", "🎨"),
         BackupItem("coverGallery", CoverGalleryRepository.backupDirName, "封面图集", "配置", "🖼️"),
         BackupItem("bookshelf", "bookshelf.json", "书架", "数据库", "📚"),
         BackupItem("bookChapter", "bookChapter.json", "章节目录", "数据库", "📖"),

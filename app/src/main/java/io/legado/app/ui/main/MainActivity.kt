@@ -29,7 +29,7 @@ import io.legado.app.help.book.BookHelp
 import io.legado.app.help.config.AppConfig
 import io.legado.app.help.config.NavigationBarConfig
 import io.legado.app.help.config.LocalConfig
-import io.legado.app.help.config.ApplicationThemeManager
+import io.legado.app.help.config.M3ThemeStore
 import io.legado.app.help.config.ThemeConfig
 import io.legado.app.help.coroutine.Coroutine
 import io.legado.app.help.storage.Backup
@@ -710,16 +710,15 @@ class MainActivity :
     /**
      * 当前生效的主题状态快照，与 [ThemeState] 的字段一一对应。
      *
-     * 主题那一维取**当前应用主题对象本身**（含日/夜两套槽位与更新时间戳）：
-     * 就地改配色、`apply()` 后切主题、导入覆盖同名主题，都会让这个对象不相等；
-     * 口径与原生主题包时代「比对当前模式的主题配置」一致，只是换了个载体。
-     * 壁纸另算：用户在主题设置里单独换背景图只写偏好、不动主题对象，
+     * 主题那一维取**当前主题配色对象本身**（含日/夜两套角色色）：
+     * 修改配色、恢复备份都会让这个对象不相等。
+     * 壁纸另算：用户在主题设置里单独换背景图只写偏好、不动配色对象，
      * 所以两条 `bgImage` 偏好也进快照。
      */
     private fun currentThemeState() = ThemeState(
         AppConfig.themeMode,
         AppConfig.isEInkMode,
-        ApplicationThemeManager.find(ApplicationThemeManager.currentId(this)),
+        M3ThemeStore.load(),
         getPrefString(PreferKey.bgImage),
         getPrefString(PreferKey.bgImageN),
     )
@@ -1085,17 +1084,17 @@ class MainActivity :
         private var themeStateAtRestart: ThemeState? = null
 
         /**
-         * 一次重建所依据的主题状态：**模式 + 墨水屏开关 + 当前应用主题 + 两条壁纸偏好**。
+         * 一次重建所依据的主题状态：**模式 + 墨水屏开关 + 当前主题配色 + 两条壁纸偏好**。
          *
          * 墨水屏开关必须单列：它只改由 `applyTheme` 重推导的色板，
-         * 不改日夜偏好，只比主题对象会把「开关墨水屏渲染」当成没变化而吞掉。
-         * 主题对象是 `ApplicationThemeManager.Config`（data class，含 updatedAt），
-         * 就地改配色、切主题、导入覆盖都会让它不等；壁纸单独换时只动偏好，故一并纳入。
+         * 不改日夜偏好，只比配色对象会把「开关墨水屏渲染」当成没变化而吞掉。
+         * 配色对象是 `M3ThemeStore.ThemeRoles`（data class），修改配色、恢复备份都会让它不等；
+         * 壁纸单独换时只动偏好，故一并纳入。
          */
         private data class ThemeState(
             val themeMode: String?,
             val isEInkMode: Boolean,
-            val theme: ApplicationThemeManager.Config?,
+            val theme: M3ThemeStore.ThemeRoles?,
             val bgImage: String?,
             val bgImageN: String?,
         )

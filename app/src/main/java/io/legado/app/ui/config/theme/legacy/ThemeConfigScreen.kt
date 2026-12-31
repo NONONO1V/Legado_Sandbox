@@ -80,7 +80,7 @@ import io.legado.app.ui.config.compose.ConfigRowKind
 import io.legado.app.ui.config.compose.ConfigSection
 import io.legado.app.ui.config.compose.ConfigSettingsScreen
 import io.legado.app.ui.config.navbar.appearance.NavBarAppearanceSheet
-import io.legado.app.ui.config.theme.palette.ThemePaletteActivity
+import io.legado.app.ui.config.theme.tokens.ThemeTokensEditActivity
 import io.legado.app.ui.file.HandleFileContract
 import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.number.InputNumberDialog
@@ -238,9 +238,9 @@ private fun buildSections(showLauncherIcon: Boolean) = listOf(
         titleRes = R.string.interface_manage,
         rows = listOf(
             ConfigRow(
-                key = "applicationThemeManage",
-                titleRes = R.string.application_theme_manage,
-                summaryRes = R.string.application_theme_summary,
+                key = "themeEditor",
+                titleRes = R.string.theme_editor_title,
+                summaryRes = R.string.theme_editor_entry_summary,
             ),
             ConfigRow(
                 key = "bottomNavItems",
@@ -450,7 +450,7 @@ fun ThemeConfigScreen(onBack: () -> Unit) {
 
             else -> with(context) {
                 when (key) {
-                    "applicationThemeManage" -> startActivity<ThemePaletteActivity>()
+                    "themeEditor" -> startActivity<ThemeTokensEditActivity>()
                     "coverConfig" -> startActivity<CoverConfigActivity>()
                     "shareNoteTemplateManage" -> startActivity<ShareNoteTemplateManageActivity>()
 

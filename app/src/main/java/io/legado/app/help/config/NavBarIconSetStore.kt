@@ -80,7 +80,7 @@ object NavBarIconSetStore {
         persist()
     }
 
-    /** 清掉所有集的启用标记（应用了不带底栏图标的主题、全局图标被重置时调用） */
+    /** 清掉所有集的启用标记（全局图标被重置时调用） */
     fun clearActive() {
         val list = load()
         if (list.none { it.isActive }) return
@@ -101,40 +101,20 @@ object NavBarIconSetStore {
     }
 
     /**
-     * 从已有主题配置回填图标集。
+     * 以**全局实际生效的图标**为准重算「当前使用」的那一集。
      *
-     * 旧版本只在 `apply()`（应用主题）时才入集，「导入过但没应用过」的主题因此不在画廊里；
-     * 这里按主题列表把缺的补上（不覆盖已有记录），并以**全局实际生效的图标**为准重算
-     * `isActive`，兼容手动启用集、应用了不带图标主题等场景。
+     * 兼容手动启用集、重置全局图标等场景：对不上任何集则全部置否。
      */
-    fun backfillFromThemes() {
+    fun syncActiveWithGlobal() {
         val list = load()
-        val existing = list.mapTo(HashSet()) { it.id }
-        var changed = false
-        ApplicationThemeManager.load().forEach { cfg ->
-            val icons = cfg.bottomBarIcons?.takeIf { it.isNotEmpty() } ?: return@forEach
-            if (cfg.id in existing) return@forEach
-            list.add(
-                NavBarIconSet(
-                    id = cfg.id,
-                    name = cfg.name.ifBlank { appCtx.getString(R.string.nav_bar_icon) },
-                    isActive = false,
-                    source = "theme:${cfg.id}",
-                    icons = icons,
-                ),
-            )
-            changed = true
-        }
-        // 以全局生效的图标为准反推「当前使用」的那一集；对不上任何集则全部置否
         val globalIcons = NavigationBarConfig.activeConfig(appCtx).icons
         val activeId = list
             .firstOrNull { it.icons.isNotEmpty() && it.icons == globalIcons }
             ?.id
         if (list.any { it.isActive != (it.id == activeId) }) {
             list.replaceAll { it.copy(isActive = it.id == activeId) }
-            changed = true
+            persist()
         }
-        if (changed) persist()
     }
 
     /**

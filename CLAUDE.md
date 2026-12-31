@@ -42,7 +42,7 @@ MVVM pattern with AndroidViewModel + ViewBinding + Coroutines.
 - **Database**: Room (`AppDatabase` v101), singleton at `appDb`. DAOs in `data/`, entities in `data/entities/`. Uses KSP (not kapt).
 - **Book source rules**: HtmlUnit core-js (Rhino fork, `:modules:rhino` module) evaluates user-defined rules. Declarative rules are parsed by `model/analyzeRule/`; 单文件 JS 书源（`book_sources.mainJs`）run through `model/jsSource/`.
 - **Singletons in model/**: `ReadBook`, `CacheBook`, `AudioPlay` manage global reading state.
-- **Config packages**: `TopBarConfig` and `BubblePackageManager` store configs as file system directories (JSON + assets like wallpapers/icons), not SharedPreferences. `NavigationBarConfig` uses SharedPreferences. `ApplicationThemeManager` combines all sub-configs into exportable/importable theme packages (zip).
+- **Config packages**: `TopBarConfig` and `BubblePackageManager` store configs as file system directories (JSON + assets like wallpapers/icons), not SharedPreferences. `NavigationBarConfig` uses SharedPreferences. Theme colors are a single pair of day/night M3 role sets stored by `M3ThemeStore` (preference `m3ThemeRoles`); there is no multi-theme list or theme package import/export.
 
 ### Modules
 
@@ -68,7 +68,7 @@ The project has three library modules in `modules/`:
 
 Jetpack Compose (Material3) is used for a growing share of UI: standalone pages (Activities extending `BaseComposeActivity`, e.g. theme manage, storage manage, debug tools) and ComposeView surfaces embedded in View-based screens (home page, search, book info). The traditional View system (ViewBinding + XML layouts) remains the base of most existing screens. Both coexist long-term — ComposeViews can be overlaid on View-based Activities.
 
-Compose 规范拆分为 10 个文件，位于 `docs/project-rules/compose/`（索引见 [README.md](docs/project-rules/README.md)）。**2026-12-15 起业务直用 Material 3，配色由应用主题 M3 角色色生成**，现行规范见 [`compose/material3.md`](docs/project-rules/compose/material3.md)；`Sh*` 只服务未迁移存量页。**写 Compose 前先按主题读对应文件**；迁移老代码时重点对照 [`compose/migration-review.md`](docs/project-rules/compose/migration-review.md)。
+Compose 规范拆分为 10 个文件，位于 `docs/project-rules/compose/`（索引见 [README.md](docs/project-rules/README.md)）。**2026-12-15 起业务直用 Material 3，配色由主题配色的 M3 角色色生成**，现行规范见 [`compose/material3.md`](docs/project-rules/compose/material3.md)；`Sh*` 只服务未迁移存量页。**写 Compose 前先按主题读对应文件**；迁移老代码时重点对照 [`compose/migration-review.md`](docs/project-rules/compose/migration-review.md)。
 
 ## 项目级规范（必读）
 

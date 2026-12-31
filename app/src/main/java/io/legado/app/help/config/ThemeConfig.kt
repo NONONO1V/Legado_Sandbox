@@ -178,16 +178,15 @@ object ThemeConfig {
     /**
      * 当前日/夜主题的壁纸模糊档位，落成 `Bitmap.stackBlur` 的像素半径。
      *
-     * 真源是 M3 角色集里的 `backgroundImageBlur`，经非 Composable 的
-     * [ApplicationThemeManager.appM3Roles] 直接取出（壁纸参数本就存在角色集里，
-     * 不再绕道 View 兼容槽位）；旧的 `PreferKey.bgImageBlurring` / `bgImageNBlurring`
+     * 真源是 M3 角色集里的 `backgroundImageBlur`（壁纸参数本就存在角色集里，
+     * 见 [M3ThemeStore.appM3Roles]）；旧的 `PreferKey.bgImageBlurring` / `bgImageNBlurring`
      * 偏好链路已删除，虚化只在「编辑配色 → 壁纸·模糊」一处配置，不再有第二个写入口。
      *
      * 编辑器滑杆是 0..[M3ThemeRoles.BLUR_MAX] 的整数档位。这里按档位 1:1 直传 stackBlur，
      * **不乘屏幕密度**：旧偏好存的也是同一量级的像素半径，乘密度会把 50 档放大成
      * 150px 半径，既过模糊又拖慢 CPU 模糊。未设置 / 0 表示不虚化。
      */
-    private fun backgroundImageBlurRadius(isNight: Boolean): Int = ApplicationThemeManager.appM3Roles(isNight)
+    private fun backgroundImageBlurRadius(isNight: Boolean): Int = M3ThemeStore.appM3Roles(isNight)
         .backgroundImageBlur
         ?.coerceIn(0, M3ThemeRoles.BLUR_MAX)
         ?: 0
@@ -196,10 +195,10 @@ object ThemeConfig {
      * 当前日/夜主题的壁纸不透明度，真源是 [M3ThemeRoles.backgroundImageOpacity]。
      *
      * 与 [backgroundImageBlurRadius] 同一条口径：经非 Composable 的
-     * [ApplicationThemeManager.appM3Roles] 直接取值，没有应用级偏好需要搬运，
+     * [M3ThemeStore.appM3Roles] 直接取值，没有应用级偏好需要搬运，
      * 配置入口只有「编辑配色 → 壁纸·透明度」。值域 0..1，未设置按不透明处理。
      */
-    private fun backgroundImageOpacity(isNight: Boolean): Float = ApplicationThemeManager.appM3Roles(isNight)
+    private fun backgroundImageOpacity(isNight: Boolean): Float = M3ThemeStore.appM3Roles(isNight)
         .backgroundImageOpacity
         ?.coerceIn(0f, 1f)
         ?: 1f

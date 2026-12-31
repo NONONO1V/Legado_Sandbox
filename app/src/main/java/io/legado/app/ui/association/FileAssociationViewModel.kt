@@ -10,13 +10,11 @@ import io.legado.app.constant.AppPattern.bookFileRegex
 import io.legado.app.data.entities.Book
 import io.legado.app.model.localBook.LocalBook
 import io.legado.app.utils.*
-import io.legado.app.utils.compress.ZipUtils
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import java.io.File
 
 class FileAssociationViewModel(application: Application) : BaseAssociationViewModel(application) {
     val importBookLiveData = MutableLiveData<Uri>()
-    val importThemeLiveData = MutableLiveData<Uri>()
     val onLineImportLive = MutableLiveData<Uri>()
     val openBookLiveData = MutableLiveData<Book>()
     val notSupportedLiveData = MutableLiveData<Pair<Uri, String>>()
@@ -29,11 +27,6 @@ class FileAssociationViewModel(application: Application) : BaseAssociationViewMo
                 val fileDoc = FileDoc.fromUri(uri, false)
                 val fileName = fileDoc.name
                 if (fileName.matches(AppPattern.archiveFileRegex)) {
-                    // 原生应用主题包：zip 根目录带 application_theme.json
-                    if (fileName.endsWith(".zip", ignoreCase = true) && isThemeZip(fileDoc)) {
-                        importThemeLiveData.postValue(fileDoc.uri)
-                        return@execute
-                    }
                     ArchiveUtils.deCompress(fileDoc, ArchiveUtils.TEMP_PATH) {
                         it.matches(bookFileRegex) || it.endsWith(".zip", ignoreCase = true)
                     }.forEach {
@@ -63,10 +56,6 @@ class FileAssociationViewModel(application: Application) : BaseAssociationViewMo
             it.printOnDebug()
             AppLog.put("尝试导入为JSON文件失败\n${it.localizedMessage}", it, dialogName = "文件关联")
         }
-        if (fileDoc.name.endsWith(".zip", ignoreCase = true) && isThemeZip(fileDoc)) {
-            importThemeLiveData.postValue(fileDoc.uri)
-            return
-        }
         if (fileDoc.name.endsWith(".js", ignoreCase = true)) {
             // 单文件 JS 书源，由导入弹窗内的 BookSourceImportReader 解析
             successLive.postValue("bookSource" to fileDoc.uri.toString())
@@ -78,15 +67,6 @@ class FileAssociationViewModel(application: Application) : BaseAssociationViewMo
         }
         notSupportedLiveData.postValue(Pair(fileDoc.uri, fileDoc.name))
     }
-
-    /** 检测 zip 根目录是否带 application_theme.json，即本 App 的原生主题包 */
-    private fun isThemeZip(fileDoc: FileDoc): Boolean = kotlin.runCatching {
-        fileDoc.openInputStream().getOrThrow().use { input ->
-            ZipUtils.getFilesName(input) { true }.any { name ->
-                name.replace('\\', '/').trim('/') == "application_theme.json"
-            }
-        }
-    }.getOrDefault(false)
 
     fun importBook(uri: Uri) {
         val book = LocalBook.importFile(uri)

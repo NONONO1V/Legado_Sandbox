@@ -139,11 +139,11 @@ object BackupConfig {
     /**
      * 主题相关配置Key列表。
      *
-     * 原生主题包移除后，配色改由应用主题对象承载（走 `applicationThemes.json` 独立文件，
-     * 同样受 [ignoreThemeConfig] 控制），这里剩下的就是日/夜背景图路径；
-     * 虚化改随主题槽位走，不进偏好备份。
+     * 主题配色存在偏好 [io.legado.app.help.config.M3ThemeStore.PREF_KEY]（随 `config.xml` 备份）、
+     * 以及日/夜背景图路径；虚化随主题角色走，不进偏好备份。
      */
     private val themePrefKeys = arrayOf(
+        io.legado.app.help.config.M3ThemeStore.PREF_KEY,
         PreferKey.bgImage,
         PreferKey.bgImageN,
     )
@@ -199,7 +199,7 @@ object BackupConfig {
     private val ignoreThemeMode: Boolean
         get() = ignoreConfig[PreferKey.themeMode] == true
 
-    /** 是否忽略主题配置（壁纸偏好与 applicationThemes.json 一并受控） */
+    /** 是否忽略主题配置（配色偏好与壁纸偏好一并受控） */
     val ignoreThemeConfig: Boolean
         get() = ignoreConfig[themeConfigKey] == true
 

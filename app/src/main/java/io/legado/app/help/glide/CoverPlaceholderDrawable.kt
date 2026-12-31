@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.graphics.createBitmap
 import io.legado.app.help.config.AppConfig
-import io.legado.app.help.config.ApplicationThemeManager
+import io.legado.app.help.config.M3ThemeStore
 import splitties.init.appCtx
 
 /**
@@ -28,7 +28,7 @@ object CoverPlaceholderDrawable {
     private const val HEIGHT = 400
 
     fun create(): BitmapDrawable {
-        val scheme = ApplicationThemeManager.appColorScheme(AppConfig.isNightTheme)
+        val scheme = M3ThemeStore.appColorScheme(AppConfig.isNightTheme)
         val surface = lerp(scheme.surfaceContainerLow, scheme.surfaceVariant, 0.45f).toArgb()
         val accent = scheme.primary.toArgb()
         val line = scheme.onSurfaceVariant.toArgb()

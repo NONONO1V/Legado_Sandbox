@@ -12,7 +12,7 @@ data class NavBarIconSet(
     val name: String,
     val isActive: Boolean = false,
     val createdAt: Long = System.currentTimeMillis(),
-    /** 来源标识：主题导入为 "theme:<themeId>"，手动编辑当前图标为 "current" */
+    /** 来源标识：手动编辑当前图标为 "current"，导入图标包为其它来源标签 */
     val source: String = "",
     val icons: Map<String, String> = emptyMap(),
 )

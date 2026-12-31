@@ -119,7 +119,6 @@ object BackupInfoHelper {
         "config.xml" to "应用配置",
         "videoConfig.xml" to "视频配置",
         "homepage.json" to "首页",
-        BackupSelectorConfig.applicationThemesFileName to "应用主题",
     )
 
     fun getDisplayName(fileName: String): String = displayNameMap[fileName] ?: fileName
@@ -225,7 +224,6 @@ object BackupInfoHelper {
             BookCover.configFileName,
             "config.xml",
             "videoConfig.xml",
-            BackupSelectorConfig.applicationThemesFileName,
         ).forEach { fileName ->
             val file = File(appCtx.filesDir, fileName)
             addItem(fileName, if (file.exists()) file.length() else 0L)
@@ -304,8 +302,6 @@ object BackupInfoHelper {
         "bookCacheIndex.json",
         -> !BackupConfig.ignoreBookCache
 
-        BackupSelectorConfig.applicationThemesFileName -> !BackupConfig.ignoreThemeConfig
-
         else -> true
     }
 
@@ -336,8 +332,7 @@ object BackupInfoHelper {
 
         val themeItems = filteredItems.filter {
             !assigned.contains(it.fileName) &&
-                (it.fileName == "backgroundImages" ||
-                    it.fileName == BackupSelectorConfig.applicationThemesFileName)
+                it.fileName == "backgroundImages"
         }
         if (themeItems.isNotEmpty()) {
             result.add(

@@ -78,7 +78,7 @@ import java.util.zip.ZipInputStream
 import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.EmptyCoroutineContext
 import androidx.core.net.toUri
-import io.legado.app.help.config.ApplicationThemeManager
+import io.legado.app.help.config.M3ThemeStore
 import io.legado.app.help.config.ReadBookConfig
 import io.legado.app.model.debug.ToastContext
 import io.legado.app.model.debug.ToastRuleType
@@ -1156,24 +1156,18 @@ interface JsExtensions : JsEncodeUtils {
     /**
      * 获取主题配置
      *
-     * 原生主题包已移除，配色与壁纸挂在应用主题上，
-     * 因此这里给的是当前应用主题对象（含日/夜两套 M3 角色色）的序列化结果。
+     * 返回当前主题配色的日 / 夜两套 M3 角色色。
      */
     @JavascriptInterface
-    fun getThemeConfig(): String = GSON.toJson(currentApplicationTheme())
+    fun getThemeConfig(): String = GSON.toJson(getThemeConfigMap())
 
     fun getThemeConfigMap(): Map<String, Any?> {
-        val config = currentApplicationTheme() ?: return emptyMap()
+        val theme = M3ThemeStore.load()
         return mapOf(
-            "id" to config.id,
-            "name" to config.name,
-            "dayM3Roles" to config.dayM3Roles,
-            "nightM3Roles" to config.nightM3Roles,
+            "dayM3Roles" to theme.dayM3Roles,
+            "nightM3Roles" to theme.nightM3Roles,
         )
     }
-
-    /** 当前生效的应用主题；未设置时返回 null（此时取色回落到内置默认） */
-    private fun currentApplicationTheme() = ApplicationThemeManager.find(ApplicationThemeManager.currentId(appCtx))
 }
 
 /**

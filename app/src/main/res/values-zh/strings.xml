@@ -2067,20 +2067,6 @@
     <string name="skip_seconds_summary">秒数：%d秒</string>
 
     <!-- GEd520-main: theme/nav/top/bubble manage -->
-﻿    <string name="application_theme_applied">应用主题已应用</string>
-    <string name="application_theme_create">新建应用主题</string>
-    <string name="application_theme_empty">暂无应用主题，请先调整界面配置，再保存当前组合。</string>
-    <string name="application_theme_export">导出当前应用主题</string>
-    <string name="application_theme_import">导入应用主题</string>
-    <string name="application_theme_delete_options_hint">删除「%1$s」时，勾选要一并删除的关联组件，未勾选的组件将被保留</string>
-    <string name="application_theme_builtin_name">默认主题</string>
-    <string name="application_theme_manage">应用主题</string>
-    <string name="application_theme_name">应用主题名称</string>
-    <string name="application_theme_name_exists">应用主题名称已存在</string>
-    <string name="application_theme_not_set">未设置</string>
-    <string name="application_theme_rename">重命名</string>
-    <string name="application_theme_summary">统一管理主题、顶栏、底栏和封面图集。导入导出使用原生应用主题包</string>
-    <string name="application_theme_update_current">更新为当前组合</string>
     <string name="applied">已应用</string>
     <string name="apply">应用</string>
     <string name="bubble_day_emphasis">日间强调颜色</string>
@@ -2177,18 +2163,6 @@
     <string name="bubble_source_local">本地</string>
     <string name="bubble_force_software">强制使用软件气泡</string>
     <string name="bubble_force_software_summary">识别正文图片形式的段评入口，并使用当前气泡样式渲染</string>
-    <string name="app_theme_config_too_large">应用主题配置文件过大</string>
-    <string name="app_theme_too_many_cover_images">主题包封面图片数量过多</string>
-    <string name="app_theme_config_corrupted">应用主题配置文件损坏，已保留原文件</string>
-    <string name="app_theme_manifest_too_large">应用主题清单过大</string>
-    <string name="app_theme_invalid_format">应用主题包格式错误</string>
-    <string name="app_theme_component_default_name">应用主题组件</string>
-    <string name="app_theme_bg_image_missing">主题背景图片不存在: %1$s</string>
-    <string name="app_theme_day_cover_missing">日间封面图集不存在</string>
-    <string name="app_theme_night_cover_missing">夜间封面图集不存在</string>
-    <string name="app_theme_name_invalid">应用主题名称无效</string>
-    <string name="app_theme_summary_format">日间：封面 %1$s
-夜间：封面 %2$s</string>
     <string name="shibboleth">口令</string>
 
     <!-- 权限管理 -->
@@ -2346,11 +2320,14 @@
     <string name="delete_success">已删除</string>
     <!-- 主题编辑器（配色样式）：分组名与字段名照抄 Reeden 主题编辑器的用词 -->
     <string name="theme_editor_title">编辑配色</string>
+    <string name="theme_editor_entry_summary">选一个主题色自动衍生日夜配色，也可逐项微调 Material 3 角色色</string>
     <string name="theme_editor_light">浅色主题</string>
     <string name="theme_editor_dark">深色主题</string>
     <string name="theme_editor_save">保存</string>
     <string name="theme_editor_reset">重置</string>
-    <string name="theme_editor_reset_message">确定把当前模式的所有配色恢复为导入主题的设置值吗？</string>
+    <string name="theme_editor_reset_message">确定把当前模式的配色恢复为默认 Material 3 配色吗？</string>
+    <string name="theme_editor_seed_color">主题色</string>
+    <string name="theme_editor_seed_color_s">选一个颜色，自动衍生日间与夜间的完整 Material 3 配色；下方仍可逐项微调。</string>
     <string name="theme_editor_unset">未设置</string>
     <string name="theme_editor_follow_global">跟随全局</string>
     <string name="theme_editor_number_hint">请输入范围 %1$d - %2$d 的数字</string>
@@ -2437,12 +2414,6 @@
     <string name="theme_palette_create">新建主题</string>
     <string name="theme_palette_edit">编辑</string>
     <!-- 粘贴 Material Palette 导出的 Kotlin 文本导入配色 -->
-    <string name="theme_palette_paste_import">从 Material Palette 导入</string>
-    <string name="theme_palette_paste_title">粘贴 Material Palette 配色</string>
-    <string name="theme_palette_paste_hint">粘贴 materialpalette.com 导出的 Kotlin 代码，例如：\nval primaryLight = Color(0xFF27638A)\nval primaryDark = Color(0xFF96CDF8)…</string>
-    <string name="theme_palette_paste_invalid">未识别到有效颜色，请检查粘贴内容</string>
-    <string name="theme_palette_paste_created">已从 Material Palette 导入主题</string>
-    <string name="theme_palette_paste_default_name">Material Palette</string>
     <!-- 底栏外观（照 Reeden 的「底栏外观」） -->
     <string name="nav_bar_appearance">底栏外观</string>
     <string name="nav_bar_appearance_summary">选择后会自动调整底栏显示形态</string>

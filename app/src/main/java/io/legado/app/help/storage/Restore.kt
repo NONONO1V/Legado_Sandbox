@@ -43,7 +43,6 @@ import io.legado.app.data.entities.Server
 import io.legado.app.data.entities.TxtTocRule
 import io.legado.app.help.AppCacheManager
 import io.legado.app.help.config.AppConfig
-import io.legado.app.help.config.ApplicationThemeManager
 import io.legado.app.help.exoplayer.ExoPlayerHelper
 import io.legado.app.lib.theme.ThemeStateStore
 import io.legado.app.model.CacheBook
@@ -107,7 +106,7 @@ import java.io.FileInputStream
  * 1. 解压ZIP文件到临时目录
  * 2. 读取JSON文件并导入数据库
  * 3. 恢复SharedPreferences配置
- * 4. 应用主题和阅读配置
+ * 4. 主题背景图片与阅读配置
  * 5. 清理临时文件
  *
  * 特殊处理：
@@ -124,15 +123,11 @@ object Restore {
 
     private const val TAG = "Restore"
 
-    /** 与 ApplicationThemeManager 中当前激活主题 ID 的偏好键保持一致 */
-    private const val currentApplicationThemeIdKey = "currentApplicationThemeId"
-
     /**
      * 恢复时**无条件**放行的主题类偏好键：只限壁纸。
      *
-     * 原生主题的色值与主题名偏好已随原生主题包移除，配色改由 [ApplicationThemeManager]
-     * 的 `applicationThemes.json` 承载（见 [restoreApplicationThemes]），
-     * 这里不再有它们的位置；壁纸虚化同理，随主题槽位走独立文件。
+     * 主题配色现由单一配色偏好（`M3ThemeStore.PREF_KEY`）承载，随 `config.xml` 恢复，
+     * 受「主题配置」忽略项控制；壁纸路径也在 `config.xml` 里，这里保留无条件放行。
      */
     private val themeRestorePrefKeys = arrayOf(
         PreferKey.bgImage,
@@ -585,9 +580,6 @@ object Restore {
             }
         }
 
-        // 应用主题配置（applicationThemes.json）：在数据库事务外的配置与文件阶段恢复，
-        // 见 restoreConfigAndFiles()
-
         // 封面规则
         if (plan.has(BookCover.configFileName)) {
             progress(BookCover.configFileName)
@@ -693,6 +685,8 @@ object Restore {
             if (allowHighlightKeys) {
                 HighlightRuleStore.clearCache()
             }
+            // 主题配色等偏好若随 config.xml 恢复，需让取色缓存失效并通知 Compose 重组
+            ThemeStateStore.notifyThemeChanged()
         }
 
         // 底栏自定义图标路径修正：备份里存的是绝对路径，跨包名恢复后仍指向原包名的外部目录
@@ -712,9 +706,6 @@ object Restore {
             clearExisting = plan.shouldReplace("config.xml"),
         )
         fixThemeBackgroundPaths()
-
-        // 应用主题配置与当前激活 ID 校验
-        restoreApplicationThemes(plan, onProgress)
 
         // 视频播放配置
         if (plan.has("videoConfig.xml")) {
@@ -1145,67 +1136,6 @@ object Restore {
             if (fixedPath != bgPath) {
                 appCtx.putPrefString(PreferKey.bgImageN, fixedPath)
                 LogUtils.d(TAG, "修正夜间主题背景路径: $bgPath -> $fixedPath")
-            }
-        }
-    }
-
-    /**
-     * 恢复应用主题配置，并校正当前激活主题 ID。
-     *
-     * 主题列表存在 `applicationThemes.json`，激活 ID 存在 config.xml 偏好里，
-     * 两者分开恢复：即使包内不含主题文件，也要校验 ID 是否指向已存在的主题，
-     * 避免恢复后界面回落到内置 M3 基线且列表里找不到原主题。
-     */
-    private fun restoreApplicationThemes(plan: RestorePlan, onProgress: ((String) -> Unit)? = null) {
-        val fileName = BackupSelectorConfig.applicationThemesFileName
-        if (!BackupConfig.ignoreThemeConfig && plan.has(fileName)) {
-            onProgress?.invoke(BackupInfoHelper.getDisplayName(fileName))
-            runCatching {
-                val json = File(plan.dir, fileName).readText()
-                val configs = GSON.fromJsonArray<ApplicationThemeManager.Config>(json).getOrThrow()
-                // 与 fixThemeBackgroundPaths() 同一套文件名映射规则，修正跨设备的壁纸绝对路径
-                val fixed = configs.map { config ->
-                    config.copy(
-                        dayM3Roles = config.dayM3Roles?.let { roles ->
-                            roles.copy(
-                                backgroundImagePath = roles.backgroundImagePath
-                                    ?.let { fixThemeBgPath(it, PreferKey.bgImage) },
-                            )
-                        },
-                        nightM3Roles = config.nightM3Roles?.let { roles ->
-                            roles.copy(
-                                backgroundImagePath = roles.backgroundImagePath
-                                    ?.let { fixThemeBgPath(it, PreferKey.bgImageN) },
-                            )
-                        },
-                    )
-                }
-                val target = File(appCtx.filesDir, fileName)
-                val temp = File(appCtx.filesDir, "$fileName.tmp")
-                temp.writeText(GSON.toJson(fixed))
-                if (target.isFile) {
-                    target.copyTo(File(appCtx.filesDir, "$fileName.bak"), overwrite = true)
-                }
-                if (!temp.renameTo(target)) {
-                    temp.copyTo(target, overwrite = true)
-                    temp.delete()
-                }
-                ThemeStateStore.notifyThemeChanged()
-            }.onFailure {
-                AppLog.put("恢复应用主题出错\n${it.localizedMessage}", it)
-            }
-        }
-
-        val activeId = appCtx.getPrefString(currentApplicationThemeIdKey)
-        if (!activeId.isNullOrBlank()) {
-            val missing = runCatching {
-                activeId != ApplicationThemeManager.builtinThemeId &&
-                    ApplicationThemeManager.find(activeId) == null
-            }.getOrDefault(true)
-            if (missing) {
-                appCtx.putPrefString(currentApplicationThemeIdKey, "")
-                ThemeStateStore.notifyThemeChanged()
-                LogUtils.d(TAG, "当前应用主题不存在，已回落内置默认主题: $activeId")
             }
         }
     }

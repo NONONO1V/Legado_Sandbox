@@ -314,9 +314,6 @@
             android:name=".ui.config.navbar.appearance.NavBarIconGalleryActivity"
             android:launchMode="standard" />
         <activity
-            android:name=".ui.config.theme.palette.ThemePaletteActivity"
-            android:launchMode="standard" />
-        <activity
             android:name=".ui.config.theme.tokens.ThemeTokensEditActivity"
             android:launchMode="standard" />
         <!-- 搜索界面 -->

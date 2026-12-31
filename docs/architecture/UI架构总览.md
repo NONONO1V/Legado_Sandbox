@@ -49,19 +49,19 @@
 
 ### 4.1 真源与生成链
 
-唯一颜色真源是**应用主题的 M3 角色色**（主题编辑器经 `ApplicationThemeManager` / `ThemeConfig` 管理），不读取系统 Material You 动态色。生成链：
+唯一颜色真源是**主题配色的主题色（seed）与 M3 角色色**（由 `M3ThemeStore` 单份存储、`ThemeConfig` 调度：在「主题设置 → 编辑配色」选一个主题色自动衍生日 / 夜整套角色色，也可逐项微调），不读取系统 Material You 动态色。生成链：
 
 ```
-主题编辑器 M3 角色色 (M3ThemeRoles)
+主题配色编辑页 M3 角色色 (M3ThemeRoles)
         │
         ├─ Compose 侧：roles.resolveColorScheme(isDark) → MaterialTheme.colorScheme（LegadoTheme 装配）
-        └─ View 侧：  ApplicationThemeManager.appColorScheme → AppThemeColors 折算 @ColorInt
+        └─ View 侧：  M3ThemeStore.appColorScheme → AppThemeColors 折算 @ColorInt
                       └─ ThemeStore 静态 getter → 存量 View 取色扩展
 ```
 
 关键类型：
 
-- `M3ThemeRoles`——角色色数据类，提供 `resolveColorScheme(isDark)`（官方 `lightColorScheme()` / `darkColorScheme()` 生成，未填角色保留基线）与 `isDark(roles, fallback)`（看 surface/background 亮度，不读系统 `uiMode`）。
+- `M3ThemeRoles`——角色色数据类，提供 `resolveColorScheme(isDark)`（以 seed 衍生色板 / 内置基线为底，覆盖显式角色；未设角色不再回落官方紫色基线）与 `isDark(roles, fallback)`（看 surface/background 亮度，不读系统 `uiMode`）；`fromSeed(seedHex, isDark)` 用 Material Color Utilities 的 TonalSpot 方案由单个主题色生成整套角色色。
 - `LegadoTheme`——组装 `MaterialTheme` 的 `colorScheme` / `typography` / `shapes`，并在外层提供 `LocalAppFonts`（字体必须在外层提供，因为 `rememberAppTypography()` 要读它）。它接受一个可选 `colorScheme` 参数，**仅供阅读菜单 / 朗读面板等沉浸式自定义背景**传页面级色板快照，普通页面不要传。
 - `AppThemeColors`——View 侧取色桥，把 M3 色板折算成 `@ColorInt`；应用级 `accent` / `bottomBackground` 偏好有覆盖值时优先。`ThemeStore` 已退化为纯静态薄桥，不再持久化任何颜色。
 - `CommonPageColors`——页面级语义色出口（容器色、顶栏色、成功/警告/信息/特殊色），如 `pageCardContainerColor()` / `pagePanelContainerColor()` 取 `surfaceContainerLow`。

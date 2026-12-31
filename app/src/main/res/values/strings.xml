@@ -2070,20 +2070,6 @@
     <string name="skip_seconds_summary">Seconds: %d seconds</string>
 
     <!-- GEd520-main: theme/nav/top/bubble manage -->
-    <string name="application_theme_applied">App theme applied</string>
-    <string name="application_theme_create">Create app theme</string>
-    <string name="application_theme_empty">No app themes. Configure the interface, then create one from the current combination.</string>
-    <string name="application_theme_export">Export current app theme</string>
-    <string name="application_theme_import">Import app theme</string>
-    <string name="application_theme_delete_options_hint">Check associated components to delete with "%1$s". Unchecked components will be kept.</string>
-    <string name="application_theme_builtin_name">Default theme</string>
-    <string name="application_theme_manage">App themes</string>
-    <string name="application_theme_name">App theme name</string>
-    <string name="application_theme_name_exists">An app theme with this name already exists</string>
-    <string name="application_theme_not_set">Not set</string>
-    <string name="application_theme_rename">Rename</string>
-    <string name="application_theme_summary">Manage themes, top bars, bottom bars, and cover galleries together. Import and export use the native app theme package</string>
-    <string name="application_theme_update_current">Update from current combination</string>
     <string name="applied">Applied</string>
     <string name="apply">Apply</string>
     <string name="bubble_day_emphasis">Day emphasis color</string>
@@ -2180,18 +2166,6 @@
     <string name="bubble_source_local">Local</string>
     <string name="bubble_force_software">Force software bubble</string>
     <string name="bubble_force_software_summary">Detect inline image-based paragraph review entries and render with current bubble style</string>
-    <string name="app_theme_config_too_large">App theme config file too large</string>
-    <string name="app_theme_too_many_cover_images">Too many cover images in theme package</string>
-    <string name="app_theme_config_corrupted">App theme config file corrupted, original preserved</string>
-    <string name="app_theme_manifest_too_large">App theme manifest too large</string>
-    <string name="app_theme_invalid_format">Invalid app theme package format</string>
-    <string name="app_theme_component_default_name">App theme component</string>
-    <string name="app_theme_bg_image_missing">Theme background image not found: %1$s</string>
-    <string name="app_theme_day_cover_missing">Day cover gallery not found</string>
-    <string name="app_theme_night_cover_missing">Night cover gallery not found</string>
-    <string name="app_theme_name_invalid">Invalid app theme name</string>
-    <string name="app_theme_summary_format">Day: cover %1$s
-Night: cover %2$s</string>
     <string name="shibboleth">口令</string>
 
     <!-- Permission manage -->
@@ -2349,11 +2323,14 @@ Night: cover %2$s</string>
     <string name="delete_success">Deleted</string>
     <!-- Theme editor (color scheme): group and field names mirror Reeden's theme editor -->
     <string name="theme_editor_title">Edit colors</string>
+    <string name="theme_editor_entry_summary">Pick a theme color to generate light and dark palettes, or fine-tune Material 3 roles</string>
     <string name="theme_editor_light">Light theme</string>
     <string name="theme_editor_dark">Dark theme</string>
     <string name="theme_editor_save">Save</string>
     <string name="theme_editor_reset">Reset</string>
-    <string name="theme_editor_reset_message">Restore all colors of the current mode to the imported theme\'s settings?</string>
+    <string name="theme_editor_reset_message">Restore the colors of the current mode to the default Material 3 palette?</string>
+    <string name="theme_editor_seed_color">Theme color</string>
+    <string name="theme_editor_seed_color_s">Pick one color and Material 3 generates the full light and dark palettes; colors below can still be fine-tuned.</string>
     <string name="theme_editor_unset">Not set</string>
     <string name="theme_editor_follow_global">Follow global</string>
     <string name="theme_editor_number_hint">Enter a number between %1$d and %2$d</string>
@@ -2440,12 +2417,6 @@ Night: cover %2$s</string>
     <string name="theme_palette_create">New theme</string>
     <string name="theme_palette_edit">Edit</string>
     <!-- Import a Material Palette color scheme by pasting its Kotlin output -->
-    <string name="theme_palette_paste_import">Import from Material Palette</string>
-    <string name="theme_palette_paste_title">Paste Material Palette colors</string>
-    <string name="theme_palette_paste_hint">Paste the Kotlin output from materialpalette.com, e.g.\nval primaryLight = Color(0xFF27638A)\nval primaryDark = Color(0xFF96CDF8)…</string>
-    <string name="theme_palette_paste_invalid">No valid colors found. Check the pasted content.</string>
-    <string name="theme_palette_paste_created">Theme imported from Material Palette</string>
-    <string name="theme_palette_paste_default_name">Material Palette</string>
     <!-- Bottom bar appearance (mirrors Reeden) -->
     <string name="nav_bar_appearance">Bottom bar</string>
     <string name="nav_bar_appearance_summary">Picking one adjusts how the bottom bar looks</string>

@@ -29,8 +29,8 @@ import io.legado.app.databinding.DialogEditTextBinding
 import io.legado.app.databinding.DialogSimulatedReadingBinding
 import io.legado.app.help.ConcurrentRateLimiter
 import io.legado.app.help.config.AppConfig
-import io.legado.app.help.config.ApplicationThemeManager
 import io.legado.app.help.config.LocalConfig
+import io.legado.app.help.config.M3ThemeStore
 import io.legado.app.help.config.ReadBookConfig
 import io.legado.app.lib.dialogs.alert
 import io.legado.app.lib.dialogs.selector
@@ -305,7 +305,7 @@ abstract class BaseReadBookActivity : BaseComposeActivity() {
             ) {
                 ReadBookConfig.bgMeanColor
             } else {
-                ApplicationThemeManager.appColorScheme().background.toArgb()
+                M3ThemeStore.appColorScheme().background.toArgb()
             }
             setLightStatusBar(ColorUtils.isColorLight(menuTitleBgColor))
         }

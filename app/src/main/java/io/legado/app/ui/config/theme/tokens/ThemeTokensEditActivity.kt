@@ -12,7 +12,7 @@ import io.legado.app.R
 import io.legado.app.base.BaseComposeActivity
 import io.legado.app.constant.PreferKey
 import io.legado.app.help.config.AppConfig
-import io.legado.app.help.config.ApplicationThemeManager
+import io.legado.app.help.config.M3ThemeStore
 import io.legado.app.help.config.ThemeConfig
 import io.legado.app.ui.file.HandleFileContract
 import io.legado.app.ui.theme.M3ThemeRoles
@@ -28,10 +28,11 @@ import java.io.FileOutputStream
 import java.util.UUID
 
 /**
- * 配色样式编辑页（M3 角色色编辑器）。
+ * 主题配色编辑页（M3 主题色 + 角色色微调）。
  *
- * 编辑的是应用主题的 `dayM3Roles` / `nightM3Roles` 两份 M3 角色色，
- * 保存时整份写回 [ApplicationThemeManager]。
+ * 编辑的是全应用唯一一份主题配色的 `dayM3Roles` / `nightM3Roles` 两套 M3 角色色，
+ * 保存时写回 [M3ThemeStore]。选一个「主题色」即按 M3 方案自动衍生昼夜整套角色色；
+ * 下方角色色仍可逐项微调（显式值优先）。
  *
  * 分工：本类持状态、弹平台对话框（颜色选择器 / 选图）、落盘；
  * 展示与分组定义全在 [ThemeTokensEditScreen] 与 [themeTokenGroups]。
@@ -41,10 +42,12 @@ class ThemeTokensEditActivity :
     ColorPickerDialogListener {
 
     private var state by mutableStateOf(ThemeTokensEditUiState())
-    private var config: ApplicationThemeManager.Config? = null
 
     /** 正在等颜色结果的字段 key；颜色选择器只回一个 dialogId + color，得自己对上是哪个字段 */
     private var pendingColorKey: String? = null
+
+    /** 颜色选择器这次回传的是「主题色」（seed）而不是单个角色色 */
+    private var pendingSeedPick = false
 
     /** 正在等选图结果的字段 key */
     private var pendingImageKey: String? = null
@@ -74,23 +77,12 @@ class ThemeTokensEditActivity :
     }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
-        val id = intent.getStringExtra(EXTRA_ID).orEmpty()
-        config = runCatching { ApplicationThemeManager.find(id) }.getOrNull()
-        if (config == null) {
-            toastOnUi(R.string.error)
-            finish()
-            return
-        }
-        val item = config!!
+        val theme = M3ThemeStore.load()
         state = state.copy(
-            name = item.name,
-            author = item.author,
-            day = item.dayM3Roles?.copy() ?: M3ThemeRoles(),
-            night = item.nightM3Roles?.copy() ?: M3ThemeRoles(),
+            day = theme.dayM3Roles?.copy() ?: M3ThemeRoles.baselineLight,
+            night = theme.nightM3Roles?.copy() ?: M3ThemeRoles.baselineDark,
             // 进来先编当前生效的那一套，省得每次都要手动切 Tab
             isNight = AppConfig.isNightTheme,
-            // 内置默认主题不可删除 → 顶栏不显示删除图标
-            canDelete = item.id != ApplicationThemeManager.builtinThemeId,
         )
     }
 
@@ -103,13 +95,11 @@ class ThemeTokensEditActivity :
         when (action) {
             is ThemeTokensEditAction.SelectTab -> state = state.copy(isNight = action.isNight)
 
-            is ThemeTokensEditAction.SetName -> state = state.copy(name = action.name)
-
-            is ThemeTokensEditAction.SetAuthor -> state = state.copy(author = action.author)
-
             is ThemeTokensEditAction.PickColor -> showColorPicker(action.key)
 
             is ThemeTokensEditAction.SetColor -> setField(action.key, action.hex)
+
+            ThemeTokensEditAction.PickSeed -> showSeedColorPicker()
 
             is ThemeTokensEditAction.StepNumber -> stepNumber(action.key, action.delta)
 
@@ -140,11 +130,9 @@ class ThemeTokensEditActivity :
 
             is ThemeTokensEditAction.ClearImage -> clearImage(action.key)
 
-            // Reset / Delete 是「用户在确认框点了确定」之后才抛过来的，
-            // 到这里直接执行；点确认框本身由顶栏图标 → confirmReset/confirmDelete 登记
+            // Reset / Save 是页面事件抛过来的，到这里直接执行；
+            // 点确认框本身由顶栏「重置」→ confirmReset 登记
             ThemeTokensEditAction.Reset -> resetDraft()
-
-            ThemeTokensEditAction.Delete -> deleteTheme()
 
             ThemeTokensEditAction.Save -> save()
 
@@ -184,14 +172,14 @@ class ThemeTokensEditActivity :
     /**
      * 保存成功后清理被移除的壁纸文件。
      *
-     * 口径与 [ApplicationThemeManager] 删除主题时的清理一致，逐层拦截、宁可留文件也不误删：
+     * 逐层拦截、宁可留文件也不误删：
      * - 只处理本应用选图落盘的拷贝（[themeImageDir] 目录下的绝对路径），其它路径一律不动；
-     * - 仍被任意主题的日/夜草稿、或当前偏好引用时保留。
+     * - 仍被当前配色的日 / 夜角色、或当前偏好引用时保留。
      */
     private fun cleanupClearedImages() {
         if (pendingClearImages.isEmpty()) return
         val imageDir = externalFiles.getFile(themeImageDir).absolutePath
-        val allThemes = ApplicationThemeManager.load()
+        val theme = M3ThemeStore.load()
         val prefPaths = listOf(
             getPrefString(PreferKey.bgImage),
             getPrefString(PreferKey.bgImageN),
@@ -200,10 +188,9 @@ class ThemeTokensEditActivity :
             val file = File(path)
             // 只删本应用 themeImages 目录内的拷贝；用户从相册选的绝对路径不属主题资源
             if (file.parentFile?.absolutePath != imageDir) return@forEach
-            val stillUsed = allThemes.any {
-                it.dayM3Roles?.backgroundImagePath == path ||
-                    it.nightM3Roles?.backgroundImagePath == path
-            } || path in prefPaths
+            val stillUsed = theme.dayM3Roles?.backgroundImagePath == path ||
+                theme.nightM3Roles?.backgroundImagePath == path ||
+                path in prefPaths
             if (stillUsed) return@forEach
             runCatching { file.delete() }
         }
@@ -228,6 +215,7 @@ class ThemeTokensEditActivity :
         val field = themeTokenGroups.asSequence()
             .flatMap { it.fields.asSequence() }
             .firstOrNull { it.key == key } ?: return
+        pendingSeedPick = false
         pendingColorKey = key
         val current = M3ThemeRoles.parseColor(field.get(state.current) as? String)
         val dialog = ColorPickerDialog.newBuilder()
@@ -240,94 +228,98 @@ class ThemeTokensEditActivity :
         dialog.show(supportFragmentManager, "theme_token_color")
     }
 
-    /** 颜色选择器回调：把 ARGB 写回 `#AARRGGBB` */
+    /**
+     * 选「主题色」：选一个颜色作为 seed，按 M3 TonalSpot 方案自动衍生日 / 夜两套完整色板。
+     * 主题色不透明，不显示 alpha 滑杆。
+     */
+    private fun showSeedColorPicker() {
+        pendingColorKey = null
+        pendingSeedPick = true
+        val current = M3ThemeRoles.parseColor(state.current.seedColor)
+        val dialog = ColorPickerDialog.newBuilder()
+            .setDialogType(ColorPickerDialog.TYPE_CUSTOM)
+            .setShowAlphaSlider(false)
+            .setColor(current?.toArgb() ?: DEFAULT_PICK_COLOR)
+            .setDialogId(COLOR_DIALOG_ID)
+            .create()
+        dialog.setColorPickerDialogListener(this)
+        dialog.show(supportFragmentManager, "theme_seed_color")
+    }
+
+    /** 颜色选择器回调：把 ARGB 写回 `#AARRGGBB`（或应用到主题色自动衍生整套色板） */
     override fun onColorSelected(dialogId: Int, color: Int) {
         if (dialogId != COLOR_DIALOG_ID) return
+        if (pendingSeedPick) {
+            pendingSeedPick = false
+            applySeedColor("#%08X".format(color))
+            return
+        }
         val key = pendingColorKey
         pendingColorKey = null
         if (key != null) setField(key, "#%08X".format(color))
     }
 
     /**
+     * 用所选主题色生成日 / 夜两套完整角色色并替换草稿配色，
+     * 保留各自已设置的壁纸字段（壁纸不属于配色生成范围）。
+     */
+    private fun applySeedColor(hex: String) {
+        val day = M3ThemeRoles.fromSeed(hex, isDark = false) ?: return
+        val night = M3ThemeRoles.fromSeed(hex, isDark = true) ?: return
+        state = state.copy(
+            day = day.copy(
+                backgroundImagePath = state.day.backgroundImagePath,
+                backgroundImageFit = state.day.backgroundImageFit,
+                backgroundImageOpacity = state.day.backgroundImageOpacity,
+                backgroundImageBlur = state.day.backgroundImageBlur,
+            ),
+            night = night.copy(
+                backgroundImagePath = state.night.backgroundImagePath,
+                backgroundImageFit = state.night.backgroundImageFit,
+                backgroundImageOpacity = state.night.backgroundImageOpacity,
+                backgroundImageBlur = state.night.backgroundImageBlur,
+            ),
+        )
+    }
+
+    /**
      * 颜色选择器被取消。
      *
-     * 这里**不能**像其它页那样只写 no-op：[pendingColorKey] 是实例字段，
-     * 用户取消后不清理，残留的 key 会让下一次颜色回调写到上一个字段上。
+     * 这里**不能**像其它页那样只写 no-op：[pendingColorKey] / [pendingSeedPick] 是实例字段，
+     * 用户取消后不清理，残留值会让下一次颜色回调写到上一个字段或误当成主题色。
      */
     override fun onDialogDismissed(dialogId: Int) {
-        if (dialogId == COLOR_DIALOG_ID) pendingColorKey = null
-    }
-
-    /** 顶栏「恢复默认」图标：只登记确认框意图，不动草稿 */
-    private fun confirmReset() {
-        state = state.copy(dialog = ThemeTokensDialog.ConfirmReset)
-    }
-
-    /**
-     * 顶栏删除图标：只登记确认框意图。
-     *
-     * 删除入口原在「编辑应用主题」页，那页删掉后落到本页顶栏——这里只删主题本身，
-     * 不连带删除任何组件（组件引用已随那页一并移除）。内置默认主题没有这个入口。
-     */
-    private fun confirmDelete() {
-        val item = config ?: return
-        if (item.id == ApplicationThemeManager.builtinThemeId) return
-        state = state.copy(dialog = ThemeTokensDialog.ConfirmDelete)
+        if (dialogId == COLOR_DIALOG_ID) {
+            pendingColorKey = null
+            pendingSeedPick = false
+        }
     }
 
     /**
-     * 真正执行重置：把当前模式（日/夜）的草稿恢复为进入编辑器时的 M3 角色色，而非清空。
-     * 主题没带对应模式时回落到空白角色集，由官方 M3 基线补齐未指定角色。
+     * 真正执行重置：把当前模式（日 / 夜）的草稿恢复为 M3 默认基线配色，而非清空。
      */
     private fun resetDraft() {
         state = state.copy(dialog = null).let {
             if (it.isNight) {
-                it.copy(night = config?.nightM3Roles?.copy() ?: M3ThemeRoles())
+                it.copy(night = M3ThemeRoles.baselineDark)
             } else {
-                it.copy(day = config?.dayM3Roles?.copy() ?: M3ThemeRoles())
+                it.copy(day = M3ThemeRoles.baselineLight)
             }
         }
-    }
-
-    /** 真正执行删除主题 */
-    private fun deleteTheme() {
-        val item = config ?: return
-        state = state.copy(dialog = null)
-        ApplicationThemeManager.delete(this, item.id)
-        toastOnUi(R.string.success)
-        finish()
     }
 
     private fun save() {
-        val item = config ?: return
-        val name = state.name.trim()
-        // 名称为空时直接提示：`replace` 内部 require 名称非空，抛出去只是个笼统的错误
-        if (name.isBlank()) {
-            toastOnUi(R.string.app_theme_name_invalid)
-            return
-        }
         runCatching {
-            ApplicationThemeManager.replace(
-                item.copy(
-                    name = name,
-                    author = state.author.trim(),
-                    dayM3Roles = state.day,
-                    nightM3Roles = state.night,
-                    updatedAt = System.currentTimeMillis(),
-                ),
-            )
+            M3ThemeStore.save(state.day, state.night)
         }.onSuccess {
-            // 被编辑的正是当前应用主题时，补写壁纸偏好并重建：
-            // replace() 只落主题配置，而取图（ActivityBackgroundPipeline / ThemeConfig）
+            // 补写壁纸偏好并重建：取图（ActivityBackgroundPipeline / ThemeConfig）
             // 只读 PreferKey.bgImage*，不同步的话编辑过的壁纸不会被加载；
             // 同时 appM3Roles() 也用偏好覆盖 backgroundImagePath，取色链路同样需要新值。
-            if (ApplicationThemeManager.currentId(this@ThemeTokensEditActivity) == item.id) {
-                putPrefString(PreferKey.bgImage, state.day.backgroundImagePath)
-                putPrefString(PreferKey.bgImageN, state.night.backgroundImagePath)
-                putPrefString(PreferKey.bgImageFit, state.day.backgroundImageFit ?: "")
-                putPrefString(PreferKey.bgImageFitN, state.night.backgroundImageFit ?: "")
-                ThemeConfig.notifyRecreate()
-            }
+            putPrefString(PreferKey.bgImage, state.day.backgroundImagePath)
+            putPrefString(PreferKey.bgImageN, state.night.backgroundImagePath)
+            putPrefString(PreferKey.bgImageFit, state.day.backgroundImageFit ?: "")
+            putPrefString(PreferKey.bgImageFitN, state.night.backgroundImageFit ?: "")
+            ThemeConfig.notifyRecreate()
             // 配置与偏好都已落盘后再清理被移除的壁纸文件，引用检查才读得到最新状态
             cleanupClearedImages()
             toastOnUi(R.string.success)
@@ -338,9 +330,6 @@ class ThemeTokensEditActivity :
     }
 
     companion object {
-        /** 复用应用主题编辑页的 extra，两个页面跳转参数一致 */
-        const val EXTRA_ID = "applicationThemeId"
-
         /** 颜色选择器只有一个调用点，dialogId 给个固定值即可 */
         private const val COLOR_DIALOG_ID = 1
 

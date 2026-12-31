@@ -1,7 +1,7 @@
 # Compose UI 规范 — 主题与样式
 
 > **定位**：本文规定 Compose 界面的主题与样式口径——取色、尺寸、图片、字体、文案、动画、顶栏、主题切换、点击反馈、墨水屏、列表与弹层。组件选型与 M3 用法见 [material3.md](./material3.md)，目录分层见 [structure.md](./structure.md)。
-> **现行口径（2026-12-15 起）**：业务直用 Material 3。配色取 `MaterialTheme.colorScheme`（由应用主题的 M3 角色色生成），排版取 `MaterialTheme.typography`，形状取 `MaterialTheme.shapes`。`Sh*` 自绘层与 `AppColorTokens` / `LocalAppColorTokens` 已整体删除，本文不再描述它们的用法。
+> **现行口径（2026-12-15 起）**：业务直用 Material 3。配色取 `MaterialTheme.colorScheme`（由主题配色的主题色 seed 自动衍生的 M3 角色色生成，可逐项微调），排版取 `MaterialTheme.typography`，形状取 `MaterialTheme.shapes`。`Sh*` 自绘层与 `AppColorTokens` / `LocalAppColorTokens` 已整体删除，本文不再描述它们的用法。
 > **生效范围与执行方式**见 [README.md](./README.md)；老代码迁移对照见 [migration-review.md](./migration-review.md)。历史迁移过程与一次性方案归 [`docs/archive/`](../../archive/)，不在本文维护。
 > **最后更新**：2026-12-22（按当前代码重写：剔除已删的 Sh*/token 体系与历史批次记录，动画档位对齐 M3 MotionTokens）
 
@@ -16,7 +16,7 @@
 - **语义色**（success / warning / info / special）走 `CommonPageColors.kt` 的 `pageSuccessColor()` / `pageWarningColor()` / `pageInfoColor()` / `pageSpecialColor()`；页面内需要新语义色时先在该文件加一档，不要在调用点写色值。
 - **容器色**走 `CommonPageColors.kt` 的语义函数（见 §7.15），不自行拼 `alpha` 透明色。
 - **弹窗内容限高**：`AlertDialog` 的 `text` 槽本身不滚动；放 `Markdown` / `LazyColumn` 时只用 `heightIn(max = …)` 限高，禁止再套 `verticalScroll`——外层滚动给内层列表无限高度约束，会抛 `IllegalStateException`。
-- **View 侧**：取色走 `ApplicationThemeManager.appColorScheme()` / `AppThemeColors`（折算 `@ColorInt`），阅读浮层走 `readMenuColorScheme()`；两侧与 Compose 同源，不各取各的。
+- **View 侧**：取色走 `M3ThemeStore.appColorScheme()` / `AppThemeColors`（折算 `@ColorInt`），阅读浮层走 `readMenuColorScheme()`；两侧与 Compose 同源，不各取各的。
 
 ### 7.2 魔法数字
 
