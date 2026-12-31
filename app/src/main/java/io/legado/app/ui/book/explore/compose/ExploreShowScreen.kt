@@ -24,6 +24,7 @@ import io.legado.app.data.entities.SearchBook
 import io.legado.app.domain.model.BookShelfState
 import io.legado.app.ui.shwidget.BlockProgressChip
 import io.legado.app.ui.theme.AppDimens
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.CategoryTabs
 import io.legado.app.ui.shwidget.BookBottomSheet
 import androidx.compose.material3.Icon
@@ -35,12 +36,8 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Checkbox
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.unit.dp
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.GridView
-import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.TopAppBarDefaults
 
 /**
@@ -149,7 +146,7 @@ private fun ExploreShowTopBar(
         modifier = modifier,
         navigationIcon = {
             IconButton(onClick = actions.onBackClick) {
-                Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
             }
         },
         actions = {
@@ -159,7 +156,7 @@ private fun ExploreShowTopBar(
                         controller.selectColumnCount(it)
                     }
                 }) {
-                    Icon(imageVector = Icons.Outlined.GridView, contentDescription = stringResource(R.string.select_column_count))
+                    Icon(imageVector = MsIcons.GridView, contentDescription = stringResource(R.string.select_column_count))
                 }
             }
             TextButton(onClick = {
@@ -167,7 +164,7 @@ private fun ExploreShowTopBar(
             }, modifier = Modifier.height(36.dp)) { Text(text = stringResource(R.string.menu_page, controller.currentPage)) }
             Box {
                 IconButton(onClick = { showOverflowMenu = true }) {
-                    Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                    Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more))
                 }
                 DropdownMenu(expanded = showOverflowMenu, onDismissRequest = { showOverflowMenu = false }) {
                     DropdownMenuItem(onClick = actions.onAddAllToShelfClick, text = { Text(text = stringResource(R.string.add_all_to_shelf)) })

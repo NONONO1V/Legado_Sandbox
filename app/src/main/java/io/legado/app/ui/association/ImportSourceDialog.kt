@@ -4,7 +4,6 @@ package io.legado.app.ui.association
 import androidx.compose.material3.ExperimentalMaterial3Api
 
 import androidx.compose.material3.FilterChip
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -40,20 +39,18 @@ import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Button
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Input
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.GpsFixed
 import androidx.compose.material3.TopAppBar
 
 /** 列表区高度上限：条目少时窗口只有内容那么高，条目多时到这里停住并开始滚动 */
@@ -175,7 +172,7 @@ fun ImportSourceDialog(
             title = { Text(text = title, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
             navigationIcon = {
                 IconButton(onClick = onDismiss) {
-                    Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                    Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.close))
                 }
             },
             actions = { titleActions?.invoke() },
@@ -188,7 +185,7 @@ fun ImportSourceDialog(
                 .heightIn(min = 120.dp, max = ImportListMaxHeight),
         ) {
             when {
-                loading -> CircularProgressIndicator(
+                loading -> AppLoadingIndicator(
                     modifier = Modifier
                         .align(Alignment.Center)
                         .padding(AppSpacing.xl),
@@ -277,7 +274,7 @@ private fun ImportSourceItemRow(
         }
         if (row.canLocate && onLocate != null) {
             IconButton(onClick = { onLocate(index) }) {
-                Icon(imageVector = Icons.Outlined.GpsFixed, contentDescription = stringResource(R.string.enable_locate), modifier = Modifier.size(AppIcons.md))
+                Icon(imageVector = MsIcons.GpsFixed, contentDescription = stringResource(R.string.enable_locate), modifier = Modifier.size(AppIcons.md))
             }
         }
         TextButton(onClick = { onOpen(index) }, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.open)) }
@@ -309,7 +306,7 @@ private fun ImportSourceFooter(
             text = selectText,
             style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface).copy(color = MaterialTheme.colorScheme.primary),
             modifier = Modifier
-                .clip(RoundedCornerShape(appRadius()))
+                .clip(RoundedCornerShape(12.dp))
                 .clickable(
                     interactionSource = null,
                     indication = ripple(color = MaterialTheme.colorScheme.primary),
@@ -322,7 +319,7 @@ private fun ImportSourceFooter(
         TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.cancel)) }
         Spacer(modifier = Modifier.width(AppSpacing.sm))
         if (confirming) {
-            CircularProgressIndicator(modifier = Modifier.padding(horizontal = AppSpacing.md).size(AppIcons.md))
+            AppLoadingIndicator(modifier = Modifier.padding(horizontal = AppSpacing.md).size(AppIcons.md))
         } else {
             Button(onClick = onConfirm) { Text(text = stringResource(R.string.confirm)) }
         }

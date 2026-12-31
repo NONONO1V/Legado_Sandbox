@@ -1,6 +1,5 @@
 package io.legado.app.ui.config
 
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -43,6 +42,7 @@ import io.legado.app.R
 import io.legado.app.help.config.BubblePackageManager
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.theme.MsIcons
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayInputStream
@@ -71,14 +71,6 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.CheckBox
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.Help
 import androidx.compose.material3.ripple
 
 /** 编辑表单里四个颜色槽的目标标识，回传给宿主去弹对应的取色器 */
@@ -175,7 +167,7 @@ fun BubbleManageScreen(
                         }
                     }) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
+                            imageVector = MsIcons.ArrowBack,
                             contentDescription = stringResource(R.string.back),
                         )
                     }
@@ -183,20 +175,20 @@ fun BubbleManageScreen(
                 actions = {
                     if (state.multiSelect) {
                         IconButton(onClick = { onAction(BubbleManageAction.SelectAllOrClear) }) {
-                            Icon(imageVector = Icons.Outlined.CheckBox, contentDescription = stringResource(R.string.select_all))
+                            Icon(imageVector = MsIcons.CheckBox, contentDescription = stringResource(R.string.select_all))
                         }
                         IconButton(onClick = { onAction(BubbleManageAction.ToTopSelected) }) {
-                            Icon(imageVector = Icons.Outlined.ExpandLess, contentDescription = stringResource(R.string.to_top))
+                            Icon(imageVector = MsIcons.ExpandLess, contentDescription = stringResource(R.string.to_top))
                         }
                         IconButton(onClick = { onAction(BubbleManageAction.ExportSelected) }) {
-                            Icon(imageVector = Icons.Outlined.Download, contentDescription = stringResource(R.string.export_str))
+                            Icon(imageVector = MsIcons.Download, contentDescription = stringResource(R.string.export_str))
                         }
                         IconButton(onClick = { onAction(BubbleManageAction.RequestDeleteSelected) }) {
-                            Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.delete))
+                            Icon(imageVector = MsIcons.Delete, contentDescription = stringResource(R.string.delete))
                         }
                     } else {
                         IconButton(onClick = { onAction(BubbleManageAction.Help) }) {
-                            Icon(imageVector = Icons.Outlined.Help, contentDescription = stringResource(R.string.help))
+                            Icon(imageVector = MsIcons.Help, contentDescription = stringResource(R.string.help))
                         }
                     }
                 },
@@ -387,7 +379,7 @@ private fun BubbleItem(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .combinedClickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),
@@ -410,7 +402,7 @@ private fun BubbleItem(
             Box(
                 modifier = Modifier
                     .size(56.dp)
-                    .clip(RoundedCornerShape(appRadius()))
+                    .clip(RoundedCornerShape(12.dp))
                     .background(MaterialTheme.colorScheme.secondaryContainer),
                 contentAlignment = Alignment.Center,
             ) {
@@ -529,7 +521,7 @@ private fun BubbleEditDialog(
                     title = stringResource(R.string.bubble_svg_edit_title),
                     subtitle = stringResource(R.string.bubble_svg_edit_hint),
                     trailing = {
-                        Icon(imageVector = Icons.Outlined.Edit, contentDescription = null, modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Icon(imageVector = MsIcons.Edit, contentDescription = null, modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     },
                     onClick = onSvgEdit,
                 )
@@ -569,7 +561,7 @@ private fun BubbleEditItem(
         },
         trailingContent = trailing,
         colors = ListItemDefaults.colors(containerColor = androidx.compose.ui.graphics.Color.Transparent),
-        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = onClick),
+        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = onClick),
     )
 }
 

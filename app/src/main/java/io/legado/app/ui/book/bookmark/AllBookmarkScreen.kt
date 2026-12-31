@@ -9,7 +9,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -44,6 +43,7 @@ import androidx.compose.material3.ripple
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.AppSearchBar
 import io.legado.app.ui.widget.components.navigationBarBottomInset
 import androidx.compose.material3.MaterialTheme
@@ -53,14 +53,9 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.ChevronRight
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.ui.unit.dp
 
 /**
  * 所有书签。
@@ -132,7 +127,7 @@ fun AllBookmarkScreen(
                     title = { Text(text = stringResource(R.string.all_bookmark), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                     navigationIcon = {
                         IconButton(onClick = onBackClick) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                            Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                         }
                     },
                     actions = {
@@ -141,9 +136,9 @@ fun AllBookmarkScreen(
                         }) {
                             Icon(
                                 imageVector = if (allCollapsed) {
-                                    Icons.Outlined.ExpandLess
+                                    MsIcons.ExpandLess
                                 } else {
-                                    Icons.Outlined.ExpandMore
+                                    MsIcons.ExpandMore
                                 },
                                 contentDescription = stringResource(
                                     if (allCollapsed) R.string.expand_all else R.string.collapse_all,
@@ -152,7 +147,7 @@ fun AllBookmarkScreen(
                         }
                         Box {
                             IconButton(onClick = { menuExpanded = true }) {
-                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                                Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more))
                             }
                             BookmarkOverflowMenu(
                                 expanded = menuExpanded,
@@ -313,7 +308,7 @@ private fun BookmarkGroupHeader(
             .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.sm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(imageVector = if (collapsed) Icons.Outlined.ChevronRight else Icons.Outlined.ExpandMore, contentDescription = null, modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        Icon(imageVector = if (collapsed) MsIcons.ChevronRight else MsIcons.ExpandMore, contentDescription = null, modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(modifier = Modifier.width(AppSpacing.sm))
         Text(
             text = title,
@@ -347,7 +342,7 @@ fun BookmarkItem(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .combinedClickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),

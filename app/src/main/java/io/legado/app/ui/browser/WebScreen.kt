@@ -29,6 +29,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.viewinterop.AndroidView
 import io.legado.app.R
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3ChoiceDialog
 import io.legado.app.ui.widget.components.M3Input
 import io.legado.app.ui.theme.LocalAppFonts
@@ -45,12 +46,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Checkbox
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 
@@ -88,7 +83,7 @@ fun WebScreen(
                         },
                         navigationIcon = {
                             IconButton(onClick = actions.onBack) {
-                                Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                                Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                             }
                         },
                         actions = {
@@ -124,17 +119,17 @@ private fun WebTopBarActions(
 ) {
     var overflowExpanded by remember { mutableStateOf(false) }
     IconButton(onClick = actions.onRefresh) {
-        Icon(imageVector = Icons.Outlined.Refresh, contentDescription = stringResource(R.string.refresh))
+        Icon(imageVector = MsIcons.Refresh, contentDescription = stringResource(R.string.refresh))
     }
     IconButton(onClick = actions.onQueryContent) {
-        Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.query_content))
+        Icon(imageVector = MsIcons.Search, contentDescription = stringResource(R.string.query_content))
     }
     IconButton(onClick = actions.onConfirm) {
-        Icon(imageVector = Icons.Outlined.Check, contentDescription = stringResource(R.string.confirm))
+        Icon(imageVector = MsIcons.Check, contentDescription = stringResource(R.string.confirm))
     }
     Box {
         IconButton(onClick = { overflowExpanded = true }) {
-            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu))
+            Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more_menu))
         }
         DropdownMenu(expanded = overflowExpanded, onDismissRequest = { overflowExpanded = false }) {
             DropdownMenuItem(onClick = actions.onOpenInBrowser, text = { Text(text = stringResource(R.string.open_in_browser)) })

@@ -51,12 +51,12 @@ import androidx.compose.material3.ripple
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.AppSearchBar
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import kotlinx.coroutines.launch
 import androidx.compose.material3.MaterialTheme
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.material3.Icon
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.DropdownMenu
@@ -65,12 +65,6 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.CheckBoxOutlineBlank
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 
@@ -140,13 +134,13 @@ fun SearchContentScreen(
                     title = { Text(text = stringResource(R.string.search), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                     navigationIcon = {
                         IconButton(onClick = actions.onBack) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                            Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                         }
                     },
                     actions = {
                         Box {
                             IconButton(onClick = { menuExpanded = true }) {
-                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu))
+                                Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more_menu))
                             }
                             DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
                                 DropdownMenuItem(text = { Text(stringResource(R.string.replace)) }, leadingIcon = { Checkbox(checked = state.replaceEnabled, onCheckedChange = null) }, onClick = { actions.onToggleReplace() })
@@ -199,7 +193,7 @@ fun SearchContentScreen(
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier
                             .weight(1f)
-                            .clip(RoundedCornerShape(appRadius()))
+                            .clip(RoundedCornerShape(12.dp))
                             .clickable(
                                 interactionSource = null,
                                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),
@@ -209,11 +203,11 @@ fun SearchContentScreen(
                     )
                     if (state.searching) {
                         IconButton(onClick = actions.onCancelSearch) {
-                            Icon(imageVector = Icons.Outlined.CheckBoxOutlineBlank, contentDescription = stringResource(R.string.stop), modifier = Modifier.size(18.dp))
+                            Icon(imageVector = MsIcons.CheckBoxOutlineBlank, contentDescription = stringResource(R.string.stop), modifier = Modifier.size(18.dp))
                         }
                     }
                     IconButton(onClick = { scope.launch { listState.scrollToItem(0) } }) {
-                        Icon(imageVector = Icons.Outlined.ExpandLess, contentDescription = stringResource(R.string.go_to_top), modifier = Modifier.size(20.dp))
+                        Icon(imageVector = MsIcons.ExpandLess, contentDescription = stringResource(R.string.go_to_top), modifier = Modifier.size(20.dp))
                     }
                     IconButton(onClick = {
                         scope.launch {
@@ -222,7 +216,7 @@ fun SearchContentScreen(
                             }
                         }
                     }) {
-                        Icon(imageVector = Icons.Outlined.ExpandMore, contentDescription = stringResource(R.string.go_to_bottom), modifier = Modifier.size(20.dp))
+                        Icon(imageVector = MsIcons.ExpandMore, contentDescription = stringResource(R.string.go_to_bottom), modifier = Modifier.size(20.dp))
                     }
                 }
             }
@@ -248,7 +242,7 @@ fun SearchContentScreen(
                 }
             }
             if (!state.loaded && state.results.isEmpty()) {
-                CircularProgressIndicator()
+                AppLoadingIndicator()
             } else if (state.searched && !state.searching && state.results.isEmpty()) {
                 run {
                     val emptyModifier: Modifier = Modifier
@@ -313,7 +307,7 @@ private fun SearchResultRow(
         ),
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),

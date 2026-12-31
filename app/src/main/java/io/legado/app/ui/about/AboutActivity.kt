@@ -21,15 +21,12 @@ import androidx.compose.ui.text.withStyle
 import io.legado.app.R
 import io.legado.app.base.BaseComposeActivity
 import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.openUrl
 import io.legado.app.utils.share
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.Star
-import androidx.compose.material.icons.outlined.Upload
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.Card
@@ -68,15 +65,15 @@ private fun AboutScreen(
             title = { Text(text = stringResource(R.string.about), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
             navigationIcon = {
                 IconButton(onClick = onBackClick) {
-                    Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                    Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                 }
             },
             actions = {
                 IconButton(onClick = onShareClick) {
-                    Icon(imageVector = Icons.Outlined.Upload, contentDescription = stringResource(R.string.share))
+                    Icon(imageVector = MsIcons.Upload, contentDescription = stringResource(R.string.share))
                 }
                 IconButton(onClick = onScoringClick) {
-                    Icon(imageVector = Icons.Outlined.Star, contentDescription = stringResource(R.string.scoring))
+                    Icon(imageVector = MsIcons.Star, contentDescription = stringResource(R.string.scoring))
                 }
             },
         )

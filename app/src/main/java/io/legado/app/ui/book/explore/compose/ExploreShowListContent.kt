@@ -81,27 +81,37 @@ fun ExploreShowListContent(
 ) {
     val extraBottomPadding = bottomBarPadding
     Box(modifier.fillMaxSize()) {
-        when (controller.layoutMode) {
-            EXPLORE_LAYOUT_WATERFALL -> ExploreShowStaggeredContent(
-                controller,
-                onShowBookInfo,
-                onBookLongClick,
-                extraBottomPadding,
+        val showSkeleton = controller.books.isEmpty() && controller.footer.isLoading
+        if (showSkeleton) {
+            // 首屏加载中：铺与当前布局同形的骨架，替代「空列表 + 底部小转圈」
+            ExploreShowSkeleton(
+                layoutMode = controller.layoutMode,
+                columnCount = controller.effectiveColumnCount(),
+                bottomInset = maxOf(navigationBarBottomInset, extraBottomPadding),
             )
+        } else {
+            when (controller.layoutMode) {
+                EXPLORE_LAYOUT_WATERFALL -> ExploreShowStaggeredContent(
+                    controller,
+                    onShowBookInfo,
+                    onBookLongClick,
+                    extraBottomPadding,
+                )
 
-            EXPLORE_LAYOUT_GRID -> ExploreShowLazyGrid(
-                controller,
-                onShowBookInfo,
-                onBookLongClick,
-                extraBottomPadding,
-            )
+                EXPLORE_LAYOUT_GRID -> ExploreShowLazyGrid(
+                    controller,
+                    onShowBookInfo,
+                    onBookLongClick,
+                    extraBottomPadding,
+                )
 
-            else -> ExploreShowLazyList(
-                controller,
-                onShowBookInfo,
-                onBookLongClick,
-                extraBottomPadding,
-            )
+                else -> ExploreShowLazyList(
+                    controller,
+                    onShowBookInfo,
+                    onBookLongClick,
+                    extraBottomPadding,
+                )
+            }
         }
         // 空态叠在列表之上居中显示：列表照常组合，左右滑切分类的手势不丢
         if (controller.showsEmptyPlaceholder()) {

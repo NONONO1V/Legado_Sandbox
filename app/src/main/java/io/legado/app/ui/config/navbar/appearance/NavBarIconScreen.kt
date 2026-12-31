@@ -3,7 +3,6 @@
 package io.legado.app.ui.config.navbar.appearance
 import androidx.compose.material3.ExperimentalMaterial3Api
 
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -34,6 +33,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.legado.app.R
 import io.legado.app.help.config.NavigationBarConfig
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3ChoiceDialog
 import androidx.compose.material3.ripple
 import io.legado.app.ui.theme.AppIcons
@@ -43,8 +43,6 @@ import io.legado.app.ui.widget.components.AppDrawablePainter
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.Card
@@ -116,7 +114,7 @@ fun NavBarIconScreen(
             title = { Text(text = stringResource(R.string.nav_bar_icon), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
             navigationIcon = {
                 IconButton(onClick = onBack) {
-                    Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                    Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                 }
             },
         )
@@ -221,8 +219,9 @@ fun NavBarIconScreen(
  * 预览走 `NavigationBarConfig.customIconDrawable`——它认 SVG、带解码缓存、并按墨水屏转灰阶，
  * 与底栏实际渲染同一口径；这里只负责把 Drawable 画进 Compose。
  *
- * 未设自定义图标时返回 null，此时改画 [navItemIcon] 的 lucide 矢量——那正是底栏在同样
- * 条件下实际画的图标，所以槽位既不会空着，也不会出现「预览一套、底栏另一套」。
+ * 未设自定义图标时返回 null，此时改画 [NavItemAnimatedIcon] 的 Material Symbols 图标
+ * （选中槽位取填充态、常规槽位取描边态）——那正是底栏在同样条件下实际画的图标，
+ * 所以槽位既不会空着，也不会出现「预览一套、底栏另一套」。
  */
 @Composable
 private fun NavBarIconSlot(
@@ -235,7 +234,7 @@ private fun NavBarIconSlot(
     val drawable = remember(config, item, selected) {
         config?.let { NavigationBarConfig.customIconDrawable(context, it, item, selected) }
     }
-    val shape = RoundedCornerShape(appRadius())
+    val shape = RoundedCornerShape(12.dp)
     Box(
         modifier = Modifier
             .size(44.dp)
@@ -258,10 +257,11 @@ private fun NavBarIconSlot(
                 modifier = Modifier.size(AppIcons.md),
             )
         } else {
-            // 没设自定义图标时画底栏真正用的 lucide 图标，而不是另画一套内置素材：
-            // 槽位展示的默认图标必须与用户在主界面看到的完全一致。
-            Icon(
-                imageVector = navItemIcon(item.key),
+            // 没设自定义图标时画底栏真正用的 Material Symbols 图标（选中取填充态、未选中取描边态），
+            // 而不是另画一套内置素材：槽位展示的默认图标必须与用户在主界面看到的完全一致。
+            NavItemAnimatedIcon(
+                key = item.key,
+                selected = selected,
                 contentDescription = stringResource(
                     if (selected) R.string.navigation_icon_selected else R.string.navigation_icon_normal,
                 ),

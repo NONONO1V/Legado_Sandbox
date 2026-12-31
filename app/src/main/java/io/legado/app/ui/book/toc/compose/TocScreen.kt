@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import io.legado.app.R
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.theme.pageAccentColor
 import io.legado.app.ui.widget.components.AppSearchBar
 import kotlinx.coroutines.launch
@@ -28,8 +29,6 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.TabRowDefaults
 import androidx.compose.material3.TopAppBarDefaults
 
@@ -113,7 +112,7 @@ fun TocScreen(
                     },
                     navigationIcon = {
                         IconButton(onClick = actions.onBackClick) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                            Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                         }
                     },
                     actions = {

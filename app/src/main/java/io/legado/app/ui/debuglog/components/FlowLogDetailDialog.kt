@@ -1,5 +1,4 @@
 package io.legado.app.ui.debuglog.components
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.ui.draw.clip
 import androidx.compose.material3.ripple
 import io.legado.app.ui.theme.LocalAppFonts
@@ -54,6 +53,7 @@ import io.legado.app.model.debug.highlightText
 import io.legado.app.data.entities.Book
 import io.legado.app.data.entities.BookChapter
 import io.legado.app.data.entities.BookSource
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.toastOnUi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
@@ -62,16 +62,6 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowForward
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Code
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Extension
-import androidx.compose.material.icons.outlined.Groups
-import androidx.compose.material.icons.outlined.Public
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import io.legado.app.ui.theme.AppSpacing
@@ -131,10 +121,10 @@ fun FlowLogDetailDialog(
 
                             Row {
                                 IconButton(onClick = { showSearch = !showSearch }) {
-                                    Icon(imageVector = Icons.Outlined.Search, contentDescription = "查找", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Icon(imageVector = MsIcons.Search, contentDescription = "查找", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                                 IconButton(onClick = onDismiss) {
-                                    Icon(imageVector = Icons.Outlined.Close, contentDescription = "关闭", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Icon(imageVector = MsIcons.Close, contentDescription = "关闭", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                             }
                         }
@@ -152,11 +142,11 @@ fun FlowLogDetailDialog(
                                     .fillMaxWidth()
                                     .padding(horizontal = 16.dp, vertical = 8.dp),
                                 singleLine = true, keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = {}), leadingIcon = {
-                                    Icon(imageVector = Icons.Outlined.Search, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Icon(imageVector = MsIcons.Search, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }, trailingIcon = {
                                     if (searchQuery.isNotEmpty()) {
                                         IconButton(onClick = { searchQuery = "" }) {
-                                            Icon(imageVector = Icons.Outlined.Close, contentDescription = "清除", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                            Icon(imageVector = MsIcons.Close, contentDescription = "清除", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                                         }
                                     }
                                 }, placeholder = { Text(text = "在日志中查找...") },
@@ -198,7 +188,7 @@ fun FlowLogDetailDialog(
                                         .fillMaxWidth()
                                         .background(
                                             color = MaterialTheme.colorScheme.surfaceVariant,
-                                            shape = RoundedCornerShape(appRadius()),
+                                            shape = RoundedCornerShape(12.dp),
                                         ),
                                 ) {
                                     Text(
@@ -363,7 +353,7 @@ fun FlowLogDetailDialog(
                                             .horizontalScroll(rememberScrollState())
                                             .background(
                                                 color = MaterialTheme.colorScheme.error.copy(alpha = 0.3f),
-                                                shape = RoundedCornerShape(appRadius()),
+                                                shape = RoundedCornerShape(12.dp),
                                             ),
                                     ) {
                                         Text(
@@ -405,7 +395,7 @@ fun FlowLogDetailDialog(
                             Button(
                                 onClick = onCopy,
                             ) {
-                                Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Icon(imageVector = MsIcons.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(AppSpacing.xs))
                                 Text(text = "复制全部", maxLines = 1)
                             }
@@ -463,7 +453,7 @@ private fun RuleExecutionNodeView(
                 } else {
                     MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
                 },
-                shape = RoundedCornerShape(appRadius()),
+                shape = RoundedCornerShape(12.dp),
             ),
     ) {
         Column(modifier = Modifier.padding(8.dp)) {
@@ -626,7 +616,7 @@ private fun JsExecutionView(
                 .horizontalScroll(rememberScrollState())
                 .background(
                     color = MaterialTheme.colorScheme.surfaceVariant,
-                    shape = RoundedCornerShape(appRadius()),
+                    shape = RoundedCornerShape(12.dp),
                 ),
         ) {
             Text(
@@ -655,7 +645,7 @@ private fun JsExecutionView(
                 .fillMaxWidth()
                 .background(
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-                    shape = RoundedCornerShape(appRadius()),
+                    shape = RoundedCornerShape(12.dp),
                 ),
         ) {
             Column(modifier = Modifier.padding(8.dp)) {
@@ -705,7 +695,7 @@ private fun JsExecutionView(
                     .horizontalScroll(rememberScrollState())
                     .background(
                         color = MaterialTheme.colorScheme.primary.copy(alpha = 0.3f),
-                        shape = RoundedCornerShape(appRadius()),
+                        shape = RoundedCornerShape(12.dp),
                     ),
             ) {
                 Text(
@@ -735,7 +725,7 @@ private fun JsExecutionView(
                     .fillMaxWidth()
                     .background(
                         color = MaterialTheme.colorScheme.error.copy(alpha = 0.3f),
-                        shape = RoundedCornerShape(appRadius()),
+                        shape = RoundedCornerShape(12.dp),
                     ),
             ) {
                 Text(
@@ -811,7 +801,7 @@ private fun DetailSection(
             .fillMaxWidth()
             .background(
                 color = MaterialTheme.colorScheme.surfaceVariant,
-                shape = RoundedCornerShape(appRadius()),
+                shape = RoundedCornerShape(12.dp),
             ),
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
@@ -869,7 +859,7 @@ private fun DetailRow(
                         Modifier
                     },
                 )
-                .clip(RoundedCornerShape(appRadius()))
+                .clip(RoundedCornerShape(12.dp))
                 .combinedClickable(
                     interactionSource = null,
                     indication = ripple(color = MaterialTheme.colorScheme.onSurface),
@@ -897,12 +887,12 @@ private fun getStageColor(stage: FlowStage) = when (stage) {
 
 @Composable
 private fun getStageIcon(stage: FlowStage) = when (stage) {
-    FlowStage.NETWORK -> Icons.Outlined.Public
-    FlowStage.PARSE -> Icons.Outlined.Code
-    FlowStage.EXTRACT -> Icons.Outlined.Extension
-    FlowStage.REPLACE -> Icons.Outlined.SwapHoriz
-    FlowStage.VARIABLE -> Icons.Outlined.Groups
-    FlowStage.DATA_FLOW -> Icons.AutoMirrored.Outlined.ArrowForward
+    FlowStage.NETWORK -> MsIcons.Public
+    FlowStage.PARSE -> MsIcons.Code
+    FlowStage.EXTRACT -> MsIcons.Extension
+    FlowStage.REPLACE -> MsIcons.SwapHoriz
+    FlowStage.VARIABLE -> MsIcons.Groups
+    FlowStage.DATA_FLOW -> MsIcons.ArrowForward
 }
 
 @Composable
@@ -1008,7 +998,7 @@ private fun VariableOperationItem(
                     VariableOperationType.WRITE -> MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)
                     VariableOperationType.DELETE -> MaterialTheme.colorScheme.error.copy(alpha = 0.3f)
                 },
-                shape = RoundedCornerShape(appRadius()),
+                shape = RoundedCornerShape(12.dp),
             ),
     ) {
         Column(modifier = Modifier.padding(8.dp)) {
@@ -1150,7 +1140,7 @@ private fun StageDataFlowView(
             .fillMaxWidth()
             .background(
                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-                shape = RoundedCornerShape(appRadius()),
+                shape = RoundedCornerShape(12.dp),
             ),
     ) {
         Column(modifier = Modifier.padding(8.dp)) {

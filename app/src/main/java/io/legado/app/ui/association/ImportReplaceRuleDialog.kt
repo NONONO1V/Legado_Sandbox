@@ -12,12 +12,11 @@ import androidx.fragment.app.viewModels
 import io.legado.app.R
 import io.legado.app.data.appDb
 import io.legado.app.data.entities.ReplaceRule
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.GSON
 import io.legado.app.utils.fromJsonObject
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.MoreVert
 
 /**
  * 导入替换规则弹窗。
@@ -107,7 +106,7 @@ class ImportReplaceRuleDialog() : BaseImportSourceDialog<ReplaceRule>() {
 
         Box {
             IconButton(onClick = { menuExpanded = true }) {
-                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more))
             }
             ImportSourceOverflowMenu(
                 expanded = menuExpanded,

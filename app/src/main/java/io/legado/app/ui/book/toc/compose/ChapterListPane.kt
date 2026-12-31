@@ -3,7 +3,6 @@ package io.legado.app.ui.book.toc.compose
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -45,6 +44,7 @@ import androidx.compose.material3.ripple
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.theme.pageAccentColor
 import io.legado.app.ui.widget.components.VerticalScrollbar
 import io.legado.app.ui.widget.components.navigationBarBottomInset
@@ -54,13 +54,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ChevronRight
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.Cloud
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.Upload
 
 /**
  * 渐进加载「首查为空」时的延迟重试时长。
@@ -302,7 +295,7 @@ private fun ChapterItem(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .combinedClickable(
                 interactionSource = null,
                 indication = ripple(color = textColor),
@@ -314,7 +307,7 @@ private fun ChapterItem(
     ) {
         if (showVolumeIndicator) {
             Icon(
-                imageVector = Icons.Outlined.ChevronRight,
+                imageVector = MsIcons.ChevronRight,
                 contentDescription = null,
                 tint = textColor,
                 // 折叠 → 朝右（可以展开）；展开 → 朝下（可以收起），照旧 `rotation` 约定
@@ -325,7 +318,7 @@ private fun ChapterItem(
             )
         }
         if (chapter.isVip && !chapter.isPay) {
-            Icon(imageVector = Icons.Outlined.Lock, contentDescription = null, modifier = Modifier.padding(end = AppSpacing.sm).size(AppIcons.md), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(imageVector = MsIcons.Lock, contentDescription = null, modifier = Modifier.padding(end = AppSpacing.sm).size(AppIcons.md), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Column(modifier = Modifier.weight(1f)) {
             Text(
@@ -351,9 +344,9 @@ private fun ChapterItem(
         // 缓存标记：当前章→对勾；未缓存→云；已缓存→空位（保持行高一致）
         Box(modifier = Modifier.size(AppIcons.lg), contentAlignment = Alignment.Center) {
             when {
-                isDur -> Icon(imageVector = Icons.Outlined.Check, contentDescription = stringResource(R.string.success), modifier = Modifier.size(AppIcons.md), tint = textColor)
+                isDur -> Icon(imageVector = MsIcons.Check, contentDescription = stringResource(R.string.success), modifier = Modifier.size(AppIcons.md), tint = textColor)
 
-                !cached -> Icon(imageVector = Icons.Outlined.Cloud, contentDescription = null, modifier = Modifier.size(AppIcons.md), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                !cached -> Icon(imageVector = MsIcons.Cloud, contentDescription = null, modifier = Modifier.size(AppIcons.md), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
@@ -401,7 +394,7 @@ private fun ChapterBaseInfoBar(
                 modifier = Modifier
                     .weight(1f)
                     .height(TocBaseInfoHeight)
-                    .clip(RoundedCornerShape(appRadius()))
+                    .clip(RoundedCornerShape(12.dp))
                     .clickable(
                         interactionSource = null,
                         indication = ripple(color = MaterialTheme.colorScheme.onSurface),
@@ -421,10 +414,10 @@ private fun ChapterBaseInfoBar(
                 )
             }
             IconButton(onClick = onJumpTop) {
-                Icon(imageVector = Icons.Outlined.Upload, contentDescription = stringResource(R.string.go_to_top))
+                Icon(imageVector = MsIcons.Upload, contentDescription = stringResource(R.string.go_to_top))
             }
             IconButton(onClick = onJumpBottom) {
-                Icon(imageVector = Icons.Outlined.Download, contentDescription = stringResource(R.string.go_to_bottom))
+                Icon(imageVector = MsIcons.Download, contentDescription = stringResource(R.string.go_to_bottom))
             }
         }
     }

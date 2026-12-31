@@ -1,7 +1,6 @@
 package io.legado.app.ui.book.manga
 
 import androidx.compose.material3.FilterChip
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -45,6 +44,7 @@ import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
 import androidx.compose.material3.ripple
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import kotlin.math.roundToInt
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
@@ -57,16 +57,6 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Checkbox
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.LightMode
-import androidx.compose.material.icons.outlined.List
-import androidx.compose.material.icons.outlined.Loop
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.SaveAlt
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.Timer
 
 /**
  * 漫画菜单浮层的动作集（旧 `MangaMenu.CallBack` + `handleMangaMenuItem` 的分发）。
@@ -223,7 +213,7 @@ private fun ReadMangaMenuTopBar(
             modifier = Modifier
                 .fillMaxWidth()
                 // 旧版单击的是整条工具栏（不是只有书名那几个字）→ 打开书籍详情
-                .clip(RoundedCornerShape(appRadius()))
+                .clip(RoundedCornerShape(12.dp))
                 .clickable(
                     interactionSource = null,
                     indication = ripple(color = MaterialTheme.colorScheme.onSurface),
@@ -232,7 +222,7 @@ private fun ReadMangaMenuTopBar(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = actions.back) {
-                Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back), tint = MaterialTheme.colorScheme.onSurface)
+                Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back), tint = MaterialTheme.colorScheme.onSurface)
             }
             Text(
                 text = state.menu.bookName.ifBlank { stringResource(R.string.loading) },
@@ -248,9 +238,9 @@ private fun ReadMangaMenuTopBar(
                     .wrapContentHeight(Alignment.CenterVertically)
                     .padding(horizontal = AppSpacing.xs),
             )
-            TopBarActionButton(Icons.Outlined.Loop, R.string.change_origin, actions.changeSource)
-            TopBarActionButton(Icons.Outlined.Refresh, R.string.refresh, actions.refresh)
-            TopBarActionButton(Icons.Outlined.SaveAlt, R.string.offline_cache, actions.download)
+            TopBarActionButton(MsIcons.Loop, R.string.change_origin, actions.changeSource)
+            TopBarActionButton(MsIcons.Refresh, R.string.refresh, actions.refresh)
+            TopBarActionButton(MsIcons.Download, R.string.offline_cache, actions.download)
             MangaMenuMoreButton(state = state, actions = actions)
         }
         // 第二行（旧 titleBarAddition）：受「显示书名附加信息」开关控制；章节名为空时不占位。
@@ -279,7 +269,7 @@ private fun ReadMangaMenuTopBar(
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(appRadius()))
+                            .clip(RoundedCornerShape(12.dp))
                             .combinedClickable(
                                 interactionSource = null,
                                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),
@@ -299,7 +289,7 @@ private fun ReadMangaMenuTopBar(
                             // 旧版链接与章节名挂同一对手势
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(appRadius()))
+                                .clip(RoundedCornerShape(12.dp))
                                 .combinedClickable(
                                     interactionSource = null,
                                     indication = ripple(color = MaterialTheme.colorScheme.onSurface),
@@ -341,7 +331,7 @@ private fun MangaMenuMoreButton(
 ) {
     Box {
         IconButton(onClick = { actions.setOverflowOpen(true) }) {
-            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu), tint = MaterialTheme.colorScheme.onSurface)
+            Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more_menu), tint = MaterialTheme.colorScheme.onSurface)
         }
         MangaMenuOverflow(state = state, actions = actions)
     }
@@ -416,8 +406,8 @@ private fun ReadMangaMenuBottomPanel(
             .fillMaxWidth()
             .clip(
                 RoundedCornerShape(
-                    topStart = appRadius(),
-                    topEnd = appRadius(),
+                    topStart = 12.dp,
+                    topEnd = 12.dp,
                 ),
             )
             .background(MaterialTheme.colorScheme.background)
@@ -459,26 +449,26 @@ private fun ReadMangaMenuBottomPanel(
             horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs),
         ) {
             MenuActionItem(
-                icon = Icons.Outlined.List,
+                icon = MsIcons.List,
                 label = stringResource(R.string.chapter_list),
                 modifier = Modifier.weight(1f),
                 onClick = actions.openChapterList,
             )
             MenuActionItem(
-                icon = Icons.Outlined.Timer,
+                icon = MsIcons.Timer,
                 label = stringResource(R.string.manga_menu_auto),
                 active = state.menu.autoScrollPage || state.menu.autoScroll,
                 modifier = Modifier.weight(1f),
                 onClick = actions.toggleAutoPage,
             )
             MenuActionItem(
-                icon = Icons.Outlined.LightMode,
+                icon = MsIcons.LightMode,
                 label = stringResource(R.string.brightness),
                 modifier = Modifier.weight(1f),
                 onClick = actions.showBrightness,
             )
             MenuActionItem(
-                icon = Icons.Outlined.Settings,
+                icon = MsIcons.Settings,
                 label = stringResource(R.string.setting),
                 modifier = Modifier.weight(1f),
                 onClick = actions.showSetting,
@@ -510,7 +500,7 @@ private fun MenuActionItem(
     val contentColor = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(
                 interactionSource = null,
                 indication = ripple(color = contentColor),

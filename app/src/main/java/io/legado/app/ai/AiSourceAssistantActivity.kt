@@ -26,25 +26,8 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.Send
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.ChevronRight
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.DeleteOutline
-import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.LibraryBooks
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.LockOpen
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
@@ -83,12 +66,13 @@ import io.legado.app.ui.mcp.McpManageActivity
 import io.legado.app.ui.shwidget.InlineMarkdown
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
-import io.legado.app.ui.theme.appRadius
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Dialog
 import io.legado.app.ui.widget.components.M3Input
 import io.legado.app.ui.widget.components.M3Sheet
 import io.legado.app.utils.startActivity
 import io.legado.app.web.mcp.McpToolModule
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import java.text.SimpleDateFormat
 import java.util.Locale
 
@@ -151,14 +135,14 @@ class AiSourceAssistantActivity : BaseComposeActivity() {
             actions = {
                 IconButton(onClick = { historyVisible = true }, enabled = !state.busy) {
                     Icon(
-                        imageVector = Icons.Outlined.History,
+                        imageVector = MsIcons.History,
                         contentDescription = stringResource(R.string.ai_history),
                     )
                 }
                 Box {
                     IconButton(onClick = { actionMenuExpanded = true }) {
                         Icon(
-                            imageVector = Icons.Outlined.MoreVert,
+                            imageVector = MsIcons.MoreVert,
                             contentDescription = stringResource(R.string.ai_more_actions),
                         )
                     }
@@ -169,7 +153,7 @@ class AiSourceAssistantActivity : BaseComposeActivity() {
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.ai_settings)) },
                             leadingIcon = {
-                                Icon(imageVector = Icons.Outlined.Settings, contentDescription = null)
+                                Icon(imageVector = MsIcons.Settings, contentDescription = null)
                             },
                             onClick = {
                                 actionMenuExpanded = false
@@ -179,7 +163,7 @@ class AiSourceAssistantActivity : BaseComposeActivity() {
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.ai_clear_chat)) },
                             leadingIcon = {
-                                Icon(imageVector = Icons.Outlined.DeleteOutline, contentDescription = null)
+                                Icon(imageVector = MsIcons.Delete, contentDescription = null)
                             },
                             enabled = !state.busy,
                             onClick = {
@@ -349,9 +333,9 @@ class AiSourceAssistantActivity : BaseComposeActivity() {
                             leadingIcon = {
                                 Icon(
                                     imageVector = if (ready) {
-                                        Icons.Outlined.CheckCircle
+                                        MsIcons.CheckCircle
                                     } else {
-                                        Icons.Outlined.ErrorOutline
+                                        MsIcons.Error
                                     },
                                     contentDescription = null,
                                     tint = statusColor,
@@ -380,7 +364,7 @@ class AiSourceAssistantActivity : BaseComposeActivity() {
                     horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
                 ) {
                     Icon(
-                        imageVector = if (trustedMode) Icons.Outlined.LockOpen else Icons.Outlined.Lock,
+                        imageVector = if (trustedMode) MsIcons.LockOpen else MsIcons.Lock,
                         contentDescription = null,
                         tint = if (trustedMode) colors.primary else colors.onSurfaceVariant,
                         modifier = Modifier.size(AppIcons.sm),
@@ -481,9 +465,8 @@ class AiSourceAssistantActivity : BaseComposeActivity() {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
         ) {
-            CircularProgressIndicator(
+            AppLoadingIndicator(
                 modifier = Modifier.size(AppIcons.sm),
-                strokeWidth = 2.dp,
             )
             Text(
                 text = stringResource(R.string.ai_thinking),
@@ -571,7 +554,7 @@ class AiSourceAssistantActivity : BaseComposeActivity() {
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = AppSpacing.listItemMinHeight)
-                        .clip(RoundedCornerShape(appRadius()))
+                        .clip(RoundedCornerShape(12.dp))
                         .clickable(
                             interactionSource = null,
                             indication = ripple(color = colors.onSurface),
@@ -582,9 +565,9 @@ class AiSourceAssistantActivity : BaseComposeActivity() {
                 ) {
                     Icon(
                         imageVector = when {
-                            failed -> Icons.Outlined.ErrorOutline
-                            running -> Icons.Outlined.History
-                            else -> Icons.Outlined.CheckCircle
+                            failed -> MsIcons.Error
+                            running -> MsIcons.History
+                            else -> MsIcons.CheckCircle
                         },
                         contentDescription = null,
                         tint = statusColor,
@@ -645,7 +628,7 @@ class AiSourceAssistantActivity : BaseComposeActivity() {
                     horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs),
                 ) {
                     Icon(
-                        imageVector = if (entry.isError) Icons.Outlined.ErrorOutline else Icons.Outlined.Check,
+                        imageVector = if (entry.isError) MsIcons.Error else MsIcons.Check,
                         contentDescription = null,
                         tint = if (entry.isError) colors.error else colors.primary,
                         modifier = Modifier.size(AppIcons.sm),
@@ -772,7 +755,7 @@ class AiSourceAssistantActivity : BaseComposeActivity() {
                 },
             ) {
                 Icon(
-                    imageVector = if (busy) Icons.Outlined.Close else Icons.AutoMirrored.Outlined.Send,
+                    imageVector = if (busy) MsIcons.Close else MsIcons.Send,
                     contentDescription = stringResource(
                         if (busy) R.string.ai_stop_generation else R.string.ai_send,
                     ),
@@ -810,7 +793,7 @@ class AiSourceAssistantActivity : BaseComposeActivity() {
                     },
                     leadingIcon = {
                         Icon(
-                            imageVector = Icons.Outlined.LibraryBooks,
+                            imageVector = MsIcons.LibraryBooks,
                             contentDescription = null,
                             modifier = Modifier.size(AppIcons.sm),
                         )
@@ -838,7 +821,7 @@ class AiSourceAssistantActivity : BaseComposeActivity() {
                         horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.LibraryBooks,
+                            imageVector = MsIcons.LibraryBooks,
                             contentDescription = null,
                             tint = colors.onSecondaryContainer,
                             modifier = Modifier.size(AppIcons.sm),
@@ -860,7 +843,7 @@ class AiSourceAssistantActivity : BaseComposeActivity() {
                             )
                         }
                         Icon(
-                            imageVector = Icons.Outlined.ChevronRight,
+                            imageVector = MsIcons.ChevronRight,
                             contentDescription = null,
                             tint = colors.onSecondaryContainer,
                             modifier = Modifier.size(AppIcons.sm),
@@ -872,7 +855,7 @@ class AiSourceAssistantActivity : BaseComposeActivity() {
                     enabled = enabled,
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Close,
+                        imageVector = MsIcons.Close,
                         contentDescription = stringResource(R.string.ai_pick_source_clear),
                         tint = colors.onSurfaceVariant,
                         modifier = Modifier.size(AppIcons.sm),
@@ -921,7 +904,7 @@ class AiSourceAssistantActivity : BaseComposeActivity() {
                     placeholder = stringResource(R.string.ai_pick_source_search),
                     leadingIcon = {
                         Icon(
-                            imageVector = Icons.Outlined.Search,
+                            imageVector = MsIcons.Search,
                             contentDescription = null,
                             modifier = Modifier.size(AppIcons.sm),
                         )
@@ -1040,7 +1023,7 @@ class AiSourceAssistantActivity : BaseComposeActivity() {
                 }
                 if (selected) {
                     Icon(
-                        imageVector = Icons.Outlined.Check,
+                        imageVector = MsIcons.Check,
                         contentDescription = null,
                         tint = colors.primary,
                         modifier = Modifier.size(AppIcons.sm),
@@ -1076,7 +1059,7 @@ class AiSourceAssistantActivity : BaseComposeActivity() {
             ) {
                 TextButton(onClick = onNew) {
                     Icon(
-                        imageVector = Icons.Outlined.Add,
+                        imageVector = MsIcons.Add,
                         contentDescription = null,
                         modifier = Modifier.size(AppIcons.sm),
                     )
@@ -1147,7 +1130,7 @@ class AiSourceAssistantActivity : BaseComposeActivity() {
                                     }
                                     IconButton(onClick = { onDelete(session.id) }) {
                                         Icon(
-                                            imageVector = Icons.Outlined.DeleteOutline,
+                                            imageVector = MsIcons.Delete,
                                             contentDescription = stringResource(R.string.ai_history_delete),
                                             tint = colors.onSurfaceVariant,
                                             modifier = Modifier.size(AppIcons.sm),

@@ -33,6 +33,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import io.legado.app.R
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Input
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
@@ -43,11 +44,6 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.DragIndicator
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.draw.clip
@@ -118,7 +114,7 @@ fun GroupManagePanel(
                     )
                 }
                 IconButton(onClick = onAdd) {
-                    Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.add), tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(AppIcons.md))
+                    Icon(imageVector = MsIcons.Add, contentDescription = stringResource(R.string.add), tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(AppIcons.md))
                 }
             }
             Spacer(modifier = Modifier.height(AppSpacing.md))
@@ -343,7 +339,7 @@ private fun GroupRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (showDragHandle) {
-            Icon(imageVector = Icons.Outlined.DragIndicator, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = dragModifier.size(AppIcons.sm))
+            Icon(imageVector = MsIcons.DragIndicator, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = dragModifier.size(AppIcons.sm))
             Spacer(modifier = Modifier.width(AppSpacing.sm))
         }
         Text(
@@ -362,11 +358,11 @@ private fun GroupRow(
             Switch(checked = row.visible, onCheckedChange = onVisibleChange)
         }
         IconButton(onClick = onEdit) {
-            Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.edit), tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(AppIcons.md))
+            Icon(imageVector = MsIcons.Edit, contentDescription = stringResource(R.string.edit), tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(AppIcons.md))
         }
         if (onDelete != null) {
             IconButton(onClick = onDelete) {
-                Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.delete), tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(AppIcons.md))
+                Icon(imageVector = MsIcons.Delete, contentDescription = stringResource(R.string.delete), tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(AppIcons.md))
             }
         }
     }

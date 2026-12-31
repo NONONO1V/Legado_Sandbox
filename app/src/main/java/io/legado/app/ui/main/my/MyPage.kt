@@ -28,11 +28,10 @@ import io.legado.app.ui.main.LocalMainHost
 import io.legado.app.ui.main.compose.mainTopBarNavIcon
 import io.legado.app.ui.main.MainHost
 import io.legado.app.ui.main.MainNavState
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.theme.pageTopBarColors
 import io.legado.app.utils.getPrefString
 import io.legado.app.utils.putPrefBoolean
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Help
 
 /**
  * 「我的」页面状态（由 [MainActivity] 持久持有）。
@@ -197,7 +196,7 @@ fun MyPage(
                 actions = {
                     IconButton(onClick = myActions.onHelpClick) {
                         Icon(
-                            imageVector = Icons.Outlined.Help,
+                            imageVector = MsIcons.Help,
                             contentDescription = stringResource(R.string.help),
                         )
                     }

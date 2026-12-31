@@ -204,7 +204,7 @@ fun ShItem(
 /**
  * 列表页通用条目：图标 + 标题 + 可选副标题 + 尾部插槽。
  *
- * @param icon 条目主图标，未走 Lucide 体系的资源请自行转 `ImageVector`（新代码图标一律 Lucide，尺寸/着色档位见 `AppIcons`）。
+ * @param icon 条目主图标，用 M3 `Icons.*`（`ImageVector`）；尺寸/着色档位见 `AppIcons`。
  * @param title 主文案，超长由内部 ellipsis 处理，调用方无需截断。
  * @param subtitle 副标题，传 `null` 时条目自动收缩为单行高度。
  * @param onClick 整行点击回调，默认空实现表示纯展示条目。

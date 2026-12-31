@@ -49,6 +49,7 @@ import androidx.compose.material3.ripple
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.navigationBarBottomInset
 import io.legado.app.utils.showDialogFragment
 import kotlinx.coroutines.Dispatchers.IO
@@ -67,13 +68,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.DragIndicator
-import androidx.compose.material.icons.outlined.RssFeed
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.foundation.background
@@ -257,12 +251,12 @@ private fun RuleSubScreen(
                 title = { Text(text = stringResource(R.string.rule_subscription), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
-                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },
                 actions = {
                     IconButton(onClick = onAddClick) {
-                        Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.add))
+                        Icon(imageVector = MsIcons.Add, contentDescription = stringResource(R.string.add))
                     }
                 },
             )
@@ -277,7 +271,7 @@ private fun RuleSubScreen(
                 run {
                     val emptyModifier: Modifier = Modifier
                     val emptyIcon: (@Composable () -> Unit)? = {
-                        Icon(imageVector = Icons.Outlined.RssFeed, contentDescription = null, modifier = Modifier.size(32.dp))
+                        Icon(imageVector = MsIcons.RssFeed, contentDescription = null, modifier = Modifier.size(32.dp))
                     }
                     val emptyTitle: String? = stringResource(R.string.rule_sub_empty_title)
                     val emptyDescription: String? = stringResource(R.string.rule_sub_empty_msg)
@@ -374,7 +368,7 @@ private fun RuleSubItem(
             ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(imageVector = Icons.Outlined.DragIndicator, contentDescription = null, modifier = dragModifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        Icon(imageVector = MsIcons.DragIndicator, contentDescription = null, modifier = dragModifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(modifier = Modifier.width(AppSpacing.sm))
         Column(modifier = Modifier.weight(1f)) {
             Text(
@@ -409,12 +403,12 @@ private fun RuleSubItem(
             }
         }
         IconButton(onClick = onEdit) {
-            Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.edit))
+            Icon(imageVector = MsIcons.Edit, contentDescription = stringResource(R.string.edit))
         }
         // 纯菜单：不独立成类，随条目组合释放（旧版是每次点击 new 一个 PopupMenu）
         Box {
             IconButton(onClick = { menuExpanded = true }) {
-                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu))
+                Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more_menu))
             }
             DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
                 DropdownMenuItem(text = { Text(stringResource(R.string.delete)) }, onClick = {

@@ -38,6 +38,7 @@ package io.legado.app.ui.debug
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.theme.pageSuccessColor
 
 import androidx.compose.foundation.background
@@ -73,13 +74,7 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import io.legado.app.ui.widget.components.M3Input
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -320,7 +315,7 @@ fun RegexTestScreen(
                 title = { Text(text = stringResource(R.string.debug_regex_test), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
-                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },
             )
@@ -539,7 +534,7 @@ fun RegexTestScreen(
                         },
                         modifier = Modifier.weight(1f),
                     ) {
-                        Icon(imageVector = Icons.Outlined.Close, contentDescription = null, modifier = Modifier.size(20.dp))
+                        Icon(imageVector = MsIcons.Close, contentDescription = null, modifier = Modifier.size(20.dp))
                         Spacer(modifier = Modifier.width(AppSpacing.xs))
                         Text(text = stringResource(R.string.clear), maxLines = 1)
                     }
@@ -660,7 +655,7 @@ private fun StatusCard(
         MaterialTheme.colorScheme.error.copy(alpha = 0.15f) // 红色背景
     }
     val iconColor = if (success) pageSuccessColor() else MaterialTheme.colorScheme.error
-    val icon: ImageVector = if (success) Icons.Outlined.Check else Icons.Outlined.ErrorOutline
+    val icon: ImageVector = if (success) MsIcons.Check else MsIcons.Error
 
     Box(
         modifier = Modifier
@@ -733,7 +728,7 @@ private fun MatchInfoCard(
                         ),
                     )
                     IconButton(onClick = onCopy) {
-                        Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
+                        Icon(imageVector = MsIcons.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
                     }
                 }
 
@@ -829,7 +824,7 @@ private fun ReplacePreviewCard(
                         ),
                     )
                     IconButton(onClick = onCopy) {
-                        Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
+                        Icon(imageVector = MsIcons.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
                     }
                 }
 

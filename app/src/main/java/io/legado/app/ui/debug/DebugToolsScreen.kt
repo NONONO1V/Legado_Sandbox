@@ -20,20 +20,11 @@ import io.legado.app.R
 import io.legado.app.ui.theme.AppSpacing
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.Code
-import androidx.compose.material.icons.outlined.Public
-import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material.icons.outlined.Terminal
-import androidx.compose.material.icons.outlined.TextFields
-import androidx.compose.material.icons.outlined.Wifi
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
-import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.ui.graphics.Color
@@ -45,7 +36,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.material3.ripple
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
-import io.legado.app.ui.theme.appRadius
+import androidx.compose.ui.unit.dp
+import io.legado.app.ui.theme.MsIcons
 
 data class DebugTool(
     val titleRes: Int,
@@ -57,7 +49,7 @@ data class DebugTool(
 /**
  * 调试工具列表（Sh* 版）：顶栏 + 一块设置面板，逐行进入各个调试子页。
  *
- * 图标统一改用 Lucide，与「我的」及其它页面保持一致；行本身复用设置行，
+ * 图标统一用 Material Symbols（`MsIcons.*`），与「我的」及其它页面保持一致；行本身复用设置行，
  * 分隔线、图标着色、点击热区都由组件统一处理。
  */
 @Composable
@@ -69,37 +61,37 @@ fun DebugToolsScreen(
         DebugTool(
             titleRes = R.string.debug_encode_tools,
             descRes = R.string.debug_encode_tools_desc,
-            icon = Icons.Outlined.Code,
+            icon = MsIcons.Code,
             activityClass = EncodeToolsActivity::class.java,
         ),
         DebugTool(
             titleRes = R.string.debug_http_request,
             descRes = R.string.debug_http_request_desc,
-            icon = Icons.Outlined.Public,
+            icon = MsIcons.Public,
             activityClass = HttpDebugActivity::class.java,
         ),
         DebugTool(
             titleRes = R.string.debug_curl_test,
             descRes = R.string.debug_curl_test_desc,
-            icon = Icons.Outlined.Terminal,
+            icon = MsIcons.Terminal,
             activityClass = CurlTestActivity::class.java,
         ),
         DebugTool(
             titleRes = R.string.debug_ping_test,
             descRes = R.string.debug_ping_test_desc,
-            icon = Icons.Outlined.Wifi,
+            icon = MsIcons.Wifi,
             activityClass = PingTestActivity::class.java,
         ),
         DebugTool(
             titleRes = R.string.debug_regex_test,
             descRes = R.string.debug_regex_test_desc,
-            icon = Icons.Outlined.TextFields,
+            icon = MsIcons.TextFields,
             activityClass = RegexTestActivity::class.java,
         ),
         DebugTool(
             titleRes = R.string.debug_timestamp,
             descRes = R.string.debug_timestamp_desc,
-            icon = Icons.Outlined.Schedule,
+            icon = MsIcons.Schedule,
             activityClass = TimestampConvertActivity::class.java,
         ),
     )
@@ -117,7 +109,7 @@ fun DebugToolsScreen(
             },
             navigationIcon = {
                 IconButton(onClick = onBackClick) {
-                    Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                    Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                 }
             },
         )
@@ -171,7 +163,7 @@ fun DebugToolsScreen(
                                 trailingContent = {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Icon(
-                                            imageVector = Icons.Outlined.ChevronRight,
+                                            imageVector = MsIcons.ChevronRight,
                                             contentDescription = null,
                                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier.size(AppIcons.sm),
@@ -179,7 +171,7 @@ fun DebugToolsScreen(
                                     }
                                 },
                                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                                modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                                modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                                     interactionSource = null,
                                     indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                                     enabled = true,

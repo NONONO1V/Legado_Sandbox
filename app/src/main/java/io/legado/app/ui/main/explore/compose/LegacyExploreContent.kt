@@ -23,6 +23,7 @@ import androidx.compose.ui.text.font.FontWeight
 import io.legado.app.R
 import io.legado.app.ui.book.source.manage.BookSourceSort
 import io.legado.app.ui.theme.AppIcons
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.AppSearchBar
 import io.legado.app.ui.main.LocalBottomBarPadding
 import io.legado.app.ui.main.compose.mainTopBarNavIcon
@@ -36,8 +37,6 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import io.legado.app.ui.theme.pageTopBarColors
@@ -105,7 +104,7 @@ internal fun LegacyExploreContent(
                         // 收起一级、展开二级，菜单原地替换——与首页的布局子菜单同一做法
                         Box {
                             IconButton(onClick = { menu = LegacyExploreMenu.More }) {
-                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more), modifier = Modifier.size(AppIcons.lg))
+                                Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more), modifier = Modifier.size(AppIcons.lg))
                             }
                             DropdownMenu(expanded = menu == LegacyExploreMenu.More, onDismissRequest = { menu = LegacyExploreMenu.None }) {
                                 DropdownMenuItem(onClick = { menu = LegacyExploreMenu.Sort }, text = { Text(text = stringResource(R.string.sort)) })

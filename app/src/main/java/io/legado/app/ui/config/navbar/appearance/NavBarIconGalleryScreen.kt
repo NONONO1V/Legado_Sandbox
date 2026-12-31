@@ -3,7 +3,6 @@
 package io.legado.app.ui.config.navbar.appearance
 import androidx.compose.material3.ExperimentalMaterial3Api
 
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -39,12 +38,11 @@ import io.legado.app.help.config.NavigationBarConfig
 import androidx.compose.material3.ripple
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.AppDrawablePainter
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.Card
@@ -54,7 +52,7 @@ import androidx.compose.material3.CardDefaults
  * 「底栏图标集」画廊：列出所有导入过的底栏图标包，可逐个预览、一键切换启用、删除。
  *
  * 每个图标集的图标复用 [NavigationBarConfig.customIconDrawable] 预览（与底栏实际渲染同一口径：
- * 该集没有对应项时画 [navItemIcon] 的 lucide 矢量）；
+ * 该集没有对应项时画 [NavItemAnimatedIcon] 的 Material Symbols 图标）；
  * 启用即把该集图标套进全局 [NavigationBarConfig]（见 [NavBarIconSetStore.activate]）。
  */
 @Composable
@@ -73,7 +71,7 @@ fun NavBarIconGalleryScreen(
             title = { Text(text = stringResource(R.string.nav_bar_icon), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
             navigationIcon = {
                 IconButton(onClick = onBack) {
-                    Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                    Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                 }
             },
         )
@@ -223,9 +221,9 @@ private fun NavBarIconSetPreview(set: NavBarIconSet) {
                 Box(
                     modifier = Modifier
                         .size(44.dp)
-                        .clip(RoundedCornerShape(appRadius()))
+                        .clip(RoundedCornerShape(12.dp))
                         .background(MaterialTheme.colorScheme.surfaceContainerLow)
-                        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(appRadius())),
+                        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp)),
                     contentAlignment = Alignment.Center,
                 ) {
                     if (drawable != null) {
@@ -235,8 +233,15 @@ private fun NavBarIconSetPreview(set: NavBarIconSet) {
                             modifier = Modifier.size(22.dp),
                         )
                     } else {
-                        // 该集没有这一项时，画底栏实际使用的 lucide 图标，预览才不落空
-                        Icon(imageVector = navItemIcon(item.key), contentDescription = stringResource(item.titleRes), modifier = Modifier.size(22.dp), tint = MaterialTheme.colorScheme.primary)
+                        // 该集没有这一项时，画底栏实际使用的 Material Symbols 图标（选中填充态），
+                        // 预览才不落空
+                        NavItemAnimatedIcon(
+                            key = item.key,
+                            selected = true,
+                            contentDescription = stringResource(item.titleRes),
+                            modifier = Modifier.size(22.dp),
+                            tint = MaterialTheme.colorScheme.primary,
+                        )
                     }
                 }
                 Spacer(modifier = Modifier.height(2.dp))

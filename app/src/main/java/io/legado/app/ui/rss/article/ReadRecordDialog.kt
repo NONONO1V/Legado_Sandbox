@@ -37,6 +37,7 @@ import io.legado.app.ui.shwidget.highlightQuery
 import io.legado.app.ui.shwidget.setupFragmentDialogWindow
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.SearchHighlightUtils
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
@@ -46,9 +47,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.TextButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.FormatClear
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.foundation.background
 import androidx.compose.ui.draw.clip
 
@@ -116,10 +114,10 @@ class ReadRecordDialog() : BaseComposeDialogFragment() {
                     searching = !searching
                     if (!searching) query = ""
                 }) {
-                    Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
+                    Icon(imageVector = MsIcons.Search, contentDescription = stringResource(R.string.search))
                 }
                 IconButton(onClick = { showClearConfirm = true }) {
-                    Icon(imageVector = Icons.Outlined.FormatClear, contentDescription = stringResource(R.string.clear))
+                    Icon(imageVector = MsIcons.FormatClear, contentDescription = stringResource(R.string.clear))
                 }
             },
         ) {

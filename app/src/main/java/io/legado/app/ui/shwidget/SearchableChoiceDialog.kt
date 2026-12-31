@@ -1,6 +1,5 @@
 package io.legado.app.ui.shwidget
 
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 
@@ -39,6 +38,7 @@ import io.legado.app.ui.widget.components.AppSearchBar
 import io.legado.app.ui.widget.components.VerticalScrollbar
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.ui.unit.dp
 
 /**
  * 可搜索的单选列表弹窗：顶部搜索框实时过滤选项，列表限高滚动带拖拽滚动块。
@@ -153,7 +153,7 @@ private fun DialogOptionRow(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onBackground),

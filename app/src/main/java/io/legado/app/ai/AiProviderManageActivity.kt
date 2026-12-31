@@ -17,15 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.DeleteOutline
-import androidx.compose.material.icons.outlined.DragIndicator
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -61,11 +52,12 @@ import io.legado.app.base.BaseComposeActivity
 import io.legado.app.ui.config.compose.ConfigPageScaffold
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
-import io.legado.app.ui.theme.appRadius
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Dialog
 import io.legado.app.utils.startActivity
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
+import androidx.compose.ui.unit.dp
 
 /** AI 提供商管理页：独立维护各服务商的地址、密钥、模型与启用状态，长按左侧抓手拖动排序。 */
 class AiProviderManageActivity : BaseComposeActivity() {
@@ -130,7 +122,7 @@ class AiProviderManageActivity : BaseComposeActivity() {
                 Box {
                     IconButton(onClick = { actionsExpanded = true }) {
                         Icon(
-                            imageVector = Icons.Outlined.MoreVert,
+                            imageVector = MsIcons.MoreVert,
                             contentDescription = stringResource(R.string.ai_more_actions),
                         )
                     }
@@ -150,9 +142,9 @@ class AiProviderManageActivity : BaseComposeActivity() {
                             leadingIcon = {
                                 Icon(
                                     imageVector = if (searchVisible) {
-                                        Icons.Outlined.Close
+                                        MsIcons.Close
                                     } else {
-                                        Icons.Outlined.Search
+                                        MsIcons.Search
                                     },
                                     contentDescription = null,
                                 )
@@ -166,7 +158,7 @@ class AiProviderManageActivity : BaseComposeActivity() {
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.ai_provider_add)) },
                             leadingIcon = {
-                                Icon(imageVector = Icons.Outlined.Add, contentDescription = null)
+                                Icon(imageVector = MsIcons.Add, contentDescription = null)
                             },
                             onClick = {
                                 actionsExpanded = false
@@ -210,7 +202,7 @@ class AiProviderManageActivity : BaseComposeActivity() {
                                 verticalArrangement = Arrangement.spacedBy(AppSpacing.sm),
                             ) {
                                 Icon(
-                                    imageVector = Icons.Outlined.Search,
+                                    imageVector = MsIcons.Search,
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -361,7 +353,7 @@ private fun ProviderCard(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.DragIndicator,
+                    imageVector = MsIcons.DragIndicator,
                     contentDescription = null,
                     tint = colors.onSurfaceVariant,
                     modifier = Modifier.size(AppIcons.sm),
@@ -379,7 +371,7 @@ private fun ProviderCard(
                         modifier = Modifier
                             .weight(1f)
                             .heightIn(min = AppSpacing.listItemMinHeight)
-                            .clip(RoundedCornerShape(appRadius()))
+                            .clip(RoundedCornerShape(12.dp))
                             .clickable(
                                 interactionSource = null,
                                 indication = ripple(color = colors.onSurface),
@@ -474,7 +466,7 @@ private fun ProviderCard(
                 if (!config.builtIn || !isActive) {
                     IconButton(onClick = { menuExpanded = true }) {
                         Icon(
-                            imageVector = Icons.Outlined.MoreVert,
+                            imageVector = MsIcons.MoreVert,
                             contentDescription = stringResource(R.string.ai_more_actions),
                         )
                     }
@@ -486,7 +478,7 @@ private fun ProviderCard(
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.ai_provider_set_active)) },
                                 leadingIcon = {
-                                    Icon(imageVector = Icons.Outlined.Check, contentDescription = null)
+                                    Icon(imageVector = MsIcons.Check, contentDescription = null)
                                 },
                                 onClick = {
                                     menuExpanded = false
@@ -497,7 +489,7 @@ private fun ProviderCard(
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.ai_provider_edit)) },
                             leadingIcon = {
-                                Icon(imageVector = Icons.Outlined.Edit, contentDescription = null)
+                                Icon(imageVector = MsIcons.Edit, contentDescription = null)
                             },
                             onClick = {
                                 menuExpanded = false
@@ -514,7 +506,7 @@ private fun ProviderCard(
                                 },
                                 leadingIcon = {
                                     Icon(
-                                        imageVector = Icons.Outlined.DeleteOutline,
+                                        imageVector = MsIcons.Delete,
                                         contentDescription = null,
                                         tint = colors.error,
                                     )

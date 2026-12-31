@@ -89,6 +89,7 @@ import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.shwidget.BookBottomSheet
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.utils.showDialogFragment
 import io.legado.app.utils.showHelp
@@ -102,7 +103,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedButton
@@ -111,17 +111,10 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.Tab
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowForward
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.GridView
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.SpaceDashboard
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import io.legado.app.ui.theme.pageTopBarColors
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 
 /**
  * 首页主屏幕 Composable
@@ -223,12 +216,12 @@ fun HomepageScreen(
                 actions = {
                     // 模块管理
                     IconButton(onClick = { showManageSheet = true }) {
-                        Icon(imageVector = Icons.Outlined.Settings, contentDescription = stringResource(R.string.homepage_module_manage), modifier = Modifier.size(AppIcons.lg))
+                        Icon(imageVector = MsIcons.Settings, contentDescription = stringResource(R.string.homepage_module_manage), modifier = Modifier.size(AppIcons.lg))
                     }
                     // 三点菜单（切换布局、帮助等）
                     Box {
                         IconButton(onClick = { showOverflowMenu = true }) {
-                            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.homepage_more), modifier = Modifier.size(AppIcons.lg))
+                            Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.homepage_more), modifier = Modifier.size(AppIcons.lg))
                         }
                         DropdownMenu(expanded = showOverflowMenu, onDismissRequest = { showOverflowMenu = false }) {
                             DropdownMenuItem(onClick = {
@@ -255,7 +248,7 @@ fun HomepageScreen(
                         DropdownMenu(expanded = showLayoutMenu, onDismissRequest = { showLayoutMenu = false }) {
                             DropdownMenuItem(text = { Text(stringResource(R.string.homepage_layout_mixed)) }, leadingIcon = {
                                 if (layoutMode == 0) {
-                                    Icon(imageVector = Icons.Outlined.SpaceDashboard, contentDescription = null)
+                                    Icon(imageVector = MsIcons.SpaceDashboard, contentDescription = null)
                                 }
                             }, onClick = {
                                 viewModel.setLayoutMode(0)
@@ -263,7 +256,7 @@ fun HomepageScreen(
                             })
                             DropdownMenuItem(text = { Text(stringResource(R.string.homepage_layout_source_tab)) }, leadingIcon = {
                                 if (layoutMode == 1) {
-                                    Icon(imageVector = Icons.Outlined.GridView, contentDescription = null)
+                                    Icon(imageVector = MsIcons.GridView, contentDescription = null)
                                 }
                             }, onClick = {
                                 viewModel.setLayoutMode(1)
@@ -289,7 +282,7 @@ fun HomepageScreen(
                 run {
                     val emptyModifier: Modifier = Modifier
                     val emptyIcon: (@Composable () -> Unit)? = {
-                        Icon(imageVector = Icons.Outlined.SpaceDashboard, contentDescription = null, modifier = Modifier.size(AppDimens.emptyStateIconSize), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Icon(imageVector = MsIcons.SpaceDashboard, contentDescription = null, modifier = Modifier.size(AppDimens.emptyStateIconSize), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     val emptyTitle: String? = stringResource(R.string.homepage_empty_title)
                     val emptyDescription: String? = stringResource(R.string.homepage_empty_desc)
@@ -709,7 +702,7 @@ private fun HomepageModuleItem(
                 modifier = Modifier.weight(1f),
             )
             if (hasArrow) {
-                Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowForward, contentDescription = stringResource(R.string.homepage_more), modifier = Modifier.padding(start = 8.dp).size(AppIcons.md), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(imageVector = MsIcons.ArrowForward, contentDescription = stringResource(R.string.homepage_more), modifier = Modifier.padding(start = 8.dp).size(AppIcons.md), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
 
@@ -900,8 +893,9 @@ private fun LoadMoreFooter(
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // 转圈放大到 14dp：6dp 时 loading 指示几乎不可见
-            CircularProgressIndicator(modifier = Modifier.size(14.dp).size(14.dp), color = MaterialTheme.colorScheme.primary)
+            // M3 LoadingIndicator 默认 48dp 容器，收到 20dp 与右侧小字等高，
+            // 形变主体约 16dp，肉眼可见且不撑高 footer 行
+            AppLoadingIndicator(modifier = Modifier.size(20.dp), color = MaterialTheme.colorScheme.primary)
             Spacer(modifier = Modifier.width(AppSpacing.xs))
             Text(
                 text = stringResource(R.string.homepage_loading),
@@ -941,7 +935,7 @@ private fun LoadMoreFooter(
                     ),
                 )
                 Spacer(modifier = Modifier.width(AppSpacing.xs))
-                Icon(imageVector = Icons.Outlined.ExpandMore, contentDescription = null, modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.primary)
+                Icon(imageVector = MsIcons.ExpandMore, contentDescription = null, modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.primary)
             }
         }
     }
@@ -993,7 +987,7 @@ private fun RankingTabsModule(
                 // 固定位置箭头
                 if (currentTab.exploreUrl != null) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Outlined.ArrowForward,
+                        imageVector = MsIcons.ArrowForward,
                         contentDescription = stringResource(R.string.homepage_more),
                         modifier = Modifier
                             .padding(start = AppSpacing.xs, end = AppSpacing.sm)
@@ -1066,7 +1060,7 @@ private fun RankingTabsModule(
                             modifier = Modifier.fillMaxWidth().height(100.dp),
                             contentAlignment = Alignment.Center,
                         ) {
-                            CircularProgressIndicator(modifier = Modifier.size(32.dp).size(32.dp))
+                            AppLoadingIndicator(modifier = Modifier.size(32.dp).size(32.dp))
                         }
                     }
                 }
@@ -1178,7 +1172,7 @@ private fun ScrollToTopFab(
                 },
             contentAlignment = Alignment.Center,
         ) {
-            Icon(imageVector = Icons.Outlined.ExpandLess, contentDescription = null, modifier = Modifier.size(AppIcons.lg), tint = MaterialTheme.colorScheme.primary)
+            Icon(imageVector = MsIcons.ExpandLess, contentDescription = null, modifier = Modifier.size(AppIcons.lg), tint = MaterialTheme.colorScheme.primary)
         }
     }
 }

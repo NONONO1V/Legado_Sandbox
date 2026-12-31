@@ -32,14 +32,12 @@ import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.navigationBarBottomInset
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.ui.draw.clip
 
@@ -66,13 +64,13 @@ fun ModuleStatusScreen(
                 title = { Text(text = stringResource(R.string.module_status), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
-                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },
                 actions = {
                     // 刷新按钮
                     IconButton(onClick = viewModel::refresh) {
-                        Icon(imageVector = Icons.Outlined.Refresh, contentDescription = stringResource(R.string.refresh), modifier = Modifier.size(AppIcons.lg))
+                        Icon(imageVector = MsIcons.Refresh, contentDescription = stringResource(R.string.refresh), modifier = Modifier.size(AppIcons.lg))
                     }
                 },
             )

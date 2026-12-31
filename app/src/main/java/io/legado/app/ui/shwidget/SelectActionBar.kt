@@ -1,5 +1,4 @@
 package io.legado.app.ui.shwidget
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Icon
 import io.legado.app.ui.theme.AppIcons
@@ -40,8 +39,8 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.ui.unit.dp
+import io.legado.app.ui.theme.MsIcons
 
 /**
  * 列表多选模式的底部操作栏：全选（含计数）+ 反选 + 主操作按钮 + 溢出菜单。
@@ -107,7 +106,7 @@ fun SelectActionBar(
             Row(
                 modifier = Modifier
                     .weight(1f)
-                    .clip(RoundedCornerShape(appRadius()))
+                    .clip(RoundedCornerShape(12.dp))
                     .clickable(
                         interactionSource = null,
                         indication = ripple(color = MaterialTheme.colorScheme.onBackground),
@@ -168,7 +167,7 @@ fun SelectActionBar(
                             onClick = { menuExpanded = true },
                             enabled = enabled,
                         ) {
-                            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu), tint = if (enabled) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(AppIcons.md))
+                            Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more_menu), tint = if (enabled) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(AppIcons.md))
                         }
                         DropdownMenu(
                             expanded = menuExpanded,

@@ -2,7 +2,6 @@
 
 package io.legado.app.ui.book.read.config
 import androidx.compose.material3.FilterChip
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.material3.Surface
 
 import android.content.DialogInterface
@@ -52,6 +51,7 @@ import io.legado.app.help.config.ReadTipConfig
 import io.legado.app.help.config.ReaderInfoTemplate
 import io.legado.app.help.config.titleCssSource
 import io.legado.app.ui.book.read.ReadBookActivity
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3RadioGroup
 import io.legado.app.ui.widget.components.ScrollArea
 import io.legado.app.ui.shwidget.DetailSlider
@@ -71,9 +71,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import io.legado.app.ui.widget.components.M3Dialog
@@ -263,7 +260,7 @@ class TipConfigDialog : BaseComposeDialogFragment() {
             {
                 IconButton(onClick = backAction) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
+                        imageVector = MsIcons.ArrowBack,
                         contentDescription = stringResource(R.string.back),
                     )
                 }
@@ -520,7 +517,7 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                                 trailingContent = {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Icon(
-                                            imageVector = Icons.Outlined.ChevronRight,
+                                            imageVector = MsIcons.ChevronRight,
                                             contentDescription = null,
                                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier.size(AppIcons.sm),
@@ -528,7 +525,7 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                                     }
                                 },
                                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                                modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                                modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                                     interactionSource = null,
                                     indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                                     enabled = true,
@@ -563,7 +560,7 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                                     trailingContent = {
                                         Row(verticalAlignment = Alignment.CenterVertically) {
                                             Icon(
-                                                imageVector = Icons.Outlined.ChevronRight,
+                                                imageVector = MsIcons.ChevronRight,
                                                 contentDescription = null,
                                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 modifier = Modifier.size(AppIcons.sm),
@@ -571,7 +568,7 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                                         }
                                     },
                                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                                    modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                                    modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                                         interactionSource = null,
                                         indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                                         enabled = true,
@@ -648,7 +645,7 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                                 trailingContent = {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Icon(
-                                            imageVector = Icons.Outlined.ChevronRight,
+                                            imageVector = MsIcons.ChevronRight,
                                             contentDescription = null,
                                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier.size(AppIcons.sm),
@@ -656,7 +653,7 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                                     }
                                 },
                                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                                modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                                modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                                     interactionSource = null,
                                     indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                                     enabled = true,
@@ -767,7 +764,7 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                                 trailingContent = {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Icon(
-                                            imageVector = Icons.Outlined.ChevronRight,
+                                            imageVector = MsIcons.ChevronRight,
                                             contentDescription = null,
                                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier.size(AppIcons.sm),
@@ -775,7 +772,7 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                                     }
                                 },
                                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                                modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                                modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                                     interactionSource = null,
                                     indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                                     enabled = true,
@@ -878,7 +875,7 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                                 trailingContent = {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Icon(
-                                            imageVector = Icons.Outlined.ChevronRight,
+                                            imageVector = MsIcons.ChevronRight,
                                             contentDescription = null,
                                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier.size(AppIcons.sm),
@@ -886,7 +883,7 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                                     }
                                 },
                                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                                modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                                modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                                     interactionSource = null,
                                     indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                                     enabled = true,
@@ -968,7 +965,7 @@ class TipConfigDialog : BaseComposeDialogFragment() {
 
                                         Spacer(modifier = Modifier.width(AppSpacing.sm))
                                         Icon(
-                                            imageVector = Icons.Outlined.ChevronRight,
+                                            imageVector = MsIcons.ChevronRight,
                                             contentDescription = null,
                                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier.size(AppIcons.sm),
@@ -976,7 +973,7 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                                     }
                                 },
                                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                                modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                                modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                                     interactionSource = null,
                                     indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                                     enabled = true,
@@ -1019,7 +1016,7 @@ class TipConfigDialog : BaseComposeDialogFragment() {
 
                                         Spacer(modifier = Modifier.width(AppSpacing.sm))
                                         Icon(
-                                            imageVector = Icons.Outlined.ChevronRight,
+                                            imageVector = MsIcons.ChevronRight,
                                             contentDescription = null,
                                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier.size(AppIcons.sm),
@@ -1027,7 +1024,7 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                                     }
                                 },
                                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                                modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                                modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                                     interactionSource = null,
                                     indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                                     enabled = true,
@@ -1242,7 +1239,7 @@ private fun TipPositionCell(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val shape = RoundedCornerShape(appRadius())
+    val shape = RoundedCornerShape(12.dp)
     Column(
         modifier = modifier
             .heightIn(min = AppDimens.settingsRowHeight + AppSpacing.md)

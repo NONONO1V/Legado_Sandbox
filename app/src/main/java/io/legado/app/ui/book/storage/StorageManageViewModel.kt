@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import io.legado.app.help.storage.CacheDetail
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.ConvertUtils
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -13,15 +14,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Description
-import androidx.compose.material.icons.outlined.DesktopWindows
-import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.List
-import androidx.compose.material.icons.outlined.MenuBook
-import androidx.compose.material.icons.outlined.Save
-import androidx.compose.material.icons.outlined.Settings
 
 // ### 业务层
 // 2. StorageManageViewModel.kt
@@ -259,15 +251,15 @@ class StorageManageViewModel(
     fun getCacheName(type: CacheType): String = dataProvider.cacheName(type)
 
     private fun getCacheIcon(type: CacheType): ImageVector = when (type) {
-        CacheType.BOOK_CACHE -> Icons.Outlined.MenuBook
-        CacheType.EPUB_CACHE -> Icons.Outlined.Description
-        CacheType.TEMP_CACHE -> Icons.Outlined.Folder
-        CacheType.TTS_CACHE -> Icons.Outlined.Settings
-        CacheType.ACACHE_DISK -> Icons.Outlined.Save
-        CacheType.INTERNAL_CACHE -> Icons.Outlined.DesktopWindows
-        CacheType.DB_CACHE -> Icons.Outlined.List
-        CacheType.LOG_CACHE -> Icons.Outlined.Info
-        CacheType.WEBVIEW_CACHE -> Icons.Outlined.Description
+        CacheType.BOOK_CACHE -> MsIcons.MenuBook
+        CacheType.EPUB_CACHE -> MsIcons.Description
+        CacheType.TEMP_CACHE -> MsIcons.Folder
+        CacheType.TTS_CACHE -> MsIcons.Settings
+        CacheType.ACACHE_DISK -> MsIcons.Save
+        CacheType.INTERNAL_CACHE -> MsIcons.DesktopWindows
+        CacheType.DB_CACHE -> MsIcons.List
+        CacheType.LOG_CACHE -> MsIcons.Info
+        CacheType.WEBVIEW_CACHE -> MsIcons.Description
     }
 
     fun getCacheIconColor(type: CacheType): Long = when (type) {

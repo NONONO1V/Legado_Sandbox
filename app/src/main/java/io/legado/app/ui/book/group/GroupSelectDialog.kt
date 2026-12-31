@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
-import io.legado.app.ui.theme.appRadius
 import android.os.Bundle
 import android.view.View
 import androidx.compose.foundation.clickable
@@ -45,6 +44,7 @@ import io.legado.app.ui.shwidget.setupFragmentDialogWindow
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.showDialogFragment
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.flow.catch
@@ -57,10 +57,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Checkbox
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.DragIndicator
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
@@ -133,7 +129,7 @@ class GroupSelectDialog() : BaseComposeDialogFragment() {
             title = stringResource(R.string.group_select),
             titleActions = {
                 IconButton(onClick = { this@GroupSelectDialog.openGroupEdit(null) }) {
-                    Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.add_group))
+                    Icon(imageVector = MsIcons.Add, contentDescription = stringResource(R.string.add_group))
                 }
             },
             buttons = {
@@ -303,7 +299,7 @@ private fun GroupSelectRow(
             .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.sm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(imageVector = Icons.Outlined.DragIndicator, contentDescription = null, modifier = dragModifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        Icon(imageVector = MsIcons.DragIndicator, contentDescription = null, modifier = dragModifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(modifier = Modifier.width(AppSpacing.sm))
         Checkbox(checked = checked, onCheckedChange = onCheckedChange)
         Spacer(modifier = Modifier.width(AppSpacing.sm))
@@ -317,7 +313,7 @@ private fun GroupSelectRow(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier
                 .weight(1f)
-                .clip(RoundedCornerShape(appRadius()))
+                .clip(RoundedCornerShape(12.dp))
                 .clickable(
                     interactionSource = null,
                     indication = ripple(color = MaterialTheme.colorScheme.onSurface),
@@ -325,7 +321,7 @@ private fun GroupSelectRow(
                 ),
         )
         IconButton(onClick = onEdit) {
-            Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.edit))
+            Icon(imageVector = MsIcons.Edit, contentDescription = stringResource(R.string.edit))
         }
     }
 }

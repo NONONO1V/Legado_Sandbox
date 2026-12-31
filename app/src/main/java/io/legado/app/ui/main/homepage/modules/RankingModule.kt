@@ -35,14 +35,12 @@ import io.legado.app.ui.main.homepage.HomepageShelfStateDot
 import io.legado.app.ui.main.homepage.HomepageShelfStateIcon
 import androidx.compose.material3.ripple
 import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.utils.StringUtils
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
 
 private const val INITIAL_COUNT = 5
 private const val MAX_COUNT = 20
@@ -91,7 +89,7 @@ fun RankingModule(
                     } else {
                         MaterialTheme.colorScheme.primary
                     }
-                    Icon(imageVector = if (isExpanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, contentDescription = null, modifier = Modifier.size(20.dp), tint = expandTint)
+                    Icon(imageVector = if (isExpanded) MsIcons.ExpandLess else MsIcons.ExpandMore, contentDescription = null, modifier = Modifier.size(20.dp), tint = expandTint)
                     Text(
                         text = if (isExpanded) stringResource(R.string.homepage_collapse) else stringResource(R.string.homepage_expand_all),
                         style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant).copy(

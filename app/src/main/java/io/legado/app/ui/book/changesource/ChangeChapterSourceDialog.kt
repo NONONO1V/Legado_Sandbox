@@ -3,6 +3,7 @@ package io.legado.app.ui.book.changesource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.text.style.TextAlign
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.theme.pageSuccessColor
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -63,22 +64,19 @@ import io.legado.app.utils.StartActivityContract
 import io.legado.app.utils.observeEvent
 import io.legado.app.utils.startActivity
 import io.legado.app.utils.toastOnUi
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.launch
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.RadioButton
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.padding
@@ -87,7 +85,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ripple
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
-import io.legado.app.ui.theme.appRadius
 
 /**
  * 单章换源弹窗（Compose）。
@@ -437,7 +434,7 @@ class ChangeChapterSourceDialog() : BaseComposeDialogFragment() {
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             IconButton(onClick = { host.showToc = false }) {
-                                Icon(imageVector = Icons.Outlined.ExpandMore, contentDescription = stringResource(R.string.back), tint = MaterialTheme.colorScheme.onSurface)
+                                Icon(imageVector = MsIcons.ExpandMore, contentDescription = stringResource(R.string.back), tint = MaterialTheme.colorScheme.onSurface)
                             }
                         }
                         if (chapterList.isEmpty()) {
@@ -507,7 +504,7 @@ class ChangeChapterSourceDialog() : BaseComposeDialogFragment() {
                         modifier = Modifier.fillMaxSize(),
                         contentAlignment = Alignment.Center,
                     ) {
-                        CircularProgressIndicator()
+                        AppLoadingIndicator()
                     }
                 }
             }
@@ -603,7 +600,7 @@ private fun ChapterRow(
     val fonts = LocalAppFonts.current
     Card(
         modifier = Modifier.fillMaxWidth()
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = { (onClick)?.invoke() }),
         colors = CardDefaults.cardColors(containerColor = if (chapter.isVolume) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent),
         border = BorderStroke(0.dp, MaterialTheme.colorScheme.outlineVariant),
@@ -635,7 +632,7 @@ private fun ChapterRow(
                 }
                 if (isCurrent) {
                     Spacer(modifier = Modifier.width(AppSpacing.xs))
-                    Icon(imageVector = Icons.Outlined.Check, contentDescription = stringResource(R.string.success), modifier = Modifier.size(20.dp), tint = pageSuccessColor())
+                    Icon(imageVector = MsIcons.Check, contentDescription = stringResource(R.string.success), modifier = Modifier.size(20.dp), tint = pageSuccessColor())
                 }
             }
         }

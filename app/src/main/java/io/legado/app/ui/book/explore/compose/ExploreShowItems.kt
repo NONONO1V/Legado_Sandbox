@@ -1,6 +1,5 @@
 package io.legado.app.ui.book.explore.compose
 
-import io.legado.app.ui.theme.appRadius
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -56,6 +55,7 @@ import io.legado.app.model.BookCover
 import androidx.compose.material3.ripple
 import io.legado.app.ui.theme.LocalAppFonts
 import io.legado.app.ui.theme.AppDimens
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.theme.composeActionShape
 import io.legado.app.ui.widget.components.AppBookCover
 import io.legado.app.ui.widget.components.AppDrawablePainter
@@ -65,9 +65,7 @@ import io.legado.app.ui.widget.components.startIfAnimatable
 import androidx.compose.material3.Badge
 import androidx.compose.material3.Text
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.Shuffle
+import androidx.compose.ui.unit.dp
 
 /**
  * 各档文字的行高（sp）。
@@ -95,8 +93,8 @@ fun ExploreShelfBadgeIcon(
 ) {
     if (AppConfig.bookshelfIconStyle != 0) return
     val imageVector = when (state) {
-        BookShelfState.IN_SHELF -> Icons.Outlined.Check
-        BookShelfState.SAME_NAME_AUTHOR -> Icons.Outlined.Shuffle
+        BookShelfState.IN_SHELF -> MsIcons.Check
+        BookShelfState.SAME_NAME_AUTHOR -> MsIcons.Shuffle
         else -> return
     }
     Box(
@@ -183,7 +181,7 @@ fun ExploreShowListItem(
     Row(
         modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .combinedClickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),

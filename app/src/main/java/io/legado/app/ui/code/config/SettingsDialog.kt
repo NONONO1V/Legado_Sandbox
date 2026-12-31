@@ -33,14 +33,13 @@ import io.legado.app.ui.shwidget.FragmentDialogSurface
 import io.legado.app.ui.shwidget.NumberPickerDialog
 import io.legado.app.ui.shwidget.setupFragmentDialogWindow
 import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.putPrefBoolean
 import io.legado.app.utils.putPrefInt
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Checkbox
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -53,7 +52,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.material3.ripple
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
-import io.legado.app.ui.theme.appRadius
 
 private const val DialogWidthRatio = 0.9f
 private const val DialogMaxHeightRatio = 0.85f
@@ -151,7 +149,7 @@ class SettingsDialog : BaseComposeDialogFragment() {
                     trailingContent = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
-                                imageVector = Icons.Outlined.ChevronRight,
+                                imageVector = MsIcons.ChevronRight,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(AppIcons.sm),
@@ -159,7 +157,7 @@ class SettingsDialog : BaseComposeDialogFragment() {
                         }
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                    modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                         interactionSource = null,
                         indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                         enabled = true,
@@ -191,7 +189,7 @@ class SettingsDialog : BaseComposeDialogFragment() {
                         }
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                    modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                         interactionSource = null,
                         indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                         enabled = true,
@@ -235,7 +233,7 @@ class SettingsDialog : BaseComposeDialogFragment() {
                             }
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                             interactionSource = null,
                             indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,

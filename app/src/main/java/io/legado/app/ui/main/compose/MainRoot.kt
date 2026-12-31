@@ -15,7 +15,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.SnackbarHostState
@@ -99,10 +99,14 @@ data class MainBottomBarAppearance(
 }
 
 /**
- * M3 `NavigationBar` 的内容高度（80dp，Material3 `NavigationBarTokens.ContainerHeight`）。
+ * M3 `ShortNavigationBar` 的内容高度（64dp，Material3 `NavigationBarTokens.ContainerHeight`）。
  * 壳层按这个值派生高度；用字面值而不引内部 token，避免依赖实验 API。
  */
-private val NavigationBarContainerHeight = 80.dp
+private val NavigationBarContainerHeight = 64.dp
+
+/** 悬浮胶囊与屏幕底缘的基准间距；无系统导航条时取 TiebaLite 同款的 16dp，有导航条时收为 4dp。 */
+private val FloatingBarScreenOffset = 16.dp
+private val FloatingBarScreenOffsetWithInset = 4.dp
 
 /** 底栏的几何形态。一次派生同时供内容避让与底栏自身布局使用，无需测量后再回写状态。 */
 @Immutable
@@ -124,14 +128,16 @@ private fun rememberBottomBarGeometry(layout: BottomBarLayout): BottomBarGeometr
     return remember(layout, navInset) {
         when (layout) {
             BottomBarLayout.Hide -> null
-            // M3 NavigationBar 固定 80dp 高，壳必须匹配，否则 indicator 与图标被裁切。
-            // 悬浮档保留左右 margin 与圆角；标准档把导航条 inset 留在 Haze 壳内，
-            // NavigationBar 自身高度 80dp 靠上绘制，底部 inset 区域仍由玻璃材质覆盖。
+            // M3 ShortNavigationBar 固定 64dp 高，壳必须匹配，否则 indicator 与图标被裁切。
+            // 悬浮档对齐 TiebaLite 的胶囊形态：16dp 左右边距、全圆角（CircleShape）、
+            // 距底 16dp（有系统导航条时 4dp + inset）；标准档把导航条 inset 留在 Haze 壳内，
+            // ShortNavigationBar 自身高度 64dp 靠上绘制，底部 inset 区域仍由玻璃材质覆盖。
             BottomBarLayout.Floating -> BottomBarGeometry(
-                horizontalMargin = 20.dp,
-                bottomMargin = 10.dp + navInset,
+                horizontalMargin = 16.dp,
+                bottomMargin = navInset +
+                    if (navInset > 0.dp) FloatingBarScreenOffsetWithInset else FloatingBarScreenOffset,
                 height = NavigationBarContainerHeight,
-                shape = RoundedCornerShape(28.dp),
+                shape = CircleShape,
                 contentHorizontalPadding = 0.dp,
                 contentBottomPadding = 0.dp,
             )
@@ -317,9 +323,8 @@ private fun BoxScope.MainBottomBarLayer(
     val geo = geometry ?: return
     val host = LocalMainHost.current
     val floating = appearance.layoutMode == BottomBarLayout.Floating
-    val hasBackground = appearance.backgroundColor.alpha > 0f
-    // 不按效果档位复刻旧 View 的 8/14/12dp elevation：Compose 的 shadow 是另一套语义
-    val shadowElevation: Dp = if (floating && hasBackground) 12.dp else 0.dp
+    // 悬浮胶囊对齐 TiebaLite：统一 1dp 轻阴影，不再用 12dp 的大投影
+    val shadowElevation: Dp = if (floating && !appearance.isEInk) 1.dp else 0.dp
 
     val spec = bottomBarHazeSpec(appearance.effectMode, appearance.solidSurface, appearance.isLight)
     val useSolid = !spec.enabled || appearance.isEInk

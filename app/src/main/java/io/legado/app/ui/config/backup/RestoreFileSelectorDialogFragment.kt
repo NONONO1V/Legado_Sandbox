@@ -28,6 +28,7 @@ import io.legado.app.help.storage.ValidationResult
 import io.legado.app.help.storage.ValidationState
 import io.legado.app.ui.config.ValidationErrorDetailDialog
 import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.theme.pageSuccessColor
 import io.legado.app.ui.theme.pageWarningColor
 import io.legado.app.ui.theme.LocalAppFonts
@@ -35,20 +36,13 @@ import io.legado.app.ui.widget.components.dialog.MultiSelectDialogContent
 import io.legado.app.ui.widget.components.dialog.MultiSelectGroup
 import io.legado.app.ui.widget.components.dialog.MultiSelectItem
 import io.legado.app.utils.toastOnUi
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import splitties.init.appCtx
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Cancel
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.HourglassEmpty
-import androidx.compose.material.icons.outlined.PlayArrow
-import androidx.compose.material.icons.outlined.QuestionMark
-import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.foundation.layout.width
 
@@ -150,7 +144,7 @@ class RestoreFileSelectorDialogFragment : BaseComposeDialogFragment() {
                 FilledTonalButton(
                     onClick = { viewModel.validateFiles(backupPath) },
                 ) {
-                    Icon(imageVector = Icons.Outlined.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Icon(imageVector = MsIcons.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(AppSpacing.xs))
                     Text(text = stringResource(R.string.fvd_detect_format), maxLines = 1)
                 }
@@ -199,23 +193,23 @@ private fun ValidationStatusTrailing(
     onInfoClick: () -> Unit,
 ) {
     when (result?.state) {
-        ValidationState.VALID -> Icon(imageVector = Icons.Outlined.CheckCircle, contentDescription = stringResource(R.string.fvd_valid), modifier = Modifier.size(24.dp), tint = pageSuccessColor())
+        ValidationState.VALID -> Icon(imageVector = MsIcons.CheckCircle, contentDescription = stringResource(R.string.fvd_valid), modifier = Modifier.size(24.dp), tint = pageSuccessColor())
 
         ValidationState.WARNING -> {
             IconButton(onClick = onInfoClick, modifier = Modifier.size(32.dp)) {
-                Icon(imageVector = Icons.Outlined.QuestionMark, contentDescription = stringResource(R.string.fvd_view_details), modifier = Modifier.size(20.dp), tint = pageWarningColor())
+                Icon(imageVector = MsIcons.QuestionMark, contentDescription = stringResource(R.string.fvd_view_details), modifier = Modifier.size(20.dp), tint = pageWarningColor())
             }
-            Icon(imageVector = Icons.Outlined.Warning, contentDescription = stringResource(R.string.fvd_warning), modifier = Modifier.size(24.dp), tint = pageWarningColor())
+            Icon(imageVector = MsIcons.Warning, contentDescription = stringResource(R.string.fvd_warning), modifier = Modifier.size(24.dp), tint = pageWarningColor())
         }
 
         ValidationState.ERROR -> {
             IconButton(onClick = onInfoClick, modifier = Modifier.size(32.dp)) {
-                Icon(imageVector = Icons.Outlined.QuestionMark, contentDescription = stringResource(R.string.fvd_view_details), modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.error)
+                Icon(imageVector = MsIcons.QuestionMark, contentDescription = stringResource(R.string.fvd_view_details), modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.error)
             }
-            Icon(imageVector = Icons.Outlined.Cancel, contentDescription = stringResource(R.string.fvd_invalid), modifier = Modifier.size(24.dp), tint = MaterialTheme.colorScheme.error)
+            Icon(imageVector = MsIcons.Cancel, contentDescription = stringResource(R.string.fvd_invalid), modifier = Modifier.size(24.dp), tint = MaterialTheme.colorScheme.error)
         }
 
-        ValidationState.VALIDATING -> Icon(imageVector = Icons.Outlined.HourglassEmpty, contentDescription = stringResource(R.string.fvd_validating), modifier = Modifier.size(24.dp), tint = MaterialTheme.colorScheme.secondaryContainer)
+        ValidationState.VALIDATING -> Icon(imageVector = MsIcons.HourglassEmpty, contentDescription = stringResource(R.string.fvd_validating), modifier = Modifier.size(24.dp), tint = MaterialTheme.colorScheme.secondaryContainer)
 
         else -> {}
     }
@@ -243,7 +237,7 @@ private fun RestoreProgressDialog(
                 .padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            CircularProgressIndicator()
+            AppLoadingIndicator()
             Spacer(modifier = Modifier.height(16.dp))
             Text(
                 text = if (progress.isNotEmpty()) {

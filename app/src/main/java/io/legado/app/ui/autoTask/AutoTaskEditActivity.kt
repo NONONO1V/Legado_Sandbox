@@ -61,6 +61,7 @@ import io.legado.app.ui.code.CodeEditLauncher
 import io.legado.app.ui.login.SourceLoginActivity
 import io.legado.app.ui.shwidget.legadoJsSyntaxPatterns
 import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.code.CodeView
 import io.legado.app.ui.widget.components.VerticalScrollbar
 import io.legado.app.utils.CronSchedule
@@ -70,11 +71,6 @@ import io.legado.app.utils.showHelp
 import io.legado.app.utils.startActivity
 import io.legado.app.utils.toastOnUi
 import java.util.regex.Pattern
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.BugReport
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Save
 
 /**
  * 定时任务编辑页。
@@ -255,7 +251,7 @@ class AutoTaskEditActivity : BaseComposeActivity() {
                                 finish()
                             }
                         }) {
-                            Icon(Icons.AutoMirrored.Outlined.ArrowBack, stringResource(R.string.back))
+                            Icon(MsIcons.ArrowBack, stringResource(R.string.back))
                         }
                     },
                     actions = {
@@ -265,7 +261,7 @@ class AutoTaskEditActivity : BaseComposeActivity() {
                                 finish()
                             }
                         }) {
-                            Icon(Icons.Outlined.Save, stringResource(R.string.action_save))
+                            Icon(MsIcons.Save, stringResource(R.string.action_save))
                         }
                         IconButton(onClick = {
                             doSave { rule ->
@@ -274,11 +270,11 @@ class AutoTaskEditActivity : BaseComposeActivity() {
                                 )
                             }
                         }) {
-                            Icon(Icons.Outlined.BugReport, stringResource(R.string.debug))
+                            Icon(MsIcons.BugReport, stringResource(R.string.debug))
                         }
                         Box {
                             IconButton(onClick = { menuExpanded = true }) {
-                                Icon(Icons.Outlined.MoreVert, stringResource(R.string.more_menu))
+                                Icon(MsIcons.MoreVert, stringResource(R.string.more_menu))
                             }
                             DropdownMenu(
                                 expanded = menuExpanded,

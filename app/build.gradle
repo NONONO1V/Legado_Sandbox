@@ -112,6 +112,8 @@ try {
 
 android {
     compileSdk = 37
+    // Compose 1.13（composeBom 2026.12.00）的 AAR 要求 minCompileSdk = 37.1
+    compileSdkMinor = 1
     namespace = 'io.legado.app'
     kotlin {
         jvmToolchain {
@@ -307,8 +309,7 @@ dependencies {
     implementation(libs.compose.ui.tooling.preview)
     implementation(libs.compose.foundation)
     implementation(libs.compose.runtime)
-    // M3 原生图标（Icons.Filled/AutoMirrored，版本由 BOM 管理）
-    implementation(libs.compose.icons.extended)
+    implementation(libs.compose.animation.graphics)
     implementation(libs.activity.compose)
     implementation(libs.lifecycle.viewmodel.compose)
     implementation(libs.lifecycle.runtime.compose)

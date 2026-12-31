@@ -9,7 +9,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.text.style.TextAlign
-import io.legado.app.ui.theme.appRadius
 import android.os.Bundle
 import android.view.ViewGroup
 import androidx.compose.foundation.background
@@ -42,6 +41,7 @@ import androidx.compose.material3.ripple
 import io.legado.app.ui.shwidget.highlightQuery
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.setLayout
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -52,11 +52,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.SearchOff
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -164,7 +159,7 @@ private fun HelpSearchContent(
             title = { Text(text = stringResource(R.string.help_search), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
             navigationIcon = {
                 IconButton(onClick = onDismiss) {
-                    Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                    Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.close))
                 }
             },
         )
@@ -180,7 +175,7 @@ private fun HelpSearchContent(
                     bottom = AppSpacing.xs,
                 ),
             leadingIcon = {
-                Icon(imageVector = Icons.Outlined.Search, contentDescription = null, modifier = Modifier.size(16.dp))
+                Icon(imageVector = MsIcons.Search, contentDescription = null, modifier = Modifier.size(16.dp))
             },
             placeholder = { Text(text = stringResource(R.string.search_help_hint)) },
         )
@@ -189,14 +184,14 @@ private fun HelpSearchContent(
             docs == null || query.isBlank() -> EmptyHint(
                 title = stringResource(R.string.search_help_title),
                 desc = stringResource(R.string.search_help_desc),
-                icon = Icons.Outlined.Search,
+                icon = MsIcons.Search,
                 modifier = Modifier.weight(1f),
             )
 
             rows.isEmpty() -> EmptyHint(
                 title = stringResource(R.string.search_empty_title),
                 desc = stringResource(R.string.search_empty_desc),
-                icon = Icons.Outlined.SearchOff,
+                icon = MsIcons.SearchOff,
                 modifier = Modifier.weight(1f),
             )
 
@@ -280,10 +275,10 @@ private fun GroupHeader(
             }
         },
         trailingContent = {
-            Icon(imageVector = Icons.Outlined.ExpandMore, contentDescription = null, modifier = Modifier.rotate(if (expanded) 180f else 0f).size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(imageVector = MsIcons.ExpandMore, contentDescription = null, modifier = Modifier.rotate(if (expanded) 180f else 0f).size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         },
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = onClick),
+        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = onClick),
     )
 }
 
@@ -297,7 +292,7 @@ private fun ResultRow(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),

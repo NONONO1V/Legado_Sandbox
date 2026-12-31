@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import io.legado.app.R
 import io.legado.app.constant.AppConst
 import io.legado.app.model.analyzeRule.AnalyzeUrl
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.ScrollArea
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LegadoTheme
@@ -51,9 +52,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.OutlinedTextField
 import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.foundation.layout.height
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material3.TopAppBar
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.Surface
@@ -154,7 +152,7 @@ private fun UrlOptionContent(
                 title = { Text(text = stringResource(R.string.url_option), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                 navigationIcon = {
                     IconButton(onClick = onDismiss) {
-                        Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                        Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.close))
                     }
                 },
                 actions = {
@@ -298,7 +296,7 @@ private fun OptionDropdown(
             },
             trailingIcon = {
                 IconButton(onClick = { expanded = true }) {
-                    Icon(imageVector = Icons.Outlined.ExpandMore, contentDescription = null)
+                    Icon(imageVector = MsIcons.ExpandMore, contentDescription = null)
                 }
             },
             modifier = Modifier.fillMaxWidth().clickable { expanded = true },

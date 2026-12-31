@@ -10,7 +10,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
-import io.legado.app.ui.theme.appRadius
 import android.view.ViewGroup
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -38,6 +37,7 @@ import io.legado.app.ui.shwidget.PlainTextDialog
 import io.legado.app.ui.shwidget.highlightQuery
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.LogUtils
 import io.legado.app.utils.setLayout
 import java.util.Date
@@ -48,11 +48,6 @@ import androidx.compose.material3.IconButton
 import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.FormatClear
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.SearchOff
 import androidx.compose.material3.TopAppBar
 
 /**
@@ -99,7 +94,7 @@ private fun AppLogContent(onDismiss: () -> Unit) {
             title = { Text(text = stringResource(R.string.log), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
             navigationIcon = {
                 IconButton(onClick = onDismiss) {
-                    Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                    Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.close))
                 }
             },
             actions = {
@@ -107,13 +102,13 @@ private fun AppLogContent(onDismiss: () -> Unit) {
                     searching = !searching
                     if (!searching) query = ""
                 }) {
-                    Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
+                    Icon(imageVector = MsIcons.Search, contentDescription = stringResource(R.string.search))
                 }
                 IconButton(onClick = {
                     AppLog.clear()
                     logs = AppLog.logs
                 }) {
-                    Icon(imageVector = Icons.Outlined.FormatClear, contentDescription = stringResource(R.string.clear))
+                    Icon(imageVector = MsIcons.FormatClear, contentDescription = stringResource(R.string.clear))
                 }
             },
         )
@@ -139,7 +134,7 @@ private fun AppLogContent(onDismiss: () -> Unit) {
                     .weight(1f)
                     .fillMaxSize()
                 val emptyIcon: (@Composable () -> Unit)? = {
-                    Icon(imageVector = Icons.Outlined.SearchOff, contentDescription = null, modifier = Modifier.size(32.dp))
+                    Icon(imageVector = MsIcons.SearchOff, contentDescription = null, modifier = Modifier.size(32.dp))
                 }
                 val emptyTitle: String? = stringResource(R.string.search_empty_title)
                 val emptyDescription: String? = stringResource(R.string.search_empty_desc)
@@ -227,7 +222,7 @@ private fun LogRow(
             .then(
                 if (hasDetail) {
                     Modifier
-                        .clip(RoundedCornerShape(appRadius()))
+                        .clip(RoundedCornerShape(12.dp))
                         .clickable(
                             interactionSource = null,
                             indication = ripple(color = MaterialTheme.colorScheme.onSurface),

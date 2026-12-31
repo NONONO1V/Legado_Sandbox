@@ -1,6 +1,5 @@
 package io.legado.app.ui.book.read.menu
 
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.minimumInteractiveComponentSize
 
@@ -49,6 +48,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.legado.app.R
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3SliderOrientation
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
@@ -69,26 +69,6 @@ import androidx.compose.material3.ripple
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import io.legado.app.ui.widget.components.M3Slider
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.ChevronRight
-import androidx.compose.material.icons.outlined.DarkMode
-import androidx.compose.material.icons.outlined.FormatSize
-import androidx.compose.material.icons.outlined.GpsFixed
-import androidx.compose.material.icons.outlined.Headset
-import androidx.compose.material.icons.outlined.Language
-import androidx.compose.material.icons.outlined.LightMode
-import androidx.compose.material.icons.outlined.List
-import androidx.compose.material.icons.outlined.Loop
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Pause
-import androidx.compose.material.icons.outlined.PlayArrow
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.SaveAlt
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.FindReplace
-import androidx.compose.material.icons.outlined.SwapHoriz
 /**
  * 阅读页菜单（Material 3）。
  *
@@ -249,13 +229,13 @@ private fun ReadMenuTopBar(
                 .fillMaxWidth()
                 // 旧版 `titleBar.toolbar.setOnClickListener { openBookInfoActivity() }`：
                 // 单击的是**整条工具栏**，不是只有书名那几个字
-                .clip(RoundedCornerShape(appRadius()))
+                .clip(RoundedCornerShape(12.dp))
                 .clickable(onClick = { onAction(ReadMenuAction.OpenBookInfo) }),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // 返回箭头：旧版 TitleBar 的 up 按钮，语义「返回上一步」，与系统返回键同一套处理
             IconButton(onClick = { onAction(ReadMenuAction.Back) }) {
-                Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back), tint = MaterialTheme.colorScheme.onBackground)
+                Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back), tint = MaterialTheme.colorScheme.onBackground)
             }
             // 只显示书名（旧版 `titleBar.title = book.name`）：作者不占第二行，
             // 书名长时由省略号截断。字号用 titleLarge（22sp）：中文字符视觉高度与同行的
@@ -325,7 +305,7 @@ private fun ReadMenuTopBar(
                         modifier = Modifier
                             .fillMaxWidth()
                             // 点章节名看/复制章节链接；长按切「在浏览器打开」
-                            .clip(RoundedCornerShape(appRadius()))
+                            .clip(RoundedCornerShape(12.dp))
                             .combinedClickable(
                                 onClick = { onAction(ReadMenuAction.OpenChapterLink) },
                                 onLongClick = { onAction(ReadMenuAction.LongClickChapterLink) },
@@ -343,7 +323,7 @@ private fun ReadMenuTopBar(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 // 旧版 tvChapterUrl 也挂了同一个长按监听，链接上的手势与章节名一致
-                                .clip(RoundedCornerShape(appRadius()))
+                                .clip(RoundedCornerShape(12.dp))
                                 .combinedClickable(
                                     onClick = { onAction(ReadMenuAction.OpenChapterLink) },
                                     onLongClick = { onAction(ReadMenuAction.LongClickChapterLink) },
@@ -368,7 +348,7 @@ private fun ReadMenuTopBar(
                             ),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Icon(imageVector = Icons.Outlined.GpsFixed, contentDescription = stringResource(R.string.read_menu_custom_button), tint = MaterialTheme.colorScheme.primary)
+                        Icon(imageVector = MsIcons.GpsFixed, contentDescription = stringResource(R.string.read_menu_custom_button), tint = MaterialTheme.colorScheme.primary)
                     }
                 }
                 // 书源胶囊：本地书 / 没有书源时不显示（与旧版 tvSourceAction 一致）
@@ -441,10 +421,10 @@ private fun ReadMenuActionButton(
 
 /** 顶栏动作按钮的图标：与旧版 XML 里这几个 `showAsAction="always"` 项各自指定的 drawable 对应 */
 private fun readMenuActionIcon(id: Int): ImageVector? = when (id) {
-    R.id.menu_change_source -> Icons.Outlined.Loop
-    R.id.menu_refresh -> Icons.Outlined.Refresh
-    R.id.menu_download -> Icons.Outlined.SaveAlt
-    R.id.menu_set_charset -> Icons.Outlined.Language
+    R.id.menu_change_source -> MsIcons.Loop
+    R.id.menu_refresh -> MsIcons.Refresh
+    R.id.menu_download -> MsIcons.Download
+    R.id.menu_set_charset -> MsIcons.Language
     else -> null
 }
 
@@ -476,23 +456,23 @@ private fun ReadMenuBottomPanel(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             MenuFab(
-                icon = Icons.Outlined.Search,
+                icon = MsIcons.Search,
                 label = stringResource(R.string.search),
                 onClick = { onAction(ReadMenuAction.OpenSearch) },
             )
             MenuFab(
-                icon = if (state.autoPageRunning) Icons.Outlined.Pause else Icons.Outlined.PlayArrow,
+                icon = if (state.autoPageRunning) MsIcons.Pause else MsIcons.PlayArrow,
                 label = stringResource(R.string.auto_next_page),
                 active = state.autoPageRunning,
                 onClick = { onAction(ReadMenuAction.ToggleAutoPage) },
             )
             MenuFab(
-                icon = Icons.Outlined.FindReplace,
+                icon = MsIcons.FindReplace,
                 label = stringResource(R.string.replace),
                 onClick = { onAction(ReadMenuAction.OpenReplaceRule) },
             )
             MenuFab(
-                icon = if (state.isNight) Icons.Outlined.LightMode else Icons.Outlined.DarkMode,
+                icon = if (state.isNight) MsIcons.LightMode else MsIcons.DarkMode,
                 label = stringResource(R.string.night),
                 active = state.isNight,
                 onClick = { onAction(ReadMenuAction.ToggleNightTheme) },
@@ -503,8 +483,8 @@ private fun ReadMenuBottomPanel(
                 .fillMaxWidth()
                 .clip(
                     RoundedCornerShape(
-                        topStart = appRadius(),
-                        topEnd = appRadius(),
+                        topStart = 12.dp,
+                        topEnd = 12.dp,
                     ),
                 )
                 .background(MaterialTheme.colorScheme.background)
@@ -547,7 +527,7 @@ private fun BrightnessStrip(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         IconButton(onClick = { onAction(ReadMenuAction.ToggleAutoBrightness) }) {
-            Icon(imageVector = Icons.Outlined.LightMode, contentDescription = stringResource(R.string.brightness), tint = if (state.autoBrightness) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(imageVector = MsIcons.LightMode, contentDescription = stringResource(R.string.brightness), tint = if (state.autoBrightness) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
         }
         // 竖滑块用 M3Slider 的竖向排布（不是把横的转 90°：旋转不改变布局，宽度会被
         // 竖条 48dp 的上层约束夹住，轨道只能缩在中间）。weight(1f) 让它吃满两根图标之间的高度
@@ -564,7 +544,7 @@ private fun BrightnessStrip(
         )
         // 位置切换：亮度条左右换位（旧版 vw_brightness_pos_adjust）
         IconButton(onClick = { onAction(ReadMenuAction.ToggleBrightnessPosition) }) {
-            Icon(imageVector = Icons.Outlined.SwapHoriz, contentDescription = stringResource(R.string.adjust_pos), tint = MaterialTheme.colorScheme.onBackground)
+            Icon(imageVector = MsIcons.SwapHoriz, contentDescription = stringResource(R.string.adjust_pos), tint = MaterialTheme.colorScheme.onBackground)
         }
     }
 }
@@ -623,7 +603,7 @@ private fun MenuActionRow(
         horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs),
     ) {
         MenuActionItem(
-            icon = Icons.Outlined.List,
+            icon = MsIcons.List,
             label = stringResource(R.string.chapter_list),
             modifier = Modifier.weight(1f),
             onClick = { onAction(ReadMenuAction.OpenChapterList) },
@@ -631,7 +611,7 @@ private fun MenuActionRow(
         // 朗读：图标固定耳机（旧版 ivReadAloud 是静态 drawable，只换色不换图），
         // 运行中只是文字/图标染主色
         MenuActionItem(
-            icon = Icons.Outlined.Headset,
+            icon = MsIcons.Headset,
             label = stringResource(R.string.read_aloud),
             active = state.readAloudRunning,
             modifier = Modifier.weight(1f),
@@ -639,13 +619,13 @@ private fun MenuActionRow(
             onClick = { onAction(ReadMenuAction.ToggleReadAloud) },
         )
         MenuActionItem(
-            icon = Icons.Outlined.FormatSize,
+            icon = MsIcons.FormatSize,
             label = stringResource(R.string.interface_setting),
             modifier = Modifier.weight(1f),
             onClick = { onAction(ReadMenuAction.OpenReadStyle) },
         )
         MenuActionItem(
-            icon = Icons.Outlined.Settings,
+            icon = MsIcons.Settings,
             label = stringResource(R.string.setting),
             modifier = Modifier.weight(1f),
             onClick = { onAction(ReadMenuAction.OpenMoreSetting) },
@@ -767,7 +747,7 @@ private fun ReadMenuMoreButton(
     val overflowEntries = remember(entries) { entries.filterNot { it.showAsAction } }
     Box {
         IconButton(onClick = { rootExpanded = true }) {
-            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more), tint = MaterialTheme.colorScheme.onBackground)
+            Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more), tint = MaterialTheme.colorScheme.onBackground)
         }
         // 高度交给 M3：按锚点下方可用空间自适应，有空位就整面板展开，
         // 空间不足时由 DropdownMenu 自身在可用范围内滚动，不顶满整屏
@@ -817,7 +797,7 @@ private fun ReadMenuDropItem(
 ) {
     when {
         entry.submenu.isNotEmpty() -> DropdownMenuItem(text = { Text(entry.title) }, trailingIcon = {
-            Icon(imageVector = Icons.Outlined.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(imageVector = MsIcons.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }, onClick = { onOpenSubmenu(entry) })
 
         entry.checkable -> DropdownMenuItem(text = { Text(entry.title) }, leadingIcon = { Checkbox(checked = entry.checked, onCheckedChange = null) }, onClick = { onItemClick(entry.id) })
@@ -898,9 +878,9 @@ private val BrightnessStripWidth = 48.dp
 /**
  * 竖亮度条圆角。
  *
- * **故意不跟主题圆角档位**：这是浮在
- * 正文上的一条窄条（48dp 宽），全局圆角默认 12dp、主题还能调到 0~24dp，圆角一大整条会显
- * 得厚。沿用旧版 5dp，与「贴正文的浮层」这一定位一致。
+ * **故意不用 12dp 默认圆角**：这是浮在
+ * 正文上的一条窄条（48dp 宽），圆角一大整条会显得厚。沿用旧版 5dp，与「贴正文的浮层」
+ * 这一定位一致。
  */
 private val BrightnessStripRadius = 5.dp
 

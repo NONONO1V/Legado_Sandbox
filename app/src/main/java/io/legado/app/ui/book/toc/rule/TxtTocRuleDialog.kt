@@ -2,7 +2,6 @@ package io.legado.app.ui.book.toc.rule
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
-import io.legado.app.ui.theme.appRadius
 import android.os.Bundle
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -55,6 +54,7 @@ import io.legado.app.ui.shwidget.ConfirmDialog
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.ACache
 import io.legado.app.utils.isAbsUrl
 import io.legado.app.utils.launch
@@ -75,14 +75,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.Circle
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.DragIndicator
 import androidx.compose.foundation.background
 import androidx.compose.material3.Button
 import androidx.compose.material3.TextButton
@@ -453,11 +445,11 @@ private fun RowScope.TitleActions(
 ) {
     var menuExpanded by remember { mutableStateOf(false) }
     IconButton(onClick = onAdd) {
-        Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.add))
+        Icon(imageVector = MsIcons.Add, contentDescription = stringResource(R.string.add))
     }
     Box {
         IconButton(onClick = { menuExpanded = true }) {
-            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+            Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more))
         }
         DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
             // 先 dismiss 再回调，否则二级子菜单弹不出来（项目既有规矩）
@@ -541,7 +533,7 @@ private fun RuleList(
 /**
  * 一条规则：拖拽手柄 + 单选标记 + 名称/示例 + 启用开关 + 编辑 + 删除。
  *
- * 单选标记：选中是实心对勾圆，未选中是空心圆（lucide 的 CircleCheck / Circle）。
+ * 单选标记：选中是实心对勾圆，未选中是空心圆（Material Symbols 的 `MsIcons.CheckCircle` / `MsIcons.Circle`）。
  */
 @Composable
 private fun TxtTocRulePickItem(
@@ -562,12 +554,12 @@ private fun TxtTocRulePickItem(
             .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(imageVector = Icons.Outlined.DragIndicator, contentDescription = null, modifier = dragModifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        Icon(imageVector = MsIcons.DragIndicator, contentDescription = null, modifier = dragModifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(modifier = Modifier.width(AppSpacing.sm))
         Row(
             modifier = Modifier
                 .weight(1f)
-                .clip(RoundedCornerShape(appRadius()))
+                .clip(RoundedCornerShape(12.dp))
                 .clickable(
                     interactionSource = null,
                     indication = ripple(color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface),
@@ -576,7 +568,7 @@ private fun TxtTocRulePickItem(
                 .padding(vertical = AppSpacing.sm),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(imageVector = if (selected) Icons.Outlined.CheckCircle else Icons.Outlined.Circle, contentDescription = null, modifier = Modifier.size(AppIcons.sm), tint = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(imageVector = if (selected) MsIcons.CheckCircle else MsIcons.Circle, contentDescription = null, modifier = Modifier.size(AppIcons.sm), tint = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(modifier = Modifier.width(AppSpacing.sm))
             Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
@@ -607,10 +599,10 @@ private fun TxtTocRulePickItem(
         // 图标按钮是 36dp 盒子自带 6dp 内边距，紧挨开关会显得比两个按钮之间更挤
         Spacer(modifier = Modifier.width(AppSpacing.sm))
         IconButton(onClick = onEdit) {
-            Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.edit))
+            Icon(imageVector = MsIcons.Edit, contentDescription = stringResource(R.string.edit))
         }
         IconButton(onClick = onDelete) {
-            Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.delete))
+            Icon(imageVector = MsIcons.Delete, contentDescription = stringResource(R.string.delete))
         }
     }
 }

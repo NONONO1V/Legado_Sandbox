@@ -40,21 +40,17 @@ import androidx.compose.ui.unit.dp
 import io.legado.app.R
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.navigationBarBottomInset
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 
@@ -121,13 +117,13 @@ fun DictRuleDebugScreen(
                     title = { Text(text = stringResource(R.string.dict_rule_debug_title), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                     navigationIcon = {
                         IconButton(onClick = onBackClick) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                            Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                         }
                     },
                     actions = {
                         Box {
                             IconButton(onClick = { menuExpanded = true }) {
-                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                                Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more))
                             }
                             DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
                                 DropdownMenuItem(onClick = onUrlSrcClick, text = { Text(text = stringResource(R.string.url_source_code)) })
@@ -146,11 +142,11 @@ fun DictRuleDebugScreen(
                 ) {
                     OutlinedTextField(value = query, onValueChange = onQueryChange, modifier = Modifier.weight(1f), keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { onSubmit() }), trailingIcon = {
                         IconButton(onClick = onSubmit) {
-                            Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
+                            Icon(imageVector = MsIcons.Search, contentDescription = stringResource(R.string.search))
                         }
                     }, placeholder = { Text(text = stringResource(R.string.dict_rule_debug_hint)) })
                     IconButton(onClick = onToggleHelp) {
-                        Icon(imageVector = Icons.Outlined.Info, contentDescription = stringResource(R.string.dict_rule_debug_tips))
+                        Icon(imageVector = MsIcons.Info, contentDescription = stringResource(R.string.dict_rule_debug_tips))
                     }
                 }
                 if (helpVisible) {
@@ -241,7 +237,7 @@ fun DictRuleDebugScreen(
                 }
             }
             if (state.loading) {
-                CircularProgressIndicator(
+                AppLoadingIndicator(
                     modifier = Modifier
                         .align(Alignment.TopCenter)
                         .padding(AppSpacing.sm).size(36.dp),

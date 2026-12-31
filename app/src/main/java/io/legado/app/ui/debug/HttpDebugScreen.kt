@@ -44,6 +44,7 @@ import io.legado.app.R
 import io.legado.app.help.config.AppConfig
 import io.legado.app.help.http.StrResponse
 import io.legado.app.help.http.newCallStrResponse
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Select
 import io.legado.app.ui.theme.LocalAppFonts
 import io.legado.app.utils.sendToClip
@@ -61,7 +62,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Button
@@ -69,19 +69,13 @@ import androidx.compose.material3.Text
 import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Public
-import androidx.compose.material.icons.outlined.Upload
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.foundation.layout.width
 
@@ -231,14 +225,14 @@ fun HttpDebugScreen(
                 title = { Text(text = stringResource(R.string.debug_http_request), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
-                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },
                 // 右侧菜单：迁移自旧 ShDropdownMenu，菜单项与状态沿用本页既有变量
                 actions = {
                     Box {
                         IconButton(onClick = { showMenu = true }) {
-                            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                            Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more))
                         }
                         DropdownMenu(
                             expanded = showMenu,
@@ -247,7 +241,7 @@ fun HttpDebugScreen(
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.debug_response_src)) },
                                 leadingIcon = {
-                                    Icon(imageVector = Icons.Outlined.Public, contentDescription = null, tint = LocalContentColor.current)
+                                    Icon(imageVector = MsIcons.Public, contentDescription = null, tint = LocalContentColor.current)
                                 },
                                 enabled = lastResponse != null,
                                 onClick = {
@@ -274,7 +268,7 @@ fun HttpDebugScreen(
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.debug_request_src)) },
                                 leadingIcon = {
-                                    Icon(imageVector = Icons.Outlined.Upload, contentDescription = null, tint = LocalContentColor.current)
+                                    Icon(imageVector = MsIcons.Upload, contentDescription = null, tint = LocalContentColor.current)
                                 },
                                 enabled = lastRequestSrc != null,
                                 onClick = {
@@ -286,7 +280,7 @@ fun HttpDebugScreen(
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.clear)) },
                                 leadingIcon = {
-                                    Icon(imageVector = Icons.Outlined.Close, contentDescription = null, tint = LocalContentColor.current)
+                                    Icon(imageVector = MsIcons.Close, contentDescription = null, tint = LocalContentColor.current)
                                 },
                                 onClick = {
                                     url = ""
@@ -511,7 +505,7 @@ fun HttpDebugScreen(
             ) {
                 // 加载中显示进度条，颜色跟随按钮内容色
                 if (isLoading) {
-                    CircularProgressIndicator(modifier = Modifier.size(20.dp), color = LocalContentColor.current)
+                    AppLoadingIndicator(modifier = Modifier.size(20.dp), color = LocalContentColor.current)
                 }
                 Spacer(modifier = Modifier.width(AppSpacing.xs))
                 Text(text = stringResource(R.string.debug_send), maxLines = 1)
@@ -540,7 +534,7 @@ fun HttpDebugScreen(
                                 )
                                 // 复制按钮
                                 IconButton(onClick = { context.sendToClip(responseHeaders) }) {
-                                    Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
+                                    Icon(imageVector = MsIcons.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
                                 }
                             }
 
@@ -580,7 +574,7 @@ fun HttpDebugScreen(
                                 )
                                 // 复制按钮
                                 IconButton(onClick = { context.sendToClip(responseBody) }) {
-                                    Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
+                                    Icon(imageVector = MsIcons.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
                                 }
                             }
 

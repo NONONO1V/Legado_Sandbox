@@ -3,7 +3,6 @@ package io.legado.app.ui.book.read
 import androidx.compose.material3.Button
 
 import androidx.compose.material3.FilterChip
-import io.legado.app.ui.theme.appRadius
 import android.content.Context
 import android.graphics.Color
 import android.net.Uri
@@ -67,6 +66,7 @@ import io.legado.app.help.webView.PooledWebView
 import io.legado.app.help.webView.WebViewPool
 import io.legado.app.ui.book.read.websearch.SearchEngine
 import io.legado.app.ui.book.read.websearch.SearchEngineHelper
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Sheet
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
@@ -92,10 +92,6 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.DragIndicator
 
 /**
  * 网页搜索面板：阅读界面长按选中文字后，用搜索引擎搜这一段。
@@ -244,8 +240,8 @@ class ReadWebSearchPanel @JvmOverloads constructor(
                     .height(sheetHeight)
                     .clip(
                         RoundedCornerShape(
-                            topStart = appRadius(),
-                            topEnd = appRadius(),
+                            topStart = 12.dp,
+                            topEnd = 12.dp,
                         ),
                     )
                     .background(MaterialTheme.colorScheme.background)
@@ -329,12 +325,12 @@ class ReadWebSearchPanel @JvmOverloads constructor(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = { if (canGoBack()) goBack() }) {
-                Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back), tint = MaterialTheme.colorScheme.onSurface)
+                Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back), tint = MaterialTheme.colorScheme.onSurface)
             }
             M3Input(value = query, onValueChange = { query = it }, modifier = Modifier.weight(1f), singleLine = true, keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { loadSearch(query) }), placeholder = stringResource(R.string.web_search))
             Box {
                 IconButton(onClick = { menuExpanded = true }) {
-                    Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more), tint = MaterialTheme.colorScheme.onSurface)
+                    Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more), tint = MaterialTheme.colorScheme.onSurface)
                 }
                 DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
                     DropdownMenuItem(onClick = {
@@ -484,7 +480,7 @@ class ReadWebSearchPanel @JvmOverloads constructor(
                     )
                     Spacer(modifier = Modifier.width(AppSpacing.xs))
                 }
-                Icon(imageVector = Icons.Outlined.DragIndicator, contentDescription = null, modifier = Modifier.size(AppIcons.sm))
+                Icon(imageVector = MsIcons.DragIndicator, contentDescription = null, modifier = Modifier.size(AppIcons.sm))
             }
             Text(
                 text = engine.url,

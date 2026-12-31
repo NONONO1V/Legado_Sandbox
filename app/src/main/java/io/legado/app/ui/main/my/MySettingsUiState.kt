@@ -37,7 +37,7 @@ internal enum class MySettingsRowKind {
 internal data class MySettingsRow(
     /** 稳定标识，用于回调时区分动作；改动会导致点击行为错位 */
     val key: String,
-    /** 行首图标，Lucide 矢量图 */
+    /** 行首图标，`MsIcons.*` 矢量图 */
     val icon: ImageVector,
     @StringRes val titleRes: Int,
     @StringRes val summaryRes: Int? = null,

@@ -29,6 +29,7 @@ import io.legado.app.constant.AppLog
 import io.legado.app.ui.shwidget.FragmentDialogSurface
 import io.legado.app.ui.shwidget.setupFragmentDialogWindow
 import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.toastOnUi
 import splitties.init.appCtx
 import androidx.compose.material3.Icon
@@ -41,8 +42,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TextButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.MoreVert
 
 private const val DialogWidthRatio = 0.9f
 private val DialogMaxWidth = 480.dp
@@ -210,7 +209,7 @@ internal fun SourceManageMenu(
 
     Box {
         IconButton(onClick = { expanded = true }) {
-            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+            Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more))
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             DropdownMenuItem(onClick = onDisable, text = { Text(text = stringResource(R.string.disable_source)) })

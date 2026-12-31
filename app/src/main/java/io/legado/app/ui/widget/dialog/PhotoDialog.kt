@@ -41,16 +41,15 @@ import io.legado.app.model.BookCover
 import io.legado.app.model.ImageProvider
 import io.legado.app.model.ReadBook
 import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.AppDrawablePainter
 import io.legado.app.utils.setLayout
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
 
 /**
  * 图片查看弹窗。
@@ -129,7 +128,7 @@ private fun PhotoContent(
     ) {
         val shown = drawable
         if (shown == null) {
-            CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+            AppLoadingIndicator(modifier = Modifier.align(Alignment.Center))
         } else {
             Image(
                 painter = remember(shown) { AppDrawablePainter(shown) },
@@ -151,7 +150,7 @@ private fun PhotoContent(
                 .align(Alignment.TopEnd)
                 .padding(AppSpacing.md),
         ) {
-            Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+            Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.close))
         }
     }
 }

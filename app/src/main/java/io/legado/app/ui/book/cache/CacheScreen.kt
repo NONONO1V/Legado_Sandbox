@@ -35,6 +35,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.legado.app.R
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3RadioGroup
 import io.legado.app.ui.widget.components.ScrollArea
 import io.legado.app.ui.theme.AppSpacing
@@ -57,19 +58,11 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Checkbox
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.CheckBoxOutlineBlank
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.FolderOpen
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.ripple
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
-import io.legado.app.ui.theme.appRadius
 /**
  * 缓存 / 下载 / 导出页。
  *
@@ -108,7 +101,7 @@ fun CacheScreen(
                     },
                     navigationIcon = {
                         IconButton(onClick = actions.onBack) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                            Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                         }
                     },
                     actions = { CacheTopBarActions(state = state, actions = actions) },
@@ -191,7 +184,7 @@ private fun CacheTopBarActions(
             Box(
                 modifier = Modifier
                     .size(36.dp)
-                    .clip(RoundedCornerShape(appRadius()))
+                    .clip(RoundedCornerShape(12.dp))
                     .combinedClickable(
                         interactionSource = null,
                         indication = ripple(color = MaterialTheme.colorScheme.onSurface),
@@ -201,7 +194,7 @@ private fun CacheTopBarActions(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    imageVector = if (state.downloadRunning) Icons.Outlined.CheckBoxOutlineBlank else Icons.Outlined.PlayArrow,
+                    imageVector = if (state.downloadRunning) MsIcons.CheckBoxOutlineBlank else MsIcons.PlayArrow,
                     contentDescription = stringResource(
                         if (state.downloadRunning) R.string.stop else R.string.download_start,
                     ),
@@ -214,7 +207,7 @@ private fun CacheTopBarActions(
         }
         Box {
             IconButton(onClick = { groupExpanded = true }) {
-                Icon(imageVector = Icons.Outlined.FolderOpen, contentDescription = stringResource(R.string.group))
+                Icon(imageVector = MsIcons.FolderOpen, contentDescription = stringResource(R.string.group))
             }
             DropdownMenu(expanded = groupExpanded, onDismissRequest = { groupExpanded = false }) {
                 for (group in state.groups) {
@@ -223,11 +216,11 @@ private fun CacheTopBarActions(
             }
         }
         IconButton(onClick = { actions.onMenuAction(CacheMenuAction.ClearAllCache) }) {
-            Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.clear_cache))
+            Icon(imageVector = MsIcons.Delete, contentDescription = stringResource(R.string.clear_cache))
         }
         Box {
             IconButton(onClick = { overflowExpanded = true }) {
-                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu))
+                Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more_menu))
             }
             DropdownMenu(expanded = overflowExpanded, onDismissRequest = { overflowExpanded = false }) {
                 DropdownMenuItem(onClick = { actions.onMenuAction(CacheMenuAction.ExportAll) }, text = { Text(text = stringResource(R.string.export_all)) })
@@ -339,10 +332,10 @@ private fun CacheBookItem(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (!row.isLocal) {
                         IconButton(onClick = { actions.onToggleDownload(row.bookUrl) }) {
-                            Icon(imageVector = if (row.downloading) Icons.Outlined.CheckBoxOutlineBlank else Icons.Outlined.PlayArrow, contentDescription = stringResource(R.string.action_download), modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
+                            Icon(imageVector = if (row.downloading) MsIcons.CheckBoxOutlineBlank else MsIcons.PlayArrow, contentDescription = stringResource(R.string.action_download), modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
                         }
                         IconButton(onClick = { actions.onClearCache(row.bookUrl) }) {
-                            Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.clear_cache), modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.error)
+                            Icon(imageVector = MsIcons.Delete, contentDescription = stringResource(R.string.clear_cache), modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.error)
                         }
                     }
                     TextButton(onClick = { actions.onExport(row.bookUrl) }, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.export)) }

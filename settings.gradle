@@ -35,7 +35,7 @@ dependencyResolutionManagement {
                 includeModule("org.htmlunit", "htmlunit-core-js")
             }
         }
-        //国内镜像：仅本地开发启用，加速 material-icons-extended 等 androidx 依赖下载。
+        //国内镜像：仅本地开发启用，加速 androidx 等依赖下载。
         //CI（GITHUB_ACTIONS）下禁用：阿里云 google 镜像偶发 502，Gradle 遇 5xx 会直接
         //失败、不回退到后面的 google()/mavenCentral()，导致三个工作流同时变红。
         if (!System.getenv('GITHUB_ACTIONS')) {

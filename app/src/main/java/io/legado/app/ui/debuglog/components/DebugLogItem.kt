@@ -1,5 +1,4 @@
 package io.legado.app.ui.debuglog.components
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.material3.Badge
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
@@ -27,16 +26,13 @@ import androidx.compose.ui.unit.dp
 import io.legado.app.model.debug.DebugEvent
 import io.legado.app.model.debug.DebugLevel
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Warning
 
 /**
  * 调试日志列表项组件
@@ -53,7 +49,7 @@ fun DebugLogItem(
     // 按规范保持原样，只把 M3 Surface 换成 Box 自绘
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .background(getBackgroundColorByLevel(log.level))
             .combinedClickable(
                 interactionSource = null,
@@ -139,9 +135,9 @@ private fun getBackgroundColorByLevel(level: DebugLevel) = when (level) {
 
 @Composable
 private fun getIconByLevel(level: DebugLevel): ImageVector = when (level) {
-    DebugLevel.ERROR -> Icons.Outlined.ErrorOutline
-    DebugLevel.WARN -> Icons.Outlined.Warning
-    else -> Icons.Outlined.Info
+    DebugLevel.ERROR -> MsIcons.Error
+    DebugLevel.WARN -> MsIcons.Warning
+    else -> MsIcons.Info
 }
 
 @Composable

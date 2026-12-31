@@ -29,6 +29,7 @@ import io.legado.app.ui.rss.article.compose.RssArticleController
 import io.legado.app.ui.rss.article.compose.RssArticleGrid
 import io.legado.app.ui.rss.article.compose.RssArticleLargeCardList
 import io.legado.app.ui.rss.article.compose.RssArticleList
+import io.legado.app.ui.rss.article.compose.RssArticleSkeleton
 import io.legado.app.ui.rss.article.compose.RssArticleStaggered
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import io.legado.app.ui.shwidget.BlockProgressChip
@@ -37,6 +38,7 @@ import io.legado.app.ui.shwidget.TagGridDialog
 import io.legado.app.ui.shwidget.TextInputDialog
 import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.AppIcons
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.ModernTagBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
@@ -47,9 +49,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material3.TopAppBar
 
 /** 分类条折叠阈值：与主页订阅、发现页同款（≥12 项时出现 ▾ 展开） */
@@ -120,9 +119,12 @@ fun RssSortScreen(
                     .weight(1f),
             ) {
                 Box(Modifier.fillMaxSize()) {
-                    if (
+                    if (controller.articles.isEmpty() && controller.footer.isLoading) {
+                        // 首屏加载中：按当前文章样式显示骨架（呼吸淡入淡出），
+                        // 不用「空列表 + 底部小转圈」占位，数据到达时不跳高度
+                        RssArticleSkeleton(articleStyle = controller.articleStyle)
+                    } else if (
                         controller.articles.isEmpty() &&
-                        !controller.footer.isLoading &&
                         !controller.footer.isError
                     ) {
                         run {
@@ -239,13 +241,13 @@ private fun RssSortTopBar(
         title = { Text(text = title, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
         navigationIcon = {
             IconButton(onClick = actions.onBack) {
-                Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back), modifier = Modifier.size(AppIcons.lg))
+                Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back), modifier = Modifier.size(AppIcons.lg))
             }
         },
         actions = {
             Box {
                 IconButton(onClick = { menuOpen = true }) {
-                    Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more), modifier = Modifier.size(AppIcons.lg))
+                    Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more), modifier = Modifier.size(AppIcons.lg))
                 }
                 DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                     if (showSearch) {

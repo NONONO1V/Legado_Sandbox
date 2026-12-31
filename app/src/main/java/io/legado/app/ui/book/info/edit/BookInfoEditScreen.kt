@@ -32,6 +32,7 @@ import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.legado.app.R
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.ScrollArea
 import io.legado.app.ui.widget.components.M3Select
 import io.legado.app.ui.theme.AppSpacing
@@ -40,18 +41,15 @@ import io.legado.app.ui.widget.components.AppBookCover
 import io.legado.app.ui.widget.components.navigationBarBottomInset
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.OutlinedTextField
 import io.legado.app.ui.widget.components.M3Input
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.RadioButton
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 
@@ -110,12 +108,12 @@ fun BookInfoEditScreen(
                 title = { Text(text = stringResource(R.string.book_info_edit), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
-                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },
                 actions = {
                     IconButton(onClick = onSaveClick) {
-                        Icon(imageVector = Icons.Outlined.Save, contentDescription = stringResource(R.string.action_save))
+                        Icon(imageVector = MsIcons.Save, contentDescription = stringResource(R.string.action_save))
                     }
                 },
             )
@@ -123,7 +121,7 @@ fun BookInfoEditScreen(
     ) { paddingValues ->
         if (!state.loaded) {
             Box(modifier = Modifier.fillMaxSize().padding(paddingValues), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(modifier = Modifier.size(36.dp))
+                AppLoadingIndicator(modifier = Modifier.size(36.dp))
             }
         } else {
             Column(modifier = Modifier.fillMaxSize().padding(paddingValues).imePadding()) {

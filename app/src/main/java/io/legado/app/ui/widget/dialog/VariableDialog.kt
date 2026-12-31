@@ -23,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import io.legado.app.R
 import io.legado.app.base.BaseComposeDialogFragment
 import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.setLayout
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
@@ -30,9 +31,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import io.legado.app.ui.widget.components.M3Input
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material3.TopAppBar
 
 /**
@@ -108,12 +106,12 @@ private fun VariableDialogContent(
             title = { Text(text = title, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
             navigationIcon = {
                 IconButton(onClick = onDismiss) {
-                    Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                    Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.close))
                 }
             },
             actions = {
                 IconButton(onClick = { onSave(value) }) {
-                    Icon(imageVector = Icons.Outlined.Save, contentDescription = stringResource(R.string.action_save))
+                    Icon(imageVector = MsIcons.Save, contentDescription = stringResource(R.string.action_save))
                 }
             },
         )

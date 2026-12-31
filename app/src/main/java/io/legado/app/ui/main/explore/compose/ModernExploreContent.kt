@@ -40,6 +40,7 @@ import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.shwidget.BlockProgressChip
 import io.legado.app.ui.shwidget.BookBottomSheet
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.FlexWrapItemSpec
 import io.legado.app.ui.widget.components.FlexWrapLayout
 import io.legado.app.ui.widget.components.ModernTagBar
@@ -56,10 +57,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import io.legado.app.ui.theme.pageTopBarColors
@@ -424,14 +421,14 @@ private fun ModernExploreHeader(
             // 搜索书籍：图标入口，放在「发现页管理」左侧（此前收在三点菜单里）
             if (currentSource != null) {
                 IconButton(onClick = onSearchSource) {
-                    Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search), modifier = Modifier.size(AppIcons.lg))
+                    Icon(imageVector = MsIcons.Search, contentDescription = stringResource(R.string.search), modifier = Modifier.size(AppIcons.lg))
                 }
             }
             if (hasSettings) {
                 IconButton(onClick = onOpenSettings) {
                     // 发现页管理=筛选/调节参数表单：用调节滑杆，比通用齿轮更贴语义
                     Icon(
-                        imageVector = Icons.Outlined.Tune,
+                        imageVector = MsIcons.Tune,
                         contentDescription = stringResource(R.string.setting),
                         modifier = Modifier.size(AppIcons.lg),
                     )
@@ -439,7 +436,7 @@ private fun ModernExploreHeader(
             }
             Box {
                 IconButton(onClick = { showMoreMenu = true }) {
-                    Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more), modifier = Modifier.size(AppIcons.lg))
+                    Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more), modifier = Modifier.size(AppIcons.lg))
                 }
                 DropdownMenu(expanded = showMoreMenu, onDismissRequest = { showMoreMenu = false }) {
                     DropdownMenuItem(onClick = {

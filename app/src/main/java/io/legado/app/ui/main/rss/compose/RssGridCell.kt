@@ -1,6 +1,5 @@
 package io.legado.app.ui.main.rss.compose
 
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Column
@@ -22,6 +21,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.material3.ripple
 import io.legado.app.ui.theme.AppDimens
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.unit.dp
 
 /**
  * 名称字号与行高。
@@ -66,7 +66,7 @@ internal fun RssGridCell(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .combinedClickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),

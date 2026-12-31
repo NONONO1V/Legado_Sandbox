@@ -48,15 +48,13 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import io.legado.app.help.config.AppConfig
 import io.legado.app.ui.theme.AppDimens
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.ColorUtils
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.ceil
 import kotlin.math.roundToInt
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
 
 /**
  * 停止滚动后拖柄淡出的等待时长。
@@ -453,14 +451,14 @@ private fun ScrollbarHandle(
                 verticalArrangement = Arrangement.Center,
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.ExpandLess,
+                    imageVector = MsIcons.ExpandLess,
                     contentDescription = null,
                     modifier = Modifier.size(AppDimens.scrollbarChevronSize),
                     tint = primary.copy(alpha = AppDimens.SCROLLBAR_HANDLE_ICON_ALPHA),
                 )
                 Box(Modifier.height(AppDimens.scrollbarChevronSpacing))
                 Icon(
-                    imageVector = Icons.Outlined.ExpandMore,
+                    imageVector = MsIcons.ExpandMore,
                     contentDescription = null,
                     modifier = Modifier.size(AppDimens.scrollbarChevronSize),
                     tint = primary.copy(alpha = AppDimens.SCROLLBAR_HANDLE_ICON_ALPHA),

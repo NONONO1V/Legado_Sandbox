@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -46,6 +45,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import io.legado.app.R
 import io.legado.app.help.config.AppConfig
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -63,12 +63,12 @@ import io.legado.app.ui.widget.components.FieldNavBar
 import io.legado.app.ui.widget.components.navigationBarBottomInset
 import io.legado.app.ui.widget.keyboard.ComposeEditTarget
 import io.legado.app.utils.hideSoftInput
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
@@ -80,12 +80,6 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.BugReport
-import androidx.compose.material.icons.outlined.Code
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Save
 
 /**
  * 超长字段在列表里只渲染有界预览，全文靠全屏编辑查看。
@@ -265,22 +259,22 @@ fun BookSourceEditScreen(
                 },
                 navigationIcon = {
                     IconButton(onClick = actions.onBack) {
-                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },
                 actions = {
                     IconButton(onClick = actions.onFullEdit) {
-                        Icon(imageVector = Icons.Outlined.Code, contentDescription = stringResource(R.string.edit_content))
+                        Icon(imageVector = MsIcons.Code, contentDescription = stringResource(R.string.edit_content))
                     }
                     IconButton(onClick = actions.onDebug) {
-                        Icon(imageVector = Icons.Outlined.BugReport, contentDescription = stringResource(R.string.debug_source))
+                        Icon(imageVector = MsIcons.BugReport, contentDescription = stringResource(R.string.debug_source))
                     }
                     IconButton(onClick = actions.onSave) {
-                        Icon(imageVector = Icons.Outlined.Save, contentDescription = stringResource(R.string.action_save))
+                        Icon(imageVector = MsIcons.Save, contentDescription = stringResource(R.string.action_save))
                     }
                     Box {
                         IconButton(onClick = { menuExpanded = true }) {
-                            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                            Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more))
                         }
                         DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
                             // 普通菜单项不会自己关菜单（只有 Checkbox/Radio 项会），统一手动关
@@ -360,7 +354,7 @@ fun BookSourceEditScreen(
     ) { paddingValues ->
         if (!state.loaded) {
             Box(modifier = Modifier.fillMaxSize().padding(paddingValues), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(modifier = Modifier.size(36.dp))
+                AppLoadingIndicator(modifier = Modifier.size(36.dp))
             }
         } else {
             Column(modifier = Modifier.fillMaxSize().padding(paddingValues)) {
@@ -644,7 +638,7 @@ private fun PreviewField(label: String, value: String, onClick: () -> Unit) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(appRadius()))
+                .clip(RoundedCornerShape(12.dp))
                 .background(MaterialTheme.colorScheme.surfaceVariant)
                 .clickable(
                     interactionSource = null,

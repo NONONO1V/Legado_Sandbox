@@ -17,13 +17,13 @@ CI 里默认「有 Error 就构建失败」（`abortOnError`），Warning 和 Hi
 
 ## 2. 查什么（按分类举例）
 
-| 分类            | 检查项示例                                                                                                        | 为什么重要                               |
-| --------------- | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| API 兼容 / 废弃 | `onBackPressed` 迁移到 `OnBackPressedDispatcher`；`Icons.Filled.*` 换 AutoMirrored 版；`bundleOf` 换原生 `Bundle` | 新系统上行为会变，只升级编译版本发现不了 |
-| 资源国际化      | 布局硬编码文案（应抽到 strings）；`MissingTranslation`（本项目已显式关闭，见 app/build.gradle）                   | 不抽资源无法多语言 / 翻译                |
-| RTL 适配        | `paddingLeft/Right` 应换 `paddingStartEnd`、`Gravity.LEFT/RIGHT` 应换 `START/END`                                 | 阿拉伯语等 RTL 布局下 UI 错位            |
-| 可访问性        | 图标无 `contentDescription`、触控目标过小                                                                         | 无障碍服务效果差                         |
-| 性能与安全      | 不必要的对象分配、可致 ANR 的主线程磁盘访问                                                                       | 卡顿与崩溃隐患                           |
+| 分类            | 检查项示例                                                                                                                      | 为什么重要                               |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| API 兼容 / 废弃 | `onBackPressed` 迁移到 `OnBackPressedDispatcher`；方向性图标依赖 `autoMirrored`（`MsIcons` 已内置）；`bundleOf` 换原生 `Bundle` | 新系统上行为会变，只升级编译版本发现不了 |
+| 资源国际化      | 布局硬编码文案（应抽到 strings）；`MissingTranslation`（本项目已显式关闭，见 app/build.gradle）                                 | 不抽资源无法多语言 / 翻译                |
+| RTL 适配        | `paddingLeft/Right` 应换 `paddingStartEnd`、`Gravity.LEFT/RIGHT` 应换 `START/END`                                               | 阿拉伯语等 RTL 布局下 UI 错位            |
+| 可访问性        | 图标无 `contentDescription`、触控目标过小                                                                                       | 无障碍服务效果差                         |
+| 性能与安全      | 不必要的对象分配、可致 ANR 的主线程磁盘访问                                                                                     | 卡顿与崩溃隐患                           |
 
 ## 3. 和「普通 lint」的区别
 

@@ -1,5 +1,4 @@
 package io.legado.app.ui.shwidget
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 
@@ -17,6 +16,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.ripple
 import io.legado.app.ui.theme.AppIcons
+import io.legado.app.ui.theme.MsIcons
 
 /** 步进按钮的默认边长：与输入框的 40dp 行高配对，不抢数字本身的视觉重心 */
 private val DefaultStepButtonSize = 32.dp
@@ -29,13 +29,13 @@ private val DefaultStepButtonSize = 32.dp
  * 符号明显比旁边的数字还重），有的用 14sp 字形配 28dp 方块，还有的把全角 `＋`
  * 和半角 `−` 混用——全角加号天生比减号宽一圈。统一到这里：
  *
- * - **用 Lucide 图标（`Icons.Outlined.Remove` / `Icons.Outlined.Add`）而不是文本字形**，
+ * - **用 Material Symbols（`MsIcons.Remove` / `MsIcons.Add`）而不是文本字形**，
  *   与 [DetailSlider] 的滑杆步进、以及全局图标口径一致（线宽 2、不填充），
  *   不会再出现全角/半角不对齐；
  * - 边长默认 32dp、图标 16dp（[AppIcons.sm]），比原弹窗里的 40×48 按钮小一档；
  * - 禁用态只换图标色（onSurfaceVariant），不做整体 alpha 叠色。
  *
- * @param icon 图标，一般传 `Icons.Outlined.Remove` / `Icons.Outlined.Add`
+ * @param icon 图标，一般传 `MsIcons.Remove` / `MsIcons.Add`
  * @param onClick 点击回调
  * @param enabled 是否可用；false 时置灰且不响应点击
  * @param size 点击区边长，默认 32dp；行密度高的表格（如主题 token 行）可传更小值
@@ -54,7 +54,7 @@ fun StepButton(
     bordered: Boolean = true,
     contentDescription: String? = null,
 ) {
-    val shape = RoundedCornerShape(appRadius())
+    val shape = RoundedCornerShape(12.dp)
     Box(
         modifier = modifier
             .size(size)

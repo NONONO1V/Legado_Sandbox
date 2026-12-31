@@ -1,6 +1,5 @@
 package io.legado.app.ui.book.read.config
 
-import io.legado.app.ui.theme.appRadius
 import android.content.Context
 import android.view.KeyEvent
 import android.view.ViewGroup
@@ -179,7 +178,7 @@ private fun KeyCaptureField(
     placeholder: String,
     onValueChange: (String) -> Unit,
 ) {
-    val shape = RoundedCornerShape(appRadius())
+    val shape = RoundedCornerShape(12.dp)
     val textStyle = MaterialTheme.typography.bodyMedium.copy(
         color = MaterialTheme.colorScheme.onSurface,
         fontFamily = LocalAppFonts.current.body,

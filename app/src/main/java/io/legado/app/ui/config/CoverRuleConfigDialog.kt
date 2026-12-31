@@ -1,6 +1,5 @@
 package io.legado.app.ui.config
 
-import io.legado.app.ui.theme.appRadius
 import android.app.Activity.RESULT_OK
 import android.content.Intent
 import androidx.activity.result.contract.ActivityResultContracts
@@ -45,6 +44,7 @@ import io.legado.app.ui.shwidget.FragmentDialogSurface
 import io.legado.app.ui.shwidget.setupFragmentDialogWindow
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.toastOnUi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -54,8 +54,6 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Code
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -138,7 +136,7 @@ class CoverRuleConfigDialog : BaseComposeDialogFragment() {
             title = stringResource(R.string.cover_config),
             titleActions = {
                 IconButton(onClick = ::onFullScreenEdit) {
-                    Icon(imageVector = Icons.Outlined.Code, contentDescription = stringResource(R.string.edit_content))
+                    Icon(imageVector = MsIcons.Code, contentDescription = stringResource(R.string.edit_content))
                 }
             },
             buttons = {
@@ -209,7 +207,7 @@ class CoverRuleConfigDialog : BaseComposeDialogFragment() {
     @Composable
     private fun RuleField(key: FieldKey, label: String) {
         val fonts = LocalAppFonts.current
-        val shape = RoundedCornerShape(appRadius())
+        val shape = RoundedCornerShape(12.dp)
         val value = fields[key] ?: TextFieldValue("")
         Text(
             text = label,

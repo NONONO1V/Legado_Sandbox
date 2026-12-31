@@ -31,7 +31,7 @@
 private fun ShItemPreview() {
     LegadoTheme {
         ShItem(
-            leading = { ShIcon(LucideIcons.BookText, contentDescription = null) },
+            leading = { Icon(imageVector = MsIcons.MenuBook, contentDescription = null) },
             title = "书源管理",
             subtitle = "已导入 23 个书源",
             onClick = {}

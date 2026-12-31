@@ -36,6 +36,7 @@ import io.legado.app.ui.config.compose.ConfigSettingsScreen
 import io.legado.app.ui.config.covergallery.CoverGalleryActivity
 import io.legado.app.ui.config.coverhtml.CoverHtmlActivity
 import io.legado.app.ui.file.HandleFileContract
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3ChoiceDialog
 import io.legado.app.ui.widget.components.M3Select
 import io.legado.app.ui.widget.image.CoverImageView
@@ -64,8 +65,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Help
 
 /**
  * 「封面设置」页状态。
@@ -409,7 +408,7 @@ fun CoverConfigScreen(onBack: () -> Unit) {
         onBack = onBack,
         actions = {
             IconButton(onClick = { activity?.showHelp("coverConfigHelp") }) {
-                Icon(imageVector = Icons.Outlined.Help, contentDescription = stringResource(R.string.help))
+                Icon(imageVector = MsIcons.Help, contentDescription = stringResource(R.string.help))
             }
         },
     ) {

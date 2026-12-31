@@ -99,7 +99,7 @@ object ApplicationThemeManager {
         var author: String = "",
         /**
          * 底栏图标包：随主题切换。键为 "{条目key}_{状态}"，值为图标文件绝对路径；
-         * null 表示主题不带底栏图标（沿用当前底栏图标 / 默认 lucide 图标）。
+         * null 表示主题不带底栏图标（沿用当前底栏图标 / 默认 Material Symbols 图标）。
          */
         var bottomBarIcons: Map<String, String>? = null,
         var dayCoverGroupId: Long? = null,

@@ -2398,15 +2398,6 @@ Night: cover %2$s</string>
     <string name="theme_editor_fit_fill">Stretch fill</string>
     <string name="theme_editor_fit_cover">Center crop</string>
     <string name="theme_editor_fit_9slice">9-Slice stretch</string>
-    <string name="theme_radius">Corner radius</string>
-    <string name="theme_radius_s">Custom global corner radius</string>
-    <string name="theme_search_follow_radius">Search box follows radius</string>
-    <string name="theme_search_follow_radius_s">When on, the search box follows the global corner radius; when off, it is a pill shape</string>
-    <string-array name="theme_radius_entries">
-        <item>@string/theme_corner_square</item>
-        <item>@string/theme_corner_rounded</item>
-        <item>@string/theme_corner_full</item>
-    </string-array>
 
     <string name="theme_editor_popover">Menu background</string>
     <string name="theme_editor_popover_s">Background of popup, dropdown and input menus</string>
@@ -2417,8 +2408,6 @@ Night: cover %2$s</string>
     <string name="theme_editor_card_s">Base color of list and card areas</string>
     <string name="theme_editor_card_foreground">Card text</string>
     <string name="theme_editor_card_foreground_s">Text color inside cards</string>
-    <string name="theme_editor_card_radius">Card corner radius</string>
-    <string name="theme_editor_card_radius_s">Corner radius of cards; can follow the global radius</string>
     <string name="theme_editor_card_padding_h">Horizontal padding</string>
     <string name="theme_editor_card_padding_h_s">Minimum distance from card content to left/right edges</string>
     <string name="theme_editor_card_padding_v">Vertical padding</string>
@@ -3084,12 +3073,6 @@ Night: cover %2$s</string>
     <string name="m3_role_outline_s">Color for borders and dividers</string>
     <string name="m3_role_outline_variant">Outline variant</string>
     <string name="m3_role_outline_variant_s">Subtle border color</string>
-    <string name="m3_group_radius">Shape</string>
-    <string name="m3_role_theme_radius">Corner radius</string>
-    <string name="m3_role_theme_radius_s">Global corner radius step</string>
-    <string name="theme_corner_square">Square</string>
-    <string name="theme_corner_rounded">Rounded</string>
-    <string name="theme_corner_full">Full</string>
 
     <!-- AI assistant -->
     <string name="ai_source_assistant">AI assistant</string>

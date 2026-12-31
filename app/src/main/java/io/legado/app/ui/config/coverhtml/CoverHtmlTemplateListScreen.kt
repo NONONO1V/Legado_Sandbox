@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.ExperimentalMaterial3Api
 
 import androidx.compose.material3.Scaffold
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -43,6 +42,7 @@ import io.legado.app.help.config.CoverHtmlTemplateConfig
 import io.legado.app.help.glide.HtmlCoverRenderer
 import androidx.compose.material3.ripple
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.navigationBarBottomInset
 import io.legado.app.utils.postEvent
 import io.legado.app.utils.toastOnUi
@@ -50,12 +50,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.RadioButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.DeleteSweep
-import androidx.compose.material.icons.outlined.Description
-import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.Card
@@ -100,12 +94,12 @@ fun CoverHtmlTemplateListScreen(
                 title = { Text(text = stringResource(R.string.cover_html_template), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
-                        Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                        Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.close))
                     }
                 },
                 actions = {
                     IconButton(onClick = { onEditTemplate(null) }) {
-                        Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.add))
+                        Icon(imageVector = MsIcons.Add, contentDescription = stringResource(R.string.add))
                     }
                 },
             )
@@ -123,7 +117,7 @@ fun CoverHtmlTemplateListScreen(
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     // 尺寸只走 modifier：M3 Icon 无 size 参数
                     Icon(
-                        imageVector = Icons.Outlined.Description,
+                        imageVector = MsIcons.Description,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(64.dp),
@@ -207,7 +201,7 @@ private fun TemplateItem(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(appRadius()))
+                    .clip(RoundedCornerShape(12.dp))
                     .clickable(
                         interactionSource = null,
                         indication = ripple(color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface),
@@ -258,12 +252,12 @@ private fun TemplateItem(
 
                 // 编辑按钮
                 IconButton(onClick = onEdit, modifier = Modifier.size(40.dp)) {
-                    Icon(imageVector = Icons.Outlined.Edit, contentDescription = "编辑", modifier = Modifier.size(22.dp), tint = MaterialTheme.colorScheme.primary)
+                    Icon(imageVector = MsIcons.Edit, contentDescription = "编辑", modifier = Modifier.size(22.dp), tint = MaterialTheme.colorScheme.primary)
                 }
 
                 // 删除按钮
                 IconButton(onClick = onDelete, modifier = Modifier.size(40.dp)) {
-                    Icon(imageVector = Icons.Outlined.DeleteSweep, contentDescription = "删除", modifier = Modifier.size(22.dp), tint = MaterialTheme.colorScheme.error)
+                    Icon(imageVector = MsIcons.DeleteSweep, contentDescription = "删除", modifier = Modifier.size(22.dp), tint = MaterialTheme.colorScheme.error)
                 }
             }
         }

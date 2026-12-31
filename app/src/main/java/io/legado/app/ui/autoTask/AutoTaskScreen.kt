@@ -19,21 +19,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Article
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.DragIndicator
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.FolderOpen
-import androidx.compose.material.icons.outlined.Link
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Pause
-import androidx.compose.material.icons.outlined.PlayArrow
-import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Upload
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
@@ -74,6 +59,7 @@ import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.AppSearchBar
 import io.legado.app.ui.widget.components.dragSelect
 import io.legado.app.ui.widget.components.navigationBarBottomInset
@@ -151,7 +137,7 @@ fun AutoTaskScreen(
                         navigationIcon = {
                             IconButton(onClick = onBack) {
                                 Icon(
-                                    imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
+                                    imageVector = MsIcons.ArrowBack,
                                     contentDescription = stringResource(R.string.back),
                                 )
                             }
@@ -160,7 +146,7 @@ fun AutoTaskScreen(
                             Box {
                                 IconButton(onClick = { menuExpanded = true }) {
                                     Icon(
-                                        imageVector = Icons.Outlined.MoreVert,
+                                        imageVector = MsIcons.MoreVert,
                                         contentDescription = stringResource(R.string.more_menu),
                                     )
                                 }
@@ -192,9 +178,9 @@ fun AutoTaskScreen(
                                         leadingIcon = {
                                             Icon(
                                                 imageVector = if (serviceEnabled) {
-                                                    Icons.Outlined.Pause
+                                                    MsIcons.Pause
                                                 } else {
-                                                    Icons.Outlined.PlayArrow
+                                                    MsIcons.PlayArrow
                                                 },
                                                 contentDescription = null,
                                             )
@@ -217,7 +203,7 @@ fun AutoTaskScreen(
                                     DropdownMenuItem(
                                         text = { Text(stringResource(R.string.auto_task_import_file)) },
                                         leadingIcon = {
-                                            Icon(imageVector = Icons.Outlined.FolderOpen, contentDescription = null)
+                                            Icon(imageVector = MsIcons.FolderOpen, contentDescription = null)
                                         },
                                         onClick = {
                                             menuExpanded = false
@@ -227,7 +213,7 @@ fun AutoTaskScreen(
                                     DropdownMenuItem(
                                         text = { Text(stringResource(R.string.auto_task_import_url)) },
                                         leadingIcon = {
-                                            Icon(imageVector = Icons.Outlined.Link, contentDescription = null)
+                                            Icon(imageVector = MsIcons.Link, contentDescription = null)
                                         },
                                         onClick = {
                                             menuExpanded = false
@@ -238,7 +224,7 @@ fun AutoTaskScreen(
                                     DropdownMenuItem(
                                         text = { Text(stringResource(R.string.auto_task_view_app_log)) },
                                         leadingIcon = {
-                                            Icon(imageVector = Icons.Outlined.Article, contentDescription = null)
+                                            Icon(imageVector = MsIcons.Article, contentDescription = null)
                                         },
                                         onClick = {
                                             menuExpanded = false
@@ -263,7 +249,7 @@ fun AutoTaskScreen(
                     onClick = onAdd,
                     modifier = Modifier.navigationBarsPadding(),
                     icon = {
-                        Icon(imageVector = Icons.Outlined.Add, contentDescription = null)
+                        Icon(imageVector = MsIcons.Add, contentDescription = null)
                     },
                     text = { Text(stringResource(R.string.auto_task_add)) },
                 )
@@ -287,7 +273,7 @@ fun AutoTaskScreen(
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.auto_task_batch_cron)) },
                             leadingIcon = {
-                                Icon(imageVector = Icons.Outlined.Schedule, contentDescription = null)
+                                Icon(imageVector = MsIcons.Schedule, contentDescription = null)
                             },
                             onClick = {
                                 dismissMenu()
@@ -297,7 +283,7 @@ fun AutoTaskScreen(
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.auto_task_enable_selection)) },
                             leadingIcon = {
-                                Icon(imageVector = Icons.Outlined.PlayArrow, contentDescription = null)
+                                Icon(imageVector = MsIcons.PlayArrow, contentDescription = null)
                             },
                             onClick = {
                                 dismissMenu()
@@ -307,7 +293,7 @@ fun AutoTaskScreen(
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.auto_task_disable_selection)) },
                             leadingIcon = {
-                                Icon(imageVector = Icons.Outlined.Pause, contentDescription = null)
+                                Icon(imageVector = MsIcons.Pause, contentDescription = null)
                             },
                             onClick = {
                                 dismissMenu()
@@ -317,7 +303,7 @@ fun AutoTaskScreen(
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.auto_task_export_selection)) },
                             leadingIcon = {
-                                Icon(imageVector = Icons.Outlined.Upload, contentDescription = null)
+                                Icon(imageVector = MsIcons.Upload, contentDescription = null)
                             },
                             onClick = {
                                 dismissMenu()
@@ -344,9 +330,9 @@ fun AutoTaskScreen(
                 ) {
                     Icon(
                         imageVector = if (query.isBlank()) {
-                            Icons.Outlined.Schedule
+                            MsIcons.Schedule
                         } else {
-                            Icons.Outlined.Search
+                            MsIcons.Search
                         },
                         contentDescription = null,
                         modifier = Modifier.size(AppDimens.emptyStateIconSize),
@@ -469,7 +455,7 @@ private fun AutoTaskItem(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.DragIndicator,
+                    imageVector = MsIcons.DragIndicator,
                     contentDescription = null,
                     modifier = Modifier.size(AppIcons.sm),
                     tint = colors.onSurfaceVariant,
@@ -524,7 +510,7 @@ private fun AutoTaskItem(
             Box {
                 IconButton(onClick = { itemMenuExpanded = true }) {
                     Icon(
-                        imageVector = Icons.Outlined.MoreVert,
+                        imageVector = MsIcons.MoreVert,
                         contentDescription = stringResource(R.string.auto_task_actions),
                     )
                 }
@@ -535,7 +521,7 @@ private fun AutoTaskItem(
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.auto_task_view_log)) },
                         leadingIcon = {
-                            Icon(imageVector = Icons.Outlined.Article, contentDescription = null)
+                            Icon(imageVector = MsIcons.Article, contentDescription = null)
                         },
                         onClick = {
                             itemMenuExpanded = false
@@ -545,7 +531,7 @@ private fun AutoTaskItem(
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.auto_task_edit)) },
                         leadingIcon = {
-                            Icon(imageVector = Icons.Outlined.Edit, contentDescription = null)
+                            Icon(imageVector = MsIcons.Edit, contentDescription = null)
                         },
                         onClick = {
                             itemMenuExpanded = false
@@ -557,7 +543,7 @@ private fun AutoTaskItem(
                         text = { Text(stringResource(R.string.auto_task_delete)) },
                         leadingIcon = {
                             Icon(
-                                imageVector = Icons.Outlined.Delete,
+                                imageVector = MsIcons.Delete,
                                 contentDescription = null,
                                 tint = colors.error,
                             )

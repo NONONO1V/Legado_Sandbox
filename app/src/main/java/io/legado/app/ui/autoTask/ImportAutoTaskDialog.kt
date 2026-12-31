@@ -41,18 +41,17 @@ import io.legado.app.base.BaseComposeDialogFragment
 import io.legado.app.model.AutoTaskRule
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.dialog.CodeDialog
 import io.legado.app.utils.GSON
 import io.legado.app.utils.fromJsonObject
 import io.legado.app.utils.setLayout
 import io.legado.app.utils.showDialogFragment
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Checkbox
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material3.Button
 import androidx.compose.material3.TextButton
 import androidx.compose.foundation.BorderStroke
@@ -155,7 +154,7 @@ class ImportAutoTaskDialog() :
                                 .heightIn(min = AppSpacing.xxxl * 3),
                             contentAlignment = Alignment.Center,
                         ) {
-                            CircularProgressIndicator()
+                            AppLoadingIndicator()
                         }
                     }
 
@@ -175,7 +174,7 @@ class ImportAutoTaskDialog() :
                                 .heightIn(min = AppSpacing.xxxl * 3),
                             contentAlignment = Alignment.Center,
                         ) {
-                            CircularProgressIndicator()
+                            AppLoadingIndicator()
                         }
                     }
 
@@ -375,7 +374,7 @@ private fun ImportTaskRow(
             )
         }
         IconButton(onClick = onViewSource) {
-            Icon(imageVector = Icons.Outlined.Code, contentDescription = stringResource(R.string.view_code))
+            Icon(imageVector = MsIcons.Code, contentDescription = stringResource(R.string.view_code))
         }
     }
 }

@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailDefaults
@@ -23,16 +22,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.legado.app.help.config.NavigationBarConfig
-import io.legado.app.ui.config.navbar.appearance.navItemIcon
+import io.legado.app.ui.config.navbar.appearance.NavItemAnimatedIcon
 import io.legado.app.ui.main.BottomBarState
-import io.legado.app.ui.theme.appRadius
 
 /**
  * 宽屏左侧导航栏（M3 原生 [NavigationRail]）。
  *
  * 与底部 [io.legado.app.ui.main.MainBottomBar] 共享同一份 [BottomBarState] 与选中/重选回调，
  * 只是容器换成竖直档：窄屏显示底部 NavigationBar、宽屏显示本组件，两者行为完全一致。
- * 图标仍走 [navItemIcon]（与图标设置页同源），角标仍只挂在书架项。
+ * 图标仍走 [NavItemAnimatedIcon]（与底栏、图标设置页同源），选中时描边态过渡到填充态，
+ * 角标仍只挂在书架项。
  *
  * header 放 [MainMenuButton]，与窄屏顶栏的汉堡是同一个全局抽屉入口。
  *
@@ -49,8 +48,8 @@ fun MainNavRail(
 ) {
     val selectedColor = Color(state.selectedColor)
     val unselectedColor = Color(state.unselectedColor)
-    // M3 1.4.0 把 indicator 形状写死成 CornerFull（胶囊），不读 MaterialTheme.shapes，
-    // 无法跟随主题圆角；设为透明后由 icon 槽位自绘同尺寸、跟随 appRadius 的圆角底。
+    // M3 1.4.0 把 indicator 形状写死成 CornerFull（胶囊），不读 MaterialTheme.shapes；
+    // 设为透明后由 icon 槽位自绘同尺寸的圆角底。
     // 颜色仍用 M3 原生 secondaryContainer，观感与原 indicator 一致。
     val itemColors = NavigationRailItemDefaults.colors(
         selectedIconColor = selectedColor,
@@ -60,7 +59,7 @@ fun MainNavRail(
         indicatorColor = Color.Transparent,
     )
     val indicatorColor = MaterialTheme.colorScheme.secondaryContainer
-    val indicatorRadius = appRadius()
+    val indicatorRadius = 12.dp
     NavigationRail(
         modifier = modifier,
         containerColor = Color.Transparent,
@@ -77,9 +76,9 @@ fun MainNavRail(
                     if (selected) onReselect(item) else onSelect(item)
                 },
                 icon = {
-                    // 自绘选中 indicator：尺寸与 M3 原生一致（56×32dp），只把圆角换成
-                    // 跟随主题圆角的 appRadius。drawBehind 在图标后面画，不改图标本身的
-                    // 测量尺寸（仍是 24dp），M3 布局给 indicator 留的位置不变。
+                    // 自绘选中 indicator：尺寸与 M3 原生一致（56×32dp），圆角固定 12dp。
+                    // drawBehind 在图标后面画，不改图标本身的测量尺寸（仍是 24dp），
+                    // M3 布局给 indicator 留的位置不变。
                     val indicatorModifier = Modifier.drawBehind {
                         if (selected) {
                             val w = NavIndicatorWidth.toPx()
@@ -96,16 +95,16 @@ fun MainNavRail(
                     }
                     if (showBadge) {
                         BadgedBox(badge = { Badge { Text(badgeText) } }) {
-                            Icon(
-                                imageVector = navItemIcon(item.key),
-                                contentDescription = null,
+                            NavItemAnimatedIcon(
+                                key = item.key,
+                                selected = selected,
                                 modifier = indicatorModifier,
                             )
                         }
                     } else {
-                        Icon(
-                            imageVector = navItemIcon(item.key),
-                            contentDescription = null,
+                        NavItemAnimatedIcon(
+                            key = item.key,
+                            selected = selected,
                             modifier = indicatorModifier,
                         )
                     }

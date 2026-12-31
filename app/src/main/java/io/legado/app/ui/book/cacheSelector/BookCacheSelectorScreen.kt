@@ -37,12 +37,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.legado.app.R
 import io.legado.app.ui.book.cacheSelector.components.BookCacheItemCard
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.theme.pageAccentColor
 import io.legado.app.ui.widget.components.AppSearchBar
 import io.legado.app.utils.ConvertUtils
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -51,11 +52,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Help
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.Surface
 
 @Composable
@@ -91,7 +88,7 @@ fun BookCacheSelectorScreen(
                 title = { Text(text = stringResource(R.string.bcs_title), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
-                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },
                 actions = {
@@ -103,10 +100,10 @@ fun BookCacheSelectorScreen(
                             searchVisible = true
                         }
                     }) {
-                        Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.action_search))
+                        Icon(imageVector = MsIcons.Search, contentDescription = stringResource(R.string.action_search))
                     }
                     IconButton(onClick = onHelpClick) {
-                        Icon(imageVector = Icons.Outlined.Help, contentDescription = stringResource(R.string.help))
+                        Icon(imageVector = MsIcons.Help, contentDescription = stringResource(R.string.help))
                     }
                     // 全选/取消全选：Ghost 底 + accent 文字色（accent 即 primary 槽位）
                     TextButton(
@@ -178,7 +175,7 @@ fun BookCacheSelectorScreen(
                         .padding(paddingValues),
                     contentAlignment = Alignment.Center,
                 ) {
-                    CircularProgressIndicator(modifier = Modifier.size(40.dp), color = accentColor)
+                    AppLoadingIndicator(modifier = Modifier.size(40.dp), color = accentColor)
                 }
             }
             is BookCacheSelectorUiState.Idle -> {
@@ -244,7 +241,7 @@ fun BookCacheSelectorScreen(
                     contentAlignment = Alignment.Center,
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        CircularProgressIndicator(modifier = Modifier.size(40.dp), color = accentColor)
+                        AppLoadingIndicator(modifier = Modifier.size(40.dp), color = accentColor)
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
                             text = (uiState as BookCacheSelectorUiState.Exporting).message,

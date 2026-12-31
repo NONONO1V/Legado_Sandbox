@@ -54,9 +54,6 @@ fun LegadoTheme(
         MaterialTheme(
             colorScheme = scheme,
             typography = rememberAppTypography(),
-            // M3 形状标度：small/medium/large 统一用当前主题圆角档位派生，
-            // 方形 0dp / 圆角 12dp / 全圆 20dp（见 ComposeShapes.appRadius）。
-            shapes = rememberAppShapes(),
         ) {
             // 墨水屏渲染的 Compose 侧入口：在这一层的范围内把内容按灰阶合成。
             // propagateMinConstraints 打开：这一层只做合成，不改变子内容的测量约束。

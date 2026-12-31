@@ -27,6 +27,7 @@ import io.legado.app.base.BaseComposeDialogFragment
 import io.legado.app.help.config.LocalConfig
 import io.legado.app.help.storage.BackupInfoHelper
 import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.setLayout
 import kotlinx.coroutines.Dispatchers
 import splitties.init.appCtx
@@ -37,8 +38,6 @@ import java.util.Locale
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -116,7 +115,7 @@ class BackupInfoDialog : BaseComposeDialogFragment() {
                 },
                 navigationIcon = {
                     IconButton(onClick = { dismissAllowingStateLoss() }) {
-                        Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                        Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.close))
                     }
                 },
             )

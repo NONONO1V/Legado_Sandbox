@@ -28,17 +28,15 @@ import androidx.compose.ui.text.style.TextOverflow
 import io.legado.app.R
 import androidx.compose.material3.ripple
 import io.legado.app.ui.theme.AppDimens
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.theme.composePanelShape
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ChevronRight
-import androidx.compose.material.icons.outlined.ExpandMore
 
 /**
  * 发现页的书源条目：标题行 + 展开后的分类区。
@@ -112,11 +110,11 @@ internal fun ExploreSourceRow(
                 )
                 if (kindsState.loading) {
                     // 线宽随尺寸等比缩放（加载圈字形特性），无需再传 strokeWidth
-                    CircularProgressIndicator(modifier = Modifier.size(AppDimens.exploreTitleIconSize), color = MaterialTheme.colorScheme.primary)
+                    AppLoadingIndicator(modifier = Modifier.size(AppDimens.exploreTitleIconSize), color = MaterialTheme.colorScheme.primary)
                     Spacer(modifier = Modifier.width(AppDimens.exploreTitleIconSpacing))
                 }
                 // 展开状态是整行的语义，箭头只是它的视觉表达（装饰图标，不单独播报）
-                Icon(imageVector = if (expanded) Icons.Outlined.ExpandMore else Icons.Outlined.ChevronRight, contentDescription = null, modifier = Modifier.size(AppDimens.exploreTitleIconSize), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(imageVector = if (expanded) MsIcons.ExpandMore else MsIcons.ChevronRight, contentDescription = null, modifier = Modifier.size(AppDimens.exploreTitleIconSize), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
                 ExploreSourceMenuAction.entries.forEach { action ->

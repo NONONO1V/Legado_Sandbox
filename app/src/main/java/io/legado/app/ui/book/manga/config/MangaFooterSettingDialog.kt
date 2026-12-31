@@ -15,6 +15,7 @@ import io.legado.app.constant.EventBus
 import io.legado.app.help.config.AppConfig
 import io.legado.app.ui.book.read.config.ReadConfigDialogSurface
 import io.legado.app.ui.book.read.config.setupReadConfigWindow
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3ChoiceDialog
 import io.legado.app.ui.widget.components.ScrollArea
 import io.legado.app.ui.theme.AppSpacing
@@ -29,8 +30,6 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -42,7 +41,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.material3.ripple
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
-import io.legado.app.ui.theme.appRadius
+import androidx.compose.ui.unit.dp
 
 /** 当前展开的取值弹窗；一次只画一个，null 时不画。 */
 private enum class FooterPicker { Visibility, Orientation }
@@ -252,7 +251,7 @@ class MangaFooterSettingDialog : BaseComposeDialogFragment() {
                     trailingContent = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
-                                imageVector = Icons.Outlined.ChevronRight,
+                                imageVector = MsIcons.ChevronRight,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(AppIcons.sm),
@@ -260,7 +259,7 @@ class MangaFooterSettingDialog : BaseComposeDialogFragment() {
                         }
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                    modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                         interactionSource = null,
                         indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                         enabled = true,
@@ -299,7 +298,7 @@ class MangaFooterSettingDialog : BaseComposeDialogFragment() {
                     trailingContent = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
-                                imageVector = Icons.Outlined.ChevronRight,
+                                imageVector = MsIcons.ChevronRight,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(AppIcons.sm),
@@ -307,7 +306,7 @@ class MangaFooterSettingDialog : BaseComposeDialogFragment() {
                         }
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                    modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                         interactionSource = null,
                         indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                         enabled = true,
@@ -391,7 +390,7 @@ class MangaFooterSettingDialog : BaseComposeDialogFragment() {
                 }
             },
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-            modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+            modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                 enabled = true,

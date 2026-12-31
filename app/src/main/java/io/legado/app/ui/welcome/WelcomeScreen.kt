@@ -39,8 +39,7 @@ import io.legado.app.ui.theme.LocalAppFonts
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.MenuBook
+import io.legado.app.ui.theme.MsIcons
 
 /**
  * 启动页内容层。
@@ -145,11 +144,11 @@ fun WelcomeScreen(
 
             if (showIcon) {
                 Spacer(modifier = Modifier.height(if (showText) AppSpacing.xxxl else 0.dp))
-                // Lucide 线稿，跟着次要文字色走；旧 PNG 是写死的蓝色，与任意主题都对不上
+                // 线条图标，跟着次要文字色走；旧 PNG 是写死的蓝色，与任意主题都对不上
                 // 无障碍：同时显示文字时图标只是装饰（文案本身会被播报），留 null 避免重复；
                 // 只显图标时整页没有任何文字语义，得由它承担播报
                 Icon(
-                    imageVector = Icons.Outlined.MenuBook,
+                    imageVector = MsIcons.MenuBook,
                     contentDescription = if (showText) null else stringResource(R.string.welcome),
                     modifier = Modifier.reveal(
                         visible = entered,

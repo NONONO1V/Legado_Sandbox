@@ -20,6 +20,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import io.legado.app.R
 import io.legado.app.ui.theme.AppIcons
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.AppSearchBar
 import io.legado.app.ui.main.LocalBottomBarPadding
 import io.legado.app.ui.main.compose.mainTopBarNavIcon
@@ -33,8 +34,6 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import io.legado.app.ui.theme.pageTopBarColors
@@ -98,7 +97,7 @@ internal fun LegacyRssContent(
                         // 一级：三点菜单。分组错开状态后锚在同一个 Box 上，原地替换展开
                         Box {
                             IconButton(onClick = { menu = LegacyRssMenu.More }) {
-                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more), modifier = Modifier.size(AppIcons.lg))
+                                Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more), modifier = Modifier.size(AppIcons.lg))
                             }
                             DropdownMenu(expanded = menu == LegacyRssMenu.More, onDismissRequest = { menu = LegacyRssMenu.None }) {
                                 DropdownMenuItem(onClick = {

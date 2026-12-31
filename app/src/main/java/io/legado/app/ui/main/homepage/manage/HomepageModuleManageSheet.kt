@@ -30,10 +30,9 @@ import io.legado.app.ui.main.homepage.HomepageViewModel
 import io.legado.app.ui.shwidget.ModalBottomSheet
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.Text
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 
 /**
  * 首页模块管理底部弹窗。
@@ -187,7 +186,7 @@ fun HomepageModuleManageSheet(
         startAction = if (canGoBack) {
             {
                 IconButton(onClick = { handleBack() }) {
-                    Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.homepage_back))
+                    Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.homepage_back))
                 }
             }
         } else {

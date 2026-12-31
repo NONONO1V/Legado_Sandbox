@@ -16,14 +16,13 @@ import io.legado.app.data.appDb
 import io.legado.app.data.entities.RssSource
 import io.legado.app.help.config.AppConfig
 import io.legado.app.ui.rss.source.manage.RssSourceActivity
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.GSON
 import io.legado.app.utils.fromJsonObject
 import io.legado.app.utils.putPrefBoolean
 import io.legado.app.utils.startActivity
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.MoreVert
 
 /**
  * 导入订阅源弹窗。
@@ -166,7 +165,7 @@ class ImportRssSourceDialog() : BaseImportSourceDialog<RssSource>() {
 
         Box {
             IconButton(onClick = { menuExpanded = true }) {
-                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more))
             }
             ImportSourceOverflowMenu(
                 expanded = menuExpanded,

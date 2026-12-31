@@ -77,7 +77,6 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ripple
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
-import io.legado.app.ui.theme.appRadius
 
 /**
  * 整书换源弹窗（Compose）。
@@ -679,7 +678,7 @@ private fun MigrateOption(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = onClick)
             .padding(vertical = AppSpacing.xs),
         verticalAlignment = Alignment.Top,

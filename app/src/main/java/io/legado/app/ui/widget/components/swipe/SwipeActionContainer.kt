@@ -28,12 +28,11 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import io.legado.app.ui.theme.MsIcons
 import kotlin.math.roundToInt
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Delete
 
 data class SwipeAction(
     val icon: @Composable () -> Unit,
@@ -153,7 +152,7 @@ fun rememberSwipeDeleteAction(onDelete: () -> Unit): SwipeAction {
     return remember(onDelete, surfaceVariant, errorColor, deleteLabel) {
         SwipeAction(
             icon = {
-                Icon(imageVector = Icons.Outlined.Delete, contentDescription = deleteLabel, modifier = Modifier.size(22.dp), tint = errorColor)
+                Icon(imageVector = MsIcons.Delete, contentDescription = deleteLabel, modifier = Modifier.size(22.dp), tint = errorColor)
             },
             backgroundColor = surfaceVariant,
             onAction = onDelete,

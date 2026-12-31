@@ -29,6 +29,7 @@ import io.legado.app.service.isInProgress
 import io.legado.app.ui.download.components.DownloadTaskCard
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.AppDimens
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.navigationBarBottomInset
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
@@ -38,10 +39,6 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 
@@ -107,12 +104,12 @@ fun DownloadManageScreen(
                     },
                     navigationIcon = {
                         IconButton(onClick = onBackClick) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                            Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                         }
                     },
                     actions = {
                         IconButton(onClick = { viewModel.clearCompletedTasks() }) {
-                            Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.download_manage_clear_completed))
+                            Icon(imageVector = MsIcons.Delete, contentDescription = stringResource(R.string.download_manage_clear_completed))
                         }
                     },
                 )
@@ -163,7 +160,7 @@ fun DownloadManageScreen(
                     run {
                         val emptyModifier: Modifier = Modifier
                         val emptyIcon: (@Composable () -> Unit)? = {
-                            Icon(imageVector = Icons.Outlined.Schedule, contentDescription = null, modifier = Modifier.size(AppDimens.emptyStateIconSize), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Icon(imageVector = MsIcons.Schedule, contentDescription = null, modifier = Modifier.size(AppDimens.emptyStateIconSize), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         val emptyTitle: String? = stringResource(emptyTitleRes)
                         val emptyDescription: String? = stringResource(emptySubtitleRes)

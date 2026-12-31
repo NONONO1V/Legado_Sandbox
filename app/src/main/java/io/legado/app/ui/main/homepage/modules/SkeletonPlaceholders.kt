@@ -1,14 +1,6 @@
 package io.legado.app.ui.main.homepage.modules
 
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -22,59 +14,28 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.legado.app.domain.model.HomepageModuleType
 import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.widget.components.AppSkeleton
+import io.legado.app.ui.widget.components.SkeletonBox
 import io.legado.app.ui.widget.components.card.GlassCard
-import androidx.compose.material3.MaterialTheme
-
-@Composable
-private fun rememberShimmerBrush(): Brush {
-    val infiniteTransition = rememberInfiniteTransition(label = "shimmer")
-    val offset by infiniteTransition.animateFloat(
-        initialValue = -1f,
-        targetValue = 2f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 1200, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart,
-        ),
-        label = "shimmerOffset",
-    )
-    val baseColor = MaterialTheme.colorScheme.surfaceVariant
-    val highlightColor = MaterialTheme.colorScheme.surfaceContainerLow
-    val colors = remember(baseColor, highlightColor) {
-        listOf(baseColor, highlightColor, baseColor)
-    }
-    return Brush.linearGradient(
-        colors = colors,
-        start = Offset(offset * 300f, 0f),
-        end = Offset(offset * 300f + 300f, 0f),
-    )
-}
-
-@Composable
-private fun SkeletonBox(
-    modifier: Modifier = Modifier,
-    cornerRadius: Dp = 8.dp,
-) {
-    Box(
-        modifier = modifier
-            .clip(RoundedCornerShape(cornerRadius))
-            .background(rememberShimmerBrush()),
-    )
-}
 
 @Composable
 fun HomepageModuleSkeleton(
     type: HomepageModuleType,
     modifier: Modifier = Modifier,
+) {
+    AppSkeleton {
+        HomepageModuleSkeletonContent(type = type, modifier = modifier)
+    }
+}
+
+@Composable
+private fun HomepageModuleSkeletonContent(
+    type: HomepageModuleType,
+    modifier: Modifier,
 ) {
     when (type) {
         HomepageModuleType.Banner -> {
@@ -87,7 +48,7 @@ fun HomepageModuleSkeleton(
                         modifier = Modifier
                             .width(96.dp)
                             .aspectRatio(5f / 7f),
-                        cornerRadius = 12.dp,
+                        shape = RoundedCornerShape(12.dp),
                     )
                 }
             }
@@ -103,7 +64,7 @@ fun HomepageModuleSkeleton(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .aspectRatio(5f / 7f),
-                            cornerRadius = 16.dp,
+                            shape = RoundedCornerShape(16.dp),
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         SkeletonBox(
@@ -131,7 +92,7 @@ fun HomepageModuleSkeleton(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .aspectRatio(5f / 7f),
-                                    cornerRadius = 4.dp,
+                                    shape = RoundedCornerShape(4.dp),
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 SkeletonBox(
@@ -231,7 +192,7 @@ fun HomepageModuleSkeleton(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(180.dp),
-                                cornerRadius = 16.dp,
+                                shape = RoundedCornerShape(16.dp),
                             )
                             Column(modifier = Modifier.padding(8.dp)) {
                                 SkeletonBox(

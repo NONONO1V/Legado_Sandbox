@@ -34,6 +34,7 @@ import io.legado.app.R
 import io.legado.app.base.BaseComposeDialogFragment
 import io.legado.app.ui.code.CodeEditActivity
 import io.legado.app.ui.code.CodeEditLauncher
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3CodeInput
 import io.legado.app.ui.widget.components.M3Input
 import io.legado.app.ui.theme.AppSpacing
@@ -45,7 +46,6 @@ import kotlinx.coroutines.withContext
 import java.util.regex.Pattern
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.DropdownMenu
@@ -53,23 +53,15 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.TextButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Code
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material3.TopAppBar
 import androidx.compose.foundation.clickable
 import io.legado.app.ui.theme.AppIcons
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import androidx.compose.material3.Surface
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.ripple
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
-import io.legado.app.ui.theme.appRadius
 
 /**
  * 内容编辑对话框基类（Compose）。
@@ -318,7 +310,7 @@ abstract class BaseContentEditDialog : BaseComposeDialogFragment() {
                     title = {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), enabled = onTitleClick != null) { onTitleClick?.invoke() },
+                            modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), enabled = onTitleClick != null) { onTitleClick?.invoke() },
                         ) {
                             Text(
                                 text = currentTitle(),
@@ -329,7 +321,7 @@ abstract class BaseContentEditDialog : BaseComposeDialogFragment() {
                             )
                             Spacer(modifier = Modifier.width(AppSpacing.xs))
                             Icon(
-                                imageVector = Icons.Outlined.ExpandMore,
+                                imageVector = MsIcons.ExpandMore,
                                 contentDescription = null,
                                 modifier = Modifier.size(AppIcons.md),
                             )
@@ -337,28 +329,28 @@ abstract class BaseContentEditDialog : BaseComposeDialogFragment() {
                     },
                     navigationIcon = {
                         IconButton(onClick = { closeDialog() }) {
-                            Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                            Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.close))
                         }
                     },
                     actions = {
                         IconButton(onClick = { searchVisible = !searchVisible }) {
-                            Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
+                            Icon(imageVector = MsIcons.Search, contentDescription = stringResource(R.string.search))
                         }
                         if (showFullscreenEdit) {
                             IconButton(onClick = { openCodeEditor() }) {
-                                Icon(imageVector = Icons.Outlined.Code, contentDescription = stringResource(R.string.edit_content))
+                                Icon(imageVector = MsIcons.Code, contentDescription = stringResource(R.string.edit_content))
                             }
                         }
                         if (!isReadOnly) {
                             IconButton(onClick = { saveFromUi() }) {
-                                Icon(imageVector = Icons.Outlined.Save, contentDescription = stringResource(R.string.action_save))
+                                Icon(imageVector = MsIcons.Save, contentDescription = stringResource(R.string.action_save))
                             }
                         }
                         // DropdownMenu 是 Popup，锚点取自身在上一级布局中的位置。必须与触发按钮
                         // 包进同一个 Box，否则在 Dialog 窗口里锚点会算到顶栏外，菜单浮到正文中间。
                         Box {
                             IconButton(onClick = { moreExpanded = true }) {
-                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                                Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more))
                             }
                             DropdownMenu(expanded = moreExpanded, onDismissRequest = { moreExpanded = false }) {
                                 if (!isReadOnly) {
@@ -413,7 +405,7 @@ abstract class BaseContentEditDialog : BaseComposeDialogFragment() {
                         outlined = false,
                     )
                     if (loadingState) {
-                        CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+                        AppLoadingIndicator(modifier = Modifier.align(Alignment.Center))
                     }
                 }
 
@@ -463,7 +455,7 @@ private fun SearchBar(
             singleLine = true,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
             leadingIcon = {
-                Icon(imageVector = Icons.Outlined.Search, contentDescription = null, modifier = Modifier.size(16.dp))
+                Icon(imageVector = MsIcons.Search, contentDescription = null, modifier = Modifier.size(16.dp))
             },
             placeholder = stringResource(R.string.search),
         )
@@ -480,13 +472,13 @@ private fun SearchBar(
             modifier = Modifier.padding(horizontal = AppSpacing.sm),
         )
         IconButton(onClick = onPrev, enabled = total > 0) {
-            Icon(imageVector = Icons.Outlined.ExpandLess, contentDescription = stringResource(R.string.btn_previous))
+            Icon(imageVector = MsIcons.ExpandLess, contentDescription = stringResource(R.string.btn_previous))
         }
         IconButton(onClick = onNext, enabled = total > 0) {
-            Icon(imageVector = Icons.Outlined.ExpandMore, contentDescription = stringResource(R.string.btn_next))
+            Icon(imageVector = MsIcons.ExpandMore, contentDescription = stringResource(R.string.btn_next))
         }
         IconButton(onClick = onClose) {
-            Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+            Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.close))
         }
     }
 }

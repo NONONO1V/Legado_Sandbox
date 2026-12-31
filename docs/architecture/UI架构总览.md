@@ -70,7 +70,7 @@
 
 - Compose 业务代码取 `MaterialTheme.colorScheme.*` 与语义色函数，不裸写色值、不直接 `MaterialTheme` 覆写。
 - 存量 View 代码继续走 `Context` 取色扩展（`primaryColor` / `backgroundColor` 等），底层已换成 `AppThemeColors`，改桥不改调用点即可跟随主题。
-- 图标统一用 M3 `Icons.*`（`material-icons-extended`），不再依赖 Lucide 的 Compose 包；尺寸/间距/字体分别收在 `AppDimens` / `AppSpacing` / `AppTypography`。
+- 界面图标统一用 Material Symbols Rounded（`MsIcons`，wght 400、FILL 0 描边态；`material-icons-extended` 已移除），不再依赖 Lucide 的 Compose 包；底栏语义图标（首页 / 书架 / 发现 / RSS / 我的）例外，统一走 Material Symbols Rounded 动画矢量（`NavItemIcons.kt`）。尺寸/间距/字体分别收在 `AppDimens` / `AppSpacing` / `AppTypography`。
 
 ## 5. 共享组件与复用边界
 

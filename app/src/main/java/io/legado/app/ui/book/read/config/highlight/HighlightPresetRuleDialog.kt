@@ -24,12 +24,11 @@ import io.legado.app.R
 import io.legado.app.base.BaseComposeDialogFragment
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Sheet
 import io.legado.app.ui.widget.components.setupSheetWindow
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 /**
@@ -154,7 +153,7 @@ private fun PresetRuleCard(
                         onClick = onAdd,
                         modifier = Modifier.size(32.dp),
                     ) {
-                        Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.add), tint = MaterialTheme.colorScheme.onPrimary)
+                        Icon(imageVector = MsIcons.Add, contentDescription = stringResource(R.string.add), tint = MaterialTheme.colorScheme.onPrimary)
                     }
                 }
                 Text(

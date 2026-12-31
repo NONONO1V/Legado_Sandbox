@@ -4,7 +4,6 @@ package io.legado.app.ui.book.source.usedapi
 
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.Scaffold
-import io.legado.app.ui.theme.appRadius
 import android.content.Intent
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -47,28 +46,21 @@ import androidx.compose.material3.ripple
 import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.theme.pageAccentColor
 import io.legado.app.ui.theme.pageSecondaryTextColor
 import io.legado.app.ui.widget.components.AppSearchBar
 import io.legado.app.ui.widget.components.navigationBarBottomInset
 import io.legado.app.utils.sendToClip
 import io.legado.app.utils.toastOnUi
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ChevronRight
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.TopAppBarDefaults
 
 /**
@@ -116,7 +108,7 @@ fun SourceUsedApiScreen(
                 },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
-                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },
                 actions = {
@@ -131,7 +123,7 @@ fun SourceUsedApiScreen(
                         )
                     }) {
                         Icon(
-                            imageVector = Icons.Outlined.ContentCopy,
+                            imageVector = MsIcons.ContentCopy,
                             contentDescription = stringResource(R.string.copy),
                             // 复制模式开启才上强调色；未开启跟随默认图标色
                             tint = if (copyMode) {
@@ -149,7 +141,7 @@ fun SourceUsedApiScreen(
                             searchVisible = true
                         }
                     }) {
-                        Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.action_search))
+                        Icon(imageVector = MsIcons.Search, contentDescription = stringResource(R.string.action_search))
                     }
                 },
             )
@@ -161,7 +153,7 @@ fun SourceUsedApiScreen(
                     modifier = Modifier.fillMaxSize().padding(paddingValues),
                     contentAlignment = Alignment.Center,
                 ) {
-                    CircularProgressIndicator(modifier = Modifier.size(40.dp), color = accentColor)
+                    AppLoadingIndicator(modifier = Modifier.size(40.dp), color = accentColor)
                 }
             }
 
@@ -384,7 +376,7 @@ private fun ApiUsageLocationsDialog(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(appRadius()))
+                            .clip(RoundedCornerShape(12.dp))
                             .clickable(
                                 interactionSource = null,
                                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),
@@ -394,7 +386,7 @@ private fun ApiUsageLocationsDialog(
                             .padding(vertical = 10.dp),
                         verticalAlignment = Alignment.Top,
                     ) {
-                        Icon(imageVector = Icons.Outlined.ChevronRight, contentDescription = null, modifier = Modifier.padding(top = 2.dp), tint = accentColor)
+                        Icon(imageVector = MsIcons.ChevronRight, contentDescription = null, modifier = Modifier.padding(top = 2.dp), tint = accentColor)
                         Spacer(Modifier.width(8.dp))
                         Column {
                             Text(
@@ -440,7 +432,7 @@ private fun CategoryHeader(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),
@@ -474,9 +466,9 @@ private fun CategoryHeader(
         Spacer(Modifier.width(8.dp))
         Icon(
             imageVector = if (collapsed) {
-                Icons.Outlined.ExpandMore
+                MsIcons.ExpandMore
             } else {
-                Icons.Outlined.ExpandLess
+                MsIcons.ExpandLess
             },
             contentDescription = null,
             modifier = Modifier.size(18.dp),
@@ -498,7 +490,7 @@ private fun ApiItemRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),
@@ -508,7 +500,7 @@ private fun ApiItemRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (item.used) {
-            Icon(imageVector = Icons.Outlined.CheckCircle, contentDescription = null, modifier = Modifier.size(20.dp), tint = accentColor)
+            Icon(imageVector = MsIcons.CheckCircle, contentDescription = null, modifier = Modifier.size(20.dp), tint = accentColor)
         } else {
             Spacer(Modifier.size(20.dp))
         }

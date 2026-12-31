@@ -21,6 +21,7 @@ import io.legado.app.ui.main.my.components.MySettingsSectionCard
 import io.legado.app.ui.main.my.components.ThemeModeChoiceDialog
 import io.legado.app.ui.shwidget.ConfirmDialog
 import io.legado.app.ui.theme.AppDimens
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.theme.iconTintForeground
 import io.legado.app.ui.main.LocalBottomBarPadding
 import androidx.compose.ui.unit.Dp
@@ -29,9 +30,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Public
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -41,7 +39,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.material3.ripple
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
-import io.legado.app.ui.theme.appRadius
+import androidx.compose.ui.unit.dp
 
 /**
  * 「我的」主屏幕。
@@ -135,10 +133,10 @@ internal fun MySettingsScreen(
                             )
                         },
                         leadingContent = {
-                            Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = null, tint = iconTintForeground())
+                            Icon(imageVector = MsIcons.ContentCopy, contentDescription = null, tint = iconTintForeground())
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = { onAction(MySettingsAction.CopyWebServiceAddress) }),
+                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = { onAction(MySettingsAction.CopyWebServiceAddress) }),
                     )
                     HorizontalDivider()
                     ListItem(
@@ -154,10 +152,10 @@ internal fun MySettingsScreen(
                             )
                         },
                         leadingContent = {
-                            Icon(imageVector = Icons.Outlined.Public, contentDescription = null, tint = iconTintForeground())
+                            Icon(imageVector = MsIcons.Public, contentDescription = null, tint = iconTintForeground())
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = { onAction(MySettingsAction.OpenWebServiceAddressInBrowser) }),
+                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = { onAction(MySettingsAction.OpenWebServiceAddressInBrowser) }),
                     )
                 }
             },

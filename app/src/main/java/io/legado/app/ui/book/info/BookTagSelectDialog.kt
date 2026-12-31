@@ -40,9 +40,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.Locale
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Checkbox
 import io.legado.app.ui.widget.components.M3Input
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import androidx.compose.material3.Text
 import androidx.compose.material3.Button
 import androidx.compose.material3.TextButton
@@ -190,7 +190,7 @@ class BookTagSelectDialog() : BaseComposeDialogFragment() {
                 contentAlignment = Alignment.Center,
             ) {
                 if (options == null) {
-                    CircularProgressIndicator()
+                    AppLoadingIndicator()
                 } else {
                     LazyColumn(
                         modifier = Modifier.fillMaxSize(),

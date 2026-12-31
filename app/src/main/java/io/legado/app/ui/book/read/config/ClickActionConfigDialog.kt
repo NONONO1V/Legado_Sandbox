@@ -1,6 +1,5 @@
 package io.legado.app.ui.book.read.config
 
-import io.legado.app.ui.theme.appRadius
 import android.content.DialogInterface
 import android.os.Bundle
 import android.view.View
@@ -150,7 +149,7 @@ class ClickActionConfigDialog : BaseComposeDialogFragment() {
                         horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
                     ) {
                         rowCells.forEach { cell ->
-                            val shape = RoundedCornerShape(appRadius())
+                            val shape = RoundedCornerShape(12.dp)
                             val currentAction = cellActions[cell] ?: -1
                             Box(
                                 modifier = Modifier

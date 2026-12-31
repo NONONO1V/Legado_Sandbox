@@ -17,15 +17,7 @@ import io.legado.app.model.debug.DebugCategory
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.Cloud
-import androidx.compose.material.icons.outlined.Code
-import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.List
-import androidx.compose.material.icons.outlined.MenuBook
-import androidx.compose.material.icons.outlined.Notifications
+import io.legado.app.ui.theme.MsIcons
 
 /**
  * 调试日志分类 Tab 组件
@@ -91,14 +83,14 @@ fun DebugCategoryTabs(
  */
 @Composable
 private fun getIconForCategory(category: DebugCategory): ImageVector = when (category) {
-    DebugCategory.ALL -> Icons.Outlined.List
-    DebugCategory.APP -> Icons.Outlined.Info
-    DebugCategory.NETWORK -> Icons.Outlined.Cloud
-    DebugCategory.RULE -> Icons.Outlined.Code
-    DebugCategory.SOURCE -> Icons.Outlined.Code
-    DebugCategory.RSS -> Icons.Outlined.Code
-    DebugCategory.TOAST -> Icons.Outlined.Notifications
-    DebugCategory.CHECK -> Icons.Outlined.CheckCircle
-    DebugCategory.CRASH -> Icons.Outlined.ErrorOutline
-    DebugCategory.READER -> Icons.Outlined.MenuBook
+    DebugCategory.ALL -> MsIcons.List
+    DebugCategory.APP -> MsIcons.Info
+    DebugCategory.NETWORK -> MsIcons.Cloud
+    DebugCategory.RULE -> MsIcons.Code
+    DebugCategory.SOURCE -> MsIcons.Code
+    DebugCategory.RSS -> MsIcons.Code
+    DebugCategory.TOAST -> MsIcons.Notifications
+    DebugCategory.CHECK -> MsIcons.CheckCircle
+    DebugCategory.CRASH -> MsIcons.Error
+    DebugCategory.READER -> MsIcons.MenuBook
 }

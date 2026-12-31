@@ -17,11 +17,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import kotlin.math.roundToInt
 import androidx.compose.material3.Slider
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Remove
 
 /** 标题列与值列都固定宽，中间滑块吃掉剩余宽度——与旧版 `view_detail_seek_bar.xml` 一致 */
 private val SliderTitleWidth = 60.dp
@@ -88,7 +86,7 @@ fun DetailSlider(
             modifier = Modifier.width(SliderTitleWidth),
         )
         StepButton(
-            icon = Icons.Outlined.Remove,
+            icon = MsIcons.Remove,
             size = SliderStepTouchSize,
             bordered = false,
             enabled = draft > first,
@@ -104,7 +102,7 @@ fun DetailSlider(
             modifier = Modifier.weight(1f),
         )
         StepButton(
-            icon = Icons.Outlined.Add,
+            icon = MsIcons.Add,
             size = SliderStepTouchSize,
             bordered = false,
             enabled = draft < last,

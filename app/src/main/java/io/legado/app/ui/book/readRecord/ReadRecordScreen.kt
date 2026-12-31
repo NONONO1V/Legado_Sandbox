@@ -12,7 +12,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
-import io.legado.app.ui.theme.appRadius
 import android.graphics.Bitmap
 import android.graphics.drawable.Drawable
 import androidx.compose.animation.AnimatedVisibility
@@ -52,6 +51,7 @@ import io.legado.app.help.glide.ImageLoader
 import io.legado.app.ui.book.readRecord.components.HeatmapCalendarBottomSheet
 import io.legado.app.ui.book.readRecord.components.HeatmapMode
 import io.legado.app.ui.book.readRecord.components.SummaryCard
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.BookCoverPlaceholder
 import androidx.compose.material3.ripple
 import androidx.compose.foundation.layout.Column
@@ -66,6 +66,7 @@ import io.legado.app.ui.widget.components.navigationBarBottomInset
 import io.legado.app.ui.widget.components.swipe.SwipeActionContainer
 import io.legado.app.ui.widget.components.swipe.rememberSwipeDeleteAction
 import io.legado.app.utils.formatReadDuration
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import com.bumptech.glide.request.target.CustomTarget
 import com.bumptech.glide.request.transition.Transition
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -77,7 +78,6 @@ import java.util.Date
 import java.util.Locale
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Button
@@ -88,23 +88,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AutoAwesome
-import androidx.compose.material.icons.outlined.CalendarMonth
-import androidx.compose.material.icons.outlined.Checklist
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.List
-import androidx.compose.material.icons.outlined.MenuBook
-import androidx.compose.material.icons.outlined.MergeType
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Timeline
-import androidx.compose.material.icons.outlined.Visibility
-import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.TopAppBarDefaults
 
 @Composable
@@ -275,12 +259,12 @@ fun ReadRecordScreen(
                     title = { Text(text = stringResource(R.string.rr_selected_items, state.selectedRecords.size), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                     navigationIcon = {
                         IconButton(onClick = { viewModel.exitSelectionMode() }) {
-                            Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.rr_cancel_selection))
+                            Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.rr_cancel_selection))
                         }
                     },
                     actions = {
                         IconButton(onClick = { viewModel.selectAllRecords(displayMode) }) {
-                            Icon(imageVector = Icons.Outlined.Checklist, contentDescription = stringResource(R.string.select_all))
+                            Icon(imageVector = MsIcons.Checklist, contentDescription = stringResource(R.string.select_all))
                         }
                         IconButton(onClick = {
                             if (state.selectedRecords.isNotEmpty()) {
@@ -288,7 +272,7 @@ fun ReadRecordScreen(
                                 showDeleteConfirm = true
                             }
                         }) {
-                            Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.rr_delete_selected))
+                            Icon(imageVector = MsIcons.Delete, contentDescription = stringResource(R.string.rr_delete_selected))
                         }
                     },
                 )
@@ -314,15 +298,15 @@ fun ReadRecordScreen(
                     },
                     navigationIcon = {
                         IconButton(onClick = onBackClick) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                            Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                         }
                     },
                     actions = {
                         IconButton(onClick = { showSearch = !showSearch }) {
-                            Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
+                            Icon(imageVector = MsIcons.Search, contentDescription = stringResource(R.string.search))
                         }
                         IconButton(onClick = { showCalendar = true }) {
-                            Icon(imageVector = Icons.Outlined.CalendarMonth, contentDescription = stringResource(R.string.rr_calendar))
+                            Icon(imageVector = MsIcons.CalendarMonth, contentDescription = stringResource(R.string.rr_calendar))
                         }
                         IconButton(onClick = {
                             viewModel.setDisplayMode(
@@ -336,17 +320,17 @@ fun ReadRecordScreen(
                         }) {
                             Icon(
                                 imageVector = when (displayMode) {
-                                    DisplayMode.AGGREGATE -> Icons.Outlined.Timeline
-                                    DisplayMode.TIMELINE -> Icons.Outlined.List
-                                    DisplayMode.LATEST -> Icons.Outlined.AutoAwesome
-                                    DisplayMode.READ_TIME -> Icons.Outlined.Schedule
+                                    DisplayMode.AGGREGATE -> MsIcons.Timeline
+                                    DisplayMode.TIMELINE -> MsIcons.List
+                                    DisplayMode.LATEST -> MsIcons.AutoAwesome
+                                    DisplayMode.READ_TIME -> MsIcons.Schedule
                                 },
                                 contentDescription = stringResource(R.string.rr_switch_view),
                             )
                         }
                         Box {
                             IconButton(onClick = { showOverflowMenu = true }) {
-                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu))
+                                Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more_menu))
                             }
                             DropdownMenu(expanded = showOverflowMenu, onDismissRequest = { showOverflowMenu = false }) {
                                 DropdownMenuItem(text = {
@@ -360,9 +344,9 @@ fun ReadRecordScreen(
                                 }, leadingIcon = {
                                     Icon(
                                         imageVector = if (enableReadRecord) {
-                                            Icons.Outlined.VisibilityOff
+                                            MsIcons.VisibilityOff
                                         } else {
-                                            Icons.Outlined.Visibility
+                                            MsIcons.Visibility
                                         },
                                         contentDescription = null,
                                     )
@@ -372,7 +356,7 @@ fun ReadRecordScreen(
                                 })
                                 HorizontalDivider()
                                 DropdownMenuItem(text = { Text(stringResource(R.string.rr_merge_all_same_name)) }, leadingIcon = {
-                                    Icon(imageVector = Icons.Outlined.MergeType, contentDescription = null)
+                                    Icon(imageVector = MsIcons.MergeType, contentDescription = null)
                                 }, onClick = {
                                     showOverflowMenu = false
                                     showMergeAllDialog = true
@@ -403,7 +387,7 @@ fun ReadRecordScreen(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center,
                 ) {
-                    CircularProgressIndicator()
+                    AppLoadingIndicator()
                 }
             } else if (
                 (displayMode == DisplayMode.AGGREGATE && state.groupedRecords.isEmpty()) ||
@@ -418,7 +402,7 @@ fun ReadRecordScreen(
                     run {
                         val emptyModifier: Modifier = Modifier
                         val emptyIcon: (@Composable () -> Unit)? = {
-                            Icon(imageVector = Icons.Outlined.MenuBook, contentDescription = null, modifier = Modifier.size(AppDimens.emptyStateIconSize), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Icon(imageVector = MsIcons.MenuBook, contentDescription = null, modifier = Modifier.size(AppDimens.emptyStateIconSize), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         val emptyTitle: String? = stringResource(R.string.rr_no_records)
                         val emptyDescription: String? = null
@@ -704,7 +688,7 @@ private fun LazyListScope.RecordListContent(
                             .padding(AppSpacing.lg),
                         contentAlignment = Alignment.Center,
                     ) {
-                        CircularProgressIndicator(modifier = Modifier.size(AppIcons.lg))
+                        AppLoadingIndicator(modifier = Modifier.size(AppIcons.lg))
                     }
                 }
             }
@@ -828,7 +812,7 @@ private fun TimelineSessionView(
 
     val rowModifier = Modifier
         .fillMaxWidth()
-        .clip(RoundedCornerShape(appRadius()))
+        .clip(RoundedCornerShape(12.dp))
         .combinedClickable(
             interactionSource = null,
             indication = ripple(color = MaterialTheme.colorScheme.onSurface),
@@ -990,7 +974,7 @@ private fun TimelineSessionRow(
  */
 @Composable
 private fun Modifier.recordCardDecoration(): Modifier {
-    val shape = RoundedCornerShape(appRadius())
+    val shape = RoundedCornerShape(12.dp)
     return this
         .clip(shape)
         .background(MaterialTheme.colorScheme.surfaceContainerLow)
@@ -1209,18 +1193,18 @@ private fun LatestRecordItem(
             if (!isSelectionMode) {
                 Box {
                     IconButton(onClick = { showMenu = true }) {
-                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.rr_more))
+                        Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.rr_more))
                     }
                     DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
                         DropdownMenuItem(text = { Text(stringResource(R.string.rr_merge_same_name)) }, leadingIcon = {
-                            Icon(imageVector = Icons.Outlined.MergeType, contentDescription = null)
+                            Icon(imageVector = MsIcons.MergeType, contentDescription = null)
                         }, onClick = {
                             onMerge()
                             showMenu = false
                         })
                         HorizontalDivider()
                         DropdownMenuItem(text = { Text(stringResource(R.string.delete)) }, leadingIcon = {
-                            Icon(imageVector = Icons.Outlined.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error)
+                            Icon(imageVector = MsIcons.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error)
                         }, onClick = {
                             onDelete()
                             showMenu = false

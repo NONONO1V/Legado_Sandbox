@@ -49,8 +49,8 @@ import io.legado.app.ui.widget.dialog.PhotoDialog
 import io.legado.app.utils.showDialogFragment
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
-import androidx.compose.material3.CircularProgressIndicator
 import io.legado.app.ui.widget.components.M3Input
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import androidx.compose.material3.Text
 import androidx.compose.material3.Button
 import androidx.compose.material3.TextButton
@@ -164,7 +164,7 @@ class VerificationCodeDialog() : BaseComposeDialogFragment() {
             ) {
                 val shown = drawable
                 if (shown == null) {
-                    CircularProgressIndicator()
+                    AppLoadingIndicator()
                 } else {
                     Image(
                         painter = remember(shown) { AppDrawablePainter(shown) },

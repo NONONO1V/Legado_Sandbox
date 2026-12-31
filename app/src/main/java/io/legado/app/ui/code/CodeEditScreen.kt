@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import io.github.rosemoe.sora.widget.CodeEditor
 import io.legado.app.R
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3ChoiceDialog
 import io.legado.app.ui.widget.components.M3Input
 import io.legado.app.ui.theme.AppSpacing
@@ -53,7 +54,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Switch
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.TextButton
@@ -63,27 +63,19 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Checkbox
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.BugReport
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Save
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.foundation.clickable
-import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import io.legado.app.ui.theme.AppIcons
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import androidx.compose.material3.ripple
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
-import io.legado.app.ui.theme.appRadius
 
 /**
  * 代码编辑页的 Compose 壳。
@@ -117,26 +109,26 @@ fun CodeEditScreen(
                 title = { Text(text = state.title ?: stringResource(R.string.edit_code), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                 navigationIcon = {
                     IconButton(onClick = actions.onBack) {
-                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },
                 actions = {
                     IconButton(onClick = actions.onOpenSearch) {
-                        Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
+                        Icon(imageVector = MsIcons.Search, contentDescription = stringResource(R.string.search))
                     }
                     if (state.isJsSource) {
                         IconButton(onClick = actions.onDebug) {
-                            Icon(imageVector = Icons.Outlined.BugReport, contentDescription = stringResource(R.string.debug))
+                            Icon(imageVector = MsIcons.BugReport, contentDescription = stringResource(R.string.debug))
                         }
                     }
                     if (state.writable) {
                         IconButton(onClick = actions.onSave) {
-                            Icon(imageVector = Icons.Outlined.Save, contentDescription = stringResource(R.string.action_save))
+                            Icon(imageVector = MsIcons.Save, contentDescription = stringResource(R.string.action_save))
                         }
                     }
                     Box {
                         IconButton(onClick = { menuExpanded = true }) {
-                            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                            Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more))
                         }
                         DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
                             // 普通菜单项不会自己关菜单，统一手动关
@@ -192,7 +184,7 @@ fun CodeEditScreen(
     ) { paddingValues ->
         if (!state.loaded) {
             Box(modifier = Modifier.fillMaxSize().padding(paddingValues), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(modifier = Modifier.size(36.dp))
+                AppLoadingIndicator(modifier = Modifier.size(36.dp))
             }
         } else {
             AndroidView(
@@ -352,7 +344,7 @@ private fun CodeSearchPanel(
             },
             trailing = {
                 IconButton(onClick = actions.onCloseSearch) {
-                    Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                    Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.close))
                 }
             },
         )
@@ -371,7 +363,7 @@ private fun CodeSearchPanel(
                 },
                 trailing = {
                     IconButton(onClick = actions.onCloseReplace) {
-                        Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                        Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.close))
                     }
                 },
             )
@@ -537,7 +529,7 @@ private fun SwitchRuleDialog(state: CodeEditUiState, actions: CodeEditActions) {
                             trailingContent = {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Icon(
-                                        imageVector = Icons.Outlined.ChevronRight,
+                                        imageVector = MsIcons.ChevronRight,
                                         contentDescription = null,
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(AppIcons.sm),
@@ -545,7 +537,7 @@ private fun SwitchRuleDialog(state: CodeEditUiState, actions: CodeEditActions) {
                                 }
                             },
                             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                            modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                                 interactionSource = null,
                                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                                 enabled = true,

@@ -1,6 +1,5 @@
 package io.legado.app.ui.debuglog.components
 import io.legado.app.ui.theme.AppSpacing
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.ui.draw.clip
 import androidx.compose.material3.ripple
 
@@ -28,13 +27,11 @@ import io.legado.app.model.debug.FlowStage
 import io.legado.app.ui.theme.LocalAppFonts
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import io.legado.app.ui.theme.MsIcons
 
 /**
  * 流程日志列表
@@ -133,7 +130,7 @@ private fun FlowLogCard(
                                 ),
                             )
                             Spacer(modifier = Modifier.width(8.dp))
-                            Icon(imageVector = if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, contentDescription = if (expanded) "收缩" else "展开", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Icon(imageVector = if (expanded) MsIcons.ExpandLess else MsIcons.ExpandMore, contentDescription = if (expanded) "收缩" else "展开", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         firstLog.sourceName?.let { sourceName ->
                             Text(
@@ -221,7 +218,7 @@ private fun TimelineItem(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .combinedClickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),

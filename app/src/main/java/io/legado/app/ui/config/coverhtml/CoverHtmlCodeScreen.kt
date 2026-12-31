@@ -53,6 +53,7 @@ import io.legado.app.help.DefaultData
 import io.legado.app.help.config.CoverHtmlTemplateConfig
 import io.legado.app.help.glide.HtmlCoverRenderer
 import io.legado.app.model.BookCover
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3CodeInput
 import io.legado.app.ui.shwidget.ConfirmDialog
 import io.legado.app.ui.shwidget.htmlSyntaxPatterns
@@ -65,15 +66,12 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
 import io.legado.app.ui.widget.components.M3Input
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import androidx.compose.material3.Text
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.TextButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.List
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 
@@ -257,12 +255,12 @@ fun CoverHtmlCodeScreen(
                 title = { Text(text = stringResource(R.string.cover_html_code), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
-                        Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                        Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.close))
                     }
                 },
                 actions = {
                     IconButton(onClick = onShowTemplateList) {
-                        Icon(imageVector = Icons.Outlined.List, contentDescription = stringResource(R.string.cover_html_template))
+                        Icon(imageVector = MsIcons.List, contentDescription = stringResource(R.string.cover_html_template))
                     }
                 },
             )
@@ -337,7 +335,7 @@ fun CoverHtmlCodeScreen(
                             modifier = Modifier.fillMaxSize(),
                             contentScale = ContentScale.Crop,
                         )
-                    } ?: CircularProgressIndicator()
+                    } ?: AppLoadingIndicator()
                 }
 
                 Spacer(modifier = Modifier.height(16.dp))

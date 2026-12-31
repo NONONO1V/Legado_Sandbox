@@ -24,6 +24,7 @@ import io.legado.app.R
 import io.legado.app.base.BaseComposeDialogFragment
 import io.legado.app.help.update.AppUpdate
 import io.legado.app.model.Download
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.ScrollArea
 import io.legado.app.ui.shwidget.Markdown
 import io.legado.app.ui.theme.AppSpacing
@@ -36,11 +37,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Label
-import androidx.compose.material.icons.outlined.List
 import androidx.compose.material3.TopAppBar
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.ListItem
@@ -51,7 +47,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.material3.ripple
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
-import io.legado.app.ui.theme.appRadius
 
 /**
  * 应用更新对话框。
@@ -150,7 +145,7 @@ private fun UpdateContent(
             title = { Text(text = version, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
             navigationIcon = {
                 IconButton(onClick = onDismiss) {
-                    Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                    Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.close))
                 }
             },
             actions = {
@@ -159,10 +154,10 @@ private fun UpdateContent(
                         download(downloadUrl, fileName)
                     }
                 }, enabled = downloadUrl != null && fileName != null) {
-                    Icon(imageVector = Icons.Outlined.Download, contentDescription = stringResource(R.string.action_download))
+                    Icon(imageVector = MsIcons.Download, contentDescription = stringResource(R.string.action_download))
                 }
                 IconButton(onClick = onLoadVariants) {
-                    Icon(imageVector = Icons.Outlined.List, contentDescription = stringResource(R.string.all_versions))
+                    Icon(imageVector = MsIcons.List, contentDescription = stringResource(R.string.all_versions))
                 }
             },
         )
@@ -206,13 +201,13 @@ private fun UpdateContent(
                                 )
                             },
                             leadingContent = {
-                                Icon(imageVector = Icons.Outlined.Label, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Icon(imageVector = MsIcons.Label, contentDescription = null, modifier = Modifier.size(16.dp))
                             },
                             trailingContent = {
-                                Icon(imageVector = Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
+                                Icon(imageVector = MsIcons.Download, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
                             },
                             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                            modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                                 interactionSource = null,
                                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                                 onClick = {

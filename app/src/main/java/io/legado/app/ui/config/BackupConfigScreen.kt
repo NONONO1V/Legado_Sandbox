@@ -51,6 +51,7 @@ import io.legado.app.ui.config.compose.ConfigRowKind
 import io.legado.app.ui.config.compose.ConfigSection
 import io.legado.app.ui.config.compose.ConfigSettingsScreen
 import io.legado.app.ui.file.HandleFileContract
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Input
 import io.legado.app.ui.shwidget.ConfirmDialog
 import io.legado.app.ui.shwidget.MultiChoiceDialog
@@ -95,10 +96,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.TextField
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Article
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.Help
 
 /**
  * 备份与恢复页状态。
@@ -387,7 +384,7 @@ private fun NativeExposedSelect(
             singleLine = true,
             trailingIcon = {
                 Icon(
-                    imageVector = Icons.Outlined.ExpandMore,
+                    imageVector = MsIcons.ExpandMore,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -796,10 +793,10 @@ fun BackupConfigScreen(onBack: () -> Unit) {
         onBack = onBack,
         actions = {
             IconButton(onClick = { activity?.showHelp("webDavHelp") }) {
-                Icon(imageVector = Icons.Outlined.Help, contentDescription = stringResource(R.string.help))
+                Icon(imageVector = MsIcons.Help, contentDescription = stringResource(R.string.help))
             }
             IconButton(onClick = { activity?.showDialogFragment<AppLogDialog>() }) {
-                Icon(imageVector = Icons.Outlined.Article, contentDescription = stringResource(R.string.log))
+                Icon(imageVector = MsIcons.Article, contentDescription = stringResource(R.string.log))
             }
         },
     ) {

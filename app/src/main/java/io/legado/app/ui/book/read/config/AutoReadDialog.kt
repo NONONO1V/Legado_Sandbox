@@ -24,17 +24,13 @@ import io.legado.app.model.ReadBook
 import io.legado.app.service.BaseReadAloudService
 import io.legado.app.ui.book.read.BaseReadBookActivity
 import io.legado.app.ui.book.read.ReadBookActivity
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.ScrollArea
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
 import kotlin.math.roundToInt
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CheckBoxOutlineBlank
-import androidx.compose.material.icons.outlined.GridView
-import androidx.compose.material.icons.outlined.List
-import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
@@ -46,7 +42,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ripple
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
-import io.legado.app.ui.theme.appRadius
+import androidx.compose.ui.unit.dp
 
 /**
  * 自动翻页的速度条与操作行。
@@ -135,14 +131,14 @@ class AutoReadDialog : BaseComposeDialogFragment() {
                     },
                     leadingContent = {
                         Icon(
-                            imageVector = Icons.Outlined.List,
+                            imageVector = MsIcons.List,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(AppIcons.md),
                         )
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                    modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                         interactionSource = null,
                         indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                         enabled = true,
@@ -163,14 +159,14 @@ class AutoReadDialog : BaseComposeDialogFragment() {
                     },
                     leadingContent = {
                         Icon(
-                            imageVector = Icons.Outlined.GridView,
+                            imageVector = MsIcons.GridView,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(AppIcons.md),
                         )
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                    modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                         interactionSource = null,
                         indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                         enabled = true,
@@ -194,14 +190,14 @@ class AutoReadDialog : BaseComposeDialogFragment() {
                     },
                     leadingContent = {
                         Icon(
-                            imageVector = Icons.Outlined.CheckBoxOutlineBlank,
+                            imageVector = MsIcons.CheckBoxOutlineBlank,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(AppIcons.md),
                         )
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                    modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                         interactionSource = null,
                         indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                         enabled = true,
@@ -225,14 +221,14 @@ class AutoReadDialog : BaseComposeDialogFragment() {
                     },
                     leadingContent = {
                         Icon(
-                            imageVector = Icons.Outlined.Settings,
+                            imageVector = MsIcons.Settings,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(AppIcons.md),
                         )
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                    modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                         interactionSource = null,
                         indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                         enabled = true,

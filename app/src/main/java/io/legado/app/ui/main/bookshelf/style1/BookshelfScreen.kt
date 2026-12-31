@@ -70,6 +70,7 @@ import io.legado.app.ui.main.bookshelf.style1.books.BookshelfShelfContent
 import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.theme.pageTopBarColors
 import io.legado.app.utils.cnCompare
 import io.legado.app.utils.flowWithLifecycleAndDatabaseChangeFirst
@@ -89,22 +90,6 @@ import io.legado.app.ui.main.compose.mainTopBarNavIcon
 import io.legado.app.ui.widget.components.M3Select
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Bookmark
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.FolderOpen
-import androidx.compose.material.icons.outlined.GridView
-import androidx.compose.material.icons.automirrored.outlined.Sort
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Input
-import androidx.compose.material.icons.outlined.LibraryBooks
-import androidx.compose.material.icons.outlined.Link
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Output
-import androidx.compose.material.icons.outlined.Public
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Settings
 
 /**
  * 分组页回抛的展示列表 → 书籍列表。树形/树状字段不参与，只需要书本身，
@@ -323,7 +308,7 @@ internal fun BookshelfScreen(
     // 整页关掉平台 overscroll（拉伸 / glow）。
     // 本页所有滚动容器（LazyColumn / LazyVerticalGrid / HorizontalPager /
     // BookshelfBar 的两个 horizontalScroll）都不再吃掉下拉位移，位移完整交给
-    // PullRefreshLayout，屏幕上只剩 40dp 的圆形指示器。
+    // PullToRefreshBox，指示器为 M3 1.5.0 原生 ContainedLoadingIndicator。
     //
     // 为什么必须在最外层 provide，而不是给滚动容器传 `overscrollEffect = null`：
     // foundation 1.12 的 `ScrollableAreaNode.update` 里语义是
@@ -383,7 +368,7 @@ internal fun BookshelfScreen(
                     actions = {
                         IconButton(onClick = actions.onSearch) {
                             Icon(
-                                imageVector = Icons.Outlined.Search,
+                                imageVector = MsIcons.Search,
                                 contentDescription = stringResource(R.string.search),
                                 modifier = Modifier.size(AppIcons.lg),
                             )
@@ -391,7 +376,7 @@ internal fun BookshelfScreen(
                         Box {
                             IconButton(onClick = { showOverflowMenu = true }) {
                                 Icon(
-                                    imageVector = Icons.Outlined.MoreVert,
+                                    imageVector = MsIcons.MoreVert,
                                     contentDescription = stringResource(R.string.more),
                                     modifier = Modifier.size(AppIcons.lg),
                                 )
@@ -408,7 +393,7 @@ internal fun BookshelfScreen(
                                 // HorizontalDivider 断开。
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.book_local)) },
-                                    leadingIcon = { Icon(Icons.Outlined.FolderOpen, null) },
+                                    leadingIcon = { Icon(MsIcons.FolderOpen, null) },
                                     onClick = {
                                         showOverflowMenu = false
                                         actions.onAddLocal()
@@ -416,7 +401,7 @@ internal fun BookshelfScreen(
                                 )
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.add_remote_book)) },
-                                    leadingIcon = { Icon(Icons.Outlined.Public, null) },
+                                    leadingIcon = { Icon(MsIcons.Public, null) },
                                     onClick = {
                                         showOverflowMenu = false
                                         actions.onAddRemote()
@@ -424,7 +409,7 @@ internal fun BookshelfScreen(
                                 )
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.add_url)) },
-                                    leadingIcon = { Icon(Icons.Outlined.Link, null) },
+                                    leadingIcon = { Icon(MsIcons.Link, null) },
                                     onClick = {
                                         showOverflowMenu = false
                                         actions.onAddUrl()
@@ -433,7 +418,7 @@ internal fun BookshelfScreen(
                                 HorizontalDivider()
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.update_toc)) },
-                                    leadingIcon = { Icon(Icons.Outlined.Refresh, null) },
+                                    leadingIcon = { Icon(MsIcons.Refresh, null) },
                                     onClick = {
                                         showOverflowMenu = false
                                         actions.onUpdateToc()
@@ -441,7 +426,7 @@ internal fun BookshelfScreen(
                                 )
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.cache_export)) },
-                                    leadingIcon = { Icon(Icons.Outlined.Download, null) },
+                                    leadingIcon = { Icon(MsIcons.Download, null) },
                                     onClick = {
                                         showOverflowMenu = false
                                         actions.onCacheExport()
@@ -449,7 +434,7 @@ internal fun BookshelfScreen(
                                 )
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.import_bookshelf)) },
-                                    leadingIcon = { Icon(Icons.Outlined.Input, null) },
+                                    leadingIcon = { Icon(MsIcons.Input, null) },
                                     onClick = {
                                         showOverflowMenu = false
                                         actions.onImport()
@@ -457,7 +442,7 @@ internal fun BookshelfScreen(
                                 )
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.export_bookshelf)) },
-                                    leadingIcon = { Icon(Icons.Outlined.Output, null) },
+                                    leadingIcon = { Icon(MsIcons.Output, null) },
                                     onClick = {
                                         showOverflowMenu = false
                                         actions.onExport()
@@ -466,7 +451,7 @@ internal fun BookshelfScreen(
                                 HorizontalDivider()
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.bookshelf_management)) },
-                                    leadingIcon = { Icon(Icons.Outlined.Settings, null) },
+                                    leadingIcon = { Icon(MsIcons.Settings, null) },
                                     onClick = {
                                         showOverflowMenu = false
                                         actions.onBookshelfManage()
@@ -474,7 +459,7 @@ internal fun BookshelfScreen(
                                 )
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.group_manage)) },
-                                    leadingIcon = { Icon(Icons.AutoMirrored.Outlined.Sort, null) },
+                                    leadingIcon = { Icon(MsIcons.Sort, null) },
                                     onClick = {
                                         showOverflowMenu = false
                                         actions.onGroupManage()
@@ -482,7 +467,7 @@ internal fun BookshelfScreen(
                                 )
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.bookshelf_tag_manage)) },
-                                    leadingIcon = { Icon(Icons.Outlined.Bookmark, null) },
+                                    leadingIcon = { Icon(MsIcons.Bookmark, null) },
                                     onClick = {
                                         showOverflowMenu = false
                                         actions.onTagManage()
@@ -490,7 +475,7 @@ internal fun BookshelfScreen(
                                 )
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.bookshelf_layout)) },
-                                    leadingIcon = { Icon(Icons.Outlined.GridView, null) },
+                                    leadingIcon = { Icon(MsIcons.GridView, null) },
                                     onClick = {
                                         showOverflowMenu = false
                                         actions.onLayoutConfig()
@@ -499,7 +484,7 @@ internal fun BookshelfScreen(
                                 HorizontalDivider()
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.log)) },
-                                    leadingIcon = { Icon(Icons.Outlined.Info, null) },
+                                    leadingIcon = { Icon(MsIcons.Info, null) },
                                     onClick = {
                                         showOverflowMenu = false
                                         actions.onLog()
@@ -752,7 +737,7 @@ private fun BookshelfGroupPage(
                 verticalArrangement = Arrangement.spacedBy(AppSpacing.md),
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.LibraryBooks,
+                    imageVector = MsIcons.LibraryBooks,
                     contentDescription = null,
                     modifier = Modifier.size(AppDimens.emptyStateIconSize),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,

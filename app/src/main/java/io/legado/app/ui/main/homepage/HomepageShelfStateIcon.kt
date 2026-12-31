@@ -14,11 +14,9 @@ import androidx.compose.ui.unit.dp
 import io.legado.app.domain.model.BookShelfState
 import io.legado.app.help.config.AppConfig
 import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.theme.pageSuccessColor
 import androidx.compose.material3.Icon
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.Shuffle
 
 /**
  * 书架状态角标图标（新版样式 `bookshelfIconStyle == 0`）。
@@ -40,8 +38,8 @@ fun HomepageShelfStateIcon(
 ) {
     if (AppConfig.bookshelfIconStyle != 0) return
     val shelfIcon = when (shelfState) {
-        BookShelfState.IN_SHELF -> Icons.Outlined.Check
-        BookShelfState.SAME_NAME_AUTHOR -> Icons.Outlined.Shuffle
+        BookShelfState.IN_SHELF -> MsIcons.Check
+        BookShelfState.SAME_NAME_AUTHOR -> MsIcons.Shuffle
         else -> null
     }
     if (shelfIcon == null) return

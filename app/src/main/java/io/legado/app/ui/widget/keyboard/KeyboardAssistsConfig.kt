@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -45,6 +44,7 @@ import io.legado.app.ui.shwidget.setupFragmentDialogWindow
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.conflate
@@ -58,10 +58,6 @@ import androidx.compose.material3.IconButton
 import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.DragIndicator
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
 
@@ -141,7 +137,7 @@ class KeyboardAssistsConfig : BaseComposeDialogFragment() {
             title = stringResource(R.string.assists_key_config),
             titleActions = {
                 IconButton(onClick = { editor = KeyEditor(null) }) {
-                    Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.add))
+                    Icon(imageVector = MsIcons.Add, contentDescription = stringResource(R.string.add))
                 }
             },
         ) {
@@ -286,7 +282,7 @@ private fun KeyRow(
             .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.sm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(imageVector = Icons.Outlined.DragIndicator, contentDescription = null, modifier = dragModifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        Icon(imageVector = MsIcons.DragIndicator, contentDescription = null, modifier = dragModifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(modifier = Modifier.width(AppSpacing.sm))
         Text(
             text = assist.key,
@@ -298,7 +294,7 @@ private fun KeyRow(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier
                 .weight(1f)
-                .clip(RoundedCornerShape(appRadius()))
+                .clip(RoundedCornerShape(12.dp))
                 .clickable(
                     interactionSource = null,
                     indication = ripple(color = MaterialTheme.colorScheme.onSurface),
@@ -306,7 +302,7 @@ private fun KeyRow(
                 ),
         )
         IconButton(onClick = onDelete) {
-            Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.delete))
+            Icon(imageVector = MsIcons.Delete, contentDescription = stringResource(R.string.delete))
         }
     }
 }

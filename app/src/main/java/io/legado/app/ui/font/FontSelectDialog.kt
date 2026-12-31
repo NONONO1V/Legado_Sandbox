@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
-import io.legado.app.ui.theme.appRadius
 import android.content.Context
 import android.graphics.Typeface
 import android.net.Uri
@@ -48,6 +47,7 @@ import io.legado.app.lib.dialogs.SelectItem
 import io.legado.app.lib.permission.Permissions
 import io.legado.app.lib.permission.PermissionsCompat
 import io.legado.app.ui.file.HandleFileContract
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3ChoiceDialog
 import androidx.compose.material3.ripple
 import io.legado.app.ui.shwidget.FragmentDialogSurface
@@ -64,6 +64,7 @@ import io.legado.app.utils.list
 import io.legado.app.utils.listFileDocs
 import io.legado.app.utils.putPrefString
 import io.legado.app.utils.toastOnUi
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -71,13 +72,8 @@ import java.io.File
 import java.net.URLDecoder
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.FolderOpen
-import androidx.compose.material.icons.outlined.TextFields
 
 /**
  * 字体选择弹窗（Compose）。
@@ -170,10 +166,10 @@ class FontSelectDialog : BaseComposeDialogFragment() {
                         showSystemFontPicker = true
                     }
                 }) {
-                    Icon(imageVector = Icons.Outlined.TextFields, contentDescription = stringResource(R.string.default_font), tint = MaterialTheme.colorScheme.onSurface)
+                    Icon(imageVector = MsIcons.TextFields, contentDescription = stringResource(R.string.default_font), tint = MaterialTheme.colorScheme.onSurface)
                 }
                 IconButton(onClick = { host.openFolder() }) {
-                    Icon(imageVector = Icons.Outlined.FolderOpen, contentDescription = stringResource(R.string.other_folder), tint = MaterialTheme.colorScheme.onSurface)
+                    Icon(imageVector = MsIcons.FolderOpen, contentDescription = stringResource(R.string.other_folder), tint = MaterialTheme.colorScheme.onSurface)
                 }
             },
         ) {
@@ -182,7 +178,7 @@ class FontSelectDialog : BaseComposeDialogFragment() {
                     modifier = Modifier.fillMaxWidth().weight(1f),
                     contentAlignment = Alignment.Center,
                 ) {
-                    CircularProgressIndicator()
+                    AppLoadingIndicator()
                 }
             } else if (fontFiles.isEmpty()) {
                 run {
@@ -376,7 +372,7 @@ private fun FontRow(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = AppSpacing.listItemMinHeight)
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),
@@ -391,7 +387,7 @@ private fun FontRow(
             modifier = Modifier.weight(1f),
         )
         if (selected) {
-            Icon(imageVector = Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.primary)
+            Icon(imageVector = MsIcons.Check, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.primary)
         }
     }
 }

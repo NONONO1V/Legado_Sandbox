@@ -31,13 +31,12 @@ import androidx.compose.ui.res.stringResource
 import io.legado.app.R
 import io.legado.app.base.BaseComposeActivity
 import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.toastOnUi
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 
@@ -104,7 +103,7 @@ class AutoTaskDebugActivity : BaseComposeActivity() {
                 title = { Text(text = stringResource(R.string.auto_task_debug), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                 navigationIcon = {
                     IconButton(onClick = { finish() }) {
-                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },
             )
@@ -113,7 +112,7 @@ class AutoTaskDebugActivity : BaseComposeActivity() {
                     modifier = Modifier.fillMaxWidth().padding(AppSpacing.sm),
                     contentAlignment = Alignment.Center,
                 ) {
-                    CircularProgressIndicator()
+                    AppLoadingIndicator()
                 }
             }
             LazyColumn(

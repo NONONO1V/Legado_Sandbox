@@ -1,6 +1,5 @@
 package io.legado.app.ui.video
 
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -27,9 +26,7 @@ import io.legado.app.R
 import io.legado.app.ui.theme.LocalAppFonts
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ChevronLeft
-import androidx.compose.material.icons.outlined.ChevronRight
+import io.legado.app.ui.theme.MsIcons
 
 /** 整条快捷跳转栏的高度，想要更窄改这里即可 */
 private val QuickJumpBarHeight: Dp = 40.dp
@@ -59,7 +56,7 @@ fun QuickJumpButtons(
             .height(QuickJumpBarHeight)
             .background(
                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-                shape = RoundedCornerShape(appRadius()),
+                shape = RoundedCornerShape(12.dp),
             ),
     ) {
         Row(
@@ -80,7 +77,7 @@ fun QuickJumpButtons(
             // 快退b分钟（小步后退）
             QuickJumpButton(
                 icon = {
-                    Icon(imageVector = Icons.Outlined.ChevronLeft, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
+                    Icon(imageVector = MsIcons.ChevronLeft, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
                 },
                 label = stringResource(R.string.video_jump_label_minus, minutesB),
                 contentDescription = stringResource(R.string.quick_jump_back_b, minutesB),
@@ -90,7 +87,7 @@ fun QuickJumpButtons(
             // 快进b分钟（小步前进）
             QuickJumpButton(
                 icon = {
-                    Icon(imageVector = Icons.Outlined.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
+                    Icon(imageVector = MsIcons.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
                 },
                 label = stringResource(R.string.video_jump_label_plus, minutesB),
                 contentDescription = stringResource(R.string.quick_jump_forward_b, minutesB),
@@ -147,8 +144,8 @@ private fun QuickJumpButton(
 @Composable
 private fun DoubleArrowLeft() {
     Box(contentAlignment = Alignment.Center) {
-        Icon(imageVector = Icons.Outlined.ChevronLeft, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-        Icon(imageVector = Icons.Outlined.ChevronLeft, contentDescription = null, modifier = Modifier.offset(x = (-4).dp), tint = MaterialTheme.colorScheme.primary)
+        Icon(imageVector = MsIcons.ChevronLeft, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+        Icon(imageVector = MsIcons.ChevronLeft, contentDescription = null, modifier = Modifier.offset(x = (-4).dp), tint = MaterialTheme.colorScheme.primary)
     }
 }
 
@@ -158,7 +155,7 @@ private fun DoubleArrowLeft() {
 @Composable
 private fun DoubleArrowRight() {
     Box(contentAlignment = Alignment.Center) {
-        Icon(imageVector = Icons.Outlined.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-        Icon(imageVector = Icons.Outlined.ChevronRight, contentDescription = null, modifier = Modifier.offset(x = 4.dp), tint = MaterialTheme.colorScheme.primary)
+        Icon(imageVector = MsIcons.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+        Icon(imageVector = MsIcons.ChevronRight, contentDescription = null, modifier = Modifier.offset(x = 4.dp), tint = MaterialTheme.colorScheme.primary)
     }
 }

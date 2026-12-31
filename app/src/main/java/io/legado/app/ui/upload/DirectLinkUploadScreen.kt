@@ -21,7 +21,6 @@ package io.legado.app.ui.upload
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.graphics.Color
-import io.legado.app.ui.theme.appRadius
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -52,6 +51,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.legado.app.R
 import io.legado.app.data.entities.DirectLinkUploadRule
 import io.legado.app.data.entities.UploadHistoryWithRule
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.upload.DirectLinkUploadViewModel.*
 import io.legado.app.ui.widget.components.navigationBarBottomInset
 import io.legado.app.ui.shwidget.ConfirmDialog
@@ -72,24 +72,7 @@ import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.Tab
 import io.legado.app.ui.theme.AppSpacing
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.Cloud
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.DeleteSweep
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.Link
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.PlayArrow
-import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material.icons.outlined.Star
-import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
@@ -151,19 +134,19 @@ fun DirectLinkUploadScreen(
                 title = { Text(text = stringResource(R.string.direct_link_upload_config), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
-                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },
                 // 右侧操作区：迁移自旧顶栏，菜单项与状态沿用本页既有变量
                 actions = {
                     // 添加规则
                     IconButton(onClick = { showAddDialog = true }) {
-                        Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.add))
+                        Icon(imageVector = MsIcons.Add, contentDescription = stringResource(R.string.add))
                     }
                     Box {
                         var showMenu by remember { mutableStateOf(false) }
                         IconButton(onClick = { showMenu = true }) {
-                            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                            Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more))
                         }
                         DropdownMenu(
                             expanded = showMenu,
@@ -172,7 +155,7 @@ fun DirectLinkUploadScreen(
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.paste_rule)) },
                                 leadingIcon = {
-                                    Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = null, tint = LocalContentColor.current)
+                                    Icon(imageVector = MsIcons.ContentCopy, contentDescription = null, tint = LocalContentColor.current)
                                 },
                                 onClick = {
                                     val clip = clipboardManager.primaryClip
@@ -188,7 +171,7 @@ fun DirectLinkUploadScreen(
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.import_default_rule)) },
                                 leadingIcon = {
-                                    Icon(imageVector = Icons.Outlined.Download, contentDescription = null, tint = LocalContentColor.current)
+                                    Icon(imageVector = MsIcons.Download, contentDescription = null, tint = LocalContentColor.current)
                                 },
                                 onClick = {
                                     showImportDialog = true
@@ -199,7 +182,7 @@ fun DirectLinkUploadScreen(
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.direct_link_clear_history)) },
                                 leadingIcon = {
-                                    Icon(imageVector = Icons.Outlined.DeleteSweep, contentDescription = null, tint = MaterialTheme.colorScheme.error)
+                                    Icon(imageVector = MsIcons.DeleteSweep, contentDescription = null, tint = MaterialTheme.colorScheme.error)
                                 },
                                 colors = MenuDefaults.itemColors(
                                     textColor = MaterialTheme.colorScheme.error,
@@ -432,7 +415,7 @@ fun RuleListTab(
             contentAlignment = Alignment.Center,
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Icon(imageVector = Icons.Outlined.Cloud, contentDescription = null, modifier = Modifier.size(64.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(imageVector = MsIcons.Cloud, contentDescription = null, modifier = Modifier.size(64.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(modifier = Modifier.height(16.dp))
                 Text(
                     text = stringResource(R.string.direct_link_no_rules),
@@ -530,25 +513,25 @@ fun RuleCard(
                     // 操作菜单（Box 包裹确保 DropdownMenu 锚点正确对齐按钮）
                     Box {
                         IconButton(onClick = { showMenu = true }, modifier = Modifier.size(40.dp)) {
-                            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more), modifier = Modifier.size(24.dp))
+                            Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more), modifier = Modifier.size(24.dp))
                         }
 
                         DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
                             DropdownMenuItem(text = { Text(stringResource(R.string.direct_link_set_default)) }, leadingIcon = {
-                                Icon(imageVector = Icons.Outlined.Star, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
+                                Icon(imageVector = MsIcons.Star, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
                             }, onClick = { onSetDefault() })
                             DropdownMenuItem(text = { Text(stringResource(R.string.edit)) }, leadingIcon = {
-                                Icon(imageVector = Icons.Outlined.Edit, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
+                                Icon(imageVector = MsIcons.Edit, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
                             }, onClick = { onEdit() })
                             DropdownMenuItem(text = { Text(stringResource(R.string.test)) }, leadingIcon = {
-                                Icon(imageVector = Icons.Outlined.PlayArrow, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
+                                Icon(imageVector = MsIcons.PlayArrow, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
                             }, onClick = { onTest() })
                             DropdownMenuItem(text = { Text(stringResource(R.string.direct_link_copy_rule)) }, leadingIcon = {
-                                Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
+                                Icon(imageVector = MsIcons.ContentCopy, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
                             }, onClick = { onCopy() })
                             HorizontalDivider()
                             DropdownMenuItem(text = { Text(stringResource(R.string.delete)) }, leadingIcon = {
-                                Icon(imageVector = Icons.Outlined.DeleteSweep, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.error)
+                                Icon(imageVector = MsIcons.DeleteSweep, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.error)
                             }, onClick = { onDelete() }, colors = MenuDefaults.itemColors(textColor = MaterialTheme.colorScheme.error, leadingIconColor = MaterialTheme.colorScheme.error, trailingIconColor = MaterialTheme.colorScheme.error))
                         }
                     }
@@ -605,7 +588,7 @@ fun HistoryListTab(
             contentAlignment = Alignment.Center,
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Icon(imageVector = Icons.Outlined.History, contentDescription = null, modifier = Modifier.size(64.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(imageVector = MsIcons.History, contentDescription = null, modifier = Modifier.size(64.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(modifier = Modifier.height(16.dp))
                 Text(
                     text = stringResource(R.string.direct_link_no_history),
@@ -720,9 +703,9 @@ fun HistoryCard(
                         // 成功/失败图标
                         Icon(
                             imageVector = if (history.success) {
-                                Icons.Outlined.CheckCircle
+                                MsIcons.CheckCircle
                             } else {
-                                Icons.Outlined.ErrorOutline
+                                MsIcons.Error
                             },
                             contentDescription = null,
                             modifier = Modifier.size(20.dp),
@@ -753,7 +736,7 @@ fun HistoryCard(
                         if (displayRuleSummary.isNotBlank()) {
                             Box(
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(appRadius()))
+                                    .clip(RoundedCornerShape(12.dp))
                                     .background(MaterialTheme.colorScheme.primary)
                                     .pointerInput(history.ruleSummary) {
                                         detectTapGestures(
@@ -777,7 +760,7 @@ fun HistoryCard(
                         if (!history.success) {
                             Box(
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(appRadius()))
+                                    .clip(RoundedCornerShape(12.dp))
                                     .background(MaterialTheme.colorScheme.error),
                             ) {
                                 Text(
@@ -817,7 +800,7 @@ fun HistoryCard(
                 // 第三行:上传时间
                 Spacer(modifier = Modifier.height(4.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(imageVector = Icons.Outlined.Schedule, contentDescription = null, modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Icon(imageVector = MsIcons.Schedule, contentDescription = null, modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(
                         text = formatDateTime(history.uploadTime),
@@ -833,7 +816,7 @@ fun HistoryCard(
                     Spacer(modifier = Modifier.height(8.dp))
                     Box(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(appRadius()))
+                            .clip(RoundedCornerShape(12.dp))
                             .background(MaterialTheme.colorScheme.surfaceVariant),
                     ) {
                         Row(
@@ -842,7 +825,7 @@ fun HistoryCard(
                                 .padding(8.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Icon(imageVector = Icons.Outlined.Link, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
+                            Icon(imageVector = MsIcons.Link, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
                                 text = history.downloadUrl,
@@ -863,7 +846,7 @@ fun HistoryCard(
                     Spacer(modifier = Modifier.height(8.dp))
                     Box(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(appRadius()))
+                            .clip(RoundedCornerShape(12.dp))
                             .background(MaterialTheme.colorScheme.error),
                     ) {
                         Row(
@@ -872,7 +855,7 @@ fun HistoryCard(
                                 .padding(8.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Icon(imageVector = Icons.Outlined.Warning, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.error)
+                            Icon(imageVector = MsIcons.Warning, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.error)
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
                                 text = history.errorMsg,
@@ -901,7 +884,7 @@ fun HistoryCard(
                             ),
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.ContentCopy,
+                                imageVector = MsIcons.ContentCopy,
                                 contentDescription = null,
                                 modifier = Modifier.size(18.dp),
                                 tint = LocalContentColor.current,
@@ -918,7 +901,7 @@ fun HistoryCard(
                         ),
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.DeleteSweep,
+                            imageVector = MsIcons.DeleteSweep,
                             contentDescription = null,
                             modifier = Modifier.size(18.dp),
                             tint = LocalContentColor.current,

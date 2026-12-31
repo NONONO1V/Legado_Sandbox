@@ -3,7 +3,6 @@
 package io.legado.app.ui.book.audio
 import androidx.compose.material3.ExperimentalMaterial3Api
 
-import io.legado.app.ui.theme.appRadius
 import android.content.res.Configuration
 import android.view.View
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -57,30 +56,20 @@ import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.AppBookCover
 import io.legado.app.utils.toDurationTime
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import java.util.Locale
 import kotlin.math.roundToInt
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.Checkbox
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.List
-import androidx.compose.material.icons.outlined.Loop
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.SkipNext
-import androidx.compose.material.icons.outlined.SaveAlt
-import androidx.compose.material.icons.outlined.SkipPrevious
-import androidx.compose.material.icons.outlined.Speed
-import androidx.compose.material.icons.outlined.Timer
-import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 
@@ -222,31 +211,31 @@ private fun AudioTopBar(
         title = { Text(text = state.title, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
         navigationIcon = {
             IconButton(onClick = actions.onBack) {
-                Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
             }
         },
         actions = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (state.customBtnVisible) {
                     TopBarIconButton(
-                        imageVector = Icons.Outlined.Tune,
+                        imageVector = MsIcons.Tune,
                         contentDescription = stringResource(R.string.custom_button),
                         onClick = actions.onCustomBtn,
                     )
                 }
                 TopBarIconButton(
-                    imageVector = Icons.Outlined.Loop,
+                    imageVector = MsIcons.Loop,
                     contentDescription = stringResource(R.string.change_origin),
                     onClick = actions.onChangeSource,
                 )
                 TopBarIconButton(
-                    imageVector = Icons.Outlined.SaveAlt,
+                    imageVector = MsIcons.Download,
                     contentDescription = stringResource(R.string.offline_cache),
                     onClick = actions.onAudioCache,
                 )
                 Box {
                     IconButton(onClick = { overflowExpanded = true }) {
-                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu))
+                        Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more_menu))
                     }
                     DropdownMenu(expanded = overflowExpanded, onDismissRequest = { overflowExpanded = false }) {
                         if (state.loginVisible) {
@@ -401,21 +390,21 @@ private fun AudioControlBar(
     ) {
         ControlSlot(modifier = Modifier.weight(1f)) {
             ControlIconButton(
-                imageVector = Icons.Outlined.Timer,
+                imageVector = MsIcons.Timer,
                 contentDescription = stringResource(R.string.set_timer),
                 onClick = actions.onOpenTimer,
             )
         }
         ControlSlot(modifier = Modifier.weight(1f)) {
             ControlIconButton(
-                imageVector = Icons.Outlined.Speed,
+                imageVector = MsIcons.Speed,
                 contentDescription = stringResource(R.string.speed_control),
                 onClick = actions.onOpenSpeed,
             )
         }
         ControlSlot(modifier = Modifier.weight(1f)) {
             ControlIconButton(
-                imageVector = Icons.Outlined.SkipPrevious,
+                imageVector = MsIcons.SkipPrevious,
                 contentDescription = stringResource(R.string.skip_previous),
                 onClick = actions.onPrev,
                 enabled = state.prevEnabled,
@@ -426,7 +415,7 @@ private fun AudioControlBar(
         }
         ControlSlot(modifier = Modifier.weight(1f)) {
             ControlIconButton(
-                imageVector = Icons.Outlined.SkipNext,
+                imageVector = MsIcons.SkipNext,
                 contentDescription = stringResource(R.string.skip_next),
                 onClick = actions.onNext,
                 enabled = state.nextEnabled,
@@ -441,7 +430,7 @@ private fun AudioControlBar(
         }
         ControlSlot(modifier = Modifier.weight(1f)) {
             ControlIconButton(
-                imageVector = Icons.Outlined.List,
+                imageVector = MsIcons.List,
                 contentDescription = stringResource(R.string.chapter_list),
                 onClick = actions.onChapterList,
             )
@@ -497,7 +486,7 @@ private fun PlayButton(
         contentAlignment = Alignment.Center,
     ) {
         if (state.loading) {
-            CircularProgressIndicator(modifier = Modifier.size(AppIcons.md), color = MaterialTheme.colorScheme.onPrimary)
+            AppLoadingIndicator(modifier = Modifier.size(AppIcons.md), color = MaterialTheme.colorScheme.onPrimary)
         } else {
             Image(
                 imageVector = state.playIcon,
@@ -578,7 +567,7 @@ private fun AudioSliderPanel(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = AppSpacing.md)
-                .clip(RoundedCornerShape(appRadius()))
+                .clip(RoundedCornerShape(12.dp))
                 .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                 .padding(horizontal = AppSpacing.md, vertical = AppSpacing.sm),
             horizontalAlignment = Alignment.CenterHorizontally,

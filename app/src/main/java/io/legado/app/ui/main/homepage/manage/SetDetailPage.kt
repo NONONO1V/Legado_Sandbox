@@ -35,6 +35,7 @@ import io.legado.app.domain.model.ModuleDef
 import io.legado.app.ui.main.homepage.HomepageModuleManageUi
 import io.legado.app.ui.main.homepage.HomepageViewModel
 
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.VerticalScrollbar
 import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.ui.widget.components.card.TextCard
@@ -46,10 +47,6 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.DragIndicator
 
 /**
  * 集详情页面。
@@ -258,7 +255,7 @@ private fun ModuleItem(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // 拖拽手柄图标
-            Icon(imageVector = Icons.Outlined.DragIndicator, contentDescription = stringResource(R.string.homepage_drag_sort), modifier = Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(imageVector = MsIcons.DragIndicator, contentDescription = stringResource(R.string.homepage_drag_sort), modifier = Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(modifier = Modifier.size(8.dp))
             // 模块标题和类型标签
             Column(modifier = Modifier.weight(1f)) {
@@ -287,10 +284,10 @@ private fun ModuleItem(
             }
             // 编辑按钮
             IconButton(onClick = onEdit, modifier = Modifier.size(36.dp)) {
-                Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.homepage_edit))
+                Icon(imageVector = MsIcons.Edit, contentDescription = stringResource(R.string.homepage_edit))
             }
             IconButton(onClick = onDelete, modifier = Modifier.size(36.dp)) {
-                Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.homepage_delete))
+                Icon(imageVector = MsIcons.Delete, contentDescription = stringResource(R.string.homepage_delete))
             }
             Switch(checked = module.isVisible, onCheckedChange = onToggle)
         }

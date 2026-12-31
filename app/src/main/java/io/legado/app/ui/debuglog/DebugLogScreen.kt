@@ -20,6 +20,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.FilterChip
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.theme.iconTintForeground
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -57,29 +58,15 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.legado.app.utils.putPrefBoolean
 import io.legado.app.utils.share
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.BugReport
-import androidx.compose.material.icons.outlined.Cancel
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Pause
-import androidx.compose.material.icons.outlined.PlayArrow
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.Save
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.Tune
-import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 
@@ -152,7 +139,7 @@ fun DebugLogScreen(
                 title = { Text(text = stringResource(R.string.debug_log), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                 navigationIcon = {
                     IconButton(onClick = onDismiss) {
-                        Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                        Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.close))
                     }
                 },
                 actions = {
@@ -162,49 +149,49 @@ fun DebugLogScreen(
                         viewModel.refreshFlowLogs()
                         viewModel.refreshRssExecutionRecords()
                     }) {
-                        Icon(imageVector = Icons.Outlined.Refresh, contentDescription = stringResource(R.string.refresh))
+                        Icon(imageVector = MsIcons.Refresh, contentDescription = stringResource(R.string.refresh))
                     }
                     // 搜索按钮：切换搜索框显示
                     IconButton(onClick = { showSearch = !showSearch }) {
-                        Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
+                        Icon(imageVector = MsIcons.Search, contentDescription = stringResource(R.string.search))
                     }
                     // 暂停/继续按钮：控制日志采集
                     IconButton(onClick = { viewModel.togglePause() }) {
-                        Icon(imageVector = if (isPaused) Icons.Outlined.PlayArrow else Icons.Outlined.Pause, contentDescription = if (isPaused) stringResource(R.string.resume) else stringResource(R.string.pause))
+                        Icon(imageVector = if (isPaused) MsIcons.PlayArrow else MsIcons.Pause, contentDescription = if (isPaused) stringResource(R.string.resume) else stringResource(R.string.pause))
                     }
 
                     // 清空按钮：清除所有日志
                     IconButton(onClick = { viewModel.clearLogs() }) {
-                        Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.clear), tint = MaterialTheme.colorScheme.error)
+                        Icon(imageVector = MsIcons.Delete, contentDescription = stringResource(R.string.clear), tint = MaterialTheme.colorScheme.error)
                     }
 
                     // 溢出菜单：包含导出操作
                     var showOverflowMenu by remember { mutableStateOf(false) }
                     Box {
                         IconButton(onClick = { showOverflowMenu = true }) {
-                            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                            Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more))
                         }
                         DropdownMenu(expanded = showOverflowMenu, onDismissRequest = { showOverflowMenu = false }) {
-                            DropdownMenuItem(text = { Text(stringResource(R.string.export_log)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.Save, contentDescription = null, tint = iconTintForeground()) }, onClick = {
+                            DropdownMenuItem(text = { Text(stringResource(R.string.export_log)) }, leadingIcon = { Icon(imageVector = MsIcons.Save, contentDescription = null, tint = iconTintForeground()) }, onClick = {
                                 val exportedText = viewModel.exportFilteredLogs()
                                 context.share(exportedText, "导出调试日志")
                             })
-                            DropdownMenuItem(text = { Text(stringResource(R.string.debug_tools)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.BugReport, contentDescription = null, tint = iconTintForeground()) }, onClick = {
+                            DropdownMenuItem(text = { Text(stringResource(R.string.debug_tools)) }, leadingIcon = { Icon(imageVector = MsIcons.BugReport, contentDescription = null, tint = iconTintForeground()) }, onClick = {
                                 context.startActivity(Intent(context, DebugToolsActivity::class.java))
                             })
-                            DropdownMenuItem(text = { Text(stringResource(R.string.precise_manage)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.Settings, contentDescription = null, tint = iconTintForeground()) }, onClick = {
+                            DropdownMenuItem(text = { Text(stringResource(R.string.precise_manage)) }, leadingIcon = { Icon(imageVector = MsIcons.Settings, contentDescription = null, tint = iconTintForeground()) }, onClick = {
                                 context.startActivity(
                                     Intent(context, PreciseManageActivity::class.java),
                                 )
                             })
-                            DropdownMenuItem(text = { Text(stringResource(R.string.other_settings)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.Tune, contentDescription = null, tint = iconTintForeground()) }, onClick = {
+                            DropdownMenuItem(text = { Text(stringResource(R.string.other_settings)) }, leadingIcon = { Icon(imageVector = MsIcons.Tune, contentDescription = null, tint = iconTintForeground()) }, onClick = {
                                 context.startActivity(
                                     Intent(context, OtherConfigActivity::class.java),
                                 )
                             })
-                            DropdownMenuItem(text = { Text("调试专属日志") }, leadingIcon = { Icon(imageVector = Icons.Outlined.Visibility, contentDescription = null, tint = iconTintForeground()) }, onClick = { showCategoryVisibilityDialog = true })
+                            DropdownMenuItem(text = { Text("调试专属日志") }, leadingIcon = { Icon(imageVector = MsIcons.Visibility, contentDescription = null, tint = iconTintForeground()) }, onClick = { showCategoryVisibilityDialog = true })
                             HorizontalDivider()
-                            DropdownMenuItem(text = { Text("关闭调试球") }, leadingIcon = { Icon(imageVector = Icons.Outlined.Cancel, contentDescription = null, tint = iconTintForeground()) }, onClick = {
+                            DropdownMenuItem(text = { Text("关闭调试球") }, leadingIcon = { Icon(imageVector = MsIcons.Cancel, contentDescription = null, tint = iconTintForeground()) }, onClick = {
                                 context.putPrefBoolean(PreferKey.debugLogFloatingBall, false)
                                 DebugFloatingBallManager.updateFloatingBallState(false)
                                 onDismiss()
@@ -235,11 +222,11 @@ fun DebugLogScreen(
                         },
                     ),
                     leadingIcon = {
-                        Icon(imageVector = Icons.Outlined.Search, contentDescription = null)
+                        Icon(imageVector = MsIcons.Search, contentDescription = null)
                     }, trailingIcon = {
                         if (!searchQuery.isNullOrBlank()) {
                             IconButton(onClick = { viewModel.setSearchQuery(null) }) {
-                                Icon(imageVector = Icons.Outlined.Close, contentDescription = "清除")
+                                Icon(imageVector = MsIcons.Close, contentDescription = "清除")
                             }
                         }
                     }, placeholder = { Text(text = "搜索日志内容...") },
@@ -417,7 +404,7 @@ private fun LoadingIndicator() {
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center,
     ) {
-        CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+        AppLoadingIndicator(color = MaterialTheme.colorScheme.primary)
     }
 }
 

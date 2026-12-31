@@ -40,6 +40,7 @@ import io.legado.app.base.BaseComposeDialogFragment
 import io.legado.app.ui.shwidget.StepButton
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.toastOnUi
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
@@ -53,12 +54,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Remove
-import androidx.compose.material.icons.outlined.DragIndicator
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.material3.Surface
@@ -67,7 +62,6 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.background
 import androidx.compose.material3.LocalContentColor
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import io.legado.app.lib.theme.eInkGrayscale
 import io.legado.app.ui.theme.pageCardContainerColor
 import io.legado.app.ui.theme.pageTopBarColors
@@ -169,13 +163,13 @@ fun TextMenuConfigDialogContent(
                             title = { Text(text = stringResource(R.string.text_menu_config), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                             navigationIcon = {
                                 IconButton(onClick = onDismiss) {
-                                    Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.close), tint = LocalContentColor.current, modifier = Modifier.size(AppIcons.md))
+                                    Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.close), tint = LocalContentColor.current, modifier = Modifier.size(AppIcons.md))
                                 }
                             },
                             actions = {
                                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                                     IconButton(onClick = { showProcessTextConfig = true }) {
-                                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu))
+                                        Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more_menu))
                                     }
                                 }
                             },
@@ -292,7 +286,7 @@ fun TextMenuVisibleCountRow(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             StepButton(
-                icon = Icons.Outlined.Remove,
+                icon = MsIcons.Remove,
                 bordered = false,
                 enabled = count > TextMenuConfig.MIN_VISIBLE_COUNT,
                 contentDescription = stringResource(R.string.reduce),
@@ -310,7 +304,7 @@ fun TextMenuVisibleCountRow(
             }
 
             StepButton(
-                icon = Icons.Outlined.Add,
+                icon = MsIcons.Add,
                 bordered = false,
                 enabled = count < TextMenuConfig.MAX_VISIBLE_COUNT,
                 contentDescription = stringResource(R.string.plus),
@@ -429,7 +423,7 @@ fun ProcessTextConfigContent(
                         title = { Text(text = stringResource(R.string.process_text_menu_config), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                         navigationIcon = {
                             IconButton(onClick = onDismiss) {
-                                Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back), tint = LocalContentColor.current, modifier = Modifier.size(AppIcons.md))
+                                Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back), tint = LocalContentColor.current, modifier = Modifier.size(AppIcons.md))
                             }
                         },
                         actions = {},
@@ -564,7 +558,7 @@ fun MenuItemRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         // 拖拽手柄图标
-        Icon(imageVector = Icons.Outlined.DragIndicator, contentDescription = stringResource(R.string.text_menu_drag_sort), modifier = Modifier.size(AppIcons.lg), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        Icon(imageVector = MsIcons.DragIndicator, contentDescription = stringResource(R.string.text_menu_drag_sort), modifier = Modifier.size(AppIcons.lg), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(modifier = Modifier.width(AppSpacing.lg))
         Column(
             modifier = Modifier
@@ -581,7 +575,7 @@ fun MenuItemRow(
             )
         }
         IconButton(onClick = onEditClick) {
-            Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.text_menu_edit_title))
+            Icon(imageVector = MsIcons.Edit, contentDescription = stringResource(R.string.text_menu_edit_title))
         }
         Checkbox(checked = isChecked, onCheckedChange = onCheckedChange)
     }
@@ -620,7 +614,7 @@ fun ProcessTextAppRow(
             )
         }
         IconButton(onClick = onEditClick) {
-            Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.text_menu_edit_title))
+            Icon(imageVector = MsIcons.Edit, contentDescription = stringResource(R.string.text_menu_edit_title))
         }
         Checkbox(checked = isChecked, onCheckedChange = onCheckedChange)
     }

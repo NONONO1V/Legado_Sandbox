@@ -3,18 +3,7 @@ package io.legado.app.ui.permission
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.vector.ImageVector
 import io.legado.app.R
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Code
-import androidx.compose.material.icons.outlined.DeleteSweep
-import androidx.compose.material.icons.outlined.Description
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Public
-import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material.icons.outlined.ToggleOn
-import androidx.compose.material.icons.outlined.Visibility
-import androidx.compose.material.icons.outlined.Wifi
+import io.legado.app.ui.theme.MsIcons
 
 @Immutable
 data class PermissionItem(
@@ -39,17 +28,17 @@ internal val permissionSections: List<PermissionSection> = listOf(
             PermissionItem(
                 titleRes = R.string.perm_cookie_read,
                 descRes = R.string.perm_cookie_read_desc,
-                icon = Icons.Outlined.Visibility,
+                icon = MsIcons.Visibility,
             ),
             PermissionItem(
                 titleRes = R.string.perm_cookie_write,
                 descRes = R.string.perm_cookie_write_desc,
-                icon = Icons.Outlined.Edit,
+                icon = MsIcons.Edit,
             ),
             PermissionItem(
                 titleRes = R.string.perm_cookie_delete,
                 descRes = R.string.perm_cookie_delete_desc,
-                icon = Icons.Outlined.DeleteSweep,
+                icon = MsIcons.DeleteSweep,
             ),
         ),
     ),
@@ -59,17 +48,17 @@ internal val permissionSections: List<PermissionSection> = listOf(
             PermissionItem(
                 titleRes = R.string.perm_book_read,
                 descRes = R.string.perm_book_read_desc,
-                icon = Icons.Outlined.Visibility,
+                icon = MsIcons.Visibility,
             ),
             PermissionItem(
                 titleRes = R.string.perm_book_modify,
                 descRes = R.string.perm_book_modify_desc,
-                icon = Icons.Outlined.Edit,
+                icon = MsIcons.Edit,
             ),
             PermissionItem(
                 titleRes = R.string.perm_book_delete,
                 descRes = R.string.perm_book_delete_desc,
-                icon = Icons.Outlined.DeleteSweep,
+                icon = MsIcons.DeleteSweep,
             ),
         ),
     ),
@@ -79,17 +68,17 @@ internal val permissionSections: List<PermissionSection> = listOf(
             PermissionItem(
                 titleRes = R.string.perm_java_lang,
                 descRes = R.string.perm_java_lang_desc,
-                icon = Icons.Outlined.Code,
+                icon = MsIcons.Code,
             ),
             PermissionItem(
                 titleRes = R.string.perm_java_io,
                 descRes = R.string.perm_java_io_desc,
-                icon = Icons.Outlined.Description,
+                icon = MsIcons.Description,
             ),
             PermissionItem(
                 titleRes = R.string.perm_java_net,
                 descRes = R.string.perm_java_net_desc,
-                icon = Icons.Outlined.Public,
+                icon = MsIcons.Public,
             ),
         ),
     ),
@@ -99,17 +88,17 @@ internal val permissionSections: List<PermissionSection> = listOf(
             PermissionItem(
                 titleRes = R.string.perm_android_content,
                 descRes = R.string.perm_android_content_desc,
-                icon = Icons.Outlined.Folder,
+                icon = MsIcons.Folder,
             ),
             PermissionItem(
                 titleRes = R.string.perm_android_net,
                 descRes = R.string.perm_android_net_desc,
-                icon = Icons.Outlined.Wifi,
+                icon = MsIcons.Wifi,
             ),
             PermissionItem(
                 titleRes = R.string.perm_android_system,
                 descRes = R.string.perm_android_system_desc,
-                icon = Icons.Outlined.Info,
+                icon = MsIcons.Info,
             ),
         ),
     ),
@@ -119,12 +108,12 @@ internal val permissionSections: List<PermissionSection> = listOf(
             PermissionItem(
                 titleRes = R.string.perm_toast_enabled,
                 descRes = R.string.perm_toast_enabled_desc,
-                icon = Icons.Outlined.ToggleOn,
+                icon = MsIcons.ToggleOn,
             ),
             PermissionItem(
                 titleRes = R.string.perm_toast_duration,
                 descRes = R.string.perm_toast_duration_desc,
-                icon = Icons.Outlined.Schedule,
+                icon = MsIcons.Schedule,
             ),
         ),
     ),

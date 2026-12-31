@@ -2395,15 +2395,6 @@
     <string name="theme_editor_fit_fill">拉伸填充</string>
     <string name="theme_editor_fit_cover">居中裁剪</string>
     <string name="theme_editor_fit_9slice">9-Slice 拉伸</string>
-    <string name="theme_radius">圆角</string>
-    <string name="theme_radius_s">自定义全局圆角</string>
-    <string name="theme_search_follow_radius">搜索框跟随圆角</string>
-    <string name="theme_search_follow_radius_s">开启后搜索框圆角跟随全局圆角，关闭时为胶囊形</string>
-    <string-array name="theme_radius_entries">
-        <item>@string/theme_corner_square</item>
-        <item>@string/theme_corner_rounded</item>
-        <item>@string/theme_corner_full</item>
-    </string-array>
 
     <string name="theme_editor_popover">菜单背景</string>
     <string name="theme_editor_popover_s">气泡菜单、下拉菜单和输入框菜单的背景</string>
@@ -2414,8 +2405,6 @@
     <string name="theme_editor_card_s">列表等卡片区域的底色</string>
     <string name="theme_editor_card_foreground">卡片文字</string>
     <string name="theme_editor_card_foreground_s">卡片内的文字颜色</string>
-    <string name="theme_editor_card_radius">卡片圆角</string>
-    <string name="theme_editor_card_radius_s">卡片背景圆角，可跟随全局圆角</string>
     <string name="theme_editor_card_padding_h">左右内边距</string>
     <string name="theme_editor_card_padding_h_s">卡片内容与左右边缘的最小距离</string>
     <string name="theme_editor_card_padding_v">上下内边距</string>
@@ -3081,12 +3070,6 @@
     <string name="m3_role_outline_s">边框与分隔线的颜色</string>
     <string name="m3_role_outline_variant">描边变体</string>
     <string name="m3_role_outline_variant_s">较弱的边框颜色</string>
-    <string name="m3_group_radius">形状</string>
-    <string name="m3_role_theme_radius">圆角</string>
-    <string name="m3_role_theme_radius_s">全局圆角档位</string>
-    <string name="theme_corner_square">方形</string>
-    <string name="theme_corner_rounded">圆角</string>
-    <string name="theme_corner_full">全圆</string>
 
     <!-- AI 助手 -->
     <string name="ai_source_assistant">AI 助手</string>

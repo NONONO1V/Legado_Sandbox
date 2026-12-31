@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.width
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.theme.iconTintForeground
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -38,17 +39,6 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.OpenInNew
-import androidx.compose.material.icons.outlined.Pause
-import androidx.compose.material.icons.outlined.PlayArrow
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -151,19 +141,19 @@ fun DownloadTaskCard(
                             DownloadStatus.RUNNING, DownloadStatus.PENDING -> {
                                 // 取消按钮
                                 IconButton(onClick = onCancelClick) {
-                                    Icon(imageVector = Icons.Outlined.Pause, contentDescription = stringResource(R.string.cancel), tint = MaterialTheme.colorScheme.error)
+                                    Icon(imageVector = MsIcons.Pause, contentDescription = stringResource(R.string.cancel), tint = MaterialTheme.colorScheme.error)
                                 }
                             }
                             DownloadStatus.PAUSED -> {
                                 // 继续按钮
                                 IconButton(onClick = onRetryClick) {
-                                    Icon(imageVector = Icons.Outlined.PlayArrow, contentDescription = stringResource(R.string.download_resume), tint = MaterialTheme.colorScheme.primary)
+                                    Icon(imageVector = MsIcons.PlayArrow, contentDescription = stringResource(R.string.download_resume), tint = MaterialTheme.colorScheme.primary)
                                 }
                             }
                             DownloadStatus.FAILED -> {
                                 // 重试按钮
                                 IconButton(onClick = onRetryClick) {
-                                    Icon(imageVector = Icons.Outlined.Refresh, contentDescription = stringResource(R.string.retry), tint = MaterialTheme.colorScheme.primary)
+                                    Icon(imageVector = MsIcons.Refresh, contentDescription = stringResource(R.string.retry), tint = MaterialTheme.colorScheme.primary)
                                 }
                             }
                             DownloadStatus.SUCCESSFUL -> {
@@ -239,11 +229,11 @@ fun DownloadTaskCard(
 
                     // 操作菜单（仅已完成状态）
                     DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
-                        DropdownMenuItem(text = { Text(stringResource(R.string.download_open_file)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.OpenInNew, contentDescription = null, tint = iconTintForeground()) }, onClick = { onOpenFileClick() })
-                        DropdownMenuItem(text = { Text(stringResource(R.string.download_open_folder)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.Folder, contentDescription = null, tint = iconTintForeground()) }, onClick = { onOpenFolderClick() })
-                        DropdownMenuItem(text = { Text(stringResource(R.string.download_copy_path)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = null, tint = iconTintForeground()) }, onClick = { onCopyPathClick() })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.download_open_file)) }, leadingIcon = { Icon(imageVector = MsIcons.OpenInNew, contentDescription = null, tint = iconTintForeground()) }, onClick = { onOpenFileClick() })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.download_open_folder)) }, leadingIcon = { Icon(imageVector = MsIcons.Folder, contentDescription = null, tint = iconTintForeground()) }, onClick = { onOpenFolderClick() })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.download_copy_path)) }, leadingIcon = { Icon(imageVector = MsIcons.ContentCopy, contentDescription = null, tint = iconTintForeground()) }, onClick = { onCopyPathClick() })
                         HorizontalDivider()
-                        DropdownMenuItem(text = { Text(stringResource(R.string.delete)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.Delete, contentDescription = null, tint = iconTintForeground()) }, onClick = { onCancelClick() })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.delete)) }, leadingIcon = { Icon(imageVector = MsIcons.Delete, contentDescription = null, tint = iconTintForeground()) }, onClick = { onCancelClick() })
                     }
                 }
             }
@@ -258,11 +248,11 @@ fun DownloadTaskCard(
 @Composable
 fun StatusIcon(status: DownloadStatus, modifier: Modifier = Modifier) {
     val (icon, color) = when (status) {
-        DownloadStatus.RUNNING -> Icons.Outlined.Refresh to MaterialTheme.colorScheme.primary
-        DownloadStatus.PENDING -> Icons.Outlined.Schedule to MaterialTheme.colorScheme.onSurfaceVariant
-        DownloadStatus.PAUSED -> Icons.Outlined.Pause to MaterialTheme.colorScheme.onSurfaceVariant
-        DownloadStatus.SUCCESSFUL -> Icons.Outlined.CheckCircle to MaterialTheme.colorScheme.tertiaryContainer
-        DownloadStatus.FAILED -> Icons.Outlined.ErrorOutline to MaterialTheme.colorScheme.error
+        DownloadStatus.RUNNING -> MsIcons.Refresh to MaterialTheme.colorScheme.primary
+        DownloadStatus.PENDING -> MsIcons.Schedule to MaterialTheme.colorScheme.onSurfaceVariant
+        DownloadStatus.PAUSED -> MsIcons.Pause to MaterialTheme.colorScheme.onSurfaceVariant
+        DownloadStatus.SUCCESSFUL -> MsIcons.CheckCircle to MaterialTheme.colorScheme.tertiaryContainer
+        DownloadStatus.FAILED -> MsIcons.Error to MaterialTheme.colorScheme.error
     }
     Icon(imageVector = icon, contentDescription = null, modifier = modifier, tint = color)
 }

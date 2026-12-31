@@ -13,7 +13,7 @@
  * - 交互：单选点击后自动关闭弹窗，多选需要确认按钮提交
  *
  * 与 MD3-main 分支的关键对齐点：
- * - GlassCard 圆角跟随主题卡片圆角 `appRadius()`（不再写死 12.dp）
+ * - GlassCard 圆角跟随主题卡片圆角 `12.dp`（不再写死 12.dp）
  * - sm 居中显示，padding(vertical = 8.dp)
  * - 底部面板搭配顶部标题栏
  * - 多选确认按钮置于标题栏右侧
@@ -55,14 +55,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.legado.app.R
 import io.legado.app.data.entities.rule.ExploreKind
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Sheet
 import io.legado.app.ui.widget.components.M3Input
 import io.legado.app.ui.theme.LocalAppFonts
 import io.legado.app.ui.widget.components.card.GlassCard
 import kotlin.math.roundToInt
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.Search
 
 // ---- 公共 API ----
 
@@ -121,7 +119,7 @@ fun ExploreKindSelectSheet(
                 onSelected(selectedKinds)
                 onDismissRequest()
             }) {
-                Icon(imageVector = Icons.Outlined.Check, contentDescription = stringResource(R.string.confirm), tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(AppIcons.md))
+                Icon(imageVector = MsIcons.Check, contentDescription = stringResource(R.string.confirm), tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(AppIcons.md))
             }
         }
     } else {
@@ -144,7 +142,7 @@ fun ExploreKindSelectSheet(
                 onValueChange = { query = it },
                 placeholder = stringResource(R.string.homepage_search_or_select_category),
                 leadingIcon = {
-                    Icon(imageVector = Icons.Outlined.Search, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(AppIcons.md))
+                    Icon(imageVector = MsIcons.Search, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(AppIcons.md))
                 },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),

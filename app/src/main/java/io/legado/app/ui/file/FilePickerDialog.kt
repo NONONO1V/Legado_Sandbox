@@ -3,7 +3,6 @@ package io.legado.app.ui.file
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.ui.text.style.TextAlign
-import io.legado.app.ui.theme.appRadius
 import android.content.DialogInterface
 import android.content.Intent
 import android.net.Uri
@@ -52,6 +51,7 @@ import io.legado.app.ui.shwidget.setupFragmentDialogWindow
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.FileUtils
 import io.legado.app.utils.toastOnUi
 import java.io.File
@@ -59,14 +59,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ChevronRight
-import androidx.compose.material.icons.automirrored.outlined.Undo
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Description
-import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material3.Button
 import androidx.compose.material3.TextButton
+import androidx.compose.ui.unit.dp
 
 private const val DirParent = ".."
 
@@ -78,7 +73,7 @@ private const val DirParent = ".."
  * 用 `FilePickerIcon` 生成三种 drawable。本版收口到
  * [BaseComposeDialogFragment] + [FragmentDialogSurface]（0.9 宽 / 0.8 高）：
  * 面包屑换 [LazyRow]，文件列表换 [LazyColumn]，新建文件夹菜单换标题栏图标 +
- * [TextInputDialog]，图标换 Lucide、取色全走 M3 主题角色色。
+ * [TextInputDialog]，图标用 `MsIcons.*`、取色全走 M3 主题角色色。
  *
  * 数据层不动：[FilePickerViewModel] 的 `filesLiveData` / `subDocs` / `lastDir` /
  * `allowExtensions` 仍是真源，这里按 `SearchSourceStatusDialog` 的口径用
@@ -168,7 +163,7 @@ class FilePickerDialog : BaseComposeDialogFragment() {
             title = title,
             titleActions = {
                 IconButton(onClick = { showCreateFolder = true }) {
-                    Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.create_folder))
+                    Icon(imageVector = MsIcons.Add, contentDescription = stringResource(R.string.create_folder))
                 }
             },
             buttons = {
@@ -335,7 +330,7 @@ private fun PathRow(
                 text = "root",
                 style = labelStyle,
                 modifier = Modifier
-                    .clip(RoundedCornerShape(appRadius()))
+                    .clip(RoundedCornerShape(12.dp))
                     .clickable(
                         interactionSource = null,
                         indication = ripple(color = MaterialTheme.colorScheme.onSurface),
@@ -344,7 +339,7 @@ private fun PathRow(
             )
         }
         itemsIndexed(crumbs, key = { _, file -> file.absolutePath }) { index, file ->
-            Icon(imageVector = Icons.Outlined.ChevronRight, contentDescription = null, modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(imageVector = MsIcons.ChevronRight, contentDescription = null, modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(
                 text = file.name,
                 style = labelStyle,
@@ -369,14 +364,14 @@ private fun FileRow(
     val enabled = isParent || file.isDirectory || (!isSelectDir && allowed)
     val textColor = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant
     val icon = when {
-        isParent -> Icons.AutoMirrored.Outlined.Undo
-        file.isDirectory -> Icons.Outlined.Folder
-        else -> Icons.Outlined.Description
+        isParent -> MsIcons.Undo
+        file.isDirectory -> MsIcons.Folder
+        else -> MsIcons.Description
     }
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .background(if (selected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)
             .clickable(
                 interactionSource = null,

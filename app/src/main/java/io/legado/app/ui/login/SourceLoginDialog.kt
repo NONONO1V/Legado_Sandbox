@@ -1,7 +1,6 @@
 package io.legado.app.ui.login
 
 import androidx.compose.ui.graphics.Color
-import io.legado.app.ui.theme.appRadius
 import android.content.DialogInterface
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.background
@@ -58,6 +57,7 @@ import io.legado.app.data.entities.BaseSource
 import io.legado.app.data.entities.rule.FlexChildStyle
 import io.legado.app.data.entities.rule.RowUi
 import io.legado.app.ui.about.AppLogDialog
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.ScrollArea
 import io.legado.app.ui.shwidget.FragmentDialogSurface
 import io.legado.app.ui.shwidget.setupFragmentDialogWindow
@@ -77,6 +77,7 @@ import io.legado.app.model.login.evalLoginActionV2
 import io.legado.app.model.login.evalLoginUiV2
 import io.legado.app.model.login.isLoginUiV2
 import io.legado.app.utils.fromJsonObject
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.delay
@@ -87,22 +88,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Icon
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.Visibility
-import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.TextButton
 
@@ -723,7 +714,7 @@ private fun SourceLoginContent(
         titleActions = {
             Box {
                 IconButton(onClick = { menuExpanded = true }, enabled = !submitting) {
-                    Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                    Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more))
                 }
                 if (menuExpanded) {
                     DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
@@ -846,7 +837,7 @@ private fun SourceLoginContent(
         if (submitting) {
             Spacer(modifier = Modifier.height(AppSpacing.sm))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                CircularProgressIndicator(modifier = Modifier.size(AppIcons.sm))
+                AppLoadingIndicator(modifier = Modifier.size(AppIcons.sm))
                 Spacer(modifier = Modifier.width(AppSpacing.xs))
                 Text(
                     text = stringResource(R.string.logging_in),
@@ -969,7 +960,7 @@ private fun LoginInput(
             {
                 IconButton(onClick = { reveal = !reveal }, modifier = Modifier.size(28.dp), enabled = enabled) {
                     Icon(
-                        imageVector = if (reveal) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                        imageVector = if (reveal) MsIcons.VisibilityOff else MsIcons.Visibility,
                         contentDescription = stringResource(
                             if (reveal) R.string.hide else R.string.show,
                         ),
@@ -1006,7 +997,7 @@ private fun LoginSelect(
             modifier = Modifier.fillMaxWidth(),
             textAlign = TextAlign.Start,
             centeredValue = value,
-            trailingIcon = Icons.Outlined.ExpandMore,
+            trailingIcon = MsIcons.ExpandMore,
             onLongTap = null,
             onClick = { expanded = true },
         )
@@ -1059,7 +1050,7 @@ private fun LoginToggle(
         enabled = enabled,
         modifier = modifier,
         textAlign = align,
-        trailingIcon = Icons.Outlined.Refresh,
+        trailingIcon = MsIcons.Refresh,
         onLongTap = if (enabled) ({ onTap(row, true) }) else null,
     ) {
         val now = System.currentTimeMillis()
@@ -1087,7 +1078,7 @@ private fun LoginAction(
         enabled = enabled,
         modifier = modifier,
         textAlign = align,
-        trailingIcon = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+        trailingIcon = MsIcons.ChevronRight,
         onLongTap = if (enabled) onLongTap else null,
     ) {
         val now = System.currentTimeMillis()
@@ -1332,7 +1323,7 @@ private fun LoginHeaderPanel(
     onCopy: () -> Unit,
     onClose: () -> Unit,
 ) {
-    val shape = RoundedCornerShape(appRadius())
+    val shape = RoundedCornerShape(12.dp)
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -1351,10 +1342,10 @@ private fun LoginHeaderPanel(
                 ),
             )
             IconButton(onClick = onCopy, modifier = Modifier.size(32.dp)) {
-                Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = stringResource(R.string.copy_text), modifier = Modifier.size(AppIcons.sm))
+                Icon(imageVector = MsIcons.ContentCopy, contentDescription = stringResource(R.string.copy_text), modifier = Modifier.size(AppIcons.sm))
             }
             IconButton(onClick = onClose, modifier = Modifier.size(32.dp)) {
-                Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close), modifier = Modifier.size(AppIcons.sm))
+                Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.close), modifier = Modifier.size(AppIcons.sm))
             }
         }
         Text(

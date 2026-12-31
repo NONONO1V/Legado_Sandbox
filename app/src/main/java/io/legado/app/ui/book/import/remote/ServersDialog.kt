@@ -40,6 +40,7 @@ import io.legado.app.ui.shwidget.FragmentDialogSurface
 import io.legado.app.ui.shwidget.setupFragmentDialogWindow
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.showDialogFragment
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.flow.catch
@@ -53,10 +54,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.draw.clip
@@ -119,7 +116,7 @@ class ServersDialog : BaseComposeDialogFragment() {
                 IconButton(onClick = {
                     this@ServersDialog.showDialogFragment(ServerConfigDialog())
                 }) {
-                    Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.create))
+                    Icon(imageVector = MsIcons.Add, contentDescription = stringResource(R.string.create))
                 }
             },
             buttons = {
@@ -266,10 +263,10 @@ private fun ServerRow(
             modifier = Modifier.weight(1f),
         )
         IconButton(onClick = onEdit) {
-            Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.edit))
+            Icon(imageVector = MsIcons.Edit, contentDescription = stringResource(R.string.edit))
         }
         IconButton(onClick = onDelete) {
-            Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.delete))
+            Icon(imageVector = MsIcons.Delete, contentDescription = stringResource(R.string.delete))
         }
     }
 }

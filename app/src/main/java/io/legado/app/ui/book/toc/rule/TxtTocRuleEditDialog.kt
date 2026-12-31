@@ -23,6 +23,7 @@ import io.legado.app.constant.AppLog
 import io.legado.app.data.appDb
 import io.legado.app.data.entities.TxtTocRule
 import io.legado.app.lib.dialogs.alert
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Input
 import io.legado.app.ui.shwidget.FragmentDialogSurface
 import io.legado.app.ui.shwidget.jsSyntaxPatterns
@@ -46,9 +47,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Save
 
 private const val DialogWidthFraction = 0.95f
 private const val DialogMaxHeightFraction = 0.9f
@@ -135,12 +133,12 @@ class TxtTocRuleEditDialog() : BaseComposeDialogFragment() {
             title = stringResource(R.string.txt_toc_rule),
             titleActions = {
                 IconButton(onClick = { host.save() }) {
-                    Icon(imageVector = Icons.Outlined.Save, contentDescription = stringResource(R.string.action_save))
+                    Icon(imageVector = MsIcons.Save, contentDescription = stringResource(R.string.action_save))
                 }
                 Box {
                     var menuExpanded by remember { mutableStateOf(false) }
                     IconButton(onClick = { menuExpanded = true }) {
-                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.menu))
+                        Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.menu))
                     }
                     DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
                         DropdownMenuItem(text = { Text(text = stringResource(R.string.copy_rule)) }, onClick = {

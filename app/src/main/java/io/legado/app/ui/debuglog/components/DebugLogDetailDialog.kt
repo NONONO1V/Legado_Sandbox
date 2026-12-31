@@ -1,5 +1,4 @@
 package io.legado.app.ui.debuglog.components
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.ui.draw.clip
 import androidx.compose.material3.ripple
 import io.legado.app.ui.theme.LocalAppFonts
@@ -46,6 +45,7 @@ import io.legado.app.model.debug.DebugLevel
 import io.legado.app.model.debug.DebugLogUtils
 import io.legado.app.model.debug.ToastContext
 import io.legado.app.model.debug.highlightText
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.toastOnUi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
@@ -54,13 +54,6 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import io.legado.app.ui.theme.AppSpacing
@@ -102,9 +95,9 @@ fun DebugLogDetailDialog(
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Icon(
                                     imageVector = when (log.level) {
-                                        DebugLevel.ERROR -> Icons.Outlined.ErrorOutline
-                                        DebugLevel.WARN -> Icons.Outlined.Warning
-                                        else -> Icons.Outlined.Info
+                                        DebugLevel.ERROR -> MsIcons.Error
+                                        DebugLevel.WARN -> MsIcons.Warning
+                                        else -> MsIcons.Info
                                     },
                                     tint = when (log.level) {
                                         DebugLevel.ERROR -> MaterialTheme.colorScheme.error
@@ -127,10 +120,10 @@ fun DebugLogDetailDialog(
 
                             Row {
                                 IconButton(onClick = { showSearch = !showSearch }) {
-                                    Icon(imageVector = Icons.Outlined.Search, contentDescription = "查找", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
+                                    Icon(imageVector = MsIcons.Search, contentDescription = "查找", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
                                 }
                                 IconButton(onClick = onDismiss) {
-                                    Icon(imageVector = Icons.Outlined.Close, contentDescription = "关闭", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
+                                    Icon(imageVector = MsIcons.Close, contentDescription = "关闭", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
                                 }
                             }
                         }
@@ -157,11 +150,11 @@ fun DebugLogDetailDialog(
                                     },
                                 ),
                                 leadingIcon = {
-                                    Icon(imageVector = Icons.Outlined.Search, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Icon(imageVector = MsIcons.Search, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }, trailingIcon = {
                                     if (searchQuery.isNotEmpty()) {
                                         IconButton(onClick = { searchQuery = "" }, modifier = Modifier.size(28.dp)) {
-                                            Icon(imageVector = Icons.Outlined.Close, contentDescription = "清除", modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                            Icon(imageVector = MsIcons.Close, contentDescription = "清除", modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                                         }
                                     }
                                 }, placeholder = { Text(text = "在日志中查找...") },
@@ -200,7 +193,7 @@ fun DebugLogDetailDialog(
                                         .fillMaxWidth()
                                         .background(
                                             color = MaterialTheme.colorScheme.surfaceVariant,
-                                            shape = RoundedCornerShape(appRadius()),
+                                            shape = RoundedCornerShape(12.dp),
                                         ),
                                 ) {
                                     Text(
@@ -330,7 +323,7 @@ fun DebugLogDetailDialog(
                                             .horizontalScroll(rememberScrollState())
                                             .background(
                                                 color = MaterialTheme.colorScheme.error.copy(alpha = 0.3f),
-                                                shape = RoundedCornerShape(appRadius()),
+                                                shape = RoundedCornerShape(12.dp),
                                             ),
                                     ) {
                                         Text(
@@ -387,7 +380,7 @@ fun DebugLogDetailDialog(
                             Button(
                                 onClick = onCopy,
                             ) {
-                                Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Icon(imageVector = MsIcons.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(AppSpacing.xs))
                                 Text(text = "复制全部", maxLines = 1)
                             }
@@ -420,7 +413,7 @@ private fun DetailSection(
             .fillMaxWidth()
             .background(
                 color = MaterialTheme.colorScheme.surfaceVariant,
-                shape = RoundedCornerShape(appRadius()),
+                shape = RoundedCornerShape(12.dp),
             ),
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
@@ -478,7 +471,7 @@ private fun DetailRow(
                         Modifier
                     },
                 )
-                .clip(RoundedCornerShape(appRadius()))
+                .clip(RoundedCornerShape(12.dp))
                 .combinedClickable(
                     interactionSource = null,
                     indication = ripple(color = MaterialTheme.colorScheme.onSurface),

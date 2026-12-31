@@ -48,7 +48,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.material3.ripple
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
-import io.legado.app.ui.theme.appRadius
 
 /**
  * 高亮规则单条编辑弹窗。
@@ -455,7 +454,7 @@ private fun LayoutScopePickerDialog(
                                 })
                             },
                             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                            modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                                 interactionSource = null,
                                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                                 onClick = {

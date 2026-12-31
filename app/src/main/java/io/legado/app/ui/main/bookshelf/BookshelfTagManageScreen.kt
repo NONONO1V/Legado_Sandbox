@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -50,9 +49,8 @@ import io.legado.app.help.book.BookTagManagement
 import io.legado.app.ui.main.bookshelf.compose.M3LargePanelDialog
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.MoreVert
+import io.legado.app.ui.theme.MsIcons
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 
 /**
  * 标签管理 Screen 的回调集合，打包传递以避免参数过多。
@@ -116,7 +114,7 @@ internal fun BookshelfTagManageScreen(
                 title = { Text(stringResource(R.string.bookshelf_tag_manage)) },
                 navigationIcon = {
                     IconButton(onClick = callbacks.onBack) {
-                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, stringResource(R.string.back))
+                        Icon(MsIcons.ArrowBack, stringResource(R.string.back))
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -127,7 +125,7 @@ internal fun BookshelfTagManageScreen(
                     Box {
                         IconButton(onClick = { menuExpanded = true }) {
                             Icon(
-                                Icons.Outlined.MoreVert,
+                                MsIcons.MoreVert,
                                 stringResource(R.string.more),
                             )
                         }
@@ -368,7 +366,7 @@ private fun LoadingContent() {
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center,
     ) {
-        CircularProgressIndicator(
+        AppLoadingIndicator(
             modifier = Modifier.size(AppIcons.lg),
             color = MaterialTheme.colorScheme.primary,
         )

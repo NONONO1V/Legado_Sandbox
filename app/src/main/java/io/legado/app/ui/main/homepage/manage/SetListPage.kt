@@ -37,6 +37,7 @@ import io.legado.app.ui.main.homepage.HomepageSourceManageUi
 
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.VerticalScrollbar
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
@@ -46,16 +47,11 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.DragIndicator
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ripple
 import androidx.compose.ui.draw.clip
-import io.legado.app.ui.theme.appRadius
 
 /**
  * 集列表页面。
@@ -63,7 +59,7 @@ import io.legado.app.ui.theme.appRadius
  * 展示所有可用的集（书源集或自定义集），支持长按拖拽排序、
  * 启用/禁用、重命名、删除等操作，并提供新建自定义集和浏览书源模块的入口。
  *
- * 样式走 M3 规范：原生卡片、Lucide 图标、开关、
+ * 样式走 M3 规范：原生卡片、`MsIcons.*` 图标、开关、
  * 取色读 M3 主题角色色、字号走字号标度、间距走 [AppSpacing]——不再碰 material3。
  *
  * @param sets 当前所有集的 UI 数据列表
@@ -189,7 +185,7 @@ private fun SetItem(
         modifier = Modifier
             .fillMaxWidth()
             .then(dragModifier)
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = { (onClick)?.invoke() }),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
@@ -199,7 +195,7 @@ private fun SetItem(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 // 拖拽手柄图标（整卡长按即可拖，这里只是给个可见的提示）
-                Icon(imageVector = Icons.Outlined.DragIndicator, contentDescription = stringResource(R.string.homepage_drag_sort), modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(imageVector = MsIcons.DragIndicator, contentDescription = stringResource(R.string.homepage_drag_sort), modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(modifier = Modifier.width(AppSpacing.sm))
                 // 集名称和模块数量
                 Column(modifier = Modifier.weight(1f)) {
@@ -236,11 +232,11 @@ private fun SetItem(
                 }
                 // 重命名按钮
                 IconButton(onClick = onRename) {
-                    Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.homepage_rename), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Icon(imageVector = MsIcons.Edit, contentDescription = stringResource(R.string.homepage_rename), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 // 删除按钮
                 IconButton(onClick = onDelete) {
-                    Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.homepage_delete), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Icon(imageVector = MsIcons.Delete, contentDescription = stringResource(R.string.homepage_delete), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 // 启用/禁用开关
                 Switch(checked = set.isSelected, onCheckedChange = onToggle)

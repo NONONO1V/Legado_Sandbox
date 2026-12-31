@@ -36,13 +36,11 @@ import io.legado.app.ui.shwidget.FragmentDialogSurface
 import io.legado.app.ui.shwidget.setupFragmentDialogWindow
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.toastOnUi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Refresh
 
 private const val DialogWidthRatio = 0.9f
 private const val DialogMaxHeightRatio = 0.8f
@@ -105,7 +103,7 @@ class CookieViewerDialog() : BaseComposeDialogFragment() {
             title = stringResource(R.string.view_cookie),
             titleActions = {
                 IconButton(onClick = { refreshKey++ }) {
-                    Icon(imageVector = Icons.Outlined.Refresh, contentDescription = stringResource(R.string.refresh))
+                    Icon(imageVector = MsIcons.Refresh, contentDescription = stringResource(R.string.refresh))
                 }
                 IconButton(onClick = {
                     val clipboard = context.getSystemService(
@@ -115,7 +113,7 @@ class CookieViewerDialog() : BaseComposeDialogFragment() {
                     clipboard.setPrimaryClip(ClipData.newPlainText("Cookies", allCookies))
                     context.toastOnUi(R.string.copy_complete)
                 }) {
-                    Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = stringResource(R.string.copy_all))
+                    Icon(imageVector = MsIcons.ContentCopy, contentDescription = stringResource(R.string.copy_all))
                 }
             },
         ) {

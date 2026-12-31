@@ -21,20 +21,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.legado.app.R
 import io.legado.app.ui.main.LocalMainHost
+import io.legado.app.ui.theme.MsIcons
 import kotlinx.coroutines.launch
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Bookmark
-import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.FindReplace
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.LibraryBooks
-import androidx.compose.material.icons.outlined.Menu
-import androidx.compose.material.icons.outlined.MenuBook
-import androidx.compose.material.icons.outlined.RssFeed
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.Storage
-import androidx.compose.material.icons.outlined.Tune
-import androidx.compose.material.icons.outlined.Translate
 
 /**
  * 抽屉状态，由 `MainRoot` 在 composition 根创建并 provide。
@@ -71,7 +59,7 @@ fun MainMenuButton() {
     val scope = rememberCoroutineScope()
     IconButton(onClick = { scope.launch { drawerState.open() } }) {
         Icon(
-            imageVector = Icons.Outlined.Menu,
+            imageVector = MsIcons.Menu,
             contentDescription = stringResource(R.string.menu),
         )
     }
@@ -86,17 +74,17 @@ private data class DrawerEntry(
 
 // 全部复用 MyMainActions.onOpenRow 已实现的 key，与「我的」页同一套宿主动作。
 private val drawerEntries = listOf(
-    DrawerEntry(Icons.Outlined.MenuBook, R.string.book_source_manage, "bookSourceManage"),
-    DrawerEntry(Icons.Outlined.RssFeed, R.string.rss_source_manage, "rssSourceManage"),
-    DrawerEntry(Icons.Outlined.FindReplace, R.string.replace_purify, "replaceManage"),
-    DrawerEntry(Icons.Outlined.LibraryBooks, R.string.txt_toc_rule, "txtTocRuleManage"),
-    DrawerEntry(Icons.Outlined.Translate, R.string.dict_rule, "dictRuleManage"),
-    DrawerEntry(Icons.Outlined.Bookmark, R.string.bookmark, "bookmark"),
-    DrawerEntry(Icons.Outlined.History, R.string.read_record, "readRecord"),
-    DrawerEntry(Icons.Outlined.Storage, R.string.backup_restore, "web_dav_setting"),
-    DrawerEntry(Icons.Outlined.Tune, R.string.precise_manage, "preciseManage"),
-    DrawerEntry(Icons.Outlined.Settings, R.string.other_setting, "setting"),
-    DrawerEntry(Icons.Outlined.Info, R.string.about, "about"),
+    DrawerEntry(MsIcons.MenuBook, R.string.book_source_manage, "bookSourceManage"),
+    DrawerEntry(MsIcons.RssFeed, R.string.rss_source_manage, "rssSourceManage"),
+    DrawerEntry(MsIcons.FindReplace, R.string.replace_purify, "replaceManage"),
+    DrawerEntry(MsIcons.LibraryBooks, R.string.txt_toc_rule, "txtTocRuleManage"),
+    DrawerEntry(MsIcons.Dictionary, R.string.dict_rule, "dictRuleManage"),
+    DrawerEntry(MsIcons.Bookmark, R.string.bookmark, "bookmark"),
+    DrawerEntry(MsIcons.History, R.string.read_record, "readRecord"),
+    DrawerEntry(MsIcons.Storage, R.string.backup_restore, "web_dav_setting"),
+    DrawerEntry(MsIcons.Tune, R.string.precise_manage, "preciseManage"),
+    DrawerEntry(MsIcons.Settings, R.string.other_setting, "setting"),
+    DrawerEntry(MsIcons.Info, R.string.about, "about"),
 )
 
 /**

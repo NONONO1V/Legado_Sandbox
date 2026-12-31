@@ -20,12 +20,11 @@ import io.legado.app.R
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.ConvertUtils
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Storage
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 
@@ -58,7 +57,7 @@ fun CacheSummaryCard(
                         TotalSizeValue(totalSize = totalSize)
                         Spacer(modifier = Modifier.height(AppSpacing.md))
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(imageVector = Icons.Outlined.Storage, contentDescription = null, modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Icon(imageVector = MsIcons.Storage, contentDescription = null, modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                             Spacer(modifier = Modifier.width(AppSpacing.sm))
                             Text(
                                 text = stringResource(R.string.storage_cache_item_count, itemCount),
@@ -79,7 +78,7 @@ fun CacheSummaryCard(
                             TotalSizeValue(totalSize = totalSize)
                         }
                         Column(horizontalAlignment = Alignment.End) {
-                            Icon(imageVector = Icons.Outlined.Storage, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Icon(imageVector = MsIcons.Storage, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                             Spacer(modifier = Modifier.height(AppSpacing.xs))
                             Text(
                                 text = stringResource(R.string.storage_cache_item_count, itemCount),

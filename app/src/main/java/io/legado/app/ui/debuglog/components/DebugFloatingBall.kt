@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import io.legado.app.constant.PreferKey
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.getPrefInt
 import io.legado.app.utils.putPrefInt
 import kotlin.math.roundToInt
@@ -39,8 +40,6 @@ import androidx.compose.material3.Badge
 import androidx.compose.material3.Text
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Info
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -163,7 +162,7 @@ fun DebugFloatingBall(
                         .size(42.dp)
                         .background(glowColor, CircleShape),
                 )
-                Icon(imageVector = Icons.Outlined.Info, contentDescription = "调试日志", modifier = Modifier.size(28.dp), tint = MaterialTheme.colorScheme.onPrimary)
+                Icon(imageVector = MsIcons.Info, contentDescription = "调试日志", modifier = Modifier.size(28.dp), tint = MaterialTheme.colorScheme.onPrimary)
 
                 if (currentUnread > 0) {
                     Badge(

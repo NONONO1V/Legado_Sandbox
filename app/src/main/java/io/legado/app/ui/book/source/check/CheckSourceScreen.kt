@@ -57,6 +57,7 @@ import androidx.compose.foundation.BorderStroke
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.theme.pageAccentColor
 import io.legado.app.ui.theme.pageMutedIconTint
 import io.legado.app.ui.theme.pageSecondaryTextColor
@@ -73,31 +74,12 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.BugReport
-import androidx.compose.material.icons.outlined.CheckBoxOutlineBlank
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material.icons.outlined.FormatClear
-import androidx.compose.material.icons.outlined.LibraryBooks
-import androidx.compose.material.icons.outlined.List
-import androidx.compose.material.icons.outlined.Pause
-import androidx.compose.material.icons.outlined.PauseCircle
-import androidx.compose.material.icons.outlined.PlayArrow
-import androidx.compose.material.icons.outlined.PlaylistAddCheck
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.TrendingUp
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ripple
-import io.legado.app.ui.theme.appRadius
 
 /**
  * 书源检测主界面
@@ -465,21 +447,21 @@ fun CheckSourceTopBar(
         },
         navigationIcon = {
             IconButton(onClick = onBackClick) {
-                Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
             }
         },
         actions = {
             IconButton(onClick = onConfigClick) {
-                Icon(imageVector = Icons.Outlined.Settings, contentDescription = stringResource(R.string.setting))
+                Icon(imageVector = MsIcons.Settings, contentDescription = stringResource(R.string.setting))
             }
             if (uiState is CheckSourceUIState.Checking) {
                 IconButton(onClick = onStopClick) {
-                    Icon(imageVector = Icons.Outlined.CheckBoxOutlineBlank, contentDescription = stringResource(R.string.cancel))
+                    Icon(imageVector = MsIcons.CheckBoxOutlineBlank, contentDescription = stringResource(R.string.cancel))
                 }
             }
             if (uiState is CheckSourceUIState.Completed) {
                 IconButton(onClick = onClearClick) {
-                    Icon(imageVector = Icons.Outlined.FormatClear, contentDescription = stringResource(R.string.clear))
+                    Icon(imageVector = MsIcons.FormatClear, contentDescription = stringResource(R.string.clear))
                 }
             }
         },
@@ -599,7 +581,7 @@ fun ProgressCard(
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                Icon(imageVector = Icons.Outlined.LibraryBooks, contentDescription = null, modifier = Modifier.size(AppIcons.sm), tint = pageMutedIconTint())
+                                Icon(imageVector = MsIcons.LibraryBooks, contentDescription = null, modifier = Modifier.size(AppIcons.sm), tint = pageMutedIconTint())
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
                                     text = progress.currentSourceName,
@@ -647,7 +629,7 @@ fun ProgressCard(
                                     border = BorderStroke(1.dp, outlinedButtonBorderColor),
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Outlined.List,
+                                        imageVector = MsIcons.List,
                                         contentDescription = null,
                                         modifier = Modifier.size(AppIcons.md),
                                         tint = LocalContentColor.current,
@@ -661,7 +643,7 @@ fun ProgressCard(
                                     modifier = Modifier.weight(1f),
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Outlined.PlayArrow,
+                                        imageVector = MsIcons.PlayArrow,
                                         contentDescription = null,
                                         modifier = Modifier.size(AppIcons.md),
                                         tint = LocalContentColor.current,
@@ -681,7 +663,7 @@ fun ProgressCard(
                                     border = BorderStroke(1.dp, outlinedButtonBorderColor),
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Outlined.Pause,
+                                        imageVector = MsIcons.Pause,
                                         contentDescription = null,
                                         modifier = Modifier.size(AppIcons.md),
                                         tint = LocalContentColor.current,
@@ -696,7 +678,7 @@ fun ProgressCard(
                                     modifier = Modifier.weight(1f),
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Outlined.PlayArrow,
+                                        imageVector = MsIcons.PlayArrow,
                                         contentDescription = null,
                                         modifier = Modifier.size(AppIcons.md),
                                         tint = LocalContentColor.current,
@@ -716,7 +698,7 @@ fun ProgressCard(
                                     border = BorderStroke(1.dp, outlinedButtonBorderColor),
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Outlined.Refresh,
+                                        imageVector = MsIcons.Refresh,
                                         contentDescription = null,
                                         modifier = Modifier.size(AppIcons.md),
                                         tint = LocalContentColor.current,
@@ -730,7 +712,7 @@ fun ProgressCard(
                                     modifier = Modifier.weight(1f),
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Outlined.PlayArrow,
+                                        imageVector = MsIcons.PlayArrow,
                                         contentDescription = null,
                                         modifier = Modifier.size(AppIcons.md),
                                         tint = LocalContentColor.current,
@@ -781,10 +763,10 @@ fun StatusIcon(
     )
 
     val (icon, tint) = when (checkState) {
-        CheckState.IDLE -> Icons.Outlined.CheckCircle to pageAccentColor()
-        CheckState.CHECKING -> Icons.Outlined.Refresh to pageAccentColor()
-        CheckState.PAUSED -> Icons.Outlined.PauseCircle to MaterialTheme.colorScheme.secondaryContainer
-        CheckState.COMPLETED -> Icons.Outlined.CheckCircle to pageAccentColor()
+        CheckState.IDLE -> MsIcons.CheckCircle to pageAccentColor()
+        CheckState.CHECKING -> MsIcons.Refresh to pageAccentColor()
+        CheckState.PAUSED -> MsIcons.PauseCircle to MaterialTheme.colorScheme.secondaryContainer
+        CheckState.COMPLETED -> MsIcons.CheckCircle to pageAccentColor()
     }
 
     Box(
@@ -861,28 +843,28 @@ fun StatisticsCard(
                 horizontalArrangement = Arrangement.SpaceEvenly,
             ) {
                 StatisticItem(
-                    icon = Icons.Outlined.PlaylistAddCheck,
+                    icon = MsIcons.PlaylistAddCheck,
                     label = stringResource(R.string.check_source_total),
                     value = statistics.totalCount.toString(),
                     color = MaterialTheme.colorScheme.primary,
                 )
 
                 StatisticItem(
-                    icon = Icons.Outlined.CheckCircle,
+                    icon = MsIcons.CheckCircle,
                     label = stringResource(R.string.success),
                     value = statistics.successCount.toString(),
                     color = pageAccentColor(),
                 )
 
                 StatisticItem(
-                    icon = Icons.Outlined.ErrorOutline,
+                    icon = MsIcons.Error,
                     label = stringResource(R.string.check_source_failed),
                     value = statistics.failedCount.toString(),
                     color = MaterialTheme.colorScheme.error,
                 )
 
                 StatisticItem(
-                    icon = Icons.Outlined.TrendingUp,
+                    icon = MsIcons.TrendingUp,
                     label = stringResource(R.string.check_source_success_rate),
                     value = statistics.successRateText,
                     color = MaterialTheme.colorScheme.secondaryContainer,
@@ -981,9 +963,9 @@ fun ResultFilterChips(
                     {
                         Icon(
                             imageVector = when (filter) {
-                                ResultFilter.ALL -> Icons.Outlined.List
-                                ResultFilter.SUCCESS -> Icons.Outlined.CheckCircle
-                                ResultFilter.FAILED -> Icons.Outlined.Close
+                                ResultFilter.ALL -> MsIcons.List
+                                ResultFilter.SUCCESS -> MsIcons.CheckCircle
+                                ResultFilter.FAILED -> MsIcons.Close
                             },
                             contentDescription = null,
                             modifier = Modifier.size(AppIcons.sm),
@@ -1086,7 +1068,7 @@ fun EmptyStateView() {
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = Icons.Outlined.LibraryBooks,
+                imageVector = MsIcons.LibraryBooks,
                 contentDescription = null,
                 modifier = Modifier.size(40.dp),
                 tint = if (isDarkBackground) {
@@ -1143,7 +1125,7 @@ fun ResultItem(
 
     Card(
         modifier = Modifier.fillMaxWidth()
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = { (onClick)?.invoke() }),
         colors = CardDefaults.cardColors(containerColor = containerColor),
         border = BorderStroke(1.dp, borderColor),
@@ -1168,9 +1150,9 @@ fun ResultItem(
                 ) {
                     Icon(
                         imageVector = if (result.isSuccess) {
-                            Icons.Outlined.CheckCircle
+                            MsIcons.CheckCircle
                         } else {
-                            Icons.Outlined.Close
+                            MsIcons.Close
                         },
                         contentDescription = null,
                         modifier = Modifier.size(AppIcons.md),
@@ -1231,7 +1213,7 @@ fun ResultItem(
                         }
 
                         IconButton(onClick = onReCheck, modifier = Modifier.size(32.dp)) {
-                            Icon(imageVector = Icons.Outlined.Refresh, contentDescription = stringResource(R.string.check_source_recheck), modifier = Modifier.size(AppIcons.sm), tint = pageMutedIconTint())
+                            Icon(imageVector = MsIcons.Refresh, contentDescription = stringResource(R.string.check_source_recheck), modifier = Modifier.size(AppIcons.sm), tint = pageMutedIconTint())
                         }
                     }
 
@@ -1248,10 +1230,10 @@ fun ResultItem(
 
                     Row {
                         IconButton(onClick = onDebug, modifier = Modifier.size(32.dp)) {
-                            Icon(imageVector = Icons.Outlined.BugReport, contentDescription = stringResource(R.string.debug), modifier = Modifier.size(AppIcons.sm), tint = pageMutedIconTint())
+                            Icon(imageVector = MsIcons.BugReport, contentDescription = stringResource(R.string.debug), modifier = Modifier.size(AppIcons.sm), tint = pageMutedIconTint())
                         }
                         IconButton(onClick = onEdit, modifier = Modifier.size(32.dp)) {
-                            Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.edit), modifier = Modifier.size(AppIcons.sm), tint = pageMutedIconTint())
+                            Icon(imageVector = MsIcons.Edit, contentDescription = stringResource(R.string.edit), modifier = Modifier.size(AppIcons.sm), tint = pageMutedIconTint())
                         }
                     }
                 }

@@ -16,14 +16,13 @@ import io.legado.app.data.appDb
 import io.legado.app.data.entities.BookSource
 import io.legado.app.help.config.AppConfig
 import io.legado.app.ui.book.source.manage.BookSourceActivity
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.GSON
 import io.legado.app.utils.fromJsonObject
 import io.legado.app.utils.putPrefBoolean
 import io.legado.app.utils.startActivity
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.MoreVert
 
 /**
  * 导入书源弹窗（最常见的一个：日志、剪贴板、文件关联、在线导入都会走到）。
@@ -176,7 +175,7 @@ class ImportBookSourceDialog() : BaseImportSourceDialog<BookSource>() {
 
         Box {
             IconButton(onClick = { menuExpanded = true }) {
-                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more))
             }
             ImportSourceOverflowMenu(
                 expanded = menuExpanded,

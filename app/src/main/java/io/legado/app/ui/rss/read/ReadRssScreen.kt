@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import io.legado.app.R
 import androidx.compose.material3.LocalContentColor
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Input
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
@@ -51,15 +52,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 
@@ -159,21 +151,21 @@ private fun ReadRssTopBar(
         title = { Text(text = state.title.ifBlank { stringResource(R.string.loading) }, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
         navigationIcon = {
             IconButton(onClick = actions.onBack) {
-                Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back), modifier = Modifier.size(AppIcons.lg))
+                Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back), modifier = Modifier.size(AppIcons.lg))
             }
         },
         actions = {
             IconButton(onClick = actions.onRefresh) {
-                Icon(imageVector = Icons.Outlined.Refresh, contentDescription = stringResource(R.string.refresh), modifier = Modifier.size(AppIcons.lg))
+                Icon(imageVector = MsIcons.Refresh, contentDescription = stringResource(R.string.refresh), modifier = Modifier.size(AppIcons.lg))
             }
             IconButton(onClick = actions.onOpenFind) {
-                Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.query_content), modifier = Modifier.size(AppIcons.lg))
+                Icon(imageVector = MsIcons.Search, contentDescription = stringResource(R.string.query_content), modifier = Modifier.size(AppIcons.lg))
             }
             IconButton(onClick = actions.onFavorite) {
                 Icon(
-                    imageVector = Icons.Outlined.Star,
+                    imageVector = MsIcons.Star,
                     contentDescription = stringResource(R.string.favorite),
-                    // 已收藏用主色，未收藏跟随顶栏前景色（Lucide 只有描边星，靠取色区分两态）
+                    // 已收藏用主色，未收藏跟随顶栏前景色（描边星图标，靠取色区分两态）
                     tint = if (state.isFavorite) {
                         MaterialTheme.colorScheme.primary
                     } else {
@@ -184,7 +176,7 @@ private fun ReadRssTopBar(
             }
             Box {
                 IconButton(onClick = { menuOpen = true }) {
-                    Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu), modifier = Modifier.size(AppIcons.lg))
+                    Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more_menu), modifier = Modifier.size(AppIcons.lg))
                 }
                 DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                     DropdownMenuItem(onClick = {
@@ -288,13 +280,13 @@ private fun ReadRssFindBar(
                 maxLines = 1,
             )
             IconButton(onClick = actions.onFindPrev) {
-                Icon(imageVector = Icons.Outlined.ExpandLess, contentDescription = stringResource(R.string.find_prev_match), modifier = Modifier.size(AppIcons.md))
+                Icon(imageVector = MsIcons.ExpandLess, contentDescription = stringResource(R.string.find_prev_match), modifier = Modifier.size(AppIcons.md))
             }
             IconButton(onClick = actions.onFindNext) {
-                Icon(imageVector = Icons.Outlined.ExpandMore, contentDescription = stringResource(R.string.find_next_match), modifier = Modifier.size(AppIcons.md))
+                Icon(imageVector = MsIcons.ExpandMore, contentDescription = stringResource(R.string.find_next_match), modifier = Modifier.size(AppIcons.md))
             }
             IconButton(onClick = actions.onCloseFind) {
-                Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close), modifier = Modifier.size(AppIcons.md))
+                Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.close), modifier = Modifier.size(AppIcons.md))
             }
         }
     }

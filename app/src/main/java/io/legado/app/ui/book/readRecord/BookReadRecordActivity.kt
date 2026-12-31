@@ -55,6 +55,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import io.legado.app.R
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.navigationBarBottomInset
 import io.legado.app.utils.formatReadDuration
 import java.text.SimpleDateFormat
@@ -63,14 +64,8 @@ import java.util.Locale
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.MenuBook
-import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.IconButton
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.TopAppBarDefaults
 
 class BookReadRecordActivity : BaseComposeActivity() {
@@ -129,7 +124,7 @@ fun BookReadRecordScreen(
                 title = { Text(text = bookName, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
-                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },
             )
@@ -147,7 +142,7 @@ fun BookReadRecordScreen(
                     contentAlignment = Alignment.Center,
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Icon(imageVector = Icons.Outlined.MenuBook, contentDescription = null, modifier = Modifier.size(64.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f))
+                        Icon(imageVector = MsIcons.MenuBook, contentDescription = null, modifier = Modifier.size(64.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f))
                         Spacer(modifier = Modifier.height(12.dp))
                         Text(
                             text = stringResource(R.string.rr_no_records),
@@ -223,7 +218,7 @@ private fun SummaryHeader(
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         StatChip(
-            icon = Icons.Outlined.Timer,
+            icon = MsIcons.Timer,
             label = formatReadDuration(context, totalReadTime),
             suffix = stringResource(R.string.rr_read_suffix),
         )
@@ -320,7 +315,7 @@ private fun DaySection(
                     ),
                 )
                 Spacer(modifier = Modifier.width(2.dp))
-                Icon(imageVector = if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, contentDescription = null, modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f))
+                Icon(imageVector = if (expanded) MsIcons.ExpandLess else MsIcons.ExpandMore, contentDescription = null, modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f))
             }
         }
 

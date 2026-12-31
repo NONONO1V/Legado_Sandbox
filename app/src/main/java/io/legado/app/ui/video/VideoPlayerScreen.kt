@@ -6,7 +6,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.graphics.Color
-import io.legado.app.ui.theme.appRadius
 import android.view.View
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -52,6 +51,7 @@ import androidx.compose.material3.ripple
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.video.player.VideoPlayer
 import io.legado.app.ui.widget.components.AppBookCover
 import androidx.compose.material3.MaterialTheme
@@ -61,14 +61,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.AutoAwesome
-import androidx.compose.material.icons.outlined.List
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.OpenInNew
-import androidx.compose.material.icons.outlined.SaveAlt
-import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 
@@ -170,23 +162,23 @@ private fun VideoPlayerTopBar(
         title = { Text(text = state.title.ifBlank { stringResource(R.string.loading) }, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
         navigationIcon = {
             IconButton(onClick = actions.onBack) {
-                Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back), modifier = Modifier.size(AppIcons.lg))
+                Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back), modifier = Modifier.size(AppIcons.lg))
             }
         },
         actions = {
             if (state.customButtonVisible) {
                 IconButton(onClick = { actions.onMenuAction(VideoMenuAction.CustomButton) }) {
-                    Icon(imageVector = Icons.Outlined.AutoAwesome, contentDescription = stringResource(R.string.custom_button), modifier = Modifier.size(AppIcons.lg))
+                    Icon(imageVector = MsIcons.AutoAwesome, contentDescription = stringResource(R.string.custom_button), modifier = Modifier.size(AppIcons.lg))
                 }
             }
             if (state.favoriteVisible) {
                 IconButton(onClick = { actions.onMenuAction(VideoMenuAction.Favorite) }) {
                     Icon(
-                        imageVector = Icons.Outlined.Star,
+                        imageVector = MsIcons.Star,
                         contentDescription = stringResource(
                             if (state.isFavorite) R.string.in_favorites else R.string.out_favorites,
                         ),
-                        // Lucide 只有描边星，两态靠取色区分：已收藏用主色，未收藏跟随顶栏前景色
+                        // 描边星图标，两态靠取色区分：已收藏用主色，未收藏跟随顶栏前景色
                         tint = if (state.isFavorite) {
                             MaterialTheme.colorScheme.primary
                         } else {
@@ -197,16 +189,16 @@ private fun VideoPlayerTopBar(
                 }
             }
             IconButton(onClick = { actions.onMenuAction(VideoMenuAction.FloatWindow) }) {
-                Icon(imageVector = Icons.Outlined.OpenInNew, contentDescription = stringResource(R.string.float_window), modifier = Modifier.size(AppIcons.lg))
+                Icon(imageVector = MsIcons.OpenInNew, contentDescription = stringResource(R.string.float_window), modifier = Modifier.size(AppIcons.lg))
             }
             if (state.cacheVisible) {
                 IconButton(onClick = { actions.onMenuAction(VideoMenuAction.VideoCache) }) {
-                    Icon(imageVector = Icons.Outlined.SaveAlt, contentDescription = stringResource(R.string.offline_cache), modifier = Modifier.size(AppIcons.lg))
+                    Icon(imageVector = MsIcons.Download, contentDescription = stringResource(R.string.offline_cache), modifier = Modifier.size(AppIcons.lg))
                 }
             }
             Box {
                 IconButton(onClick = { menuOpen = true }) {
-                    Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu), modifier = Modifier.size(AppIcons.lg))
+                    Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more_menu), modifier = Modifier.size(AppIcons.lg))
                 }
                 DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                     DropdownMenuItem(onClick = {
@@ -364,7 +356,7 @@ private fun VideoEpisodeBar(
                 Spacer(Modifier.weight(1f))
             }
             IconButton(onClick = actions.onOpenToc, modifier = Modifier.padding(start = AppSpacing.xs).size(46.dp)) {
-                Icon(imageVector = Icons.Outlined.List, contentDescription = stringResource(R.string.chapter_list), modifier = Modifier.size(AppIcons.lg))
+                Icon(imageVector = MsIcons.List, contentDescription = stringResource(R.string.chapter_list), modifier = Modifier.size(AppIcons.lg))
             }
         }
     }
@@ -419,7 +411,7 @@ private fun VideoChapterChip(
     height: Dp,
     fontSize: TextUnit,
 ) {
-    val shape = RoundedCornerShape(appRadius())
+    val shape = RoundedCornerShape(12.dp)
     Box(
         modifier = Modifier
             .size(width = width, height = height)

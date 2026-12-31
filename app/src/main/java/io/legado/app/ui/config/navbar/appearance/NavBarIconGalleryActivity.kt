@@ -53,7 +53,7 @@ class NavBarIconGalleryActivity : BaseComposeActivity() {
     private fun delete(set: NavBarIconSet) {
         val wasActive = set.isActive
         NavBarIconSetStore.delete(set.id)
-        // 删掉的是当前启用集：把全局图标复位为默认（lucide 矢量图标）
+        // 删掉的是当前启用集：把全局图标复位为默认（`MsIcons.*` 矢量图标）
         if (wasActive) {
             val cfg = NavigationBarConfig.activeConfig(this).copySelf().apply {
                 icons = emptyMap()

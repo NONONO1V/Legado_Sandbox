@@ -61,16 +61,8 @@ import androidx.compose.ui.unit.dp
 import io.legado.app.R
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.M3ThemeRoles
+import io.legado.app.ui.theme.MsIcons
 import kotlinx.coroutines.launch
-import kotlin.math.abs
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.ChevronRight
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Remove
 import androidx.compose.material3.TopAppBarDefaults
 
 /** 字段的编辑形态。只有控件形态真的不同才单列。 */
@@ -83,9 +75,6 @@ enum class ThemeTokenKind {
 
     /** 布尔开关 */
     Switch,
-
-    /** 圆角比例：行尾显示档位，点击弹档位单选 */
-    Radius,
 
     /** 图片路径：行尾显示文件名，点击选图 */
     Image,
@@ -151,7 +140,6 @@ sealed interface ThemeTokensEditAction {
     data class PickNumber(val key: String) : ThemeTokensEditAction
     data class SetNumber(val key: String, val value: Int) : ThemeTokensEditAction
     data class SetSwitch(val key: String, val on: Boolean) : ThemeTokensEditAction
-    data class SetRadius(val key: String, val ratio: Float?) : ThemeTokensEditAction
     data class SetChoice(val key: String, val value: String?) : ThemeTokensEditAction
     data class PickImage(val key: String) : ThemeTokensEditAction
     data class ClearImage(val key: String) : ThemeTokensEditAction
@@ -192,13 +180,13 @@ fun ThemeTokensEditScreen(
                 title = { Text(stringResource(R.string.theme_editor_title)) },
                 navigationIcon = {
                     IconButton(onClick = { onAction(ThemeTokensEditAction.Back) }) {
-                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, stringResource(R.string.back))
+                        Icon(MsIcons.ArrowBack, stringResource(R.string.back))
                     }
                 },
                 actions = {
                     if (state.canDelete) {
                         IconButton(onClick = { onAction(ThemeTokensEditAction.Delete) }) {
-                            Icon(Icons.Outlined.Delete, stringResource(R.string.delete))
+                            Icon(MsIcons.Delete, stringResource(R.string.delete))
                         }
                     }
                     TextButton(onClick = { onAction(ThemeTokensEditAction.Reset) }) {
@@ -350,31 +338,6 @@ private fun ThemeTokenRow(
     tokens: M3ThemeRoles,
     onAction: (ThemeTokensEditAction) -> Unit,
 ) {
-    // 圆角字段的选择器是三张铺满宽度的卡片，与「左标题右控件」同行会把标题挤成竖排，
-    // 因此独占整行：标题说明在上、三张卡片在下，与设计稿一致。
-    if (field.kind == ThemeTokenKind.Radius) {
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = AppSpacing.md, vertical = AppSpacing.sm),
-        ) {
-            Text(
-                text = stringResource(field.titleRes),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-            Spacer(Modifier.height(AppSpacing.xxs))
-            Text(
-                text = stringResource(field.summaryRes),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(Modifier.height(AppSpacing.sm))
-            RadiusDropdown(
-                currentRatio = field.get(tokens) as? Float ?: 0.5f,
-                onSelect = { onAction(ThemeTokensEditAction.SetRadius(field.key, it)) },
-            )
-        }
-        return
-    }
     Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = AppSpacing.md, vertical = AppSpacing.sm),
         verticalAlignment = Alignment.CenterVertically,
@@ -406,8 +369,6 @@ private fun ThemeTokenRow(
                 checked = field.get(tokens) as? Boolean ?: false,
                 onCheckedChange = { onAction(ThemeTokensEditAction.SetSwitch(field.key, it)) },
             )
-            // Radius 已在函数开头提前 return 独占整行渲染，此处不会走到
-            ThemeTokenKind.Radius -> Unit
             ThemeTokenKind.Image -> {
                 val imagePath = field.get(tokens) as? String
                 ImageTrailing(
@@ -456,7 +417,7 @@ private fun ColorTrailing(hex: String?, onClick: () -> Unit) {
 private fun NumberTrailing(value: Int?, onStep: (Int) -> Unit, onClickValue: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
         IconButton(onClick = { onStep(-1) }, modifier = Modifier.size(StepButtonSize)) {
-            Icon(Icons.Outlined.Remove, "minus", modifier = Modifier.size(16.dp))
+            Icon(MsIcons.Remove, "minus", modifier = Modifier.size(16.dp))
         }
         Box(
             Modifier.width(44.dp).clip(MaterialTheme.shapes.small).clickable(onClick = onClickValue)
@@ -470,7 +431,7 @@ private fun NumberTrailing(value: Int?, onStep: (Int) -> Unit, onClickValue: () 
             )
         }
         IconButton(onClick = { onStep(1) }, modifier = Modifier.size(StepButtonSize)) {
-            Icon(Icons.Outlined.Add, "plus", modifier = Modifier.size(16.dp))
+            Icon(MsIcons.Add, "plus", modifier = Modifier.size(16.dp))
         }
     }
 }
@@ -491,7 +452,7 @@ private fun ValueTrailing(text: String, onClick: () -> Unit) {
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.widthIn(max = TrailingValueMaxWidth),
         )
-        Icon(Icons.Outlined.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(TrailingArrowSize))
+        Icon(MsIcons.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(TrailingArrowSize))
     }
 }
 
@@ -508,112 +469,11 @@ private fun ImageTrailing(
         if (hasImage) {
             IconButton(onClick = onClear, modifier = Modifier.size(StepButtonSize)) {
                 Icon(
-                    Icons.Outlined.Close,
+                    MsIcons.Close,
                     stringResource(R.string.clear),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(TrailingArrowSize),
                 )
-            }
-        }
-    }
-}
-
-/** 圆角三档：方形 0f / 圆角 0.5f / 全圆 1f，与 ComposeShapes.appRadius 的映射一致 */
-private data class CornerOption(val ratio: Float, val labelRes: Int, val cornerPercent: Int)
-
-private val cornerOptions = listOf(
-    CornerOption(0f, R.string.theme_corner_square, 0),
-    CornerOption(0.5f, R.string.theme_corner_rounded, 25),
-    CornerOption(1f, R.string.theme_corner_full, 50),
-)
-
-/**
- * 圆角档位选择：与设计稿一致——三张铺满宽度的卡片纵向排列（方形 / 圆角 / 全圆），
- * 每张卡左侧是档位标题，下方是一组示意色块（主按钮 + 次级块），色块圆角随档位变化。
- * 选中项用 M3 的 primaryContainer 容器色 + 右上 Check 标示，未选中用 surfaceContainerLow + 描边。
- */
-@Composable
-private fun RadiusDropdown(currentRatio: Float?, onSelect: (Float?) -> Unit) {
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(AppSpacing.sm),
-    ) {
-        cornerOptions.forEach { option ->
-            val selected = currentRatio != null &&
-                kotlin.math.abs(currentRatio - option.ratio) < 0.01f
-            val container = if (selected) {
-                MaterialTheme.colorScheme.primaryContainer
-            } else {
-                MaterialTheme.colorScheme.surfaceContainerLow
-            }
-            val borderColor = if (selected) {
-                MaterialTheme.colorScheme.primary
-            } else {
-                MaterialTheme.colorScheme.outlineVariant
-            }
-            val titleColor = if (selected) {
-                MaterialTheme.colorScheme.onPrimaryContainer
-            } else {
-                MaterialTheme.colorScheme.onSurface
-            }
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(AppSpacing.md))
-                    .background(container)
-                    .border(1.dp, borderColor, RoundedCornerShape(AppSpacing.md))
-                    .clickable { onSelect(option.ratio) },
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(AppSpacing.md),
-                ) {
-                    Text(
-                        text = stringResource(option.labelRes),
-                        style = MaterialTheme.typography.titleSmall,
-                        color = titleColor,
-                    )
-                    Spacer(Modifier.height(AppSpacing.sm))
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
-                    ) {
-                        // 主按钮示意：深紫实色，圆角随档位从直角到胶囊变化
-                        Box(
-                            modifier = Modifier
-                                .size(width = 72.dp, height = 28.dp)
-                                .clip(RoundedCornerShape(option.cornerPercent))
-                                .background(MaterialTheme.colorScheme.primary),
-                        )
-                        // 次级块示意：淡紫实色，圆角同步档位
-                        Box(
-                            modifier = Modifier
-                                .size(28.dp)
-                                .clip(RoundedCornerShape(option.cornerPercent))
-                                .background(MaterialTheme.colorScheme.primaryContainer),
-                        )
-                        // 末位块示意：灰色描边，圆角同步档位
-                        Box(
-                            modifier = Modifier
-                                .size(28.dp)
-                                .clip(RoundedCornerShape(option.cornerPercent))
-                                .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(option.cornerPercent))
-                                .background(MaterialTheme.colorScheme.surfaceContainerHigh),
-                        )
-                    }
-                }
-                if (selected) {
-                    Icon(
-                        imageVector = Icons.Outlined.Check,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier
-                            .align(Alignment.TopEnd)
-                            .padding(AppSpacing.md)
-                            .size(20.dp),
-                    )
-                }
             }
         }
     }

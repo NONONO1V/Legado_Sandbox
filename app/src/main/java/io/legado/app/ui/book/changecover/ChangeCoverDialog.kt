@@ -1,6 +1,5 @@
 package io.legado.app.ui.book.changecover
 
-import io.legado.app.ui.theme.appRadius
 import android.os.Bundle
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -45,24 +44,20 @@ import io.legado.app.ui.shwidget.setupFragmentDialogWindow
 import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.AppBookCover
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.first
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CheckBoxOutlineBlank
-import androidx.compose.material.icons.outlined.FolderOpen
-import androidx.compose.material.icons.outlined.PlayArrow
-import androidx.compose.material.icons.outlined.Refresh
 
 private const val DialogWidthFraction = 0.95f
 private const val DialogHeightFraction = 0.9f
@@ -152,11 +147,11 @@ class ChangeCoverDialog() : BaseComposeDialogFragment() {
             title = stringResource(R.string.change_cover_source),
             titleActions = {
                 if (searchState == 1) {
-                    CircularProgressIndicator(modifier = Modifier.size(20.dp))
+                    AppLoadingIndicator(modifier = Modifier.size(20.dp))
                 }
                 Box {
                     IconButton(onClick = { groupMenuExpanded = true }) {
-                        Icon(imageVector = Icons.Outlined.FolderOpen, contentDescription = stringResource(R.string.group))
+                        Icon(imageVector = MsIcons.FolderOpen, contentDescription = stringResource(R.string.group))
                     }
                     DropdownMenu(expanded = groupMenuExpanded, onDismissRequest = { groupMenuExpanded = false }) {
                         DropdownMenuItem(text = { Text(stringResource(R.string.all_source)) }, leadingIcon = { RadioButton(selected = searchGroup.isEmpty(), onClick = {}) }, onClick = {
@@ -176,9 +171,9 @@ class ChangeCoverDialog() : BaseComposeDialogFragment() {
                 IconButton(onClick = { viewModel.startOrStopSearch() }) {
                     Icon(
                         imageVector = when (searchState) {
-                            1 -> Icons.Outlined.CheckBoxOutlineBlank
-                            2 -> Icons.Outlined.PlayArrow
-                            else -> Icons.Outlined.Refresh
+                            1 -> MsIcons.CheckBoxOutlineBlank
+                            2 -> MsIcons.PlayArrow
+                            else -> MsIcons.Refresh
                         },
                         contentDescription = stringResource(
                             when (searchState) {
@@ -226,7 +221,7 @@ private fun CoverItem(book: SearchBook, onClick: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),

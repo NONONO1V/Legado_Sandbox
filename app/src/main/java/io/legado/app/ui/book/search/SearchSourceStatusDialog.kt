@@ -6,7 +6,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import io.legado.app.ui.theme.pageWarningColor
 import io.legado.app.ui.theme.pageSuccessColor
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -45,6 +44,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.ui.unit.dp
 
 /**
  * 各书源的搜索状态清单（等待 / 运行中 / 成功 / 空结果 / 失败 + 耗时 + 报错详情）。
@@ -201,7 +201,7 @@ private fun StatusRow(
                 style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
                 modifier = Modifier
                     .weight(1f)
-                    .clip(RoundedCornerShape(appRadius()))
+                    .clip(RoundedCornerShape(12.dp))
                     .clickable(
                         interactionSource = null,
                         indication = ripple(color = MaterialTheme.colorScheme.onSurface),

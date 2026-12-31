@@ -9,7 +9,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -45,6 +44,7 @@ import io.legado.app.ui.shwidget.SelectActionBar
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.AppSearchBar
 import io.legado.app.ui.widget.components.dragSelect
 import io.legado.app.ui.widget.components.navigationBarBottomInset
@@ -58,17 +58,10 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.CheckBox
-import androidx.compose.material.icons.outlined.CheckBoxOutlineBlank
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.DragIndicator
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.foundation.background
+import androidx.compose.ui.unit.dp
 
 /**
  * 列表行模型：**所有字段都参与 equals**（普通 data class）。
@@ -192,16 +185,16 @@ fun TxtTocRuleScreen(
                     title = { Text(text = stringResource(R.string.txt_toc_rule), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                     navigationIcon = {
                         IconButton(onClick = onBackClick) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                            Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                         }
                     },
                     actions = {
                         IconButton(onClick = onAddClick) {
-                            Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.add))
+                            Icon(imageVector = MsIcons.Add, contentDescription = stringResource(R.string.add))
                         }
                         Box {
                             IconButton(onClick = { menuExpanded = true }) {
-                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                                Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more))
                             }
                             DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
                                 DropdownMenuItem(text = { Text(text = stringResource(R.string.import_local)) }, onClick = {
@@ -396,7 +389,7 @@ private fun TxtTocRuleItem(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (canDrag) {
-            Icon(imageVector = Icons.Outlined.DragIndicator, contentDescription = null, modifier = dragModifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(imageVector = MsIcons.DragIndicator, contentDescription = null, modifier = dragModifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(modifier = Modifier.width(AppSpacing.sm))
         }
         // 勾选框与名称同一片点击区：点哪都能切换选中。
@@ -404,9 +397,9 @@ private fun TxtTocRuleItem(
         Row(
             modifier = Modifier
                 .weight(1f)
-                // 按下态走自绘反馈并裁成全局圆角：M3 默认 indication 是直角色块，
+                // 按下态走自绘反馈并裁成圆角：M3 默认 indication 是直角色块，
                 // 与 M3 圆角口径不符。选中态仍由左侧 Square/SquareCheck 表达
-                .clip(RoundedCornerShape(appRadius()))
+                .clip(RoundedCornerShape(12.dp))
                 .clickable(
                     interactionSource = null,
                     indication = ripple(color = MaterialTheme.colorScheme.onSurface),
@@ -416,7 +409,7 @@ private fun TxtTocRuleItem(
                 .padding(vertical = AppSpacing.sm),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(imageVector = if (selected) Icons.Outlined.CheckBox else Icons.Outlined.CheckBoxOutlineBlank, contentDescription = null, tint = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(imageVector = if (selected) MsIcons.CheckBox else MsIcons.CheckBoxOutlineBlank, contentDescription = null, tint = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(modifier = Modifier.width(AppSpacing.sm))
             Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
@@ -448,11 +441,11 @@ private fun TxtTocRuleItem(
         // 紧挨着时开关到铅笔只有 6dp，比铅笔到「更多」的 12dp 明显更挤
         Spacer(modifier = Modifier.width(AppSpacing.sm))
         IconButton(onClick = onEdit) {
-            Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.edit))
+            Icon(imageVector = MsIcons.Edit, contentDescription = stringResource(R.string.edit))
         }
         Box {
             IconButton(onClick = { itemMenuExpanded = true }) {
-                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu))
+                Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more_menu))
             }
             DropdownMenu(expanded = itemMenuExpanded, onDismissRequest = { itemMenuExpanded = false }) {
                 DropdownMenuItem(text = { Text(text = stringResource(R.string.to_top)) }, onClick = {

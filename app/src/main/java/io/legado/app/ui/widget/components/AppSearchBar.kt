@@ -1,41 +1,44 @@
 package io.legado.app.ui.widget.components
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import io.legado.app.R
-import io.legado.app.constant.PreferKey
 import io.legado.app.ui.theme.LegadoTheme
-import io.legado.app.ui.theme.appRadius
-import io.legado.app.utils.getPrefBoolean
-import splitties.init.appCtx
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Search
+import io.legado.app.ui.theme.MsIcons
 
 /**
  * 通用搜索栏（theme-styles.md §14.2 脚手架项）
  *
- * 收敛各页面重复的搜索框实现。M3 Filled TextField 形态：
- * - 56dp 高、全圆角、`surfaceContainerHigh` 容器、无底部指示线
- * - 左侧搜索图标 + 占位文字，右侧可选清除按钮
+ * 收敛各页面重复的搜索框实现。轻量入口形态（参考 TiebaLite）：
+ * - 外层 [Surface]：`MaterialTheme.shapes.small` 圆角 + `tonalElevation = 6.dp` 色调浮起
+ * - 内层 [BasicTextField]：`bodyMedium` 字号、20dp 搜索图标、水平 16dp 内边距，最小高度 48dp
+ * - 清除 / 提交按钮由 [AnimatedVisibility] 按输入状态渐显，不再固定占位
  * - 对外 API 稳定，供各 Feature 复用（structure.md §6：跨 Feature 组件提升至 ui/widget/components/）
  *
  * ## 外边距由本组件自己负责，调用方不要再补
@@ -47,18 +50,15 @@ import androidx.compose.material.icons.outlined.Search
  * ## 主题兼容说明
  *
  * 旧的 `searchFieldBackground` / `searchFieldBorder` 槽位仍保留在主题数据层（导入/导出兼容用），
- * 但本组件不再读取——统一走 M3 `surfaceContainerHigh`，让搜索框跟随动态配色，
+ * 但本组件不再读取——统一走 M3 `Surface`，让搜索框跟随动态配色，
  * 而不是主题里那份独立的色槽。
- *
- * 圆角由 `searchFieldFollowRadius` 决定：开启时跟随全局 [appRadius]（方形 / 12dp / 全圆），
- * 关闭时固定 20dp 胶囊形。该开关切换会重建 Activity，故这里一次性读取即可。
  *
  * @param query 当前输入
  * @param onQueryChange 输入变化回调
  * @param hint 占位提示（必须已资源化）
  * @param showClearButton 是否显示右侧清除按钮
  * @param onClear 点击清除按钮回调（null 时不渲染；默认为清空 query）
- * @param onSearch 键盘「搜索」动作回调；null 时按键无副作用（绝大多数页面是边输边筛）
+ * @param onSearch 键盘「搜索」动作与右侧提交按钮回调；null 时不显示提交按钮，按键无副作用（多数页面边输边筛）
  * @param focusRequester 需要代码主动聚焦时传入（如全文搜索页打开即聚焦输入框），内部只挂不请求
  * @param modifier Modifier
  */
@@ -74,50 +74,106 @@ fun AppSearchBar(
     focusRequester: FocusRequester? = null,
 ) {
     val colors = MaterialTheme.colorScheme
-    // 关闭时固定 20dp 胶囊；开启时跟随全局圆角档（0 / 12 / 20dp）
-    val followRadius = appCtx.getPrefBoolean(PreferKey.searchFieldFollowRadius, false)
-    val shape = RoundedCornerShape(if (followRadius) appRadius() else 20.dp)
-    TextField(
-        value = query,
-        onValueChange = onQueryChange,
+    val typography = MaterialTheme.typography
+    val showClear = showClearButton && query.isNotEmpty() && onClear != null
+    val showSubmit = onSearch != null && query.isNotEmpty()
+
+    Surface(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp)
-            .then(
-                if (focusRequester != null) {
-                    Modifier.focusRequester(focusRequester)
-                } else {
-                    Modifier
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        shape = MaterialTheme.shapes.small,
+        tonalElevation = 6.dp,
+    ) {
+        Row(
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .padding(horizontal = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                imageVector = MsIcons.Search,
+                contentDescription = null,
+                modifier = Modifier.size(20.dp),
+                tint = colors.onSurfaceVariant,
+            )
+            BasicTextField(
+                value = query,
+                onValueChange = onQueryChange,
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(start = 16.dp)
+                    .then(
+                        if (focusRequester != null) {
+                            Modifier.focusRequester(focusRequester)
+                        } else {
+                            Modifier
+                        },
+                    ),
+                singleLine = true,
+                textStyle = typography.bodyMedium.copy(color = colors.onSurface),
+                cursorBrush = SolidColor(colors.primary),
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                keyboardActions = KeyboardActions(onSearch = { onSearch?.invoke() }),
+                decorationBox = { innerTextField ->
+                    Box(contentAlignment = Alignment.CenterStart) {
+                        if (query.isEmpty()) {
+                            Text(
+                                text = hint,
+                                style = typography.bodyMedium,
+                                color = colors.onSurfaceVariant,
+                            )
+                        }
+                        innerTextField()
+                    }
                 },
-            ),
-        shape = shape,
-        singleLine = true,
-        placeholder = {
-            Text(text = hint, style = MaterialTheme.typography.bodyLarge)
-        },
-        leadingIcon = {
-            Icon(imageVector = Icons.Outlined.Search, contentDescription = null)
-        },
-        trailingIcon = {
-            if (showClearButton && query.isNotEmpty() && onClear != null) {
-                IconButton(onClick = onClear) {
-                    Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.clear))
+            )
+            AnimatedVisibility(visible = showClear) {
+                SearchBarActionButton(
+                    onClick = { onClear?.invoke() },
+                    modifier = Modifier.padding(start = 16.dp),
+                ) {
+                    Icon(
+                        imageVector = MsIcons.Close,
+                        contentDescription = stringResource(R.string.clear),
+                        modifier = Modifier.size(20.dp),
+                        tint = colors.onSurfaceVariant,
+                    )
                 }
             }
-        },
-        textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.onSurface),
-        colors = TextFieldDefaults.colors(
-            focusedContainerColor = colors.surfaceContainerHigh,
-            unfocusedContainerColor = colors.surfaceContainerHigh,
-            disabledContainerColor = colors.surfaceContainerHigh,
-            focusedIndicatorColor = Color.Transparent,
-            unfocusedIndicatorColor = Color.Transparent,
-            disabledIndicatorColor = Color.Transparent,
-            errorIndicatorColor = Color.Transparent,
-        ),
-        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-        keyboardActions = KeyboardActions(onSearch = { onSearch?.invoke() }),
-    )
+            AnimatedVisibility(visible = showSubmit) {
+                SearchBarActionButton(
+                    onClick = { onSearch?.invoke() },
+                    modifier = Modifier.padding(start = 16.dp),
+                ) {
+                    Icon(
+                        imageVector = MsIcons.Search,
+                        contentDescription = stringResource(R.string.search),
+                        modifier = Modifier.size(20.dp),
+                        tint = colors.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** 搜索栏内的条件图标按钮：32dp 点击区、圆形水波纹，保持整体紧凑 */
+@Composable
+private fun SearchBarActionButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    Box(
+        modifier = modifier
+            .size(32.dp)
+            .clip(CircleShape)
+            .clickable(role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        content()
+    }
 }
 
 // ── 预览（§10.1 强制）────────────────────────────────────────

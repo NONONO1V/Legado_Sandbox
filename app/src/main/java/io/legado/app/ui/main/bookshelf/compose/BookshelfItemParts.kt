@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -42,6 +41,7 @@ import androidx.compose.ui.unit.sp
 import io.legado.app.help.book.BookTagMatcher
 import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 
 /** 条目文字字号：对齐原 item_bookshelf_* 布局，避免换风格时观感漂移 */
 internal const val SHELF_TITLE_TEXT_SIZE = 16
@@ -136,10 +136,9 @@ internal fun BookshelfItemStatus(
 ) {
     val colorScheme = MaterialTheme.colorScheme
     if (bookItem.isUpdating) {
-        CircularProgressIndicator(
+        AppLoadingIndicator(
             modifier = modifier.size(loadingSize),
             color = colorScheme.primary,
-            strokeWidth = 2.dp,
         )
         return
     }
@@ -218,7 +217,7 @@ internal fun BookshelfMetaLine(
     }
 }
 
-/** metadata 行首图标：Lucide 矢量图，着色取次要文字色 */
+/** metadata 行首图标：`MsIcons.*` 矢量图，着色取次要文字色 */
 @Composable
 internal fun BookshelfMetaIcon(
     modifier: Modifier = Modifier,

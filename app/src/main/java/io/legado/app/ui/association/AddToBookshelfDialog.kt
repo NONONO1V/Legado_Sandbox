@@ -32,10 +32,10 @@ import io.legado.app.utils.NetworkUtils
 import io.legado.app.utils.fromJsonObject
 import io.legado.app.utils.startActivity
 import io.legado.app.utils.toastOnUi
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.withContext
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 
@@ -145,7 +145,7 @@ class AddToBookshelfDialog() : BaseComposeDialogFragment() {
                         .heightIn(min = 96.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    CircularProgressIndicator()
+                    AppLoadingIndicator()
                 }
                 Text(
                     text = stringResource(R.string.loading),

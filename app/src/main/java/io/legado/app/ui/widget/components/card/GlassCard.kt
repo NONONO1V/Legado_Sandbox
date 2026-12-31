@@ -1,5 +1,4 @@
 package io.legado.app.ui.widget.components.card
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.material3.ripple
 
 import androidx.compose.foundation.background
@@ -26,7 +25,7 @@ import androidx.compose.material3.MaterialTheme
  * 阴影、圆角、可点击都要另外绕；这里四个维度都是调用方的显式参数，
  * 直接拼 modifier 链更直观，也不必为了一个容器引入 material3。
  *
- * 圆角默认取 `appRadius()`（主题没单独给卡片圆角时跟随全局 `appRadius()`）；
+ * 圆角默认取 `12.dp`（主题没单独给卡片圆角时跟随全局 `12.dp`）；
  * 2026-11-15 已移除首页瀑布项、按钮组、发现分类弹窗的
  * `8.dp` / `8.dp` / `12.dp` 硬编码覆盖，调用方不要再写死圆角。
  *
@@ -43,7 +42,7 @@ fun GlassCard(
     modifier: Modifier = Modifier,
     containerColor: Color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
     contentColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
-    cornerRadius: Dp = appRadius(),
+    cornerRadius: Dp = 12.dp,
     elevation: Dp = 0.dp,
     onClick: (() -> Unit)? = null,
     content: @Composable () -> Unit,

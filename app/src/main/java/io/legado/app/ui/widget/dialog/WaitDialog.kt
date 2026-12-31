@@ -22,8 +22,8 @@ import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.Surface
@@ -87,7 +87,7 @@ private fun WaitDialogContent(message: String) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(AppSpacing.md),
             ) {
-                CircularProgressIndicator(modifier = Modifier.size(AppIcons.lg))
+                AppLoadingIndicator(modifier = Modifier.size(AppIcons.lg))
                 Text(
                     text = message.ifEmpty { loadingText },
                     style = MaterialTheme.typography.bodyMedium.copy(

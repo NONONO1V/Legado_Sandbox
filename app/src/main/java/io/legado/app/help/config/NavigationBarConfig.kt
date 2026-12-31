@@ -61,9 +61,9 @@ data class NavigationBarConfig(
 ) {
 
     /**
-     * 底栏导航项元数据：key 用于自定义图标的存储与 lucide 映射，menuId 是页面标识
+     * 底栏导航项元数据：key 用于自定义图标的存储与默认图标映射，menuId 是页面标识
      * （[io.legado.app.ui.main.MainPage] 与底栏共用）。菜单资源已随 Compose 重写删除，
-     * 这里不再持有图标资源——没有自定义图标时由调用方按 [key] 画同义的 lucide 矢量。
+     * 这里不再持有图标资源——没有自定义图标时由调用方按 [key] 画同义的 `MsIcons.*` 矢量。
      */
     data class NavItem(
         val key: String,
@@ -395,8 +395,8 @@ data class NavigationBarConfig(
          * 仅取自定义图标；没有则返回 null。
          *
          * 底栏（[io.legado.app.ui.main.MainBottomBar]）与设置页的图标预览都走这里：
-         * 拿到 null 时由调用方按 [NavItem.key] 画同义的 lucide 矢量图标，不再经 Drawable
-         * 通道。若这里回退内置图标，lucide 分支永远走不到（调用方只会看到非 null 的位图），
+         * 拿到 null 时由调用方按 [NavItem.key] 画同义的 `MsIcons.*` 矢量图标，不再经 Drawable
+         * 通道。若这里回退内置图标，`MsIcons.*` 分支永远走不到（调用方只会看到非 null 的位图），
          * 预览与底栏也就失去了同一口径。
          *
          * 自定义图标仍保留墨水屏灰阶（[withEInkGrayscale]）。

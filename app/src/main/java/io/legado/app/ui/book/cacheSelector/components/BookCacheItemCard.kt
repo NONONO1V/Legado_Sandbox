@@ -37,7 +37,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import io.legado.app.ui.theme.AppSpacing
 import androidx.compose.material3.ripple
-import io.legado.app.ui.theme.appRadius
 
 @OptIn(ExperimentalGlideComposeApi::class)
 @Composable
@@ -58,7 +57,7 @@ fun BookCacheItemCard(
         modifier = Modifier
             .padding(horizontal = 16.dp)
             .fillMaxWidth()
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = { onToggleSelect() }),
         colors = CardDefaults.cardColors(
             containerColor = if (item.isSelected) {

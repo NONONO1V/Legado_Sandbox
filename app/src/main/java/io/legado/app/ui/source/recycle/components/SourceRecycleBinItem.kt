@@ -32,10 +32,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Restore
+import io.legado.app.ui.theme.MsIcons
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -146,7 +143,7 @@ fun SourceRecycleBinItem(
             Box {
                 IconButton(onClick = onMenuOpen) {
                     Icon(
-                        imageVector = Icons.Outlined.MoreVert,
+                        imageVector = MsIcons.MoreVert,
                         contentDescription = stringResource(R.string.more),
                     )
                 }
@@ -154,14 +151,14 @@ fun SourceRecycleBinItem(
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.restore)) },
                         leadingIcon = {
-                            Icon(imageVector = Icons.Outlined.Restore, contentDescription = null)
+                            Icon(imageVector = MsIcons.History, contentDescription = null)
                         },
                         onClick = onRestoreClick,
                     )
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.delete_forever)) },
                         leadingIcon = {
-                            Icon(imageVector = Icons.Outlined.Delete, contentDescription = null)
+                            Icon(imageVector = MsIcons.Delete, contentDescription = null)
                         },
                         onClick = onDeleteClick,
                         colors = MenuDefaults.itemColors(

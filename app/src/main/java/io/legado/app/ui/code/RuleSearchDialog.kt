@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material3.ExperimentalMaterial3Api
 
 import androidx.compose.ui.text.style.TextAlign
-import io.legado.app.ui.theme.appRadius
 import android.os.Bundle
 import android.view.ViewGroup
 import androidx.compose.foundation.background
@@ -45,6 +44,7 @@ import androidx.compose.material3.ripple
 import io.legado.app.ui.shwidget.highlightQuery
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.setLayout
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -55,13 +55,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Code
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.SearchOff
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -181,7 +174,7 @@ private fun RuleSearchContent(
             title = { Text(text = stringResource(R.string.rule_search_title), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
             navigationIcon = {
                 IconButton(onClick = onDismiss) {
-                    Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                    Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.close))
                 }
             },
         )
@@ -197,13 +190,13 @@ private fun RuleSearchContent(
                     bottom = AppSpacing.xs,
                 ),
             leadingIcon = {
-                Icon(imageVector = Icons.Outlined.Search, contentDescription = null, modifier = Modifier.size(16.dp))
+                Icon(imageVector = MsIcons.Search, contentDescription = null, modifier = Modifier.size(16.dp))
             },
             trailingIcon = {
                 // 占用槽位恒定，只在有输入时画清除按钮，避免输入框宽度跳动
                 if (query.isNotEmpty()) {
                     IconButton(onClick = { query = "" }) {
-                        Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close), modifier = Modifier.size(14.dp))
+                        Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.close), modifier = Modifier.size(14.dp))
                     }
                 }
             },
@@ -217,14 +210,14 @@ private fun RuleSearchContent(
                 (rows.isEmpty() && resultKey != query.trim()) -> EmptyHint(
                 title = stringResource(R.string.rule_search_initial_title),
                 desc = stringResource(R.string.rule_search_initial_desc),
-                icon = Icons.Outlined.Search,
+                icon = MsIcons.Search,
                 modifier = Modifier.weight(1f),
             )
 
             rows.isEmpty() -> EmptyHint(
                 title = stringResource(R.string.search_empty_title),
                 desc = stringResource(R.string.search_empty_desc),
-                icon = Icons.Outlined.SearchOff,
+                icon = MsIcons.SearchOff,
                 modifier = Modifier.weight(1f),
             )
 
@@ -314,13 +307,13 @@ private fun GroupHeader(
             }
         },
         leadingContent = {
-            Icon(imageVector = Icons.Outlined.Folder, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
+            Icon(imageVector = MsIcons.Folder, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
         },
         trailingContent = {
-            Icon(imageVector = Icons.Outlined.ExpandMore, contentDescription = null, modifier = Modifier.rotate(if (expanded) 180f else 0f).size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(imageVector = MsIcons.ExpandMore, contentDescription = null, modifier = Modifier.rotate(if (expanded) 180f else 0f).size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         },
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = onClick),
+        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = onClick),
     )
 }
 
@@ -334,7 +327,7 @@ private fun ResultRow(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),
@@ -344,7 +337,7 @@ private fun ResultRow(
             .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.sm),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(imageVector = Icons.Outlined.Code, contentDescription = null, modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(imageVector = MsIcons.Code, contentDescription = null, modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(modifier = Modifier.width(AppSpacing.xs))
             Text(
                 text = row.item.fieldName,

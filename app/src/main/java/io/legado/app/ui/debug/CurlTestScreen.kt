@@ -4,6 +4,7 @@ package io.legado.app.ui.debug
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.theme.pageSuccessColor
 import io.legado.app.ui.theme.pageWarningColor
 
@@ -39,28 +40,19 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.material3.DropdownMenu
 import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Code
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Description
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.foundation.layout.width
 
@@ -133,7 +125,7 @@ fun CurlTestScreen(
                 title = { Text(text = stringResource(R.string.debug_curl_test), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
-                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },
                 actions = {
@@ -145,7 +137,7 @@ fun CurlTestScreen(
                             context.toastOnUi(R.string.debug_clipboard_empty)
                         }
                     }) {
-                        Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = stringResource(R.string.paste), modifier = Modifier.size(20.dp))
+                        Icon(imageVector = MsIcons.ContentCopy, contentDescription = stringResource(R.string.paste), modifier = Modifier.size(20.dp))
                     }
                     IconButton(onClick = {
                         curlCommand = ""
@@ -157,7 +149,7 @@ fun CurlTestScreen(
                         responseHeaders = ""
                         responseBody = ""
                     }) {
-                        Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.clear), modifier = Modifier.size(20.dp))
+                        Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.clear), modifier = Modifier.size(20.dp))
                     }
                 },
             )
@@ -255,7 +247,7 @@ fun CurlTestScreen(
                                 enabled = !isLoading,
                             ) {
                                 if (isLoading) {
-                                    CircularProgressIndicator(modifier = Modifier.size(20.dp), color = MaterialTheme.colorScheme.onPrimary)
+                                    AppLoadingIndicator(modifier = Modifier.size(20.dp), color = MaterialTheme.colorScheme.onPrimary)
                                 }
                                 Text(text = stringResource(R.string.debug_execute))
                             }
@@ -271,7 +263,7 @@ fun CurlTestScreen(
                                     showParsedDialog = true
                                 },
                             ) {
-                                Icon(imageVector = Icons.Outlined.Visibility, contentDescription = null, modifier = Modifier.size(20.dp))
+                                Icon(imageVector = MsIcons.Visibility, contentDescription = null, modifier = Modifier.size(20.dp))
                                 Spacer(modifier = Modifier.width(AppSpacing.xs))
                                 Text(text = stringResource(R.string.debug_curl_preview), maxLines = 1)
                             }
@@ -301,7 +293,7 @@ fun CurlTestScreen(
                                     ),
                                 )
                                 IconButton(onClick = { showResponseHeadersDialog = true }) {
-                                    Icon(imageVector = Icons.Outlined.Info, contentDescription = "查看响应头", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Icon(imageVector = MsIcons.Info, contentDescription = "查看响应头", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                             }
 
@@ -355,21 +347,21 @@ fun CurlTestScreen(
                                 )
                                 Box {
                                     IconButton(onClick = { expanded = true }) {
-                                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = "更多", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                        Icon(imageVector = MsIcons.MoreVert, contentDescription = "更多", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                                     }
                                     DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                                         DropdownMenuItem(text = { Text(stringResource(R.string.debug_copy)) }, leadingIcon = {
-                                            Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
+                                            Icon(imageVector = MsIcons.ContentCopy, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
                                         }, onClick = {
                                             context.sendToClip(responseBody)
                                         })
                                         DropdownMenuItem(text = { Text(stringResource(R.string.debug_format_json)) }, leadingIcon = {
-                                            Icon(imageVector = Icons.Outlined.Description, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
+                                            Icon(imageVector = MsIcons.Description, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
                                         }, onClick = {
                                             responseBody = tryFormatJson(responseBody)
                                         })
                                         DropdownMenuItem(text = { Text(stringResource(R.string.debug_view_source)) }, leadingIcon = {
-                                            Icon(imageVector = Icons.Outlined.Code, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
+                                            Icon(imageVector = MsIcons.Code, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
                                         }, onClick = {
                                             val intent = android.content.Intent(context, io.legado.app.ui.code.CodeEditActivity::class.java).apply {
                                                 io.legado.app.ui.code.CodeEditLauncher.putText(this, responseBody)

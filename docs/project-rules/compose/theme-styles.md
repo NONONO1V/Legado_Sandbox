@@ -21,7 +21,7 @@
 ### 7.2 魔法数字
 
 - **尺寸令牌**：dimens 集中定义在 `ui/theme/AppDimens.kt`（`AppDimens`），间距用 `AppSpacing`（4dp 栅格：xxs 2 / xs 4 / sm 8 / md 12 / lg 16 / xl 20 / xxl 24 / xxxl 32）。禁止在 Composable 体内裸写 `16.dp` / `12.dp` 这类魔法数字；新增尺寸先补令牌。
-- **圆角**：取 `MaterialTheme.shapes`（`extraSmall` / `small` / `medium` / `large`），由 `rememberAppShapes()` 派生三档——方形 `0.dp` / 圆角 `12.dp` / 全圆 `20.dp`。需要与 XML 侧同源时走 `ComposeShapes.kt` 的 `composePanelShape()` / `composeActionShape()`；不再散落圆角常量。
+- **圆角**：取 `MaterialTheme.shapes`（`extraSmall` / `small` / `medium` / `large`，M3 默认标度）。不再提供全局圆角设置或 `MaterialTheme.shapes` 覆盖；需要与 XML 侧同源时走 `ComposeShapes.kt` 的 `composePanelShape()` / `composeActionShape()`。
 - **动画参数**：时长与曲线只取 `M3Motion`（见 §7.6），禁止调用点随手 `tween(200, ...)`。
 - **图标尺寸**：`AppIcons` 三档——`sm` 16dp（行内小图标、输入框前后缀）/ `md` 20dp（列表项前后缀、顶栏图标）/ `lg` 24dp（底栏、独立操作、卡片内大图标），线宽 `strokeWidth` 2dp。禁止裸写 `size = 18.dp`。
 
@@ -84,7 +84,7 @@ Text(stringResource(R.string.theme_copied, theme.name))
 #### 7.6.4 系统"减少动态效果"（强制）
 
 - 读 `Settings.Global.ANIMATION_SCALE`，经 `CompositionLocal`（`LocalAnimationScale`，Application 初始化读一次 + `ContentObserver` 监听）下发；`DisposableEffect` 里反注册 observer。
-- `scale < 0.5f` 时装饰性动画（shimmer、转圈、背景流动）时长归零直接 snap 到终态；功能性动画（页面进出场）保留。
+- `scale < 0.5f` 时装饰性动画（骨架呼吸、形变加载指示器、背景流动）时长归零直接 snap 到终态；功能性动画（页面进出场）保留。
 - **禁止** Composable 内直接读 `Settings.Global`（ContentResolver IPC 不能进 composition 热路径）。
 
 ### 7.7 顶栏（TopAppBar）统一规范

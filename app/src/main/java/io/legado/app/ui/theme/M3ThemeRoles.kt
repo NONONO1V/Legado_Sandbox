@@ -83,12 +83,11 @@ data class M3ThemeRoles(
     @SerializedName("tertiaryFixedDim") val tertiaryFixedDim: String? = null,
     @SerializedName("onTertiaryFixed") val onTertiaryFixed: String? = null,
     @SerializedName("onTertiaryFixedVariant") val onTertiaryFixedVariant: String? = null,
-    // ── 非颜色主题属性（壁纸、圆角、模糊）——不属于颜色体系，但随主题走 ──
+    // ── 非颜色主题属性（壁纸、模糊）——不属于颜色体系，但随主题走 ──
     @SerializedName("backgroundImagePath") val backgroundImagePath: String? = null,
     @SerializedName("backgroundImageFit") val backgroundImageFit: String? = null,
     @SerializedName("backgroundImageOpacity") val backgroundImageOpacity: Float? = null,
     @SerializedName("backgroundImageBlur") val backgroundImageBlur: Int? = null,
-    @SerializedName("themeRadius") val themeRadiusRatio: Float? = null,
 ) {
     /** 一份没有任何颜色、也没有壁纸的空角色集（主题包缺该模式时会出现） */
     val isEmpty: Boolean

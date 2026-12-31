@@ -29,6 +29,7 @@ import io.legado.app.ui.file.components.FileList
 import io.legado.app.ui.file.components.PathBreadcrumb
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.AppDimens
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.theme.pageTopBarBackground
 import io.legado.app.ui.theme.pageTopBarColors
 import io.legado.app.ui.widget.components.AppSearchBar
@@ -37,12 +38,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.Text
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.TopAppBarDefaults
 
 /**
@@ -109,12 +106,12 @@ fun FileManageScreen(
                     title = { Text(text = stringResource(R.string.file_manage), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                     navigationIcon = {
                         IconButton(onClick = onBackClick) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                            Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                         }
                     },
                     actions = {
                         IconButton(onClick = { viewModel.copyCurrentPath() }) {
-                            Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = stringResource(R.string.copy_current_path))
+                            Icon(imageVector = MsIcons.ContentCopy, contentDescription = stringResource(R.string.copy_current_path))
                         }
                     },
                 )
@@ -183,7 +180,7 @@ private fun EmptyMessage() {
         run {
             val emptyModifier: Modifier = Modifier
             val emptyIcon: (@Composable () -> Unit)? = {
-                Icon(imageVector = Icons.Outlined.FolderOpen, contentDescription = null, modifier = Modifier.size(AppDimens.emptyStateIconSize), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(imageVector = MsIcons.FolderOpen, contentDescription = null, modifier = Modifier.size(AppDimens.emptyStateIconSize), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             val emptyTitle: String? = stringResource(R.string.empty)
             val emptyDescription: String? = null

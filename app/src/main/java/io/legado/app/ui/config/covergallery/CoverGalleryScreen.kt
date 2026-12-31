@@ -55,6 +55,7 @@ import io.legado.app.ui.shwidget.ConfirmDialog
 import io.legado.app.ui.shwidget.TextInputDialog
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.theme.pageAccentColor
 import io.legado.app.ui.theme.pageCardContainerColor
 import io.legado.app.ui.theme.pageCardElevatedContainerColor
@@ -76,23 +77,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MenuDefaults
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.AddPhotoAlternate
-import androidx.compose.material.icons.outlined.Casino
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.DeleteSweep
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Image
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Help
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Star
-import androidx.compose.material.icons.outlined.Upload
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -251,7 +236,7 @@ fun CoverGalleryScreen(
                 title = { Text(text = stringResource(R.string.cover_gallery), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
-                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },
                 actions = {
@@ -263,10 +248,10 @@ fun CoverGalleryScreen(
                             allowExtensions = arrayOf("zip")
                         }
                     }) {
-                        Icon(imageVector = Icons.Outlined.Download, contentDescription = stringResource(R.string.import_zip))
+                        Icon(imageVector = MsIcons.Download, contentDescription = stringResource(R.string.import_zip))
                     }
                     IconButton(onClick = { showSearch = !showSearch }) {
-                        Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
+                        Icon(imageVector = MsIcons.Search, contentDescription = stringResource(R.string.search))
                     }
                     IconButton(onClick = {
                         editGroup = CoverGalleryGroupWithImages(
@@ -274,7 +259,7 @@ fun CoverGalleryScreen(
                             images = emptyList(),
                         )
                     }) {
-                        Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.add_group))
+                        Icon(imageVector = MsIcons.Add, contentDescription = stringResource(R.string.add_group))
                     }
                     IconButton(onClick = {
                         (context as? AppCompatActivity)?.showDialogFragment(
@@ -286,7 +271,7 @@ fun CoverGalleryScreen(
                             ),
                         )
                     }) {
-                        Icon(imageVector = Icons.Outlined.Help, contentDescription = stringResource(R.string.help))
+                        Icon(imageVector = MsIcons.Help, contentDescription = stringResource(R.string.help))
                     }
                 },
             )
@@ -414,7 +399,7 @@ private fun EmptyGallery(
 ) {
     Box(modifier = modifier, contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Icon(imageVector = Icons.Outlined.Image, contentDescription = null, modifier = Modifier.size(56.dp), tint = pageMutedIconTint())
+            Icon(imageVector = MsIcons.Image, contentDescription = null, modifier = Modifier.size(56.dp), tint = pageMutedIconTint())
             Spacer(modifier = Modifier.height(12.dp))
             Text(
                 text = stringResource(R.string.cover_gallery_empty),
@@ -428,7 +413,7 @@ private fun EmptyGallery(
                 onClick = onAddGroup,
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.Add,
+                    imageVector = MsIcons.Add,
                     contentDescription = null,
                     tint = LocalContentColor.current,
                 )
@@ -466,7 +451,7 @@ private fun CoverGalleryGroupCard(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Icon(imageVector = Icons.Outlined.Star, contentDescription = null, tint = if (group.isDefault) pageAccentColor() else pageMutedIconTint())
+                    Icon(imageVector = MsIcons.Star, contentDescription = null, tint = if (group.isDefault) pageAccentColor() else pageMutedIconTint())
                     Spacer(modifier = Modifier.width(8.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -500,11 +485,11 @@ private fun CoverGalleryGroupCard(
                         )
                     }
                     IconButton(onClick = onAddImage) {
-                        Icon(imageVector = Icons.Outlined.AddPhotoAlternate, contentDescription = stringResource(R.string.cover_gallery_add_image), tint = pageAccentColor())
+                        Icon(imageVector = MsIcons.AddPhotoAlternate, contentDescription = stringResource(R.string.cover_gallery_add_image), tint = pageAccentColor())
                     }
                     Box {
                         IconButton(onClick = { showMenu = true }) {
-                            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more), tint = pageMutedIconTint())
+                            Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more), tint = pageMutedIconTint())
                         }
                         // 下拉菜单内部自贴 eInkGrayscale，调用方不要再传 modifier
                         DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
@@ -519,26 +504,26 @@ private fun CoverGalleryGroupCard(
                                     ),
                                 )
                             }, leadingIcon = {
-                                Icon(imageVector = if (group.isDefault) Icons.Outlined.Close else Icons.Outlined.Check, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
+                                Icon(imageVector = if (group.isDefault) MsIcons.Close else MsIcons.Check, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
                             }, onClick = {
                                 if (group.isDefault) onUnsetDefault() else onSetDefault()
                             })
                             if (group.isDefault) {
                                 DropdownMenuItem(text = { Text(stringResource(R.string.cover_gallery_rerandomize)) }, leadingIcon = {
-                                    Icon(imageVector = Icons.Outlined.Casino, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
+                                    Icon(imageVector = MsIcons.Casino, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
                                 }, onClick = onRerandomize)
                             }
                             DropdownMenuItem(text = { Text(stringResource(R.string.cover_gallery_export_as_zip)) }, leadingIcon = {
-                                Icon(imageVector = Icons.Outlined.Upload, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
+                                Icon(imageVector = MsIcons.Upload, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
                             }, onClick = onExportZip)
                             DropdownMenuItem(text = { Text(stringResource(R.string.cover_gallery_upload_webdav)) }, leadingIcon = {
-                                Icon(imageVector = Icons.Outlined.Upload, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
+                                Icon(imageVector = MsIcons.Upload, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
                             }, onClick = onUploadZip)
                             DropdownMenuItem(text = { Text(stringResource(R.string.cover_gallery_rename)) }, leadingIcon = {
-                                Icon(imageVector = Icons.Outlined.Edit, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
+                                Icon(imageVector = MsIcons.Edit, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
                             }, onClick = onRename)
                             DropdownMenuItem(text = { Text(stringResource(R.string.cover_gallery_delete_group)) }, leadingIcon = {
-                                Icon(imageVector = Icons.Outlined.DeleteSweep, contentDescription = null, tint = MaterialTheme.colorScheme.error)
+                                Icon(imageVector = MsIcons.DeleteSweep, contentDescription = null, tint = MaterialTheme.colorScheme.error)
                             }, onClick = onDeleteGroup, colors = MenuDefaults.itemColors(textColor = MaterialTheme.colorScheme.error, leadingIconColor = MaterialTheme.colorScheme.error, trailingIconColor = MaterialTheme.colorScheme.error))
                         }
                     }
@@ -551,7 +536,7 @@ private fun CoverGalleryGroupCard(
                         onClick = onAddImage,
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.AddPhotoAlternate,
+                            imageVector = MsIcons.AddPhotoAlternate,
                             contentDescription = null,
                             tint = LocalContentColor.current,
                         )
@@ -606,7 +591,7 @@ private fun CoverImageThumb(
             contentAlignment = Alignment.Center,
         ) {
             IconButton(onClick = onDelete, modifier = Modifier.size(24.dp)) {
-                Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.cover_gallery_delete_image), modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurface)
+                Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.cover_gallery_delete_image), modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurface)
             }
         }
     }

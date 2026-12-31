@@ -67,7 +67,6 @@ import io.legado.app.help.config.ThemeConfig
 import io.legado.app.help.http.addHeaders
 import io.legado.app.help.http.newCallResponse
 import io.legado.app.help.http.okHttpClient
-import io.legado.app.lib.theme.ThemeStateStore
 import io.legado.app.model.analyzeRule.AnalyzeUrl
 import io.legado.app.ui.config.BottomNavItemsDialog
 import io.legado.app.ui.config.BubbleManageActivity
@@ -82,6 +81,7 @@ import io.legado.app.ui.config.compose.ConfigSettingsScreen
 import io.legado.app.ui.config.navbar.appearance.NavBarAppearanceSheet
 import io.legado.app.ui.config.theme.palette.ThemePaletteActivity
 import io.legado.app.ui.file.HandleFileContract
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.number.InputNumberDialog
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.UiFontConfig
@@ -110,11 +110,6 @@ import kotlinx.coroutines.launch
 import splitties.init.appCtx
 import java.io.File
 import java.io.FileOutputStream
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.DarkMode
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.LightMode
 
 /** 行尾当前启动器图标的预览尺寸 */
 private val LauncherIconPreviewSize = 28.dp
@@ -143,10 +138,6 @@ data class ThemeConfigUiState(
      * 仍然读得到，清掉或重选时才收敛成单文件。
      */
     val uiFonts: Map<UiFontRole, String> = emptyMap(),
-    /** 全局圆角覆盖档位（-1 表示跟随主题自身的 themeRadius） */
-    val themeRadius: Int = -1,
-    /** 搜索框是否跟随全局圆角（设置页开关；关闭时使用固定 20dp 胶囊形） */
-    val searchFieldFollowRadius: Boolean = false,
     val transparentStatusBar: Boolean = true,
     val immNavigationBar: Boolean = true,
     val enableEInk: Boolean = false,
@@ -239,18 +230,6 @@ private fun buildSections(showLauncherIcon: Boolean) = listOf(
                 key = "uiFontSettings",
                 titleRes = R.string.ui_font_settings,
                 summaryRes = R.string.ui_font_settings_summary,
-            ),
-            ConfigRow(
-                key = PreferKey.themeRadius,
-                titleRes = R.string.theme_radius,
-                summaryRes = R.string.theme_radius_s,
-                kind = ConfigRowKind.Select,
-            ),
-            ConfigRow(
-                key = PreferKey.searchFieldFollowRadius,
-                titleRes = R.string.theme_search_follow_radius,
-                summaryRes = R.string.theme_search_follow_radius_s,
-                kind = ConfigRowKind.Switch,
             ),
         ),
     ),
@@ -369,8 +348,6 @@ fun ThemeConfigScreen(onBack: () -> Unit) {
                 PreferKey.transparentStatusBar,
                 PreferKey.immNavigationBar,
                 PreferKey.bookshelfIconStyle,
-                PreferKey.themeRadius,
-                PreferKey.searchFieldFollowRadius,
                 -> recreateActivities()
 
                 PreferKey.enableEInk -> {
@@ -494,7 +471,6 @@ fun ThemeConfigScreen(onBack: () -> Unit) {
     val iconNames = stringArrayResource(R.array.icon_names).toList()
     val styleEntries = stringArrayResource(R.array.bookshelf_icon_style_entries).toList()
     val styleValues = stringArrayResource(R.array.bookshelf_icon_style_values).toList()
-    val radiusEntries = stringArrayResource(R.array.theme_radius_entries).toList()
     // 下拉菜单的展开状态提升到行级：点整行和点行尾控件都开同一个菜单
     var expandedChoice by remember { mutableStateOf<String?>(null) }
 
@@ -519,7 +495,7 @@ fun ThemeConfigScreen(onBack: () -> Unit) {
                     },
                 ) {
                     Icon(
-                        imageVector = if (isNight) Icons.Outlined.LightMode else Icons.Outlined.DarkMode,
+                        imageVector = if (isNight) MsIcons.LightMode else MsIcons.DarkMode,
                         contentDescription = stringResource(
                             if (isNight) R.string.day else R.string.night,
                         ),
@@ -531,9 +507,8 @@ fun ThemeConfigScreen(onBack: () -> Unit) {
                 sections = sections,
                 onRowClick = { key ->
                     when (key) {
-                        // 书架图标风格 / 全局圆角：行尾下拉单选，点整行直接展开下拉
+                        // 书架图标风格：行尾下拉单选，点整行直接展开下拉
                         PreferKey.bookshelfIconStyle,
-                        PreferKey.themeRadius,
                         -> expandedChoice = key
                         else -> openRow(key)
                     }
@@ -543,7 +518,6 @@ fun ThemeConfigScreen(onBack: () -> Unit) {
                         PreferKey.transparentStatusBar -> uiState.transparentStatusBar
                         PreferKey.immNavigationBar -> uiState.immNavigationBar
                         PreferKey.enableEInk -> uiState.enableEInk
-                        PreferKey.searchFieldFollowRadius -> uiState.searchFieldFollowRadius
                         else -> false
                     }
                 },
@@ -595,33 +569,6 @@ fun ThemeConfigScreen(onBack: () -> Unit) {
                                 syncUiState()
                             },
                         )
-
-                        PreferKey.themeRadius -> {
-                            val radiusValues = radiusEntries.indices.map { it.toString() }
-                            // 三档：0 方形 / 1 圆角 / 2 全圆。历史 -1 或越界值回落到默认档（圆角 → 下标 1）
-                            val currentValue = if (uiState.themeRadius in radiusValues.indices) {
-                                uiState.themeRadius.toString()
-                            } else {
-                                "1"
-                            }
-                            M3IndexSelect(
-                                value = radiusEntries.getOrNull(radiusValues.indexOf(currentValue)).orEmpty(),
-                                expanded = expandedChoice == key,
-                                onExpandedChange = { expanded -> expandedChoice = if (expanded) key else null },
-                                indices = radiusEntries.indices.toList(),
-                                label = { radiusEntries.getOrNull(it).orEmpty() },
-                                selected = { radiusValues.getOrNull(it) == currentValue },
-                                onSelect = { index ->
-                                    context.putPrefInt(
-                                        PreferKey.themeRadius,
-                                        radiusValues.getOrNull(index)?.toIntOrNull() ?: -1,
-                                    )
-                                    // 圆角只存偏好，不走 applyTheme，版本号不会自己变
-                                    ThemeStateStore.notifyThemeChanged()
-                                    syncUiState()
-                                },
-                            )
-                        }
 
                         else -> Unit
                     }
@@ -686,8 +633,6 @@ private fun ThemeConfigUiState.refreshed(context: Context): ThemeConfigUiState =
     launcherIcon = context.getPrefString(PreferKey.launcherIcon, "ic_launcher").orEmpty(),
     bookshelfIconStyle = context.getPrefString(PreferKey.bookshelfIconStyle, "0").orEmpty(),
     fontScale = context.getPrefInt(PreferKey.fontScale, 10),
-    themeRadius = context.getPrefInt(PreferKey.themeRadius, -1),
-    searchFieldFollowRadius = context.getPrefBoolean(PreferKey.searchFieldFollowRadius, false),
     transparentStatusBar = context.getPrefBoolean(PreferKey.transparentStatusBar, true),
     immNavigationBar = context.getPrefBoolean(PreferKey.immNavigationBar, true),
     enableEInk = context.getPrefBoolean(PreferKey.enableEInk, false),
@@ -984,7 +929,7 @@ private fun IconChoiceDialog(
                         )
                         if (value == selectedValue) {
                             Icon(
-                                imageVector = Icons.Outlined.Check,
+                                imageVector = MsIcons.Check,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary,
                             )
@@ -1034,7 +979,7 @@ private fun M3IndexSelect(
             singleLine = true,
             textStyle = MaterialTheme.typography.bodySmall,
             trailingIcon = {
-                Icon(imageVector = Icons.Outlined.ExpandMore, contentDescription = null)
+                Icon(imageVector = MsIcons.ExpandMore, contentDescription = null)
             },
         )
         ExposedDropdownMenu(

@@ -30,16 +30,15 @@ import io.legado.app.help.source.exploreKinds
 import io.legado.app.ui.shwidget.FragmentDialogSurface
 import io.legado.app.ui.shwidget.setupFragmentDialogWindow
 import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.theme.MsIcons
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.withContext
 import androidx.compose.material3.Icon
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -50,7 +49,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.material3.ripple
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
-import io.legado.app.ui.theme.appRadius
 
 private const val KeySourceUrl = "sourceUrl"
 private const val KeySourceName = "sourceName"
@@ -145,7 +143,7 @@ class ExploreKindQueryDialog() : BaseComposeDialogFragment() {
             title = host.sourceName,
         ) {
             OutlinedTextField(value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(), leadingIcon = {
-                Icon(imageVector = Icons.Outlined.Search, contentDescription = null)
+                Icon(imageVector = MsIcons.Search, contentDescription = null)
             }, placeholder = { Text(text = stringResource(R.string.search)) })
             Spacer(modifier = Modifier.height(AppSpacing.sm))
             when {
@@ -154,7 +152,7 @@ class ExploreKindQueryDialog() : BaseComposeDialogFragment() {
                         modifier = Modifier.fillMaxWidth().weight(1f),
                         contentAlignment = Alignment.Center,
                     ) {
-                        CircularProgressIndicator()
+                        AppLoadingIndicator()
                     }
                 }
                 filtered.isEmpty() -> {
@@ -215,7 +213,7 @@ class ExploreKindQueryDialog() : BaseComposeDialogFragment() {
                                     )
                                 },
                                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                                modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                                modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                                     interactionSource = null,
                                     indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                                     onClick = {

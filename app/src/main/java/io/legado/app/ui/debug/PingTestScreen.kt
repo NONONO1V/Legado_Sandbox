@@ -23,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.legado.app.R
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.theme.pageSuccessColor
 import io.legado.app.ui.theme.pageWarningColor
 import io.legado.app.ui.theme.LocalAppFonts
@@ -34,29 +35,19 @@ import kotlinx.coroutines.withContext
 import java.net.InetAddress
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.OutlinedTextField
 import io.legado.app.ui.widget.components.M3Input
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Cancel
-import androidx.compose.material.icons.outlined.CheckBoxOutlineBlank
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.PlayArrow
-import androidx.compose.material.icons.outlined.Public
-import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.LocalContentColor
@@ -110,7 +101,7 @@ fun PingTestScreen(
                 title = { Text(text = stringResource(R.string.debug_ping_test), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
-                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },
                 actions = {
@@ -122,7 +113,7 @@ fun PingTestScreen(
                             context.toastOnUi(R.string.debug_clipboard_empty)
                         }
                     }) {
-                        Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = stringResource(R.string.paste), modifier = Modifier.size(20.dp))
+                        Icon(imageVector = MsIcons.ContentCopy, contentDescription = stringResource(R.string.paste), modifier = Modifier.size(20.dp))
                     }
                     IconButton(onClick = {
                         host = ""
@@ -132,7 +123,7 @@ fun PingTestScreen(
                         resolvedIp = ""
                         currentProgress = 0
                     }) {
-                        Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.clear), modifier = Modifier.size(20.dp))
+                        Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.clear), modifier = Modifier.size(20.dp))
                     }
                 },
             )
@@ -166,7 +157,7 @@ fun PingTestScreen(
                         OutlinedTextField(value = host, onValueChange = { host = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, trailingIcon = {
                             if (host.isNotEmpty()) {
                                 IconButton(onClick = { host = "" }) {
-                                    Icon(imageVector = Icons.Outlined.Close, contentDescription = "清除", modifier = Modifier.size(18.dp))
+                                    Icon(imageVector = MsIcons.Close, contentDescription = "清除", modifier = Modifier.size(18.dp))
                                 }
                             }
                         }, placeholder = { Text(text = stringResource(R.string.debug_ping_host_hint)) })
@@ -327,9 +318,9 @@ fun PingTestScreen(
                             enabled = !isPinging && host.isNotBlank(),
                         ) {
                             if (isPinging) {
-                                CircularProgressIndicator(modifier = Modifier.size(20.dp), color = LocalContentColor.current)
+                                AppLoadingIndicator(modifier = Modifier.size(20.dp), color = LocalContentColor.current)
                             } else {
-                                Icon(imageVector = Icons.Outlined.PlayArrow, contentDescription = null, modifier = Modifier.size(20.dp))
+                                Icon(imageVector = MsIcons.PlayArrow, contentDescription = null, modifier = Modifier.size(20.dp))
                             }
                             Spacer(modifier = Modifier.width(AppSpacing.xs))
                             Text(
@@ -364,7 +355,7 @@ fun PingTestScreen(
                                 onClick = { isPinging = false },
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
-                                Icon(imageVector = Icons.Outlined.CheckBoxOutlineBlank, contentDescription = null, modifier = Modifier.size(20.dp))
+                                Icon(imageVector = MsIcons.CheckBoxOutlineBlank, contentDescription = null, modifier = Modifier.size(20.dp))
                                 Spacer(modifier = Modifier.width(AppSpacing.xs))
                                 Text(text = stringResource(R.string.debug_ping_stop), maxLines = 1)
                             }
@@ -386,7 +377,7 @@ fun PingTestScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Icon(imageVector = Icons.Outlined.Public, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.primary)
+                                    Icon(imageVector = MsIcons.Public, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.primary)
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text(
                                         text = stringResource(R.string.debug_ping_resolved),
@@ -398,7 +389,7 @@ fun PingTestScreen(
                                     )
                                 }
                                 IconButton(onClick = { context.sendToClip(resolvedIp) }) {
-                                    Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
+                                    Icon(imageVector = MsIcons.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
                                 }
                             }
 
@@ -463,20 +454,20 @@ fun PingTestScreen(
                                     val avgTime = pingResults.filter { it.success }.map { it.time }.average().toLong()
 
                                     StatChip(
-                                        icon = Icons.Outlined.CheckCircle,
+                                        icon = MsIcons.CheckCircle,
                                         label = stringResource(R.string.debug_ping_success),
                                         value = successCount.toString(),
                                         color = pageSuccessColor(),
                                     )
                                     StatChip(
-                                        icon = Icons.Outlined.Cancel,
+                                        icon = MsIcons.Cancel,
                                         label = stringResource(R.string.debug_ping_failed),
                                         value = failCount.toString(),
                                         color = MaterialTheme.colorScheme.error,
                                     )
                                     if (successCount > 0) {
                                         StatChip(
-                                            icon = Icons.Outlined.Timer,
+                                            icon = MsIcons.Timer,
                                             label = stringResource(R.string.debug_ping_avg_time),
                                             value = "${avgTime}ms",
                                             color = MaterialTheme.colorScheme.primary,
@@ -588,7 +579,7 @@ fun PingTestScreen(
                                     ),
                                 )
                                 IconButton(onClick = { context.sendToClip(pingOutput) }) {
-                                    Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
+                                    Icon(imageVector = MsIcons.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
                                 }
                             }
 
@@ -631,7 +622,7 @@ private fun PingResultItem(result: PingResult) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(imageVector = if (result.success) Icons.Outlined.CheckCircle else Icons.Outlined.Cancel, contentDescription = null, modifier = Modifier.size(18.dp), tint = if (result.success) pageSuccessColor() else MaterialTheme.colorScheme.error)
+                Icon(imageVector = if (result.success) MsIcons.CheckCircle else MsIcons.Cancel, contentDescription = null, modifier = Modifier.size(18.dp), tint = if (result.success) pageSuccessColor() else MaterialTheme.colorScheme.error)
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = "#${result.seq}",

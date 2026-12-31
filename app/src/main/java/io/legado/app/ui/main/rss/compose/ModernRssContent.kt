@@ -39,6 +39,7 @@ import io.legado.app.ui.shwidget.SearchableChoiceDialog
 import io.legado.app.ui.shwidget.TagGridDialog
 import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.AppIcons
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.ModernTagBar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -48,8 +49,6 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TopAppBarDefaults
@@ -295,7 +294,7 @@ private fun ModernRssSourceRow(
         actions = {
             Box {
                 IconButton(onClick = { showMoreMenu = true }) {
-                    Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more), modifier = Modifier.size(AppIcons.lg))
+                    Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more), modifier = Modifier.size(AppIcons.lg))
                 }
                 DropdownMenu(expanded = showMoreMenu, onDismissRequest = { showMoreMenu = false }) {
                     moreMenuItems().filter { it.visible }.forEach { item ->

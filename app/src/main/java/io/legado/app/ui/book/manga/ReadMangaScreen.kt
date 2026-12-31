@@ -1,6 +1,5 @@
 package io.legado.app.ui.book.manga
 
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.ui.draw.clip
 import android.view.View
 import androidx.compose.foundation.background
@@ -21,9 +20,9 @@ import androidx.compose.ui.viewinterop.AndroidView
 import io.legado.app.R
 import io.legado.app.ui.theme.LocalAppFonts
 import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import androidx.compose.material3.ripple
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.foundation.layout.size
 
 /**
@@ -94,7 +93,7 @@ private fun ReadMangaLoadingOverlay(
                         text = stringResource(R.string.retry),
                         modifier = Modifier
                             .padding(AppSpacing.lg)
-                            .clip(RoundedCornerShape(appRadius()))
+                            .clip(RoundedCornerShape(12.dp))
                             .clickable(
                                 interactionSource = null,
                                 indication = ripple(color = MaterialTheme.colorScheme.tertiaryContainer),
@@ -109,7 +108,7 @@ private fun ReadMangaLoadingOverlay(
             } else {
                 if (state.showSpinner) {
                     // 旧版 `pb_loading`：36dp、主色调、不限进度
-                    CircularProgressIndicator(modifier = Modifier.size(36.dp))
+                    AppLoadingIndicator(modifier = Modifier.size(36.dp))
                 }
                 Text(
                     text = stringResource(R.string.loading),

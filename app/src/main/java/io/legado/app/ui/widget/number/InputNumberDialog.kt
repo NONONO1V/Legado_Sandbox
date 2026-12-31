@@ -30,6 +30,7 @@ import io.legado.app.ui.shwidget.StepButton
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.dpToPx
 import io.legado.app.utils.windowSize
 import splitties.systemservices.windowManager
@@ -39,9 +40,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Remove
 import kotlin.math.roundToInt
 
 /**
@@ -212,7 +210,7 @@ private fun InputNumberDialogContent(
                     horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
                 ) {
                     StepButton(
-                        icon = Icons.Outlined.Remove,
+                        icon = MsIcons.Remove,
                         enabled = lastValidValue > minValue,
                         onClick = {
                             lastValidValue = (lastValidValue - step).coerceAtLeast(minValue)
@@ -229,7 +227,7 @@ private fun InputNumberDialogContent(
                         ),
                     )
                     StepButton(
-                        icon = Icons.Outlined.Add,
+                        icon = MsIcons.Add,
                         enabled = lastValidValue < maxValue,
                         onClick = {
                             lastValidValue = (lastValidValue + step).coerceAtMost(maxValue)

@@ -32,6 +32,7 @@ import io.legado.app.ui.shwidget.FragmentDialogSurface
 import io.legado.app.ui.shwidget.NumberPickerDialog
 import io.legado.app.ui.shwidget.setupFragmentDialogWindow
 import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.theme.MsIcons
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flowOn
@@ -43,9 +44,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -56,7 +54,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.material3.ripple
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
-import io.legado.app.ui.theme.appRadius
 
 private const val DialogWidthFraction = 0.95f
 private const val DialogHeightFraction = 0.9f
@@ -70,7 +67,7 @@ private const val DelayMax = 9999
  * 旧版是 `BaseDialogFragment(dialog_source_picker.xml)` + TitleBar 里的
  * SearchView（`menu/source_picker.xml` 的换源间隔菜单）+ RecyclerView 适配器；本版统一到
  * [BaseComposeDialogFragment] + [FragmentDialogSurface]：搜索框换常驻输入框，
- * 菜单换标题栏图标按钮 + `Icons.Outlined.Timer`，二级数字选择器走
+ * 菜单换标题栏图标按钮 + `MsIcons.Timer`，二级数字选择器走
  * [io.legado.app.ui.shwidget.NumberPickerDialog]（不再调 View 版），列表换
  * [LazyColumn] + 列表项。旧版 `setLayout(1f, MATCH_PARENT)` 的近全屏形态改为
  * 0.95 宽 / 0.9 高 / 960dp 上限的居中面板，与第 13 批换封面弹窗同档位。
@@ -134,12 +131,12 @@ class SourcePickerDialog : BaseComposeDialogFragment() {
             title = stringResource(R.string.check_source_select_book_source),
             titleActions = {
                 IconButton(onClick = { showDelayPicker = true }) {
-                    Icon(imageVector = Icons.Outlined.Timer, contentDescription = stringResource(R.string.change_source_delay))
+                    Icon(imageVector = MsIcons.Timer, contentDescription = stringResource(R.string.change_source_delay))
                 }
             },
         ) {
             OutlinedTextField(value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(), leadingIcon = {
-                Icon(imageVector = Icons.Outlined.Search, contentDescription = null)
+                Icon(imageVector = MsIcons.Search, contentDescription = null)
             }, placeholder = { Text(text = stringResource(R.string.search_book_source)) })
             Spacer(modifier = Modifier.height(AppSpacing.sm))
             if (sources.isEmpty()) {
@@ -199,7 +196,7 @@ class SourcePickerDialog : BaseComposeDialogFragment() {
                                 )
                             },
                             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                            modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                                 interactionSource = null,
                                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                                 onClick = {

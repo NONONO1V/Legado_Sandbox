@@ -1,6 +1,5 @@
 package io.legado.app.ui.config.widget
 
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -115,7 +114,7 @@ fun <T> SegmentedTabRow(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight()
-                        .clip(RoundedCornerShape(appRadius()))
+                        .clip(RoundedCornerShape(12.dp))
                         .clickable(
                             interactionSource = null,
                             indication = ripple(color = if (isActive) onActiveColor else onInactiveColor),

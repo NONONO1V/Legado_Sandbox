@@ -33,6 +33,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.legado.app.R
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Select
 import io.legado.app.ui.theme.LocalAppFonts
 import io.legado.app.utils.sendToClip
@@ -48,11 +49,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -117,7 +114,7 @@ fun TimestampConvertScreen(
                 title = { Text(text = stringResource(R.string.debug_timestamp), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
-                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },
             )
@@ -153,7 +150,7 @@ fun TimestampConvertScreen(
                         )
                         // 复制按钮
                         IconButton(onClick = { context.sendToClip(timestamp) }) {
-                            Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
+                            Icon(imageVector = MsIcons.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
                         }
                     }
 
@@ -239,7 +236,7 @@ fun TimestampConvertScreen(
                         )
                         // 复制按钮
                         IconButton(onClick = { context.sendToClip(dateStr) }) {
-                            Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
+                            Icon(imageVector = MsIcons.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
                         }
                     }
 
@@ -283,7 +280,7 @@ fun TimestampConvertScreen(
                 },
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Icon(imageVector = Icons.Outlined.Schedule, contentDescription = null, modifier = Modifier.size(20.dp))
+                Icon(imageVector = MsIcons.Schedule, contentDescription = null, modifier = Modifier.size(20.dp))
                 Spacer(modifier = Modifier.width(AppSpacing.xs))
                 Text(text = stringResource(R.string.debug_now), maxLines = 1)
             }
@@ -308,7 +305,7 @@ fun TimestampConvertScreen(
                         )
                         // 复制按钮
                         IconButton(onClick = { context.sendToClip(result) }) {
-                            Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
+                            Icon(imageVector = MsIcons.ContentCopy, contentDescription = "复制", modifier = Modifier.size(20.dp))
                         }
                     }
 

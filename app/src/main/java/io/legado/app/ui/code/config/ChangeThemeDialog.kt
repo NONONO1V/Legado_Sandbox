@@ -44,7 +44,6 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.shape.RoundedCornerShape
-import io.legado.app.ui.theme.appRadius
 
 private const val DialogWidthRatio = 0.9f
 private const val DialogMaxHeightRatio = 0.85f
@@ -149,7 +148,7 @@ class ChangeThemeDialog : BaseComposeDialogFragment() {
                         }
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                    modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                         interactionSource = null,
                         indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                         enabled = true,

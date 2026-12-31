@@ -4,13 +4,10 @@ import androidx.annotation.StringRes
 import io.legado.app.R
 import io.legado.app.ui.theme.M3ThemeRoles
 
-/** 字段 key：与 [M3ThemeRoles] 的 `@SerializedName` 同名，回调里靠它区分 */
-const val KEY_THEME_RADIUS = "themeRadius"
-
 /**
  * 可编辑字段的全集，顺序即页面顺序，按 M3 角色色分组。
  *
- * 只暴露 [M3ThemeRoles] 真正存储的字段：24 个角色色 + 壁纸 / 卡片图 / 圆角。
+ * 只暴露 [M3ThemeRoles] 真正存储的字段：24 个角色色 + 壁纸 / 卡片图。
  * 细粒度槽位（inputBorder / tabBorder …）在 M3 里由
  * ColorScheme 角色派生，不再单独暴露。
  *
@@ -117,18 +114,6 @@ val themeTokenGroups: List<ThemeTokenGroup> = listOf(
             ),
         ),
     ),
-    ThemeTokenGroup(
-        R.string.m3_group_radius,
-        listOf(
-            radiusField(
-                KEY_THEME_RADIUS,
-                R.string.m3_role_theme_radius,
-                R.string.m3_role_theme_radius_s,
-                { it.themeRadiusRatio },
-                { t, v -> t.copy(themeRadiusRatio = v) },
-            ),
-        ),
-    ),
 )
 
 // ── 构造辅助：把「取值 / 存值」的类型转换收在一处 ──────────────
@@ -167,21 +152,6 @@ private fun numberField(
     get = { get(it) },
     set = { t, v -> set(t, v as? Int) },
     visible = visible,
-)
-
-private fun radiusField(
-    key: String,
-    @StringRes titleRes: Int,
-    @StringRes summaryRes: Int,
-    get: (M3ThemeRoles) -> Float?,
-    set: (M3ThemeRoles, Float?) -> M3ThemeRoles,
-) = ThemeTokenField(
-    key = key,
-    titleRes = titleRes,
-    summaryRes = summaryRes,
-    kind = ThemeTokenKind.Radius,
-    get = { get(it) },
-    set = { t, v -> set(t, v as? Float) },
 )
 
 private fun imageField(

@@ -22,15 +22,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import io.legado.app.R
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Input
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Remove
 
 /**
  * 数值选择弹窗（按 shwidget 组装层自建）。
@@ -85,7 +83,7 @@ fun NumberPickerDialog(
                     horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
                 ) {
                     StepButton(
-                        icon = Icons.Outlined.Remove,
+                        icon = MsIcons.Remove,
                         enabled = currentValue > minValue,
                         onClick = {
                             currentValue = (currentValue - step).coerceAtLeast(minValue)
@@ -108,7 +106,7 @@ fun NumberPickerDialog(
                         ),
                     )
                     StepButton(
-                        icon = Icons.Outlined.Add,
+                        icon = MsIcons.Add,
                         enabled = currentValue < maxValue,
                         onClick = {
                             currentValue = (currentValue + step).coerceAtMost(maxValue)

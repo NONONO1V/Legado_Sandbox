@@ -1,6 +1,5 @@
 package io.legado.app.ui.config.navbar.appearance
 
-import io.legado.app.ui.theme.appRadius
 import android.content.Context
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
@@ -29,13 +28,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.legado.app.R
 import io.legado.app.help.config.NavigationBarConfig
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Sheet
 import androidx.compose.material3.ripple
 import io.legado.app.ui.theme.AppDimens
@@ -46,14 +45,6 @@ import kotlinx.coroutines.withContext
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.RadioButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.BookmarkAdd
-import androidx.compose.material.icons.outlined.Explore
-import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.MenuBook
-import androidx.compose.material.icons.outlined.Person
-import androidx.compose.material.icons.outlined.SpaceDashboard
-import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.CardDefaults
 
@@ -281,7 +272,7 @@ private fun NavBarPresetCard(
     OutlinedCard(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),
@@ -294,7 +285,7 @@ private fun NavBarPresetCard(
             if (preset.hidden) {
                 // 「关闭底栏」没有底栏可预览：左侧 eye-off 图标垂直居中，右侧一列标题 + 说明
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(imageVector = Icons.Outlined.VisibilityOff, contentDescription = null, modifier = Modifier.padding(end = AppSpacing.sm).size(AppIcons.md), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Icon(imageVector = MsIcons.VisibilityOff, contentDescription = null, modifier = Modifier.padding(end = AppSpacing.sm).size(AppIcons.md), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = stringResource(preset.titleRes),
@@ -342,8 +333,8 @@ private fun NavBarPresetCard(
  * 对齐 `MainRoot.rememberBottomBarGeometry` + `MainBottomBar`：
  * - 悬浮档左右 20dp 边距、底部 10dp 边距、28dp 圆角；标准档全宽直角；两者内容高度均为
  *   M3 `NavigationBar` 的 80dp；
- * - 选中 indicator 为 56×32dp 胶囊，色用 secondaryContainer，圆角跟随 [appRadius] 并钳到
- *   半高，与真实底栏自绘的 indicator 同规格；
+ * - 选中 indicator 为 56×32dp 胶囊，色用 secondaryContainer，圆角固定 12dp，与真实底栏
+ *   自绘的 indicator 同规格；
  * - 图标 24dp、标签用 M3 labelMedium 且常显，条目直接取 [NavigationBarConfig.items]。
  *
  * 有底色档画实底，无底色档画半透明底近似磨砂/玻璃的通透观感。「关闭底栏」没有底栏可预览，
@@ -400,13 +391,13 @@ private fun NavBarPresetPreview(
                             Box(
                                 modifier = Modifier
                                     .size(width = 56.dp, height = 32.dp)
-                                    .clip(RoundedCornerShape(minOf(appRadius(), 16.dp)))
+                                    .clip(RoundedCornerShape(12.dp))
                                     .background(MaterialTheme.colorScheme.secondaryContainer),
                             )
                         }
-                        Icon(
-                            imageVector = navItemIcon(item.key),
-                            contentDescription = null,
+                        NavItemAnimatedIcon(
+                            key = item.key,
+                            selected = active,
                             modifier = Modifier.size(24.dp),
                             tint = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -425,25 +416,4 @@ private fun NavBarPresetPreview(
             }
         }
     }
-}
-
-/**
- * 底栏条目的示意图标。
- *
- * 底栏没有自定义图标时一律画这里的 lucide 矢量：内置的 `ic_bottom_*` 双态素材已随
- * Compose 重写删除，`NavItem` 也不再持有图标资源——默认图标只有这一处定义，
- * 底栏、外观预览、图标设置页与图标库都从 [navItemIcon] 取，形状完全一致，
- * 着色则各按所在容器取主题色（预览卡片用 `MaterialTheme.colorScheme.primary` / `mutedForeground`）。
- *
- * key 有两套口径，都要认：底栏本体与外观预览走 [NavigationBarConfig.NavItem.key]（发现是
- * `discovery`），「底栏项目」弹窗走 `AppConfig.navItemOrder` 的 key（发现是 `explore`）——
- * 同一个页面两个名字，少认一个就会落进 else 显示成 LayoutDashboard。
- */
-internal fun navItemIcon(key: String): ImageVector = when (key) {
-    "homepage" -> Icons.Outlined.Home
-    "bookshelf" -> Icons.Outlined.MenuBook
-    "discovery", "explore" -> Icons.Outlined.Explore
-    "rss" -> Icons.Outlined.BookmarkAdd
-    "my" -> Icons.Outlined.Person
-    else -> Icons.Outlined.SpaceDashboard
 }

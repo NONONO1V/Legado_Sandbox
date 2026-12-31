@@ -131,8 +131,6 @@ class ThemeTokensEditActivity :
 
             is ThemeTokensEditAction.SetSwitch -> setField(action.key, action.on)
 
-            is ThemeTokensEditAction.SetRadius -> setField(action.key, action.ratio)
-
             is ThemeTokensEditAction.SetChoice -> setField(action.key, action.value)
 
             is ThemeTokensEditAction.PickImage -> {

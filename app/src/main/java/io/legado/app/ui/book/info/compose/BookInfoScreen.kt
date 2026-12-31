@@ -3,7 +3,6 @@
 package io.legado.app.ui.book.info.compose
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.Scaffold
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.material3.Surface
 
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -49,6 +48,7 @@ import io.legado.app.data.entities.Book
 import io.legado.app.data.entities.BookSource
 import io.legado.app.help.config.AppConfig
 import io.legado.app.model.BookCover
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Chip
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.ripple
@@ -66,16 +66,8 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Button
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Bookmark
-import androidx.compose.material.icons.outlined.BookmarkAdd
-import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.LibraryBooks
-import androidx.compose.material.icons.outlined.Navigation
-import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.IconButton
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -177,7 +169,7 @@ fun BookInfoScreen(
                     title = { Text(text = stringResource(R.string.book_info), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                     navigationIcon = {
                         IconButton(onClick = actions.onBackClick) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                            Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                         }
                     },
                     // 旧 book_info.xml 19 个可动作项（3 项 ifRoom 图标 + 16 项 overflow），
@@ -348,7 +340,7 @@ private fun BookInfoHeader(
                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface),
                     maxLines = 2,
                     modifier = Modifier
-                        .clip(RoundedCornerShape(appRadius()))
+                        .clip(RoundedCornerShape(12.dp))
                         .combinedClickable(
                             interactionSource = null,
                             indication = ripple(color = MaterialTheme.colorScheme.onSurface),
@@ -368,7 +360,7 @@ private fun BookInfoHeader(
                     ),
                     maxLines = 1,
                     modifier = Modifier
-                        .clip(RoundedCornerShape(appRadius()))
+                        .clip(RoundedCornerShape(12.dp))
                         .combinedClickable(
                             interactionSource = null,
                             indication = ripple(color = MaterialTheme.colorScheme.onSurfaceVariant),
@@ -462,7 +454,7 @@ private fun BookInfoIntroCard(
             .fillMaxWidth()
             .padding(horizontal = AppDimens.screenPadding)
             .padding(top = AppSpacing.sm, bottom = AppSpacing.sm)
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .background(MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Row(
@@ -591,7 +583,7 @@ private fun BookInfoInfoPanel(
                     },
                     leadingContent = {
                         Icon(
-                            imageVector = if (showTocEntry) Icons.Outlined.Navigation else Icons.Outlined.History,
+                            imageVector = if (showTocEntry) MsIcons.Navigation else MsIcons.History,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(AppIcons.md),
@@ -605,7 +597,7 @@ private fun BookInfoInfoPanel(
                         }
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                    modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                         interactionSource = null,
                         indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                         enabled = true,
@@ -640,7 +632,7 @@ private fun BookInfoInfoPanel(
                     },
                     leadingContent = {
                         Icon(
-                            imageVector = Icons.Outlined.LibraryBooks,
+                            imageVector = MsIcons.LibraryBooks,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(AppIcons.md),
@@ -654,7 +646,7 @@ private fun BookInfoInfoPanel(
                         }
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                    modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                         interactionSource = null,
                         indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                         enabled = true,
@@ -676,7 +668,7 @@ private fun BookInfoInfoPanel(
                 },
                 leadingContent = {
                     Icon(
-                        imageVector = Icons.Outlined.Public,
+                        imageVector = MsIcons.Public,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(AppIcons.md),
@@ -688,7 +680,7 @@ private fun BookInfoInfoPanel(
                     }
                 },
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                     interactionSource = null,
                     indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                     enabled = true,
@@ -796,7 +788,7 @@ private fun BookInfoShelfButton(
             .padding(vertical = AppSpacing.xs),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Icon(imageVector = if (inBookshelf) Icons.Outlined.Bookmark else Icons.Outlined.BookmarkAdd, contentDescription = null, tint = if (inBookshelf) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+        Icon(imageVector = if (inBookshelf) MsIcons.Bookmark else MsIcons.BookmarkAdd, contentDescription = null, tint = if (inBookshelf) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
         Text(
             text = if (inBookshelf) {
                 stringResource(R.string.remove_from_bookshelf)

@@ -8,7 +8,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
-import io.legado.app.ui.theme.appRadius
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
@@ -45,6 +44,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.legado.app.R
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3RadioGroup
 import io.legado.app.ui.widget.components.ScrollArea
 import androidx.compose.material3.ripple
@@ -55,25 +55,17 @@ import io.legado.app.ui.widget.components.AppSearchBar
 import io.legado.app.ui.widget.components.navigationBarBottomInset
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import io.legado.app.ui.widget.components.M3Input
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.MenuDefaults
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.FolderOpen
-import androidx.compose.material.icons.outlined.MenuBook
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.SwapVert
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 
@@ -119,7 +111,7 @@ fun ImportBookScreen(
                     title = { Text(text = stringResource(state.titleRes), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                     navigationIcon = {
                         IconButton(onClick = actions.onBack) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                            Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                         }
                     },
                     actions = {
@@ -235,11 +227,11 @@ private fun LocalTopBarActions(
         stringResource(R.string.sort_by_time),
     )
     IconButton(onClick = actions.onSelectFolder) {
-        Icon(imageVector = Icons.Outlined.FolderOpen, contentDescription = stringResource(R.string.select_folder))
+        Icon(imageVector = MsIcons.FolderOpen, contentDescription = stringResource(R.string.select_folder))
     }
     Box {
         IconButton(onClick = { sortExpanded = true }) {
-            Icon(imageVector = Icons.Outlined.SwapVert, contentDescription = stringResource(R.string.sort))
+            Icon(imageVector = MsIcons.SwapVert, contentDescription = stringResource(R.string.sort))
         }
         DropdownMenu(expanded = sortExpanded, onDismissRequest = { sortExpanded = false }) {
             Column {
@@ -251,7 +243,7 @@ private fun LocalTopBarActions(
     }
     Box {
         IconButton(onClick = { overflowExpanded = true }) {
-            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu))
+            Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more_menu))
         }
         DropdownMenu(expanded = overflowExpanded, onDismissRequest = { overflowExpanded = false }) {
             DropdownMenuItem(onClick = actions.onScanFolder, text = { Text(text = stringResource(R.string.scan_folder)) })
@@ -269,11 +261,11 @@ private fun RemoteTopBarActions(
     var sortExpanded by remember { mutableStateOf(false) }
     var overflowExpanded by remember { mutableStateOf(false) }
     IconButton(onClick = actions.onRefresh) {
-        Icon(imageVector = Icons.Outlined.Refresh, contentDescription = stringResource(R.string.refresh))
+        Icon(imageVector = MsIcons.Refresh, contentDescription = stringResource(R.string.refresh))
     }
     Box {
         IconButton(onClick = { sortExpanded = true }) {
-            Icon(imageVector = Icons.Outlined.SwapVert, contentDescription = stringResource(R.string.sort))
+            Icon(imageVector = MsIcons.SwapVert, contentDescription = stringResource(R.string.sort))
         }
         DropdownMenu(expanded = sortExpanded, onDismissRequest = { sortExpanded = false }) {
             Column {
@@ -285,7 +277,7 @@ private fun RemoteTopBarActions(
     }
     Box {
         IconButton(onClick = { overflowExpanded = true }) {
-            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_menu))
+            Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more_menu))
         }
         DropdownMenu(expanded = overflowExpanded, onDismissRequest = { overflowExpanded = false }) {
             DropdownMenuItem(onClick = actions.onServerConfig, text = { Text(text = stringResource(R.string.server_config)) })
@@ -320,7 +312,7 @@ private fun PathRow(
                 modifier = Modifier.weight(1f),
             )
             if (state.loading) {
-                CircularProgressIndicator(modifier = Modifier.size(16.dp))
+                AppLoadingIndicator(modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(AppSpacing.sm))
             }
             TextButton(onClick = actions.onGoBackDir, modifier = Modifier.height(32.dp), enabled = state.canGoBack) { Text(text = stringResource(R.string.go_back)) }
@@ -344,7 +336,7 @@ private fun ImportBookRowItem(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(60.dp)
-                .clip(RoundedCornerShape(appRadius()))
+                .clip(RoundedCornerShape(12.dp))
                 .combinedClickable(
                     interactionSource = null,
                     indication = ripple(color = MaterialTheme.colorScheme.onSurface),
@@ -356,9 +348,9 @@ private fun ImportBookRowItem(
         ) {
             Box(modifier = Modifier.size(48.dp), contentAlignment = Alignment.Center) {
                 when {
-                    row.isDir -> Icon(imageVector = Icons.Outlined.Folder, contentDescription = null, modifier = Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onSurface)
+                    row.isDir -> Icon(imageVector = MsIcons.Folder, contentDescription = null, modifier = Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onSurface)
 
-                    row.isOnBookShelf -> Icon(imageVector = Icons.Outlined.MenuBook, contentDescription = null, modifier = Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onSurface)
+                    row.isOnBookShelf -> Icon(imageVector = MsIcons.MenuBook, contentDescription = null, modifier = Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onSurface)
 
                     else -> Checkbox(checked = selected, onCheckedChange = { onClick() })
                 }

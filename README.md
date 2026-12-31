@@ -12,7 +12,7 @@
 ![min Android 10 (API 29)](https://img.shields.io/badge/min-Android%2010%20%28API%2029%29-blue)
 ![target Android 17 (API 37)](https://img.shields.io/badge/target-Android%2017%20%28API%2037%29-blue)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.3.10-7f52ff)
-![Compose](https://img.shields.io/badge/Compose-BOM%202026.08.00-4285f4)
+![Compose](https://img.shields.io/badge/Compose-BOM%202026.12.00-4285f4)
 ![License](https://img.shields.io/badge/License-GPL%203.0-green)
 
 </div>

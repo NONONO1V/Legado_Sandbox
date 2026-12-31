@@ -1,6 +1,5 @@
 package io.legado.app.ui.book.storage.components
 
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -41,10 +40,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.FolderOpen
+import io.legado.app.ui.theme.MsIcons
 
 @Composable
 fun CacheItemCard(
@@ -54,7 +50,7 @@ fun CacheItemCard(
     onDetailClearClick: (String) -> Unit,
     onOpenPathClick: (String) -> Unit,
 ) {
-    val shape = RoundedCornerShape(appRadius())
+    val shape = RoundedCornerShape(12.dp)
     // 展开态用主色描边标出当前项，其余用主题边框
     val borderColor = if (item.isExpanded) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
 
@@ -85,7 +81,7 @@ fun CacheItemCard(
                 Box(
                     modifier = Modifier
                         .size(44.dp)
-                        .background(Color(item.iconColor), RoundedCornerShape(appRadius())),
+                        .background(Color(item.iconColor), RoundedCornerShape(12.dp)),
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(imageVector = item.icon, contentDescription = null, modifier = Modifier.size(AppIcons.lg), tint = Color.White)
@@ -117,7 +113,7 @@ fun CacheItemCard(
                                 targetValue = if (item.isExpanded) 180f else 0f,
                                 label = "arrowRotation",
                             )
-                            Icon(imageVector = Icons.Outlined.ExpandMore, contentDescription = null, modifier = Modifier.rotate(rotation).size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Icon(imageVector = MsIcons.ExpandMore, contentDescription = null, modifier = Modifier.rotate(rotation).size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
 
@@ -151,7 +147,7 @@ fun CacheItemCard(
                             Spacer(Modifier.height(AppSpacing.sm))
                             Box(
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(appRadius()))
+                                    .clip(RoundedCornerShape(12.dp))
                                     .background(MaterialTheme.colorScheme.secondaryContainer)
                                     .padding(horizontal = AppSpacing.sm, vertical = 3.dp),
                             ) {
@@ -183,12 +179,12 @@ fun CacheItemCard(
                         maxLines = 2,
                     )
                     IconButton(onClick = onClearClick) {
-                        Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.storage_clear_action))
+                        Icon(imageVector = MsIcons.Delete, contentDescription = stringResource(R.string.storage_clear_action))
                     }
 
                     item.path?.lineSequence()?.firstOrNull()?.let { path ->
                         IconButton(onClick = { onOpenPathClick(path) }) {
-                            Icon(imageVector = Icons.Outlined.FolderOpen, contentDescription = stringResource(R.string.storage_open_path))
+                            Icon(imageVector = MsIcons.FolderOpen, contentDescription = stringResource(R.string.storage_open_path))
                         }
                     }
                 }
@@ -224,7 +220,7 @@ private fun CacheDetailItem(
     onClearClick: () -> Unit,
     onOpenPathClick: (String) -> Unit,
 ) {
-    val shape = RoundedCornerShape(appRadius())
+    val shape = RoundedCornerShape(12.dp)
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -239,7 +235,7 @@ private fun CacheDetailItem(
                 .background(iconColor, RoundedCornerShape(4.dp)),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(imageVector = Icons.Outlined.Delete, contentDescription = null, modifier = Modifier.size(AppIcons.sm), tint = Color.White)
+            Icon(imageVector = MsIcons.Delete, contentDescription = null, modifier = Modifier.size(AppIcons.sm), tint = Color.White)
         }
 
         Spacer(Modifier.width(AppSpacing.md))
@@ -295,11 +291,11 @@ private fun CacheDetailItem(
                 maxLines = 2,
             )
             IconButton(onClick = onClearClick) {
-                Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.storage_clear_action), modifier = Modifier.size(AppIcons.sm))
+                Icon(imageVector = MsIcons.Delete, contentDescription = stringResource(R.string.storage_clear_action), modifier = Modifier.size(AppIcons.sm))
             }
             detail.openPath?.let { path ->
                 IconButton(onClick = { onOpenPathClick(path) }) {
-                    Icon(imageVector = Icons.Outlined.FolderOpen, contentDescription = stringResource(R.string.storage_open_path), modifier = Modifier.size(AppIcons.sm))
+                    Icon(imageVector = MsIcons.FolderOpen, contentDescription = stringResource(R.string.storage_open_path), modifier = Modifier.size(AppIcons.sm))
                 }
             }
         }

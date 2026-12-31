@@ -2,8 +2,8 @@
 
 package io.legado.app.ui.book.changesource
 
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.theme.pageInfoColor
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -39,14 +39,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
@@ -62,7 +54,7 @@ import androidx.compose.material3.TopAppBarDefaults
  *
  * 旧版两个弹窗各自持有一个 Toolbar + `item_change_source.xml` 的 `RecyclerAdapter`，
  * 手写 `getPrimaryTextColor` / `DrawableCompat.setTint` / `PopupMenu`。这里收敛到
- * 组件：取色走 MaterialTheme.colorScheme、字体走 [LocalAppFonts]、图标走 Lucide；菜单与
+ * 组件：取色走 MaterialTheme.colorScheme、字体走 [LocalAppFonts]、图标走 Material Symbols（`MsIcons.*`）；菜单与
  * 确认框由调用方以声明式状态驱动，本文件不碰 ViewModel 与业务逻辑。
  *
  * 视觉上当前源单独做一张锚点磁贴，结果项首行是源名与操作，末行的最新章用 xs 裸文本，
@@ -99,7 +91,7 @@ fun ChangeSourceTopBar(
             navigationIcon = {
                 IconButton(onClick = onBack) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
+                        imageVector = MsIcons.ArrowBack,
                         contentDescription = stringResource(R.string.back),
                     )
                 }
@@ -113,7 +105,7 @@ fun ChangeSourceTopBar(
                         singleLine = true,
                         leadingIcon = {
                             Icon(
-                                imageVector = Icons.Outlined.Search,
+                                imageVector = MsIcons.Search,
                                 contentDescription = null,
                                 modifier = Modifier.size(18.dp),
                             )
@@ -147,14 +139,14 @@ fun ChangeSourceTopBar(
             actions = {
                 IconButton(onClick = onSearchToggle) {
                     Icon(
-                        imageVector = if (searching) Icons.Outlined.Close else Icons.Outlined.Search,
+                        imageVector = if (searching) MsIcons.Close else MsIcons.Search,
                         contentDescription = stringResource(R.string.screen),
                     )
                 }
                 Box {
                     IconButton(onClick = onMenuToggle) {
                         Icon(
-                            imageVector = Icons.Outlined.MoreVert,
+                            imageVector = MsIcons.MoreVert,
                             contentDescription = stringResource(R.string.more),
                         )
                     }
@@ -193,7 +185,7 @@ fun ChangeSourceCurrentCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .combinedClickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),
@@ -228,7 +220,7 @@ fun ChangeSourceCurrentCard(
                 )
                 Spacer(modifier = Modifier.width(AppSpacing.xs))
                 Icon(
-                    imageVector = Icons.Outlined.Check,
+                    imageVector = MsIcons.Check,
                     contentDescription = stringResource(R.string.change_source_current),
                     modifier = Modifier.size(18.dp),
                     tint = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -237,7 +229,7 @@ fun ChangeSourceCurrentCard(
                 Box {
                     IconButton(onClick = onMenuToggle, modifier = Modifier.size(28.dp)) {
                         Icon(
-                            imageVector = Icons.Outlined.MoreVert,
+                            imageVector = MsIcons.MoreVert,
                             contentDescription = stringResource(R.string.more),
                             modifier = Modifier.size(16.dp),
                             tint = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -288,7 +280,7 @@ fun ChangeSourceItem(
     val fonts = LocalAppFonts.current
     Card(
         modifier = Modifier.fillMaxWidth()
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .combinedClickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),
@@ -320,7 +312,7 @@ fun ChangeSourceItem(
                             modifier = Modifier.size(24.dp),
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.ExpandLess,
+                                imageVector = MsIcons.ExpandLess,
                                 contentDescription = stringResource(R.string.like_source),
                                 tint = if (score > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(16.dp),
@@ -331,7 +323,7 @@ fun ChangeSourceItem(
                             modifier = Modifier.size(24.dp),
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.ExpandMore,
+                                imageVector = MsIcons.ExpandMore,
                                 contentDescription = stringResource(R.string.not_like_source),
                                 tint = if (score < 0) pageInfoColor() else MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(16.dp),
@@ -340,7 +332,7 @@ fun ChangeSourceItem(
                     }
                     if (isCurrent) {
                         Spacer(modifier = Modifier.width(AppSpacing.xs))
-                        Icon(imageVector = Icons.Outlined.Check, contentDescription = stringResource(R.string.change_source_current), modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
+                        Icon(imageVector = MsIcons.Check, contentDescription = stringResource(R.string.change_source_current), modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
                     } else {
                         Spacer(modifier = Modifier.width(AppSpacing.xs))
                         OutlinedButton(onClick = onClick, modifier = Modifier.height(32.dp)) { Text(text = stringResource(R.string.change_source_switch)) }
@@ -348,7 +340,7 @@ fun ChangeSourceItem(
                     Spacer(modifier = Modifier.width(AppSpacing.xs))
                     Box {
                         IconButton(onClick = onMenuToggle, modifier = Modifier.size(28.dp)) {
-                            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more), modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more), modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         if (menuExpanded) {
                             DropdownMenu(expanded = true, onDismissRequest = onMenuDismiss, content = menuContent)
@@ -425,7 +417,7 @@ fun ChangeSourceBottomBar(
                 .weight(1f)
                 .height(36.dp)
                 .padding(horizontal = AppSpacing.sm)
-                .clip(RoundedCornerShape(appRadius()))
+                .clip(RoundedCornerShape(12.dp))
                 .clickable(
                     interactionSource = null,
                     indication = ripple(color = MaterialTheme.colorScheme.onSurface),
@@ -445,10 +437,10 @@ fun ChangeSourceBottomBar(
             )
         }
         IconButton(onClick = onTop) {
-            Icon(imageVector = Icons.Outlined.ExpandLess, contentDescription = stringResource(R.string.go_to_top), modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurface)
+            Icon(imageVector = MsIcons.ExpandLess, contentDescription = stringResource(R.string.go_to_top), modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurface)
         }
         IconButton(onClick = onBottom) {
-            Icon(imageVector = Icons.Outlined.ExpandMore, contentDescription = stringResource(R.string.go_to_bottom), modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurface)
+            Icon(imageVector = MsIcons.ExpandMore, contentDescription = stringResource(R.string.go_to_bottom), modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurface)
         }
     }
 }

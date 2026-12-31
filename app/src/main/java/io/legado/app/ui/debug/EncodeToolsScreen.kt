@@ -16,6 +16,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.legado.app.R
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Select
 import io.legado.app.ui.theme.LocalAppFonts
 import io.legado.app.utils.EncoderUtils
@@ -30,13 +31,8 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.IconButton
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -85,7 +81,7 @@ fun EncodeToolsScreen(
                 title = { Text(text = stringResource(R.string.debug_encode_tools), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
-                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },
             )
@@ -194,7 +190,7 @@ fun EncodeToolsScreen(
                     },
                     modifier = Modifier.weight(1f),
                 ) {
-                    Icon(imageVector = Icons.Outlined.SwapHoriz, contentDescription = null, modifier = Modifier.size(20.dp))
+                    Icon(imageVector = MsIcons.SwapHoriz, contentDescription = null, modifier = Modifier.size(20.dp))
                     Spacer(modifier = Modifier.width(AppSpacing.xs))
                     Text(text = stringResource(R.string.debug_swap), maxLines = 1)
                 }
@@ -210,7 +206,7 @@ fun EncodeToolsScreen(
                     },
                     modifier = Modifier.weight(1f),
                 ) {
-                    Icon(imageVector = Icons.Outlined.Close, contentDescription = null, modifier = Modifier.size(20.dp))
+                    Icon(imageVector = MsIcons.Close, contentDescription = null, modifier = Modifier.size(20.dp))
                     Spacer(modifier = Modifier.width(AppSpacing.xs))
                     Text(text = "清空", maxLines = 1)
                 }
@@ -223,7 +219,7 @@ fun EncodeToolsScreen(
                     },
                     modifier = Modifier.weight(1f),
                 ) {
-                    Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(20.dp))
+                    Icon(imageVector = MsIcons.ContentCopy, contentDescription = null, modifier = Modifier.size(20.dp))
                     Spacer(modifier = Modifier.width(AppSpacing.xs))
                     Text(text = "复制", maxLines = 1)
                 }

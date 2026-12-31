@@ -24,11 +24,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import io.legado.app.R
 import io.legado.app.ui.theme.AppDimens
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.AppBookCover
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AccountCircle
-import androidx.compose.material.icons.outlined.Bookmark
-import androidx.compose.material.icons.outlined.MenuBook
 
 /**
  * 书架列表条目（标准列表 / 紧凑列表）。
@@ -86,20 +83,20 @@ private fun BookshelfStandardListItem(
         Column(modifier = Modifier.weight(1f)) {
             BookshelfItemTitleRow(bookItem, displayConfig, AppDimens.shelfListLoadingSize)
             BookshelfMetaLine(
-                icon = Icons.Outlined.AccountCircle,
+                icon = MsIcons.AccountCircle,
                 contentDescription = stringResource(R.string.author),
                 text = bookItem.display.author,
                 spacing = AppDimens.shelfMetaFirstSpacing,
                 trailing = bookItem.lastUpdateText,
             )
             BookshelfMetaLine(
-                icon = Icons.Outlined.Bookmark,
+                icon = MsIcons.Bookmark,
                 contentDescription = stringResource(R.string.read_dur_progress),
                 text = bookItem.display.durChapterTitle,
                 spacing = AppDimens.shelfMetaSpacing,
             )
             BookshelfMetaLine(
-                icon = Icons.Outlined.MenuBook,
+                icon = MsIcons.MenuBook,
                 contentDescription = stringResource(R.string.lasted_show),
                 text = bookItem.display.latestChapterTitle,
                 spacing = AppDimens.shelfMetaSpacing,
@@ -149,7 +146,7 @@ private fun BookshelfCompactListItem(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 BookshelfMetaIcon(
-                    imageVector = Icons.Outlined.AccountCircle,
+                    imageVector = MsIcons.AccountCircle,
                     contentDescription = stringResource(R.string.author),
                 )
                 Spacer(modifier = Modifier.width(AppDimens.shelfMetaIconSpacing))
@@ -182,7 +179,7 @@ private fun BookshelfCompactListItem(
                 }
             }
             BookshelfMetaLine(
-                icon = Icons.Outlined.MenuBook,
+                icon = MsIcons.MenuBook,
                 contentDescription = stringResource(R.string.lasted_show),
                 text = bookItem.display.latestChapterTitle,
                 spacing = AppDimens.shelfMetaSpacing,

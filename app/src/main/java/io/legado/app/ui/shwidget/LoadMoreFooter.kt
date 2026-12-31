@@ -20,18 +20,18 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import io.legado.app.R
 import io.legado.app.ui.theme.AppDimens
-import androidx.compose.material3.CircularProgressIndicator
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 
 /**
  * 列表"加载更多"footer（发现列表页与新版订阅共用），复刻 View 版 LoadMoreView 的语义：
- * 加载中显示转圈；出错显示"加载失败 + 点击查看详情"，点击弹错误弹窗（带重试）；
+ * 加载中显示 M3 Expressive LoadingIndicator；出错显示"加载失败 + 点击查看详情"，点击弹错误弹窗（带重试）；
  * 到底显示文案，点击可强制加载下一页；其余状态不占内容（仅保留布局高度）。
  *
- * 从 `ui/widget/components/LoadMoreFooter` 迁来：原实现直用 M3 的
- * `CircularProgressIndicator` / `Text` / `AlertDialog` / `TextButton`，
- * 现全部换成 M3 原生组件。按分层结构，通用组件归组装层。
+ * 从 `ui/widget/components/LoadMoreFooter` 迁来：指示器统一走
+ * [AppLoadingIndicator]，`Text` / `AlertDialog` / `TextButton` 用 M3 原生组件。
+ * 按分层结构，通用组件归组装层。
  *
  * @param isLoading 是否正在加载
  * @param hasMore 是否还有更多
@@ -58,7 +58,7 @@ fun LoadMoreFooter(
         contentAlignment = Alignment.Center,
     ) {
         when {
-            isLoading -> CircularProgressIndicator(
+            isLoading -> AppLoadingIndicator(
                 modifier = Modifier
                     .padding(AppDimens.exploreShowLoadMoreSpacing)
                     .size(AppDimens.exploreShowLoadMoreSize),

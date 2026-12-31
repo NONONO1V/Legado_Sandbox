@@ -37,6 +37,7 @@ import io.legado.app.model.debug.RssExecutionStatus
 import io.legado.app.model.debug.RssExecutionStep
 import io.legado.app.model.debug.RssRuleExecutionRecord
 import io.legado.app.model.debug.RuleExecutionNode
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.VerticalScrollbar
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -45,9 +46,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import io.legado.app.ui.theme.AppSpacing
@@ -200,7 +198,7 @@ private fun ExecutionSessionCard(
                                 ),
                             )
                             Spacer(modifier = Modifier.width(8.dp))
-                            Icon(imageVector = if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, contentDescription = if (expanded) "收缩" else "展开", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Icon(imageVector = if (expanded) MsIcons.ExpandLess else MsIcons.ExpandMore, contentDescription = if (expanded) "收缩" else "展开", modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         if (firstRecord.sourceUrl.isNotBlank()) {
                             Text(

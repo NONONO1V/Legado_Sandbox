@@ -1,6 +1,5 @@
 package io.legado.app.ui.config
 
-import io.legado.app.ui.theme.appRadius
 import android.os.Bundle
 import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
@@ -46,6 +45,7 @@ import androidx.compose.material3.ripple
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.postEvent
 import io.legado.app.utils.putPrefBoolean
 import sh.calvin.reorderable.ReorderableItem
@@ -53,8 +53,6 @@ import sh.calvin.reorderable.rememberReorderableLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Switch
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.DragIndicator
 import androidx.compose.foundation.background
 import androidx.compose.material3.Button
 import androidx.compose.material3.TextButton
@@ -353,14 +351,14 @@ private fun NavItemRow(
             .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(imageVector = Icons.Outlined.DragIndicator, contentDescription = null, modifier = dragModifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        Icon(imageVector = MsIcons.DragIndicator, contentDescription = null, modifier = dragModifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(modifier = Modifier.width(AppSpacing.sm))
         Icon(imageVector = navItemIcon(row.key), contentDescription = null, modifier = Modifier.size(AppIcons.md), tint = contentColor)
         Spacer(modifier = Modifier.width(AppSpacing.sm))
         Row(
             modifier = Modifier
                 .weight(1f)
-                .clip(RoundedCornerShape(appRadius()))
+                .clip(RoundedCornerShape(12.dp))
                 .clickable(
                     interactionSource = null,
                     indication = ripple(color = MaterialTheme.colorScheme.onSurface),

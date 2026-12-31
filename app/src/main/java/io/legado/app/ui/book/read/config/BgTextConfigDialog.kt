@@ -1,6 +1,5 @@
 package io.legado.app.ui.book.read.config
 
-import io.legado.app.ui.theme.appRadius
 import android.content.DialogInterface
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -62,6 +61,7 @@ import io.legado.app.model.ReadBook
 import io.legado.app.model.analyzeRule.AnalyzeUrl
 import io.legado.app.ui.book.read.ReadBookActivity
 import io.legado.app.ui.file.HandleFileContract
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3RadioGroup
 import io.legado.app.ui.widget.components.M3Sheet
 import io.legado.app.ui.widget.components.ScrollArea
@@ -109,14 +109,6 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.IconButton
 import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.Text
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AddPhotoAlternate
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Tune
-import androidx.compose.material.icons.outlined.Upload
-import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.ui.text.font.FontWeight
@@ -250,17 +242,17 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                             otherActions = arrayListOf(SelectItem(importFormNet, -1))
                         }
                     }) {
-                        Icon(imageVector = Icons.Outlined.Download, contentDescription = stringResource(R.string.import_str))
+                        Icon(imageVector = MsIcons.Download, contentDescription = stringResource(R.string.import_str))
                     }
                     IconButton(onClick = {
                         selectExportDir.launch {
                             title = getString(R.string.export_str)
                         }
                     }) {
-                        Icon(imageVector = Icons.Outlined.Upload, contentDescription = stringResource(R.string.export_str))
+                        Icon(imageVector = MsIcons.Upload, contentDescription = stringResource(R.string.export_str))
                     }
                     IconButton(onClick = { deleteStyle() }) {
-                        Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.delete))
+                        Icon(imageVector = MsIcons.Delete, contentDescription = stringResource(R.string.delete))
                     }
                 }
             },
@@ -347,12 +339,12 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                         trailingContent = {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 IconButton(onClick = { panel = BgPanel.NameEditor }) {
-                                    Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.edit))
+                                    Icon(imageVector = MsIcons.Edit, contentDescription = stringResource(R.string.edit))
                                 }
                             }
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                             interactionSource = null,
                             indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
@@ -374,7 +366,7 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                         trailingContent = {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Icon(
-                                    imageVector = Icons.Outlined.ChevronRight,
+                                    imageVector = MsIcons.ChevronRight,
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(AppIcons.sm),
@@ -382,7 +374,7 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                             }
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                             interactionSource = null,
                             indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
@@ -407,7 +399,7 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                             }
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                             interactionSource = null,
                             indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
@@ -464,13 +456,13 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                                             "underlineWidthDialog",
                                         )
                                     }) {
-                                        Icon(imageVector = Icons.Outlined.Tune, contentDescription = stringResource(R.string.underline_width_setting))
+                                        Icon(imageVector = MsIcons.Tune, contentDescription = stringResource(R.string.underline_width_setting))
                                     }
                                 }
 
                                 Spacer(modifier = Modifier.width(AppSpacing.sm))
                                 Icon(
-                                    imageVector = Icons.Outlined.ChevronRight,
+                                    imageVector = MsIcons.ChevronRight,
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(AppIcons.sm),
@@ -478,7 +470,7 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                             }
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                             interactionSource = null,
                             indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
@@ -505,7 +497,7 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                             }
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                             interactionSource = null,
                             indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
@@ -532,7 +524,7 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                             }
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                             interactionSource = null,
                             indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
@@ -557,7 +549,7 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                             }
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                             interactionSource = null,
                             indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
@@ -930,7 +922,7 @@ private fun ColorSwatch(
     label: String? = null,
     onClick: (() -> Unit)? = null,
 ) {
-    val shape = RoundedCornerShape(appRadius())
+    val shape = RoundedCornerShape(12.dp)
     val textColor = if (ColorUtils.isColorLight(color)) Color.Black else Color.White
     Box(
         modifier = Modifier
@@ -974,7 +966,7 @@ private fun BgImageItem(
 ) {
     val context = LocalContext.current
 
-    val shape = RoundedCornerShape(appRadius())
+    val shape = RoundedCornerShape(12.dp)
     val bitmap by produceState<ImageBitmap?>(null, name) {
         value = if (name == null) {
             null
@@ -1008,7 +1000,7 @@ private fun BgImageItem(
             contentAlignment = Alignment.Center,
         ) {
             if (name == null) {
-                Icon(imageVector = Icons.Outlined.AddPhotoAlternate, contentDescription = stringResource(R.string.select_image), modifier = Modifier.size(AppIcons.lg), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(imageVector = MsIcons.AddPhotoAlternate, contentDescription = stringResource(R.string.select_image), modifier = Modifier.size(AppIcons.lg), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             } else {
                 bitmap?.let {
                     Image(

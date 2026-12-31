@@ -21,6 +21,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.legado.app.R
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Sheet
 import androidx.compose.material3.ripple
 import io.legado.app.ui.theme.AppSpacing
@@ -35,10 +36,6 @@ import java.util.*
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ChevronLeft
-import androidx.compose.material.icons.outlined.ChevronRight
-import androidx.compose.material.icons.outlined.Close
 
 enum class HeatmapMode {
     COUNT,
@@ -118,7 +115,7 @@ fun HeatmapCalendarStartAction(
 /**
  * 热力图顶栏右侧动作：「清除筛选」（取消选中日期）。
  *
- * 用 M3 [TextButton] + 前置 Lucide `X` 图标实现。
+ * 用 M3 [TextButton] + 前置 `MsIcons.Close` 图标实现。
  *
  * @param onClearDate 清除回调
  */
@@ -130,7 +127,7 @@ fun HeatmapCalendarEndAction(
         onClick = onClearDate,
     ) {
         Icon(
-            imageVector = Icons.Outlined.Close,
+            imageVector = MsIcons.Close,
             contentDescription = null,
             modifier = Modifier.size(18.dp),
             tint = LocalContentColor.current,
@@ -276,7 +273,7 @@ fun HeatmapCalendarSection(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     IconButton(onClick = { anchorDate = period.shift(anchorDate, -1) }) {
-                        Icon(imageVector = Icons.Outlined.ChevronLeft, contentDescription = if (period == HeatmapPeriod.MONTH) prevMonthStr else prevPeriodStr, tint = MaterialTheme.colorScheme.onSurface)
+                        Icon(imageVector = MsIcons.ChevronLeft, contentDescription = if (period == HeatmapPeriod.MONTH) prevMonthStr else prevPeriodStr, tint = MaterialTheme.colorScheme.onSurface)
                     }
 
                     Column(
@@ -299,7 +296,7 @@ fun HeatmapCalendarSection(
                         )
                     }
                     IconButton(onClick = { anchorDate = period.shift(anchorDate, 1) }) {
-                        Icon(imageVector = Icons.Outlined.ChevronRight, contentDescription = if (period == HeatmapPeriod.MONTH) nextMonthStr else nextPeriodStr, tint = MaterialTheme.colorScheme.onSurface)
+                        Icon(imageVector = MsIcons.ChevronRight, contentDescription = if (period == HeatmapPeriod.MONTH) nextMonthStr else nextPeriodStr, tint = MaterialTheme.colorScheme.onSurface)
                     }
                 }
 

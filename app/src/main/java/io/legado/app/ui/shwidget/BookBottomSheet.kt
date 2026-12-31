@@ -31,15 +31,13 @@ import io.legado.app.R
 import io.legado.app.data.entities.SearchBook
 import io.legado.app.domain.model.BookShelfState
 import io.legado.app.help.config.AppConfig
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Sheet
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
 import io.legado.app.ui.widget.components.AppBookCover
 import io.legado.app.utils.splitNotBlank
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.TextButton
 
 /**
@@ -258,7 +256,7 @@ fun BookBottomSheet(
                         },
                         modifier = Modifier.weight(1f),
                     ) {
-                        Icon(imageVector = Icons.Outlined.Add, contentDescription = addToFavoritesText, modifier = Modifier.size(AppIcons.md))
+                        Icon(imageVector = MsIcons.Add, contentDescription = addToFavoritesText, modifier = Modifier.size(AppIcons.md))
                         Spacer(modifier = Modifier.width(AppSpacing.xs))
                         Text(text = addToFavoritesText, maxLines = 1)
                     }
@@ -271,7 +269,7 @@ fun BookBottomSheet(
                         },
                         modifier = Modifier.weight(1f),
                     ) {
-                        Icon(imageVector = Icons.Outlined.Info, contentDescription = viewContentText, modifier = Modifier.size(AppIcons.md))
+                        Icon(imageVector = MsIcons.Info, contentDescription = viewContentText, modifier = Modifier.size(AppIcons.md))
                         Spacer(modifier = Modifier.width(AppSpacing.xs))
                         Text(text = viewContentText, maxLines = 1)
                     }
@@ -293,7 +291,7 @@ fun BookBottomSheet(
                         },
                         modifier = Modifier.weight(1f),
                     ) {
-                        Icon(imageVector = Icons.Outlined.Add, contentDescription = addToBookshelfText, modifier = Modifier.size(AppIcons.md))
+                        Icon(imageVector = MsIcons.Add, contentDescription = addToBookshelfText, modifier = Modifier.size(AppIcons.md))
                         Spacer(modifier = Modifier.width(AppSpacing.xs))
                         Text(
                             text = if (shelfState == BookShelfState.IN_SHELF) {
@@ -313,7 +311,7 @@ fun BookBottomSheet(
                         },
                         modifier = Modifier.weight(1f),
                     ) {
-                        Icon(imageVector = Icons.Outlined.Info, contentDescription = viewDetailsText, modifier = Modifier.size(AppIcons.md))
+                        Icon(imageVector = MsIcons.Info, contentDescription = viewDetailsText, modifier = Modifier.size(AppIcons.md))
                         Spacer(modifier = Modifier.width(AppSpacing.xs))
                         Text(text = viewDetailsText, maxLines = 1)
                     }

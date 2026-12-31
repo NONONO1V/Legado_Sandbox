@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
@@ -55,6 +54,7 @@ import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.AppImage
 import io.legado.app.ui.widget.components.navigationBarBottomInset
 import kotlinx.coroutines.Dispatchers.IO
@@ -70,10 +70,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.Tab
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 
@@ -164,13 +160,13 @@ private fun RssFavoritesScreen(
                     title = { Text(text = stringResource(R.string.favorites), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                     navigationIcon = {
                         IconButton(onClick = onBackClick) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                            Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                         }
                     },
                     actions = {
                         Box {
                             IconButton(onClick = { menuExpanded = true }, enabled = groups.isNotEmpty()) {
-                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                                Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more))
                             }
                             FavoritesOverflowMenu(
                                 expanded = menuExpanded,
@@ -333,7 +329,7 @@ private fun FavoritesOverflowMenu(
             val group = groups[index]
             val checkIcon: (@Composable () -> Unit)? = if (index == selectedIndex) {
                 {
-                    Icon(imageVector = Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(AppIcons.sm))
+                    Icon(imageVector = MsIcons.Check, contentDescription = null, modifier = Modifier.size(AppIcons.sm))
                 }
             } else {
                 null
@@ -376,7 +372,7 @@ private fun RssStarItem(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .combinedClickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),

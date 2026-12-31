@@ -23,9 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import io.legado.app.R
 import io.legado.app.ui.theme.AppSpacing
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.Search
+import io.legado.app.ui.theme.MsIcons
 
 /**
  * 设置子页的 M3 页面骨架：TopAppBar（返回 + 标题 + 动作槽）+ 可选搜索框 + 内容区。
@@ -62,7 +60,7 @@ fun ConfigPageScaffold(
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
+                            imageVector = MsIcons.ArrowBack,
                             contentDescription = stringResource(R.string.back),
                         )
                     }
@@ -92,7 +90,7 @@ fun ConfigPageScaffold(
                         .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.sm),
                     singleLine = true,
                     leadingIcon = {
-                        Icon(imageVector = Icons.Outlined.Search, contentDescription = null)
+                        Icon(imageVector = MsIcons.Search, contentDescription = null)
                     },
                     placeholder = { Text(stringResource(R.string.search)) },
                 )

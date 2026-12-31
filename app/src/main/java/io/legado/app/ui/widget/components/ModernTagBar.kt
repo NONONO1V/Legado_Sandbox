@@ -25,8 +25,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ExpandMore
+import io.legado.app.ui.theme.MsIcons
 
 /**
  * 新版发现/订阅共用的横滚胶囊标签条（对齐参考分支 RoundedTagBarView 的观感）：
@@ -98,7 +97,7 @@ fun ModernTagBar(
         }
         if (showExpand) {
             IconButton(onClick = onExpand, modifier = Modifier.size(32.dp)) {
-                Icon(imageVector = Icons.Outlined.ExpandMore, contentDescription = stringResource(R.string.expand), tint = MaterialTheme.colorScheme.onSurface)
+                Icon(imageVector = MsIcons.ExpandMore, contentDescription = stringResource(R.string.expand), tint = MaterialTheme.colorScheme.onSurface)
             }
         }
     }

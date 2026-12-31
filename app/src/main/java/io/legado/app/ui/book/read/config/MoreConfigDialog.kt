@@ -35,6 +35,7 @@ import io.legado.app.ui.config.compose.ConfigRow
 import io.legado.app.ui.config.compose.ConfigRowKind
 import io.legado.app.ui.config.compose.ConfigSection
 import io.legado.app.ui.config.compose.ConfigSettingsScreen
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Select
 import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.AppSpacing
@@ -48,32 +49,6 @@ import io.legado.app.utils.putPrefString
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ChevronRight
-import androidx.compose.material.icons.outlined.AddPhotoAlternate
-import androidx.compose.material.icons.outlined.Article
-import androidx.compose.material.icons.outlined.AutoAwesome
-import androidx.compose.material.icons.outlined.Checklist
-import androidx.compose.material.icons.outlined.DesktopWindows
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.GpsFixed
-import androidx.compose.material.icons.outlined.GridView
-import androidx.compose.material.icons.outlined.Language
-import androidx.compose.material.icons.outlined.LightMode
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.MenuBook
-import androidx.compose.material.icons.outlined.Palette
-import androidx.compose.material.icons.outlined.PlayArrow
-import androidx.compose.material.icons.outlined.PlaylistAddCheck
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.SpaceDashboard
-import androidx.compose.material.icons.outlined.SwapVert
-import androidx.compose.material.icons.outlined.TextFields
-import androidx.compose.material.icons.outlined.Timer
-import androidx.compose.material.icons.outlined.TrendingUp
-import androidx.compose.material.icons.outlined.VisibilityOff
 
 /** 这三个不是偏好键，只是本面板上的跳转入口（沿用旧 XML 的 key） */
 private const val CustomPageKey = "customPageKey"
@@ -410,7 +385,7 @@ class MoreConfigDialog : BaseComposeDialogFragment() {
 
         /**
          * 面板内容：按「做什么」切成 5 组，与「我的」页的分组卡片同款
-         * （标准分组标题小标题 + 每行行首 Lucide 图标）。
+         * （标准分组标题小标题 + 每行行首 `MsIcons.*` 图标）。
          *
          * 组内顺序沿用旧 XML，跨组重排只改视觉层级；点击与副作用一律按
          * [ConfigRow.key] 分发，与位置无关，所以重排不动逻辑。
@@ -421,17 +396,17 @@ class MoreConfigDialog : BaseComposeDialogFragment() {
             ConfigSection(
                 titleRes = R.string.read_config_group_display,
                 rows = listOf(
-                    selectRow(PreferKey.screenOrientation, R.string.screen_direction, Icons.Outlined.DesktopWindows),
-                    selectRow(PreferKey.keepLight, R.string.keep_light, Icons.Outlined.Schedule),
-                    switchRow(PreferKey.hideStatusBar, R.string.pt_hide_status_bar, Icons.Outlined.VisibilityOff),
-                    switchRow(PreferKey.hideNavigationBar, R.string.pt_hide_navigation_bar, Icons.Outlined.VisibilityOff),
-                    switchRow(PreferKey.readBodyToLh, R.string.read_body_to_lh, Icons.Outlined.GridView),
+                    selectRow(PreferKey.screenOrientation, R.string.screen_direction, MsIcons.DesktopWindows),
+                    selectRow(PreferKey.keepLight, R.string.keep_light, MsIcons.Schedule),
+                    switchRow(PreferKey.hideStatusBar, R.string.pt_hide_status_bar, MsIcons.VisibilityOff),
+                    switchRow(PreferKey.hideNavigationBar, R.string.pt_hide_navigation_bar, MsIcons.VisibilityOff),
+                    switchRow(PreferKey.readBodyToLh, R.string.read_body_to_lh, MsIcons.GridView),
                     switchRow(
                         PreferKey.paddingDisplayCutouts,
                         R.string.padding_display_cutouts,
-                        Icons.Outlined.GridView,
+                        MsIcons.GridView,
                     ),
-                    switchRow(PreferKey.showBrightnessView, R.string.show_brightness_view, Icons.Outlined.LightMode),
+                    switchRow(PreferKey.showBrightnessView, R.string.show_brightness_view, MsIcons.LightMode),
                 ),
             ),
             ConfigSection(
@@ -440,85 +415,85 @@ class MoreConfigDialog : BaseComposeDialogFragment() {
                     selectRow(
                         PreferKey.doublePageHorizontal,
                         R.string.double_page_horizontal,
-                        Icons.Outlined.MenuBook,
+                        MsIcons.MenuBook,
                     ),
                     selectRow(
                         PreferKey.progressBarBehavior,
                         R.string.progress_bar_behavior,
-                        Icons.Outlined.TrendingUp,
+                        MsIcons.TrendingUp,
                     ),
-                    switchRow(PreferKey.useZhLayout, R.string.use_zh_layout, Icons.Outlined.Language),
+                    switchRow(PreferKey.useZhLayout, R.string.use_zh_layout, MsIcons.Language),
                     switchRow(
                         PreferKey.allowPunctAtLineStart,
                         R.string.allow_punct_at_line_start,
-                        Icons.Outlined.TextFields,
+                        MsIcons.TextFields,
                     ),
-                    switchRow(PreferKey.textFullJustify, R.string.text_full_justify, Icons.Outlined.TextFields),
+                    switchRow(PreferKey.textFullJustify, R.string.text_full_justify, MsIcons.TextFields),
                     switchRow(
                         PreferKey.textBottomJustify,
                         R.string.text_bottom_justify,
-                        Icons.Outlined.Download,
+                        MsIcons.Download,
                     ),
-                    switchRow(PreferKey.adaptSpecialStyle, R.string.adapt_special_style, Icons.Outlined.AutoAwesome),
-                    switchRow(PreferKey.keepBlankLine, R.string.keep_blank_line, Icons.Outlined.Article),
+                    switchRow(PreferKey.adaptSpecialStyle, R.string.adapt_special_style, MsIcons.AutoAwesome),
+                    switchRow(PreferKey.keepBlankLine, R.string.keep_blank_line, MsIcons.Article),
                 ),
             ),
             ConfigSection(
                 titleRes = R.string.read_config_group_page,
                 rows = listOf(
-                    switchRow(PreferKey.mouseWheelPage, R.string.mouse_wheel_page, Icons.Outlined.SwapVert),
-                    switchRow(PreferKey.volumeKeyPage, R.string.volume_key_page, Icons.Outlined.ChevronRight),
+                    switchRow(PreferKey.mouseWheelPage, R.string.mouse_wheel_page, MsIcons.SwapVert),
+                    switchRow(PreferKey.volumeKeyPage, R.string.volume_key_page, MsIcons.ChevronRight),
                     switchRow(
                         PreferKey.volumeKeyPageOnPlay,
                         R.string.volume_key_page_on_play,
-                        Icons.Outlined.PlayArrow,
+                        MsIcons.PlayArrow,
                     ),
-                    switchRow(PreferKey.keyPageOnLongPress, R.string.key_page_on_long_press, Icons.Outlined.Timer),
+                    switchRow(PreferKey.keyPageOnLongPress, R.string.key_page_on_long_press, MsIcons.Timer),
                     actionRow(
                         PreferKey.pageTouchSlop,
                         R.string.page_touch_slop_title,
-                        Icons.Outlined.GpsFixed,
+                        MsIcons.GpsFixed,
                         R.string.page_touch_slop_summary,
                     ),
                     actionRow(
                         PreferKey.pageTouchClick,
                         R.string.page_touch_click_title,
-                        Icons.Outlined.GpsFixed,
+                        MsIcons.GpsFixed,
                         R.string.page_touch_click_summary,
                     ),
                     actionRow(
                         PreferKey.touchPageAnimSpeed,
                         R.string.touch_page_anim_speed_title,
-                        Icons.Outlined.Timer,
+                        MsIcons.Timer,
                         R.string.page_anim_speed_summary,
                     ),
                     actionRow(
                         PreferKey.keyPageAnimSpeed,
                         R.string.key_page_anim_speed_title,
-                        Icons.Outlined.Timer,
+                        MsIcons.Timer,
                         R.string.page_anim_speed_summary,
                     ),
                     switchRow(
                         PreferKey.noAnimScrollPage,
                         R.string.no_anim_scroll_page,
-                        Icons.Outlined.Download,
+                        MsIcons.Download,
                     ),
-                    selectRow(PreferKey.clickImgWay, R.string.click_image_way, Icons.Outlined.AddPhotoAlternate),
+                    selectRow(PreferKey.clickImgWay, R.string.click_image_way, MsIcons.AddPhotoAlternate),
                     actionRow(
                         ClickRegionalConfigKey,
                         R.string.click_regional_config,
-                        Icons.Outlined.SpaceDashboard,
+                        MsIcons.SpaceDashboard,
                     ),
-                    switchRow(PreferKey.disableReturnKey, R.string.disable_return_key, Icons.Outlined.Lock),
-                    actionRow(CustomPageKey, R.string.custom_page_key, Icons.Outlined.Settings),
+                    switchRow(PreferKey.disableReturnKey, R.string.disable_return_key, MsIcons.Lock),
+                    actionRow(CustomPageKey, R.string.custom_page_key, MsIcons.Settings),
                 ),
             ),
             ConfigSection(
                 titleRes = R.string.read_config_group_text,
                 rows = listOf(
-                    switchRow(PreferKey.textSelectAble, R.string.selectText, Icons.Outlined.TextFields),
-                    switchRow(PreferKey.expandTextMenu, R.string.expand_text_menu, Icons.Outlined.Checklist),
-                    actionRow(TextMenuConfigKey, R.string.text_menu_config, Icons.Outlined.PlaylistAddCheck),
+                    switchRow(PreferKey.textSelectAble, R.string.selectText, MsIcons.TextFields),
+                    switchRow(PreferKey.expandTextMenu, R.string.expand_text_menu, MsIcons.Checklist),
+                    actionRow(TextMenuConfigKey, R.string.text_menu_config, MsIcons.PlaylistAddCheck),
                 ),
             ),
             ConfigSection(
@@ -528,7 +503,7 @@ class MoreConfigDialog : BaseComposeDialogFragment() {
                         switchRow(
                             PreferKey.autoChangeSource,
                             R.string.auto_change_source,
-                            Icons.Outlined.Refresh,
+                            MsIcons.Refresh,
                         ),
                     )
                     if (supportOptimizeRender) {
@@ -536,7 +511,7 @@ class MoreConfigDialog : BaseComposeDialogFragment() {
                             switchRow(
                                 PreferKey.optimizeRender,
                                 R.string.enable_optimize_render,
-                                Icons.Outlined.AutoAwesome,
+                                MsIcons.AutoAwesome,
                             ),
                         )
                     }
@@ -544,14 +519,14 @@ class MoreConfigDialog : BaseComposeDialogFragment() {
                         switchRow(
                             PreferKey.showReadTitleAddition,
                             R.string.show_read_title_addition,
-                            Icons.Outlined.MenuBook,
+                            MsIcons.MenuBook,
                         ),
                     )
                     add(
                         switchRow(
                             PreferKey.readBarStyleFollowPage,
                             R.string.read_bar_style_follow_page,
-                            Icons.Outlined.Palette,
+                            MsIcons.Palette,
                         ),
                     )
                 },

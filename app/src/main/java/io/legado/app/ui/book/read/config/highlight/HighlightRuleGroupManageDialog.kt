@@ -32,6 +32,7 @@ import io.legado.app.ui.shwidget.ConfirmDialog
 import io.legado.app.ui.shwidget.TextInputDialog
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Sheet
 import io.legado.app.ui.widget.components.setupSheetWindow
 import io.legado.app.utils.sendToClip
@@ -43,10 +44,6 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.MenuDefaults
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -56,7 +53,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ripple
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
-import io.legado.app.ui.theme.appRadius
+import androidx.compose.ui.unit.dp
 
 /**
  * 高亮规则分组管理弹窗（Compose）。
@@ -143,13 +140,13 @@ class HighlightRuleGroupManageDialog : BaseComposeDialogFragment() {
             maxHeightFraction = 0.8f,
             endAction = {
                 IconButton(onClick = { groupInput = GroupInput(null) }) {
-                    Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.highlight_rule_group_add))
+                    Icon(imageVector = MsIcons.Add, contentDescription = stringResource(R.string.highlight_rule_group_add))
                 }
             },
         ) {
             Card(
                 modifier = Modifier.fillMaxWidth()
-                    .clip(RoundedCornerShape(appRadius()))
+                    .clip(RoundedCornerShape(12.dp))
                     .clickable(
                         interactionSource = null,
                         indication = ripple(color = MaterialTheme.colorScheme.onSurface),
@@ -337,7 +334,7 @@ private fun GroupRow(
     val isDefault = group == HighlightRuleGroupStore.DEFAULT_GROUP
     Card(
         modifier = Modifier.fillMaxWidth()
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .combinedClickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),
@@ -373,11 +370,11 @@ private fun GroupRow(
                     )
                 }
                 IconButton(onClick = onRename) {
-                    Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.edit))
+                    Icon(imageVector = MsIcons.Edit, contentDescription = stringResource(R.string.edit))
                 }
                 Box {
                     IconButton(onClick = onMore) {
-                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                        Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more))
                     }
                     if (menuExpanded) {
                         DropdownMenu(expanded = true, onDismissRequest = onMenuDismiss) {

@@ -42,6 +42,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import io.legado.app.R
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3ChoiceDialog
 import io.legado.app.ui.widget.components.M3Chip
 import io.legado.app.ui.theme.AppSpacing
@@ -49,24 +50,15 @@ import io.legado.app.ui.theme.LocalAppFonts
 import io.legado.app.ui.widget.components.navigationBarBottomInset
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import io.legado.app.ui.widget.components.M3Input
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import androidx.compose.material3.Text
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Checkbox
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.CheckBoxOutlineBlank
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 
@@ -174,21 +166,21 @@ fun SourceDebugScreen(
                     title = { Text(text = title, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                     navigationIcon = {
                         IconButton(onClick = onBackClick) {
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                            Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                         }
                     },
                     actions = {
                         IconButton(onClick = { model.toggleFindBar() }) {
-                            Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.find_text))
+                            Icon(imageVector = MsIcons.Search, contentDescription = stringResource(R.string.find_text))
                         }
                         if (state.loading) {
                             IconButton(onClick = { model.stopDebug() }) {
-                                Icon(imageVector = Icons.Outlined.CheckBoxOutlineBlank, contentDescription = stringResource(R.string.stop_debug))
+                                Icon(imageVector = MsIcons.CheckBoxOutlineBlank, contentDescription = stringResource(R.string.stop_debug))
                             }
                         }
                         Box {
                             IconButton(onClick = { menuExpanded = true }) {
-                                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                                Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more))
                             }
                             DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
                                 // 用 for 而不是 forEach：仓内踩过下拉菜单内容里
@@ -213,11 +205,11 @@ fun SourceDebugScreen(
                 ) {
                     OutlinedTextField(value = state.query, onValueChange = { model.setQuery(it) }, modifier = Modifier.weight(1f), keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { onSubmit(state.query) }), trailingIcon = {
                         IconButton(onClick = { onSubmit(state.query) }) {
-                            Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
+                            Icon(imageVector = MsIcons.Search, contentDescription = stringResource(R.string.search))
                         }
                     }, placeholder = { Text(text = searchHint) })
                     IconButton(onClick = { model.toggleHelp() }) {
-                        Icon(imageVector = Icons.Outlined.Info, contentDescription = stringResource(R.string.source_debug_tips))
+                        Icon(imageVector = MsIcons.Info, contentDescription = stringResource(R.string.source_debug_tips))
                     }
                 }
                 if (state.findVisible) {
@@ -322,7 +314,7 @@ fun SourceDebugScreen(
                 }
             }
             if (state.loading) {
-                CircularProgressIndicator(
+                AppLoadingIndicator(
                     modifier = Modifier
                         .align(Alignment.TopCenter)
                         .padding(AppSpacing.sm).size(36.dp),
@@ -370,13 +362,13 @@ private fun SourceDebugFindBar(
             modifier = Modifier.padding(horizontal = AppSpacing.xs),
         )
         IconButton(onClick = { model.findPrev() }) {
-            Icon(imageVector = Icons.Outlined.ExpandLess, contentDescription = stringResource(R.string.find_prev_match))
+            Icon(imageVector = MsIcons.ExpandLess, contentDescription = stringResource(R.string.find_prev_match))
         }
         IconButton(onClick = { model.findNext() }) {
-            Icon(imageVector = Icons.Outlined.ExpandMore, contentDescription = stringResource(R.string.find_next_match))
+            Icon(imageVector = MsIcons.ExpandMore, contentDescription = stringResource(R.string.find_next_match))
         }
         IconButton(onClick = { model.closeFindBar() }) {
-            Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+            Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.close))
         }
     }
 }

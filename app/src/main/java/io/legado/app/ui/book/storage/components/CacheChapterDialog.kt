@@ -2,7 +2,6 @@
 
 package io.legado.app.ui.book.storage.components
 
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -39,8 +38,8 @@ import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.LocalAppFonts
 import io.legado.app.ui.widget.components.AppSearchBar
 import io.legado.app.ui.widget.components.VerticalScrollbar
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.Tab
@@ -66,7 +65,7 @@ fun CacheChapterDialog(
     onCacheSelected: () -> Unit,
     onDeleteSelected: () -> Unit,
 ) {
-    val shape = RoundedCornerShape(appRadius())
+    val shape = RoundedCornerShape(12.dp)
     Dialog(onDismissRequest = onDismiss) {
         val chapterListState = rememberLazyListState()
         Column(
@@ -165,7 +164,7 @@ fun CacheChapterDialog(
                     modifier = Modifier.align(Alignment.CenterEnd),
                 )
                 if (state.loading) {
-                    CircularProgressIndicator(modifier = Modifier.align(Alignment.Center).size(32.dp))
+                    AppLoadingIndicator(modifier = Modifier.align(Alignment.Center).size(32.dp))
                 } else if (state.error != null) {
                     Text(
                         text = state.error,
@@ -259,7 +258,7 @@ private fun ChapterRow(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = AppDimens.manageChapterRowHeight)
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .combinedClickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),

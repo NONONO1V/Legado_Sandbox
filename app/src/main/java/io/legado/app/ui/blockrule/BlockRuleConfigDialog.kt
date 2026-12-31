@@ -23,6 +23,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.material3.FilterChip
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Sheet
 import io.legado.app.ui.widget.components.M3Select
 import io.legado.app.ui.theme.AppSpacing
@@ -73,7 +74,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Switch
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Button
@@ -82,17 +82,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.OutlinedTextField
 import io.legado.app.ui.widget.components.M3Input
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.MoreVert
 
 /**
  * 屏蔽规则配置弹窗
@@ -288,7 +280,7 @@ private fun BlockRuleConfigContent(
         inWindow = true,
         startAction = {
             IconButton(onClick = onDismiss) {
-                Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.close))
+                Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.close))
             }
         },
         endAction = {
@@ -298,11 +290,11 @@ private fun BlockRuleConfigContent(
                         group = currentGroup ?: BlockRuleGroupStore.DEFAULT_GROUP,
                     )
                 }) {
-                    Icon(imageVector = Icons.Outlined.Add, contentDescription = stringResource(R.string.explore_block_rule_add))
+                    Icon(imageVector = MsIcons.Add, contentDescription = stringResource(R.string.explore_block_rule_add))
                 }
                 Box {
                     IconButton(onClick = { showMoreMenu = true }) {
-                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                        Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more))
                     }
                     DropdownMenu(expanded = showMoreMenu, onDismissRequest = { showMoreMenu = false }) {
                         DropdownMenuItem(onClick = { showGroupManage = true }, text = { Text(text = stringResource(R.string.explore_block_rule_group_manage)) })
@@ -554,7 +546,7 @@ private fun ActiveRuleItem(
                 )
             }
             Icon(
-                imageVector = if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
+                imageVector = if (expanded) MsIcons.ExpandLess else MsIcons.ExpandMore,
                 contentDescription = if (expanded) {
                     stringResource(R.string.collapse)
                 } else {
@@ -643,7 +635,7 @@ private fun ActiveRssRuleItem(
                 )
             }
             Icon(
-                imageVector = if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
+                imageVector = if (expanded) MsIcons.ExpandLess else MsIcons.ExpandMore,
                 contentDescription = if (expanded) {
                     stringResource(R.string.collapse)
                 } else {
@@ -776,10 +768,10 @@ private fun BlockRuleItem(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Switch(checked = rule.enabled, onCheckedChange = { onToggleEnabled() })
             IconButton(onClick = onEdit, modifier = Modifier.width(32.dp)) {
-                Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.edit), modifier = Modifier.size(18.dp))
+                Icon(imageVector = MsIcons.Edit, contentDescription = stringResource(R.string.edit), modifier = Modifier.size(18.dp))
             }
             IconButton(onClick = onDelete, modifier = Modifier.width(32.dp)) {
-                Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.delete), modifier = Modifier.size(18.dp))
+                Icon(imageVector = MsIcons.Delete, contentDescription = stringResource(R.string.delete), modifier = Modifier.size(18.dp))
             }
         }
     }
@@ -1314,7 +1306,7 @@ private fun BlockRuleGroupManageContent(
                             .padding(horizontal = 4.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Icon(imageVector = Icons.Outlined.Folder, contentDescription = null, tint = if (isReserved) pageSecondaryTextColor() else MaterialTheme.colorScheme.primary)
+                        Icon(imageVector = MsIcons.Folder, contentDescription = null, tint = if (isReserved) pageSecondaryTextColor() else MaterialTheme.colorScheme.primary)
                         Spacer(modifier = Modifier.width(12.dp))
                         Text(
                             text = group,
@@ -1332,10 +1324,10 @@ private fun BlockRuleGroupManageContent(
                                         localGroups = localGroups.map { if (it == group) newName else it }
                                     }
                                 }) {
-                                    Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.explore_block_rule_rename))
+                                    Icon(imageVector = MsIcons.Edit, contentDescription = stringResource(R.string.explore_block_rule_rename))
                                 }
                                 IconButton(onClick = { deleteDialog = group }) {
-                                    Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.delete))
+                                    Icon(imageVector = MsIcons.Delete, contentDescription = stringResource(R.string.delete))
                                 }
                             }
                         }
@@ -1422,7 +1414,7 @@ private fun BookSourceSelectorDialog(
                         .height(120.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    CircularProgressIndicator()
+                    AppLoadingIndicator()
                 }
             } else if (allSources.isEmpty()) {
                 Text(
@@ -1614,7 +1606,7 @@ private fun RssSourceSelectorDialog(
                         .height(120.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    CircularProgressIndicator()
+                    AppLoadingIndicator()
                 }
             } else if (allSources.isEmpty()) {
                 Text(

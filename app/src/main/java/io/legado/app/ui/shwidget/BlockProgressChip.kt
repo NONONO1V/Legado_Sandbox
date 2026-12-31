@@ -13,7 +13,7 @@ import io.legado.app.ui.theme.AppDimens
 import androidx.compose.material3.ripple
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
-import io.legado.app.ui.theme.appRadius
+import androidx.compose.ui.unit.dp
 
 /**
  * 屏蔽规则进度悬浮芯片（发现列表页与新版发现/订阅共用）：
@@ -35,7 +35,7 @@ fun BlockProgressChip(
                 horizontal = AppDimens.exploreShowBlockChipPaddingHorizontal,
                 vertical = AppDimens.exploreShowBlockChipPaddingVertical,
             )
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = onClick),
         containerColor = MaterialTheme.colorScheme.tertiary,
         contentColor = MaterialTheme.colorScheme.onTertiary,

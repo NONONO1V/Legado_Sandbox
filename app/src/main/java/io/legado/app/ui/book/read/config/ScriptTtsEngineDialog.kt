@@ -26,6 +26,7 @@ import io.legado.app.base.BaseComposeDialogFragment
 import io.legado.app.help.tts.TtsEngineSetting
 import io.legado.app.help.tts.TtsEngineStore
 import io.legado.app.help.tts.TtsScriptEngineClient
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Select
 import io.legado.app.ui.shwidget.FragmentDialogSurface
 import io.legado.app.ui.shwidget.setupFragmentDialogWindow
@@ -42,8 +43,6 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import io.legado.app.ui.widget.components.M3Input
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Button
@@ -258,7 +257,7 @@ private fun EngineCard(
                     }
                     Switch(checked = engine.enabled, onCheckedChange = onEnabledChange)
                     IconButton(onClick = onExpand) {
-                        Icon(imageVector = Icons.Outlined.ExpandMore, contentDescription = stringResource(R.string.speak_engine), modifier = Modifier.graphicsLayer { rotationZ = if (expanded) 180f else 0f }, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Icon(imageVector = MsIcons.ExpandMore, contentDescription = stringResource(R.string.speak_engine), modifier = Modifier.graphicsLayer { rotationZ = if (expanded) 180f else 0f }, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
                 if (expanded) {

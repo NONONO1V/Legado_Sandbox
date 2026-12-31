@@ -64,7 +64,7 @@ product flavors 维度为 "app"：
 | ------------ | ----------------------- | -------------------------- |
 | `appSandbox` | `io.legado.app.sandbox` | **唯一变体**，Sandbox 分叉 |
 
-- SDK 级别：minSdk 29 / targetSdk 37 / compileSdk 37 / JVM 17 toolchain。
+- SDK 级别：minSdk 29 / targetSdk 37 / compileSdk 37.1（`app/build.gradle` 设 `compileSdkMinor = 1`，Compose 1.13 的 AAR 要求）/ JVM 17 toolchain。
 - `coreLibraryDesugaring` 开启 —— JVM 17 语法（records、text blocks、List.of）可兼容到 API 29。
 - debug/release 两种构建类型均追加 `applicationIdSuffix`（`.debug` / `.release`），所以安装包如 `io.legado.app.sandbox.debug`，不是裸 flavor id。
 - Release：`minifyEnabled` + `shrinkResources` + ProGuard（`app/proguard-rules.pro`、`app/cronet-proguard-rules.pro`）；Debug：不混淆。
@@ -72,5 +72,5 @@ product flavors 维度为 "app"：
 ## 版本与 SDK
 
 - 所有依赖版本统一在 `gradle/libs.versions.toml`，在 `build.gradle.kts` / `build.gradle` 中按 `libs.xxx` 引用，禁止硬编码版本号。
-- 主版本速览：Kotlin 2.3.10、Hilt 2.59、OkHttp 5.3.2、Room 2.8.4、Coroutines 1.10.2、Compose BOM 2026.08.00、JS 引擎 HtmlUnit core-js 5.3.0-legado.4-android21.1（`third_party/maven` 离线产物，换版本时须同步 `modules/rhino/consumer-rules.pro` 的 keep 包名）。
+- 主版本速览：Kotlin 2.3.10、Hilt 2.59、OkHttp 5.3.2、Room 2.8.4、Coroutines 1.10.2、Compose BOM 2026.12.00（Material3 1.5.0）、JS 引擎 HtmlUnit core-js 5.3.0-legado.4-android21.1（`third_party/maven` 离线产物，换版本时须同步 `modules/rhino/consumer-rules.pro` 的 keep 包名）。
 - 新增依赖时同步更新本目录与相关规则文档（见 project-rules README 索引）。

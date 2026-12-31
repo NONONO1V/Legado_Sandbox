@@ -46,13 +46,14 @@ import io.legado.app.ui.book.storage.components.ClearConfirmDialog
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.AppIcons
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.AppSearchBar
 import io.legado.app.ui.widget.components.VerticalScrollbar
 import io.legado.app.ui.widget.components.navigationBarBottomInset
 import io.legado.app.ui.shwidget.ConfirmDialog
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -61,14 +62,7 @@ import androidx.compose.material3.Tab
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.unit.dp
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.TopAppBarDefaults
 
 /**
@@ -227,21 +221,21 @@ fun CacheManageScreen(
                 title = { Text(text = stringResource(R.string.cache_manage_title), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
-                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },
                 actions = {
                     if (state.working) {
-                        CircularProgressIndicator(modifier = Modifier.padding(end = AppDimens.manageRowSpacing).size(AppIcons.md))
+                        AppLoadingIndicator(modifier = Modifier.padding(end = AppDimens.manageRowSpacing).size(AppIcons.md))
                     }
                     if (!showStats) {
                         // 搜索当前分类的书籍：命中条件是书名/作者/书源
                         IconButton(onClick = { cacheViewModel.switchSearching(!state.searching) }) {
                             Icon(
                                 imageVector = if (state.searching) {
-                                    Icons.Outlined.Close
+                                    MsIcons.Close
                                 } else {
-                                    Icons.Outlined.Search
+                                    MsIcons.Search
                                 },
                                 contentDescription = stringResource(R.string.action_search),
                             )
@@ -254,12 +248,12 @@ fun CacheManageScreen(
                             cacheViewModel.load()
                         }
                     }) {
-                        Icon(imageVector = Icons.Outlined.Refresh, contentDescription = stringResource(R.string.refresh))
+                        Icon(imageVector = MsIcons.Refresh, contentDescription = stringResource(R.string.refresh))
                     }
                     if (!showStats) {
                         // 与底部批量栏同门槛：明细还没算完时 cachedCount 还是 0，点了只会提示"没有可删的"
                         IconButton(onClick = cacheViewModel::requestDeleteAll, enabled = state.items.any { it.cachedCount > 0 } && !state.working) {
-                            Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.cache_manage_delete_all))
+                            Icon(imageVector = MsIcons.Delete, contentDescription = stringResource(R.string.cache_manage_delete_all))
                         }
                     }
                 },
@@ -372,7 +366,7 @@ private fun CacheBookList(
             run {
                 val emptyModifier: Modifier = Modifier
                 val emptyIcon: (@Composable () -> Unit)? = {
-                    Icon(imageVector = Icons.Outlined.ErrorOutline, contentDescription = null, modifier = Modifier.size(AppDimens.emptyStateIconSize), tint = MaterialTheme.colorScheme.error)
+                    Icon(imageVector = MsIcons.Error, contentDescription = null, modifier = Modifier.size(AppDimens.emptyStateIconSize), tint = MaterialTheme.colorScheme.error)
                 }
                 val emptyTitle: String? = state.error
                 val emptyDescription: String? = null
@@ -418,7 +412,7 @@ private fun CacheBookList(
             modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center,
         ) {
-            CircularProgressIndicator(modifier = Modifier.size(AppIcons.lg))
+            AppLoadingIndicator(modifier = Modifier.size(AppIcons.lg))
         }
         state.items.isEmpty() -> Box(
             modifier = Modifier.fillMaxSize(),
@@ -526,7 +520,7 @@ private fun StorageStatsTab(
         ) {
             run {
                 val emptyModifier: Modifier = Modifier
-                val emptyIcon: (@Composable () -> Unit)? = { CircularProgressIndicator(modifier = Modifier.size(AppIcons.lg)) }
+                val emptyIcon: (@Composable () -> Unit)? = { AppLoadingIndicator(modifier = Modifier.size(AppIcons.lg)) }
                 val emptyTitle: String? = stringResource(R.string.storage_clearing, state.target)
                 val emptyDescription: String? = null
                 val emptyTitleColor: Color? = null
@@ -572,7 +566,7 @@ private fun StorageStatsTab(
             run {
                 val emptyModifier: Modifier = Modifier
                 val emptyIcon: (@Composable () -> Unit)? = {
-                    Icon(imageVector = Icons.Outlined.ErrorOutline, contentDescription = null, modifier = Modifier.size(AppDimens.emptyStateIconSize), tint = MaterialTheme.colorScheme.error)
+                    Icon(imageVector = MsIcons.Error, contentDescription = null, modifier = Modifier.size(AppDimens.emptyStateIconSize), tint = MaterialTheme.colorScheme.error)
                 }
                 val emptyTitle: String? = state.message
                 val emptyDescription: String? = null

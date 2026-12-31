@@ -29,6 +29,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Select
 import io.legado.app.ui.shwidget.ExploreKindSelectSheet
 import io.legado.app.data.entities.rule.ExploreKind
@@ -57,11 +58,11 @@ import io.legado.app.ui.widget.components.VerticalScrollbar
 import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.ui.widget.components.card.TextCard
 import io.legado.app.utils.GSON
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Switch
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
@@ -69,10 +70,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.Tab
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.DragIndicator
 
 /**
  * 书源模块浏览详情页，两 Tab 结构
@@ -328,7 +325,7 @@ private fun DiscoverTab(
                 contentAlignment = Alignment.Center,
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    CircularProgressIndicator(modifier = Modifier.size(32.dp))
+                    AppLoadingIndicator(modifier = Modifier.size(32.dp))
                     Text(
                         text = stringResource(R.string.homepage_loading_categories),
                         style = MaterialTheme.typography.bodySmall.copy(
@@ -493,7 +490,7 @@ private fun ModuleItem(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // 拖拽手柄图标（仅此区域可触发长按拖拽）
-            Icon(imageVector = Icons.Outlined.DragIndicator, contentDescription = stringResource(R.string.homepage_drag_sort), modifier = Modifier.then(dragModifier).size(24.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(imageVector = MsIcons.DragIndicator, contentDescription = stringResource(R.string.homepage_drag_sort), modifier = Modifier.then(dragModifier).size(24.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(modifier = Modifier.size(8.dp))
             // 模块标题和类型标签
             Column(modifier = Modifier.weight(1f)) {
@@ -522,11 +519,11 @@ private fun ModuleItem(
             }
             // 编辑按钮：打开编辑对话框，传入当前模块的完整配置
             IconButton(onClick = onEdit, modifier = Modifier.size(36.dp)) {
-                Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.homepage_edit), tint = MaterialTheme.colorScheme.onSurface)
+                Icon(imageVector = MsIcons.Edit, contentDescription = stringResource(R.string.homepage_edit), tint = MaterialTheme.colorScheme.onSurface)
             }
             // 删除按钮：从当前集移除该模块
             IconButton(onClick = onDelete, modifier = Modifier.size(36.dp)) {
-                Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.homepage_delete), tint = MaterialTheme.colorScheme.onSurface)
+                Icon(imageVector = MsIcons.Delete, contentDescription = stringResource(R.string.homepage_delete), tint = MaterialTheme.colorScheme.onSurface)
             }
             // 显隐开关：控制模块在首页是否可见
             Switch(checked = module.isVisible, onCheckedChange = onToggle)

@@ -37,6 +37,7 @@ import io.legado.app.help.HelpDocManager
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
 import io.legado.app.ui.shwidget.ConfirmDialog
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.setLayout
 import io.legado.app.utils.toastOnUi
 import androidx.compose.material3.AlertDialog
@@ -48,14 +49,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import io.legado.app.ui.widget.components.M3Input
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.ChevronRight
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Description
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material3.TopAppBar
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.ListItem
@@ -70,7 +63,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.ripple
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
-import io.legado.app.ui.theme.appRadius
 
 /**
  * 自定义帮助文档管理：分组列表与文件列表两级，支持新建/重命名/删除与导入。
@@ -272,7 +264,7 @@ private fun CustomHelpDocManageContent(
                         }
                     }) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
+                            imageVector = MsIcons.ArrowBack,
                             contentDescription = stringResource(
                                 if (selectedGroupPath == null) R.string.close else R.string.back,
                             ),
@@ -293,7 +285,7 @@ private fun CustomHelpDocManageContent(
                         }
                     }) {
                         Icon(
-                            imageVector = Icons.Outlined.Add,
+                            imageVector = MsIcons.Add,
                             contentDescription = stringResource(
                                 if (selectedGroup == null) {
                                     R.string.custom_help_add_group
@@ -390,22 +382,22 @@ private fun GroupList(
                         )
                     }
                 },
-                leadingContent = { Icon(imageVector = Icons.Outlined.Folder, contentDescription = null) },
+                leadingContent = { Icon(imageVector = MsIcons.Folder, contentDescription = null) },
                 trailingContent = {
                     Row {
                         IconButton(onClick = { onRename(group) }) {
-                            Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.custom_help_rename_group))
+                            Icon(imageVector = MsIcons.Edit, contentDescription = stringResource(R.string.custom_help_rename_group))
                         }
                         IconButton(onClick = { onDelete(group) }) {
-                            Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.delete))
+                            Icon(imageVector = MsIcons.Delete, contentDescription = stringResource(R.string.delete))
                         }
                         IconButton(onClick = { onOpen(group) }) {
-                            Icon(imageVector = Icons.Outlined.ChevronRight, contentDescription = stringResource(R.string.custom_help_open_group))
+                            Icon(imageVector = MsIcons.ChevronRight, contentDescription = stringResource(R.string.custom_help_open_group))
                         }
                     }
                 },
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = { onOpen(group) }),
+                modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = { onOpen(group) }),
             )
             HorizontalDivider()
         }
@@ -447,14 +439,14 @@ private fun DocList(
                         )
                     }
                 },
-                leadingContent = { Icon(imageVector = Icons.Outlined.Description, contentDescription = null) },
+                leadingContent = { Icon(imageVector = MsIcons.Description, contentDescription = null) },
                 trailingContent = {
                     Row {
                         IconButton(onClick = { onRename(doc) }) {
-                            Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.custom_help_rename_doc))
+                            Icon(imageVector = MsIcons.Edit, contentDescription = stringResource(R.string.custom_help_rename_doc))
                         }
                         IconButton(onClick = { onDelete(doc) }) {
-                            Icon(imageVector = Icons.Outlined.Delete, contentDescription = stringResource(R.string.delete))
+                            Icon(imageVector = MsIcons.Delete, contentDescription = stringResource(R.string.delete))
                         }
                     }
                 },
@@ -519,7 +511,7 @@ private fun AddDocDialog(
                         }
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = onSelectFile),
+                    modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = onSelectFile),
                 )
                 HorizontalDivider()
                 ListItem(
@@ -547,7 +539,7 @@ private fun AddDocDialog(
                         }
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = onSelectFolder),
+                    modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = onSelectFolder),
                 )
             }
         },

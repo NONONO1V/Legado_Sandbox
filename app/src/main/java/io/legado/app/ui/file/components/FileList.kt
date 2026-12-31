@@ -18,15 +18,12 @@ import androidx.compose.material3.ripple
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.navigationBarBottomInset
 import java.io.File
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.Undo
-import androidx.compose.material.icons.outlined.Description
-import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.draw.clip
@@ -66,7 +63,7 @@ fun FileList(
 /**
  * 单个文件项
  * 显示图标 + 文件名
- * 图标类型：上级目录(..)、文件夹、普通文件（Lucide 图标，禁止手写 Bitmap 解码 theme-styles.md §7.3）
+ * 图标类型：上级目录(..)、文件夹、普通文件（`MsIcons.*` 图标，禁止手写 Bitmap 解码 theme-styles.md §7.3）
  * 触控目标：行高不低于 48dp（accessibility.md §15.3）
  */
 @OptIn(ExperimentalFoundationApi::class)
@@ -79,11 +76,10 @@ private fun FileItem(
 ) {
     // 根据类型选择图标与语义色
     val (icon, tint) = when {
-        isParentDir -> Icons.AutoMirrored.Outlined.Undo to MaterialTheme.colorScheme.onSurfaceVariant // 返回上级图标
-        file.isDirectory -> Icons.Outlined.Folder to MaterialTheme.colorScheme.primary // 文件夹图标
-        // 普通文件用 Description：与 java.io.File 同名的 Icons.Outlined.InsertDriveFile 会撞名，
-        // 且 Description（带行文档的轮廓）更贴近原 InsertDriveFile 的语义
-        else -> Icons.Outlined.Description to MaterialTheme.colorScheme.onSurfaceVariant
+        isParentDir -> MsIcons.Undo to MaterialTheme.colorScheme.onSurfaceVariant // 返回上级图标
+        file.isDirectory -> MsIcons.Folder to MaterialTheme.colorScheme.primary // 文件夹图标
+        // 普通文件用 Description（带行文档的轮廓），语义与文件类型匹配
+        else -> MsIcons.Description to MaterialTheme.colorScheme.onSurfaceVariant
     }
     Row(
         modifier = Modifier

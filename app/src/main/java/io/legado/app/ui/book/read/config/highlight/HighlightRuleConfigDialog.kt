@@ -4,7 +4,6 @@ package io.legado.app.ui.book.read.config.highlight
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
-import io.legado.app.ui.theme.appRadius
 import android.content.Intent
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -42,6 +41,7 @@ import io.legado.app.constant.EventBus
 import io.legado.app.help.book.isLocal
 import io.legado.app.model.ReadBook
 import io.legado.app.ui.file.HandleFileContract
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3ChoiceDialog
 import io.legado.app.ui.widget.components.M3Sheet
 import io.legado.app.ui.widget.components.setupSheetWindow
@@ -69,14 +69,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Share
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.material3.CardDefaults
@@ -180,7 +172,7 @@ class HighlightRuleConfigDialog :
                 endAction = {
                     Box {
                         IconButton(onClick = { showMenu() }) {
-                            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.action_menu))
+                            Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.action_menu))
                         }
                         DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
                             DropdownMenuItem(text = { Text(text = stringResource(R.string.select_rule)) }, onClick = {
@@ -437,28 +429,28 @@ class HighlightRuleConfigDialog :
                     text = {
                         Column(modifier = Modifier.fillMaxWidth()) {
                             ItemMenuRow(
-                                icon = Icons.Outlined.Edit,
+                                icon = MsIcons.Edit,
                                 label = stringResource(R.string.edit),
                             ) {
                                 pendingDialog = null
                                 editRule(rule)
                             }
                             ItemMenuRow(
-                                icon = Icons.Outlined.ContentCopy,
+                                icon = MsIcons.ContentCopy,
                                 label = stringResource(R.string.export),
                             ) {
                                 pendingDialog = null
                                 showExportChooser(listOf(rule))
                             }
                             ItemMenuRow(
-                                icon = Icons.Outlined.Share,
+                                icon = MsIcons.Share,
                                 label = stringResource(R.string.share),
                             ) {
                                 pendingDialog = null
                                 shareRules(listOf(rule))
                             }
                             ItemMenuRow(
-                                icon = Icons.Outlined.Delete,
+                                icon = MsIcons.Delete,
                                 label = stringResource(R.string.delete),
                                 destructive = true,
                             ) {
@@ -718,7 +710,7 @@ private fun ItemMenuRow(
         modifier = Modifier
             .fillMaxWidth()
             .height(AppSpacing.listItemMinHeight)
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(
                 interactionSource = null,
                 indication = ripple(color = contentColor),
@@ -755,7 +747,7 @@ private fun HighlightRuleCard(
 
     ElevatedCard(
         modifier = Modifier.fillMaxWidth()
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .combinedClickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),
@@ -820,16 +812,16 @@ private fun HighlightRuleCard(
                 ) {
                     Spacer(modifier = Modifier.weight(1f))
                     IconButton(onClick = onEdit, modifier = Modifier.size(32.dp)) {
-                        Icon(imageVector = Icons.Outlined.Edit, contentDescription = stringResource(R.string.edit))
+                        Icon(imageVector = MsIcons.Edit, contentDescription = stringResource(R.string.edit))
                     }
                     IconButton(onClick = onMore, modifier = Modifier.size(32.dp)) {
-                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                        Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more))
                     }
                     IconButton(onClick = onMoveUp, enabled = index > 0, modifier = Modifier.size(32.dp)) {
-                        Icon(imageVector = Icons.Outlined.ExpandLess, contentDescription = stringResource(R.string.highlight_rule_move_up))
+                        Icon(imageVector = MsIcons.ExpandLess, contentDescription = stringResource(R.string.highlight_rule_move_up))
                     }
                     IconButton(onClick = onMoveDown, enabled = index < lastIndex, modifier = Modifier.size(32.dp)) {
-                        Icon(imageVector = Icons.Outlined.ExpandMore, contentDescription = stringResource(R.string.highlight_rule_move_down))
+                        Icon(imageVector = MsIcons.ExpandMore, contentDescription = stringResource(R.string.highlight_rule_move_down))
                     }
                 }
             }

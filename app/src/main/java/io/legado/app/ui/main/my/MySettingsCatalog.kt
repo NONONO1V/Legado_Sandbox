@@ -1,25 +1,7 @@
 package io.legado.app.ui.main.my
 
 import io.legado.app.R
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AutoAwesome
-import androidx.compose.material.icons.outlined.Bookmark
-import androidx.compose.material.icons.outlined.Brightness4
-import androidx.compose.material.icons.outlined.BugReport
-import androidx.compose.material.icons.outlined.Headset
-import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Translate
-import androidx.compose.material.icons.outlined.LibraryBooks
-import androidx.compose.material.icons.outlined.Logout
-import androidx.compose.material.icons.outlined.MenuBook
-import androidx.compose.material.icons.outlined.Palette
-import androidx.compose.material.icons.outlined.Public
-import androidx.compose.material.icons.outlined.RssFeed
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.Storage
-import androidx.compose.material.icons.outlined.FindReplace
-import androidx.compose.material.icons.outlined.Tune
+import io.legado.app.ui.theme.MsIcons
 
 /**
  * 「我的」页的静态结构定义。
@@ -46,8 +28,8 @@ import androidx.compose.material.icons.outlined.Tune
  *
  * 末组不加标题：只有「关于 / 退出」两行，且组标题会与「关于」行重名出现两次。
  *
- * 图标一律用 Lucide 矢量图，不再走 `R.drawable.ic_*` 那批旧资源：旧图标在风格与线宽上和
- * 其它页面（书架、各设置页）对不上，而同一批入口在别处早已是 Lucide。
+ * 图标一律用 Material Symbols（`MsIcons.*`）矢量图，不再走 `R.drawable.ic_*` 那批旧资源：
+ * 旧图标在风格与线宽上和其它页面（书架、各设置页）对不上，而同一批入口在别处已统一用 `MsIcons.*`。
  */
 internal object MySettingsCatalog {
 
@@ -57,31 +39,31 @@ internal object MySettingsCatalog {
             rows = listOf(
                 MySettingsRow(
                     key = "bookSourceManage",
-                    icon = Icons.Outlined.MenuBook,
+                    icon = MsIcons.MenuBook,
                     titleRes = R.string.book_source_manage,
                     summaryRes = R.string.book_source_manage_desc,
                 ),
                 MySettingsRow(
                     key = "rssSourceManage",
-                    icon = Icons.Outlined.RssFeed,
+                    icon = MsIcons.RssFeed,
                     titleRes = R.string.rss_source_manage,
                     summaryRes = R.string.rss_source_manage_desc,
                 ),
                 MySettingsRow(
                     key = "txtTocRuleManage",
-                    icon = Icons.Outlined.LibraryBooks,
+                    icon = MsIcons.LibraryBooks,
                     titleRes = R.string.txt_toc_rule,
                     summaryRes = R.string.config_txt_toc_rule,
                 ),
                 MySettingsRow(
                     key = "replaceManage",
-                    icon = Icons.Outlined.FindReplace,
+                    icon = MsIcons.FindReplace,
                     titleRes = R.string.replace_purify,
                     summaryRes = R.string.replace_purify_desc,
                 ),
                 MySettingsRow(
                     key = "dictRuleManage",
-                    icon = Icons.Outlined.Translate,
+                    icon = MsIcons.Dictionary,
                     titleRes = R.string.dict_rule,
                     summaryRes = R.string.config_dict_rule,
                 ),
@@ -94,14 +76,14 @@ internal object MySettingsCatalog {
                 // 拆到两组的话用户没法形成"外观相关的都在这"的预期
                 MySettingsRow(
                     key = "themeMode",
-                    icon = Icons.Outlined.Brightness4,
+                    icon = MsIcons.Brightness4,
                     titleRes = R.string.theme_mode,
                     summaryRes = R.string.theme_mode_desc,
                     kind = MySettingsRowKind.ThemeMode,
                 ),
                 MySettingsRow(
                     key = "theme_setting",
-                    icon = Icons.Outlined.Palette,
+                    icon = MsIcons.Palette,
                     titleRes = R.string.theme_setting,
                     summaryRes = R.string.theme_setting_s,
                 ),
@@ -112,25 +94,25 @@ internal object MySettingsCatalog {
             rows = listOf(
                 MySettingsRow(
                     key = "bookmark",
-                    icon = Icons.Outlined.Bookmark,
+                    icon = MsIcons.Bookmark,
                     titleRes = R.string.bookmark,
                     summaryRes = R.string.all_bookmark,
                 ),
                 MySettingsRow(
                     key = "readRecord",
-                    icon = Icons.Outlined.History,
+                    icon = MsIcons.History,
                     titleRes = R.string.read_record,
                     summaryRes = R.string.read_record_summary,
                 ),
                 MySettingsRow(
                     key = "web_dav_setting",
-                    icon = Icons.Outlined.Storage,
+                    icon = MsIcons.Storage,
                     titleRes = R.string.backup_restore,
                     summaryRes = R.string.web_dav_set_import_old,
                 ),
                 MySettingsRow(
                     key = "preciseManage",
-                    icon = Icons.Outlined.Tune,
+                    icon = MsIcons.Tune,
                     titleRes = R.string.precise_manage,
                     summaryRes = R.string.precise_manage_summary,
                 ),
@@ -141,13 +123,13 @@ internal object MySettingsCatalog {
             rows = listOf(
                 MySettingsRow(
                     key = "voiceConfig",
-                    icon = Icons.Outlined.Headset,
+                    icon = MsIcons.Headset,
                     titleRes = R.string.voice_config,
                     summaryRes = R.string.voice_config_summary,
                 ),
                 MySettingsRow(
                     key = "webService",
-                    icon = Icons.Outlined.Public,
+                    icon = MsIcons.Public,
                     titleRes = R.string.web_service,
                     summaryRes = R.string.web_service_desc,
                     kind = MySettingsRowKind.WebService,
@@ -156,19 +138,19 @@ internal object MySettingsCatalog {
                 ),
                 MySettingsRow(
                     key = "aiSourceAssistant",
-                    icon = Icons.Outlined.AutoAwesome,
+                    icon = MsIcons.AutoAwesome,
                     titleRes = R.string.ai_source_assistant,
                     summaryRes = R.string.ai_source_assistant_desc,
                 ),
                 MySettingsRow(
                     key = "setting",
-                    icon = Icons.Outlined.Settings,
+                    icon = MsIcons.Settings,
                     titleRes = R.string.other_setting,
                     summaryRes = R.string.other_setting_s,
                 ),
                 MySettingsRow(
                     key = "debugTools",
-                    icon = Icons.Outlined.BugReport,
+                    icon = MsIcons.BugReport,
                     titleRes = R.string.debug_tools,
                     summaryRes = R.string.debug_tools_desc,
                     debugOnly = true,
@@ -180,12 +162,12 @@ internal object MySettingsCatalog {
             rows = listOf(
                 MySettingsRow(
                     key = "about",
-                    icon = Icons.Outlined.Info,
+                    icon = MsIcons.Info,
                     titleRes = R.string.about,
                 ),
                 MySettingsRow(
                     key = "exit",
-                    icon = Icons.Outlined.Logout,
+                    icon = MsIcons.Logout,
                     titleRes = R.string.exit,
                     kind = MySettingsRowKind.Exit,
                     danger = true,

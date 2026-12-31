@@ -1,6 +1,5 @@
 package io.legado.app.ui.book.read.config.highlight
 
-import io.legado.app.ui.theme.appRadius
 import android.graphics.Bitmap
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -710,7 +709,7 @@ private fun StyleCard(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(appRadius()))
+                            .clip(RoundedCornerShape(12.dp))
                             .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                             .clickable { onOpenNineSlice() }
                             .padding(horizontal = AppSpacing.md, vertical = AppSpacing.sm),

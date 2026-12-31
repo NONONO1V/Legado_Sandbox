@@ -25,10 +25,6 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material.icons.outlined.Info
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -44,6 +40,7 @@ import io.legado.app.R
 import io.legado.app.base.BaseComposeActivity
 import io.legado.app.ui.config.compose.ConfigPageScaffold
 import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Dialog
 import io.legado.app.ui.widget.components.M3Input
 import io.legado.app.utils.openUrl
@@ -168,11 +165,11 @@ class AiProviderEditActivity : BaseComposeActivity() {
                                 ) {
                                     Icon(
                                         imageVector = if (signedIn) {
-                                            Icons.Outlined.CheckCircle
+                                            MsIcons.CheckCircle
                                         } else if (account == null) {
-                                            Icons.Outlined.Info
+                                            MsIcons.Info
                                         } else {
-                                            Icons.Outlined.ErrorOutline
+                                            MsIcons.Error
                                         },
                                         contentDescription = null,
                                         tint = statusContentColor,

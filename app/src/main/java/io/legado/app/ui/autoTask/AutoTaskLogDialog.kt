@@ -22,15 +22,13 @@ import io.legado.app.base.BaseComposeDialogFragment
 import io.legado.app.model.AutoTask
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.LogUtils
 import io.legado.app.utils.setLayout
 import java.util.Date
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.FormatClear
 import androidx.compose.material3.TopAppBar
 
 /**
@@ -82,7 +80,7 @@ private fun AutoTaskLogContent(
             title = { Text(text = title, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
             navigationIcon = {
                 IconButton(onClick = onDismiss) {
-                    Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                    Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.close))
                 }
             },
             actions = {
@@ -93,7 +91,7 @@ private fun AutoTaskLogContent(
                     message = notRunText
                     lastRunAt = 0L
                 }) {
-                    Icon(imageVector = Icons.Outlined.FormatClear, contentDescription = stringResource(R.string.clear))
+                    Icon(imageVector = MsIcons.FormatClear, contentDescription = stringResource(R.string.clear))
                 }
             },
         )

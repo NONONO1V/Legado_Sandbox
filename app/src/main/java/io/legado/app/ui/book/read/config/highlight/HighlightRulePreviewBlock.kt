@@ -1,6 +1,5 @@
 package io.legado.app.ui.book.read.config.highlight
 
-import io.legado.app.ui.theme.appRadius
 import android.graphics.Bitmap
 import android.graphics.BitmapShader
 import android.graphics.Canvas
@@ -104,7 +103,7 @@ internal fun HighlightRulePreviewBlock(
     val baseTypeface = remember(fonts.body) { context.uiTypefaceForRole(UiFontRole.Body) }
     val textSizePx = with(density) { textSize.toPx() }
     val lineSpacingExtra = with(density) { PreviewLineSpacing.toPx() }
-    val shape = RoundedCornerShape(appRadius())
+    val shape = RoundedCornerShape(12.dp)
 
     BoxWithConstraints(
         modifier = modifier

@@ -9,15 +9,16 @@ import androidx.compose.ui.unit.dp
 /**
  * 图标标度。
  *
- * 图标是 **Lucide**：24dp 网格、线宽 2、端点圆角、无填充。
- * 与 Material Icons 的差别不在大小而在画法——Material 有填充面，Lucide 只有线，
- * 所以同样的 24dp 看起来 Lucide 更轻。换成 Lucide 之前，先把尺寸和着色统一到这里的档位：
+ * 图标统一用 Material Symbols Rounded（`MsIcons`，24dp 网格、wght 400、FILL 0 描边态）。
+ * 先把尺寸和着色统一到这里的档位：
  *
  * - 尺寸只有 16 / 20 / 24 三档，IconThemeProperties 的四小档（x4Small…xLarge）同理；
  * - 着色只有三档：主文字、次要文字、强调色，不用 alpha 叠色的写法。
  *
- * 图标资源本身仍在替换中（Lucide 的 Compose 矢量图按页引入），
- * 但尺寸与着色从现在起就不该再出现散落的 `size = 18.dp`。
+ * 新代码不再引入其它图标库，也不再出现散落的 `size = 18.dp`。
+ * 例外：底栏语义图标（首页 / 书架 / 发现 / RSS / 我的）需要选中态描边↔填充动画，
+ * 由 `res/drawable/ic_nav_*.xml` 动画矢量提供，统一在
+ * `ui/config/navbar/appearance/NavItemIcons.kt` 映射，不在此列，底栏也不要改回 `MsIcons` 静态图标。
  */
 object AppIcons {
 
@@ -30,7 +31,7 @@ object AppIcons {
     /** 24dp——底栏、独立操作、卡片内大图标（顶栏不用这一档） */
     val lg: Dp = 24.dp
 
-    /** 线宽：Lucide 统一 2dp */
+    /** 参考线宽档位：2dp */
     val strokeWidth: Dp = 2.dp
 }
 

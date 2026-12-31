@@ -59,6 +59,7 @@ import io.legado.app.utils.setHtml
 import io.legado.app.utils.setMarkdown
 import io.legado.app.utils.showDialogFragment
 import io.legado.app.utils.toastOnUi
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import io.noties.markwon.AbstractMarkwonPlugin
 import io.noties.markwon.Markwon
 import io.noties.markwon.MarkwonConfiguration
@@ -68,7 +69,6 @@ import io.noties.markwon.image.glide.GlideImagesPlugin
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.withContext
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.CircularProgressIndicator
 
 private const val DictImageQuality = 88
 private const val DictTextPaddingDp = 16
@@ -188,7 +188,7 @@ class DictDialog() : BaseComposeDialogFragment() {
                     modifier = Modifier.fillMaxWidth().heightIn(min = 120.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    CircularProgressIndicator()
+                    AppLoadingIndicator()
                 }
             } else {
                 PrimaryScrollableTabRow(
@@ -223,7 +223,7 @@ class DictDialog() : BaseComposeDialogFragment() {
                         }
                     }
                     if (isLoading) {
-                        CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+                        AppLoadingIndicator(modifier = Modifier.align(Alignment.Center))
                     }
                 }
             }

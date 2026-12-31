@@ -2,13 +2,7 @@ package io.legado.app.ui.book.audio
 
 import androidx.compose.ui.graphics.vector.ImageVector
 import io.legado.app.model.AudioPlay
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ListAlt
-import androidx.compose.material.icons.outlined.Pause
-import androidx.compose.material.icons.outlined.PlayArrow
-import androidx.compose.material.icons.outlined.Repeat
-import androidx.compose.material.icons.outlined.RepeatOn
-import androidx.compose.material.icons.outlined.Shuffle
+import io.legado.app.ui.theme.MsIcons
 
 /**
  * 音频播放页的可画状态。
@@ -56,15 +50,15 @@ data class AudioPlayUiState(
     /** 播放模式按钮图标：顺序播完停止 / 单章循环 / 随机 / 列表循环。 */
     val playModeIcon: ImageVector
         get() = when (playMode) {
-            AudioPlay.PlayMode.LIST_END_STOP -> Icons.Outlined.ListAlt
-            AudioPlay.PlayMode.SINGLE_LOOP -> Icons.Outlined.RepeatOn
-            AudioPlay.PlayMode.RANDOM -> Icons.Outlined.Shuffle
-            AudioPlay.PlayMode.LIST_LOOP -> Icons.Outlined.Repeat
+            AudioPlay.PlayMode.LIST_END_STOP -> MsIcons.ListAlt
+            AudioPlay.PlayMode.SINGLE_LOOP -> MsIcons.RepeatOn
+            AudioPlay.PlayMode.RANDOM -> MsIcons.Shuffle
+            AudioPlay.PlayMode.LIST_LOOP -> MsIcons.Repeat
         }
 
     /** 中央按钮图标：播放中显示暂停。 */
     val playIcon: ImageVector
-        get() = if (playing) Icons.Outlined.Pause else Icons.Outlined.PlayArrow
+        get() = if (playing) MsIcons.Pause else MsIcons.PlayArrow
 }
 
 /** 顶部两个滑块浮层各自的量纲。 */

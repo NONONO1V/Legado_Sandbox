@@ -21,9 +21,7 @@ import io.legado.app.ui.theme.LocalAppFonts
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.Close
+import io.legado.app.ui.theme.MsIcons
 
 /**
  * 裁剪页 Compose 骨架。
@@ -55,7 +53,7 @@ fun ImageCropScreen(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = actions.onCancel, enabled = !state.saving) {
-                Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.cancel), tint = MaterialTheme.colorScheme.onSurface)
+                Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.cancel), tint = MaterialTheme.colorScheme.onSurface)
             }
             Text(
                 text = stringResource(R.string.image_crop_hint),
@@ -69,7 +67,7 @@ fun ImageCropScreen(
                     .padding(horizontal = AppSpacing.md),
             )
             IconButton(onClick = actions.onConfirm, enabled = !state.saving) {
-                Icon(imageVector = Icons.Outlined.Check, contentDescription = stringResource(R.string.confirm), tint = MaterialTheme.colorScheme.onSurface)
+                Icon(imageVector = MsIcons.Check, contentDescription = stringResource(R.string.confirm), tint = MaterialTheme.colorScheme.onSurface)
             }
         }
     }

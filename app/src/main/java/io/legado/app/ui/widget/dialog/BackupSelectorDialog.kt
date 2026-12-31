@@ -20,7 +20,7 @@ import io.legado.app.ui.shwidget.setupFragmentDialogWindow
 import io.legado.app.help.storage.BackupSelectorConfig
 import io.legado.app.ui.config.widget.SegmentedTabRow
 import io.legado.app.ui.widget.components.dialog.MultiSelectDialogContent
-import androidx.compose.material3.CircularProgressIndicator
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 
 /**
  * 备份选择器弹窗。
@@ -114,7 +114,7 @@ private fun BackupSelectorLoadingDialog(
                 .height(120.dp),
             contentAlignment = Alignment.Center,
         ) {
-            CircularProgressIndicator()
+            AppLoadingIndicator()
         }
     }
 }

@@ -32,6 +32,7 @@ import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.shwidget.BookBottomSheet
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.theme.iconTintMuted
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
@@ -39,9 +40,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material.icons.outlined.Refresh
 
 /**
  * 作者其他作品区（旧 `ll_author_other_works`：信息面板与简介区之后、底部弹性占位之前）。
@@ -129,7 +127,7 @@ fun BookInfoAuthorOtherWorksSection(
             ) {
                 // 旧 app:tint="@color/tv_text_summary"；旧图标 24dp（ImageButton padding 5dp 内 fitCenter）
                 Icon(
-                    imageVector = Icons.Outlined.Refresh,
+                    imageVector = MsIcons.Refresh,
                     contentDescription = stringResource(R.string.refresh),
                     tint = iconTintMuted(),
                     modifier = Modifier.size(AppIcons.lg),
@@ -190,7 +188,7 @@ fun BookInfoAuthorOtherWorksSection(
             is BookInfoViewModel.AuthorOtherWorksState.Error -> run {
                 val emptyModifier: Modifier = Modifier.fillMaxWidth()
                 val emptyIcon: (@Composable () -> Unit)? = {
-                    Icon(imageVector = Icons.Outlined.ErrorOutline, contentDescription = null, tint = MaterialTheme.colorScheme.error)
+                    Icon(imageVector = MsIcons.Error, contentDescription = null, tint = MaterialTheme.colorScheme.error)
                 }
                 val emptyTitle: String? = stringResource(R.string.book_author_other_works_error, state.message)
                 val emptyDescription: String? = null

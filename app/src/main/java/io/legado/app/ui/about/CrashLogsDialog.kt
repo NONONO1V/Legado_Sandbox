@@ -39,6 +39,7 @@ import io.legado.app.base.BaseViewModel
 import io.legado.app.help.config.AppConfig
 import io.legado.app.ui.shwidget.PlainTextDialog
 import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.FileDoc
 import io.legado.app.utils.FileUtils
 import io.legado.app.utils.delete
@@ -55,13 +56,6 @@ import androidx.compose.material3.IconButton
 import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ChevronRight
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Description
-import androidx.compose.material.icons.outlined.FormatClear
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.SearchOff
 import androidx.compose.material3.TopAppBar
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.ListItem
@@ -72,7 +66,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.material3.ripple
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
-import io.legado.app.ui.theme.appRadius
 
 /**
  * 崩溃日志弹窗。
@@ -209,7 +202,7 @@ private fun CrashLogsContent(
             title = { Text(text = stringResource(R.string.crash_log), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
             navigationIcon = {
                 IconButton(onClick = onDismiss) {
-                    Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                    Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.close))
                 }
             },
             actions = {
@@ -217,10 +210,10 @@ private fun CrashLogsContent(
                     searching = !searching
                     if (!searching) query = ""
                 }) {
-                    Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
+                    Icon(imageVector = MsIcons.Search, contentDescription = stringResource(R.string.search))
                 }
                 IconButton(onClick = { viewModel.clearCrashLog() }) {
-                    Icon(imageVector = Icons.Outlined.FormatClear, contentDescription = stringResource(R.string.clear))
+                    Icon(imageVector = MsIcons.FormatClear, contentDescription = stringResource(R.string.clear))
                 }
             },
         )
@@ -246,7 +239,7 @@ private fun CrashLogsContent(
                     .weight(1f)
                     .fillMaxSize()
                 val emptyIcon: (@Composable () -> Unit)? = {
-                    Icon(imageVector = Icons.Outlined.SearchOff, contentDescription = null, modifier = Modifier.size(32.dp))
+                    Icon(imageVector = MsIcons.SearchOff, contentDescription = null, modifier = Modifier.size(32.dp))
                 }
                 val emptyTitle: String? = stringResource(R.string.search_empty_title)
                 val emptyDescription: String? = stringResource(R.string.search_empty_desc)
@@ -306,13 +299,13 @@ private fun CrashLogsContent(
                             )
                         },
                         leadingContent = {
-                            Icon(imageVector = Icons.Outlined.Description, contentDescription = null)
+                            Icon(imageVector = MsIcons.Description, contentDescription = null)
                         },
                         trailingContent = {
-                            Icon(imageVector = Icons.Outlined.ChevronRight, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(imageVector = MsIcons.ChevronRight, contentDescription = null, modifier = Modifier.size(16.dp))
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                             interactionSource = null,
                             indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             onClick = {

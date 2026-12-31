@@ -1,6 +1,5 @@
 package io.legado.app.ui.book.read.readaloud
 
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.material3.MaterialTheme
 
 import androidx.compose.ui.draw.clip
@@ -32,6 +31,7 @@ import io.legado.app.R
 import io.legado.app.lib.theme.bottomBackground
 import io.legado.app.lib.theme.getPrimaryTextColor
 import io.legado.app.ui.book.read.menu.readMenuColorScheme
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Sheet
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
@@ -45,21 +45,6 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Slider
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ChevronLeft
-import androidx.compose.material.icons.outlined.ChevronRight
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.CheckBoxOutlineBlank
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.Headset
-import androidx.compose.material.icons.outlined.List
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Pause
-import androidx.compose.material.icons.outlined.PlayArrow
-import androidx.compose.material.icons.outlined.Remove
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.Timer
-import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.ui.graphics.Color
@@ -192,13 +177,13 @@ private fun SpeakEngineRow(
             )
         },
         leadingContent = {
-            Icon(imageVector = Icons.Outlined.Headset, contentDescription = engineDesc, tint = MaterialTheme.colorScheme.onBackground)
+            Icon(imageVector = MsIcons.Headset, contentDescription = engineDesc, tint = MaterialTheme.colorScheme.onBackground)
         },
         trailingContent = {
-            Icon(imageVector = Icons.Outlined.ExpandMore, contentDescription = engineDesc, tint = MaterialTheme.colorScheme.onBackground)
+            Icon(imageVector = MsIcons.ExpandMore, contentDescription = engineDesc, tint = MaterialTheme.colorScheme.onBackground)
         },
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = { onAction(ReadAloudPanelAction.OpenSpeakEngine) }),
+        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = { onAction(ReadAloudPanelAction.OpenSpeakEngine) }),
     )
 }
 
@@ -226,12 +211,12 @@ private fun TransportRow(
         )
         Spacer(modifier = Modifier.weight(1f))
         IconButton(onClick = { onAction(ReadAloudPanelAction.PrevParagraph) }, modifier = Modifier.size(TransportButtonSize)) {
-            Icon(imageVector = Icons.Outlined.ChevronLeft, contentDescription = prevDesc, modifier = Modifier.size(AppIcons.lg), tint = MaterialTheme.colorScheme.onBackground)
+            Icon(imageVector = MsIcons.ChevronLeft, contentDescription = prevDesc, modifier = Modifier.size(AppIcons.lg), tint = MaterialTheme.colorScheme.onBackground)
         }
         IconButton(onClick = { onAction(ReadAloudPanelAction.PlayPause) }, modifier = Modifier.size(TransportButtonSize)) {
             // 暂停中（含未开播）画播放键，播放中画暂停键——旧版只看 pause 一个字段
             Icon(
-                imageVector = if (state.paused) Icons.Outlined.PlayArrow else Icons.Outlined.Pause,
+                imageVector = if (state.paused) MsIcons.PlayArrow else MsIcons.Pause,
                 contentDescription = stringResource(
                     if (state.paused) R.string.audio_play else R.string.pause,
                 ),
@@ -240,10 +225,10 @@ private fun TransportRow(
             )
         }
         IconButton(onClick = { onAction(ReadAloudPanelAction.Stop) }, modifier = Modifier.size(TransportButtonSize)) {
-            Icon(imageVector = Icons.Outlined.CheckBoxOutlineBlank, contentDescription = stringResource(R.string.stop), modifier = Modifier.size(AppIcons.lg), tint = MaterialTheme.colorScheme.onBackground)
+            Icon(imageVector = MsIcons.CheckBoxOutlineBlank, contentDescription = stringResource(R.string.stop), modifier = Modifier.size(AppIcons.lg), tint = MaterialTheme.colorScheme.onBackground)
         }
         IconButton(onClick = { onAction(ReadAloudPanelAction.NextParagraph) }, modifier = Modifier.size(TransportButtonSize)) {
-            Icon(imageVector = Icons.Outlined.ChevronRight, contentDescription = nextDesc, modifier = Modifier.size(AppIcons.lg), tint = MaterialTheme.colorScheme.onBackground)
+            Icon(imageVector = MsIcons.ChevronRight, contentDescription = nextDesc, modifier = Modifier.size(AppIcons.lg), tint = MaterialTheme.colorScheme.onBackground)
         }
         Spacer(modifier = Modifier.weight(1f))
         PanelTextButton(
@@ -279,7 +264,7 @@ private fun TimerRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconButton(onClick = { onAction(ReadAloudPanelAction.SaveTimerDefault) }) {
-            Icon(imageVector = Icons.Outlined.Timer, contentDescription = stringResource(R.string.set_timer), tint = MaterialTheme.colorScheme.onBackground)
+            Icon(imageVector = MsIcons.Timer, contentDescription = stringResource(R.string.set_timer), tint = MaterialTheme.colorScheme.onBackground)
         }
         Slider(
             value = value.coerceIn(0, READ_ALOUD_TIMER_MAX).toFloat(),
@@ -337,7 +322,7 @@ private fun SpeedSection(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             SpeedStepButton(
-                icon = Icons.Outlined.Remove,
+                icon = MsIcons.Remove,
                 contentDescription = stringResource(R.string.tts_speech_reduce),
                 enabled = enabled,
                 onClick = { onAction(ReadAloudPanelAction.SpeedCommitted(value - 1)) },
@@ -353,7 +338,7 @@ private fun SpeedSection(
                 onValueChangeFinished = onValueChangeFinished,
             )
             SpeedStepButton(
-                icon = Icons.Outlined.Add,
+                icon = MsIcons.Add,
                 contentDescription = stringResource(R.string.tts_speech_add),
                 enabled = enabled,
                 onClick = { onAction(ReadAloudPanelAction.SpeedCommitted(value + 1)) },
@@ -372,25 +357,25 @@ private fun ActionGrid(onAction: (ReadAloudPanelAction) -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs),
     ) {
         PanelActionButton(
-            icon = Icons.Outlined.List,
+            icon = MsIcons.List,
             label = stringResource(R.string.chapter_list),
             modifier = Modifier.weight(1f),
             onClick = { onAction(ReadAloudPanelAction.OpenChapterList) },
         )
         PanelActionButton(
-            icon = Icons.Outlined.MoreVert,
+            icon = MsIcons.MoreVert,
             label = stringResource(R.string.main_menu),
             modifier = Modifier.weight(1f),
             onClick = { onAction(ReadAloudPanelAction.OpenMainMenu) },
         )
         PanelActionButton(
-            icon = Icons.Outlined.VisibilityOff,
+            icon = MsIcons.VisibilityOff,
             label = stringResource(R.string.to_backstage),
             modifier = Modifier.weight(1f),
             onClick = { onAction(ReadAloudPanelAction.ToBackstage) },
         )
         PanelActionButton(
-            icon = Icons.Outlined.Settings,
+            icon = MsIcons.Settings,
             label = stringResource(R.string.setting),
             modifier = Modifier.weight(1f),
             onClick = { onAction(ReadAloudPanelAction.OpenSettings) },
@@ -411,7 +396,7 @@ private fun PanelTextButton(
             fontFamily = LocalAppFonts.current.body,
         ),
         modifier = Modifier
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onBackground),
@@ -448,7 +433,7 @@ private fun PanelActionButton(
 ) {
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onBackground),

@@ -11,6 +11,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import io.legado.app.R
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.theme.iconTintForeground
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -19,15 +20,6 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.FileDownload
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.List
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.SwapVert
-import androidx.compose.material.icons.outlined.Upload
 
 /**
  * 顶栏右侧操作区：旧 `res/menu/book_toc.xml` 的 Compose 形态。
@@ -78,7 +70,7 @@ fun TocTopBarActions(
                 controller.refreshMenu()
                 showOverflowMenu = true
             }) {
-                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more))
             }
             DropdownMenu(expanded = showOverflowMenu, onDismissRequest = { showOverflowMenu = false }) {
                 if (pageIndex == TocPageIndex) {
@@ -86,12 +78,12 @@ fun TocTopBarActions(
                     // group_text：本地 txt 书才有「目录规则 / 拆分长章节」
                     if (menuState.isLocalTxt) {
                         DropdownMenuItem(text = { Text(stringResource(R.string.txt_toc_rule)) }, leadingIcon = {
-                            Icon(imageVector = Icons.Outlined.List, contentDescription = null, tint = iconTintForeground())
+                            Icon(imageVector = MsIcons.List, contentDescription = null, tint = iconTintForeground())
                         }, onClick = actions.onTocRegexClick)
                         DropdownMenuItem(text = { Text(stringResource(R.string.split_long_chapter)) }, leadingIcon = { Checkbox(checked = menuState.splitLongChapterChecked, onCheckedChange = null) }, onClick = { actions.onSplitLongChapterToggle() })
                     }
                     DropdownMenuItem(text = { Text(stringResource(R.string.reverse_toc)) }, leadingIcon = {
-                        Icon(imageVector = Icons.Outlined.SwapVert, contentDescription = null, tint = iconTintForeground())
+                        Icon(imageVector = MsIcons.SwapVert, contentDescription = null, tint = iconTintForeground())
                     }, onClick = actions.onReverseTocClick)
                     DropdownMenuItem(text = { Text(stringResource(R.string.use_replace)) }, leadingIcon = { Checkbox(checked = menuState.useReplaceChecked, onCheckedChange = null) }, onClick = { actions.onUseReplaceToggle() })
                     DropdownMenuItem(text = { Text(stringResource(R.string.load_word_count)) }, leadingIcon = { Checkbox(checked = menuState.countWordsChecked, onCheckedChange = null) }, onClick = { actions.onLoadWordCountToggle() })
@@ -100,19 +92,19 @@ fun TocTopBarActions(
                     // 批量：只有目录里真有分卷时才给这两项（跟着折叠状态一起持久化）
                     if (menuState.hasVolumes) {
                         DropdownMenuItem(text = { Text(stringResource(R.string.expand_all)) }, leadingIcon = {
-                            Icon(imageVector = Icons.Outlined.ExpandMore, contentDescription = null, tint = iconTintForeground())
+                            Icon(imageVector = MsIcons.ExpandMore, contentDescription = null, tint = iconTintForeground())
                         }, onClick = { controller.setAllVolumesCollapsed(false) })
                         DropdownMenuItem(text = { Text(stringResource(R.string.collapse_all)) }, leadingIcon = {
-                            Icon(imageVector = Icons.Outlined.ExpandLess, contentDescription = null, tint = iconTintForeground())
+                            Icon(imageVector = MsIcons.ExpandLess, contentDescription = null, tint = iconTintForeground())
                         }, onClick = { controller.setAllVolumesCollapsed(true) })
                     }
                 } else {
                     // ── 书签 tab ──
                     DropdownMenuItem(text = { Text(stringResource(R.string.export)) }, leadingIcon = {
-                        Icon(imageVector = Icons.Outlined.Upload, contentDescription = null, tint = iconTintForeground())
+                        Icon(imageVector = MsIcons.Upload, contentDescription = null, tint = iconTintForeground())
                     }, onClick = actions.onExportBookmarkClick)
                     DropdownMenuItem(text = { Text(stringResource(R.string.export_md)) }, leadingIcon = {
-                        Icon(imageVector = Icons.Outlined.FileDownload, contentDescription = null, tint = iconTintForeground())
+                        Icon(imageVector = MsIcons.Download, contentDescription = null, tint = iconTintForeground())
                     }, onClick = actions.onExportMdClick)
                     DropdownMenuItem(text = { Text(stringResource(R.string.bookmark_search_chapter_name)) }, leadingIcon = { Checkbox(checked = menuState.searchChapterNameChecked, onCheckedChange = null) }, onClick = { actions.onSearchChapterNameToggle() })
                     DropdownMenuItem(text = { Text(stringResource(R.string.bookmark_search_book_text)) }, leadingIcon = { Checkbox(checked = menuState.searchBookTextChecked, onCheckedChange = null) }, onClick = { actions.onSearchBookTextToggle() })
@@ -120,7 +112,7 @@ fun TocTopBarActions(
                 }
                 HorizontalDivider()
                 DropdownMenuItem(text = { Text(stringResource(R.string.log)) }, leadingIcon = {
-                    Icon(imageVector = Icons.Outlined.Info, contentDescription = null, tint = iconTintForeground())
+                    Icon(imageVector = MsIcons.Info, contentDescription = null, tint = iconTintForeground())
                 }, onClick = actions.onLogClick)
             }
         }

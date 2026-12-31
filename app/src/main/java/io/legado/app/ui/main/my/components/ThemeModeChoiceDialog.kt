@@ -1,6 +1,5 @@
 package io.legado.app.ui.main.my.components
 
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -33,10 +32,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.DarkMode
-import androidx.compose.material.icons.outlined.DesktopWindows
-import androidx.compose.material.icons.outlined.LightMode
+import io.legado.app.ui.theme.MsIcons
 
 /**
  * 选中卡片的描边 2dp **主色**，未选中 1dp 边框色。
@@ -122,7 +118,7 @@ private fun ThemeModeCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val shape = RoundedCornerShape(appRadius())
+    val shape = RoundedCornerShape(12.dp)
     val contentColor = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
     Column(
         modifier = modifier
@@ -161,7 +157,7 @@ private fun ThemeModeCard(
  * 下标 → 图标：0 跟随系统（设备轮廓）、1 亮色（太阳）、2 暗色（带星月亮）。
  */
 private fun themeModeIcon(index: Int): ImageVector = when (index) {
-    0 -> Icons.Outlined.DesktopWindows
-    1 -> Icons.Outlined.LightMode
-    else -> Icons.Outlined.DarkMode
+    0 -> MsIcons.DesktopWindows
+    1 -> MsIcons.LightMode
+    else -> MsIcons.DarkMode
 }

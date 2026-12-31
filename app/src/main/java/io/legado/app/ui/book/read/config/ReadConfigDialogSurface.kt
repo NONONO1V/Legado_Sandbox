@@ -4,7 +4,6 @@ package io.legado.app.ui.book.read.config
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.ExperimentalMaterial3Api
 
-import io.legado.app.ui.theme.appRadius
 import android.graphics.Color
 import android.view.Gravity
 import android.view.ViewGroup
@@ -28,14 +27,12 @@ import io.legado.app.lib.theme.getPrimaryTextColor
 import io.legado.app.ui.book.read.menu.readMenuColorScheme
 import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.LegadoTheme
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.utils.ColorUtils
 import io.legado.app.utils.setLayout
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ChevronLeft
-import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.Text
 import androidx.compose.foundation.BorderStroke
@@ -155,13 +152,13 @@ internal fun ReadConfigDialogSurface(
         Surface(
             modifier = modifier.fillMaxSize(),
             color = containerColor,
-            // M3 原生 shapes：随主题圆角档位联动，等价于旧的 RoundedCornerShape(appRadius())
+            // M3 原生 shapes：随主题圆角档位联动，等价于旧的 RoundedCornerShape(12.dp)
             shape = if (centered) {
                 MaterialTheme.shapes.large
             } else {
                 RoundedCornerShape(
-                    topStart = appRadius(),
-                    topEnd = appRadius(),
+                    topStart = 12.dp,
+                    topEnd = 12.dp,
                 )
             },
             border = if (borderWidth > 0.dp) {
@@ -177,9 +174,9 @@ internal fun ReadConfigDialogSurface(
                         IconButton(onClick = onBack ?: onDismiss) {
                             Icon(
                                 imageVector = if (onBack != null) {
-                                    Icons.Outlined.ChevronLeft
+                                    MsIcons.ChevronLeft
                                 } else {
-                                    Icons.Outlined.Close
+                                    MsIcons.Close
                                 },
                                 contentDescription = stringResource(
                                     if (onBack != null) R.string.back else R.string.close,

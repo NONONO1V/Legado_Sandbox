@@ -2,7 +2,6 @@
 
 package io.legado.app.ui.book.read.config
 
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -48,6 +47,7 @@ import androidx.compose.ui.unit.sp
 import io.legado.app.R
 import io.legado.app.help.config.AppConfig
 import io.legado.app.help.config.ReadBookConfig
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Sheet
 import io.legado.app.ui.shwidget.DetailSlider
 import io.legado.app.ui.theme.AppIcons
@@ -65,9 +65,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Check
 
 /** 字号滑条：进度 0..45，显示值 = 进度 + 5（旧 XML `app:max="45"`）；配置里存的是显示值 */
 internal const val TextSizeOffset = 5
@@ -363,7 +360,7 @@ private fun StyleToolButton(
     text: AnnotatedString,
     onClick: () -> Unit,
 ) {
-    val shape = RoundedCornerShape(appRadius())
+    val shape = RoundedCornerShape(12.dp)
     Box(
         modifier = Modifier
             .heightIn(min = ToolButtonMinHeight)
@@ -604,7 +601,7 @@ private fun StyleThumb(
                     .background(MaterialTheme.colorScheme.primary),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(imageVector = Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onPrimary)
+                Icon(imageVector = MsIcons.Check, contentDescription = null, modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onPrimary)
             }
         }
     }
@@ -626,7 +623,7 @@ private fun AddStyleThumb(onClick: () -> Unit) {
             ),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(imageVector = Icons.Outlined.Add, contentDescription = addDesc, modifier = Modifier.size(AppIcons.md), tint = MaterialTheme.colorScheme.onSurface)
+        Icon(imageVector = MsIcons.Add, contentDescription = addDesc, modifier = Modifier.size(AppIcons.md), tint = MaterialTheme.colorScheme.onSurface)
     }
 }
 

@@ -21,16 +21,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.FormatClear
-import androidx.compose.material.icons.outlined.Help
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Restore
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
@@ -65,6 +55,7 @@ import io.legado.app.R
 import io.legado.app.ui.source.recycle.components.SourceRecycleBinItem
 import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.AppSpacing
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.AppSearchBar
 import io.legado.app.ui.widget.components.navigationBarBottomInset
 import io.legado.app.utils.showHelp
@@ -170,7 +161,7 @@ fun SourceRecycleBinScreen(
                         }
                     }) {
                         Icon(
-                            imageVector = if (isSelectionMode) Icons.Outlined.Close else Icons.AutoMirrored.Outlined.ArrowBack,
+                            imageVector = if (isSelectionMode) MsIcons.Close else MsIcons.ArrowBack,
                             contentDescription = stringResource(
                                 if (isSelectionMode) R.string.cancel else R.string.back,
                             ),
@@ -181,7 +172,7 @@ fun SourceRecycleBinScreen(
                     Box {
                         IconButton(onClick = { actionMenuExpanded = true }) {
                             Icon(
-                                imageVector = Icons.Outlined.MoreVert,
+                                imageVector = MsIcons.MoreVert,
                                 contentDescription = stringResource(R.string.more),
                             )
                         }
@@ -193,7 +184,7 @@ fun SourceRecycleBinScreen(
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.restore)) },
                                     leadingIcon = {
-                                        Icon(imageVector = Icons.Outlined.Restore, contentDescription = null)
+                                        Icon(imageVector = MsIcons.History, contentDescription = null)
                                     },
                                     enabled = selectedItems.isNotEmpty(),
                                     onClick = {
@@ -214,7 +205,7 @@ fun SourceRecycleBinScreen(
                                     text = { Text(stringResource(R.string.delete_forever)) },
                                     leadingIcon = {
                                         Icon(
-                                            imageVector = Icons.Outlined.Delete,
+                                            imageVector = MsIcons.Delete,
                                             contentDescription = null,
                                             tint = MaterialTheme.colorScheme.error,
                                         )
@@ -267,9 +258,9 @@ fun SourceRecycleBinScreen(
                                     leadingIcon = {
                                         Icon(
                                             imageVector = if (showSearch) {
-                                                Icons.Outlined.Close
+                                                MsIcons.Close
                                             } else {
-                                                Icons.Outlined.Search
+                                                MsIcons.Search
                                             },
                                             contentDescription = null,
                                         )
@@ -310,7 +301,7 @@ fun SourceRecycleBinScreen(
                                     },
                                     leadingIcon = {
                                         Icon(
-                                            imageVector = Icons.Outlined.FormatClear,
+                                            imageVector = MsIcons.FormatClear,
                                             contentDescription = null,
                                             tint = MaterialTheme.colorScheme.error,
                                         )
@@ -329,7 +320,7 @@ fun SourceRecycleBinScreen(
                                     DropdownMenuItem(
                                         text = { Text(stringResource(R.string.help)) },
                                         leadingIcon = {
-                                            Icon(imageVector = Icons.Outlined.Help, contentDescription = null)
+                                            Icon(imageVector = MsIcons.Help, contentDescription = null)
                                         },
                                         onClick = {
                                             actionMenuExpanded = false
@@ -393,7 +384,7 @@ fun SourceRecycleBinScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
                     ) {
-                        Icon(imageVector = Icons.Outlined.Info, contentDescription = null)
+                        Icon(imageVector = MsIcons.Info, contentDescription = null)
                         Text(
                             text = stringResource(R.string.source_recycle_bin_disabled_hint),
                             modifier = Modifier.weight(1f),
@@ -427,9 +418,9 @@ fun SourceRecycleBinScreen(
                     ) {
                         Icon(
                             imageVector = if (hasNoResults) {
-                                Icons.Outlined.Search
+                                MsIcons.Search
                             } else {
-                                Icons.Outlined.Delete
+                                MsIcons.Delete
                             },
                             contentDescription = null,
                             modifier = Modifier.size(AppDimens.emptyStateIconSize),

@@ -2,7 +2,6 @@ package io.legado.app.ui.shwidget
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.material3.MaterialTheme
 import android.view.ViewGroup
 import android.view.WindowManager
@@ -123,9 +122,9 @@ fun FragmentDialogSurface(
 ) {
     val shape: Shape = if (bottomAligned) {
         // 贴底面板只圆朝里的那一侧，下缘与屏幕齐平
-        RoundedCornerShape(topStart = appRadius(), topEnd = appRadius())
+        RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp)
     } else {
-        // M3 原生 shapes：随主题圆角档位联动，等价于旧的 RoundedCornerShape(appRadius())
+        // M3 原生 shapes：随主题圆角档位联动，等价于旧的 RoundedCornerShape(12.dp)
         MaterialTheme.shapes.large
     }
     BoxWithConstraints(

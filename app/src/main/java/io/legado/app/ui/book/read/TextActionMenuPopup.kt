@@ -34,11 +34,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.Surface
+import io.legado.app.ui.theme.MsIcons
 
 /**
  * 一个菜单项。**不持有 [androidx.appcompat.view.menu.MenuItemImpl]** ——
@@ -222,8 +220,8 @@ private fun MenuRow(
 
 /**
  * 「更多」按钮。折叠态是竖排三点、展开态是返回箭头——与原实现
- * `ic_more_vert` / `ic_arrow_back` 的切换一一对应（Compose 侧换 Lucide：
- * [Icons.Outlined.MoreVert] / [Icons.AutoMirrored.Outlined.ArrowBack]）。
+ * `ic_more_vert` / `ic_arrow_back` 的切换一一对应（Compose 侧用 Material Symbols：
+ * [MsIcons.MoreVert] / [MsIcons.ArrowBack]）。
  *
  * [expanded] 为 true 时表示当前处于展开态（点击应返回折叠）。
  * 展开态下本组件不被渲染（全部项已铺开），保留该参数只为图标方向与原实现一一对应。
@@ -234,7 +232,7 @@ private fun MoreButton(
     onClick: () -> Unit,
 ) {
     IconButton(onClick = onClick, modifier = Modifier.size(AppIcons.lg)) {
-        Icon(imageVector = if (expanded) Icons.AutoMirrored.Outlined.ArrowBack else Icons.Outlined.MoreVert, contentDescription = null, modifier = Modifier.size(AppIcons.md), tint = MaterialTheme.colorScheme.primary)
+        Icon(imageVector = if (expanded) MsIcons.ArrowBack else MsIcons.MoreVert, contentDescription = null, modifier = Modifier.size(AppIcons.md), tint = MaterialTheme.colorScheme.primary)
     }
 }
 

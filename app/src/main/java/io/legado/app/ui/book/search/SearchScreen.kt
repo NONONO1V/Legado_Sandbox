@@ -4,7 +4,6 @@ package io.legado.app.ui.book.search
 import androidx.compose.material3.ExperimentalMaterial3Api
 
 import androidx.compose.material3.FilterChip
-import io.legado.app.ui.theme.appRadius
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -54,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.legado.app.R
 import io.legado.app.ui.book.explore.compose.ExploreShowListItem
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Chip
 import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.AlertDialog
@@ -77,13 +77,6 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Checkbox
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.CheckBoxOutlineBlank
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.PlayArrow
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 
@@ -157,6 +150,9 @@ fun SearchScreen(
             Box(Modifier.weight(1f)) {
                 if (state.inputHelpVisible) {
                     SearchInputHelp(state = state, actions = actions)
+                } else if (state.searching && state.books.isEmpty()) {
+                    // 首屏搜索中：铺搜索条目骨架（呼吸淡入淡出），有结果后立即切回真实列表
+                    SearchResultSkeleton(modifier = Modifier.fillMaxSize())
                 } else {
                     SearchResultList(state = state, actions = actions)
                 }
@@ -205,12 +201,12 @@ private fun SearchTopBar(
                     placeholder = stringResource(R.string.search_book_key),
                     textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = fonts.body),
                     leadingIcon = {
-                        Icon(imageVector = Icons.Outlined.Search, contentDescription = null, modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Icon(imageVector = MsIcons.Search, contentDescription = null, modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     },
                     trailingIcon = if (state.query.isNotEmpty()) {
                         {
                             IconButton(onClick = actions.onClearQuery, modifier = Modifier.size(AppIcons.lg)) {
-                                Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.clear), modifier = Modifier.size(AppIcons.sm))
+                                Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.clear), modifier = Modifier.size(AppIcons.sm))
                             }
                         }
                     } else {
@@ -228,7 +224,7 @@ private fun SearchTopBar(
         },
         navigationIcon = {
             IconButton(onClick = actions.onBack) {
-                Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
             }
         },
         actions = {
@@ -244,7 +240,7 @@ private fun SearchOverflowMenu(
 ) {
     Box {
         IconButton(onClick = actions.onOpenMenu) {
-            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+            Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more))
         }
         DropdownMenu(expanded = state.menuOpen, onDismissRequest = actions.onDismissMenu) {
             DropdownMenuItem(text = { Text(stringResource(R.string.precision_search)) }, leadingIcon = { Checkbox(checked = state.precision, onCheckedChange = null) }, onClick = { actions.onSetPrecision(!state.precision) })
@@ -421,7 +417,7 @@ private fun SearchInputHelp(
                 Text(
                     text = stringResource(R.string.clear),
                     modifier = Modifier
-                        .clip(RoundedCornerShape(appRadius()))
+                        .clip(RoundedCornerShape(12.dp))
                         .clickable(
                             interactionSource = null,
                             indication = ripple(color = MaterialTheme.colorScheme.primary),
@@ -523,9 +519,9 @@ private fun SearchFab(
         ) {
             Icon(
                 imageVector = if (mode == SearchFabMode.Stop) {
-                    Icons.Outlined.CheckBoxOutlineBlank
+                    MsIcons.CheckBoxOutlineBlank
                 } else {
-                    Icons.Outlined.PlayArrow
+                    MsIcons.PlayArrow
                 },
                 contentDescription = stringResource(
                     if (mode == SearchFabMode.Stop) R.string.stop else R.string.search,

@@ -3,7 +3,6 @@
 package io.legado.app.ui.book.read.config
 import androidx.compose.material3.ExperimentalMaterial3Api
 
-import io.legado.app.ui.theme.appRadius
 import android.view.View
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -55,6 +54,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import io.legado.app.R
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3ChoiceDialog
 import io.legado.app.ui.shwidget.TextInputDialog
 import io.legado.app.ui.book.read.menu.readMenuDarkColorScheme
@@ -71,18 +71,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Slider
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.List
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.PictureInPictureAlt
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.SkipNext
-import androidx.compose.material.icons.outlined.SkipPrevious
-import androidx.compose.material.icons.outlined.Speed
-import androidx.compose.material.icons.outlined.Timer
-import androidx.compose.material.icons.outlined.VolumeUp
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 
@@ -223,12 +211,12 @@ private fun ReadAloudTopBar(actions: ReadAloudActions) {
         title = { Text(text = stringResource(R.string.read_aloud), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
         navigationIcon = {
             IconButton(onClick = actions.onBack) {
-                Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
             }
         },
         actions = {
             IconButton(onClick = actions.onOpenSettings) {
-                Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.setting))
+                Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.setting))
             }
         },
     )
@@ -258,7 +246,7 @@ private fun SpeakEngineRow(
             .padding(start = AppSpacing.lg, end = AppSpacing.md),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(imageVector = Icons.Outlined.VolumeUp, contentDescription = engineDesc, modifier = Modifier.size(AppIcons.md), tint = MaterialTheme.colorScheme.onSurface)
+        Icon(imageVector = MsIcons.VolumeUp, contentDescription = engineDesc, modifier = Modifier.size(AppIcons.md), tint = MaterialTheme.colorScheme.onSurface)
         Text(
             text = state.engineTitle ?: stringResource(R.string.speak_engine),
             style = MaterialTheme.typography.bodyMedium.copy(
@@ -272,7 +260,7 @@ private fun SpeakEngineRow(
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
-        Icon(imageVector = Icons.Outlined.ExpandMore, contentDescription = engineDesc, modifier = Modifier.size(22.dp), tint = MaterialTheme.colorScheme.onSurface)
+        Icon(imageVector = MsIcons.ExpandMore, contentDescription = engineDesc, modifier = Modifier.size(22.dp), tint = MaterialTheme.colorScheme.onSurface)
     }
 }
 
@@ -450,7 +438,7 @@ private fun BadgeRow(
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(imageVector = Icons.Outlined.Timer, contentDescription = stringResource(R.string.set_timer), modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurface)
+            Icon(imageVector = MsIcons.Timer, contentDescription = stringResource(R.string.set_timer), modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSurface)
             Text(
                 text = timerText,
                 style = badgeStyle,
@@ -504,7 +492,7 @@ private fun TransportRow(
         )
         TransportSlot(weight = 0.95f) {
             IconButton(onClick = actions.onPrev, modifier = Modifier.size(TransportButtonSize)) {
-                Icon(imageVector = Icons.Outlined.SkipPrevious, contentDescription = prevDesc, modifier = Modifier.size(AppIcons.lg), tint = MaterialTheme.colorScheme.onSurface)
+                Icon(imageVector = MsIcons.SkipPrevious, contentDescription = prevDesc, modifier = Modifier.size(AppIcons.lg), tint = MaterialTheme.colorScheme.onSurface)
             }
         }
         TransportSlot(weight = 1.45f) {
@@ -521,7 +509,7 @@ private fun TransportRow(
         }
         TransportSlot(weight = 0.95f) {
             IconButton(onClick = actions.onNext, modifier = Modifier.size(TransportButtonSize)) {
-                Icon(imageVector = Icons.Outlined.SkipNext, contentDescription = nextDesc, modifier = Modifier.size(AppIcons.lg), tint = MaterialTheme.colorScheme.onSurface)
+                Icon(imageVector = MsIcons.SkipNext, contentDescription = nextDesc, modifier = Modifier.size(AppIcons.lg), tint = MaterialTheme.colorScheme.onSurface)
             }
         }
         ChapterTextButton(
@@ -556,7 +544,7 @@ private fun RowScope.ChapterTextButton(
             .weight(weight)
             .height(AppSpacing.listItemMinHeight)
             .alpha(if (enabled) 1f else 0.38f)
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),
@@ -589,25 +577,25 @@ private fun ActionRow(actions: ReadAloudActions) {
             .padding(top = 22.dp, bottom = 32.dp),
     ) {
         ActionCell(
-            imageVector = Icons.Outlined.List,
+            imageVector = MsIcons.List,
             label = stringResource(R.string.chapter_list),
             modifier = Modifier.weight(1f),
             onClick = actions.onOpenChapterList,
         )
         ActionCell(
-            imageVector = Icons.Outlined.Speed,
+            imageVector = MsIcons.Speed,
             label = stringResource(R.string.read_aloud_speed),
             modifier = Modifier.weight(1f),
             onClick = actions.onOpenSpeed,
         )
         ActionCell(
-            imageVector = Icons.Outlined.Settings,
+            imageVector = MsIcons.Settings,
             label = stringResource(R.string.setting),
             modifier = Modifier.weight(1f),
             onClick = actions.onOpenSettings,
         )
         ActionCell(
-            imageVector = Icons.Outlined.PictureInPictureAlt,
+            imageVector = MsIcons.PictureInPictureAlt,
             label = stringResource(R.string.to_backstage),
             modifier = Modifier.weight(1f),
             onClick = actions.onStop,
@@ -624,7 +612,7 @@ private fun ActionCell(
 ) {
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),

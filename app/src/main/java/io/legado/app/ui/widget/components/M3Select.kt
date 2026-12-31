@@ -18,8 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import io.legado.app.ui.theme.AppIcons
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ExpandMore
+import io.legado.app.ui.theme.MsIcons
 
 /**
  * 外露选择框：M3 原生 [ExposedDropdownMenuBox] + 只读 [TextField] anchor + 作用域内 `ExposedDropdownMenu` 浮层。
@@ -27,7 +26,7 @@ import androidx.compose.material.icons.outlined.ExpandMore
  * trigger 从旧的自绘 `Box + Row + clickable` 换成原生只读 [TextField]（`readOnly=true` +
  * `menuAnchor(PrimaryNotEditable)`），文字/容器/焦点态走 M3 [TextFieldDefaults]、随主题联动，
  * 高度 40dp→56dp（M3 `TextFieldDefaults.MinHeight`）。trailing 图标用 M3 原生
- * [Icons.Outlined.ExpandMore]（现全项目已统一用 material-icons，Lucide 已移除）。
+ * [MsIcons.ExpandMore]（全项目已统一用 Material Symbols，即 `MsIcons.*`）。
  * 浮层用 `ExposedDropdownMenuBoxScope.ExposedDropdownMenu`（作用域成员，无顶层声明；默认对齐
  * anchor 宽度、M3 菜单形状/elevation）。
  *
@@ -82,7 +81,7 @@ fun M3Select(
             label = label,
             trailingIcon = {
                 Icon(
-                    imageVector = Icons.Outlined.ExpandMore,
+                    imageVector = MsIcons.ExpandMore,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(AppIcons.sm),

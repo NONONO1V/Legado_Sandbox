@@ -1,6 +1,5 @@
 package io.legado.app.ui.book.read.config
 
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -117,7 +116,7 @@ private fun CoarseWeightRow(label: String, selected: Boolean, onClick: () -> Uni
         maxLines = 1,
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(
                 interactionSource = null,
                 indication = ripple(color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface),

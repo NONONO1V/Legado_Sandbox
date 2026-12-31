@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.theme.iconTintForeground
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -40,10 +41,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowForward
-import androidx.compose.material.icons.outlined.FilterList
-import androidx.compose.material.icons.outlined.Search
 
 /**
  * 书源浏览列表页面。
@@ -121,13 +118,13 @@ fun BrowseSourcesPage(
         ) {
             // 搜索输入框
             OutlinedTextField(value = searchQuery, onValueChange = { searchQuery = it }, modifier = Modifier.weight(1f), singleLine = true, leadingIcon = {
-                Icon(imageVector = Icons.Outlined.Search, contentDescription = null)
+                Icon(imageVector = MsIcons.Search, contentDescription = null)
             }, placeholder = { Text(text = stringResource(R.string.homepage_search_source)) })
             Spacer(modifier = Modifier.size(8.dp))
             // 分组筛选按钮
             Box {
                 IconButton(onClick = { showGroupMenu = true }) {
-                    Icon(imageVector = Icons.Outlined.FilterList, contentDescription = stringResource(R.string.homepage_group_filter), tint = iconTintForeground())
+                    Icon(imageVector = MsIcons.FilterList, contentDescription = stringResource(R.string.homepage_group_filter), tint = iconTintForeground())
                 }
                 DropdownMenu(expanded = showGroupMenu, onDismissRequest = { showGroupMenu = false }) {
                     // 全部分组选项
@@ -203,7 +200,7 @@ fun BrowseSourcesPage(
                                 )
                             }
                             // 右侧箭头图标
-                            Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowForward, contentDescription = stringResource(R.string.homepage_view), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Icon(imageVector = MsIcons.ArrowForward, contentDescription = stringResource(R.string.homepage_view), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }

@@ -54,6 +54,7 @@ import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.theme.pageInfoColor
 import io.legado.app.ui.theme.pageSpecialColor
 import io.legado.app.ui.theme.pageSuccessColor
@@ -88,34 +89,23 @@ import io.legado.app.data.entities.UrlRecord
 import io.legado.app.ui.widget.components.AppSearchBar
 import io.legado.app.ui.widget.components.navigationBarBottomInset
 import io.legado.app.ui.shwidget.ConfirmDialog
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.*
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material.icons.outlined.FilterList
-import androidx.compose.material.icons.outlined.FormatClear
-import androidx.compose.material.icons.outlined.Link
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import io.legado.app.ui.theme.appRadius
 
 @Composable
 fun UrlRecordScreen(
@@ -195,17 +185,17 @@ fun UrlRecordScreen(
                 },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
-                        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back))
+                        Icon(imageVector = MsIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },
                 actions = {
                     IconButton(onClick = { showSearch = !showSearch }) {
-                        Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search))
+                        Icon(imageVector = MsIcons.Search, contentDescription = stringResource(R.string.search))
                     }
                     IconButton(onClick = { showFilterPanel = !showFilterPanel }) {
                         val hasFilters = viewModel.hasActiveFilters()
                         Box {
-                            Icon(imageVector = Icons.Outlined.FilterList, contentDescription = stringResource(R.string.filter))
+                            Icon(imageVector = MsIcons.FilterList, contentDescription = stringResource(R.string.filter))
                             // 有筛选条件时在图标右上角画一个主色小圆点（取代 M3 Badge），
                             // 与书源管理页的发现状态点同款：8dp 圆
                             if (hasFilters) {
@@ -221,7 +211,7 @@ fun UrlRecordScreen(
                     }
                     Box {
                         IconButton(onClick = { showMenu = true }) {
-                            Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                            Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more))
                         }
                         DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
                             DropdownMenuItem(text = { Text(stringResource(R.string.url_record_enable)) }, leadingIcon = { Checkbox(checked = isRecordEnabled, onCheckedChange = null) }, onClick = {
@@ -240,9 +230,9 @@ fun UrlRecordScreen(
                                 ).show()
                             })
                             HorizontalDivider()
-                            DropdownMenuItem(text = { Text(stringResource(R.string.clear_old_7_days)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.FormatClear, contentDescription = null, tint = iconTintForeground()) }, onClick = { showClearDialog = 7 })
-                            DropdownMenuItem(text = { Text(stringResource(R.string.clear_old_30_days)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.FormatClear, contentDescription = null, tint = iconTintForeground()) }, onClick = { showClearDialog = 30 })
-                            DropdownMenuItem(text = { Text(stringResource(R.string.clear_all_records)) }, leadingIcon = { Icon(imageVector = Icons.Outlined.Delete, contentDescription = null, tint = iconTintForeground()) }, onClick = { showClearDialog = 0 })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.clear_old_7_days)) }, leadingIcon = { Icon(imageVector = MsIcons.FormatClear, contentDescription = null, tint = iconTintForeground()) }, onClick = { showClearDialog = 7 })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.clear_old_30_days)) }, leadingIcon = { Icon(imageVector = MsIcons.FormatClear, contentDescription = null, tint = iconTintForeground()) }, onClick = { showClearDialog = 30 })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.clear_all_records)) }, leadingIcon = { Icon(imageVector = MsIcons.Delete, contentDescription = null, tint = iconTintForeground()) }, onClick = { showClearDialog = 0 })
                         }
                     }
                 },
@@ -281,14 +271,14 @@ fun UrlRecordScreen(
                         modifier = Modifier.fillMaxSize(),
                         contentAlignment = Alignment.Center,
                     ) {
-                        CircularProgressIndicator()
+                        AppLoadingIndicator()
                     }
                 }
                 is UrlRecordUIState.Empty -> {
                     run {
                         val emptyModifier: Modifier = Modifier.fillMaxSize()
                         val emptyIcon: (@Composable () -> Unit)? = {
-                            Icon(imageVector = Icons.Outlined.Link, contentDescription = null, modifier = Modifier.size(AppDimens.emptyStateIconSize), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Icon(imageVector = MsIcons.Link, contentDescription = null, modifier = Modifier.size(AppDimens.emptyStateIconSize), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         val emptyTitle: String? = stringResource(R.string.url_record_empty)
                         val emptyDescription: String? = stringResource(R.string.url_record_empty_hint)
@@ -332,7 +322,7 @@ fun UrlRecordScreen(
                     run {
                         val emptyModifier: Modifier = Modifier.fillMaxSize()
                         val emptyIcon: (@Composable () -> Unit)? = {
-                            Icon(imageVector = Icons.Outlined.ErrorOutline, contentDescription = null, modifier = Modifier.size(AppDimens.emptyStateIconSize), tint = MaterialTheme.colorScheme.error)
+                            Icon(imageVector = MsIcons.Error, contentDescription = null, modifier = Modifier.size(AppDimens.emptyStateIconSize), tint = MaterialTheme.colorScheme.error)
                         }
                         val emptyTitle: String? = state.message
                         val emptyDescription: String? = null
@@ -597,7 +587,7 @@ private fun ActiveFilterChips(viewModel: UrlRecordViewModel) {
                         border = null,
                         label = { Text(text = stringResource(R.string.url_record_filter_domain, domain.take(20)), style = MaterialTheme.typography.labelMedium, maxLines = 1) },
                         trailingIcon = {
-                            Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.clear), modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSecondaryContainer)
+                            Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.clear), modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSecondaryContainer)
                         },
                     )
                 }
@@ -608,7 +598,7 @@ private fun ActiveFilterChips(viewModel: UrlRecordViewModel) {
                         border = null,
                         label = { Text(text = stringResource(R.string.url_record_filter_source, source.take(15)), style = MaterialTheme.typography.labelMedium, maxLines = 1) },
                         trailingIcon = {
-                            Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.clear), modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSecondaryContainer)
+                            Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.clear), modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSecondaryContainer)
                         },
                     )
                 }
@@ -619,7 +609,7 @@ private fun ActiveFilterChips(viewModel: UrlRecordViewModel) {
                         border = null,
                         label = { Text(text = stringResource(R.string.url_record_filter_method, method), style = MaterialTheme.typography.labelMedium, maxLines = 1) },
                         trailingIcon = {
-                            Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.clear), modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSecondaryContainer)
+                            Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.clear), modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSecondaryContainer)
                         },
                     )
                 }
@@ -639,7 +629,7 @@ private fun ActiveFilterChips(viewModel: UrlRecordViewModel) {
                             )
                         },
                         trailingIcon = {
-                            Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.clear), modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSecondaryContainer)
+                            Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.clear), modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSecondaryContainer)
                         },
                     )
                 }
@@ -651,7 +641,7 @@ private fun ActiveFilterChips(viewModel: UrlRecordViewModel) {
                             border = null,
                             label = { Text(text = stringResource(R.string.url_record_filter_search, query.take(10)), style = MaterialTheme.typography.labelMedium, maxLines = 1) },
                             trailingIcon = {
-                                Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.clear), modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSecondaryContainer)
+                                Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.clear), modifier = Modifier.size(AppIcons.sm), tint = MaterialTheme.colorScheme.onSecondaryContainer)
                             },
                         )
                     }
@@ -715,7 +705,7 @@ private fun UrlRecordItem(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),

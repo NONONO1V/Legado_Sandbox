@@ -46,13 +46,13 @@ import io.legado.app.utils.showDialogFragment
 import io.legado.app.utils.startActivity
 import io.legado.app.utils.startActivityForBook
 import io.legado.app.utils.toastOnUi
+import io.legado.app.ui.widget.components.AppLoadingIndicator
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.foundation.layout.size
 
 /**
@@ -359,7 +359,7 @@ private fun FileAssociationContent(
         contentAlignment = Alignment.Center,
     ) {
         if (loading) {
-            CircularProgressIndicator(modifier = Modifier.size(36.dp))
+            AppLoadingIndicator(modifier = Modifier.size(36.dp))
         }
     }
     // 智能转换在嵌套 lambda 里容易被打断，先落到局部 val

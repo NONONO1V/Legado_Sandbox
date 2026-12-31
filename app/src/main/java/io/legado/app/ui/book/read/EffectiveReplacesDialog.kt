@@ -36,6 +36,7 @@ import io.legado.app.data.entities.ReplaceRule
 import io.legado.app.help.config.AppConfig
 import io.legado.app.model.ReadBook
 import io.legado.app.ui.replace.edit.ReplaceEditActivity
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3ChoiceDialog
 import androidx.compose.material3.ripple
 import io.legado.app.ui.shwidget.FragmentDialogSurface
@@ -45,8 +46,6 @@ import io.legado.app.ui.theme.LocalAppFonts
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.draw.clip
@@ -244,7 +243,7 @@ private fun EffectiveReplaceRow(
             modifier = Modifier.weight(1f),
         )
         IconButton(onClick = onRemove) {
-            Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.delete))
+            Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.delete))
         }
     }
 }

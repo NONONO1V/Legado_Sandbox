@@ -163,12 +163,6 @@ object PreferKey {
     const val keepBlankLine = "keepBlankLine"
     const val autoReadSpeed = "autoReadSpeed"
 
-    /** 全局圆角覆盖档位（0..2 三档：方形/圆角/全圆；-1 表示跟随主题自身的 themeRadius） */
-    const val themeRadius = "themeRadius"
-
-    /** 搜索框是否跟随全局圆角（关闭时用固定 20dp 胶囊形） */
-    const val searchFieldFollowRadius = "searchFieldFollowRadius"
-
     /** 应用级「透明导航栏」：主题格式里没有这一项，降级为全局偏好 */
     const val appTransparentNavBar = "appTransparentNavBar"
 

@@ -31,6 +31,7 @@ import io.legado.app.help.CustomHelpDocManager
 import io.legado.app.help.HelpDocGroup
 import io.legado.app.help.HelpDocManager
 import io.legado.app.ui.code.CodeEditActivity
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Select
 import io.legado.app.ui.shwidget.Markdown
 import io.legado.app.ui.theme.AppSpacing
@@ -47,10 +48,6 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.RadioButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.TopAppBar
 
 /**
@@ -255,16 +252,16 @@ private fun HelpDocContent(
             title = { Text(text = if (showDocSelector) stringResource(R.string.help) else title, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
             navigationIcon = {
                 IconButton(onClick = onDismiss) {
-                    Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.close))
+                    Icon(imageVector = MsIcons.Close, contentDescription = stringResource(R.string.close))
                 }
             },
             actions = {
                 IconButton(onClick = onOpenSearch) {
-                    Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search_help))
+                    Icon(imageVector = MsIcons.Search, contentDescription = stringResource(R.string.search_help))
                 }
                 Box {
                     IconButton(onClick = { showMenu = true }) {
-                        Icon(imageVector = Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more))
+                        Icon(imageVector = MsIcons.MoreVert, contentDescription = stringResource(R.string.more))
                     }
                     DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
                         // 「帮助」菜单项去掉了：切文档现在走标题下方同一行的两个下拉选择框

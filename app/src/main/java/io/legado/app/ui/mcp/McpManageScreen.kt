@@ -29,6 +29,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import io.legado.app.R
 import io.legado.app.ui.config.compose.ConfigPageScaffold
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.ScrollArea
 import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.AppSpacing
@@ -44,9 +45,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Help
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 
@@ -54,7 +52,7 @@ import androidx.compose.material3.CardDefaults
  * MCP 服务管理页的 Compose 实现。
  *
  * 全部落在本地体系里（原生 `Card` / 开关 / 输入框 / `Button` / 分隔线，
- * 文字一律 [BasicText] + 字号标度，图标一律 Lucide），不引 Material3 组件；
+ * 文字一律 [BasicText] + 字号标度，图标一律 `MsIcons.*`），不引 Material3 组件；
  * 页面骨架用 [ConfigPageScaffold]，系统栏 inset 由它统一承担，列表不再自己补导航条留白。
  *
  * 本文件只读 [McpManageUiState]、只抛 [McpManageAction]：启停服务、剪贴板、浏览器、
@@ -73,7 +71,7 @@ fun McpManageScreen(
         onBack = { onAction(McpManageAction.Back) },
         actions = {
             IconButton(onClick = { onAction(McpManageAction.ShowHelp) }) {
-                Icon(imageVector = Icons.Outlined.Help, contentDescription = stringResource(R.string.help))
+                Icon(imageVector = MsIcons.Help, contentDescription = stringResource(R.string.help))
             }
         },
     ) {
@@ -464,7 +462,7 @@ private fun McpManageClientConfigCard(
             modifier = Modifier.fillMaxWidth(),
             enabled = state.canCopyConfig,
         ) {
-            Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
+            Icon(imageVector = MsIcons.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
             Spacer(modifier = Modifier.width(AppSpacing.xs))
             Text(text = stringResource(R.string.mcp_copy_config), maxLines = 1)
         }

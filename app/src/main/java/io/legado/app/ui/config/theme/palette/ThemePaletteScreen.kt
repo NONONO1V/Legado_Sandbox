@@ -31,6 +31,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -59,12 +60,6 @@ import androidx.compose.ui.unit.dp
 import io.legado.app.R
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.M3ThemeRoles
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Search
 
 /**
  * 列表里的一套主题。
@@ -172,7 +167,7 @@ fun ThemePaletteScreen(
                 navigationIcon = {
                     IconButton(onClick = { onAction(ThemePaletteAction.Back) }) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
+                            imageVector = MsIcons.ArrowBack,
                             contentDescription = stringResource(R.string.back),
                         )
                     }
@@ -180,14 +175,14 @@ fun ThemePaletteScreen(
                 actions = {
                     IconButton(onClick = { onAction(ThemePaletteAction.Create) }) {
                         Icon(
-                            imageVector = Icons.Outlined.Add,
+                            imageVector = MsIcons.Add,
                             contentDescription = stringResource(R.string.theme_palette_create),
                         )
                     }
                     Box {
                         IconButton(onClick = { topMenuExpanded = true }) {
                             Icon(
-                                imageVector = Icons.Outlined.MoreVert,
+                                imageVector = MsIcons.MoreVert,
                                 contentDescription = stringResource(R.string.more),
                             )
                         }
@@ -243,7 +238,7 @@ fun ThemePaletteScreen(
                 singleLine = true,
                 leadingIcon = {
                     Icon(
-                        imageVector = Icons.Outlined.Search,
+                        imageVector = MsIcons.Search,
                         contentDescription = null,
                     )
                 },
@@ -478,7 +473,7 @@ private fun PaletteCard(
                 modifier = Modifier.size(28.dp),
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.Edit,
+                    imageVector = MsIcons.Edit,
                     contentDescription = stringResource(R.string.theme_palette_edit),
                     modifier = Modifier.size(16.dp),
                     tint = dayScheme.onBackground,

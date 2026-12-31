@@ -57,7 +57,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.material3.ripple
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
-import io.legado.app.ui.theme.appRadius
+import androidx.compose.ui.unit.dp
 
 /**
  * 关于页的设置项区（Compose 版）。
@@ -120,7 +120,7 @@ fun AboutPreferenceSection(modifier: Modifier = Modifier) {
                             }
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                             interactionSource = null,
                             indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
@@ -152,7 +152,7 @@ fun AboutPreferenceSection(modifier: Modifier = Modifier) {
                             }
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                             interactionSource = null,
                             indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
@@ -178,7 +178,7 @@ fun AboutPreferenceSection(modifier: Modifier = Modifier) {
                             )
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                             interactionSource = null,
                             indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
@@ -224,7 +224,7 @@ fun AboutPreferenceSection(modifier: Modifier = Modifier) {
                             )
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                             interactionSource = null,
                             indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
@@ -244,7 +244,7 @@ fun AboutPreferenceSection(modifier: Modifier = Modifier) {
                             )
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                             interactionSource = null,
                             indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
@@ -264,7 +264,7 @@ fun AboutPreferenceSection(modifier: Modifier = Modifier) {
                             )
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                             interactionSource = null,
                             indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
@@ -284,7 +284,7 @@ fun AboutPreferenceSection(modifier: Modifier = Modifier) {
                             )
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                             interactionSource = null,
                             indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
@@ -304,7 +304,7 @@ fun AboutPreferenceSection(modifier: Modifier = Modifier) {
                             )
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                             interactionSource = null,
                             indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,
@@ -324,7 +324,7 @@ fun AboutPreferenceSection(modifier: Modifier = Modifier) {
                             )
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = Modifier.clip(RoundedCornerShape(appRadius())).clickable(
+                        modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                             interactionSource = null,
                             indication = ripple(color = MaterialTheme.colorScheme.onSurface),
                             enabled = true,

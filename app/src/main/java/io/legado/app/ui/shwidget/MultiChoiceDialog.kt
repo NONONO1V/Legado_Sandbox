@@ -1,5 +1,4 @@
 package io.legado.app.ui.shwidget
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -76,7 +75,7 @@ fun MultiChoiceDialog(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(appRadius()))
+                            .clip(RoundedCornerShape(12.dp))
                             .clickable {
                                 if (isChecked) checked.remove(index) else checked.add(index)
                             }

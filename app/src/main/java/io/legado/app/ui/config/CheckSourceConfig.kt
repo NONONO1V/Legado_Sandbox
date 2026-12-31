@@ -1,6 +1,5 @@
 package io.legado.app.ui.config
 
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -243,7 +242,7 @@ class CheckSourceConfig : BaseComposeDialogFragment() {
     ) {
         Row(
             modifier = Modifier
-                .clip(RoundedCornerShape(appRadius()))
+                .clip(RoundedCornerShape(12.dp))
                 .clickable(
                     interactionSource = null,
                     indication = ripple(color = if (checked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface),

@@ -2,9 +2,9 @@
 
 ### cronet版本: 143.0.7499.203
 
-### minSdk 29 | compileSdk 37 | targetSdk 37
+### minSdk 29 | compileSdk 37.1 | targetSdk 37
 
-### Kotlin版本: 2.3.10 | HtmlUnit Rhino(core-js)版本: 5.3.0-legado.4 | Compose BOM版本: 2026.08.00 | Compose UI 版本: 1.12.x | Material3 版本: 1.4.x | okhttp版本: 5.3.2
+### Kotlin版本: 2.3.10 | HtmlUnit Rhino(core-js)版本: 5.3.0-legado.4 | Compose BOM版本: 2026.12.00 | Compose UI 版本: 1.13.x | Material3 版本: 1.5.0 | okhttp版本: 5.3.2
 
 ### 项目继承历史
 
@@ -26,6 +26,8 @@
 
 **2026/12/31**
 
+- style(主界面): 底栏改用 Material3 Expressive 原生 `ShortNavigationBar`，选中指示器自带宽度展开与淡入动效；栏高对齐 64dp，悬浮档改为 16dp 边距、全圆角胶囊与 1dp 轻阴影
+- style(我的): 设置分组改用 Material3 原生分段列表——同组条目连成圆角卡片、项间 2dp 间距，按下时有原生形状过渡；组标题移到卡片外并改用主题主色；升级 Compose BOM 2026.12.00 / Material3 1.5.0
 - feat(替换净化): 替换规则新增「仅朗读时生效」选项，勾选后规则只在朗读（听书）时替换文本，阅读界面显示的正文与标题保持不变
 
 **2026/12/27**

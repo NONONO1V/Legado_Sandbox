@@ -1,9 +1,7 @@
 package io.legado.app.ui.book.read.config
 
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Pause
-import androidx.compose.material.icons.outlined.PlayArrow
+import io.legado.app.ui.theme.MsIcons
 
 /** 页内叠着的子弹窗，同一时刻只开一个。朗读设置是独立 Fragment，不在此列 */
 sealed interface ReadAloudDialog {
@@ -64,7 +62,7 @@ data class ReadAloudUiState(
 
     /** 中央按钮图标：暂停中显示播放。 */
     val playIcon: ImageVector
-        get() = if (paused) Icons.Outlined.PlayArrow else Icons.Outlined.Pause
+        get() = if (paused) MsIcons.PlayArrow else MsIcons.Pause
 
     /** 语速显示值：5 → 1.0x、6 → 1.1x（旧版 `"${(v + 5) / 10f}x"`） */
     val speedText: String

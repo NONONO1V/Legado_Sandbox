@@ -3,7 +3,6 @@ package io.legado.app.ui.file
 import androidx.compose.ui.res.stringResource
 import io.legado.app.R
 
-import io.legado.app.ui.theme.appRadius
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -24,6 +23,7 @@ import androidx.compose.material3.ripple
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.LocalAppFonts
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.unit.dp
 
 /**
  * 文件/目录选择弹窗（Compose 版）。
@@ -82,7 +82,7 @@ private fun HandleFileOptionRow(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(appRadius()))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(
                 interactionSource = null,
                 indication = ripple(color = MaterialTheme.colorScheme.onSurface),
