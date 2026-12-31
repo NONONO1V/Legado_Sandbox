@@ -250,7 +250,7 @@ private fun buildSections(onlyUpdateReadVisible: Boolean) = listOf(
                     titleRes = R.string.only_update_read,
                     summaryRes = R.string.ps_only_update_read,
                     kind = ConfigRowKind.Switch,
-                ),
+                )
             } else {
                 null
             },
