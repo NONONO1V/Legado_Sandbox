@@ -1,7 +1,6 @@
 package io.legado.app.ui.main.homepage.modules
 import androidx.compose.material3.ripple
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -30,7 +29,6 @@ import io.legado.app.ui.main.homepage.HomepageShelfStateIcon
 import io.legado.app.ui.theme.AppSpacing
 import androidx.compose.material3.MaterialTheme
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun CardModule(
     books: List<HomepageBookItemUi>,

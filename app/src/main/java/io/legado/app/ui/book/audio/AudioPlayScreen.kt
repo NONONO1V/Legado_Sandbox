@@ -5,7 +5,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 
 import android.content.res.Configuration
 import android.view.View
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -23,6 +22,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -66,6 +66,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Slider
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
@@ -357,19 +358,29 @@ private fun AudioProgressRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(text = display.toDurationTime(), style = timeStyle)
-        Slider(
-            value = display.toFloat(),
-            onValueChange = { dragging = it.toInt() },
-            modifier = Modifier
-                .weight(1f)
-                .padding(horizontal = AppSpacing.sm),
-            valueRange = 0f..(if (duration > 0) duration.toFloat() else 1f),
-            enabled = duration > 0,
-            onValueChangeFinished = {
-                dragging?.let(actions.onSeek)
-                dragging = null
-            },
-        )
+        // 时长可能从 0 变为真实时长，trackRange 变化时要重建滑块状态，否则旧区间会把进度夹到 1
+        key(duration) {
+            val sliderState = rememberSliderState(
+                value = display.toFloat(),
+                trackRange = 0f..(if (duration > 0) duration.toFloat() else 1f),
+            )
+            sliderState.value = display.toFloat()
+            Slider(
+                state = sliderState,
+                onValueChange = {
+                    sliderState.value = it
+                    dragging = it.toInt()
+                },
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(horizontal = AppSpacing.sm),
+                enabled = duration > 0,
+                onValueChangeFinished = {
+                    dragging?.let(actions.onSeek)
+                    dragging = null
+                },
+            )
+        }
         Text(text = duration.toDurationTime(), style = timeStyle)
     }
 }
@@ -465,7 +476,6 @@ private fun ControlIconButton(
  * 中央播放按钮：白底深色图标（深色 tokens 下 `primary` 即浅色），
  * 加载中把图标换成同尺寸转圈，位置与旧版 FAB 上的进度圈一致。
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun PlayButton(
     state: AudioPlayUiState,
@@ -579,14 +589,24 @@ private fun AudioSliderPanel(
                     fontFamily = fonts.mono,
                 ),
             )
-            Slider(
-                value = value,
-                onValueChange = { value = it },
-                modifier = Modifier.fillMaxWidth(),
-                valueRange = if (isTimer) 0f..180f else 0.5f..3f,
-                steps = if (isTimer) 179 else 24,
-                onValueChangeFinished = { actions.onSliderCommit(value) },
-            )
+            // 定时 / 倍速两档的 steps 与轨道区间不同，整组状态随 kind 重建
+            key(kind) {
+                val sliderState = rememberSliderState(
+                    value = value,
+                    steps = if (isTimer) 179 else 24,
+                    trackRange = if (isTimer) 0f..180f else 0.5f..3f,
+                )
+                sliderState.value = value
+                Slider(
+                    state = sliderState,
+                    onValueChange = {
+                        sliderState.value = it
+                        value = it
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                    onValueChangeFinished = { actions.onSliderCommit(value) },
+                )
+            }
         }
     }
 }

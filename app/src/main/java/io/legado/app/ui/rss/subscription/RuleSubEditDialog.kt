@@ -196,17 +196,6 @@ class RuleSubEditDialog() : BaseComposeDialogFragment() {
                 M3Input(value = url, onValueChange = { url = it }, modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri), label = { Text(stringResource(R.string.rule_sub_url)) })
                 Spacer(modifier = Modifier.height(AppSpacing.md))
                 ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.auto_update),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
                     trailingContent = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Switch(checked = autoUpdate, onCheckedChange = { onAutoUpdateChange(it) })
@@ -214,19 +203,18 @@ class RuleSubEditDialog() : BaseComposeDialogFragment() {
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                     modifier = Modifier,
-                )
+                ) {
+                    Text(
+                        text = stringResource(R.string.auto_update),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.silent_update),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = if (!(silentEnabled)) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
                     trailingContent = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Switch(checked = silentUpdate, onCheckedChange = { silentUpdate = it }, enabled = silentEnabled)
@@ -234,19 +222,18 @@ class RuleSubEditDialog() : BaseComposeDialogFragment() {
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                     modifier = Modifier,
-                )
+                ) {
+                    Text(
+                        text = stringResource(R.string.silent_update),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = if (!(silentEnabled)) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.update_interval),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
                     trailingContent = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -272,7 +259,17 @@ class RuleSubEditDialog() : BaseComposeDialogFragment() {
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                     modifier = Modifier,
-                )
+                ) {
+                    Text(
+                        text = stringResource(R.string.update_interval),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 Spacer(modifier = Modifier.height(AppSpacing.md))
                 Row(
                     modifier = Modifier.fillMaxWidth(),

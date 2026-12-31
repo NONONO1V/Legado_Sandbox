@@ -129,17 +129,6 @@ fun DebugToolsScreen(
                     Column {
                         tools.forEachIndexed { index, tool ->
                             ListItem(
-                                headlineContent = {
-                                    Text(
-                                        text = stringResource(tool.titleRes),
-                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            fontWeight = FontWeight.Medium,
-                                        ),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                },
                                 supportingContent = (stringResource(tool.descRes))?.takeIf { it.isNotBlank() }?.let { sub ->
                                     {
                                         Text(
@@ -179,7 +168,17 @@ fun DebugToolsScreen(
                                         context.startActivity(Intent(context, tool.activityClass))
                                     },
                                 ),
-                            )
+                            ) {
+                                Text(
+                                    text = stringResource(tool.titleRes),
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        fontWeight = FontWeight.Medium,
+                                    ),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
                         }
                     }
                 }

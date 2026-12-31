@@ -1,6 +1,5 @@
 package io.legado.app.ui.main.homepage.manage
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -231,7 +230,6 @@ fun SetDetailPage(
  * @param onDelete 删除模块的回调
  * @param dragModifier 拖拽手柄的 Modifier，用于长按拖拽排序
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun ModuleItem(
     module: HomepageModuleManageUi,

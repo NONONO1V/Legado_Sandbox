@@ -31,6 +31,7 @@ import io.legado.app.ui.theme.LocalAppFonts
 import kotlin.math.roundToInt
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
@@ -113,22 +114,25 @@ class AutoReadDialog : BaseComposeDialogFragment() {
                         ),
                     )
                 }
-                Slider(value = speed.toFloat(), onValueChange = { speed = it.roundToInt().coerceIn(SpeedRange) }, modifier = Modifier.fillMaxWidth(), valueRange = 1f..120f, steps = 118, onValueChangeFinished = {
-                    ReadBookConfig.autoReadSpeed = speed
-                    upTtsSpeechRate()
-                })
-                ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.chapter_list),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
+                val sliderState = rememberSliderState(
+                    value = speed.toFloat(),
+                    steps = 118,
+                    trackRange = 1f..120f,
+                )
+                sliderState.value = speed.toFloat()
+                Slider(
+                    state = sliderState,
+                    onValueChange = {
+                        sliderState.value = it
+                        speed = it.roundToInt().coerceIn(SpeedRange)
                     },
+                    modifier = Modifier.fillMaxWidth(),
+                    onValueChangeFinished = {
+                        ReadBookConfig.autoReadSpeed = speed
+                        upTtsSpeechRate()
+                    },
+                )
+                ListItem(
                     leadingContent = {
                         Icon(
                             imageVector = MsIcons.List,
@@ -144,19 +148,18 @@ class AutoReadDialog : BaseComposeDialogFragment() {
                         enabled = true,
                         onClick = { callBack?.openChapterList() },
                     ),
-                )
+                ) {
+                    Text(
+                        text = stringResource(R.string.chapter_list),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.main_menu),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
                     leadingContent = {
                         Icon(
                             imageVector = MsIcons.GridView,
@@ -175,19 +178,18 @@ class AutoReadDialog : BaseComposeDialogFragment() {
                             dismissAllowingStateLoss()
                         },
                     ),
-                )
+                ) {
+                    Text(
+                        text = stringResource(R.string.main_menu),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.stop),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
                     leadingContent = {
                         Icon(
                             imageVector = MsIcons.CheckBoxOutlineBlank,
@@ -206,19 +208,18 @@ class AutoReadDialog : BaseComposeDialogFragment() {
                             dismissAllowingStateLoss()
                         },
                     ),
-                )
+                ) {
+                    Text(
+                        text = stringResource(R.string.stop),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.setting),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
                     leadingContent = {
                         Icon(
                             imageVector = MsIcons.Settings,
@@ -239,7 +240,17 @@ class AutoReadDialog : BaseComposeDialogFragment() {
                             }
                         },
                     ),
-                )
+                ) {
+                    Text(
+                        text = stringResource(R.string.setting),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
         }
     }

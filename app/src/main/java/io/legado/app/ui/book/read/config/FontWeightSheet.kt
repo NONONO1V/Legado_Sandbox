@@ -29,6 +29,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.Slider
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.ui.unit.dp
 
 /** 精细模式的字重区间（旧版 SeekBar `max = 800` + `progress = value - 100`） */
@@ -198,14 +199,21 @@ private fun WeightEditor(
             maxLines = 1,
             modifier = Modifier.fillMaxWidth(),
         )
-        Slider(
+        val sliderState = rememberSliderState(
             value = draft,
-            onValueChange = { draft = it },
+            steps = FineWeightRange.last - FineWeightRange.first - 1,
+            trackRange = FineWeightRange.first.toFloat()..FineWeightRange.last.toFloat(),
+        )
+        sliderState.value = draft
+        Slider(
+            state = sliderState,
+            onValueChange = {
+                sliderState.value = it
+                draft = it
+            },
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(vertical = AppSpacing.sm),
-            valueRange = FineWeightRange.first.toFloat()..FineWeightRange.last.toFloat(),
-            steps = FineWeightRange.last - FineWeightRange.first - 1,
             onValueChangeFinished = { onCommit(draft.roundToInt()) },
         )
         Row(modifier = Modifier.fillMaxWidth()) {

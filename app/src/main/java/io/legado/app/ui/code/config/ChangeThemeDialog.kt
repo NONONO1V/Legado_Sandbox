@@ -131,17 +131,6 @@ class ChangeThemeDialog : BaseComposeDialogFragment() {
                     .verticalScroll(rememberScrollState()),
             ) {
                 ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.system_auto),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
                     trailingContent = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Switch(checked = auto, onCheckedChange = { setAuto(it) })
@@ -154,7 +143,17 @@ class ChangeThemeDialog : BaseComposeDialogFragment() {
                         enabled = true,
                         onClick = { setAuto(!auto) },
                     ),
-                )
+                ) {
+                    Text(
+                        text = stringResource(R.string.system_auto),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 Row(modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.weight(1f)) {
                         LeftThemes.forEachIndexed { index, label ->

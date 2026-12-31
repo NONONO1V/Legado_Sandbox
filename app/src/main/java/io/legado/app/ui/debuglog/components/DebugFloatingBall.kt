@@ -1,7 +1,6 @@
 package io.legado.app.ui.debuglog.components
 import androidx.compose.material3.ripple
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -41,7 +40,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun DebugFloatingBall(
     onClick: () -> Unit,

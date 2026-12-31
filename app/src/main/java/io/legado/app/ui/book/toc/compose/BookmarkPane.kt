@@ -1,6 +1,5 @@
 package io.legado.app.ui.book.toc.compose
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -38,7 +37,6 @@ import androidx.compose.foundation.layout.padding
  * 本页**没有**底栏——旧版底栏属于 ChapterListFragment，书签页没有（故不挂
  * 页面 `Scaffold` 的 `bottomBar`，只在内容底部留导航条 inset）。
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun BookmarkPane(
     controller: TocController,

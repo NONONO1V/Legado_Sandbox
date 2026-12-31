@@ -352,120 +352,34 @@ data class M3ThemeRoles(
         /**
          * 内置默认配色的主题色（seed）。
          *
-         * 首次安装、未保存过配色时编辑器显示这个颜色；日 / 夜两套内置基线都标注它，
-         * 保证「主题色」一栏永远有具体色值而不是空白或异常浅色。
+         * 首次安装、未保存过配色时编辑器显示这个颜色；整份默认配色（日 / 夜两套角色色）
+         * 由它按 M3 TonalSpot 方案衍生，与用户在编辑器里选主题色走同一条生成路径，
+         * 主题色栏与下方角色色永远自洽。
          */
-        const val DEFAULT_SEED_COLOR = "#FF009688"
+        const val DEFAULT_SEED_COLOR = "#FFF1F6"
 
         /**
          * 内置默认配色的浅色角色色。
          *
-         * 配套主题色 [DEFAULT_SEED_COLOR]（`#009688`）：① 首次安装编辑器显示该主题色，
-         * 不会出现空白或近白色；② 角色色显式落一套低彩度中性墨绿灰，长时间阅读不刺眼、
-         * 无官方基线的紫味，`resolveColorScheme` 里显式角色优先于 seed 衍生值，因此
-         * 默认观感不变；③ 深色/浅色判定仍由 surface 亮度决定，不受影响。
+         * 由 [DEFAULT_SEED_COLOR] 衍生，而非手写一套固定色值：手写角色色在
+         * [resolveColorScheme] 里显式优先于 seed 衍生结果，会出现「主题色是这个、
+         * 实际配色却是另一套」的割裂；衍生则保证首次安装、重置与重新选色三者一致。
          */
-        val baselineLight: M3ThemeRoles = M3ThemeRoles(
-            primary = "#1C2624",
-            onPrimary = "#D2DCD9",
-            primaryContainer = "#4A5452",
-            onPrimaryContainer = "#FFFFFF",
-            inversePrimary = "#F4FFFB",
-            secondary = "#212524",
-            onSecondary = "#D8DBD9",
-            secondaryContainer = "#4F5352",
-            onSecondaryContainer = "#FFFFFF",
-            tertiary = "#152814",
-            onTertiary = "#C8E1C2",
-            tertiaryContainer = "#42583F",
-            onTertiaryContainer = "#FFFFFF",
-            background = "#FBF9F8",
-            onBackground = "#000000",
-            surface = "#FBF9F8",
-            onSurface = "#000000",
-            surfaceVariant = "#E2E3E1",
-            onSurfaceVariant = "#222424",
-            inverseSurface = "#0E0E0E",
-            inverseOnSurface = "#FFFFFF",
-            error = "#4F0409",
-            onError = "#FFCFCB",
-            errorContainer = "#8E3432",
-            onErrorContainer = "#FFFFFF",
-            outline = "#414342",
-            outlineVariant = "#505352",
-            scrim = "#000000",
-            surfaceBright = "#FBF9F8",
-            surfaceDim = "#D9DAD9",
-            surfaceContainerLowest = "#FFFFFF",
-            surfaceContainerLow = "#F5F3F2",
-            surfaceContainer = "#EEEEEC",
-            surfaceContainerHigh = "#E8E8E7",
-            surfaceContainerHighest = "#E2E3E1",
-            primaryFixed = "#4A5452",
-            primaryFixedDim = "#3F4846",
-            onPrimaryFixed = "#FFFFFF",
-            onPrimaryFixedVariant = "#FFFFFF",
-            secondaryFixed = "#4F5352",
-            secondaryFixedDim = "#444746",
-            onSecondaryFixed = "#FFFFFF",
-            onSecondaryFixedVariant = "#FFFFFF",
-            tertiaryFixed = "#42583F",
-            tertiaryFixedDim = "#374C34",
-            onTertiaryFixed = "#FFFFFF",
-            onTertiaryFixedVariant = "#FFFFFF",
-            seedColor = DEFAULT_SEED_COLOR,
-        )
+        val baselineLight: M3ThemeRoles = defaultBaseline(isDark = false)
 
         /** 内置默认配色的深色角色色，语义同 [baselineLight] */
-        val baselineDark: M3ThemeRoles = M3ThemeRoles(
-            primary = "#DDE8E4",
-            onPrimary = "#242E2C",
-            primaryContainer = "#9CA6A3",
-            onPrimaryContainer = "#000000",
-            inversePrimary = "#303A38",
-            secondary = "#E3E6E4",
-            onSecondary = "#292D2C",
-            secondaryContainer = "#A1A4A3",
-            onSecondaryContainer = "#000000",
-            tertiary = "#ECFFE5",
-            onTertiary = "#293D27",
-            tertiaryContainer = "#D9F2D2",
-            onTertiaryContainer = "#20341F",
-            background = "#0E0E0E",
-            onBackground = "#FFFFFF",
-            surface = "#0E0E0E",
-            onSurface = "#FFFFFF",
-            surfaceVariant = "#242625",
-            onSurfaceVariant = "#E5E6E4",
-            inverseSurface = "#FBF9F8",
-            inverseOnSurface = "#000000",
-            error = "#FFDEDB",
-            onError = "#5A0D10",
-            errorContainer = "#F5827C",
-            onErrorContainer = "#000000",
-            outline = "#B8B9B8",
-            outlineVariant = "#A2A4A3",
-            scrim = "#000000",
-            surfaceBright = "#2A2D2C",
-            surfaceDim = "#0E0E0E",
-            surfaceContainerLowest = "#000000",
-            surfaceContainerLow = "#121413",
-            surfaceContainer = "#181A19",
-            surfaceContainerHigh = "#1E201F",
-            surfaceContainerHighest = "#242625",
-            primaryFixed = "#DAE5E1",
-            primaryFixedDim = "#CCD7D3",
-            onPrimaryFixed = "#000000",
-            onPrimaryFixedVariant = "#18211F",
-            secondaryFixed = "#E0E3E1",
-            secondaryFixedDim = "#D2D5D3",
-            onSecondaryFixed = "#000000",
-            onSecondaryFixedVariant = "#1C201F",
-            tertiaryFixed = "#E1FBDA",
-            tertiaryFixedDim = "#D3ECCD",
-            onTertiaryFixed = "#000000",
-            onTertiaryFixedVariant = "#1D311C",
-            seedColor = DEFAULT_SEED_COLOR,
-        )
+        val baselineDark: M3ThemeRoles = defaultBaseline(isDark = true)
+
+        /**
+         * 按 [DEFAULT_SEED_COLOR] 生成默认基线（日 / 夜各一套）。
+         *
+         * 衍生结果的 `seedColor` 统一回写为 [DEFAULT_SEED_COLOR] 原值（6 位），
+         * 与编辑器里颜色选择器写回格式无关，主题色栏显示与常量字面一致。
+         */
+        @SuppressLint("RestrictedApi")
+        private fun defaultBaseline(isDark: Boolean): M3ThemeRoles {
+            val seed = parseColor(DEFAULT_SEED_COLOR) ?: return M3ThemeRoles()
+            return fromSeedColor(seed, isDark).copy(seedColor = DEFAULT_SEED_COLOR)
+        }
     }
 }

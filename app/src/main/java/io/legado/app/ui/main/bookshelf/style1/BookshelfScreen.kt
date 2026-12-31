@@ -23,7 +23,6 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -72,6 +71,7 @@ import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.theme.pageTopBarColors
+import io.legado.app.ui.widget.components.AppPullToRefreshBox
 import io.legado.app.utils.cnCompare
 import io.legado.app.utils.flowWithLifecycleAndDatabaseChangeFirst
 import io.legado.app.utils.startActivity
@@ -163,7 +163,7 @@ internal class BookshelfPageBridge {
  * → 分组 Tab 行 / 二级标签 chip 行（[BookshelfBar]）→ 分组分页（[HorizontalPager]，
  * 每页一个 [BookshelfGroupPage]，自带下拉刷新）。
  *
- * UI 直用 Material 3：顶栏 [TopAppBar]、菜单 [DropdownMenu]、下拉刷新 [PullToRefreshBox]、
+ * UI 直用 Material 3：顶栏 [TopAppBar]、菜单 [DropdownMenu]、下拉刷新 [AppPullToRefreshBox]、
  * 空态按钮 [Button]/[OutlinedButton]，配色与排版全部取 `MaterialTheme`。为与主壳其它 tab
  * 观感一致，顶栏保留「壁纸透色 + 主页面小标题」语义。
  *
@@ -193,7 +193,7 @@ internal fun BookshelfScreen(
     // 壁纸 / 沉浸下 pageTopBarColors 仍返回透明，不会挡住壁纸。
     val topBarColors = pageTopBarColors(transparentWhenWallpaper = true, elevated = true)
 
-    // 下拉刷新中：提到宿主层，供整页的 PullToRefreshBox 驱动指示器
+    // 下拉刷新中：提到宿主层，供整页的 AppPullToRefreshBox 驱动指示器
     var isRefreshing by remember { mutableStateOf(false) }
 
     // ── 分组 ──────────────────────────────────────────────────────────────
@@ -310,7 +310,7 @@ internal fun BookshelfScreen(
     // 整页关掉平台 overscroll（拉伸 / glow）。
     // 本页所有滚动容器（LazyColumn / LazyVerticalGrid / HorizontalPager /
     // BookshelfBar 的两个 horizontalScroll）都不再吃掉下拉位移，位移完整交给
-    // PullToRefreshBox，指示器为 M3 1.5.0 原生 ContainedLoadingIndicator。
+    // AppPullToRefreshBox，指示器为 M3 1.5.0 Expressive 波浪 LoadingIndicator。
     //
     // 为什么必须在最外层 provide，而不是给滚动容器传 `overscrollEffect = null`：
     // foundation 1.12 的 `ScrollableAreaNode.update` 里语义是
@@ -510,7 +510,7 @@ internal fun BookshelfScreen(
                 // 手势经分页向上冒泡到这里的 nestedScroll 连接触发；刷新数据取当前可见分组
                 // （经 bridge 回抛），启停由 onRefresh 内的 bridge.refreshEnabled 门控。
                 // 不用 PullToRefreshBox 的 enabled 参数：门控放在这里跨版本都成立。
-                PullToRefreshBox(
+                AppPullToRefreshBox(
                     isRefreshing = isRefreshing,
                     onRefresh = {
                         val displays = bridge.currentDisplays

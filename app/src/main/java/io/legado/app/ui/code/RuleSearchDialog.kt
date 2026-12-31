@@ -278,17 +278,6 @@ private fun GroupHeader(
     onClick: () -> Unit,
 ) {
     ListItem(
-        headlineContent = {
-            Text(
-                text = header.result.tabName,
-                style = MaterialTheme.typography.bodyMedium.copy(
-                    color = MaterialTheme.colorScheme.onSurface,
-                    fontWeight = FontWeight.Medium,
-                ),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        },
         supportingContent = (
             stringResource(
                 R.string.search_doc_result_count,
@@ -314,7 +303,17 @@ private fun GroupHeader(
         },
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
         modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = onClick),
-    )
+    ) {
+        Text(
+            text = header.result.tabName,
+            style = MaterialTheme.typography.bodyMedium.copy(
+                color = MaterialTheme.colorScheme.onSurface,
+                fontWeight = FontWeight.Medium,
+            ),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
 }
 
 /** 单条命中：字段名（小字加粗）+ 带上下文的片段（命中词高亮，等宽、最多三行） */

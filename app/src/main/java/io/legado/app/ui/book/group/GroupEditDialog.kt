@@ -264,17 +264,6 @@ class GroupEditDialog() : BaseComposeDialogFragment() {
                 }
                 Spacer(modifier = Modifier.height(AppSpacing.sm))
                 ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.allow_drop_down_refresh),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
                     trailingContent = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Switch(checked = enableRefresh, onCheckedChange = { enableRefresh = it })
@@ -282,19 +271,18 @@ class GroupEditDialog() : BaseComposeDialogFragment() {
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                     modifier = Modifier,
-                )
+                ) {
+                    Text(
+                        text = stringResource(R.string.allow_drop_down_refresh),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.only_update_read),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
                     trailingContent = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Switch(checked = onlyUpdateRead, onCheckedChange = { onlyUpdateRead = it })
@@ -302,7 +290,17 @@ class GroupEditDialog() : BaseComposeDialogFragment() {
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                     modifier = Modifier,
-                )
+                ) {
+                    Text(
+                        text = stringResource(R.string.only_update_read),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 Spacer(modifier = Modifier.height(AppSpacing.md))
                 Row(
                     modifier = Modifier.fillMaxWidth(),

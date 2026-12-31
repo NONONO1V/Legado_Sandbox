@@ -83,13 +83,13 @@ import io.legado.app.ui.main.homepage.modules.RankingModule
 import io.legado.app.ui.main.homepage.modules.WaterfallItem
 import io.legado.app.ui.rss.read.ReadRssActivity
 
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.ripple
 import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.shwidget.BookBottomSheet
 import io.legado.app.ui.theme.MsIcons
+import io.legado.app.ui.widget.components.AppPullToRefreshBox
 import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.utils.showDialogFragment
 import io.legado.app.utils.showHelp
@@ -356,13 +356,13 @@ fun HomepageScreen(
                     .fillMaxSize()
                     .padding(paddingValues),
             ) {
-                PullToRefreshBox(
+                AppPullToRefreshBox(
                     isRefreshing = uiState.isRefreshing,
                     onRefresh = { viewModel.onRefresh() },
                     modifier = Modifier.fillMaxSize(),
                 ) {
                     // 关掉列表自身 overscroll：平台拉伸效果会先吃掉下拉位移，
-                    // PullToRefreshBox 的 nested scroll 连接就收不到 available
+                    // AppPullToRefreshBox 的 nested scroll 连接就收不到 available
                     CompositionLocalProvider(LocalOverscrollFactory provides null) {
                         LazyColumn(
                             state = listState,
@@ -599,13 +599,13 @@ private fun SourceTabLayout(
                 // 直接从 ViewModel 观察刷新状态，确保每页独立接收状态变更
                 // 绕过 HorizontalPager 页面缓存导致的状态传播延迟
                 val pageIsRefreshing by viewModel.uiState.map { it.isRefreshing }.collectAsStateWithLifecycle(false)
-                PullToRefreshBox(
+                AppPullToRefreshBox(
                     isRefreshing = pageIsRefreshing,
                     onRefresh = { onRefresh(currentSetName) },
                     modifier = Modifier.fillMaxSize(),
                 ) {
                     // 关掉列表自身 overscroll：平台拉伸效果会先吃掉下拉位移，
-                    // PullToRefreshBox 的 nested scroll 连接就收不到 available
+                    // AppPullToRefreshBox 的 nested scroll 连接就收不到 available
                     CompositionLocalProvider(LocalOverscrollFactory provides null) {
                         LazyColumn(
                             state = listState,

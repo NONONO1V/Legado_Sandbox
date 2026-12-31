@@ -66,6 +66,7 @@ import androidx.compose.material3.OutlinedTextField
 import io.legado.app.ui.widget.components.M3Input
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Slider
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.OutlinedCard
 
@@ -738,16 +739,20 @@ private fun StyleCard(
                 ) {
                     FieldLabel(stringResource(R.string.highlight_rule_bg_scale_label))
                     Spacer(modifier = Modifier.width(AppSpacing.md))
-                    Slider(
+                    val sliderState = rememberSliderState(
                         value = rule.bgImageScale.coerceIn(0.1f, 5f),
+                        trackRange = 0.1f..5f,
+                    )
+                    sliderState.value = rule.bgImageScale.coerceIn(0.1f, 5f)
+                    Slider(
+                        state = sliderState,
                         // 旧版 SeekBar 是 50 格 = 0.1 倍一格，连续拖动也按 0.1 取整
                         onValueChange = {
-                            onRuleChange(
-                                rule.copy(bgImageScale = ((it * 10f).roundToInt() / 10f).coerceIn(0.1f, 5f)),
-                            )
+                            val snapped = ((it * 10f).roundToInt() / 10f).coerceIn(0.1f, 5f)
+                            sliderState.value = snapped
+                            onRuleChange(rule.copy(bgImageScale = snapped))
                         },
                         modifier = Modifier.weight(1f),
-                        valueRange = 0.1f..5f,
                     )
                     Spacer(modifier = Modifier.width(AppSpacing.sm))
                     Text(
@@ -924,6 +929,11 @@ private fun SpacingRow(
     onTextChange: (String) -> Unit,
 ) {
     val value = spacingValue(text)
+    val sliderState = rememberSliderState(
+        value = value,
+        trackRange = HighlightRuleStore.MIN_MATCH_SPACING..HighlightRuleStore.MAX_MATCH_SPACING,
+    )
+    sliderState.value = value
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
             text = label,
@@ -931,10 +941,12 @@ private fun SpacingRow(
             modifier = Modifier.width(52.dp),
         )
         Slider(
-            value = value,
-            onValueChange = { onTextChange(quantizeSpacing(it)) },
+            state = sliderState,
+            onValueChange = {
+                sliderState.value = it
+                onTextChange(quantizeSpacing(it))
+            },
             modifier = Modifier.weight(1f),
-            valueRange = HighlightRuleStore.MIN_MATCH_SPACING..HighlightRuleStore.MAX_MATCH_SPACING,
         )
         Spacer(modifier = Modifier.width(AppSpacing.sm))
         OutlinedTextField(value = text, onValueChange = onTextChange, modifier = Modifier.width(64.dp), textStyle = MaterialTheme.typography.bodyMedium.copy(textAlign = TextAlign.Center), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), placeholder = { Text(text = "0") })

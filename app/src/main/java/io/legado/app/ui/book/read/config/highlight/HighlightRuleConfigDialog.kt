@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalFoundationApi::class)
-
 package io.legado.app.ui.book.read.config.highlight
 
 import androidx.compose.ui.graphics.Color
@@ -69,7 +67,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard

@@ -17,7 +17,6 @@
 
 package io.legado.app.ui.main.homepage.manage
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -442,7 +441,6 @@ private fun RssDiscoverTab(
 /**
  * 单个模块项的 UI 组件（订阅源版本）
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun RssModuleItem(
     module: HomepageModuleManageUi,

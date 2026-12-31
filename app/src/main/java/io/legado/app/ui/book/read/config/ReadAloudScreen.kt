@@ -70,6 +70,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Slider
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -365,6 +366,11 @@ private fun TimerRow(
     } else {
         stringResource(R.string.timer_m, value.coerceAtLeast(0))
     }
+    val sliderState = rememberSliderState(
+        value = value.coerceIn(0, ReadAloudTimerMax).toFloat(),
+        trackRange = 0f..ReadAloudTimerMax.toFloat(),
+    )
+    sliderState.value = value.coerceIn(0, ReadAloudTimerMax).toFloat()
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -374,15 +380,15 @@ private fun TimerRow(
     ) {
         Text(text = stringResource(R.string.set_timer), style = labelStyle, maxLines = 1)
         Slider(
-            value = value.coerceIn(0, ReadAloudTimerMax).toFloat(),
+            state = sliderState,
             onValueChange = {
                 dragging = true
+                sliderState.value = it
                 value = it.roundToInt()
             },
             modifier = Modifier
                 .weight(1f)
                 .padding(horizontal = AppSpacing.sm),
-            valueRange = 0f..ReadAloudTimerMax.toFloat(),
             enabled = state.timerSliderEnabled,
             onValueChangeFinished = {
                 dragging = false
@@ -710,6 +716,11 @@ private fun SpeedDialog(
             Text(text = stringResource(R.string.read_aloud_speed), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 2)
         },
         text = {
+            val sliderState = rememberSliderState(
+                value = value.coerceIn(0, ReadAloudSpeedMax).toFloat(),
+                trackRange = 0f..ReadAloudSpeedMax.toFloat(),
+            )
+            sliderState.value = value.coerceIn(0, ReadAloudSpeedMax).toFloat()
             Column {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -740,9 +751,11 @@ private fun SpeedDialog(
                         .padding(vertical = AppSpacing.md),
                 )
                 Slider(
-                    value = value.coerceIn(0, ReadAloudSpeedMax).toFloat(),
-                    onValueChange = { value = it.roundToInt() },
-                    valueRange = 0f..ReadAloudSpeedMax.toFloat(),
+                    state = sliderState,
+                    onValueChange = {
+                        sliderState.value = it
+                        value = it.roundToInt()
+                    },
                     enabled = !followSystem,
                 )
             }

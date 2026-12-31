@@ -1,7 +1,6 @@
 package io.legado.app.ui.book.read
 
 import android.content.Intent
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -98,7 +97,6 @@ data class TextActionItem(
  * @param startBottomY 选中文字底部 Y —— 向下生长时的贴靠位置
  * @param windowHeight 窗口高度
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun TextActionMenuPopup(
     items: List<TextActionItem>,
@@ -190,7 +188,6 @@ fun TextActionMenuPopup(
  * 点击与长按合并在一个 [combinedClickable] 里 —— 拆成 `.clickable{}.combinedClickable{}`
  * 会让两层各自消费一次事件，第二次不再触发。
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun MenuRow(
     item: TextActionItem,

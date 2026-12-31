@@ -10,8 +10,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -52,6 +53,8 @@ fun DialogFragment.setupSheetWindow() {
  * - 标题行（[title] + [subtitle] + [startAction] + [endAction]）由本组件在内容顶部拼装，
  *   [title] 为 null 时整行不渲染；[subtitle] 非空时在标题下方补一行副标题；
  * - [scrimColor] 透传给原生遮罩；[maxHeightFraction] 用内容最大高度约束实现；
+ * - 滑条状态用 `rememberBottomSheetState`，只开放 `Hidden` / `Expanded` 两档，
+ *   等价于旧 `skipPartiallyExpanded = true`；
  * - [inWindow] 为旧自绘实现遗留参数，原生 ModalBottomSheet 始终在独立窗口，
  *   该参数保留仅为兼容调用点签名，不再产生影响。
  *
@@ -83,7 +86,12 @@ fun M3Sheet(
     if (!show) return
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        // 只开放「隐藏 / 完全展开」两档，等价于旧 skipPartiallyExpanded = true；
+        // 初始为 Hidden 时 ModalBottomSheet 会在入场时自动展开到 Expanded。
+        sheetState = rememberBottomSheetState(
+            initialValue = SheetValue.Hidden,
+            enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+        ),
         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
         scrimColor = scrimColor ?: Color.Transparent,
     ) {

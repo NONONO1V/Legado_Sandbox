@@ -313,17 +313,6 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                     contentPadding = PaddingValues(horizontal = AppSpacing.lg),
                 ) {
                     ListItem(
-                        headlineContent = {
-                            Text(
-                                text = stringResource(R.string.style_name),
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontWeight = FontWeight.Medium,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
                         supportingContent = (values.name)?.takeIf { it.isNotBlank() }?.let { sub ->
                             {
                                 Text(
@@ -350,19 +339,18 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                             enabled = true,
                             onClick = { panel = BgPanel.NameEditor },
                         ),
-                    )
+                    ) {
+                        Text(
+                            text = stringResource(R.string.style_name),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontWeight = FontWeight.Medium,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                     ListItem(
-                        headlineContent = {
-                            Text(
-                                text = stringResource(R.string.restore),
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontWeight = FontWeight.Medium,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
                         trailingContent = {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Icon(
@@ -380,19 +368,18 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                             enabled = true,
                             onClick = { panel = BgPanel.RestoreLayout },
                         ),
-                    )
+                    ) {
+                        Text(
+                            text = stringResource(R.string.restore),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontWeight = FontWeight.Medium,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                     ListItem(
-                        headlineContent = {
-                            Text(
-                                text = stringResource(R.string.dark_status_icon),
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontWeight = FontWeight.Medium,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
                         trailingContent = {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Switch(checked = values.darkStatusIcon, onCheckedChange = toggleDarkStatusIcon)
@@ -405,19 +392,18 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                             enabled = true,
                             onClick = { toggleDarkStatusIcon(!values.darkStatusIcon) },
                         ),
-                    )
+                    ) {
+                        Text(
+                            text = stringResource(R.string.dark_status_icon),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontWeight = FontWeight.Medium,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                     ListItem(
-                        headlineContent = {
-                            Text(
-                                text = stringResource(R.string.text_underline),
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontWeight = FontWeight.Medium,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
                         supportingContent = (
                             if (values.isImage) {
                                 null
@@ -478,19 +464,18 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                                 if (!values.isImage) panel = BgPanel.UnderlineMode
                             },
                         ),
-                    )
+                    ) {
+                        Text(
+                            text = stringResource(R.string.text_underline),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontWeight = FontWeight.Medium,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                     ListItem(
-                        headlineContent = {
-                            Text(
-                                text = stringResource(R.string.text_color),
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontWeight = FontWeight.Medium,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
                         trailingContent = {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 ColorSwatch(color = values.textColor)
@@ -505,19 +490,18 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                                 showColorPicker(TEXT_COLOR, ReadBookConfig.durConfig.curTextColor())
                             },
                         ),
-                    )
+                    ) {
+                        Text(
+                            text = stringResource(R.string.text_color),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontWeight = FontWeight.Medium,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                     ListItem(
-                        headlineContent = {
-                            Text(
-                                text = stringResource(R.string.bg_color),
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontWeight = FontWeight.Medium,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
                         trailingContent = {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 ColorSwatch(color = values.bgColorPreview)
@@ -530,19 +514,18 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                             enabled = true,
                             onClick = { showColorPicker(BG_COLOR, currentBgPickerColor()) },
                         ),
-                    )
+                    ) {
+                        Text(
+                            text = stringResource(R.string.bg_color),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontWeight = FontWeight.Medium,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                     ListItem(
-                        headlineContent = {
-                            Text(
-                                text = stringResource(R.string.text_accent_color),
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontWeight = FontWeight.Medium,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
                         trailingContent = {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 ColorSwatch(color = values.textAccentColor)
@@ -560,7 +543,17 @@ class BgTextConfigDialog : BaseComposeDialogFragment() {
                                 )
                             },
                         ),
-                    )
+                    ) {
+                        Text(
+                            text = stringResource(R.string.text_accent_color),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontWeight = FontWeight.Medium,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                     DetailSlider(
                         title = stringResource(R.string.bg_alpha),
                         value = values.bgAlpha.coerceIn(0, 100),

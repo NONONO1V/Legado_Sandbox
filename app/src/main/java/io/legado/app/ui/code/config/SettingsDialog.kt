@@ -123,17 +123,6 @@ class SettingsDialog : BaseComposeDialogFragment() {
                     .verticalScroll(rememberScrollState()),
             ) {
                 ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.font_scale),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
                     supportingContent = (stringResource(R.string.font_size, fontScale))?.takeIf { it.isNotBlank() }?.let { sub ->
                         {
                             Text(
@@ -163,19 +152,18 @@ class SettingsDialog : BaseComposeDialogFragment() {
                         enabled = true,
                         onClick = { showFontPicker = true },
                     ),
-                )
+                ) {
+                    Text(
+                        text = stringResource(R.string.font_scale),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.auto_complete),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
                     trailingContent = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Switch(checked = autoComplete, onCheckedChange = { checked ->
@@ -203,7 +191,17 @@ class SettingsDialog : BaseComposeDialogFragment() {
                             callback?.upEdit(autoComplete = checked)
                         },
                     ),
-                )
+                ) {
+                    Text(
+                        text = stringResource(R.string.auto_complete),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 Spacer(modifier = Modifier.height(AppSpacing.sm))
                 Text(
                     text = stringResource(R.string.non_printable_set),
@@ -216,17 +214,6 @@ class SettingsDialog : BaseComposeDialogFragment() {
                 FlagOptions.forEach { option ->
                     val checked = pendingFlags and option.flag != 0
                     ListItem(
-                        headlineContent = {
-                            Text(
-                                text = stringResource(option.label),
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontWeight = FontWeight.Medium,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
                         trailingContent = {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Checkbox(checked = checked, onCheckedChange = { toggleFlag(option.flag, it) })
@@ -239,7 +226,17 @@ class SettingsDialog : BaseComposeDialogFragment() {
                             enabled = true,
                             onClick = { toggleFlag(option.flag, !checked) },
                         ),
-                    )
+                    ) {
+                        Text(
+                            text = stringResource(option.label),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontWeight = FontWeight.Medium,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                 }
             }
         }

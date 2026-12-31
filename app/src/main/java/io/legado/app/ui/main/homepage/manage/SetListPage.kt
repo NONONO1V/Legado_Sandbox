@@ -1,6 +1,5 @@
 package io.legado.app.ui.main.homepage.manage
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -170,7 +169,6 @@ fun SetListPage(
  * 单个集项的 UI 组件。
  * 以卡片形式展示集名称和模块数量，支持长按拖拽排序。
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun SetItem(
     set: HomepageSourceManageUi,

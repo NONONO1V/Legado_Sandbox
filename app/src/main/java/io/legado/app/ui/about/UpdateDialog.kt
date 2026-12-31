@@ -189,17 +189,6 @@ private fun UpdateContent(
                             HorizontalDivider()
                         }
                         ListItem(
-                            headlineContent = {
-                                Text(
-                                    text = variant.fileName,
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        fontWeight = FontWeight.Medium,
-                                    ),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            },
                             leadingContent = {
                                 Icon(imageVector = MsIcons.Label, contentDescription = null, modifier = Modifier.size(16.dp))
                             },
@@ -215,7 +204,17 @@ private fun UpdateContent(
                                     download(variant.downloadUrl, variant.fileName)
                                 }
                             ),
-                        )
+                        ) {
+                            Text(
+                                text = variant.fileName,
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    fontWeight = FontWeight.Medium,
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
                     }
                 }
             },

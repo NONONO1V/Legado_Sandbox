@@ -5,7 +5,6 @@ import androidx.compose.material3.minimumInteractiveComponentSize
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -30,6 +29,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -67,6 +67,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.ripple
 import androidx.compose.material3.Slider
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.material3.Text
 import io.legado.app.ui.widget.components.M3Slider
 /**
@@ -203,7 +204,6 @@ fun ReadMenuRoute(
  */
 
 /** 顶栏：收起、书名、顶栏动作按钮（换源 / 刷新 / 离线缓存）、更多菜单；第二行章节信息 + 书源胶囊 */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun ReadMenuTopBar(
     state: ReadMenuUiState,
@@ -380,7 +380,6 @@ private fun ReadMenuTopBar(
  * @param entry 菜单条目，图标按 id 查 [readMenuActionIcon]
  * @param onItemClick 条目点击回调（二级菜单里的项也走这里）
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun ReadMenuActionButton(
     entry: ReadMenuEntry,
@@ -572,16 +571,26 @@ private fun ChapterProgressRow(
         )
         // 进度条下面不再放「第 xx / xx 章 / 第 xx / xx 页」：一章内的页码对翻章没帮助，
         // 且这行已经顶着「目录 / 朗读 / 界面 / 设置」，多一行会把底栏顶高
-        Slider(
-            value = state.pageProgress.toFloat(),
-            onValueChange = { onAction(ReadMenuAction.SeekPage(it.roundToInt())) },
-            modifier = Modifier
-                .weight(1f)
-                .padding(horizontal = AppSpacing.xs),
-            valueRange = 0f..state.pageMax.coerceAtLeast(1).toFloat(),
-            enabled = state.pageMax > 0,
-            onValueChangeFinished = { onAction(ReadMenuAction.SeekPageCommit) },
-        )
+        // 换章后 pageMax 变化，trackRange 随之改变，需要重建滑块状态
+        key(state.pageMax) {
+            val sliderState = rememberSliderState(
+                value = state.pageProgress.toFloat(),
+                trackRange = 0f..state.pageMax.coerceAtLeast(1).toFloat(),
+            )
+            sliderState.value = state.pageProgress.toFloat()
+            Slider(
+                state = sliderState,
+                onValueChange = {
+                    sliderState.value = it
+                    onAction(ReadMenuAction.SeekPage(it.roundToInt()))
+                },
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(horizontal = AppSpacing.xs),
+                enabled = state.pageMax > 0,
+                onValueChangeFinished = { onAction(ReadMenuAction.SeekPageCommit) },
+            )
+        }
         ChapterStepButton(
             text = stringResource(R.string.next_chapter),
             enabled = state.nextChapterEnabled,
@@ -668,7 +677,6 @@ private fun MenuFab(
  *
  * [onLongClick] 只给「朗读」用（长按进朗读设置），其余项传 null 走普通点击。
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun MenuActionItem(
     icon: ImageVector,

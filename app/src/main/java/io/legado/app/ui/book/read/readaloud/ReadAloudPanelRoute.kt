@@ -44,6 +44,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Switch
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Slider
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -165,17 +166,6 @@ private fun SpeakEngineRow(
 ) {
     val engineDesc = stringResource(R.string.speak_engine)
     ListItem(
-        headlineContent = {
-            Text(
-                text = state.engineSummary,
-                style = MaterialTheme.typography.bodyMedium.copy(
-                    color = MaterialTheme.colorScheme.onSurface,
-                    fontWeight = FontWeight.Medium,
-                ),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        },
         leadingContent = {
             Icon(imageVector = MsIcons.Headset, contentDescription = engineDesc, tint = MaterialTheme.colorScheme.onBackground)
         },
@@ -184,7 +174,17 @@ private fun SpeakEngineRow(
         },
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
         modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = { onAction(ReadAloudPanelAction.OpenSpeakEngine) }),
-    )
+    ) {
+        Text(
+            text = state.engineSummary,
+            style = MaterialTheme.typography.bodyMedium.copy(
+                color = MaterialTheme.colorScheme.onSurface,
+                fontWeight = FontWeight.Medium,
+            ),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
 }
 
 /** ② 走带行：两端是翻章节文本，中间四个图标按钮；两个 weight 空位把图标挤在正中 */
@@ -257,6 +257,11 @@ private fun TimerRow(
     } else {
         stringResource(R.string.timer_m, value.coerceAtLeast(0))
     }
+    val sliderState = rememberSliderState(
+        value = value.coerceIn(0, READ_ALOUD_TIMER_MAX).toFloat(),
+        trackRange = 0f..READ_ALOUD_TIMER_MAX.toFloat(),
+    )
+    sliderState.value = value.coerceIn(0, READ_ALOUD_TIMER_MAX).toFloat()
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -267,12 +272,14 @@ private fun TimerRow(
             Icon(imageVector = MsIcons.Timer, contentDescription = stringResource(R.string.set_timer), tint = MaterialTheme.colorScheme.onBackground)
         }
         Slider(
-            value = value.coerceIn(0, READ_ALOUD_TIMER_MAX).toFloat(),
-            onValueChange = { onValueChange(it.roundToInt()) },
+            state = sliderState,
+            onValueChange = {
+                sliderState.value = it
+                onValueChange(it.roundToInt())
+            },
             modifier = Modifier
                 .weight(1f)
                 .padding(horizontal = AppSpacing.xs),
-            valueRange = 0f..READ_ALOUD_TIMER_MAX.toFloat(),
             onValueChangeFinished = onValueChangeFinished,
         )
         PanelTextButton(
@@ -294,6 +301,11 @@ private fun SpeedSection(
     val fonts = LocalAppFonts.current
     val labelStyle = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onBackground, fontFamily = fonts.body)
     val enabled = !state.followSystem
+    val sliderState = rememberSliderState(
+        value = value.coerceIn(0, READ_ALOUD_SPEED_MAX).toFloat(),
+        trackRange = 0f..READ_ALOUD_SPEED_MAX.toFloat(),
+    )
+    sliderState.value = value.coerceIn(0, READ_ALOUD_SPEED_MAX).toFloat()
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier
@@ -328,12 +340,14 @@ private fun SpeedSection(
                 onClick = { onAction(ReadAloudPanelAction.SpeedCommitted(value - 1)) },
             )
             Slider(
-                value = value.coerceIn(0, READ_ALOUD_SPEED_MAX).toFloat(),
-                onValueChange = { onValueChange(it.roundToInt()) },
+                state = sliderState,
+                onValueChange = {
+                    sliderState.value = it
+                    onValueChange(it.roundToInt())
+                },
                 modifier = Modifier
                     .weight(1f)
                     .padding(horizontal = AppSpacing.xs),
-                valueRange = 0f..READ_ALOUD_SPEED_MAX.toFloat(),
                 enabled = enabled,
                 onValueChangeFinished = onValueChangeFinished,
             )

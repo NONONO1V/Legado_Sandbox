@@ -13,7 +13,6 @@
 package io.legado.app.ui.main.homepage.modules
 import androidx.compose.material3.ripple
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -56,7 +55,6 @@ import androidx.compose.material3.MaterialTheme
  * @param onLongClick 长按回调
  * @param modifier 布局修饰符
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun WaterfallItem(
     book: HomepageBookItemUi,

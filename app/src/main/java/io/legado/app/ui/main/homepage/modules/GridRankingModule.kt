@@ -12,7 +12,6 @@
  */
 package io.legado.app.ui.main.homepage.modules
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -65,7 +64,6 @@ private val PLACEHOLDER_HEIGHT = 80.dp
  * @param onPageChanged 页码变化回调（用于外部保存状态）
  * @param modifier 布局修饰符
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun GridRankingModule(
     books: List<HomepageBookItemUi>,
@@ -141,7 +139,6 @@ fun GridRankingModule(
  * @param onClick 点击回调
  * @param onLongClick 长按回调
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun GridRankingItem(
     rank: Int,

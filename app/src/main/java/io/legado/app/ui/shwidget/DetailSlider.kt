@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -20,6 +21,7 @@ import io.legado.app.ui.theme.LocalAppFonts
 import io.legado.app.ui.theme.MsIcons
 import kotlin.math.roundToInt
 import androidx.compose.material3.Slider
+import androidx.compose.material3.rememberSliderState
 
 /** 标题列与值列都固定宽，中间滑块吃掉剩余宽度——与旧版 `view_detail_seek_bar.xml` 一致 */
 private val SliderTitleWidth = 60.dp
@@ -92,15 +94,24 @@ fun DetailSlider(
             enabled = draft > first,
             onClick = { commit(draft - 1) },
         )
-        Slider(
-            value = draft,
-            onValueChange = { draft = it },
-            // 整数吸附：stepSize = 区间跨度 / (steps + 1)，要 stepSize == 1 就得 steps = 跨度 - 1
-            valueRange = first..last,
-            steps = (valueRange.last - valueRange.first - 1).coerceAtLeast(0),
-            onValueChangeFinished = { commit(draft) },
-            modifier = Modifier.weight(1f),
-        )
+        key(first, last) {
+            val sliderState = rememberSliderState(
+                value = draft,
+                // 整数吸附：stepSize = 区间跨度 / (steps + 1)，要 stepSize == 1 就得 steps = 跨度 - 1
+                steps = (valueRange.last - valueRange.first - 1).coerceAtLeast(0),
+                trackRange = first..last,
+            )
+            sliderState.value = draft
+            Slider(
+                state = sliderState,
+                onValueChange = {
+                    sliderState.value = it
+                    draft = it
+                },
+                onValueChangeFinished = { commit(draft) },
+                modifier = Modifier.weight(1f),
+            )
+        }
         StepButton(
             icon = MsIcons.Add,
             size = SliderStepTouchSize,

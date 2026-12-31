@@ -9,7 +9,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
@@ -73,7 +72,6 @@ import androidx.compose.ui.unit.dp
  * @param query 搜索框当前文本
  * @param onQueryChange 输入变化（含启动/关闭搜索）
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun AllBookmarkScreen(
     bookmarks: List<Bookmark>,
@@ -332,7 +330,6 @@ private fun BookmarkGroupHeader(
  * **跨页复用**：目录页的书签 tab（[io.legado.app.ui.book.toc.compose.BookmarkPane]）
  * 用的就是这个条目——两处条目形态与旧 XML 完全同款，没有理由各写一份。
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun BookmarkItem(
     bookmark: Bookmark,

@@ -1,6 +1,5 @@
 package io.legado.app.ui.widget.components
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -25,7 +24,6 @@ import io.legado.app.ui.theme.AppSpacing
  * 标签 chip：M3 FilterChip 观感——32dp 高、[MaterialTheme.shapes.small] 圆角、无描边；
  * 选中 `secondaryContainer` 底、未选中 `surfaceContainerLow` 浅底，靠色阶而非描边区分。
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun M3Chip(
     text: String,

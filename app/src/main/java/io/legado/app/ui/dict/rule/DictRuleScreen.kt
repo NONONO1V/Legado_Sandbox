@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Box
@@ -107,7 +106,6 @@ fun DictRule.toRow() = DictRuleRow(
  * @param query 搜索框文本
  * @param selectedNames 选中的规则名
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun DictRuleScreen(
     rules: List<DictRuleRow>,

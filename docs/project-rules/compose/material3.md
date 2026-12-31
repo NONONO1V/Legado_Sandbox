@@ -12,7 +12,7 @@
 
 - **业务直用 M3**：新页面、新组件直接使用 `androidx.compose.material3`，不再新建 Sh* 包装层，也不以「M3 禁用」约束新代码。
 - **用足 M3 特性**：按 §6「用足 M3 特性」清单主动采用 M3 原生能力；确需自绘时先确认 M3 没有等价能力。
-- **M3 主题配色**：主题配色编辑页只需选一个「主题色」（seed），由 Material Color Utilities 的 TonalSpot 方案自动衍生日 / 夜两套完整 M3 角色色；`MaterialTheme.colorScheme` 由角色色经官方 `lightColorScheme()` / `darkColorScheme()` 覆盖生成，未显式填写的角色优先取 seed 衍生值、其次回落内置基线（不再回落官方紫色基线），角色明细仍可逐项微调，不读取系统动态色。全应用只保留一份配色（`M3ThemeStore`），不提供多套主题管理或主题包导入导出。未保存过配色时主题色默认 `#009688`（`M3ThemeRoles.DEFAULT_SEED_COLOR`），角色色取内置默认基线。
+- **M3 主题配色**：主题配色编辑页只需选一个「主题色」（seed），由 Material Color Utilities 的 TonalSpot 方案自动衍生日 / 夜两套完整 M3 角色色；`MaterialTheme.colorScheme` 由角色色经官方 `lightColorScheme()` / `darkColorScheme()` 覆盖生成，未显式填写的角色优先取 seed 衍生值、其次回落内置基线（不再回落官方紫色基线），角色明细仍可逐项微调，不读取系统动态色。全应用只保留一份配色（`M3ThemeStore`），不提供多套主题管理或主题包导入导出。未保存过配色时主题色默认 `#FFF1F6`（`M3ThemeRoles.DEFAULT_SEED_COLOR`），日 / 夜默认基线（`baselineLight` / `baselineDark`）即由它衍生，不存在「主题色与角色色各是一套」的割裂。
 - **视觉基准**：以 Material 3 规范为准，不贴近上游 View 版；旧 shadcn / Reeden 视觉只描述存量页，不作为新页面的设计依据。
 - **主题真源**：主题配色编辑页里的主题色与 M3 角色色驱动 Compose，并经 View 桥同步给存量 View 页面；两侧同源。
 - **命名现状**：`ui/shadcn/` 已整体撤销，M3 项目封装统一在 `ui/widget/components/`；业务侧 `Sh*`/`sh*` 调用已清零。界面图标统一用 Material Symbols Rounded（`MsIcons`，`ui/theme/MsIcons.kt`，wght 400、FILL 0 描边态；`material-icons-extended` 已移除），不再依赖 Lucide 的 Compose 包；同一语义只保留一个名称（删除→`Delete`、错误→`Error`、历史/恢复→`History`、下载→`Download`、右箭头→`ChevronRight`）。
@@ -55,30 +55,30 @@
 
 新页面直接使用 M3 原语，常见组合如下：
 
-| 需求         | M3 写法                                                                                                                                                    |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 页面骨架     | `Scaffold` + `TopAppBar` / 内容区；内容区自行处理滚动与导航条避让，`Modifier.padding(paddingValues)` 消费 `Scaffold` 的 innerPadding                       |
-| 顶栏         | `TopAppBar`，`colors = TopAppBarDefaults.topAppBarColors(...)` 从 `MaterialTheme.colorScheme` 取色                                                         |
-| 主/次按钮    | `Button` / `TextButton` / `OutlinedButton` / `FilledTonalButton`                                                                                           |
-| 图标按钮     | `IconButton` + `Icon`                                                                                                                                      |
-| 输入框       | `OutlinedTextField` / `TextField`（浮动 label、错误态由 M3 自带）                                                                                          |
-| 开关与复选   | `Switch` / `Checkbox`；单选 `RadioButton`                                                                                                                  |
-| 确认弹窗     | `AlertDialog`                                                                                                                                              |
-| 下拉菜单     | `DropdownMenu` + `DropdownMenuItem`                                                                                                                        |
-| 文本与图标   | `Text` / `Icon`                                                                                                                                            |
-| 分割线与容器 | `HorizontalDivider` / `Surface` / `Card`                                                                                                                   |
-| 设置分组列表 | `SegmentedListItem` + `ListItemDefaults.segmentedShapes(index, count)`（连体圆角、组内 2dp 间距、按压形状过渡；条目区包 `ExpressiveMotionTheme`）          |
-| 标签与角标   | `AssistChip` / `FilterChip` / `Badge`（配 `BadgedBox`）                                                                                                    |
-| 进度         | 不确定态加载统一用 `AppLoadingIndicator`（M3 1.5.0 Expressive `LoadingIndicator` 形变波浪）；确定进度用 `LinearProgressIndicator(progress = { ... })`      |
-| 加载占位     | 首屏/列表加载用 `AppSkeleton` + `SkeletonBox`（600ms 呼吸淡入淡出，替代空列表加转圈）；下拉刷新用 M3 `PullToRefreshBox` 默认的 `ContainedLoadingIndicator` |
-| 主界面底栏   | `ShortNavigationBar` + `ShortNavigationBarItem`（M3 Expressive，64dp、指示器自带展开淡入动效，包 `ExpressiveMotionTheme`）；宽屏切 `NavigationRail`        |
+| 需求         | M3 写法                                                                                                                                                                     |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 页面骨架     | `Scaffold` + `TopAppBar` / 内容区；内容区自行处理滚动与导航条避让，`Modifier.padding(paddingValues)` 消费 `Scaffold` 的 innerPadding                                        |
+| 顶栏         | `TopAppBar`，`colors = TopAppBarDefaults.topAppBarColors(...)` 从 `MaterialTheme.colorScheme` 取色                                                                          |
+| 主/次按钮    | `Button` / `TextButton` / `OutlinedButton` / `FilledTonalButton`                                                                                                            |
+| 图标按钮     | `IconButton` + `Icon`                                                                                                                                                       |
+| 输入框       | `OutlinedTextField` / `TextField`（浮动 label、错误态由 M3 自带）                                                                                                           |
+| 开关与复选   | `Switch` / `Checkbox`；单选 `RadioButton`                                                                                                                                   |
+| 确认弹窗     | `AlertDialog`                                                                                                                                                               |
+| 下拉菜单     | `DropdownMenu` + `DropdownMenuItem`                                                                                                                                         |
+| 文本与图标   | `Text` / `Icon`                                                                                                                                                             |
+| 分割线与容器 | `HorizontalDivider` / `Surface` / `Card`                                                                                                                                    |
+| 设置分组列表 | `SegmentedListItem` + `ListItemDefaults.segmentedShapes(index, count)`（连体圆角、组内 2dp 间距、按压形状过渡；条目区包 `ExpressiveMotionTheme`）                           |
+| 标签与角标   | `AssistChip` / `FilterChip` / `Badge`（配 `BadgedBox`）                                                                                                                     |
+| 进度         | 不确定态加载统一用 `AppLoadingIndicator`（M3 1.5.0 Expressive `LoadingIndicator` 形变波浪）；确定进度用 `LinearProgressIndicator(progress = { ... })`                       |
+| 加载占位     | 首屏/列表加载用 `AppSkeleton` + `SkeletonBox`（600ms 呼吸淡入淡出，替代空列表加转圈）；下拉刷新统一用 `AppPullToRefreshBox`（M3 Expressive 波浪 `LoadingIndicator` 指示器） |
+| 主界面底栏   | `ShortNavigationBar` + `ShortNavigationBarItem`（M3 Expressive，64dp、指示器自带展开淡入动效，包 `ExpressiveMotionTheme`）；宽屏切 `NavigationRail`                         |
 
 - **破坏性确认**：确认按钮文案使用 `colorScheme.error` 标出破坏性，不另造红色常量。
 - **下拉菜单**：`DropdownMenuItem` 点击后不会自动收起，`onClick` 内显式把 `expanded` 置回 `false`；菜单容器可用 `MaterialTheme.shapes.medium` 统一圆角。
 - **溢出菜单**：只在动作 ≥2 时使用；单个动作直接放 `actions` 槽的 `IconButton`。
 - **代码框**：行内代码编辑用上游 `CodeView` 经 `AndroidView` 挂载（`setSyntaxPatternsMap(...)` + `TextWatcher` 回写），全屏编辑走 `CodeEditActivity`；不重写语法高亮，也不每帧重置文本导致光标跳到末尾。
 - **滚动条**：普通滚动页用 `VerticalScrollbar(state = scrollState)`（[`VerticalScrollbar.kt`](../../../app/src/main/java/io/legado/app/ui/widget/components/VerticalScrollbar.kt)）；整页滚动面板用 `ScrollArea`（[`ScrollArea.kt`](../../../app/src/main/java/io/legado/app/ui/widget/components/ScrollArea.kt)）。
-- **加载态**：不确定进度一律用 `AppLoadingIndicator`（颜色默认 `primary`，用 `Modifier.size(...)` 控制大小），不要新增 `CircularProgressIndicator`；首屏列表加载用 `AppSkeleton` 铺贴合真实条目尺寸的骨架（RSS 文章列表、发现列表、搜索结果、首页模块已接入），不要只留空白或空列表底部一个小转圈；下拉刷新由 M3 `PullToRefreshBox` 自带的 `ContainedLoadingIndicator` 承担，不再自绘刷新弧。`CircularProgressIndicator` 仅保留给确实带 `progress` 的确定进度环。
+- **加载态**：不确定进度一律用 `AppLoadingIndicator`（颜色默认 `primary`，用 `Modifier.size(...)` 控制大小），不要新增 `CircularProgressIndicator`；首屏列表加载用 `AppSkeleton` 铺贴合真实条目尺寸的骨架（RSS 文章列表、发现列表、搜索结果、首页模块已接入），不要只留空白或空列表底部一个小转圈；下拉刷新由 `AppPullToRefreshBox`（包装 `PullToRefreshBox` + Expressive 波浪 `LoadingIndicator`）承担，不再自绘刷新弧，也不直接调用 `PullToRefreshBox` 的圆形箭头默认指示器。`CircularProgressIndicator` 仅保留给确实带 `progress` 的确定进度环。
 - **搜索框**：`AppSearchBar` 用 `Surface`（固定 20dp 圆角 + `tonalElevation = 6.dp`）包 `BasicTextField`（`bodyMedium`、20dp 图标、48dp 最小高、水平 16dp 内边距），清除/提交按钮用 `AnimatedVisibility` 按输入状态渐显；不换成原生 `SearchBar`——后者围绕「展开态全屏搜索 + `SearchBarState`」设计，与本项目「常驻边输边筛」语义不符。`focusRequester` 挂顶层 `modifier` 即可。
 - **主界面导航**：全局抽屉用 `ModalNavigationDrawer` + `ModalDrawerSheet` + `NavigationDrawerItem`（`LocalDrawerState` 在 `MainRoot` 创建并 provide，入口复用 `MyMainActions.onOpenRow` 的 key）；宽屏用 `NavigationRail`，与底栏共享 `BottomBarState`、选中回调与 `navItemIcon`。`calculateWindowSizeClass()` 需 `@OptIn(ExperimentalMaterial3WindowSizeClassApi::class)`。
 - **信息反馈**：Compose 主界面用 `SnackbarHost` + `MainSnackbarHost`（`LocalSnackbarHostState` 在 `MainRoot` 单例 provide，五个 tab 共用一条队列），不各挂宿主。
@@ -98,6 +98,7 @@ M3 没有直接等价、又承载项目主题能力（面板限高、壁纸透�
 | `M3TopBar`                    | `M3TopBar.kt`            | 顶栏：`contentLayout`、壁纸透明、状态栏 inset；`elevated`（深一档）与 `titleBold` 为可选透传参数                              |
 | `M3Select`                    | `M3Select.kt`            | 选择器：`ExposedDropdownMenuBox` + 只读 `TextField`，保留 `content: ColumnScope.(dismiss) -> Unit`                            |
 | `AppLoadingIndicator`         | `AppLoadingIndicator.kt` | 统一不确定进度加载指示器，包装 M3 Expressive `LoadingIndicator`；调用方不必逐文件 `@OptIn`，尺寸用 `Modifier.size(...)` 缩放  |
+| `AppPullToRefreshBox`         | `AppPullToRefreshBox.kt` | 统一下拉刷新容器：`PullToRefreshBox` + Expressive 波浪 `LoadingIndicator` 指示器；调用方不必逐文件 `@OptIn`                   |
 | `AppSkeleton` / `SkeletonBox` | `AppSkeleton.kt`         | 骨架屏宿主与占位块：`onSurface` 10% 叠 `surface` 作占位色，600ms 延迟 200ms Reverse 呼吸；同屏只放一个 `AppSkeleton` 共享动画 |
 | `ScrollArea`                  | `ScrollArea.kt`          | `Box + Column(verticalScroll) + VerticalScrollbar`，保留 `contentPadding`/`state` 与 RTL                                      |
 
@@ -105,17 +106,17 @@ M3 没有直接等价、又承载项目主题能力（面板限高、壁纸透�
 
 ### 用足 M3 特性（不要只做组件换皮）
 
-| M3 特性          | 怎么用                                                                                                                          |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| 角色色板         | 只读 `colorScheme` 角色色，用满 `surfaceContainer*` 分级、`surfaceTint`、`inverse*`                                             |
-| state layer      | `Surface(tonalElevation=…)` 表达层级；按压/悬停/聚焦交给默认 `ripple` + `LocalRippleConfiguration`                              |
-| 语义化排版与形状 | `MaterialTheme.typography.*` 全档位、`MaterialTheme.shapes.*`（含 `extraLarge`），不裸写 `fontSize`/`RoundedCornerShape`        |
-| 顶栏滚动收起     | `TopAppBar` + `TopAppBarScrollBehavior`；是否收起属产品行为，由页面决定                                                         |
-| Snackbar         | `Scaffold(snackbarHost = ...)` + `SnackbarHostState.showSnackbar(...)`，状态与事件分发遵循 [state-events.md](./state-events.md) |
-| 模态底栏         | M3 `ModalBottomSheet` + `rememberModalBottomSheetState`，自带拖拽关闭                                                           |
-| 响应式导航       | `ShortNavigationBar` / `NavigationRail` / `NavigationDrawer` 按窗口宽度切换                                                     |
-| 语义组件         | `Chip`/`FilterChip`、`SegmentedButton`、`Badge`、`FloatingActionButton`、`PullToRefreshBox` 有对应需求时直接用 M3 版            |
-| 动效             | 组件自带动效读 `MaterialTheme.motionScheme`；局部增强用 `ExpressiveMotionTheme`（当前仅底栏与分段列表），不整应用切换           |
+| M3 特性          | 怎么用                                                                                                                              |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| 角色色板         | 只读 `colorScheme` 角色色，用满 `surfaceContainer*` 分级、`surfaceTint`、`inverse*`                                                 |
+| state layer      | `Surface(tonalElevation=…)` 表达层级；按压/悬停/聚焦交给默认 `ripple` + `LocalRippleConfiguration`                                  |
+| 语义化排版与形状 | `MaterialTheme.typography.*` 全档位、`MaterialTheme.shapes.*`（含 `extraLarge`），不裸写 `fontSize`/`RoundedCornerShape`            |
+| 顶栏滚动收起     | `TopAppBar` + `TopAppBarScrollBehavior`；是否收起属产品行为，由页面决定                                                             |
+| Snackbar         | `Scaffold(snackbarHost = ...)` + `SnackbarHostState.showSnackbar(...)`，状态与事件分发遵循 [state-events.md](./state-events.md)     |
+| 模态底栏         | M3 `ModalBottomSheet` + `rememberBottomSheetState`（只开放 `Hidden` / `Expanded`），自带拖拽关闭                                    |
+| 响应式导航       | `ShortNavigationBar` / `NavigationRail` / `NavigationDrawer` 按窗口宽度切换                                                         |
+| 语义组件         | `Chip`/`FilterChip`、`SegmentedButton`、`Badge`、`FloatingActionButton`、`PullToRefreshBox`（下拉刷新统一走 `AppPullToRefreshBox`） |
+| 动效             | 组件自带动效读 `MaterialTheme.motionScheme`；局部增强用 `ExpressiveMotionTheme`（当前仅底栏与分段列表），不整应用切换               |
 
 - **自绘的边界**：主界面底栏选中态已改为 M3 Expressive 原生 `ShortNavigationBar` + `ShortNavigationBarItem`（指示器形状为 M3 固定全圆角胶囊）；仅底栏背景材质（effectMode 的磨砂/玻璃/实色）由 Haze 承载（`BottomBarHazeSurface`），它是底栏之下的独立背景层。其它自绘限于 M3 无等价能力的部分（竖轴滑块、语法高亮、自定义弹层定位、位图角标）。新增通用 UI 一律先找 M3 原语。
 - **主题与 View 同步**：主题编辑器保存的 M3 角色色同时驱动 Compose 与 View 侧取色桥；遇到存量 View 页颜色不一致时，优先检查桥接派生映射，不在 Compose 页私自补色。
@@ -172,7 +173,7 @@ M3 没有直接等价、又承载项目主题能力（面板限高、壁纸透�
 | `ShLineTabs`                            | 原生 `TabRow` / `PrimaryTabRow` + `Tab`                                                     |
 | `ShScrollArea`                          | `ScrollArea` / `LazyColumn` / `Column + verticalScroll` + `VerticalScrollbar`               |
 | `ShProgress` / `ShSpinner`              | `LinearProgressIndicator` / `CircularProgressIndicator`                                     |
-| `M3Sheet`                               | M3 `ModalBottomSheet` + `rememberModalBottomSheetState`（签名不变）                         |
+| `M3Sheet`                               | M3 `ModalBottomSheet` + `rememberBottomSheetState`（只开 `Hidden` / `Expanded`，签名不变）  |
 | `M3Badge`                               | 原生 `Badge`（`containerColor` / `contentColor` 均为公开参数）                              |
 
 ## 9. 常见编译与运行时坑
@@ -193,7 +194,8 @@ M3 没有直接等价、又承载项目主题能力（面板限高、壁纸透�
 - **`TabRow` 的 tabs 不是 `RowScope`**：不能对 `Tab` 用 `Modifier.weight`，靠 `TabRow` 自身均分。
 - **底栏图标不能被 `icon = {}` 吞掉**：`ShortNavigationBarItem` 的 `icon` 槽必填，留空会连内置图标一起消失、底栏只剩文字。填回 `Icon(navItemIcon(item.key))`，着色交 `ShortNavigationBarItemDefaults.colors`（Top 图标位的选中标签色参数是 `selectedTextColorTopIconPosition`），角标用 `BadgedBox` + `Badge`。
 - **单选改 `RadioButton`**：选中态用 `RadioButton(selected, onClick)` 表达，删自绘勾选圈与三态着色；禁用态交给 `enabled` 原生处理。整卡可点时与按钮复用同一 `onClick`。
-- **设置行用原生 `ListItem`**：`M3SettingsRow` 用 `ListItem(headlineContent/supportingContent/leadingContent/trailingContent/colors, modifier)`，行高交给 M3（单行 56dp / 带副标题 72dp），不读旧的两档常量。颜色在 `Text` 的 `style` 上显式覆写（`ListItemDefaults.colors` 的 headline 色会被显式 style 盖掉）。`ListItem` 无 `onClick`，点击/长按靠 `Modifier.combinedClickable` 挂在 `modifier` 上。
+- **设置行用原生 `ListItem`**：`ListItem(supportingContent/leadingContent/trailingContent/colors, modifier) { 主文案 }`，主文案走**尾部 `content` lambda**（1.5.0 起旧的 `headlineContent = …` 命名参数重载已弃用，不要再写）。行高交给 M3（单行 56dp / 带副标题 72dp），不读旧的两档常量。颜色在 `Text` 的 `style` 上显式覆写（`ListItemDefaults.colors` 的 headline 色会被显式 style 盖掉）。`ListItem` 无 `onClick`，点击/长按靠 `Modifier.combinedClickable` 挂在 `modifier` 上。
+- **滑条用 `SliderState` 重载**：`Slider(state = rememberSliderState(value, steps, trackRange = range), onValueChange = { sliderState.value = it; … })`；旧的 `Slider(value = …, valueRange = …)` 重载已弃用。`rememberSliderState` 的 `steps` / `trackRange` 只在首次记住，区间随数据变化（时长、章节页数、取值范围）时用 `key(...)` 包住并重建状态；`rememberSliderState` 不会像旧重载那样自动回写外部值，外部值变化需显式 `sliderState.value = 当前值`，`onValueChange` 内也要同步写 `sliderState.value`。
 - **`Badge` 尺寸固定**：原生 `Badge` 有内容时固定全胶囊、横 padding 4dp、最小高 16dp、文字 `labelSmall`；需要其它字号只能在 `Text(style=…)` 里覆写，内边距/`cornerRadius` 定制无法保留。
 - **`DropdownMenuItem` 勾选态**：单选菜单项用 `leadingIcon` 放勾选图标（未选中用等宽 `Spacer` 占位保文字对齐），不用 `RadioButton(selected, onClick = {})`——空回调既不可点也不准。
 

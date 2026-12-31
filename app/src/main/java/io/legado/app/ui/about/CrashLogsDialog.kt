@@ -287,17 +287,6 @@ private fun CrashLogsContent(
                     }
                     // 文件名是单行短文案，用标准列表行；搜索仍按文件名过滤
                     ListItem(
-                        headlineContent = {
-                            Text(
-                                text = doc.name,
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontWeight = FontWeight.Medium,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
                         leadingContent = {
                             Icon(imageVector = MsIcons.Description, contentDescription = null)
                         },
@@ -314,7 +303,17 @@ private fun CrashLogsContent(
                                 }
                             }
                         ),
-                    )
+                    ) {
+                        Text(
+                            text = doc.name,
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontWeight = FontWeight.Medium,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                 }
             }
         }

@@ -3,7 +3,6 @@ package io.legado.app.ui.book.manga
 import androidx.compose.material3.FilterChip
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -24,6 +23,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -52,6 +52,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.Slider
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -193,7 +194,6 @@ private fun Modifier.menuSlide(progress: Float, fromBottom: Boolean): Modifier =
 }
 
 /** 顶栏：返回箭头、书名、换源 / 刷新 / 缓存 / 更多；第二行章节信息 + 书源胶囊 */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun ReadMangaMenuTopBar(
     state: ReadMangaUiState,
@@ -428,15 +428,25 @@ private fun ReadMangaMenuBottomPanel(
                 modifier = Modifier.padding(end = AppSpacing.xl),
                 onClick = actions.prevChapter,
             )
-            Slider(
-                value = state.menu.seekValue.toFloat(),
-                onValueChange = { actions.skipToPage(it.roundToInt()) },
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(horizontal = AppSpacing.xs),
-                valueRange = 0f..(state.menu.seekCount - 1).coerceAtLeast(1).toFloat(),
-                enabled = state.menu.seekCount > 1,
-            )
+            // 章节切换后页数会变，trackRange 变化时要重建滑块状态
+            key(state.menu.seekCount) {
+                val sliderState = rememberSliderState(
+                    value = state.menu.seekValue.toFloat(),
+                    trackRange = 0f..(state.menu.seekCount - 1).coerceAtLeast(1).toFloat(),
+                )
+                sliderState.value = state.menu.seekValue.toFloat()
+                Slider(
+                    state = sliderState,
+                    onValueChange = {
+                        sliderState.value = it
+                        actions.skipToPage(it.roundToInt())
+                    },
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(horizontal = AppSpacing.xs),
+                    enabled = state.menu.seekCount > 1,
+                )
+            }
             ChapterStepButton(
                 text = stringResource(R.string.next_chapter),
                 enabled = state.menu.nextEnabled,

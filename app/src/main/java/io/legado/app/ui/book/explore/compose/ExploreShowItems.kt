@@ -2,7 +2,6 @@ package io.legado.app.ui.book.explore.compose
 
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -166,7 +165,6 @@ private fun SearchBook.galleryIdentity(): String = listOf(bookUrl, origin, name,
 /**
  * 列表模式条目（对齐 item_search：80x110 封面 + 书名/作者/标签/最新章节/简介）。
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun ExploreShowListItem(
     book: SearchBook,
@@ -285,7 +283,6 @@ fun ExploreShowListItem(
 /**
  * 网格模式条目（对齐 item_explore_show_grid：3:4 封面 + 居中书名）。
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun ExploreShowGridItem(
     book: SearchBook,
@@ -352,7 +349,6 @@ fun ExploreShowGridItem(
  *
  * @param columnCount 当前列数，用于按卡片宽度折算简介最大行数（对齐 View 版规则）
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun ExploreShowWaterfallItem(
     book: SearchBook,

@@ -121,42 +121,40 @@ internal fun MySettingsScreen(
                 // 「选一个值」，保留卡片式 ThemeModeChoiceDialog，两者不强行同形态。
                 Column {
                     ListItem(
-                        headlineContent = {
-                            Text(
-                                text = stringResource(R.string.copy_url),
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontWeight = FontWeight.Medium,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
                         leadingContent = {
                             Icon(imageVector = MsIcons.ContentCopy, contentDescription = null, tint = iconTintForeground())
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                         modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = { onAction(MySettingsAction.CopyWebServiceAddress) }),
-                    )
+                    ) {
+                        Text(
+                            text = stringResource(R.string.copy_url),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontWeight = FontWeight.Medium,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                     HorizontalDivider()
                     ListItem(
-                        headlineContent = {
-                            Text(
-                                text = stringResource(R.string.open_in_browser),
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontWeight = FontWeight.Medium,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
                         leadingContent = {
                             Icon(imageVector = MsIcons.Public, contentDescription = null, tint = iconTintForeground())
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                         modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = { onAction(MySettingsAction.OpenWebServiceAddressInBrowser) }),
-                    )
+                    ) {
+                        Text(
+                            text = stringResource(R.string.open_in_browser),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontWeight = FontWeight.Medium,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                 }
             },
             confirmButton = {

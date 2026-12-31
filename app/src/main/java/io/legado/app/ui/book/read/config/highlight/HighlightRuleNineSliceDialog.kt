@@ -39,6 +39,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.Slider
+import androidx.compose.material3.rememberSliderState
 
 /** 外扩策略的展示顺序，索引即 [HighlightRule] 的 `BLEED_*` 取值：文案 + 说明 */
 private val BleedModeRes = listOf(
@@ -303,6 +304,8 @@ private fun RatioSliderRow(
     onValueChange: (Float) -> Unit,
     onStep: (Float) -> Unit,
 ) {
+    val sliderState = rememberSliderState(value = value, trackRange = 0f..1f)
+    sliderState.value = value
     SliderRowShell(
         label = label,
         valueText = "${(value * 100).roundToInt()}%",
@@ -310,10 +313,12 @@ private fun RatioSliderRow(
         onPlus = { onStep(0.01f) },
     ) {
         Slider(
-            value = value,
-            onValueChange = onValueChange,
+            state = sliderState,
+            onValueChange = {
+                sliderState.value = it
+                onValueChange(it)
+            },
             modifier = Modifier.weight(1f),
-            valueRange = 0f..1f,
         )
     }
 }
@@ -328,6 +333,8 @@ private fun EmSliderRow(
 ) {
     fun quantize(raw: Float) = (raw * 100f).roundToInt() / 100f
     val step = (range.endInclusive - range.start) / 100f
+    val sliderState = rememberSliderState(value = value, trackRange = range)
+    sliderState.value = value
     SliderRowShell(
         label = label,
         valueText = formatEm(value),
@@ -335,10 +342,13 @@ private fun EmSliderRow(
         onPlus = { onValueChange(quantize(value + step).coerceIn(range.start, range.endInclusive)) },
     ) {
         Slider(
-            value = value,
-            onValueChange = { onValueChange(quantize(it)) },
+            state = sliderState,
+            onValueChange = {
+                val snapped = quantize(it)
+                sliderState.value = snapped
+                onValueChange(snapped)
+            },
             modifier = Modifier.weight(1f),
-            valueRange = range,
         )
     }
 }

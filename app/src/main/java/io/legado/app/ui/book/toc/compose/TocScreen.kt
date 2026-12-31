@@ -6,7 +6,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 
 import androidx.compose.foundation.layout.Column
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
@@ -58,7 +57,6 @@ internal const val TocPageCount = 2
  *
  * **横屏（§0.4）**：不做专门布局，两页仍是全宽分页器。
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun TocScreen(
     controller: TocController,

@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.LocalOverscrollFactory
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -49,8 +48,8 @@ import io.legado.app.data.entities.BookSource
 import io.legado.app.help.config.AppConfig
 import io.legado.app.model.BookCover
 import io.legado.app.ui.theme.MsIcons
+import io.legado.app.ui.widget.components.AppPullToRefreshBox
 import io.legado.app.ui.widget.components.M3Chip
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.ripple
 import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.AppSpacing
@@ -116,7 +115,7 @@ private val HeaderCoverCornerRadius = 5.dp
  *
  * 保留不变：四形态简介（[BookInfoIntroSection]）、作者其他作品
  * （[BookInfoAuthorOtherWorksSection]）、顶栏 19 项菜单（[BookInfoTopBarActions]）、
- * 下拉刷新（[PullToRefreshBox]）、根布局清简介选中态手势、LiveData 桥接
+ * 下拉刷新（[AppPullToRefreshBox]）、根布局清简介选中态手势、LiveData 桥接
  * （Controller 由宿主 observe，Screen 只读 Compose 状态并回调 [BookInfoActions]）。
  *
  * @param controller 页面状态持有者（LiveData 桥接由宿主完成）
@@ -212,7 +211,7 @@ private fun BookInfoContent(
     introTextViewState: MutableState<ScrollTextView?>,
     modifier: Modifier = Modifier,
 ) {
-    // 下拉刷新状态。必须真实、**不可写成 false 常量**——PullToRefreshBox 的指示器
+    // 下拉刷新状态。必须真实、**不可写成 false 常量**——AppPullToRefreshBox 的指示器
     // 进/出刷新态由 isRefreshing 驱动，恒 false 时 onRefresh 后再也进不了转圈态
     // 收起时机见 [RefreshSpinnerMs] 的说明
     var refreshing by remember { mutableStateOf(false) }
@@ -220,7 +219,7 @@ private fun BookInfoContent(
     // 简介卡折叠态（方向三新增）：默认全展开（同旧版），收起是卡片级折叠
     var introCollapsed by remember { mutableStateOf(false) }
     CompositionLocalProvider(LocalOverscrollFactory provides null) {
-        PullToRefreshBox(
+        AppPullToRefreshBox(
             isRefreshing = refreshing,
             modifier = modifier,
             onRefresh = {
@@ -279,7 +278,6 @@ private fun BookInfoContent(
  * 分类 chips 在文字列内、作者行之下（与书名作者同左对齐，过长换行）：
  * 旧版是封面下方整行 LabelsBar，见 [BookInfoKindsRow]。
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun BookInfoHeader(
     controller: BookInfoController,
@@ -561,17 +559,6 @@ private fun BookInfoInfoPanel(
         Column {
             if (row1Title != null) {
                 ListItem(
-                    headlineContent = {
-                        Text(
-                            text = row1Title,
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
                     supportingContent = (row1Subtitle)?.takeIf { it.isNotBlank() }?.let { sub ->
                         {
                             Text(
@@ -606,21 +593,20 @@ private fun BookInfoInfoPanel(
                         enabled = true,
                         onClick = { (if (showTocEntry) actions.onTocClick else null)?.invoke() },
                     ),
-                )
+                ) {
+                    Text(
+                        text = row1Title,
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
             if (showRow2) {
                 ListItem(
-                    headlineContent = {
-                        Text(
-                            text = group ?: stringResource(R.string.no_group),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
                     supportingContent = (tag)?.takeIf { it.isNotBlank() }?.let { sub ->
                         {
                             Text(
@@ -655,12 +641,9 @@ private fun BookInfoInfoPanel(
                         enabled = true,
                         onClick = { (actions.onChangeGroupClick)?.invoke() },
                     ),
-                )
-            }
-            ListItem(
-                headlineContent = {
+                ) {
                     Text(
-                        text = stringResource(R.string.origin_show, book.originName),
+                        text = group ?: stringResource(R.string.no_group),
                         style = MaterialTheme.typography.bodyMedium.copy(
                             color = MaterialTheme.colorScheme.onSurface,
                             fontWeight = FontWeight.Medium,
@@ -668,7 +651,9 @@ private fun BookInfoInfoPanel(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
-                },
+                }
+            }
+            ListItem(
                 leadingContent = {
                     Icon(
                         imageVector = MsIcons.Public,
@@ -689,7 +674,17 @@ private fun BookInfoInfoPanel(
                     enabled = true,
                     onClick = { (actions.onOriginClick)?.invoke() },
                 ),
-            )
+            ) {
+                Text(
+                    text = stringResource(R.string.origin_show, book.originName),
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        color = MaterialTheme.colorScheme.onSurface,
+                        fontWeight = FontWeight.Medium,
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
     }
 }
@@ -771,7 +766,6 @@ private fun BookInfoBottomBar(
  * 自绘而不用按钮：底部栏两个槽位里另一个是主按钮，文字按钮在这里
  * 会破坏「图标钮 + 主按钮」的节奏；48dp 触达区域 + 垂直双元素也是常见底栏口径。
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun BookInfoShelfButton(
     inBookshelf: Boolean,

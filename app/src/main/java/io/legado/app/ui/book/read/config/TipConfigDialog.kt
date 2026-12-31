@@ -491,17 +491,6 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                                 },
                             )
                             ListItem(
-                                headlineContent = {
-                                    Text(
-                                        text = stringResource(R.string.title_split_mode),
-                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            fontWeight = FontWeight.Medium,
-                                        ),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                },
                                 supportingContent = (titleSplitModes.getOrElse(values.titleSplitMode) { "" })?.takeIf { it.isNotBlank() }?.let { sub ->
                                     {
                                         Text(
@@ -531,20 +520,19 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                                     enabled = true,
                                     onClick = { picker = TipPicker.TitleSplitMode },
                                 ),
-                            )
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.title_split_mode),
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        fontWeight = FontWeight.Medium,
+                                    ),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
                             if (splitEnabled) {
                                 ListItem(
-                                    headlineContent = {
-                                        Text(
-                                            text = stringResource(R.string.title_split_value),
-                                            style = MaterialTheme.typography.bodyMedium.copy(
-                                                color = MaterialTheme.colorScheme.onSurface,
-                                                fontWeight = FontWeight.Medium,
-                                            ),
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                        )
-                                    },
                                     supportingContent = (values.titleSplitValue.ifEmpty { splitValueHintText })?.takeIf { it.isNotBlank() }?.let { sub ->
                                         {
                                             Text(
@@ -588,7 +576,17 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                                             )
                                         },
                                     ),
-                                )
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.title_split_value),
+                                        style = MaterialTheme.typography.bodyMedium.copy(
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            fontWeight = FontWeight.Medium,
+                                        ),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                }
                                 TipSliderRow(
                                     title = stringResource(R.string.title_sub_font_size),
                                     value = (values.titleSubScale / SUB_SCALE_STEP)
@@ -619,17 +617,6 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                             // 标题 CSS 子集：整体 / 章节序号 / 章名 三桶，各自可设常规样式、背景边框与边距；
                             // 序号与章名对应正文标题的分段结果（首段是序号、其余是章名），未写的项回落到整体
                             ListItem(
-                                headlineContent = {
-                                    Text(
-                                        text = titleCssTitle,
-                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            fontWeight = FontWeight.Medium,
-                                        ),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                },
                                 supportingContent = (values.titleCss.ifEmpty { titleCssAuto })?.takeIf { it.isNotBlank() }?.let { sub ->
                                     {
                                         Text(
@@ -679,7 +666,17 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                                         )
                                     },
                                 ),
-                            )
+                            ) {
+                                Text(
+                                    text = titleCssTitle,
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        fontWeight = FontWeight.Medium,
+                                    ),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
                         }
                     }
 
@@ -738,17 +735,6 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                             )
                             HorizontalDivider(modifier = Modifier.padding(start = AppSpacing.lg))
                             ListItem(
-                                headlineContent = {
-                                    Text(
-                                        text = stringResource(R.string.show_hide),
-                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            fontWeight = FontWeight.Medium,
-                                        ),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                },
                                 supportingContent = (headerModes[values.headerMode].orEmpty())?.takeIf { it.isNotBlank() }?.let { sub ->
                                     {
                                         Text(
@@ -778,7 +764,17 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                                     enabled = true,
                                     onClick = { picker = TipPicker.HeaderMode },
                                 ),
-                            )
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.show_hide),
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        fontWeight = FontWeight.Medium,
+                                    ),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
                             TipSliderRow(
                                 title = stringResource(R.string.header_font_size),
                                 value = values.headerFontSize.coerceIn(8, 24),
@@ -849,17 +845,6 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                             )
                             HorizontalDivider(modifier = Modifier.padding(start = AppSpacing.lg))
                             ListItem(
-                                headlineContent = {
-                                    Text(
-                                        text = stringResource(R.string.show_hide),
-                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            fontWeight = FontWeight.Medium,
-                                        ),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                },
                                 supportingContent = (footerModes[values.footerMode].orEmpty())?.takeIf { it.isNotBlank() }?.let { sub ->
                                     {
                                         Text(
@@ -889,7 +874,17 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                                     enabled = true,
                                     onClick = { picker = TipPicker.FooterMode },
                                 ),
-                            )
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.show_hide),
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        fontWeight = FontWeight.Medium,
+                                    ),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
                             TipSliderRow(
                                 title = stringResource(R.string.footer_font_size),
                                 value = values.footerFontSize.coerceIn(8, 24),
@@ -930,17 +925,6 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                                     ),
                             )
                             ListItem(
-                                headlineContent = {
-                                    Text(
-                                        text = stringResource(R.string.text_color),
-                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            fontWeight = FontWeight.Medium,
-                                        ),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                },
                                 supportingContent = (tipColorLabel)?.takeIf { it.isNotBlank() }?.let { sub ->
                                     {
                                         Text(
@@ -979,19 +963,18 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                                     enabled = true,
                                     onClick = { picker = TipPicker.TipColor },
                                 ),
-                            )
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.text_color),
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        fontWeight = FontWeight.Medium,
+                                    ),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
                             ListItem(
-                                headlineContent = {
-                                    Text(
-                                        text = stringResource(R.string.tip_divider_color),
-                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            fontWeight = FontWeight.Medium,
-                                        ),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                },
                                 supportingContent = (tipDividerColorLabel)?.takeIf { it.isNotBlank() }?.let { sub ->
                                     {
                                         Text(
@@ -1030,7 +1013,17 @@ class TipConfigDialog : BaseComposeDialogFragment() {
                                     enabled = true,
                                     onClick = { picker = TipPicker.TipDividerColor },
                                 ),
-                            )
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.tip_divider_color),
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        fontWeight = FontWeight.Medium,
+                                    ),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
                         }
                     }
 

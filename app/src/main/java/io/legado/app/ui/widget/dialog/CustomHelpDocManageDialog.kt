@@ -359,17 +359,6 @@ private fun GroupList(
     LazyColumn(modifier = Modifier.heightIn(min = 320.dp, max = 560.dp)) {
         items(groups, key = { it.folderPath }) { group ->
             ListItem(
-                headlineContent = {
-                    Text(
-                        text = group.displayName,
-                        style = MaterialTheme.typography.bodyMedium.copy(
-                            color = MaterialTheme.colorScheme.onSurface,
-                            fontWeight = FontWeight.Medium,
-                        ),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                },
                 supportingContent = (stringResource(R.string.custom_help_doc_count, group.docs.size))?.takeIf { it.isNotBlank() }?.let { sub ->
                     {
                         Text(
@@ -398,7 +387,17 @@ private fun GroupList(
                 },
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                 modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = { onOpen(group) }),
-            )
+            ) {
+                Text(
+                    text = group.displayName,
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        color = MaterialTheme.colorScheme.onSurface,
+                        fontWeight = FontWeight.Medium,
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
             HorizontalDivider()
         }
         if (groups.isEmpty()) {
@@ -416,17 +415,6 @@ private fun DocList(
     LazyColumn(modifier = Modifier.heightIn(min = 320.dp, max = 560.dp)) {
         items(group.docs, key = { it.filePath }) { doc ->
             ListItem(
-                headlineContent = {
-                    Text(
-                        text = doc.displayName,
-                        style = MaterialTheme.typography.bodyMedium.copy(
-                            color = MaterialTheme.colorScheme.onSurface,
-                            fontWeight = FontWeight.Medium,
-                        ),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                },
                 supportingContent = (doc.getFullFileName())?.takeIf { it.isNotBlank() }?.let { sub ->
                     {
                         Text(
@@ -452,7 +440,17 @@ private fun DocList(
                 },
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                 modifier = Modifier,
-            )
+            ) {
+                Text(
+                    text = doc.displayName,
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        color = MaterialTheme.colorScheme.onSurface,
+                        fontWeight = FontWeight.Medium,
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
             HorizontalDivider()
         }
         if (group.docs.isEmpty()) {
@@ -487,17 +485,6 @@ private fun AddDocDialog(
         text = {
             Column {
                 ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.select_file),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
                     supportingContent = (stringResource(R.string.custom_help_pick_files_hint))?.takeIf { it.isNotBlank() }?.let { sub ->
                         {
                             Text(
@@ -512,20 +499,19 @@ private fun AddDocDialog(
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                     modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = onSelectFile),
-                )
+                ) {
+                    Text(
+                        text = stringResource(R.string.select_file),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 HorizontalDivider()
                 ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.select_folder),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
                     supportingContent = (stringResource(R.string.custom_help_pick_folder_hint))?.takeIf { it.isNotBlank() }?.let { sub ->
                         {
                             Text(
@@ -540,7 +526,17 @@ private fun AddDocDialog(
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                     modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = onSelectFolder),
-                )
+                ) {
+                    Text(
+                        text = stringResource(R.string.select_folder),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
         },
         confirmButton = {

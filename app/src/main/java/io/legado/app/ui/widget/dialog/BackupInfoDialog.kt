@@ -227,17 +227,6 @@ private sealed interface BackupInfoRow {
 private fun BackupInfoRowItem(row: BackupInfoRow) {
     when (row) {
         is BackupInfoRow.Header -> ListItem(
-            headlineContent = {
-                Text(
-                    text = row.title,
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        color = MaterialTheme.colorScheme.onSurface,
-                        fontWeight = FontWeight.Medium,
-                    ),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            },
             supportingContent = (row.subtitle)?.takeIf { it.isNotBlank() }?.let { sub ->
                 {
                     Text(
@@ -254,20 +243,19 @@ private fun BackupInfoRowItem(row: BackupInfoRow) {
             trailingContent = { Text(text = row.totalSize, style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)) },
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
             modifier = Modifier,
-        )
+        ) {
+            Text(
+                text = row.title,
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontWeight = FontWeight.Medium,
+                ),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
 
         is BackupInfoRow.Category -> ListItem(
-            headlineContent = {
-                Text(
-                    text = row.name,
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        color = MaterialTheme.colorScheme.onSurface,
-                        fontWeight = FontWeight.Medium,
-                    ),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            },
             leadingContent = { Text(text = row.icon, style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface)) },
             trailingContent = {
                 Text(
@@ -281,20 +269,19 @@ private fun BackupInfoRowItem(row: BackupInfoRow) {
             },
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
             modifier = Modifier,
-        )
+        ) {
+            Text(
+                text = row.name,
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontWeight = FontWeight.Medium,
+                ),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
 
         is BackupInfoRow.File -> ListItem(
-            headlineContent = {
-                Text(
-                    text = row.displayName,
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        color = MaterialTheme.colorScheme.onSurface,
-                        fontWeight = FontWeight.Medium,
-                    ),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            },
             supportingContent = (row.fileName)?.takeIf { it.isNotBlank() }?.let { sub ->
                 {
                     Text(
@@ -325,7 +312,17 @@ private fun BackupInfoRowItem(row: BackupInfoRow) {
             },
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
             modifier = Modifier,
-        )
+        ) {
+            Text(
+                text = row.displayName,
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontWeight = FontWeight.Medium,
+                ),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
 }
 

@@ -3,7 +3,6 @@ import androidx.compose.material3.Badge
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -37,7 +36,6 @@ import androidx.compose.foundation.layout.size
 /**
  * 调试日志列表项组件
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun DebugLogItem(
     log: DebugEvent,

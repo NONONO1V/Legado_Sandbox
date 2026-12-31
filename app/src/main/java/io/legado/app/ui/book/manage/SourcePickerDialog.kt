@@ -184,17 +184,6 @@ class SourcePickerDialog : BaseComposeDialogFragment() {
                 LazyColumn(modifier = Modifier.fillMaxWidth().weight(1f)) {
                     items(sources, key = { it.bookSourceUrl }) { part ->
                         ListItem(
-                            headlineContent = {
-                                Text(
-                                    text = part.getDisPlayNameGroup(),
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        fontWeight = FontWeight.Medium,
-                                    ),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            },
                             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                             modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                                 interactionSource = null,
@@ -214,7 +203,17 @@ class SourcePickerDialog : BaseComposeDialogFragment() {
                                     }
                                 }
                             ),
-                        )
+                        ) {
+                            Text(
+                                text = part.getDisPlayNameGroup(),
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    fontWeight = FontWeight.Medium,
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
                         HorizontalDivider(modifier = Modifier.padding(start = AppSpacing.lg))
                     }
                 }

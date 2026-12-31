@@ -1,6 +1,5 @@
 package io.legado.app.ui.file.components
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -66,7 +65,6 @@ fun FileList(
  * 图标类型：上级目录(..)、文件夹、普通文件（`MsIcons.*` 图标，禁止手写 Bitmap 解码 theme-styles.md §7.3）
  * 触控目标：行高不低于 48dp（accessibility.md §15.3）
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun FileItem(
     file: File,

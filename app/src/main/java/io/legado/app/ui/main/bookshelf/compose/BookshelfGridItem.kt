@@ -1,6 +1,5 @@
 package io.legado.app.ui.main.bookshelf.compose
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
@@ -50,7 +49,6 @@ private val gridNameOverlayBrush = Brush.verticalGradient(
  * 网格**不做卡片底**：一格就是一张封面，封面本身就是色块，再垫一层 card 色只会让
  * 网格变成一排排白框。列表条目才需要卡片（见 [BookshelfListItem]）。
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun BookshelfGridItem(
     modifier: Modifier = Modifier,

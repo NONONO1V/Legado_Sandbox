@@ -15,7 +15,6 @@ import androidx.compose.ui.text.style.TextAlign
 import android.graphics.Bitmap
 import android.graphics.drawable.Drawable
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
@@ -789,7 +788,6 @@ private fun TimelineDateHeader(date: String, totalDuration: Long) {
     DateHeader(date = date, totalDuration = totalDuration)
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun TimelineSessionView(
     session: ReadRecordSession,
@@ -986,7 +984,6 @@ private fun Modifier.recordCardDecoration(): Modifier {
  *
  * 三种视图（按日聚合 / 最近阅读 / 阅读时长）只有行尾与副信息不同，共用这一份排版。
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun RecordCard(
     modifier: Modifier,
@@ -1054,7 +1051,6 @@ private fun RecordCard(
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun RecordDetailItem(
     detail: ReadRecordDetail,
@@ -1139,7 +1135,6 @@ private fun DurationLabel(text: String) {
     )
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun LatestRecordItem(
     record: ReadRecord,
@@ -1216,7 +1211,6 @@ private fun LatestRecordItem(
     )
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun ReadTimeRecordItem(
     record: ReadRecord,

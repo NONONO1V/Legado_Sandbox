@@ -1,6 +1,5 @@
 package io.legado.app.ui.widget.components
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActionScope
@@ -86,7 +85,6 @@ private class ForwardingKeyboardActionScope(
  * @param focusRequester 外部聚焦句柄；[modifier] 落在外层，单独开参数把焦点送进输入框
  * @param syntaxPatterns 语法高亮规则：正则 → 前景色。文本超过 [M3_SYNTAX_HIGHLIGHT_MAX_CHARS] 时不上色
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun M3Input(
     value: String,

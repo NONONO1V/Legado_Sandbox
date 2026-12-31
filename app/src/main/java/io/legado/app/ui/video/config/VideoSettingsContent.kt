@@ -453,17 +453,6 @@ private fun clickSetting(
 private fun VideoSettingRow(item: VideoSettingItem, showDivider: Boolean) {
     val onCheckedChange = item.onCheckedChange
     ListItem(
-        headlineContent = {
-            Text(
-                text = item.title,
-                style = MaterialTheme.typography.bodyMedium.copy(
-                    color = MaterialTheme.colorScheme.onSurface,
-                    fontWeight = FontWeight.Medium,
-                ),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        },
         supportingContent = (item.summary)?.takeIf { it.isNotBlank() }?.let { sub ->
             {
                 Text(
@@ -492,5 +481,15 @@ private fun VideoSettingRow(item: VideoSettingItem, showDivider: Boolean) {
                 item.onClick?.invoke() ?: onCheckedChange?.invoke(!item.checked)
             },
         ),
-    )
+    ) {
+        Text(
+            text = item.title,
+            style = MaterialTheme.typography.bodyMedium.copy(
+                color = MaterialTheme.colorScheme.onSurface,
+                fontWeight = FontWeight.Medium,
+            ),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
 }

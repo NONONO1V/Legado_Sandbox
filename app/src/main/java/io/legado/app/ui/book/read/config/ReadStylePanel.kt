@@ -2,7 +2,6 @@
 
 package io.legado.app.ui.book.read.config
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -536,7 +535,6 @@ private fun StyleBar(
  * 背景解码走 `produceState` + 串行 IO（见 [ThumbDecodeDispatcher]）：`curBgDrawable` 是
  * 同步解码，直接在组合期调会在样式多时掉帧。key 带上 [nightTheme]，昼夜切换后重新取图。
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun StyleThumb(
     config: ReadBookConfig.Config,

@@ -1,6 +1,5 @@
 package io.legado.app.ui.main.rss.compose
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -54,7 +53,6 @@ private const val RSS_GRID_NAME_MAX_LINES = 2
  * @param onLongClick 整格长按（无长按行为的单元用默认空实现）
  * @param icon 图标插槽，尺寸与圆角由调用方决定
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun RssGridCell(
     modifier: Modifier = Modifier,

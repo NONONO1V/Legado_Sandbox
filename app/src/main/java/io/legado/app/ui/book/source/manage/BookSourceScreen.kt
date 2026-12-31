@@ -8,7 +8,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -131,7 +130,6 @@ data class BookSourceRow(
  * @param locateUrl 需要定位到的书源 url（从别处跳转过来时用），null 表示不定位
  * @param locateName 定位的兜底名称
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun BookSourceScreen(
     sources: List<BookSourceRow>,

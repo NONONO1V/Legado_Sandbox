@@ -1,6 +1,5 @@
 package io.legado.app.ui.main.explore.compose
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
@@ -45,7 +44,6 @@ import androidx.compose.foundation.layout.size
  * 展开期间标题行尾部显示加载指示器。菜单里的"刷新"由本组件就地转成 [ExploreKindsState.requestReload]，
  * 因为它影响的只是本行的分类区状态。
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun ExploreSourceRow(
     modifier: Modifier = Modifier,

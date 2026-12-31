@@ -31,7 +31,6 @@ import io.legado.app.ui.rss.article.compose.RssArticleLargeCardList
 import io.legado.app.ui.rss.article.compose.RssArticleList
 import io.legado.app.ui.rss.article.compose.RssArticleSkeleton
 import io.legado.app.ui.rss.article.compose.RssArticleStaggered
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import io.legado.app.ui.shwidget.BlockProgressChip
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.shwidget.TagGridDialog
@@ -39,6 +38,7 @@ import io.legado.app.ui.shwidget.TextInputDialog
 import io.legado.app.ui.theme.AppDimens
 import io.legado.app.ui.theme.AppIcons
 import io.legado.app.ui.theme.MsIcons
+import io.legado.app.ui.widget.components.AppPullToRefreshBox
 import io.legado.app.ui.widget.components.ModernTagBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
@@ -111,7 +111,7 @@ fun RssSortScreen(
         // 下拉刷新要吃掉平台 overscroll：不置空 LocalOverscrollFactory，位移会被
         // 平台的拉伸弧先消费，onPostScroll 收到的 available 恒为 0，指示器不动
         CompositionLocalProvider(LocalOverscrollFactory provides null) {
-            PullToRefreshBox(
+            AppPullToRefreshBox(
                 isRefreshing = controller.refreshing,
                 onRefresh = actions.onRefresh,
                 modifier = Modifier

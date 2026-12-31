@@ -113,17 +113,6 @@ class MangaQuickSettingDialog : BaseComposeDialogFragment() {
                 contentPadding = PaddingValues(horizontal = AppSpacing.lg),
             ) {
                 ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.manga_read_mode),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
                     supportingContent = (modeTitles.getOrNull(currentModeIndex) ?: readMode)?.takeIf { it.isNotBlank() }?.let { sub ->
                         {
                             Text(
@@ -153,19 +142,18 @@ class MangaQuickSettingDialog : BaseComposeDialogFragment() {
                         enabled = true,
                         onClick = { showModePicker = true },
                     ),
-                )
+                ) {
+                    Text(
+                        text = stringResource(R.string.manga_read_mode),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.pre_download),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
                     supportingContent = (stringResource(R.string.pre_download_m, preDownloadNum))?.takeIf { it.isNotBlank() }?.let { sub ->
                         {
                             Text(
@@ -195,7 +183,17 @@ class MangaQuickSettingDialog : BaseComposeDialogFragment() {
                         enabled = true,
                         onClick = { (::pickPreDownloadNum)?.invoke() },
                     ),
-                )
+                ) {
+                    Text(
+                        text = stringResource(R.string.pre_download),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 SwitchRow(
                     title = stringResource(R.string.manga_disable_page_anim),
                     checked = disablePageAnim,
@@ -288,17 +286,6 @@ class MangaQuickSettingDialog : BaseComposeDialogFragment() {
     @Composable
     private fun SwitchRow(title: String, checked: Boolean, onChange: (Boolean) -> Unit) {
         ListItem(
-            headlineContent = {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        color = MaterialTheme.colorScheme.onSurface,
-                        fontWeight = FontWeight.Medium,
-                    ),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            },
             trailingContent = {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Switch(checked = checked, onCheckedChange = onChange)
@@ -311,7 +298,17 @@ class MangaQuickSettingDialog : BaseComposeDialogFragment() {
                 enabled = true,
                 onClick = { onChange(!checked) },
             ),
-        )
+        ) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontWeight = FontWeight.Medium,
+                ),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
 
     interface Callback {

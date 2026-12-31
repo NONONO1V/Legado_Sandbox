@@ -4,7 +4,6 @@ package io.legado.app.ui.book.cache
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 
 import androidx.compose.foundation.layout.Box
@@ -170,7 +169,6 @@ fun CacheScreen(
 }
 
 /** 顶栏四组动作；下载按钮长按出「从当前章节 / 全部章节」两个批量范围。 */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun CacheTopBarActions(
     state: CacheUiState,

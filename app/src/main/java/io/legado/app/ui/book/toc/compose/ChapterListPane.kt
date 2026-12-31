@@ -3,7 +3,6 @@ package io.legado.app.ui.book.toc.compose
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -75,7 +74,6 @@ private const val ChapterRetryDelayMs = 2_000L
  * - 底部「当前章节 / 跳顶 / 跳底」栏**只在本页**（旧版它属于 ChapterListFragment，
  *   书签页没有）——故不挂页面 `Scaffold` 的 `bottomBar`。
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun ChapterListPane(
     controller: TocController,
@@ -274,7 +272,6 @@ private fun ChapterLoadingHint(modifier: Modifier = Modifier) {
  *
  * 标题色：当前章 或「当前章所在卷」的卷头 → 强调色；否则常规前景色。
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun ChapterItem(
     chapter: BookChapter,

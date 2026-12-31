@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -362,7 +361,6 @@ private fun FavoritesOverflowMenu(
  * 与旧 `RssFavoritesAdapter` 的唯一差别：旧版加载失败会 `gone()` 掉 ImageView 让文字回流，
  * [AppImage] 没有失败回调，只能留住这块 110×68dp 的空位（不画占位图，视觉上仍是空白）。
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun RssStarItem(
     star: RssStar,

@@ -2,7 +2,6 @@
 
 package io.legado.app.ui.main.bookshelf.style1
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -93,7 +92,6 @@ internal fun BookshelfBar(
  * 长按编辑分组用 [combinedClickable] 挂在 [Tab] 的内容层（M3 Tab 本身没有长按回调）；
  * 点击交给 [Tab] 自己的 onClick，长按由内容层处理，两者互不干扰。
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun GroupTabRow(
     groupNames: List<String>,

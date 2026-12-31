@@ -121,17 +121,6 @@ private fun PermissionSectionCard(
             )
             for ((index, permissionItem) in section.items.withIndex()) {
                 ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(permissionItem.titleRes),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
                     supportingContent = (stringResource(permissionItem.descRes))?.takeIf { it.isNotBlank() }?.let { sub ->
                         {
                             Text(
@@ -154,7 +143,17 @@ private fun PermissionSectionCard(
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                     modifier = Modifier,
-                )
+                ) {
+                    Text(
+                        text = stringResource(permissionItem.titleRes),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
         }
     }

@@ -72,6 +72,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.Slider
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.DropdownMenu
@@ -553,6 +554,12 @@ private fun FontSizeDialog(
     actions: SearchActions,
 ) {
     var value by remember { mutableFloatStateOf(state.progressFontSize.toFloat()) }
+    val sliderState = rememberSliderState(
+        value = value,
+        steps = FontSizeMax - FontSizeMin - 1,
+        trackRange = FontSizeMin.toFloat()..FontSizeMax.toFloat(),
+    )
+    sliderState.value = value
     AlertDialog(
         onDismissRequest = actions.onDismissDialog,
         title = {
@@ -571,13 +578,14 @@ private fun FontSizeDialog(
                     ),
                 )
                 Slider(
-                    value = value,
-                    onValueChange = { value = it },
+                    state = sliderState,
+                    onValueChange = {
+                        sliderState.value = it
+                        value = it
+                    },
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(vertical = AppSpacing.sm),
-                    valueRange = FontSizeMin.toFloat()..FontSizeMax.toFloat(),
-                    steps = FontSizeMax - FontSizeMin - 1,
                 )
                 Row(
                     modifier = Modifier.fillMaxWidth(),

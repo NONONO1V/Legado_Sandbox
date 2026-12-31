@@ -9,7 +9,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Box
@@ -115,7 +114,6 @@ fun TxtTocRule.toRow() = TxtTocRuleRow(
  * @param query 搜索框文本
  * @param selectedIds 选中的规则 id
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun TxtTocRuleScreen(
     rules: List<TxtTocRuleRow>,

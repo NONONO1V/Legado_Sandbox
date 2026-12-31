@@ -515,17 +515,6 @@ private fun SwitchRuleDialog(state: CodeEditUiState, actions: CodeEditActions) {
                     // @Composable 组件会编译不过
                     for (field in fields) {
                         ListItem(
-                            headlineContent = {
-                                Text(
-                                    text = field.label(context),
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        fontWeight = FontWeight.Medium,
-                                    ),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            },
                             trailingContent = {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Icon(
@@ -543,7 +532,17 @@ private fun SwitchRuleDialog(state: CodeEditUiState, actions: CodeEditActions) {
                                 enabled = true,
                                 onClick = { actions.onSwitchField(state.switchTabKey, field.key) },
                             ),
-                        )
+                        ) {
+                            Text(
+                                text = field.label(context),
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    fontWeight = FontWeight.Medium,
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
                     }
                 }
             }

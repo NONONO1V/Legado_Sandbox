@@ -4,7 +4,6 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -359,7 +358,6 @@ private fun ForceSoftwareCard(
 }
 
 /** 列表项：预览图 + 名称/来源 + 操作按钮；多选态换成勾选框 */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun BubbleItem(
     entry: BubblePackageManager.Entry,
@@ -539,14 +537,6 @@ private fun BubbleEditItem(
     onClick: () -> Unit,
 ) {
     ListItem(
-        headlineContent = {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        },
         supportingContent = subtitle?.takeIf { it.isNotBlank() }?.let {
             {
                 Text(
@@ -562,7 +552,14 @@ private fun BubbleEditItem(
         trailingContent = trailing,
         colors = ListItemDefaults.colors(containerColor = androidx.compose.ui.graphics.Color.Transparent),
         modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(interactionSource = null, indication = ripple(color = MaterialTheme.colorScheme.onSurface), onClick = onClick),
-    )
+    ) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
 }
 
 /** 颜色行的行尾槽：色点 + hex 值 */

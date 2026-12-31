@@ -3,7 +3,6 @@ import io.legado.app.ui.theme.AppSpacing
 import androidx.compose.ui.draw.clip
 import androidx.compose.material3.ripple
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -208,7 +207,6 @@ private const val MAX_VISIBLE_ITEMS = 50
 /**
  * 时间线项
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun TimelineItem(
     log: FlowLogItem,

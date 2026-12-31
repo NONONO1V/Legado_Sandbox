@@ -173,17 +173,6 @@ class CoverRuleConfigDialog : BaseComposeDialogFragment() {
                 verticalArrangement = Arrangement.spacedBy(AppSpacing.md),
             ) {
                 ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.enable),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
                     trailingContent = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Switch(checked = enabled, onCheckedChange = { enabled = it })
@@ -191,7 +180,17 @@ class CoverRuleConfigDialog : BaseComposeDialogFragment() {
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                     modifier = Modifier,
-                )
+                ) {
+                    Text(
+                        text = stringResource(R.string.enable),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 RuleField(
                     key = FieldKey.SearchUrl,
                     label = stringResource(R.string.r_search_url),

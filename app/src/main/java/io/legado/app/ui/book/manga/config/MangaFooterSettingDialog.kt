@@ -221,17 +221,6 @@ class MangaFooterSettingDialog : BaseComposeDialogFragment() {
                         ),
                 )
                 ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.show) + " / " + stringResource(R.string.hide),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
                     supportingContent = (
                         stringResource(
                             if (hideFooter) R.string.hide else R.string.show,
@@ -265,20 +254,18 @@ class MangaFooterSettingDialog : BaseComposeDialogFragment() {
                         enabled = true,
                         onClick = { picker = FooterPicker.Visibility },
                     ),
-                )
+                ) {
+                    Text(
+                        text = stringResource(R.string.show) + " / " + stringResource(R.string.hide),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 ListItem(
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.manga_radio_left) + " / " +
-                                stringResource(R.string.manga_radio_center),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
                     supportingContent = (
                         stringResource(
                             if (centered) R.string.manga_radio_center else R.string.manga_radio_left,
@@ -312,7 +299,18 @@ class MangaFooterSettingDialog : BaseComposeDialogFragment() {
                         enabled = true,
                         onClick = { picker = FooterPicker.Orientation },
                     ),
-                )
+                ) {
+                    Text(
+                        text = stringResource(R.string.manga_radio_left) + " / " +
+                            stringResource(R.string.manga_radio_center),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 SwitchRow(
                     title = stringResource(R.string.manga_check_battery),
                     checked = hideBattery,
@@ -373,17 +371,6 @@ class MangaFooterSettingDialog : BaseComposeDialogFragment() {
     @Composable
     private fun SwitchRow(title: String, checked: Boolean, onChange: (Boolean) -> Unit) {
         ListItem(
-            headlineContent = {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        color = MaterialTheme.colorScheme.onSurface,
-                        fontWeight = FontWeight.Medium,
-                    ),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            },
             trailingContent = {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Switch(checked = checked, onCheckedChange = onChange)
@@ -396,6 +383,16 @@ class MangaFooterSettingDialog : BaseComposeDialogFragment() {
                 enabled = true,
                 onClick = { onChange(!checked) },
             ),
-        )
+        ) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontWeight = FontWeight.Medium,
+                ),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
 }

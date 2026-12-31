@@ -201,17 +201,6 @@ class ExploreKindQueryDialog() : BaseComposeDialogFragment() {
                     LazyColumn(modifier = Modifier.fillMaxWidth().weight(1f)) {
                         itemsIndexed(filtered, key = { index, _ -> index }) { index, kind ->
                             ListItem(
-                                headlineContent = {
-                                    Text(
-                                        text = kind.title,
-                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            fontWeight = FontWeight.Medium,
-                                        ),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                },
                                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                                 modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(
                                     interactionSource = null,
@@ -228,7 +217,17 @@ class ExploreKindQueryDialog() : BaseComposeDialogFragment() {
                                         }
                                     }
                                 ),
-                            )
+                            ) {
+                                Text(
+                                    text = kind.title,
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        fontWeight = FontWeight.Medium,
+                                    ),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
                             if (index < filtered.lastIndex) {
                                 HorizontalDivider(modifier = Modifier.padding(start = AppSpacing.lg))
                             }
