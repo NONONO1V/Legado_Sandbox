@@ -194,7 +194,7 @@ Conventional Commits 中文适配，husky + commitlint 自动校验不合规提�
 
 当任务明确匹配某个 skill 的应用场景时，应调用该 skill 检查。
 
-仓库内置技能镜像位于 `.claude/skills/`（含 `legado-*` 项目专属技能，清单与更新策略见该目录 README）；运行时以当前环境可加载的技能注册表为准。
+运行时以当前环境可加载的技能注册表为准；仓库不内置技能目录。
 
 ## 代码搜索（优先用 rg）
 
