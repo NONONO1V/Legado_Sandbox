@@ -313,6 +313,8 @@ dependencies {
     implementation(libs.activity.compose)
     implementation(libs.lifecycle.viewmodel.compose)
     implementation(libs.lifecycle.runtime.compose)
+    // Telephoto：大图查看（PhotoDialog）的缩放与平移手势
+    implementation(libs.telephoto.zoomable.image)
     debugImplementation(libs.compose.ui.tooling)
     
     //kotlin

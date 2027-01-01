@@ -13,6 +13,8 @@ documentfile = "1.1.0"
 # Haze：Compose 背景模糊。2.1.0 为 2026-11-02 发布的稳定版（Maven Central release 标记）。
 # 只引 core + blur 两个模块；glass 模块 API 仍 experimental，暂不引入。
 haze = "2.1.0"
+# Telephoto：Compose 图像缩放组件（大图查看用 ZoomableImage）。Apache-2.0。
+telephoto = "0.19.0"
 hilt = "2.59"
 
 composeBom = "2026.12.00"
@@ -240,6 +242,7 @@ htmlunit-core-js = { module = "org.htmlunit:htmlunit-core-js", version.ref = "ht
 renderscript-intrinsics-replacement-toolkit = { module = "com.github.TomasValenta:renderscript-intrinsics-replacement-toolkit", version = "8eaa829ddd" }
 haze-core = { module = "dev.chrisbanes.haze:haze", version.ref = "haze" }
 haze-blur = { module = "dev.chrisbanes.haze:haze-blur", version.ref = "haze" }
+telephoto-zoomable-image = { module = "me.saket.telephoto:zoomable-image", version.ref = "telephoto" }
 zxing-lite = { module = "com.github.jenly1314:zxing-lite", version.ref = "zxingLite" }
 
 # 在现有的 libraries 最后添加这两行
