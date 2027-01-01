@@ -121,7 +121,7 @@ app/                   Main module: Kotlin + Compose + Room (KSP)
 modules/book/          EPUB parsing (epublib fork, package me.ag2s.epublib)
 modules/rhino/         HtmlUnit core-js (Rhino fork) for runtime book-source rule evaluation
 modules/web/           built-in web service front end (Vue 3 + Vite, standalone pnpm project)
-docs/                  rules (project-rules), architecture, ADRs, archive
+docs/                  rules (project-rules), architecture, archive
 scripts/               commit gates and doc-sync scripts
 ```
 

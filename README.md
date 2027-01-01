@@ -121,7 +121,7 @@ app/                   主模块：Kotlin + Compose + Room（KSP）
 modules/book/             EPUB 解析（epublib 分叉，包名 me.ag2s.epublib）
 modules/rhino/            HtmlUnit core-js（Rhino 分叉），运行时求值书源规则
 modules/web/              内置 Web 服务前端（Vue 3 + Vite，独立 pnpm 工程）
-docs/                     规范（project-rules）、架构（architecture）、决策（adr）、归档（archive）
+docs/                     规范（project-rules）、架构（architecture）、归档（archive）
 scripts/                  提交门禁与文档同步脚本
 ```
 
