@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -46,8 +48,9 @@ import androidx.compose.material3.TextButton
  * 长按书籍时从底部弹出，显示书籍信息和操作按钮。
  * 可用于首页、发现界面、搜索界面等。
  *
- * 用 M3 原生组件实现：面板是底部面板（无标题栏，`title = null`；自带滚动、状态栏/手势条避让、
- * 灰阶），按钮是带前置图标的原生 Button，文字一律 [BasicText] + 语义令牌，不再依赖 Material。
+ * 用 M3 原生组件实现：面板是底部面板（无标题栏，`title = null`；状态栏/手势条避让、
+ * 灰阶，内容区由本组件自行加 `verticalScroll`），按钮是带前置图标的原生 Button，
+ * 文字一律 [BasicText] + 语义令牌，不再依赖 Material。
  *
  * @param show 是否显示弹窗
  * @param book 书籍信息
@@ -88,10 +91,12 @@ fun BookBottomSheet(
         val book = book!!
         val context = LocalContext.current
 
-        // 底部面板内容区已自带纵向滚动 / 状态栏避让 / 灰阶，这里只需横向内边距
+        // M3Sheet 的内容区只是普通 Column，不自带滚动：简介较长时会超出屏高被裁剪且无法滑动，
+        // 因此这里由内容自己加 verticalScroll（与 NavBarAppearanceSheet 同一口径）。
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = AppSpacing.lg),
         ) {
             // 书籍信息区域
