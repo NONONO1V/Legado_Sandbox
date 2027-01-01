@@ -123,7 +123,6 @@ modules/rhino/         HtmlUnit core-js (Rhino fork) for runtime book-source rul
 modules/web/           built-in web service front end (Vue 3 + Vite, standalone pnpm project)
 docs/                  rules (project-rules), architecture, ADRs, archive
 scripts/               commit gates and doc-sync scripts
-Structure/             architecture notes: startup, source parsing, database, event bus…
 ```
 
 ## Document Map
@@ -135,7 +134,6 @@ Structure/             architecture notes: startup, source parsing, database, ev
 | Current Compose / Material 3 UI conventions                                                    | [compose/material3.md](docs/project-rules/compose/material3.md)                    |
 | How a module is designed today                                                                 | [docs/architecture/README.md](docs/architecture/README.md)                         |
 | Built-in MCP service architecture and API                                                      | [MCP服务架构.md](docs/architecture/MCP服务架构.md) · [MCP_API.md](docs/MCP_API.md) |
-| Architecture notes (startup, book sources, database, event bus)                                | [Structure/](Structure/)                                                           |
 | Script TTS entry, protocol and configuration storage                                           | [ttsEngineHelp.md](app/src/main/assets/web/help/md/ttsEngineHelp.md)               |
 | Built-in web service API                                                                       | [api.md](api.md)                                                                   |
 | User-visible changelog                                                                         | [updateLog.md](app/src/main/assets/web/help/md/updateLog.md)                       |

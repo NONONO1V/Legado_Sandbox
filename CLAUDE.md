@@ -167,7 +167,7 @@ GitHub Actions 全部位于 `.github/workflows/`，各 workflow 的职责与触�
 - `NonTransitiveRClass` is enabled — reference only directly used resources.
 - Room schema exports to `$projectDir/schemas` for migration verification.
 - Default-disabled build features (via `gradle.properties`): resvalues, shaders. buildConfig is explicitly enabled (Cronet version fields); do not assume BuildConfig is absent.
-- 架构文档有两个家，职责不同、不要混：**`Structure/`（中文）** 是项目**整体架构总览与学习笔记**——启动流程、数据库架构、阅读核心流程、事件总线、模块依赖关系等“全应用层面”的叙述；**`docs/architecture/`** 是**逐模块/专题的长期设计说明**（Cookie 管理、高亮规则、Web 服务架构等）。新增“某一个模块长期怎么做”的设计文档进 `docs/architecture/`（见上文「计划/方案文档的收尾」）；“整个项目怎么搭起来”的总览仍留在 `Structure/`。两者都遵循“文档是导航不是契约、以代码为准”。
+- 架构文档统一放在 `docs/architecture/`（长期有效的模块架构、设计方案、技术笔记与总览），不再另设目录；新增文档必须登记到 [`docs/architecture/README.md`](docs/architecture/README.md)（见上文「计划/方案文档的收尾」）。文档是导航不是契约，以代码为准。
 
 ## Git Commit 规范
 

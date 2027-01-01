@@ -123,7 +123,6 @@ modules/rhino/            HtmlUnit core-js（Rhino 分叉），运行时求值�
 modules/web/              内置 Web 服务前端（Vue 3 + Vite，独立 pnpm 工程）
 docs/                     规范（project-rules）、架构（architecture）、决策（adr）、归档（archive）
 scripts/                  提交门禁与文档同步脚本
-Structure/                架构专题：启动流程、书源解析、数据库、事件总线…
 ```
 
 ## 文档地图
@@ -135,7 +134,6 @@ Structure/                架构专题：启动流程、书源解析、数据库
 | 现行 Compose / Material 3 界面规范                                  | [compose/material3.md](docs/project-rules/compose/material3.md)                    |
 | 某模块现在是怎么设计的                                              | [docs/architecture/README.md](docs/architecture/README.md)                         |
 | 内置 MCP 服务架构与接口                                             | [MCP服务架构.md](docs/architecture/MCP服务架构.md) · [MCP_API.md](docs/MCP_API.md) |
-| 架构专题（启动、书源、数据库、事件总线）                            | [Structure/](Structure/)                                                           |
 | 脚本语音引擎的入口、协议与配置保存                                  | [ttsEngineHelp.md](app/src/main/assets/web/help/md/ttsEngineHelp.md)               |
 | 内置 Web 服务 API                                                   | [api.md](api.md)                                                                   |
 | 用户可见改动记录                                                    | [updateLog.md](app/src/main/assets/web/help/md/updateLog.md)                       |
