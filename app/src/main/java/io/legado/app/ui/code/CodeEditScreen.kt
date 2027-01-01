@@ -104,7 +104,7 @@ fun CodeEditScreen(
         topBar = {
             TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    containerColor = MaterialTheme.colorScheme.background,
                 ),
                 title = { Text(text = state.title ?: stringResource(R.string.edit_code), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                 navigationIcon = {

@@ -40,7 +40,7 @@ fun hasWallpaper(context: Context): Boolean = ThemeConfig.resolveBgImagePath(con
 /**
  * Compose 侧顶栏配色。
  *
- * 顶栏外观：**底色与页面同色**（整页一色，靠底部 1dp 分隔线分界），
+ * 顶栏外观：**底色与页面同色**（整页一色，取 `colorScheme.background`，与页面底色一致），
  * 不再有用户可配的顶栏配置包（样式 / 颜色 / 壁纸 / 圆角那套已移除），也不再投任何投影。
  * View 侧 `TitleBar` 的落地见 `io.legado.app.ui.widget.TitleBarConfig`，两边同一口径。
  *
@@ -53,12 +53,6 @@ fun hasWallpaper(context: Context): Boolean = ThemeConfig.resolveBgImagePath(con
 @Composable
 fun pageTopBarColors(
     transparentWhenWallpaper: Boolean = false,
-    /**
-     * 顶栏取比页面深一档的表面色，直接用 M3 原生角色色 `surfaceContainer`，
-     * 与下方内容区拉开层次。主界面各 tab 用；普通二级页保持默认 false（与页面同色）。
-     * 壁纸 / 沉浸下仍透明，不铺实底挡住壁纸。
-     */
-    elevated: Boolean = false,
 ): PageTopBarColors {
     rememberTopBarVersion()
     val context = LocalContext.current
@@ -71,10 +65,8 @@ fun pageTopBarColors(
     // 与主题编辑器里设置的 主要文字 一致：不再按窗口亮度算黑白，
     // 否则主题里设的主要文字颜色在顶栏不生效（2026-10-16 反馈：顶栏字体不变主要文字色）。
     val contentColor = MaterialTheme.colorScheme.onBackground
-    // elevated 时取 M3 原生 surfaceContainer（深一档，#EEEEEC），否则与页面同色。
-    // 不用 surfaceVariant（#E2E3E1），比 surfaceContainer 深得多，
-    // 与设计稿「深一档」对不上；主题里现成的角色色没有理由绕道语义槽位去取。
-    val surface = if (elevated) MaterialTheme.colorScheme.surfaceContainer else MaterialTheme.colorScheme.background
+    // 顶栏与页面同色：取页面底色 background，不再用 surfaceContainer 等分层色抬高顶栏。
+    val surface = MaterialTheme.colorScheme.background
     return PageTopBarColors(
         containerColor = surface.copy(alpha = alphaPercent / 100f),
         contentColor = contentColor,

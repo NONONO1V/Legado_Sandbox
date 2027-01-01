@@ -140,7 +140,7 @@ private fun ExploreShowTopBar(
 
     TopAppBar(
         colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+            containerColor = MaterialTheme.colorScheme.background,
         ),
         title = { Text(text = controller.pageTitle, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
         modifier = modifier,

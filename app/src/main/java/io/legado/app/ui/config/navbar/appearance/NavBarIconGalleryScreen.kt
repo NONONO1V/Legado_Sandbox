@@ -66,7 +66,7 @@ fun NavBarIconGalleryScreen(
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
             colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                containerColor = MaterialTheme.colorScheme.background,
             ),
             title = { Text(text = stringResource(R.string.nav_bar_icon), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
             navigationIcon = {

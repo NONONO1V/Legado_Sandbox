@@ -189,9 +189,9 @@ internal fun BookshelfScreen(
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val scope = rememberCoroutineScope()
-    // 顶栏取比内容深一档的表面色，与下方分组/内容拉开层次（设计稿口径）。
+    // 顶栏底色与页面背景同色，整页一色，靠内容卡片与间距区分层次。
     // 壁纸 / 沉浸下 pageTopBarColors 仍返回透明，不会挡住壁纸。
-    val topBarColors = pageTopBarColors(transparentWhenWallpaper = true, elevated = true)
+    val topBarColors = pageTopBarColors(transparentWhenWallpaper = true)
 
     // 下拉刷新中：提到宿主层，供整页的 AppPullToRefreshBox 驱动指示器
     var isRefreshing by remember { mutableStateOf(false) }

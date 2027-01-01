@@ -202,7 +202,7 @@ fun HomepageScreen(
         modifier = Modifier,
         topBar = {
             // 与书架 / 我的页同一口径：壁纸/沉浸下顶栏透明，不挡壁纸
-            val topBarColors = pageTopBarColors(transparentWhenWallpaper = true, elevated = true)
+            val topBarColors = pageTopBarColors(transparentWhenWallpaper = true)
             TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = topBarColors.containerColor,

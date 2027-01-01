@@ -30,7 +30,7 @@ import io.legado.app.ui.widget.components.AppSearchBar
  * 内容区统一补导航栏 inset；各子页的列表不要再重复补，否则底部会叠双份留白。
  *
  * 根容器保持透明：壁纸由宿主的 decorView 层承载，这里铺实底会把壁纸盖掉，
- * 与「我的」等主界面的观感不一致。顶栏仍用 surfaceContainer 分层色，只占顶部一条。
+ * 与「我的」等主界面的观感不一致。顶栏底色与页面背景同色（background），只占顶部一条。
  *
  * @param title 顶栏标题（调用方用 `stringResource` 解析后传入）
  * @param onBack 返回键：finish 宿主 Activity
@@ -65,7 +65,7 @@ fun ConfigPageScaffold(
                 },
                 actions = actions,
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    containerColor = MaterialTheme.colorScheme.background,
                     titleContentColor = MaterialTheme.colorScheme.onSurface,
                     navigationIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                     actionIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,

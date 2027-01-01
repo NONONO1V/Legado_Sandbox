@@ -174,7 +174,7 @@ fun MyPage(
 ) {
     val host: MainHost = LocalMainHost.current
     val myActions = host.mainActions.my
-    val topBarColors = pageTopBarColors(transparentWhenWallpaper = true, elevated = true)
+    val topBarColors = pageTopBarColors(transparentWhenWallpaper = true)
 
     // 不铺背景：壁纸 / 纯色底由 MainRoot 统一承载，与底栏 haze 同源；
     // contentWindowInsets 归零避免与顶栏 statusBars inset 二次叠加（同书架页）。

@@ -162,7 +162,7 @@ fun BookInfoScreen(
             topBar = {
                 TopAppBar(
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                        containerColor = MaterialTheme.colorScheme.background,
                     ),
                     // 旧版 TitleBar 的 app:title="@string/book_info"：静态「书籍信息」
                     title = { Text(text = stringResource(R.string.book_info), style = MaterialTheme.typography.titleLarge, maxLines = 1) },

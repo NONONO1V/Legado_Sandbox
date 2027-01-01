@@ -109,7 +109,7 @@ fun TimestampConvertScreen(
         topBar = {
             TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    containerColor = MaterialTheme.colorScheme.background,
                 ),
                 title = { Text(text = stringResource(R.string.debug_timestamp), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                 navigationIcon = {

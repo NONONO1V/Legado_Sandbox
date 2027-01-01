@@ -82,7 +82,7 @@ internal fun LegacyRssContent(
         modifier = modifier,
         topBar = {
             Column {
-                val topBarColors = pageTopBarColors(transparentWhenWallpaper = true, elevated = true)
+                val topBarColors = pageTopBarColors(transparentWhenWallpaper = true)
                 TopAppBar(
                     colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = topBarColors.containerColor,

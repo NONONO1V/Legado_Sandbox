@@ -207,7 +207,7 @@ private fun AudioTopBar(
     var overflowExpanded by remember { mutableStateOf(false) }
     TopAppBar(
         colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+            containerColor = MaterialTheme.colorScheme.background,
         ),
         title = { Text(text = state.title, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
         navigationIcon = {

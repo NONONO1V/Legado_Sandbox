@@ -91,7 +91,7 @@ Text(stringResource(R.string.theme_copied, theme.name))
 
 ### 7.7 顶栏（TopAppBar）统一规范
 
-- **必须**：Compose 页面用 M3 `TopAppBar`，`colors = TopAppBarDefaults.topAppBarColors(...)` 从 `MaterialTheme.colorScheme` 取色（见 [material3.md](./material3.md) §6）。`pageTopBarColors()`（`ui/theme/CommonPageColors.kt`）仍供存量取色路径使用，返回 `PageTopBarColors`(containerColor/contentColor)。
+- **必须**：Compose 页面用 M3 `TopAppBar`，`colors = TopAppBarDefaults.topAppBarColors(...)` 从 `MaterialTheme.colorScheme` 取色（见 [material3.md](./material3.md) §6）。**顶栏容器色与页面背景同色**：统一取 `MaterialTheme.colorScheme.background`（或 `pageTopBarColors()` 返回的 `PageTopBarColors`，默认同色，壁纸 / 沉浸下透明），不要用 `surfaceContainer` 等分层色把顶栏抬高；主界面各 tab 与普通二级页同一口径。
 - **禁止**在调用点硬编码 `MaterialTheme.colorScheme.secondary` 作顶栏容器色，或自行拼投影。顶栏不投阴影——主界面分页左右滑动时相邻顶栏的侧阴影会在交界处叠成一条竖直暗线。
 - **标题档位**：`MaterialTheme.typography.titleLarge`（见 §7.4）；**图标尺寸** `AppIcons.md`（20dp，见 §7.2）。
 - **浮层**：`AlertDialog` / `ModalBottomSheet` 的标题行由组件自带，不另配顶栏。浮层内禁止用 `pageTopBarBackground` modifier。

@@ -55,7 +55,7 @@ fun PermissionManageScreen(
         topBar = {
             TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    containerColor = MaterialTheme.colorScheme.background,
                 ),
                 title = { Text(text = stringResource(R.string.permission_manage), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                 navigationIcon = {

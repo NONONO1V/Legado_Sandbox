@@ -119,7 +119,7 @@ fun BookReadRecordScreen(
         topBar = {
             TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    containerColor = MaterialTheme.colorScheme.background,
                 ),
                 title = { Text(text = bookName, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                 navigationIcon = {

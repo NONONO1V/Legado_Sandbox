@@ -178,7 +178,7 @@ fun TxtTocRuleScreen(
             Column {
                 TopAppBar(
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                        containerColor = MaterialTheme.colorScheme.background,
                     ),
                     title = { Text(text = stringResource(R.string.txt_toc_rule), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                     navigationIcon = {

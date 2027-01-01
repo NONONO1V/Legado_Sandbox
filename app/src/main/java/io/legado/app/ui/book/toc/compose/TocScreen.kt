@@ -76,7 +76,7 @@ fun TocScreen(
             Column {
                 TopAppBar(
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                        containerColor = MaterialTheme.colorScheme.background,
                     ),
                     title = {
                         // 「目录 / 书签」标签栏：M3 TopAppBar 无 contentLayout 槽，放 title 槽

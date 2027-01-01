@@ -189,7 +189,7 @@ private fun SearchTopBar(
     val fonts = LocalAppFonts.current
     TopAppBar(
         colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+            containerColor = MaterialTheme.colorScheme.background,
         ),
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {

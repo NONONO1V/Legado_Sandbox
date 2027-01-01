@@ -122,7 +122,7 @@ fun AutoTaskScreen(
                 Column {
                     TopAppBar(
                         colors = TopAppBarDefaults.topAppBarColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                            containerColor = MaterialTheme.colorScheme.background,
                             titleContentColor = MaterialTheme.colorScheme.onSurface,
                             navigationIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                             actionIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,

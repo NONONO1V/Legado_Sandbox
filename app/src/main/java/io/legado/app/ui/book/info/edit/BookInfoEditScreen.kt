@@ -103,7 +103,7 @@ fun BookInfoEditScreen(
         topBar = {
             TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    containerColor = MaterialTheme.colorScheme.background,
                 ),
                 title = { Text(text = stringResource(R.string.book_info_edit), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                 navigationIcon = {

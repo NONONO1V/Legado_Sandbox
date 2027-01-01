@@ -85,7 +85,7 @@ fun ChangeSourceTopBar(
     Column(modifier = Modifier.fillMaxWidth()) {
         TopAppBar(
             colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.surface,
+                containerColor = MaterialTheme.colorScheme.background,
             ),
             navigationIcon = {
                 IconButton(onClick = onBack) {

@@ -174,7 +174,7 @@ fun ThemeTokensEditScreen(
         topBar = {
             TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    containerColor = MaterialTheme.colorScheme.background,
                 ),
                 title = { Text(stringResource(R.string.theme_editor_title)) },
                 navigationIcon = {

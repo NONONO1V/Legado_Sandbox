@@ -222,7 +222,7 @@ fun RssSourceScreen(
             Column {
                 TopAppBar(
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                        containerColor = MaterialTheme.colorScheme.background,
                     ),
                     title = { Text(text = stringResource(R.string.rss_source), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                     navigationIcon = {

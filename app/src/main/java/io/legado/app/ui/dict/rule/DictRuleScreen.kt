@@ -170,7 +170,7 @@ fun DictRuleScreen(
             Column {
                 TopAppBar(
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                        containerColor = MaterialTheme.colorScheme.background,
                     ),
                     title = { Text(text = stringResource(R.string.dict_rule), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                     navigationIcon = {

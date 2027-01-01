@@ -60,7 +60,7 @@ private fun AboutScreen(
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
             colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                containerColor = MaterialTheme.colorScheme.background,
             ),
             title = { Text(text = stringResource(R.string.about), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
             navigationIcon = {

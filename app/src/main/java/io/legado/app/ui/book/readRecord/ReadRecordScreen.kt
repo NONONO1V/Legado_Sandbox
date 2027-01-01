@@ -253,7 +253,7 @@ fun ReadRecordScreen(
                 // 标题显示已选条数，操作区在顶栏内（与回收站等页同一口径）
                 TopAppBar(
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                        containerColor = MaterialTheme.colorScheme.background,
                     ),
                     title = { Text(text = stringResource(R.string.rr_selected_items, state.selectedRecords.size), style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                     navigationIcon = {
@@ -278,7 +278,7 @@ fun ReadRecordScreen(
             } else {
                 TopAppBar(
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                        containerColor = MaterialTheme.colorScheme.background,
                     ),
                     title = {
                         Column {
