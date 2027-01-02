@@ -12,6 +12,7 @@ import androidx.compose.ui.text.font.FontWeight
 import io.legado.app.constant.PreferKey
 import io.legado.app.help.config.AppConfig
 import io.legado.app.utils.GSON
+import io.legado.app.utils.externalFiles
 import io.legado.app.utils.fromJsonObject
 import io.legado.app.utils.getPrefString
 import io.legado.app.utils.putPrefString
@@ -155,7 +156,7 @@ object UiFontConfig {
             val name = file.name
             if (prefixes.none { name.startsWith(it) }) continue
             if (!name.endsWith(".ttf", ignoreCase = true) && !name.endsWith(".otf", ignoreCase = true)) continue
-            val path = file.canonicalOrAbsolute()
+            val path = file.absolutePath.canonicalOrAbsolute()
             if (path in referenced) continue
             if (file.delete()) {
                 UiFontLoader.invalidate(path)
