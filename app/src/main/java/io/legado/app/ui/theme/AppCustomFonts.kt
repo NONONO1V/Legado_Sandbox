@@ -61,6 +61,23 @@ object UiFontConfig {
     private var body by mutableStateOf(load(PreferKey.uiFontBody))
     private var mono by mutableStateOf(load(PreferKey.uiFontMono))
 
+    /**
+     * 配置版本号，每次提交（[set] / [clear]）递增。
+     *
+     * 供排版层放进 `remember` 的 key：同一文件名的字体被替换时，路径字符串可能与旧值相同，
+     * 仅靠 map 相等性无法触发字体族重建，必须靠这个版本号强制重新解析。
+     */
+    private var revision by mutableStateOf(0)
+
+    /** 当前配置版本；每次配置变化都递增 */
+    val version: Int get() = revision
+
+    /** 字体副本目录：`externalFiles/font/`，同时存放阅读配置导入的字体，清理只认界面角色前缀 */
+    private val fontDir: File get() = File(appCtx.externalFiles, "font")
+
+    /** 界面字体副本的文件名前缀：`<角色>_`；导入命名与副本清理共用这一处 */
+    fun filePrefix(role: UiFontRole): String = "${role.name}_"
+
     /** 角色对应的偏好键；读与写共用，避免两处各写一份字符串 */
     fun keyOf(role: UiFontRole): String = when (role) {
         UiFontRole.Heading -> PreferKey.uiFontHeading
@@ -86,11 +103,17 @@ object UiFontConfig {
             next.remove(weight)
         } else {
             next[weight] = path
+            UiFontLoader.invalidate(path)
         }
         commit(role, next)
     }
 
-    /** 清空某个角色的全部字重设置，恢复默认字体 */
+    /**
+     * 清空某个角色的全部字重设置，恢复默认字体，并删除该角色的字体副本。
+     *
+     * 提交后会做一次兜底清理（见 [cleanupUnreferencedCopies]），
+     * 该角色所有未被引用的副本（含历史多字重配置的文件）一并删除。
+     */
     fun clear(role: UiFontRole) {
         commit(role, emptyMap())
     }
@@ -102,7 +125,47 @@ object UiFontConfig {
             UiFontRole.Body -> body = next
             UiFontRole.Mono -> mono = next
         }
+        revision += 1
+        // 每次配置变化都兜底清理一次：替换 / 清除留下的旧副本，以及历史遗留的
+        // 无主副本都在这里删除，不依赖调用方逐个记得清文件。
+        cleanupUnreferencedCopies()
     }
+
+    /**
+     * 删除字体目录里没有被任何界面角色引用的界面字体副本。
+     *
+     * 只处理文件名以 [filePrefix]（`Heading_` / `Body_` / `Mono_`）开头且扩展名为
+     * ttf / otf 的普通文件；`externalFiles/font/` 同时存放阅读配置导入的字体
+     * （[io.legado.app.help.config.ReadBookConfig.import]），它们没有界面角色前缀，原样保留。
+     *
+     * 只删文件、不删目录；删除后同步清掉 [UiFontLoader] 的解析缓存，
+     * 避免同一路径重新导入时复用旧字形。
+     */
+    private fun cleanupUnreferencedCopies() {
+        val dir = fontDir
+        if (!dir.isDirectory) return
+        val referenced = UiFontRole.entries
+            .flatMap { weightsOf(it).values }
+            .map { it.canonicalOrAbsolute() }
+            .toSet()
+        val prefixes = UiFontRole.entries.map { filePrefix(it) }
+        val files = dir.listFiles() ?: return
+        for (file in files) {
+            if (!file.isFile) continue
+            val name = file.name
+            if (prefixes.none { name.startsWith(it) }) continue
+            if (!name.endsWith(".ttf", ignoreCase = true) && !name.endsWith(".otf", ignoreCase = true)) continue
+            val path = file.canonicalOrAbsolute()
+            if (path in referenced) continue
+            if (file.delete()) {
+                UiFontLoader.invalidate(path)
+                UiFontLoader.invalidate(file.absolutePath)
+            }
+        }
+    }
+
+    private fun String.canonicalOrAbsolute(): String =
+        runCatching { File(this).canonicalPath }.getOrDefault(this)
 
     /**
      * 偏好里存的是 JSON（`{"400":"/path/Regular.ttf","700":"/path/Bold.ttf"}`），
@@ -152,6 +215,16 @@ object UiFontLoader {
         }
         cache[path] = typeface
         return typeface
+    }
+
+    /**
+     * 丢弃某个路径的解析缓存。
+     *
+     * 字体副本被删除或同路径被新文件覆盖时调用，避免内存里继续留着旧字形，
+     * 也避免删除后的路径在缓存里留下无效条目。
+     */
+    fun invalidate(path: String) {
+        if (path.isNotBlank()) cache.remove(path)
     }
 }
 
@@ -203,12 +276,14 @@ fun rememberAppFonts(): AppFonts {
     // 「界面字体」设置（0 默认 / 1 衬线 / 2 等宽）参与 Body 的回落，所以要进 remember key，
     // 否则改了设置要等下次重组才生效。
     val systemTypefaces = AppConfig.systemTypefaces
+    // 同路径替换字体时路径字符串不变，必须用配置版本号强制重算字体族
+    val fontConfigVersion = UiFontConfig.version
 
-    val heading = remember(headingWeights) { customFontFamily(headingWeights) ?: AppFontFamily }
-    val body = remember(bodyWeights, systemTypefaces) {
+    val heading = remember(headingWeights, fontConfigVersion) { customFontFamily(headingWeights) ?: AppFontFamily }
+    val body = remember(bodyWeights, systemTypefaces, fontConfigVersion) {
         customFontFamily(bodyWeights) ?: systemTypefaceFamily(systemTypefaces)
     }
-    val mono = remember(monoWeights) { customFontFamily(monoWeights) ?: AppMonoFontFamily }
+    val mono = remember(monoWeights, fontConfigVersion) { customFontFamily(monoWeights) ?: AppMonoFontFamily }
 
     return remember(heading, body, mono) { AppFonts(body = body, heading = heading, mono = mono) }
 }

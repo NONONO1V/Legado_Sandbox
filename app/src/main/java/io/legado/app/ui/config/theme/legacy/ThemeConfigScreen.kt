@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.graphics.Typeface
 import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.os.Build
@@ -85,7 +86,6 @@ import io.legado.app.ui.theme.MsIcons
 import io.legado.app.ui.widget.number.InputNumberDialog
 import io.legado.app.ui.theme.AppSpacing
 import io.legado.app.ui.theme.UiFontConfig
-import io.legado.app.ui.theme.UiFontLoader
 import io.legado.app.ui.theme.UiFontRole
 import io.legado.app.ui.widget.components.AppDrawablePainter
 import io.legado.app.ui.widget.components.M3MenuChoiceIcon
@@ -676,10 +676,13 @@ private fun fontTitleRes(role: UiFontRole): Int = when (role) {
  * 把选中的字体文件复制进 `externalFiles/font/` 再登记到指定角色。
  *
  * **必须复制，不能存原始 URI**：`content://` 的持久化权限会被系统回收，重启后就读不到了。
- * 文件名带角色前缀，避免同一个文件被多个角色指向、清一个把另一个也弄坏。
+ * 文件名带角色前缀（见 [UiFontConfig.filePrefix]），避免同一个文件被多个角色指向导致
+ * 清理时互相影响。
  *
- * 设置页不再逐字重指定：先 [UiFontConfig.clear] 清掉该角色的旧配置（含历史多字重配置），
- * 再只写 Normal 档；其余字重交给 `fontSynthesis` 合成，见 [customFontFamily]。
+ * 流程先落到临时文件并校验，通过后才替换正式副本：校验失败时不会登记坏字体，
+ * 也不会覆盖或删掉该角色正在使用的同名词体。替换时先 [UiFontConfig.clear] 清掉旧配置，
+ * 旧副本由清理逻辑删除（含历史多字重文件），再写入新的 Normal 档；
+ * 其余字重交给 `fontSynthesis` 合成，见 [customFontFamily]。
  */
 private fun importFontFile(
     context: Context,
@@ -692,20 +695,42 @@ private fun importFontFile(
         ?: "font.ttf"
     val dir = File(appCtx.externalFiles, "font")
     if (!dir.exists()) dir.mkdirs()
-    val target = File(dir, "${role.name}_$displayName")
-    runCatching {
-        context.contentResolver.openInputStream(uri)?.use { input ->
-            target.outputStream().use { output -> input.copyTo(output) }
-        }
-    }
-    // 复制完立刻解析一次：不是有效字体就别登记，否则错误会推迟到排版时才冒出来
-    if (UiFontLoader.typeface(target.absolutePath) == null) {
-        target.delete()
+    // 先复制到同目录的临时文件（非角色前缀、非 ttf/otf 扩展名，不会被兜底清理误删）
+    val temp = runCatching { File.createTempFile("ui_font_import_", ".tmp", dir) }.getOrNull()
+    if (temp == null) {
         context.toastOnUi(context.getString(R.string.ui_font_import_failed, displayName))
         onDone()
         return
     }
+    val copied = runCatching {
+        context.contentResolver.openInputStream(uri)?.use { input ->
+            temp.outputStream().use { output -> input.copyTo(output) }
+        } ?: error("openInputStream returned null")
+    }.isSuccess
+    // 复制完立刻解析一次：不是有效字体就别登记，否则错误会推迟到排版时才冒出来
+    val valid = copied && runCatching { Typeface.createFromFile(temp) }.isSuccess
+    if (!valid) {
+        temp.delete()
+        context.toastOnUi(context.getString(R.string.ui_font_import_failed, displayName))
+        onDone()
+        return
+    }
+    val target = File(dir, UiFontConfig.filePrefix(role) + displayName)
+    // 清掉该角色的旧配置并删除旧副本（含历史多字重、以及无主副本的兜底清理）
     UiFontConfig.clear(role)
+    // 目标同名时上面已删掉旧文件；若因异常仍存在则先移除，避免 rename 失败
+    if (target.exists()) target.delete()
+    if (!temp.renameTo(target)) {
+        // 个别文件系统 rename 可能失败，退回复制；仍失败则按导入失败处理
+        if (runCatching { temp.copyTo(target, overwrite = true) }.isFailure) {
+            temp.delete()
+            target.delete()
+            context.toastOnUi(context.getString(R.string.ui_font_import_failed, displayName))
+            onDone()
+            return
+        }
+        temp.delete()
+    }
     UiFontConfig.set(role, FontWeight.Normal, target.absolutePath)
     onDone()
 }
