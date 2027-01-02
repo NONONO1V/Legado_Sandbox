@@ -93,7 +93,12 @@ class InputNumberDialog(
         return this
     }
 
-    /** 对应旧转轮的 setCustomButton：确认行左侧多一个 Neutral 按钮（通常是「恢复默认」）。 */
+    /**
+     * 对应旧转轮的 setCustomButton：确认行左侧多一个 Neutral 按钮（通常是「恢复默认」）。
+     *
+     * 点击后的行为与旧版 `AlertDialog` 的中性按钮一致：先关闭弹窗，再执行 [listener]，
+     * 避免弹窗停留在界面最上层、看起来像按钮没生效。
+     */
     fun setCustomButton(textId: Int, listener: (() -> Unit)?): InputNumberDialog {
         customButtonTextId = textId
         customButtonListener = listener
@@ -124,7 +129,14 @@ class InputNumberDialog(
                             step = step.coerceAtLeast(1),
                             isDecimalMode = isDecimalMode,
                             customButtonTextId = customButtonTextId,
-                            onCustomButton = customButtonListener,
+                            onCustomButton = customButtonListener?.let { listener ->
+                                {
+                                    // 先关弹窗再执行回调：回调里可能触发 Activity 重建，
+                                    // 弹窗还挂着会带着旧窗口一起被销毁
+                                    dialog.dismiss()
+                                    listener()
+                                }
+                            },
                             onCancel = { dialog.dismiss() },
                             onConfirm = {
                                 callBack?.invoke(it)
