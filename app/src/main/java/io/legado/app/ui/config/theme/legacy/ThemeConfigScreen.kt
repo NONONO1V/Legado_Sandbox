@@ -430,19 +430,15 @@ fun ThemeConfigScreen(onBack: () -> Unit) {
             "uiFontSettings" -> uiState = uiState.copy(dialog = ThemeConfigDialog.FontSettings)
 
             // 字号用 ± 步进 + 范围提示的数值输入弹窗（与视频设置等口径一致），
-            // 并在数值下方显示默认值 10（100%）；恢复默认按钮直接写回 10。
-            // 字号走 `attachBaseContext` 的资源配置，必须重建当前页才能立即看到效果；
+            // 并在数值下方显示默认值 10（100%）；恢复默认按钮把输入框填回 10，
+            // 点「确定」才写入并重建当前页——字号走 `attachBaseContext` 的资源配置，
             // `recreateActivities()` 只广播给主界面，当前页要自己调 `recreate()`。
             PreferKey.fontScale -> InputNumberDialog(context)
                 .setTitle(context.getString(R.string.font_scale))
                 .setMinValue(8)
                 .setMaxValue(16)
                 .setValue(context.getPrefInt(PreferKey.fontScale, 10))
-                .setCustomButton(R.string.restore_default) {
-                    context.putPrefInt(PreferKey.fontScale, 10)
-                    recreateActivities()
-                    activity?.recreate()
-                }
+                .setCustomButton(R.string.restore_default, 10)
                 .show { value ->
                     context.putPrefInt(PreferKey.fontScale, value)
                     recreateActivities()

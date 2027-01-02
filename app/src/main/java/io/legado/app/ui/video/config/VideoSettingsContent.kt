@@ -168,10 +168,7 @@ fun VideoSettingsContent(
                                     .setMaxValue(60)
                                     .setMinValue(5)
                                     .setValue(longPressSpeed)
-                                    .setCustomButton(R.string.btn_default_s) {
-                                        VideoPlay.longPressSpeed = 30
-                                        longPressSpeed = 30
-                                    }
+                                    .setCustomButton(R.string.btn_default_s, 30)
                                     .show { value ->
                                         VideoPlay.longPressSpeed = value
                                         longPressSpeed = value
@@ -201,10 +198,7 @@ fun VideoSettingsContent(
                                         .setMaxValue(60)
                                         .setMinValue(5)
                                         .setValue(doubleTapSeekSeconds)
-                                        .setCustomButton(R.string.btn_default_s) {
-                                            VideoPlay.doubleTapSeekSeconds = 10
-                                            doubleTapSeekSeconds = 10
-                                        }
+                                        .setCustomButton(R.string.btn_default_s, 10)
                                         .show { value ->
                                             VideoPlay.doubleTapSeekSeconds = value
                                             doubleTapSeekSeconds = value
@@ -236,17 +230,9 @@ fun VideoSettingsContent(
                                         .setMaxValue(60)
                                         .setMinValue(1)
                                         .setValue(quickJumpMinutesA)
-                                        .setCustomButton(R.string.btn_default_s) {
-                                            VideoPlay.quickJumpMinutesA = 5
-                                            quickJumpMinutesA = 5
-                                            // A 的绝对值不能小于 B
-                                            if (abs(quickJumpMinutesB) > 5) {
-                                                VideoPlay.quickJumpMinutesB = 5
-                                                quickJumpMinutesB = 5
-                                            }
-                                        }
-                                        .show { value ->
-                                            VideoPlay.quickJumpMinutesA = value
+                                    .setCustomButton(R.string.btn_default_s, 5)
+                                    .show { value ->
+                                        VideoPlay.quickJumpMinutesA = value
                                             quickJumpMinutesA = value
                                             if (abs(value) < abs(quickJumpMinutesB)) {
                                                 VideoPlay.quickJumpMinutesB = abs(value)
@@ -269,16 +255,9 @@ fun VideoSettingsContent(
                                         .setMaxValue(60)
                                         .setMinValue(1)
                                         .setValue(quickJumpMinutesB)
-                                        .setCustomButton(R.string.btn_default_s) {
-                                            VideoPlay.quickJumpMinutesB = 1
-                                            quickJumpMinutesB = 1
-                                            if (abs(quickJumpMinutesA) < 1) {
-                                                VideoPlay.quickJumpMinutesA = 1
-                                                quickJumpMinutesA = 1
-                                            }
-                                        }
-                                        .show { value ->
-                                            VideoPlay.quickJumpMinutesB = value
+                                    .setCustomButton(R.string.btn_default_s, 1)
+                                    .show { value ->
+                                        VideoPlay.quickJumpMinutesB = value
                                             quickJumpMinutesB = value
                                             if (abs(value) > abs(quickJumpMinutesA)) {
                                                 VideoPlay.quickJumpMinutesA = abs(value)
@@ -313,12 +292,9 @@ fun VideoSettingsContent(
                                         .setMaxValue(300)
                                         .setMinValue(5)
                                         .setValue(skipIntroSeconds)
-                                        .setCustomButton(R.string.btn_default_s) {
-                                            VideoPlay.skipIntroSeconds = 30
-                                            skipIntroSeconds = 30
-                                        }
-                                        .show { value ->
-                                            VideoPlay.skipIntroSeconds = value
+                                    .setCustomButton(R.string.btn_default_s, 30)
+                                    .show { value ->
+                                        VideoPlay.skipIntroSeconds = value
                                             skipIntroSeconds = value
                                         }
                                 },
@@ -336,12 +312,9 @@ fun VideoSettingsContent(
                                         .setMaxValue(300)
                                         .setMinValue(5)
                                         .setValue(skipOutroSeconds)
-                                        .setCustomButton(R.string.btn_default_s) {
-                                            VideoPlay.skipOutroSeconds = 30
-                                            skipOutroSeconds = 30
-                                        }
-                                        .show { value ->
-                                            VideoPlay.skipOutroSeconds = value
+                                    .setCustomButton(R.string.btn_default_s, 30)
+                                    .show { value ->
+                                        VideoPlay.skipOutroSeconds = value
                                             skipOutroSeconds = value
                                         }
                                 },

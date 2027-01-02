@@ -50,7 +50,8 @@ import kotlin.math.roundToInt
  * 观感也与 M3 不一致。
  *
  * API 与旧转轮保持一致（构造参数 + setTitle/setMaxValue/setMinValue/setValue/
- * setCustomButton/show），因此 17 处旧调用只需替换 import 与类名即可迁移，业务代码不动。
+ * setCustomButton/show）；其中 `setCustomButton` 改为接收「默认值」，
+ * 点击后把默认值填回输入框，由「确定」提交，便于用户直接看到数值变化。
  *
  * @param context 上下文
  * @param isDecimalMode 小数显示模式：内部仍按整数存取，显示/输入时除以 10
@@ -66,7 +67,7 @@ class InputNumberDialog(
     private var step: Int = 1
     private var value: Int = minValue
     private var customButtonTextId: Int? = null
-    private var customButtonListener: (() -> Unit)? = null
+    private var customButtonDefaultValue: Int? = null
 
     fun setTitle(title: String): InputNumberDialog {
         this.title = title
@@ -96,12 +97,12 @@ class InputNumberDialog(
     /**
      * 对应旧转轮的 setCustomButton：确认行左侧多一个 Neutral 按钮（通常是「恢复默认」）。
      *
-     * 点击后的行为与旧版 `AlertDialog` 的中性按钮一致：先关闭弹窗，再执行 [listener]，
-     * 避免弹窗停留在界面最上层、看起来像按钮没生效。
+     * 点击后把输入框填回 [defaultValue]（按当前取值区间收敛），由用户点「确定」提交；
+     * 不立即执行外部动作，避免字号这类靠重建页面生效的设置看不到数字变化。
      */
-    fun setCustomButton(textId: Int, listener: (() -> Unit)?): InputNumberDialog {
+    fun setCustomButton(textId: Int, defaultValue: Int): InputNumberDialog {
         customButtonTextId = textId
-        customButtonListener = listener
+        customButtonDefaultValue = defaultValue
         return this
     }
 
@@ -129,14 +130,7 @@ class InputNumberDialog(
                             step = step.coerceAtLeast(1),
                             isDecimalMode = isDecimalMode,
                             customButtonTextId = customButtonTextId,
-                            onCustomButton = customButtonListener?.let { listener ->
-                                {
-                                    // 先关弹窗再执行回调：回调里可能触发 Activity 重建，
-                                    // 弹窗还挂着会带着旧窗口一起被销毁
-                                    dialog.dismiss()
-                                    listener()
-                                }
-                            },
+                            customButtonDefaultValue = customButtonDefaultValue,
                             onCancel = { dialog.dismiss() },
                             onConfirm = {
                                 callBack?.invoke(it)
@@ -167,7 +161,7 @@ private fun InputNumberDialogContent(
     step: Int,
     isDecimalMode: Boolean,
     customButtonTextId: Int?,
-    onCustomButton: (() -> Unit)?,
+    customButtonDefaultValue: Int?,
     onCancel: () -> Unit,
     onConfirm: (Int) -> Unit,
 ) {
@@ -264,7 +258,14 @@ private fun InputNumberDialogContent(
                 horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm),
             ) {
                 customButtonTextId?.let { textId ->
-                    TextButton(onClick = { onCustomButton?.invoke() }) {
+                    TextButton(
+                        onClick = {
+                            customButtonDefaultValue?.let { value ->
+                                lastValidValue = value.coerceIn(minValue, maxValue)
+                                inputText = formatValue(lastValidValue)
+                            }
+                        },
+                    ) {
                         Text(text = stringResource(textId))
                     }
                 }
